@@ -253,7 +253,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   .sec-sub`, Wat me drijft) staat in de titelletter, kleiner dan de sectietitel.
   Hoeken volgen één schaal (`--r-xs` 4, `--r-s` 6, `--r-m` 10, `--r-l` 12,
   `--r-xl` 16 px, bovenaan `style.css`): trefwoorden xs, knoppen s, kleine beelden
-  en zwevende knoppen m, grote foto's en galerijkaarten l, compacte kaarten xl. Bewuste
+  en zwevende knoppen m (ook de zwevende menu's: het instellingenpaneel en het mailmenu), grote foto's en galerijkaarten l, compacte kaarten xl. Bewuste
   uitzonderingen: de schakelaars (pil), de printer en zijn gleuf, de meetlat. Geen
   volledig ronde pillen (ook het portret is een afgeronde rechthoek, hoeken 14 %
   van de hoogte via `--pr`; ook in de PDF's en de linkafbeelding).

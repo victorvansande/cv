@@ -423,3 +423,8 @@ later niet opnieuw voorgesteld.
   dicht bij het typemachinevel en de analoge foto's. Niet gekozen: Phosphor Light (fijn,
   gaat op in de letter), Iconoir (open schets), Solar (twee tinten), MingCute (zacht en
   vol) en Teenyicons (klein raster, het strakst).
+- **Instellingenpaneel afgerond** (Victors vraag, nov 2026): het paneel had nog
+  scherpe hoeken terwijl de rest van de site afgerond is. Nu --r-m, net als het
+  mailmenu (een ander zwevend menu), en de kaart "CV als PDF" erin --r-s, zoals een
+  knop. Het uitklapmenu op gsm blijft recht: het hangt over de volle breedte vast
+  aan de menubalk.

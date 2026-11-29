@@ -334,6 +334,9 @@ ul { padding: 0; list-style: none; }
 .settings-pop {
   position: absolute; right: 0; top: calc(100% + 10px); width: 270px;
   padding: 18px; background: var(--c-pop); border: 1px solid rgb(var(--c-edge) / .14);
+  /* hoeken als het mailmenu, een ander zwevend menu (--r-m, Victors vraag nov 2026);
+     de kaart met de pdf erin krijgt die van een knop (--r-s) */
+  border-radius: var(--r-m);
   box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .7);
   display: none;
 }
@@ -361,7 +364,7 @@ ul { padding: 0; list-style: none; }
 .zoom-btn { width: 30px; height: 30px; border: 1px solid rgb(var(--c-edge) / .22); background: transparent; cursor: pointer; border-radius: var(--r-s); }
 .zoom-btn:disabled { opacity: .35; cursor: default; }
 .zoom-val { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; font-size: .9rem; }
-.set-action { display: block; padding: 10px 12px; border: 1px solid rgb(var(--c-edge) / .18); text-decoration: none; font-size: .92rem; font-weight: 600; }
+.set-action { display: block; padding: 10px 12px; border: 1px solid rgb(var(--c-edge) / .18); border-radius: var(--r-s); text-decoration: none; font-size: .92rem; font-weight: 600; }
 .set-action-sub { display: block; font-weight: 400; font-size: .85rem; color: var(--c-dim); }
 
 /* knop voor de lichte versie: in de donkere versie staat er een zon, in de
