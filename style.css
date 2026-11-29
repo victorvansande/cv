@@ -527,6 +527,15 @@ ul { padding: 0; list-style: none; }
 .facts dt::before { content: counter(feit, decimal-leading-zero); font-family: var(--font-head); font-weight: 700; font-size: .95rem; letter-spacing: .02em; color: var(--g-acc); }
 .facts dd { font-weight: 500; line-height: 1.4; margin-top: 8px; font-size: 1.06rem; }
 .facts dd.sub { font-weight: 400; font-size: .89rem; color: var(--g-soft); margin-top: 4px; }
+/* Eén citaat onder de feiten (review B5): zoals de citaten in de
+   referentievensters een lijn in het accent links, hier wat groter en in de
+   inktkleur, met de naam eronder. Geen knop of beweging: het is tekst. */
+.ess-citaat { margin: 4px 0 0; padding-top: 22px; border-top: 1px solid var(--g-line); }
+.ess-citaat blockquote { margin: 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--g-acc); max-width: 62ch; }
+.ess-citaat blockquote p { font-size: 1.12rem; line-height: 1.5; color: var(--g-ink); font-style: italic; }
+.ess-citaat figcaption { margin-top: 10px; padding-left: 20px; font-size: .89rem; color: var(--g-dim); }
+.ess-citaat figcaption b { font-weight: 600; color: var(--g-soft); }
+.stack-back-inhoud .ess-citaat { margin-top: 18px; }
 
 /* ---------- Sectiekop ---------- */
 .sec-head {

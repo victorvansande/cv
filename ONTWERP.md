@@ -485,3 +485,14 @@ later niet opnieuw voorgesteld.
   - *Geen lichtere fotoformaten* (E4): AVIF zou de foto's voor de pc 41 % lichter
     maken, maar is verlieslatend, en Victor wil nooit kwaliteitsverlies. De pc krijgt
     de originele jpg's; de gsm houdt zijn webp van 1080 px.
+  - *Eén citaat zichtbaar onder "In één oogopslag"* (B5, Victor liet de keuze aan
+    Claude): de eerste twee zinnen van Sara Janssens ("Victor is iemand die weet van
+    aanpakken. Hij integreert en leert zeer snel nieuwe materie."). Gekozen omdat ze
+    van zijn huidige leidinggevende komen (voor een werkgever weegt dat het zwaarst)
+    en concreet gedrag beschrijven. Opgemaakt zoals de citaten in de vensters: een
+    lijn in het accent links, cursief, de naam eronder; geen knop of beweging. Ook op
+    de achterkant van de eerste compacte kaart.
+  - *De compacte weergave blijft* (D1), ook al herhaalt ze letterlijk de inleidingen.
+  - *De originele diplomascans blijven in de repo* op GitHub (Victors keuze), ook al
+    is die publiek.
+  - *Geen zin over wat elke opleiding aan de volgende meegaf* (C7, Victor: skip).

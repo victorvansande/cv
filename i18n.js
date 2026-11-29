@@ -312,6 +312,9 @@ window.I18N = {
     tldr_lang_lbl: `Languages`,
     tldr_lang_val: `NL (native) · EN (C2) · FR (A2)`,
     tldr_lang_sub: `Enough to work in an English-speaking or international environment`,
+    /* vertaald citaat (zie ref_janssens_q1): de eerste twee zinnen */
+    ess_citaat: `Victor is someone who gets things done. He integrates and learns new material very quickly.`,
+    ess_citaat_wie: `· team leader at Gekkoo, my current employer`,
 
     /* contact */
     contact_final_h2: `Feel free to send me a <span class="grad-text em-serif">message</span>`,

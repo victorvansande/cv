@@ -88,6 +88,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Grainient zet elke `.doc-btn` op `position: relative`, dus de absolute plaats
   van het kruisje heeft `.refbox-in >` nodig voor het gewicht. Bij het openen
   krijgt de titel de focus (`autofocus`), niet het kruisje.
+  Eén citaat staat ook zichtbaar onder "In één oogopslag" (`.ess-citaat`, sinds
+  nov 2026, review B5): de eerste twee zinnen van Sara Janssens, met eigen
+  vertaalsleutels (`ess_citaat`, `ess_citaat_wie`). Wie haar citaat aanpast, past
+  dit mee aan. `stapel.js` kopieert het naar de achterkant van de eerste kaart.
   De archiefversie `v1/index.html` bevat nog een oude, uitgecommentarieerde
   sectie met vier referenties; v1 staat sinds nov 2026 niet meer op de site.
 - Nooit e-mails of berichten versturen zonder uitdrukkelijke toestemming.
@@ -587,9 +591,7 @@ om hem hier later aan te herinneren (de nummers verwijzen naar die review):
   De portfoliogalerij wordt daarbij een raster met duidelijke titels, met
   visueel werk apart van papers en presentaties (D7, Victor akkoord).
 - **B3** Cijfers bij de rol van fondsenwerver (dossiers, benaderde bedrijven).
-- **B5** Eén kort citaat zichtbaar onder "In één oogopslag".
 - **C3** Bewijs voor Engels C2: Victor voegt een certificaat toe.
-- **C7** Eén zin over wat hij van de ene opleiding naar de volgende meenam.
 - **C11** Het officiële diploma van UAntwerpen inscannen en toevoegen (nu een
   voorlopig getuigschrift); bij het toevoegen ook geboortedatum, -plaats en
   handtekening afschermen zoals bij de andere scans.
