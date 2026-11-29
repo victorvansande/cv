@@ -412,3 +412,8 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 Kom je tot een nieuwe beslissing, of wordt een voorstel afgewezen, schrijf het
 hier bij in het juiste hoofdstuk: wat, waarom, en wat niet werkte. Zo wordt het
 later niet opnieuw voorgesteld.
+- **Glas op elk venster dat openklapt** (Victors vraag, nov 2026): de referentievensters,
+  het voorproefvenster en het mailmenu kregen hetzelfde glas als de menubalk, met als
+  tint de grondkleur van de sectie waar ze bij horen. Het voorproefvenster had eerst
+  de algemene kleuren van de site; het draagt nu het palet van Portfolio. De lichtbak
+  voor foto's blijft bewust donker: een foto bekijk je op een rustige, donkere grond.

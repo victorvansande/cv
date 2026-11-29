@@ -425,6 +425,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   wat erin zit. Zo zijn ook het uitklapmenu op gsm (`.nav-links.open`) en het
   instellingenpaneel (`.settings-pop`) glas over de site (Victors vraag, nov
   2026), met een iets dichtere tint voor de leesbaarheid.
+- **Glas voor alles wat openklapt** (nov 2026, Victors vraag): naast het
+  uitklapmenu en de instellingen zijn ook de referentievensters (`.refbox`), het
+  voorproefvenster (`.docbox-paneel`, draagt `g-schelde` van Portfolio) en het
+  mailmenu (`.mailkeuze`) glas: 74 % (licht 76 %) van de grondkleur van hun eigen
+  sectie met blur en saturate, css onder "Glas voor alles wat openklapt". De laag
+  erachter dimt daarom minder (`::backdrop` .32, `.docbox` .4). De lichtbak voor
+  foto's blijft donker: dat is geen menu.
 - **Raakvlakken**: kleine knoppen (menubalk, galerij, diploma's) krijgen een
   onzichtbare `::after` rond zich, zodat ze 44 px hoog zijn zonder er anders uit
   te zien (css onderaan "Toegankelijkheid zonder zichtbaar verschil"). `404.html`
