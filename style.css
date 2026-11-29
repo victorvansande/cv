@@ -509,6 +509,23 @@ ul { padding: 0; list-style: none; }
 .kort-knop:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px; border-radius: var(--r-xs); }
 @media (prefers-reduced-motion: reduce) { .kort-pijl { transition: none; } }
 :root[data-motion="reduce"] .kort-pijl { transition: none; }
+/* Links naar een andere website in de tekst (gekkoo.be, ksaherentals.be): dezelfde
+   hover als "Weinig tijd? Lees de compacte versie" (Victors vraag, nov 2026). In
+   rust een halfdoorzichtige onderlijn, bij hover helderder met de onderlijn in het
+   accent, en het pijltje schuift 2 px mee in zijn eigen richting (schuin omhoog). */
+a.web-link {
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 4px; text-decoration-thickness: 1px;
+  transition: text-decoration-color .3s cubic-bezier(.2, 0, 0, 1), color .3s cubic-bezier(.2, 0, 0, 1);
+}
+.web-pijl { display: inline-block; transition: transform .3s cubic-bezier(.2, 0, 0, 1); }
+@media (hover: hover) {
+  a.web-link:hover { color: var(--g-ink); text-decoration-color: var(--g-acc); transition-duration: .14s; }
+  a.web-link:hover .web-pijl { transform: translate(2px, -2px); transition-duration: .14s; }
+}
+a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px; border-radius: var(--r-xs); }
+@media (prefers-reduced-motion: reduce) { .web-pijl { transition: none; } }
+:root[data-motion="reduce"] .web-pijl { transition: none; }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .btn {

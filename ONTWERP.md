@@ -560,3 +560,6 @@ later niet opnieuw voorgesteld.
     vervallen ook D3 (de grote foto's blijven zoals ze zijn) en E3 (geen effecten
     schrappen; enkel de vlek bij de cursor is weg). Nieuwe effecten blijven mega
     subtiel en beloven een actie (zie hoofdstuk 1).
+  - *Links naar websites krijgen de hover van "Weinig tijd?"* (Victors vraag, nov
+    2026): onderlijn naar het accent, tekst helderder en het pijltje ↗ schuift 2 px
+    mee in zijn eigen richting. Vervangt het voorstel "Pijltjes bij links".

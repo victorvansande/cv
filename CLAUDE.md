@@ -496,6 +496,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   de behaalde met klasse `aan`): de behaalde vullen zich van een diepe naar een
   heldere tint van het accent, de rest staat er enkel als omtrek (variant B4,
   Victors keuze uit een reeks voorstellen; de dunne lat vond hij saai).
+- **Links naar een andere website** in de tekst (gekkoo.be, ksaherentals.be;
+  sinds nov 2026, Victors vraag) krijgen `class="web-link"` en het pijltje een eigen
+  `<span class="web-pijl" aria-hidden="true">↗</span>`, in `index.html` én in
+  `i18n.js`: dezelfde hover als "Weinig tijd? Lees de compacte versie" (onderlijn
+  naar het accent, tekst helderder, pijltje schuift 2 px schuin mee).
 - **Trefwoorden** (`.tags span`) staan zonder hekje. Bij hover enkel een
   toestand zonder overgang (tekst naar inkt, rand naar 55 % accent): het zijn
   labels, geen knoppen, dus geen beweging die een klik belooft. Beide galerijen vervagen
