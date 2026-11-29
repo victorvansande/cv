@@ -401,7 +401,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   berekening; op een touchscherm zonder de 16 px speling (`pointer: coarse`).
 - **Overgang tussen secties**: `vloei()` in `main.js` geeft elke sectie de
   achtergrondkleur van de sectie erboven mee (`--vorige`, klasse `.vloeit`),
-  zodat ze bovenaan zacht in elkaar overvloeien. Herberekend bij een wissel
+  zodat ze bovenaan zacht in elkaar overvloeien (sinds nov 2026 over min(38vh, 360px), eerst 240 px, met een s-curve via tussenstops in oklab, Victors vraag). Herberekend bij een wissel
   tussen licht en donker.
 - **Duur bij periodes**: elke periode staat in een `.row-when` met
   `data-periode="2019-09/2026-09"` (of `/nu`, of enkel een jaartal). `zetDuur()`
