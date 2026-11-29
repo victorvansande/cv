@@ -10,8 +10,8 @@ window.I18N = {
        main.js zelf oppikt bij het wisselen van taal */
     skip_link: `Skip to the content`,
     colofon: `Site designed by Victor Van Sande`,
-    doc_title: `Victor Van Sande · Communication Scientist`,
-    doc_desc: `Portfolio of Victor Van Sande, communication scientist with expertise in communication, media, (web)design, psychology, technology and leadership.`,
+    doc_title: `Victor Van Sande · Communication, content and projects`,
+    doc_desc: `Portfolio and CV of Victor Van Sande, master in communication studies. Looking for a role as a communications officer, content marketer or project coordinator.`,
     /* nav */
     nav_werk: `Portfolio`,
     nav_over: `About`,
@@ -25,7 +25,8 @@ window.I18N = {
 
     /* hero */
     hero_eyebrow: `Available part-time`,
-    hero_role: `Communication scientist.`,
+    hero_role: `Communication, content and projects.`,
+    hero_zoek: `I am looking for a role as a <b>communications officer</b>, <b>content marketer</b> or <b>project coordinator</b>.`,
     set_view: `View`,
     set_compact: `Compact view`,
     stack_more: `Read more`,

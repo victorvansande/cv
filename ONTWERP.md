@@ -197,7 +197,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 
 | Element | Gedrag | Waarom |
 |---|---|---|
-| Klikbare knoppen (`.btn`, `.doc-btn`, `.gal-btn`, `.stack-hoek a`, `.ref-citeer`) | Grainient bij hover: een korrelige "golf" uit tinten van het accent van het hoofdstuk schuift schuin door de knop (6 s per lus), met een zachte lichte vlek bij de cursor. De drie referentieknoppen dragen ze altijd en lopen ook in rust | Een knop mag tonen dat hij iets doet |
+| Klikbare knoppen (`.btn`, `.doc-btn`, `.gal-btn`, `.stack-hoek a`, `.ref-citeer`) | Grainient bij hover: een korrelige "golf" uit tinten van het accent van het hoofdstuk schuift schuin door de knop (6 s per lus). De drie referentieknoppen dragen ze altijd en lopen ook in rust | Een knop mag tonen dat hij iets doet |
 | Trefwoorden (`.tags span`) | "Stil": tekst naar inktkleur, rand naar 55 % accent, zonder overgang | Labels, geen knoppen; beweging zou een klik beloven |
 | Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
@@ -302,8 +302,8 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   oogde. Niet gekozen: "Zijde" (drie zwervende vlekken, het dichtst bij de
   shader van React Bits). In rust lopen enkel de drie referentieknoppen (die het
   verloop al altijd dragen); alle knoppen in rust laten lopen gaf te veel onrust
-  en nam hun signaal "ik reageer op jou" weg. De lichte vlek bij de cursor staat
-  op 32 %: op 75 % vond Victor ze te fel.
+  en nam hun signaal "ik reageer op jou" weg. De lichte vlek die de cursor volgde
+  (eerst 75 %, toen 32 %) is in nov 2026 helemaal weg: bijna onzichtbaar (review E3).
 - **Compacte weergave enkel voor één bezoek** (Victors vraag, nov 2026): de keuze
   staat in sessionStorage, niet meer in localStorage. Wie de compacte versie ooit
   koos, kwam anders bij elk volgend bezoek (ook via een gedeelde link) zonder vel
@@ -377,7 +377,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 ### Een knop toevoegen
 
 - Gebruik `.btn` (of `.btn-line`). Een ander soort knop die klikbaar is, komt in
-  de lijst van de Grainient (`style.css`) en in de cursorvlek (`main.js`).
+  de lijst van de Grainient (`style.css`).
 - Een knop met enkel een icoon krijgt een `aria-label` in beide talen (`I18N.enAria`).
 - Minstens 44 px raakvlak.
 
@@ -496,3 +496,13 @@ later niet opnieuw voorgesteld.
   - *De originele diplomascans blijven in de repo* op GitHub (Victors keuze), ook al
     is die publiek.
   - *Geen zin over wat elke opleiding aan de volgende meegaf* (C7, Victor: skip).
+  - *Doelrollen, voorlopig* (B1, Victor koos voorstel A "tijdelijk"): communicatie-
+    medewerker, contentmarketeer of projectcoördinator. In de hero als vette
+    openingszin "Communicatie, content en projecten." (die vervangt
+    "Communicatiewetenschapper.", een diploma en geen functie) en een eigen regel
+    eronder met de drie rollen in de inktkleur; ook in de paginatitel, de
+    beschrijving voor zoekmachines en gedeelde links, de linkafbeelding en de drie
+    PDF's. Niet gekozen (voorstel B): communicatieadviseur, campagnemedewerker
+    gedragsverandering en UX-researcher, omdat er voor UX nog geen bewijs op de
+    site staat. Wordt later herbekeken.
+  - *Geen lichte vlek meer bij de cursor op de knoppen* (E3, Victors vraag).

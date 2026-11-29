@@ -178,7 +178,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   één `::before` (de `::after` van `.doc-btn` en `.gal-btn` is hun raakvlak van
   44 px). Bij knoppen met een rand van 1 px bedekt het verloop de rand mee
   (`inset: -1px`), anders bleef in elke hoek een donker sikkeltje over. Wie een
-  nieuwe knop toevoegt, zet hem in die lijst (ook in main.js voor de cursorvlek). In het palet van de hero (`.g-eclipse`) loopt het verloop van
+  nieuwe knop toevoegt, zet hem in die lijst (de lichte vlek die de cursor volgde, is sinds nov 2026 weg). In het palet van de hero (`.g-eclipse`) loopt het verloop van
   karmijn (`--g-acc2`) naar goud, en de nummers van "In één oogopslag" en het
   kader en label van de Tech Text op de naam staan in
   karmijn (css onder "Hero: karmijn als tweede accent"). Niet de trefwoorden en niet de menubalk. Rechts van "Victor" staat een
@@ -250,7 +250,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   het verkleinen van het venster herstelde het zich, want dan werd opnieuw
   gemeten). `koppen()` slaat daarom de compacte weergave over en draait opnieuw
   bij elke wissel van `data-view`. Elke nieuwe meting volgt die regel. Ook de
-  hero lijnt zo uit: de bovenkant van de hoofdletters van "Communicatiewetenschapper."
+  hero lijnt zo uit: de bovenkant van de hoofdletters van de eerste regel van de inleiding ("Communicatie, content en projecten.")
   op die van "VICTOR" (`heroLijn`, gemeten met offsetTop, dat transformaties
   negeert, zodat het ook tijdens de intro klopt), en ook het slot van Contact: de eerste regel rechts op "STUUR" (`contactLijn`, enkel als ze naast elkaar staan, boven 1180 px). Naast een titel mag de tekst 70 tekens breed zijn. De grote foto's
   hebben hoeken van 12 px; op gsm onder 700 px lopen ze van rand tot rand,
@@ -582,10 +582,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 Bekend bij Victor, nog niet beslist. Uit de review van nov 2026 vroeg Victor
 om hem hier later aan te herinneren (de nummers verwijzen naar die review):
 
-- **B1** Doelrollen kiezen (twee of drie), voor de hero, de meta, de
-  linkafbeelding en de PDF's. Daarna ook de Engelse titel "Communication
-  scientist" (F9) en de beslissing over fotografie en effecten (G2, en daarmee
-  D3 en E3).
+- **B1** Doelrollen staan er voorlopig (Victor koos voorstel A "tijdelijk":
+  communicatiemedewerker, contentmarketeer, projectcoördinator; zie ONTWERP.md).
+  Later herbekijken, en daarmee ook de beslissing over fotografie en effecten
+  (G2, en daarmee D3 en E3). De vlek bij de cursor is al weg (E3).
 - **B2** Echt werk toevoegen als cases (doel, aanpak, resultaat met een cijfer):
   Victor levert documenten aan die hij voor zijn werk maakte (Gekkoo, KSA).
   De portfoliogalerij wordt daarbij een raster met duidelijke titels, met

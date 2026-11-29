@@ -480,6 +480,9 @@ ul { padding: 0; list-style: none; }
 :root[data-motion="reduce"] .hero-pil { transition: none; transform: none; }
 .hero-lead { font-size: 1.13rem; color: var(--g-soft); max-width: 46ch; }
 .hero-lead [data-i18n="hero_role"] { color: var(--g-ink); font-weight: 600; }
+/* de doelrollen (review B1): onder de inleiding, de rollen zelf in de inktkleur */
+.hero-zoek { margin-top: 14px; font-size: 1.02rem; color: var(--g-soft); max-width: 46ch; }
+.hero-zoek b { color: var(--g-ink); font-weight: 600; }
 .hero-meta { margin-top: 14px; font-size: .93rem; color: var(--g-dim); }
 /* "Weinig tijd? Lees de compacte versie": een stille tekstlink onder de
    knoppen, geen derde knop. Bij hover schuift het pijltje iets op en wordt de
@@ -1221,8 +1224,10 @@ ul { padding: 0; list-style: none; }
     grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 24px; align-items: start;
   }
-  .hero-side > .hero-lead { grid-column: 1 / span 6; grid-row: 1 / span 3; }
+  .hero-side > .hero-lead { grid-column: 1 / span 6; grid-row: 1 / span 4; }
   .hero-side > :not(.hero-lead) { grid-column: 7 / span 6; }
+  /* de doelrollen staan hier bovenaan rechts, op dezelfde hoogte als de inleiding */
+  .hero-side > .hero-zoek { margin-top: 2px; }
   .hero-side > .hero-meta { margin-top: 4px; }
   .hero-side > .btn-row { margin-top: 14px; }
   .contact > :last-child { grid-column: 1 / span 8; }
@@ -1646,8 +1651,9 @@ ul { padding: 0; list-style: none; }
    Bij hover vloeit er een korrelig verloop onder de tekst, gemaakt uit enkel
    het accent van de sectie: een diepere tint, het accent zelf en een lichtere
    tint, gemengd in oklab zodat de kleurtoon niet verschuift. Het verloop schuift
-   als een golf door de knop, met een lichte vlek waar de cursor is (--mx, --my
-   uit main.js). Eerder had de hero vaste schemerkleuren die niet bij de sectie
+   als een golf door de knop. Een lichte vlek die de cursor volgde, is weg
+   (Victors vraag, nov 2026, review E3: bijna onzichtbaar, wel een luisteraar op
+   elke muisbeweging). Eerder had de hero vaste schemerkleuren die niet bij de sectie
    hoorden, en was de korrel gekleurde ruis die de tint telkens scheef trok; de
    korrel is nu grijs (saturate 0) en ligt er in soft-light over, zodat hij
    enkel licht en donker toevoegt. De tekst wordt --g-bg, net als vroeger op het
@@ -1666,7 +1672,6 @@ ul { padding: 0; list-style: none; }
   --gr-licht: color-mix(in oklab, var(--g-acc) 70%, #fff);
   /* de drie tinten van de golf; de hero zet er karmijn en goud in */
   --w-a: var(--gr-diep); --w-b: var(--g-acc); --w-c: var(--gr-licht);
-  --hv: 0%; /* sterkte van de lichte vlek bij de cursor, enkel bij hover */
 }
 :root[data-mode="light"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer) {
   --gr-diep: color-mix(in oklab, var(--g-acc) 76%, #000);
@@ -1684,22 +1689,21 @@ ul { padding: 0; list-style: none; }
      veelvoud van (1060 px), anders liep er een naad door de knop. */
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.65'/%3E%3C/svg%3E"),
-    radial-gradient(circle at var(--mx, 30%) var(--my, 50%), color-mix(in oklab, var(--gr-licht) var(--hv), transparent) 0, transparent 48%),
     radial-gradient(70% 160% at 50% 120%, color-mix(in oklab, var(--w-a) 80%, #000) 0, transparent 70%),
     repeating-linear-gradient(115deg, var(--w-a) 0, var(--w-b) 60px, var(--w-c) 120px, var(--w-b) 180px, var(--w-a) 240px);
-  background-size: 160px 160px, 100% 100%, 100% 100%, 1060px 100%;
-  background-blend-mode: soft-light, normal, normal, normal;
+  background-size: 160px 160px, 100% 100%, 1060px 100%;
+  background-blend-mode: soft-light, normal, normal;
   animation: golf 6s linear infinite paused;
 }
 @media (hover: hover) {
-  :is(.btn, .doc-btn, .gal-btn:not(:disabled), .stack-hoek a, .ref-citeer):hover { color: var(--g-bg); border-color: var(--gr-diep); transition-duration: .14s; --hv: 32%; } /* zacht: op 75 % was de witte vlek te fel (Victor) */
+  :is(.btn, .doc-btn, .gal-btn:not(:disabled), .stack-hoek a, .ref-citeer):hover { color: var(--g-bg); border-color: var(--gr-diep); transition-duration: .14s; }
   :is(.btn, .doc-btn, .gal-btn:not(:disabled), .stack-hoek a, .ref-citeer):hover::before { opacity: 1; animation-play-state: running; transition-duration: .14s; }
 }
 /* De knoppen met een rand van 1 px: het verloop bedekt de rand mee. Binnen de
    rand droeg het de afronding van de buitenkant (6 px in plaats van 5 px), en
    in elke hoek bleef een donker sikkeltje over tussen rand en verloop. */
 :is(.btn, .doc-btn, .gal-btn, .ref-citeer)[class]::before { inset: -1px; } /* [class]: anders wint de basisregel, die door .stack-hoek a zwaarder weegt */
-@keyframes golf { to { background-position: 160px 80px, 0 0, 0 0, 265px 0; } }
+@keyframes golf { to { background-position: 160px 80px, 0 0, 265px 0; } }
 @media (prefers-reduced-motion: reduce) { :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer)::before { animation: none; } }
 :root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer)::before { animation: none; }
 /* De hoekknoppen op de compacte kaarten bewegen in één rustig tempo (Victor
@@ -1736,7 +1740,7 @@ ul { padding: 0; list-style: none; }
    0,77), zodat het goud de hoofdkleur blijft. Het hoort bij het palet van de
    hero, dus ook de eerste compacte kaart en de 404-pagina krijgen het. Op de
    knoppen loopt het verloop van karmijn (links) via een mengtint naar goud
-   (rechts), met de lichte vlek bij de cursor; de nummers van "In één oogopslag"
+   (rechts); de nummers van "In één oogopslag"
    staan in karmijn, net als het kader van de Tech Text op de naam. */
 .g-eclipse { --g-acc2: #d75363; }
 :root[data-mode="light"] .g-eclipse { --g-acc2: #a3203a; }

@@ -408,18 +408,8 @@
     new MutationObserver(zetKlaar).observe(wortel, { attributes: true, attributeFilter: ["class"] });
   }
 
-  /* ---- Grainient op elke knop ----
-     Het korrelige verloop volgt de cursor een beetje: de lichtste vlek staat
-     waar de muis is. De rest (de kleuren, de korrel, het drijven) zit in css.
-     Eén luisteraar voor de hele pagina, zodat ook knoppen die stapel.js
-     later maakt meedoen. */
-  document.addEventListener("pointermove", (e) => {
-    const b = e.target.closest && e.target.closest(".btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer");
-    if (!b) return;
-    const r = b.getBoundingClientRect();
-    b.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
-    b.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
-  }, { passive: true });
+  /* (De lichte vlek die op de knoppen de cursor volgde, is weg: Victors vraag,
+     nov 2026. Het korrelige verloop zelf zit volledig in css.) */
 
   /* ---- Foto's op een touchscherm: kleur in het midden ----
      Zonder muis is er geen hover, en bleven de grote foto's gedempt. Hier
