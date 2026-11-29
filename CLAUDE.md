@@ -505,6 +505,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - Controleer na een wijziging beide talen (in de instellingen, `.taal-keuze
   [data-lang]`) en beide
   versies (knop `.mode-toggle`), op 1280 en 375 pixels breed: geen horizontale overloop, geen fouten in de console.
+- **Witruimte nameten** (sinds nov 2026, regel in ONTWERP.md): met de server aan
+  `NODE_PATH=$(npm root -g) node tools/witruimte.js [drempel]` toont elke zichtbare
+  afstand vanaf de drempel (standaard 56 px), op 1280 en 390 px, met wat erboven
+  en eronder staat. Gemeten op tekst en beeld, niet op vakken met opvulling.
 - In een headless browser laden afbeeldingen met `loading="lazy"` pas als je
   erlangs scrolt; een volledige screenshot zonder scrollen toont dus lege
   vakken. Dat is geen bug.

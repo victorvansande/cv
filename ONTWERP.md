@@ -221,6 +221,25 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   bovenkant van de hoofdletters op dezelfde hoogte, en waar de tekst korter is,
   de laatste regel op de onderlijn van de titel (Victors vraag, nov 2026).
 
+- **Witruimte** (Victors vraag, nov 2026: afstand is goed, maar hier en daar net
+  te extreem). Gemeten op wat zichtbaar is (tekst en beeld), niet op de vakken:
+  - tussen twee hoofdstukken (einde inhoud tot de foto van het volgende) rond
+    100 px op de pc en 80 op gsm (eerst 105 tot 135);
+  - tussen blokken binnen een hoofdstuk rond 60 à 70 px (eerst tot 80);
+  - tussen de hero en "In één oogopslag" rond 85 px op de pc (eerst 123);
+  - tussen een label of kop en zijn inhoud 12 tot 24 px; rijen in een lijst houden
+    hun eigen opvulling.
+  Nameten met `tools/witruimte.js` (zie CLAUDE.md). Een nieuw blok volgt dit ritme;
+  kleiner dan dit niet, want Victor houdt niet van elementen die te dicht staan.
+- **Niet te selecteren** (Victors vraag, nov 2026, vaste regel): knoppen en andere
+  bediening (menubalk, instellingen, het vel, de galerijen, de lichtbak, het lint,
+  versiering zoals de begroetingen bij de talen) zijn niet als tekst te selecteren,
+  ook niet met een lange tik op gsm. Lopende tekst, titels, het mailadres en het
+  telefoonnummer blijven te selecteren. De lijst staat in `style.css` onder
+  `touch-action: manipulation`; een nieuwe knop komt erbij.
+- **Het instellingenpaneel zoomt niet mee** met de tekstgrootte (Victors vraag, nov
+  2026): zijn maten staan in px, zodat "-" en "+" bij snel klikken op hun plaats
+  blijven. Eerst schoof het plusje 8 à 9 px per stap op.
 - Hoeken volgen één schaal (`--r-xs` 4 tot `--r-xl` 16 px). Geen volledig ronde
   pillen, ook het portret niet.
 - Kleine knoppen hebben een onzichtbaar raakvlak van 44 px.

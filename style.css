@@ -346,12 +346,17 @@ ul { padding: 0; list-style: none; }
   display: none;
 }
 .settings-pop.open { display: block; }
+/* Het paneel groeit niet mee met de tekstgrootte (nov 2026, Victors vraag): alle
+   maten hierin staan in px, niet in rem. Anders schoven de knoppen "-" en "+"
+   bij elke stap een stukje op, en klikte je bij snel na elkaar inzoomen naast
+   het plusje. Ook de bediening van de browser zelf zoomt niet mee. */
+.settings-pop { font-size: 15px; }
 .settings-pop h4 {
-  font-size: .76rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
   color: var(--c-dim); margin: 0 0 10px;
 }
 .settings-pop h4:not(:first-child) { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgb(var(--c-edge) / .1); }
-.a11y-row, .zoom-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: .9rem; cursor: pointer; }
+.a11y-row, .zoom-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 14.5px; cursor: pointer; }
 .a11y-row input { position: absolute; opacity: 0; pointer-events: none; }
 .settings-pop .a11y-row + h4 { margin-top: 18px; }
 .a11y-row .sw { position: relative; width: 36px; height: 20px; border-radius: 10px; background: var(--c-track); flex: none; transition: background .2s; }
@@ -361,16 +366,16 @@ ul { padding: 0; list-style: none; }
 .a11y-row input:focus-visible + .sw { outline: 2px solid var(--c-acc); outline-offset: 2px; }
 /* taalkeuze in de instellingen: twee knoppen naast elkaar, de gekozen gevuld */
 .taal-keuze { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; margin-bottom: 4px; border: 1px solid rgb(var(--c-edge) / .18); border-radius: var(--r-s); }
-.taal-keuze button { min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-xs); background: none; color: var(--c-dim); font: inherit; font-size: .93rem; cursor: pointer; transition: background .2s, color .2s; }
+.taal-keuze button { min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-xs); background: none; color: var(--c-dim); font: inherit; font-size: 15px; cursor: pointer; transition: background .2s, color .2s; }
 .taal-keuze button[aria-pressed="true"] { background: rgb(var(--c-edge) / .12); color: var(--c-ink); font-weight: 600; }
 @media (hover: hover) { .taal-keuze button:hover { color: var(--c-ink); } }
 .taal-keuze button:focus-visible { outline: 2px solid var(--c-acc); outline-offset: 1px; }
 .zoom-ctl { display: flex; align-items: center; gap: 8px; }
 .zoom-btn { width: 30px; height: 30px; border: 1px solid rgb(var(--c-edge) / .22); background: transparent; cursor: pointer; border-radius: var(--r-s); }
 .zoom-btn:disabled { opacity: .35; cursor: default; }
-.zoom-val { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; font-size: .9rem; }
-.set-action { display: block; padding: 10px 12px; border: 1px solid rgb(var(--c-edge) / .18); border-radius: var(--r-s); text-decoration: none; font-size: .92rem; font-weight: 600; }
-.set-action-sub { display: block; font-weight: 400; font-size: .85rem; color: var(--c-dim); }
+.zoom-val { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; font-size: 14.5px; }
+.set-action { display: block; padding: 10px 12px; border: 1px solid rgb(var(--c-edge) / .18); border-radius: var(--r-s); text-decoration: none; font-size: 14.5px; font-weight: 600; }
+.set-action-sub { display: block; font-weight: 400; font-size: 13.5px; color: var(--c-dim); }
 
 /* knop voor de lichte versie: in de donkere versie staat er een zon, in de
    lichte een maan, dus het icoon toont waar je naartoe gaat */
@@ -439,10 +444,14 @@ ul { padding: 0; list-style: none; }
 }
 /* tussen twee secties: genoeg lucht om te ademen, maar geen lege vlakte
    (eerder 88 + 64 px tot de volgende foto) */
-.sec > .wrap, .sec > .grade > .wrap, section.grade > .wrap { padding-top: 48px; padding-bottom: 56px; }
+/* Witruimte (nov 2026, Victors vraag: hier en daar net te veel): tussen twee
+   hoofdstukken bleef zichtbaar 105 tot 135 px over (onderaan 56 + bovenaan 48 +
+   de opvulling van het laatste blok). Nu onderaan 32, zodat het zichtbaar rond
+   100 px op de pc en 80 op gsm ligt. Regel en meetscript: ONTWERP.md, "Witruimte". */
+.sec > .wrap, .sec > .grade > .wrap, section.grade > .wrap { padding-top: 48px; padding-bottom: 32px; }
 
 /* ---------- Hero ---------- */
-#home > .wrap { padding-top: 20px; padding-bottom: 72px; }
+#home > .wrap { padding-top: 20px; padding-bottom: 48px; } /* eerst 72: 123 px zichtbaar tot de foto van Portfolio */
 .hero {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px;
   align-items: end; padding-top: 24px;
@@ -512,7 +521,7 @@ ul { padding: 0; list-style: none; }
 /* de hover van elke knop is de Grainient, onderaan dit bestand */
 
 /* ---------- Essentie ---------- */
-.essentie { margin-top: 56px; padding-top: 12px; }
+.essentie { margin-top: 16px; padding-top: 12px; } /* eerst 56: 123 px zichtbaar tussen de hero en de feiten */
 .label {
   font-family: var(--font); font-size: .78rem; font-weight: 600; letter-spacing: .14em;
   text-transform: uppercase; color: var(--g-acc);
@@ -543,7 +552,7 @@ ul { padding: 0; list-style: none; }
 /* ---------- Sectiekop ---------- */
 .sec-head {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 16px;
-  padding-top: 40px; margin-bottom: 44px; align-items: start;
+  padding-top: 40px; margin-bottom: 36px; align-items: start;
 }
 /* De titel vult de linkerkolom; de ondertitel staat rechts, bovenaan
    uitgelijnd met de hoofdletters van de titel. */
@@ -575,7 +584,7 @@ ul { padding: 0; list-style: none; }
 .pillar p { margin-top: 8px; color: var(--g-soft); font-size: .94rem; }
 .prose p + p { margin-top: 14px; }
 .prose p { color: var(--g-soft); }
-.sub-block { margin-top: 48px; }
+.sub-block { margin-top: 36px; } /* eerst 48: zichtbaar 80 px tussen de blokken van een hoofdstuk */
 .sub-head { margin-bottom: 4px; }
 /* een kop binnen een sectie (Wat me drijft) in de letter van de sectietitel,
    kleiner, zodat je ziet dat hij eronder hoort */
@@ -687,7 +696,7 @@ ul { padding: 0; list-style: none; }
    Een rustige regel: links de uitleg, rechts een strookje van vier kleine
    beelden als voorproef en een pijltje. Open en dicht zonder animatie;
    enkel het pijltje draait, en het strookje verdwijnt zodra de galerij open is. */
-.fold { margin-top: 44px; border-top: 1px solid var(--g-line); }
+.fold { margin-top: 36px; border-top: 1px solid var(--g-line); }
 .fold-photos { margin-top: 0; }
 .fold > summary {
   display: flex; align-items: center; gap: 24px; padding: 16px 0;
@@ -1376,7 +1385,7 @@ ul { padding: 0; list-style: none; }
   .br-breed { display: none; }
   .cols-2, .cols-3 { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
-  .sec > .wrap, .sec > .grade > .wrap, section.grade > .wrap { padding-top: 32px; padding-bottom: 44px; }
+  .sec > .wrap, .sec > .grade > .wrap, section.grade > .wrap { padding-top: 32px; padding-bottom: 28px; }
   .frame img { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 560px) {
@@ -1802,6 +1811,19 @@ ul { padding: 0; list-style: none; }
 .gal-seg::after { top: 21px; }
 /* geen vertraging bij een tik (dubbeltik-zoom) op knoppen en links */
 a, button, summary, label { touch-action: manipulation; }
+/* Niet te selecteren (nov 2026, Victors vraag, vaste regel): knoppen en andere
+   bediening. Bij snel klikken werd het "+" van de tekstgrootte als tekst
+   geselecteerd, en op gsm opende een lange tik op een knop het selectiemenu; dat
+   voelt niet als een knop. Lopende tekst, titels, het mailadres en het
+   telefoonnummer blijven wel te selecteren. Wie een nieuwe knop of bedieningselement
+   toevoegt, zet het in deze lijst (ONTWERP.md, "Niet te selecteren"). */
+button, .btn, summary, label, [role="button"], [role="tab"],
+.nav, .settings-pop, .vel, .stack-hoek, .stack-ui, .doc-chip, .fold-peek, .fold-chev,
+.gallery, .gal-ui, .lightbox, .docbox-kop, .docbox-voet, .mailkeuze button, .mailkeuze a,
+.taal-groet, .taal-lat, .lint {
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+}
 /* vensters: scrollen binnenin loopt niet door naar de pagina erachter */
 .lightbox, .docbox { overscroll-behavior: contain; }
 /* afbeeldingen met width en height houden hun verhouding vrij (geen
