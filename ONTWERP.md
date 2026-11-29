@@ -436,11 +436,13 @@ later niet opnieuw voorgesteld.
   het glas op de vensters die je zelf opent) en "Horizon" (grote titel in het bos en
   de gegevens als glazen strook langs de onderrand; op gsm te krap). De foto blijft in
   licht donker, zoals de strook van de masterproef.
-- **Hero in de foto, "Sikkel rechts"** (Victors keuze, nov 2026): de zonsverduistering
-  rechts, links overlopend in het zwart, met de naam, de inleiding en de knoppen op dat
-  zwart. De sikkel blijft vrij van tekst en alle tekst staat op de donkerste grond. Niet
-  gekozen: "Avondval" zoals Contact (de sikkel liep op de pc te dicht langs de
-  inleiding) en "Enkel de naam" (enkel de naam in een foto over de volle breedte).
+- **Hero in de foto, zoals Contact ("Avondval")** (Victors keuze, nov 2026): de foto
+  over de volle breedte, de naam met de pil linksonder en de inleiding met de knoppen
+  rechts, in de grond die van onderen opstijgt. Zo openen en sluiten de site met
+  hetzelfde gebaar. Om de sikkel boven de tekst te houden is het beeld smaller dan het
+  kader en loopt het aan de zijkanten en onderaan over in het zwart. Eerst gebouwd en
+  afgewezen: "Sikkel rechts" (de foto rechts, de tekst links ernaast op het zwart);
+  Victor wou de tekst in de foto, niet ernaast. Ook niet gekozen: "Enkel de naam".
 - **Niet elke sectie in de foto** (nov 2026, op proef bekeken en afgewezen): Portfolio,
   Ervaring, Opleiding, Over mij en KSA met hun kop onderaan in de foto. Dezelfde opening
   vijf keer na elkaar viel niet meer op, elke foto werd zo'n 250 px hoger, en de lichte

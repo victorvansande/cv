@@ -425,9 +425,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   wat erin zit. Zo zijn ook het uitklapmenu op gsm (`.nav-links.open`) en het
   instellingenpaneel (`.settings-pop`) glas over de site (Victors vraag, nov
   2026), met een iets dichtere tint voor de leesbaarheid.
-- **Hero in de foto** (nov 2026, Victors keuze, voorstel B "Sikkel rechts" uit
-  drie): de zonsverduistering staat rechts en loopt links over in het zwart, waar
-  de naam met de pil, de inleiding en de knoppen staan. Opbouw: `.hb` is een raster
+- **Hero in de foto** (nov 2026, Victors keuze: zoals Contact, "Avondval"): de
+  foto over de volle breedte, de donkere grond stijgt van onderen op, en de naam met
+  de pil (links) en de inleiding met de knoppen (rechts) staan onderaan in de foto.
+  Het beeld is smaller dan het kader (64 %, zijkanten en onderkant vervagen met een
+  mask) en steekt bovenaan uit, zodat de sikkel boven de tekst blijft. Eerst stond de
+  tekst links naast de foto ("Sikkel rechts"); Victor wou het zoals Contact. Opbouw: `.hb` is een raster
   met `figure.frame-hero` op `display: contents` (bijschrift in rij 1, `.hb-beeld`
   met de foto in rij 2) en `.hero` in dezelfde cel als het beeld. De naam staat
   bewust niet in de figure: de intro laat de foto infaden (nu `.hb-beeld` en het
