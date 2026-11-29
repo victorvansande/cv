@@ -20,3 +20,6 @@ exclude:
   - assets/og-source.html
   - assets/og-gen.ps1
   - assets/icon-gen.ps1
+  # de onbewerkte diplomascans (met geboortedatum, -plaats en handtekeningen):
+  # op de site staan enkel de afgeschermde versies (review A2, nov 2026)
+  - assets/originelen

@@ -21,7 +21,7 @@ Live: <https://victorvansande.be/> (eigen domein via `CNAME`; het oude adres vic
 | `cv-print.html` | Print-geoptimaliseerde bron voor de downloadbare CV-PDF |
 | `fonts/` | De lettertypes, zelf gehost (`fonts.css` met de `@font-face`-regels, woff2 uit Fontsource, licentie SIL OFL 1.1 in de map) |
 | `_config.yml` | Houdt interne bestanden van de site (werkafspraken, hulpscripts, bronnen van de PDF's, `v1/`); GitHub Pages bouwt met Jekyll |
-| `assets/` | Profielfoto, diplomascans, CV-PDF, masterproef-PDF, og-image + bron/script, favicon en app-iconen (`assets/icons`, script `icon-gen.ps1`) |
+| `assets/` | Profielfoto, diplomascans (afgeschermd als PNG; de originelen in `assets/originelen/`, niet op de site), CV-PDF, masterproef-PDF, og-image + bron/script, favicon en app-iconen (`assets/icons`, script `icon-gen.ps1`) |
 | `ONTWERP.md` | Regelboek van het ontwerp: keuzes en hun reden, kleuren per hoofdstuk, wat afgewezen is, stappenlijsten per soort wijziging |
 | `CLAUDE.md`, `SCHRIJFSTIJL.md` | Werkafspraken en technische valkuilen, en de schrijfstijl |
 | `manifest.webmanifest` | Naam en iconen voor wie de site aan het startscherm toevoegt |

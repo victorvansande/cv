@@ -384,11 +384,11 @@ window.I18N.enAlt = {
   "geperforeerde-brug.jpg": "Covered bridge with perforated walls, through which patches of light fall on the floor",
   "heuvels-schemering.jpg": "Hilly landscape with pine forest and meadows at dusk",
   "maansikkel-sparren.jpg": "Thin crescent moon and a bright dot in the evening sky above a row of pines",
-  "diploma-ehbo-basis.jpg": "First Aid basic course certificate, Red Cross Flanders",
-  "diploma-ehbo-helper.jpg": "Helper follow-up course certificate, Red Cross Flanders",
-  "diploma-thomasmore-psychologie.jpg": "Diploma Bachelor in Applied Psychology, Thomas More University of Applied Sciences",
-  "diploma-kdg-bachelor.jpg": "Diploma Bachelor of Education (secondary education), Karel de Grote University of Applied Sciences",
-  "diploma-uantwerpen-master.jpg": "Certificate Master in Communication Studies, University of Antwerp"
+  "diploma-ehbo-basis.png": "First Aid basic course certificate, Red Cross Flanders",
+  "diploma-ehbo-helper.png": "Helper follow-up course certificate, Red Cross Flanders",
+  "diploma-thomasmore-psychologie.png": "Diploma Bachelor in Applied Psychology, Thomas More University of Applied Sciences",
+  "diploma-kdg-bachelor.png": "Diploma Bachelor of Education (secondary education), Karel de Grote University of Applied Sciences",
+  "diploma-uantwerpen-master.png": "Certificate Master in Communication Studies, University of Antwerp"
 };
 window.I18N.enAria = {
   "Hoofdmenu": "Main menu",

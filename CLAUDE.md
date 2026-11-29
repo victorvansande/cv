@@ -407,6 +407,14 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `fonts/` zetten en een `@font-face` in `fonts.css` toevoegen (de unicode-range
   staat in de css van het pakket per gewicht). IBM Plex Mono staat er enkel nog
   in 400 (het label van de Tech Text op de naam).
+- **Diplomascans** (sinds nov 2026, review A2): de site toont afgeschermde versies
+  als PNG (`assets/diploma-*.png`): geboortedatum, geboorteplaats en handtekeningen
+  zijn vervaagd, verder is geen pixel veranderd. PNG omdat Victor nooit
+  kwaliteitsverlies wil (geen nieuwe jpg-compressie). De onbewerkte originelen staan
+  ongewijzigd in `assets/originelen/`, uitgesloten van de site in `_config.yml`
+  (de repo is wel publiek). Een nieuwe scan (zoals het officiële diploma van
+  UAntwerpen, C11): origineel in `assets/originelen/`, de afgeschermde PNG in
+  `assets/`, en de Engelse beschrijving in `I18N.enAlt` op de naam van de PNG.
 - **Regeleinden**: in de repo staat alles op LF. Op Victors Windows-machine
   staat `main.js` in de werkmap op CRLF, in de cloud is alles LF. Bij
   vervangingen met scripts rekening mee houden, en nooit bestanden in hun geheel

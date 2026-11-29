@@ -166,7 +166,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 
 | Hoofdstuk | Palet | Foto | Accent donker | Accent licht | PDF |
 |---|---|---|---|---|---|
-| Hero | `g-eclipse` | zonsverduistering | `#e0a870` goud, tweede accent `#d75363` karmijn | `#9b6026`, karmijn `#a3203a` | `#9a6430` |
+| Hero | `g-eclipse` | zonsverduistering | `#e0a870` goud, tweede accent `#d75363` karmijn | `#975d22` (eerst `#9b6026`), karmijn `#a3203a` | `#9a6430` |
 | Portfolio | `g-schelde` | antwerpen-skyline-schelde | `#a7bccd` staalblauw | `#3a546a` | `#3f5568` |
 | Ervaring (Gekkoo) | `g-theater` | theaterzaal-rood-licht | `#f56167` rood | `#ab2833` | `#a8323a` |
 | Opleiding | `g-centraal` | antwerpen-centraal-vensters | `#7fb8b8` petrol | `#2c6a6c` | `#2c6a6c` |
@@ -472,3 +472,16 @@ later niet opnieuw voorgesteld.
     de PDF's en "Antwerpen, België" bij Contact en in de voettekst zijn gelijkgetrokken.
   - *"doorgaans" één keer* (F1): het blijft een aangeraden nuancewoord in
     SCHRIJFSTIJL.md, maar vier keer op één pagina werd een tic.
+  - *Diplomascans afgeschermd met vervaging* (A2, Victors keuze tegenover een zwarte
+    balk): geboortedatum, geboorteplaats en handtekeningen op alle vijf de scans. De
+    vervaging is sterk genoeg dat er niets meer te lezen valt, en bedekt enkel die
+    regels (de tekst ernaast blijft scherp). Victor wil nooit kwaliteitsverlies: de
+    afgeschermde versies staan als PNG (geen nieuwe jpg-compressie, buiten de zones
+    is geen enkele pixel veranderd), en de onbewerkte originelen staan ongewijzigd in
+    `assets/originelen/` (niet op de site, wel in de publieke repo).
+  - *Contrast in licht* (D9): zie de uitleg boven de lichte paletten in `style.css`.
+    De gedempte tint per hoofdstuk en het goud van de hero in licht zijn net donker
+    genoeg voor 4,6 op 1. Eerst getoond als vergelijking nu/voorstel, Victors akkoord.
+  - *Geen lichtere fotoformaten* (E4): AVIF zou de foto's voor de pc 41 % lichter
+    maken, maar is verlieslatend, en Victor wil nooit kwaliteitsverlies. De pc krijgt
+    de originele jpg's; de gsm houdt zijn webp van 1080 px.
