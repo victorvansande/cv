@@ -24,7 +24,7 @@ window.I18N = {
        toelichting bij deze wijziging - het origineel staat in index.html. */
 
     /* hero */
-    hero_eyebrow: `Available part-time`,
+    hero_eyebrow: `Available full-time from January 2027`,
     hero_role: `I write, design and organise.`,
     hero_zoek: `I am looking for a role as a <b>communications or PR officer</b>, <b>content creator</b> or <b>event coordinator</b>, preferably in culture, media or at an agency.`,
     set_view: `View`,
@@ -319,7 +319,7 @@ window.I18N = {
 
     /* contact */
     contact_final_h2: `Feel free to send me a <span class="grad-text em-serif">message</span>`,
-    contact_final_lead: `I am open to questions, projects and an informal first meeting. I am available part-time, employed or freelance, in the Herentals–Antwerp area. I usually reply quickly.`,
+    contact_final_lead: `I am open to questions, projects and an informal first meeting. From January 2027 I am available full-time, employed or freelance, in the Herentals–Antwerp area. I usually reply quickly.`,
     contact_btn_mail: `Send me an email`,
     cm_email: `Email`,
     cm_phone: `Phone`,
