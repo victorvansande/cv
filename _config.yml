@@ -1,0 +1,22 @@
+# Instellingen voor GitHub Pages (dat bouwt de site met Jekyll, want er is geen
+# .nojekyll). Enkel om interne bestanden van de site te houden (review E1 en B7,
+# nov 2026, Victors keuze): werkafspraken, hulpscripts, de bronnen van de PDF's
+# en de linkafbeelding, en de archiefversie v1. Ze blijven wel in de repo staan,
+# en die is publiek: dit haalt ze enkel van victorvansande.be.
+# Wie een bestand toevoegt dat niet op de site hoort, zet het hier bij. Bestanden
+# en mappen die met een punt beginnen (.claude, .gitignore) laat Jekyll al weg.
+exclude:
+  - CLAUDE.md
+  - ONTWERP.md
+  - SCHRIJFSTIJL.md
+  - README.md
+  - serve.ps1
+  - skills-lock.json
+  - tools
+  - v1
+  - cv-print.html
+  - cv-print-en.html
+  - cv-print-ats.html
+  - assets/og-source.html
+  - assets/og-gen.ps1
+  - assets/icon-gen.ps1

@@ -515,7 +515,7 @@ ul { padding: 0; list-style: none; }
 .org + .sub-block > .label + .rows { margin-top: 0; }
 .label-gap { margin-top: 44px; }
 /* In één oogopslag: elk item onder een dun lijntje, met een klein nummer in
-   het accent (via css, zodat de tekst zelf en het bonnetje ongemoeid blijven) */
+   het accent (via css, zodat de tekst zelf ongemoeid blijft) */
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin-top: 18px; counter-reset: feit; }
 .facts > div { counter-increment: feit; padding: 18px 0 20px; border-top: 1px solid var(--g-line); }
 .facts dt { display: flex; gap: 10px; align-items: baseline; font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--g-dim); }
@@ -1121,6 +1121,10 @@ ul { padding: 0; list-style: none; }
   .mp-kop-in { justify-content: flex-start; padding: 26px var(--gutter) 0; }
   .mp-dicht .mp-beeld { border-radius: 0; }
   .mp-beeld .mp-knop { left: var(--gutter); right: auto; bottom: 22px; }
+  /* de foto loopt hier van rand tot rand: de extra pixel opzij (tegen een naad)
+     stak dan buiten het scherm, en opengeklapt kon je 1 px zijwaarts schuiven
+     (review D5, nov 2026) */
+  .mp-kop { inset: -1px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mp-vouw, .mp-vouw .thesis, .mp-kop, .mp-kop-in > *, .mp-knop svg, .mp-k-tekst > span { transition: none !important; }
@@ -1130,17 +1134,21 @@ ul { padding: 0; list-style: none; }
 .findings { margin-top: 22px; border-top: 1px solid var(--g-line); }
 .findings li { padding: 12px 0 12px 22px; border-bottom: 1px solid var(--g-line); position: relative; color: var(--g-soft); }
 /* Elke bevinding krijgt een eigen lijnpictogram in het accent: een vergrootglas
-   (significante voorspellers), twee aparte cirkels (aparte dimensies) en een
-   schild (factchecking en mediawijsheid). Het pictogram is een masker, zodat
-   het de accentkleur van de sectie volgt, ook in de lichte versie. */
+   (de sterkste voorspeller), een stijgende lijn (meer wantrouwen, meer
+   complotdenken), twee aparte cirkels (aparte dimensies) en een schild
+   (factchecking en mediawijsheid). Het pictogram is een masker, zodat het de
+   accentkleur van de sectie volgt, ook in de lichte versie. Gekoppeld aan de
+   vertaalsleutel en niet aan de volgorde: sinds er een vierde bevinding bij kwam
+   (nov 2026), schoven de pictogrammen anders op. */
 .findings li { padding-left: 32px; }
 .findings li::before {
   content: ""; position: absolute; left: 0; top: 15px; width: 18px; height: 18px; background: var(--g-acc);
   -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat;
 }
-.findings li:nth-child(1) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.8-4.8'/%3E%3Cpath d='M8 11.5l2 1.5 3-4'/%3E%3C/svg%3E"); }
-.findings li:nth-child(2) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='12' r='5'/%3E%3Ccircle cx='16' cy='12' r='5'/%3E%3C/svg%3E"); }
-.findings li:nth-child(3) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 5-3.2 8.3-7 10-3.8-1.7-7-5-7-10V6z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E"); }
+.findings li[data-i18n="find1"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.8-4.8'/%3E%3Cpath d='M8 11.5l2 1.5 3-4'/%3E%3C/svg%3E"); }
+.findings li[data-i18n="find1b"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8'/%3E%3Cpath d='M15 7h6v6'/%3E%3C/svg%3E"); }
+.findings li[data-i18n="find2"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='12' r='5'/%3E%3Ccircle cx='16' cy='12' r='5'/%3E%3C/svg%3E"); }
+.findings li[data-i18n="find3"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 5-3.2 8.3-7 10-3.8-1.7-7-5-7-10V6z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E"); }
 .numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 24px; }
 .numbers dt { font-family: var(--font-head); font-weight: 700; font-size: 3rem; line-height: 1; color: var(--g-ink); }
 /* tellers: de onzichtbare kopie houdt de breedte vast, de zichtbare telt op
@@ -1263,35 +1271,7 @@ ul { padding: 0; list-style: none; }
 @media (hover: hover) { .contact-list > div:hover a::after { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .contact-list a::after { transition: none; } }
 
-/* ---------- Snapshot op een bonnetje ----------
-   Het papier rolt uit de printer over de site erboven: het vak neemt geen
-   plaats in, zodat er niets verschuift (bonnetje.js schuift het papier op). */
-.snap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px; margin-top: 44px; padding-top: 16px; align-items: end; }
-.snap-txt { grid-column: 1 / span 6; }
-.snap-area { grid-column: 8 / span 5; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 20; }
-.snap-hint { margin-top: 12px; font-size: .87rem; color: var(--g-dim); }
-/* Het vak snijdt enkel onderaan af, bij de gleuf: zo blijft het papier dat
-   nog in de printer zit onzichtbaar, terwijl de schaduw opzij vrij uitloopt. */
-/* enkel onderaan afsnijden (bij de gleuf); opzij nooit, anders verdwijnt een
-   stuk papier als je het bonnetje rond de hoek trekt */
-.snap-feed { position: relative; width: 280px; height: 0; clip-path: inset(-4000px -4000px 0 -4000px); }
-.snap-paper { position: absolute; left: 0; right: 0; bottom: 0; transform: translateY(100%); }
-/* pan-y: wie op een gsm over het bonnetje veegt, scrolt gewoon verder; opzij
-   trekken scheurt het af. Met none bleef je vastzitten op het papier dat over
-   de contactgegevens hangt. */
-.snap-sheet { touch-action: pan-y; cursor: grab; transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .35s; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .35)); }
-.snap-sheet:active { cursor: grabbing; }
-.snap-sheet.gescheurd { transform: translateY(-120%) rotate(-5deg) !important; opacity: 0; transition: transform .6s cubic-bezier(.5, 0, .7, .4), opacity .6s; }
-.snap-cv { display: block; }
-.snap-printer {
-  position: relative; width: 318px; height: 46px; margin-top: -2px;
-  background: linear-gradient(#2a2a30, #1b1b20); border-radius: 10px 10px 14px 14px;
-  box-shadow: 0 18px 30px -16px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .08);
-}
-.snap-slot { position: absolute; left: 14px; right: 14px; top: 8px; height: 5px; border-radius: 3px; background: #08080a; box-shadow: inset 0 1px 2px #000; }
-/* een bonnetje dat opzij wegzwiert, mag geen horizontale scrollbalk geven */
-/* ook verticaal: het deel van het papier dat tijdens het printen nog onder de
-   gleuf zit, maakt de pagina zo niet langer */
+/* het lint mag geen horizontale scrollbalk geven */
 #contact { overflow: hidden; overflow: clip; } /* hidden voor Safari ouder dan 16 */
 /* Lint onder Contact (lint.js): band in het accent, tekst in de grondkleur,
    over de volle breedte van de sectie. Eén link naar de mail. */
@@ -1303,23 +1283,6 @@ ul { padding: 0; list-style: none; }
 .lint-band { stroke: var(--g-acc); transition: stroke .3s ease; }
 .lint-tekst { fill: var(--g-bg); font-family: var(--font-head); font-weight: 800; }
 .lint-sep { fill: var(--g-bg); }
-/* de naam van de printer, gegraveerd in de kast: iets donkerder dan de kast,
-   met een lichte rand eronder en een donkere erboven, zoals een uitgefreesde letter */
-.snap-merk {
-  position: absolute; left: 18px; bottom: 9px;
-  font-family: "IBM Plex Mono", monospace; font-size: .54rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase;
-  color: #121216; text-shadow: 0 1px 0 rgba(255, 255, 255, .09), 0 -1px 0 rgba(0, 0, 0, .55);
-  user-select: none;
-}
-.snap-led { position: absolute; right: 18px; bottom: 12px; width: 6px; height: 6px; border-radius: 50%; background: #3b3b41; transition: background .2s, box-shadow .2s; }
-.snap-led.aan { background: #7be495; box-shadow: 0 0 8px #7be495; }
-@media (max-width: 900px) {
-  .snap-txt, .snap-area { grid-column: 1 / -1; }
-  /* op een smal scherm staat de printer boven de tekst, zodat het bonnetje
-     de knoppen niet bedekt */
-  .snap-area { order: -1; margin-top: 8px; }
-}
-
 .footer .footer-inner { display: flex; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 32px; border-top: 1px solid var(--g-line); font-size: .87rem; color: var(--g-dim); }
 .footer-meta span + span::before, .footer-links > * + *::before { content: "·"; margin: 0 8px; }
 .footer-links a { text-decoration: none; }
@@ -1853,313 +1816,6 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
   .list-2 > li:nth-last-child(2):nth-child(odd),
   .contact-list > div:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
 }
-
-/* Schuifknop om te printen (eigen bouw naar de Slide to Confirm van Kokonut UI).
-   Eén element in drie standen (data-staat):
-   rust   : een spoor met een greep; je sleept hem naar rechts, het spoor vult
-            zich achter hem en het label vervaagt;
-   print  : de greep staat rechts en tikt mee met de printer, een balk vult
-            het spoor gelijk op met het papier dat naar buiten komt;
-   bewaar : het spoor krimpt tot een gewone knop in de inktkleur met een
-            downloadpictogram. Na het afscheuren groeit het terug tot de schuif.
-   Alles loopt via transform, opacity en één breedte-overgang. */
-.schuif { --g: 44px; --x: 0px; --v: 0; position: relative; display: inline-flex; align-items: center; width: var(--w, 264px); max-width: 100%; height: 48px; padding: 2px;
-  border: 1px solid color-mix(in srgb, var(--g-ink) 30%, transparent); border-radius: var(--r-s); overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y;
-  transition: width .5s cubic-bezier(.3, 1.15, .5, 1), background-color .35s, border-color .35s; }
-.schuif > * { transition: opacity .3s, transform .45s cubic-bezier(.3, 1.3, .5, 1); }
-.schuif-vul { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform-origin: 0 50%; border-radius: inherit;
-  background: color-mix(in srgb, var(--g-acc) 22%, transparent); transform: translateX(calc(var(--x) + var(--g) + 3px - 100%)); }
-.schuif-voort { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform-origin: 0 50%; opacity: 0;
-  background: color-mix(in srgb, var(--g-acc) 30%, transparent); transform: scaleX(var(--v)); transition: opacity .3s; }
-.schuif-txt, .schuif-status { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: .92rem; white-space: nowrap; pointer-events: none; }
-.schuif-txt { background: linear-gradient(100deg, var(--g-ink) 40%, var(--g-acc) 50%, var(--g-ink) 60%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  animation: schuif-glans 2.8s linear infinite; }
-.schuif-status { color: var(--g-ink); }
-.schuif-txt { left: calc(var(--g) + 12px); right: 12px; opacity: calc(1 - var(--p, 0) * 1.6); transition: opacity .3s; }
-.schuif-status { left: 12px; right: calc(var(--g) + 12px); opacity: 0; transform: translateY(6px); }
-@keyframes schuif-glans { from { background-position: 100% 0; } to { background-position: -150% 0; } }
-.schuif-greep { position: relative; z-index: 1; display: grid; place-items: center; width: var(--g); height: var(--g); padding: 0; border: 0; border-radius: calc(var(--r-s) - 2px);
-  background: var(--g-ink); color: var(--g-bg); cursor: grab; touch-action: none; transform: translateX(var(--x)); will-change: transform; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1), background-color .2s, opacity .25s; }
-.schuif-greep:active { cursor: grabbing; }
-.schuif-greep .ic-pijl { display: none; }
-@media (hover: hover) { .schuif[data-staat="rust"] .schuif-greep:hover { background: var(--g-acc); } .schuif[data-staat="rust"] .schuif-greep:hover .ic-print { display: none; } .schuif[data-staat="rust"] .schuif-greep:hover .ic-pijl { display: block; } }
-.schuif.sleept > *, .schuif.sleept .schuif-greep { transition: none; }
-.schuif-bewaar { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: none; color: var(--g-bg); font: inherit; font-weight: 600; font-size: .92rem;
-  cursor: pointer; opacity: 0; pointer-events: none; transform: scale(.96); }
-.schuif-bewaar-in { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
-.schuif-bewaar-txt { transition: opacity .16s; }
-.schuif-bewaar-txt.weg { opacity: 0; }
-/* printen */
-.schuif[data-staat="print"] .schuif-greep { background: var(--g-acc); cursor: default; }
-.schuif[data-staat="print"]:not(.klaar) .schuif-greep svg { animation: schuif-tik .5s ease-in-out infinite; }
-@keyframes schuif-tik { 50% { transform: translateY(1.5px); } }
-.schuif[data-staat="print"] .schuif-vul, .schuif[data-staat="print"] .schuif-txt { opacity: 0; }
-.schuif[data-staat="print"] .schuif-voort { opacity: 1; }
-.schuif[data-staat="print"] .schuif-status { opacity: 1; transform: none; transition-delay: .12s; }
-/* bewaren */
-.schuif[data-staat="bewaar"] { background-color: var(--g-ink); border-color: var(--g-ink); }
-.schuif[data-staat="bewaar"] .schuif-vul, .schuif[data-staat="bewaar"] .schuif-txt, .schuif[data-staat="bewaar"] .schuif-status { opacity: 0; }
-.schuif[data-staat="bewaar"] .schuif-greep { opacity: 0; transform: translateX(var(--x)) scale(.6); pointer-events: none; }
-.schuif[data-staat="bewaar"] .schuif-bewaar { opacity: 1; transform: none; pointer-events: auto; transition-delay: .15s; }
-@media (hover: hover) { .schuif[data-staat="bewaar"]:hover { background-color: var(--g-acc); border-color: var(--g-acc); } }
-.schuif-bewaar:focus-visible { outline: none; }
-.schuif:has(.schuif-bewaar:focus-visible) { outline: 2px solid var(--g-acc); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) {
-  .schuif, .schuif > *, .schuif-greep, .schuif-voort { transition: none !important; }
-  .schuif-txt, .schuif[data-staat="print"] .schuif-greep svg { animation: none; -webkit-text-fill-color: currentColor; background: none; }
-}
-:root[data-motion="reduce"] .schuif, :root[data-motion="reduce"] .schuif > *, :root[data-motion="reduce"] .schuif-greep, :root[data-motion="reduce"] .schuif-voort { transition: none !important; }
-:root[data-motion="reduce"] .schuif-txt, :root[data-motion="reduce"] .schuif[data-staat="print"] .schuif-greep svg { animation: none; -webkit-text-fill-color: currentColor; background: none; }
-
-/* Lattice Loader van React Bits (variant JS-CSS), tijdens het printen in de
-   schuif. De css is die van de bron, ongewijzigd; bonnetje.js bouwt de
-   markup na die de React-component zou maken (orbit, raster van 3, rond). */
-.lattice-loader {
-  --ll-n: 3;
-  --ll-cell: 6px;
-  --ll-gap: 2px;
-  --ll-font: 14px;
-  --ll-color: currentColor;
-  --ll-mark: #22c55e;
-  --ll-idle: 0.15;
-  --ll-glow: currentColor;
-  --ll-mark-glow: #22c55e;
-  --ll-peak: 1;
-  --ll-cycle: 864ms;
-  --ll-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ll-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--ll-font) * 0.625);
-  font-family: inherit;
-  font-size: var(--ll-font);
-  line-height: 1;
-}
-
-.lattice-loader__grid {
-  display: grid;
-  flex: none;
-}
-
-.lattice-loader__layer {
-  grid-area: 1 / 1;
-  display: grid;
-  grid-template-columns: repeat(var(--ll-n), var(--ll-cell));
-  gap: var(--ll-gap);
-}
-
-.lattice-loader__cell {
-  width: var(--ll-cell);
-  height: var(--ll-cell);
-  border-radius: max(1px, calc(var(--ll-cell) * 0.25));
-  background: var(--ll-color);
-  opacity: var(--ll-idle);
-}
-
-.lattice-loader[data-shape='round'] .lattice-loader__cell {
-  border-radius: 50%;
-}
-
-.lattice-loader[data-glow] .lattice-loader__run .lattice-loader__cell:not([data-hole]) {
-  box-shadow: 0 0 calc(var(--ll-cell) * 1.2) calc(var(--ll-cell) * 0.12) var(--ll-glow);
-}
-
-.lattice-loader[data-glow] .lattice-loader__mark .lattice-loader__cell[data-on] {
-  box-shadow: 0 0 calc(var(--ll-cell) * 1.2) calc(var(--ll-cell) * 0.12) var(--ll-mark-glow);
-}
-
-.lattice-loader__run {
-  transition: opacity 200ms ease;
-}
-
-.lattice-loader__run .lattice-loader__cell {
-  animation: lattice-on var(--ll-cycle) var(--ll-ease-in-out) infinite;
-}
-
-.lattice-loader__run .lattice-loader__cell[data-lit='45'] {
-  animation-name: lattice-on-45;
-}
-
-.lattice-loader__run .lattice-loader__cell[data-lit='35'] {
-  animation-name: lattice-on-35;
-}
-
-.lattice-loader__run .lattice-loader__cell[data-lit='25'] {
-  animation-name: lattice-on-25;
-}
-
-.lattice-loader__run .lattice-loader__cell[data-hole] {
-  animation: none;
-  opacity: calc(var(--ll-idle) * 0.47);
-}
-
-.lattice-loader__mark {
-  opacity: 0;
-  transform: scale(0.9);
-  transform-origin: center;
-  transition:
-    opacity 160ms var(--ll-ease-out),
-    transform 160ms var(--ll-ease-out);
-}
-
-.lattice-loader__mark .lattice-loader__cell {
-  transition:
-    opacity 200ms ease,
-    background-color 200ms ease;
-}
-
-.lattice-loader__mark .lattice-loader__cell[data-on] {
-  background: var(--ll-mark);
-  opacity: var(--ll-peak);
-}
-
-.lattice-loader:not([data-status='working']) .lattice-loader__run {
-  opacity: 0;
-}
-
-.lattice-loader:not([data-status='working']) .lattice-loader__run .lattice-loader__cell {
-  animation-play-state: paused;
-}
-
-.lattice-loader:not([data-status='working']) .lattice-loader__mark {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 200ms ease,
-    transform 200ms var(--ll-ease-out);
-}
-
-.lattice-loader__label {
-  position: relative;
-  display: inline-block;
-  font-weight: 500;
-}
-
-.lattice-loader__text {
-  position: absolute;
-  top: 0;
-  left: 0;
-  white-space: nowrap;
-  opacity: 0;
-  filter: blur(2px);
-  transition:
-    opacity 200ms ease,
-    filter 200ms ease;
-}
-
-.lattice-loader__text[data-active] {
-  position: static;
-  opacity: 1;
-  filter: blur(0);
-}
-
-.lattice-loader__timer {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: calc(var(--ll-font) * 0.875);
-  font-variant-numeric: tabular-nums;
-  opacity: 0.6;
-}
-
-.lattice-loader__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  border: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-@keyframes lattice-on {
-  0%,
-  100% {
-    opacity: var(--ll-idle);
-  }
-
-  18%,
-  42% {
-    opacity: var(--ll-peak);
-  }
-
-  62% {
-    opacity: var(--ll-idle);
-  }
-}
-
-@keyframes lattice-on-45 {
-  0%,
-  100% {
-    opacity: var(--ll-idle);
-  }
-
-  13%,
-  31% {
-    opacity: var(--ll-peak);
-  }
-
-  45% {
-    opacity: var(--ll-idle);
-  }
-}
-
-@keyframes lattice-on-35 {
-  0%,
-  100% {
-    opacity: var(--ll-idle);
-  }
-
-  10%,
-  24% {
-    opacity: var(--ll-peak);
-  }
-
-  35% {
-    opacity: var(--ll-idle);
-  }
-}
-
-@keyframes lattice-on-25 {
-  0%,
-  100% {
-    opacity: var(--ll-idle);
-  }
-
-  7%,
-  17% {
-    opacity: var(--ll-peak);
-  }
-
-  25% {
-    opacity: var(--ll-idle);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lattice-loader__run {
-    --ll-peak: 0.7;
-  }
-
-  .lattice-loader__run .lattice-loader__cell {
-    animation-delay: 0ms !important;
-    animation-duration: 1400ms !important;
-  }
-
-  .lattice-loader .lattice-loader__mark {
-    transform: none;
-  }
-
-  .lattice-loader .lattice-loader__text {
-    filter: none;
-  }
-}
-:root[data-motion="reduce"] .lattice-loader__run { --ll-peak: 0.7; }
-:root[data-motion="reduce"] .lattice-loader__run .lattice-loader__cell { animation-delay: 0ms !important; animation-duration: 1400ms !important; }
-:root[data-motion="reduce"] .lattice-loader .lattice-loader__mark { transform: none; }
-:root[data-motion="reduce"] .lattice-loader .lattice-loader__text { filter: none; }
 
 /* ---------- Mobiel (audit) ----------
    Schermhoge delen gebruiken de kleine viewporthoogte (svh): op iOS en

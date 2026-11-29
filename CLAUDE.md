@@ -26,7 +26,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   eerst `git fetch origin main` en `git merge origin/main`, nooit force-pushen.
   Pas na de push naar `main` staat de wijziging live. Geen pull request maken.
 - **Cache-versie ophogen** bij elke wijziging aan `style.css`, `main.js` of
-  `i18n.js`: de `?v=N` in `index.html` (regels 45 tot 47). Anders zien
+  `i18n.js`: de `?v=N` in de kop van `index.html` (bij de stylesheet en de
+  scripts). Anders zien
   bezoekers de oude versie.
 - **Alle tekst in Victors eigen schrijfstijl**: de site, beide cv's en de
   Engelse versie. Lees eerst [SCHRIJFSTIJL.md](SCHRIJFSTIJL.md). De
@@ -80,14 +81,15 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   een overgang zag je heel even de grond van de sectie tussen verloop en inkt;
   die regel staat na het verloop in `style.css`, want die is even sterk). Wie een citaat heeft, krijgt in het venster een
   knop "Toon citaat". Victor koos uitdrukkelijk om de contactgegevens van alle
-  referenties te tonen. Voeg geen referentie toe en wijzig er geen zonder zijn
+  referenties te tonen, en bevestigde dat na de review van nov 2026 (die
+  voorstelde de gsm-nummers weg te halen): alles blijft staan. Voeg geen referentie toe en wijzig er geen zonder zijn
   vraag. Een citaat wordt nooit herschreven: inkorten mag, enkel met hele zinnen.
   Het kruisje (`.refbox-sluit`) draagt `.doc-btn` voor zijn uiterlijk; de
   Grainient zet elke `.doc-btn` op `position: relative`, dus de absolute plaats
   van het kruisje heeft `.refbox-in >` nodig voor het gewicht. Bij het openen
   krijgt de titel de focus (`autofocus`), niet het kruisje.
   De archiefversie `v1/index.html` bevat nog een oude, uitgecommentarieerde
-  sectie met vier referenties.
+  sectie met vier referenties; v1 staat sinds nov 2026 niet meer op de site.
 - Nooit e-mails of berichten versturen zonder uitdrukkelijke toestemming.
 
 ## Hoe de code in elkaar zit (de valkuilen)
@@ -258,14 +260,6 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   volledig ronde pillen (ook het portret is een afgeronde rechthoek, hoeken 14 %
   van de hoogte via `--pr`; ook in de PDF's en de linkafbeelding).
   Open- en dichtklappen glijdt (main.js, "Uitklappen van de galerijen": hoogte, galerij fadet in, waaier schuift samen; 420 ms open, 300 ms dicht). Op gsm toont de fotogalerij een teller ("3 / 23") in plaats van de streepjes.
-- **Schuifknop om te printen** (`.schuif` bij het bonnetje, naar de Slide to
-  Confirm van Kokonut UI): één element in drie standen (`data-staat`). `rust`:
-  de greep sleep je naar rechts (voorbij 90 % start de printer; een klik geeft
-  een duwtje, Enter of spatie print meteen). `print`: een balk loopt gelijk op
-  met het papier, met de Lattice Loader van React Bits (orbit, raster 3, met
-  timer, groen vinkje "Klaar in 2,4s"; css ongewijzigd uit de bron, markup in
-  `bonnetje.js`). `bewaar`: de schuif krimpt tot de downloadknop (breedte via
-  `--w`). Na het afscheuren groeit hij terug tot de schuif.
 - **Hover over de grote foto's** (sinds nov 2026, vervangt de glaslens, die
   op feedback te veel aandacht trok): in rust staat elke `.frame img` licht
   gedempt (`--gr`: minder verzadiging en contrast; in licht iets bleker in plaats
@@ -369,30 +363,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   van de plek waar je klikte en staat in een geopend `<dialog>` in dat venster
   (anders valt het onder de bovenste laag). Toetsen: pijltjes, Home/End, Escape
   (sluit enkel het menu, niet het venster). Zonder script een gewone mailto-link.
-- **Uit de site, bewaard voor later (nov 2026, op Victors vraag)**: de printer
-  met het bonnetje en de schuifknop hieronder. De site eindigt met Contact. Het
-  fragment en de stappen om het terug te zetten staan in `bewaard/bonnetje.md`;
-  `bonnetje.js`, de css en de `snap_*`-vertalingen staan nog op hun plaats, het
-  script wordt niet meer geladen.
-- **Snapshot op een bonnetje** (`bonnetje.js`, eigen bouw naar de Receipt Printer
-  van React Bits Pro): onderaan Contact print een printer de kern van het cv op
-  een canvas-bonnetje, te bewaren als PNG of af te scheuren door het opzij
-  of omhoog te trekken (opzij draait het rond de hoek bij de gleuf, eigen ontwerp). De inhoud komt uit `.essentie .facts` en de contactgegevens in het
-  script; wie de essentie aanpast, past dus ook het bonnetje aan. Het bonnetje
-  rolt over de site erboven (het vak neemt geen plaats in), dus er verschuift niets. Eén knop print het
-  bonnetje en wordt daarna "Bewaar als afbeelding"; afscheuren zet hem terug. De
-  labels staan als verborgen sjablonen in de html (de oude bel-animatie, `.bel`,
-  is met de schuifknop vervangen en uit de css gehaald). Lettertype:
-  IBM Plex Mono. In de kast staat gegraveerd "CV Printer 9000" (`.snap-merk`). In de
-  streepjescode zit een easter egg: "VVS" uitgespaard in een dicht blok balkjes. Afscheuren
-  kan ook met toetsen: als de bewaarknop focus heeft, scheuren pijl links/rechts
-  het opzij af en pijl omhoog, Delete of Escape naar boven. Na het afscheuren
-  vouwt het bonnetje tot een prop (`prop()` in `bonnetje.js`, eigen bouw naar de
-  Paper Crumple van React Bits): een raster van driehoekjes met de beeltenis van
-  het bonnetje vouwt in 560 ms samen volgens een vloeiend ruisveld, met licht en
-  schaduw per facet en de blanco achterkant waar het omklapt, en valt dan weg in
-  de richting van de ruk. Het meet de plaats van het bonnetje vóór `afgescheurd()`
-  de hint verbergt (anders begon de prop 33 px te hoog). Bij minder beweging geen prop.
+- **Het bonnetje is weg** (nov 2026, review E2, Victors keuze): de printer
+  onderaan Contact die de kern van het cv op een bonnetje drukte, met de
+  schuifknop en de prop, stond eerst bewaard voor later en is nu helemaal
+  verwijderd (`bonnetje.js`, de css, de `snap_*`-vertalingen en
+  `bewaard/bonnetje.md`). Wie het ooit terug wil, vindt het in de geschiedenis
+  van git, voor de commit "Verbeterronde na de review".
 - **Halve vensters (901 tot 1180 px)**: de hero en het slot van Contact staan
   daar onder elkaar. De hero volgt variant D (Victors keuze, nov 2026): de naam
   op twee regels (de portretpil hoort naast "Victor") en zo groot dat hij de
@@ -411,8 +387,26 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `data-periode="2019-09/2026-09"` (of `/nu`, of enkel een jaartal). `zetDuur()`
   in `main.js` rekent daaruit de duur ("7 jaar", "2 mnd") en zet die eronder. Een schooljaar (vanaf augustus of september tot juni, juli of augustus) rondt af op hele jaren, met de grote vakantie erbij: "sep 2020 - jun 2023" is 3 jaar (Victors vraag, nov 2026).
   Wie een datum aanpast, past ook `data-periode` aan.
-- **Vorige versie**: de site van voor de herwerking staat ongewijzigd in `v1/`
-  (niet meer gelinkt vanuit de site, wel bereikbaar via `v1/`). Niet meer aanpassen, enkel bewaren.
+- **Vorige versie**: de site van voor de herwerking staat ongewijzigd in `v1/`,
+  enkel nog in de repo: sinds nov 2026 staat ze ook niet meer op de site (Victors
+  vraag, review A1 en E1; uitgesloten in `_config.yml`). Niet meer aanpassen, enkel bewaren.
+- **Wat niet op de site komt** (`_config.yml`, sinds nov 2026, review E1 en B7):
+  GitHub Pages bouwt de site met Jekyll (er is geen `.nojekyll`), en `exclude:`
+  houdt de werkafspraken (deze bestanden, README), de hulpscripts, `tools/`, de
+  bronnen van de PDF's en de linkafbeelding en `v1/` van victorvansande.be. De
+  repo zelf blijft publiek, dus op GitHub zijn ze wel te lezen. Wie een intern
+  bestand toevoegt, zet het in die lijst; wie een bestand toevoegt dat de site
+  nodig heeft, kijkt na dat het er niet onder valt. Getest met Jekyll 3.10 (de
+  versie van GitHub Pages): de site zelf komt er byte voor byte ongewijzigd uit.
+- **Lettertypes zelf gehost** (sinds nov 2026, review A3): `fonts/fonts.css` met
+  woff2-bestanden uit de npm-pakketten van Fontsource (latin en latin-ext),
+  licentie SIL OFL 1.1 in de map. Geladen door `index.html` (met een preload voor
+  Big Shoulders 800 en Familjen 400), `404.html` (pad vanaf de root), beide
+  PDF-bronnen en `assets/og-source.html`. Geen verkeer meer naar Google Fonts.
+  Een nieuw gewicht of lettertype: het bestand uit het Fontsource-pakket in
+  `fonts/` zetten en een `@font-face` in `fonts.css` toevoegen (de unicode-range
+  staat in de css van het pakket per gewicht). IBM Plex Mono staat er enkel nog
+  in 400 (het label van de Tech Text op de naam).
 - **Regeleinden**: in de repo staat alles op LF. Op Victors Windows-machine
   staat `main.js` in de werkmap op CRLF, in de cloud is alles LF. Bij
   vervangingen met scripts rekening mee houden, en nooit bestanden in hun geheel
@@ -573,6 +567,26 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 
 ## Openstaande punten
 
-Bekend bij Victor, nog niet beslist:
+Bekend bij Victor, nog niet beslist. Uit de review van nov 2026 vroeg Victor
+om hem hier later aan te herinneren (de nummers verwijzen naar die review):
 
-- Echt professioneel portfoliowerk (bijvoorbeeld uit Canva) toevoegen.
+- **B1** Doelrollen kiezen (twee of drie), voor de hero, de meta, de
+  linkafbeelding en de PDF's. Daarna ook de Engelse titel "Communication
+  scientist" (F9) en de beslissing over fotografie en effecten (G2, en daarmee
+  D3 en E3).
+- **B2** Echt werk toevoegen als cases (doel, aanpak, resultaat met een cijfer):
+  Victor levert documenten aan die hij voor zijn werk maakte (Gekkoo, KSA).
+  De portfoliogalerij wordt daarbij een raster met duidelijke titels, met
+  visueel werk apart van papers en presentaties (D7, Victor akkoord).
+- **B3** Cijfers bij de rol van fondsenwerver (dossiers, benaderde bedrijven).
+- **B5** Eén kort citaat zichtbaar onder "In één oogopslag".
+- **C3** Bewijs voor Engels C2: Victor voegt een certificaat toe.
+- **C7** Eén zin over wat hij van de ene opleiding naar de volgende meenam.
+- **C11** Het officiële diploma van UAntwerpen inscannen en toevoegen (nu een
+  voorlopig getuigschrift); bij het toevoegen ook geboortedatum, -plaats en
+  handtekening afschermen zoals bij de andere scans.
+- **D2** De volgorde van de hoofdstukken herbekijken (na B2).
+- **D3** De hoogte van de grote foto's herbekijken (hangt af van G2).
+- **E3** Een lijst van effecten die geen inhoud dragen, als kandidaten om te
+  schrappen (hangt af van G2).
+

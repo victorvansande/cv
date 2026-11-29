@@ -411,8 +411,8 @@
   /* ---- Grainient op elke knop ----
      Het korrelige verloop volgt de cursor een beetje: de lichtste vlek staat
      waar de muis is. De rest (de kleuren, de korrel, het drijven) zit in css.
-     Eén luisteraar voor de hele pagina, zodat ook knoppen die stapel.js of
-     bonnetje.js later maakt meedoen. */
+     Eén luisteraar voor de hele pagina, zodat ook knoppen die stapel.js
+     later maakt meedoen. */
   document.addEventListener("pointermove", (e) => {
     const b = e.target.closest && e.target.closest(".btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer");
     if (!b) return;

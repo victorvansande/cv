@@ -47,8 +47,11 @@ het ontwerp en over de stappen bij een wijziging.
   vraag, nov 2026): zonder stond de ondertitel er alleen naast de grote titel,
   en dat oogde leeg. Elk hoofdstuk heeft nu **titel, ondertitel en een korte
   inleiding**. Die inleiding herhaalt niets uit het hoofdstuk zelf: ze zegt
-  waarover het gaat of legt een verband (bij Ervaring: werk rond kinderen en
-  jongeren; bij Over mij: waarom er zoveel foto's op de site staan). KSA (een
+  waarover het gaat of legt een verband (bij Ervaring: communicatie, content en
+  organisatie, en het contact met mensen; bij Over mij: waarom er zoveel foto's
+  op de site staan). De intro van Ervaring ging eerst over werk rond kinderen en
+  jongeren; op de review van nov 2026 (B6) is ze verbreed, want Victor zoekt
+  ook buiten de sociaal-culturele sector (zijn akkoord). KSA (een
   label in plaats van een ondertitel) en Contact (een eigen slot) wijken af.
 
 - **Lint onder Contact** (nov 2026, Victors vraag): een lopende band met
@@ -127,8 +130,8 @@ het ontwerp en over de stappen bij een wijziging.
   te zoomen (Victor wil geen kwaliteitsverlies) of het kader hoger te maken.
 
 - **De printer met het bonnetje** (nov 2026) is op Victors vraag uit de site
-  gehaald: de site eindigt met Contact. Het blok staat in `bewaard/bonnetje.md`,
-  met de stappen om het terug te zetten; `bonnetje.js` en de css blijven staan.
+  gehaald: de site eindigt met Contact. Na de review (E2) is ook de code weg;
+  terughalen kan enkel nog uit de geschiedenis van git.
 
 - **Referenties** (nov 2026): geen eigen sectie, want die nam plaats in. In de
   plaats een knop bij de rol waar ze bij horen, die een venster opent in het
@@ -200,7 +203,6 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
 | Hint op het vel (typemachine) | Een dun pijltje naar boven dat traag op en neer deint, zonder tekst (de tekst blijft voor schermlezers) | Suggereert het vegen zonder het te benoemen; eerder stonden er een maatlat van streepjes en "veeg omhoog" |
-| Bonnetje na het afscheuren (bewaard, niet op de site) | Vouwt tot een prop met facetten, licht en schaduw, en valt weg (naar de Paper Crumple van React Bits) | Het afscheuren krijgt een tastbaar einde |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf loopt |
 | Naam na de intro | Geen lichtglans meer; de letters landen en blijven staan | De korte witte gloed op het einde was overbodig |
 | Knoppen naar de referenties | Gewone `.doc-btn` met een sterretje in lijn voor het woord "Referentie(s)": wit op donker, het accent op licht, verticaal op het midden van de kleine letters (2 px lager dan het tekstvak) | Subtiel, maar te herkennen als iets bijzonders |
@@ -211,7 +213,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   `cubic-bezier(.2, 0, 0, 1)`. De gradering van de foto's is bewust traag (0,9 tot 1,2 s).
 - Elke animatie heeft een variant voor minder beweging.
 - Elk gebaar heeft een alternatief met een klik of toets (galerij: pijltjes;
-  vel: Enter en pijltjes; bonnetje: pijltjes, Delete, Escape; kaart: "Draai om").
+  vel: Enter en pijltjes; kaart: "Draai om").
 
 ## 5. Vormen en maten
 
@@ -237,7 +239,8 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   Grotesk, Instrument, Bricolage, Figtree, Poppins of IBM Plex). Familjen is een
   rustige Zweedse grotesk met warme details in de g, de y en de cijfers. Geldt voor
   de site, de 404, beide PDF's en de linkafbeelding; de titels blijven in Big
-  Shoulders, de ATS-PDF in systeemletters. Ook overwogen: Schibsted Grotesk,
+  Shoulders, de ATS-PDF in systeemletters. Sinds nov 2026 (review A3) staan alle
+  lettertypes zelf gehost in `fonts/`, niet meer bij Google Fonts. Ook overwogen: Schibsted Grotesk,
   Sofia Sans, Wix Madefor Text, Radio Canada, Commissioner, Proza Libre, Newsreader
   en Literata; afgevallen door gebreken: Golos Text (geen cursief), Alegreya Sans
   (geen gewicht 600).
@@ -368,9 +371,8 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 1. Site in het Nederlands (`index.html`) en in het Engels (`i18n.js`), in Victors
    schrijfstijl. Feiten en cijfers ongewijzigd laten tenzij Victor ze aanpast.
 2. Een datum: ook `data-periode` op de `.row-when` (de duur wordt berekend).
-3. De essentie bovenaan (`.essentie .facts`) voedde ook het bonnetje (nu bewaard, zie `bewaard/bonnetje.md`).
-4. De kaart in de compacte weergave als die tekst daar ook staat.
-5. Alle drie de PDF's en, bij naam of rol, de linkafbeelding.
+3. De kaart in de compacte weergave als die tekst daar ook staat.
+4. Alle drie de PDF's en, bij naam of rol, de linkafbeelding.
 
 ### Een knop toevoegen
 
@@ -448,3 +450,25 @@ later niet opnieuw voorgesteld.
   vijf keer na elkaar viel niet meer op, elke foto werd zo'n 250 px hoger, en de lichte
   versie werd een rij donkere blokken. Enkel de opening (hero) en het einde (Contact)
   staan in hun foto. Niet opnieuw voorstellen tenzij Victor erom vraagt.
+- **Review van nov 2026: wat Victor afwees of bevestigde.** Een extern reviewpanel
+  lichtte de site door; per punt koos Victor. Niet opnieuw voorstellen tenzij hij
+  erom vraagt:
+  - *Referenties blijven volledig* (A1): naam, e-mail, telefoon en citaten van alle
+    referenties blijven staan; enkel `v1/` (met nog meer nummers) ging offline.
+  - *Portfolio blijft ingeklapt* (D4): het voorstel om de galerij standaard open
+    te zetten is afgewezen.
+  - *Het vel papier blijft* (D6), ook al moet een eerste bezoeker eerst vegen.
+  - *Het MAS blijft op zijn zij* (D8): het is de bedoeling, een knipoog naar
+    misleiding; het bijschrift zegt het al.
+  - *Interne bestanden van de site gehaald* (B7, keuze b, en E1): de werkafspraken
+    staan niet meer op victorvansande.be (`_config.yml`), de repo blijft publiek.
+  - *Bevindingen van de masterproef* (C4 en C5): de richting van het effect staat
+    er nu bij (wie media en overheid minder vertrouwt, denkt sterker in
+    complotten), met een vierde bevinding voor algemeen wantrouwen en een
+    voorzichtiger slotzin. Elke bevinding heeft een eigen pictogram, gekoppeld aan
+    haar vertaalsleutel (de nieuwe: een stijgende lijn).
+  - *Locatie overal "Herentals–Antwerpen"* (C12): Victor woont in Herentals en
+    werkt in Antwerpen, en wil op beide plaatsen werken. "Provincie Antwerpen" in
+    de PDF's en "Antwerpen, België" bij Contact en in de voettekst zijn gelijkgetrokken.
+  - *"doorgaans" één keer* (F1): het blijft een aangeraden nuancewoord in
+    SCHRIJFSTIJL.md, maar vier keer op één pagina werd een tic.
