@@ -428,3 +428,11 @@ later niet opnieuw voorgesteld.
   mailmenu (een ander zwevend menu), en de kaart "CV als PDF" erin --r-s, zoals een
   knop. Het uitklapmenu op gsm blijft recht: het hangt over de volle breedte vast
   aan de menubalk.
+- **Contact in de foto, "Avondval"** (Victors idee en keuze, nov 2026, uit drie
+  voorstellen op een proefpagina): alle inhoud van Contact staat onderaan in de foto,
+  waar de grondkleur van onderen opstijgt; boven blijft de zonsondergang vrij. Zo is
+  Contact één beeld dat de site afsluit. Niet gekozen: "Glas" (alles op een glazen
+  paneel linksonder; een paneel dat altijd zichtbaar is, haalt het bijzondere weg van
+  het glas op de vensters die je zelf opent) en "Horizon" (grote titel in het bos en
+  de gegevens als glazen strook langs de onderrand; op gsm te krap). De foto blijft in
+  licht donker, zoals de strook van de masterproef.

@@ -425,6 +425,14 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   wat erin zit. Zo zijn ook het uitklapmenu op gsm (`.nav-links.open`) en het
   instellingenpaneel (`.settings-pop`) glas over de site (Victors vraag, nov
   2026), met een iets dichtere tint voor de leesbaarheid.
+- **Contact in de foto** (nov 2026, Victors keuze A "Avondval" uit drie): de
+  titel, de tekst met de knoppen en de gegevens staan onderaan in de dronefoto
+  (`figure.frame.ct-frame > .ct-foto > picture + .ct-inhoud`, de figcaption eronder).
+  Een verloop in de donkere grondkleur van veld stijgt van onderen op tot ongeveer
+  halverwege (`.ct-foto::before`); bovenaan houdt `padding-top` de zonsondergang vrij,
+  de inhoud bepaalt de rest van de hoogte. De foto blijft ook in licht donker: binnen
+  `.ct-foto` staan de donkere `--g-*` van veld vast. `contactLijn` werkt er gewoon in.
+  Op gsm van rand tot rand, zonder hoeken.
 - **Iconen bij Contact** (nov 2026, Victors keuze F uit zes voorstellen): elk veld
   van `.contact-list` heeft een icoon uit Streamline Flex (lijn, CC BY 4.0) als
   inline svg (`.cl-ico`, 18 px, in het accent). De vertaalsleutel staat daarom op een

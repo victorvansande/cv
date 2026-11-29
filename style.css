@@ -1203,6 +1203,44 @@ ul { padding: 0; list-style: none; }
   .hero-side > .btn-row { margin-top: 14px; }
   .contact > :last-child { grid-column: 1 / span 8; }
 }
+/* ---------- Contact in de foto ----------
+   Victors keuze A "Avondval" uit drie (nov 2026): de titel, de tekst met de
+   knoppen en de gegevens staan onderaan in de foto. Van onderen stijgt de
+   grondkleur van Contact op tot ongeveer halverwege, zodat alles in het donkerste
+   deel staat; boven blijft de zonsondergang vrij. De foto is hoger dan de andere
+   en houdt bovenaan ruimte vrij (padding-top), de inhoud bepaalt de rest van de
+   hoogte, zodat er nooit tekst over de zon schuift.
+   De foto blijft in licht ook donker, zoals de strook van de masterproef: binnen
+   de foto gelden daarom altijd de donkere kleuren van het palet veld. */
+.ct-foto {
+  --g-bg: #0d1c10; --g-ink: #eef1e9; --g-soft: #c9d2c4; --g-dim: #97a493; --g-acc: #f0d4ac;
+  --g-line: rgb(238 241 233 / .16);
+  position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-l);
+  padding-top: clamp(260px, 30vw, 420px); color: var(--g-ink);
+}
+/* .ct-frame .ct-foto ervoor: de algemene regels van .frame img (beeldverhouding
+   per schermbreedte) wegen anders even zwaar */
+.ct-frame .ct-foto img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; aspect-ratio: auto; object-position: 50% 30%; }
+.ct-foto::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to top, #0d1c10 0%, rgb(13 28 16 / .94) 30%, rgb(13 28 16 / .55) 52%, rgb(13 28 16 / 0) 72%);
+}
+.ct-inhoud { padding: 0 clamp(24px, 3.2vw, 44px) 10px; }
+.ct-inhoud .contact { padding-top: 0; }
+.ct-inhoud .contact-list { margin-top: 36px; }
+.ct-inhoud .btn-line { border-color: color-mix(in srgb, var(--g-ink) 40%, transparent); }
+@media (max-width: 700px) {
+  .ct-foto { border-radius: 0; padding-top: 290px; }
+  .ct-frame .ct-foto img { object-position: 50% 18%; }
+  .ct-foto::before { background: linear-gradient(to top, #0d1c10 0%, rgb(13 28 16 / .95) 58%, rgb(13 28 16 / .5) 76%, rgb(13 28 16 / 0) 92%); }
+  .ct-inhoud { padding: 0 var(--gutter) 4px; }
+}
+@media print {
+  .frame.ct-frame { display: block; }
+  .ct-frame img, .ct-foto::before { display: none; }
+  .ct-foto { padding-top: 0; color: #000; --g-ink: #000; --g-soft: #222; --g-dim: #555; --g-line: #ccc; --g-acc: #000; }
+}
+
 /* Contactgegevens als rijen in twee kolommen: label links, gegeven rechts, en
    een pijl die bij hover een stukje opschuift */
 .contact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 40px; border-top: 1px solid var(--g-line); }
