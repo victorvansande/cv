@@ -53,9 +53,9 @@
       } catch (e) { /* private mode: intro wordt gewoon overgeslagen */ }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=358" />
+  <link rel="stylesheet" href="style.css?v=359" />
   <script src="i18n.js?v=104" defer></script>
-  <script src="vel.js?v=8" defer></script>
+  <script src="vel.js?v=9" defer></script>
   <script src="main.js?v=135" defer></script>
   <script src="galerij.js?v=6" defer></script>
   <script src="stapel.js?v=17" defer></script>
@@ -84,13 +84,14 @@
     </filter>
   </svg>
   <div class="vel-waas" aria-hidden="true"></div>
-  <div class="vel" id="vel" role="dialog" aria-modal="true" aria-label="Victor Van Sande - CV">
+  <div class="vel" id="vel" role="dialog" aria-modal="true" aria-label="Victor Van Sande, portfolio en cv">
     <!-- meteen kiezen tussen licht en donker; het vel zelf volgt mee -->
     <div class="vel-keuze" role="group" aria-label="Thema" data-i18n-aria="vel_thema">
       <button type="button" class="vel-optie" data-modus="light"><i class="vel-bol" aria-hidden="true"></i><span class="vel-optie-txt" data-i18n="vel_licht">Licht</span></button>
       <button type="button" class="vel-optie" data-modus="dark"><i class="vel-bol" aria-hidden="true"></i><span class="vel-optie-txt" data-i18n="vel_donker">Donker</span></button>
     </div>
     <p class="vel-regel" aria-hidden="true"></p>
+    <p class="vel-regel vel-sub" aria-hidden="true"></p>
     <button type="button" class="vel-hint"><svg class="vel-pijl" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10.5 11 2l9 8.5"/></svg><span class="vel-hint-txt" data-i18n="vel_hint">Veeg omhoog</span></button>
   </div>
 

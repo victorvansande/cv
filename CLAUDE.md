@@ -111,8 +111,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `.tel-maat` (houdt de breedte vast) en `.tel-live` (aria-hidden, telt op).
   `hertelGetallen()` zet het scheidingsteken volgens de taal (10.000 / 10,000).
 - **Het vel papier** (`vel.js`, sinds nov 2026): bij het eerste bezoek in een
-  sessie ligt een vel papier over de site waarop "Victor Van Sande - CV" getypt
-  wordt in Special Elite met een inktfilter (`#vel-inkt` in `index.html`). Het
+  sessie ligt een vel papier over de site waarop "Victor Van Sande" getypt
+  wordt in Special Elite met een inktfilter (`#vel-inkt` in `index.html`), en
+  na een regelterugloop daaronder kleiner, gedempt en ruim gespatieerd
+  "portfolio/cv" (`.vel-sub`, Victors vraag; eerst stond er "- CV" achter de
+  naam). Een regel zonder cursor houdt de plaats ervan vrij (`.vrij`), zodat de
+  gecentreerde regels niet verspringen als de cursor naar de volgende regel gaat. Het
   vel veeg je omhoog weg (ook scrollen, Enter, spatie, pijltjes), en de site
   eronder stelt scherp via een `backdrop-filter`-laag (`.vel-waas`, `--vp`).
   Het inlinescript in de head zet `vel-open` al voor de eerste paint (anders zie

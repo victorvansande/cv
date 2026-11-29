@@ -2,7 +2,9 @@
    Victor Van Sande - CV website  ·  het vel papier
    ------------------------------------------------------------
    Bij het eerste bezoek in een sessie ligt er een vel papier over de site.
-   Een typemachine typt er "Victor Van Sande - CV" op, met inkt: elke aanslag
+   Een typemachine typt er "Victor Van Sande" op, en eronder kleiner en
+   gedempt "portfolio/cv" (Victors vraag, eerst stond er "- CV" achter de
+   naam), met inkt: elke aanslag
    staat net anders, en een svg-filter laat de randen rafelen en hier en daar
    wat inkt wegvallen. Het vel veeg je omhoog weg, zoals het vergrendelscherm
    van Windows. Terwijl het wegschuift, stelt de site eronder scherp.
@@ -19,7 +21,8 @@
 (() => {
   "use strict";
 
-  const TEKST = "Victor Van Sande - CV";
+  // twee regels: de naam, en eronder kleiner en gedempt wat dit is
+  const REGELS = ["Victor Van Sande", "portfolio/cv"];
   const wortel = document.documentElement;
   const vel = document.getElementById("vel");
   const waas = document.querySelector(".vel-waas");
@@ -52,7 +55,7 @@
   wortel.style.setProperty("--sbw", (proef.offsetWidth - proef.clientWidth) + "px");
   proef.remove();
 
-  const regel = vel.querySelector(".vel-regel");
+  const regels = [...vel.querySelectorAll(".vel-regel")];
 
   /* ---- licht of donker kiezen ----
      Het vel volgt meteen mee, en de keuze geldt voor de hele site (dezelfde
@@ -79,22 +82,29 @@
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   /* ---- typen ---- */
-  const letters = [...TEKST].map((c) => {
+  const letters = [];
+  REGELS.forEach((tekst, r) => [...tekst].forEach((c) => {
     const s = document.createElement("span");
     s.className = "vel-letter";
     s.textContent = c;
     s.style.setProperty("--t", "translateY(" + rnd(-.035, .045).toFixed(3) + "em) rotate(" + rnd(-2.6, 2.6).toFixed(2) + "deg)");
     s.style.setProperty("--o", rnd(.84, 1).toFixed(2));
-    regel.appendChild(s);
-    return s;
-  });
+    regels[r].appendChild(s);
+    letters.push({ s, c, el: regels[r], eerste: s === regels[r].firstChild });
+  }));
   /* De cursor staat telkens net achter de laatst getypte letter. Alle letters
      staan er van bij het begin (onzichtbaar), dus de regel heeft meteen zijn
      eindbreedte; de cursor schuift ertussen. Omdat de cursor altijd even breed
      is, staat elke letter links ervan al op zijn uiteindelijke plaats. */
   const wagen = document.createElement("span");
   wagen.className = "vel-wagen"; wagen.setAttribute("aria-hidden", "true");
-  regel.insertBefore(wagen, letters[0]);
+  /* Een regel zonder cursor houdt de plaats ervan vrij (klasse vrij), zodat
+     geen enkele regel verspringt wanneer de cursor naar de volgende gaat. */
+  const zetWagen = (el, voor) => {
+    el.insertBefore(wagen, voor || null);
+    regels.forEach((r) => r.classList.toggle("vrij", r !== el));
+  };
+  zetWagen(regels[0], letters[0].s);
 
   /* Elke aanslag wordt pas gepland nadat de vorige gevallen is. Als de pagina
      eronder even bezig is, wordt het zo een korte pauze, zoals bij echt typen,
@@ -105,20 +115,26 @@
     const volgende = () => {
       if (weg) return;
       if (i >= letters.length) { setTimeout(() => hint.classList.add("toon"), 500); return; }
-      const c = TEKST[i], l = letters[i];
-      l.classList.add("aan");
-      regel.insertBefore(wagen, letters[i + 1] || null);
+      const { s, c, el } = letters[i];
+      if (letters[i].eerste && wagen.parentNode !== el) zetWagen(el, s);
+      s.classList.add("aan");
+      const na = letters[i + 1];
+      zetWagen(el, na && na.el === el ? na.s : null);
       if (c !== " ") {
         schok = !schok;
         // enkel de getypte regel schokt mee, niet het hele vel: anders trilden
         // de keuze voor licht/donker en het pijltje bij elke letter mee
-        regel.classList.remove(schok ? "schok-b" : "schok-a");
-        regel.classList.add(schok ? "schok-a" : "schok-b");
+        el.classList.remove(schok ? "schok-b" : "schok-a");
+        el.classList.add(schok ? "schok-a" : "schok-b");
       }
       i++;
-      const n = TEKST[i];
-      let d = n === " " ? rnd(70, 110) : rnd(65, 150);
-      if (n === "-") d += 160;               // even nadenken voor het streepje
+      const n = letters[i];
+      let d = n && n.c === " " ? rnd(70, 110) : rnd(65, 150);
+      if (n && n.eerste) {                    // regelterugloop: de cursor springt naar de volgende regel
+        d += 380;
+        setTimeout(() => { if (!weg) zetWagen(n.el, n.s); }, 260);
+      }
+      if (n && n.c === "/") d += 90;          // even nadenken voor de schuine streep
       setTimeout(volgende, d);
     };
     setTimeout(volgende, 350 + rnd(65, 150));
