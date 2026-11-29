@@ -599,10 +599,6 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 Bekend bij Victor, nog niet beslist. Uit de review van nov 2026 vroeg Victor
 om hem hier later aan te herinneren (de nummers verwijzen naar die review):
 
-- **G2** Met de doelrollen van nov 2026 (communicatie of PR, content, events,
-  bij voorkeur cultuur, media of een bureau; zie ONTWERP.md) de beslissing over
-  fotografie en effecten nemen, en daarmee D3 en E3. De vlek bij de cursor is al
-  weg (E3).
 - **B2** Echt werk toevoegen als cases (doel, aanpak, resultaat met een cijfer):
   Victor levert documenten aan die hij voor zijn werk maakte (Gekkoo, KSA).
   De portfoliogalerij wordt daarbij een raster met duidelijke titels, met
@@ -613,7 +609,4 @@ om hem hier later aan te herinneren (de nummers verwijzen naar die review):
   voorlopig getuigschrift); bij het toevoegen ook geboortedatum, -plaats en
   handtekening afschermen zoals bij de andere scans.
 - **D2** De volgorde van de hoofdstukken herbekijken (na B2).
-- **D3** De hoogte van de grote foto's herbekijken (hangt af van G2).
-- **E3** Een lijst van effecten die geen inhoud dragen, als kandidaten om te
-  schrappen (hangt af van G2).
 

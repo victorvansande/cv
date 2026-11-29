@@ -554,3 +554,9 @@ later niet opnieuw voorgesteld.
     events". Niet gekozen: variant A (zakelijker, tekst, beeld en website) en B
     (met de 10.000+ bezoekers vooraan, herhaalde "In één oogopslag"); rollen zonder
     sectoren, met junior accountmanager, of de voorlopige set van voorstel A.
+  - *Onvindbaar blijven en effecten behouden* (G1 en G2, Victors keuze, nov 2026):
+    de noindex blijft, en de fotografie en de effecten blijven, want de doelrollen
+    (communicatie of PR, content, events) passen bij een eigen beeldtaal. Daarmee
+    vervallen ook D3 (de grote foto's blijven zoals ze zijn) en E3 (geen effecten
+    schrappen; enkel de vlek bij de cursor is weg). Nieuwe effecten blijven mega
+    subtiel en beloven een actie (zie hoofdstuk 1).
