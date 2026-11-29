@@ -2044,3 +2044,63 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
   -webkit-mask-image: radial-gradient(circle at var(--vx) var(--vy), #000 var(--vr), transparent calc(var(--vr) + 140px));
           mask-image: radial-gradient(circle at var(--vx) var(--vy), #000 var(--vr), transparent calc(var(--vr) + 140px));
 }
+
+/* ---------- Mega subtiel (Victors keuze uit voorstellen op video, nov 2026) ----------
+   Kleine bewegingen die enkel iets bevestigen: waar je bent, dat je klikte, wat er
+   wisselt. Telkens kort, en niets bij minder beweging. */
+
+/* Glijdend lijntje onder het menu (main.js zet breedte en plaats) */
+@media (min-width: 901px) {
+  .nav-links { position: relative; }
+  .nav-links a.active { border-bottom-color: transparent; }
+  .nav-lijn {
+    position: absolute; left: 0; bottom: 0; width: 0; height: 1px; opacity: 0;
+    background: var(--nav-acc, currentColor); pointer-events: none;
+    transition: transform .32s cubic-bezier(.2, .7, .2, 1), width .32s cubic-bezier(.2, .7, .2, 1), background-color .32s, opacity .2s;
+  }
+}
+@media (max-width: 900px) { .nav-lijn { display: none; } }
+
+/* Een knop geeft mee als je hem indrukt: heel even 3 % kleiner. Met de losse
+   eigenschap scale, zodat het niet botst met een transform die een knop al heeft. */
+:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop):active:not(:disabled) { scale: .97; }
+
+/* Mini-eclips in het knopje licht/donker: de zon schuift weg en de maan schuift in
+   (en omgekeerd), tegelijk met de grote eclips. Geen overflow: hidden op de knop,
+   want dat knipte zijn onzichtbare raakvlak van 44 px af; de iconen vervagen dus
+   binnen hun kleine weg. */
+.mode-toggle .sun, .mode-toggle .moon {
+  display: block; position: absolute; left: 50%; top: 50%;
+  transition: transform .55s cubic-bezier(.65, 0, .35, 1), opacity .55s cubic-bezier(.65, 0, .35, 1);
+}
+.mode-toggle .sun { transform: translate(-50%, -50%); opacity: 1; }
+.mode-toggle .moon { transform: translate(10%, -50%) rotate(40deg); opacity: 0; }
+:root[data-mode="light"] .mode-toggle .sun { display: block; transform: translate(-110%, -50%) rotate(-40deg); opacity: 0; }
+:root[data-mode="light"] .mode-toggle .moon { display: block; transform: translate(-50%, -50%); opacity: 1; }
+
+/* Zachte taalwissel: de tekst vloeit kort over (main.js, klasse .taalwissel) */
+:root.taalwissel::view-transition-old(root),
+:root.taalwissel::view-transition-new(root) { animation-duration: .22s; }
+
+/* Referentievensters sluiten met dezelfde beweging als het openen, omgekeerd */
+.refbox.sluit { animation: refbox-uit .2s cubic-bezier(.4, 0, 1, 1) forwards; }
+.refbox.sluit::backdrop { animation: refbox-bd-uit .2s forwards; }
+@keyframes refbox-uit { to { opacity: 0; transform: translateY(8px); } }
+@keyframes refbox-bd-uit { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-lijn, .mode-toggle .sun, .mode-toggle .moon { transition: none; }
+  :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop):active { scale: none; }
+}
+:root[data-motion="reduce"] :is(.nav-lijn, .mode-toggle .sun, .mode-toggle .moon) { transition: none; }
+:root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop):active { scale: none; }
+
+/* ---------- Hero: de openingszin in het verloop van de knoppen ----------
+   "Ik schrijf, ontwerp en organiseer." loopt van karmijn naar goud, zoals de knoppen
+   in de hero (Victors keuze C uit vier, nov 2026). Een gewone inline span, geen
+   inline-block letters, zodat ook WebKit (iPhone) het verloop tekent. */
+.hero-lead [data-i18n="hero_role"] {
+  background: linear-gradient(90deg, var(--g-acc2), color-mix(in oklab, var(--g-acc2), var(--g-acc)) 45%, var(--g-acc));
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}

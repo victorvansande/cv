@@ -463,10 +463,20 @@
     const d = document.getElementById(knop.dataset.ref);
     if (d && typeof d.showModal === "function" && !d.open) d.showModal();
   });
+  /* Sluiten met dezelfde kleine beweging als het openen, omgekeerd (Victors keuze,
+     nov 2026; css onder "Mega subtiel"): eerst 200 ms uitfaden, dan pas close().
+     Ook Escape (het cancel-event) loopt hierlangs. Bij minder beweging meteen. */
+  const sluitZacht = (d) => {
+    if (!d.open || d.classList.contains("sluit")) return;
+    if (geenBeweging()) { d.close(); return; }
+    d.classList.add("sluit");
+    setTimeout(() => { d.classList.remove("sluit"); d.close(); }, 200);
+  };
   document.querySelectorAll(".refbox").forEach((d) => {
-    d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+    d.addEventListener("click", (e) => { if (e.target === d) sluitZacht(d); });
+    d.addEventListener("cancel", (e) => { e.preventDefault(); sluitZacht(d); });
     const sluit = d.querySelector(".refbox-sluit");
-    if (sluit) sluit.addEventListener("click", () => d.close());
+    if (sluit) sluit.addEventListener("click", () => sluitZacht(d));
     d.querySelectorAll(".ref-citeer").forEach((b) => b.addEventListener("click", () => {
       const open = b.getAttribute("aria-expanded") !== "true";
       b.setAttribute("aria-expanded", String(open));
@@ -762,8 +772,17 @@
     // het voorproefvenster vertaalt zijn eigen ingevulde zinnen mee
     window.dispatchEvent(new Event("cv-layout"));
   };
+  /* Zachte taalwissel (Victors keuze, nov 2026): de tekst vloeit in 0,22 s over
+     in plaats van hard te verspringen (view transition, klasse .taalwissel; css
+     onder "Mega subtiel"). Zonder view transitions of bij minder beweging meteen. */
+  let taalBezig = false;
   taalKnoppen.forEach((b) => b.addEventListener("click", () => {
-    if ((b.dataset.lang === "en") !== (document.documentElement.lang === "en")) applyLang(b.dataset.lang);
+    if ((b.dataset.lang === "en") === (document.documentElement.lang === "en") || taalBezig) return;
+    if (!document.startViewTransition || geenBeweging()) { applyLang(b.dataset.lang); return; }
+    taalBezig = true;
+    wortel.classList.add("taalwissel");
+    const t = document.startViewTransition(() => applyLang(b.dataset.lang));
+    t.finished.finally(() => { wortel.classList.remove("taalwissel"); taalBezig = false; });
   }));
   const savedLang = (() => { try { return localStorage.getItem("cv-lang"); } catch (e) { return null; } })();
   applyLang(savedLang === "en" ? "en" : "nl");
@@ -968,6 +987,26 @@
     // na een wissel tussen licht en donker verandert elk accent: opnieuw kiezen
     new MutationObserver(() => { current = ""; kies(); }).observe(wortel, { attributes: true, attributeFilter: ["data-mode"] });
     kies();
+    /* Glijdend lijntje (Victors keuze, nov 2026): op de pc staat onder het menu één
+       lijntje dat naar het actieve hoofdstuk glijdt (0,32 s), in plaats van een
+       onderlijn die van link naar link springt. Het volgt de klasse active, dus ook
+       als stapel.js het menu stuurt; opnieuw gemeten na een taalwissel (andere
+       breedtes) en zodra de lettertypes er zijn. Css onder "Mega subtiel". */
+    const navStreep = document.createElement("span");
+    navStreep.className = "nav-lijn"; navStreep.setAttribute("aria-hidden", "true");
+    navLijst.appendChild(navStreep);
+    const zetStreep = () => {
+      const a = navLijst.querySelector("a.active");
+      if (!a || !a.offsetWidth) { navStreep.style.opacity = "0"; return; }
+      navStreep.style.opacity = "1";
+      navStreep.style.width = a.offsetWidth + "px";
+      navStreep.style.transform = "translateX(" + a.offsetLeft + "px)";
+    };
+    new MutationObserver(zetStreep).observe(navLijst, { subtree: true, attributes: true, attributeFilter: ["class"] });
+    addEventListener("resize", zetStreep);
+    addEventListener("cv-layout", zetStreep);
+    if (document.fonts) document.fonts.ready.then(zetStreep);
+    zetStreep();
   }
 
   /* ---- Diploma lightbox ---- */

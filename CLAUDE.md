@@ -496,6 +496,20 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   de behaalde met klasse `aan`): de behaalde vullen zich van een diepe naar een
   heldere tint van het accent, de rest staat er enkel als omtrek (variant B4,
   Victors keuze uit een reeks voorstellen; de dunne lat vond hij saai).
+- **Mega subtiele effecten** (sinds nov 2026, Victors keuze; css onder "Mega
+  subtiel" onderaan `style.css`): een lijntje onder het menu dat naar het actieve
+  hoofdstuk glijdt (`.nav-lijn`, gezet door main.js op de klasse `active`, ook als
+  stapel.js het menu stuurt; enkel boven 900 px), knoppen die bij indrukken 3 %
+  kleiner worden (de losse eigenschap `scale`, zodat het niet botst met een
+  bestaande `transform`; een nieuwe knop komt in die lijst), een mini-eclips in het
+  icoon licht/donker (de zon en maan liggen op elkaar en schuiven; geen `overflow:
+  hidden` op de knop, dat knipte het raakvlak af), een zachte taalwissel (view
+  transition met `.taalwissel`, 0,22 s) en referentievensters die zacht sluiten
+  (`sluitZacht` in main.js, klasse `.sluit`, ook bij Escape via het cancel-event).
+  Tijdens de eclips krijgt geen andere knop een klik: dat is de view transition.
+- De openingszin van de hero (`hero_role` in `.hero-lead`) loopt van karmijn naar
+  goud zoals de heroknoppen (Victors keuze, nov 2026), een gewone inline span met
+  `background-clip: text`, geen inline-block letters (WebKit).
 - **Links naar een andere website** in de tekst (gekkoo.be, ksaherentals.be;
   sinds nov 2026, Victors vraag) krijgen `class="web-link"` en het pijltje een eigen
   `<span class="web-pijl" aria-hidden="true">↗</span>`, in `index.html` én in

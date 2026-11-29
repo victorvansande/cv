@@ -205,6 +205,11 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Hint op het vel (typemachine) | Een dun pijltje naar boven dat traag op en neer deint, zonder tekst (de tekst blijft voor schermlezers) | Suggereert het vegen zonder het te benoemen; eerder stonden er een maatlat van streepjes en "veeg omhoog" |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf loopt |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
+| Lijntje onder het menu (pc) | Glijdt in 0,32 s naar het hoofdstuk in beeld | Toont rustig waar je bent |
+| Knoppen bij indrukken | Heel even 3 % kleiner (`scale`) | Je voelt dat je klikte, ook op gsm zonder hover |
+| Icoon licht/donker | De zon schuift weg en de maan in (en omgekeerd), tegelijk met de eclips | Een kleine eclips in het knopje zelf |
+| Taalwissel | De tekst vloeit in 0,22 s over (view transition) | Geen harde sprong |
+| Referentievensters sluiten | Zelfde kleine beweging als het openen, omgekeerd (0,2 s) | Openen en sluiten voelen gelijk |
 | Naam na de intro | Geen lichtglans meer; de letters landen en blijven staan | De korte witte gloed op het einde was overbodig |
 | Knoppen naar de referenties | Gewone `.doc-btn` met een sterretje in lijn voor het woord "Referentie(s)": wit op donker, het accent op licht, verticaal op het midden van de kleine letters (2 px lager dan het tekstvak) | Subtiel, maar te herkennen als iets bijzonders |
 | Venster met referenties | Lijst met initialen, naam, functie en contact; bij wie een citaat heeft een gevulde knop "Toon citaat" die omklapt naar "Verberg citaat" | Alles te raadplegen zonder extra lengte op de pagina |
@@ -563,3 +568,11 @@ later niet opnieuw voorgesteld.
   - *Links naar websites krijgen de hover van "Weinig tijd?"* (Victors vraag, nov
     2026): onderlijn naar het accent, tekst helderder en het pijltje ↗ schuift 2 px
     mee in zijn eigen richting. Vervangt het voorstel "Pijltjes bij links".
+  - *Vijf mega subtiele effecten* (Victors keuze, nov 2026, alle vijf na video's op
+    de echte site): glijdend lijntje onder het menu, knoppen die meegeven, een
+    mini-eclips in het icoon licht/donker, een zachte taalwissel en vensters die
+    zacht sluiten. Css onder "Mega subtiel" in `style.css`. Niets bij minder beweging.
+  - *Openingszin in het verloop van de knoppen* (Victors keuze C uit vier, nov 2026):
+    "Ik schrijf, ontwerp en organiseer." loopt van karmijn naar goud. Daarmee komt
+    karmijn, dat spaarzaam blijft, op één plek meer in de hero. Niet gekozen: A
+    (openingszin in goud), B (de rollen in goud), D (beide in goud).
