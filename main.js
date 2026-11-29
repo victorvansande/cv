@@ -1009,6 +1009,25 @@
     zetStreep();
   }
 
+  /* ---- Foto's die nog laden, vervagen in beeld ----
+     Enkel de grote foto's (en de kleine bij Gekkoo) met loading="lazy" die nog niet
+     binnen zijn: die krijgen .laadt (onzichtbaar) en bij het laden .foto-in, een
+     korte animatie (css onder "Foto's die nog moeten laden"). Wat al in de cache
+     zat, staat er meteen. Mislukt het laden, dan valt de klasse ook weg. */
+  if (!geenBeweging()) {
+    document.querySelectorAll('main .frame img[loading="lazy"], main .org-foto img[loading="lazy"]').forEach((im) => {
+      if (im.complete && im.naturalWidth) return;
+      im.classList.add("laadt");
+      const klaar = () => {
+        im.classList.remove("laadt");
+        im.classList.add("foto-in");
+        im.addEventListener("animationend", () => im.classList.remove("foto-in"), { once: true });
+      };
+      im.addEventListener("load", klaar, { once: true });
+      im.addEventListener("error", () => im.classList.remove("laadt"), { once: true });
+    });
+  }
+
   /* ---- Diploma lightbox ---- */
   const lb = document.querySelector(".lightbox");
   if (lb) {

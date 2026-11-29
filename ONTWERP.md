@@ -210,6 +210,9 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Icoon licht/donker | De zon schuift weg en de maan in (en omgekeerd), tegelijk met de eclips | Een kleine eclips in het knopje zelf |
 | Taalwissel | De tekst vloeit in 0,22 s over (view transition) | Geen harde sprong |
 | Referentievensters sluiten | Zelfde kleine beweging als het openen, omgekeerd (0,2 s) | Openen en sluiten voelen gelijk |
+| Instellingen en uitklapmenu (gsm) | Vagen in 0,2 s open en dicht en zakken 4 tot 6 px mee | Verschenen eerst plots |
+| Lichtbak (diploma's) | Vaagt in 0,22 s in en uit, zonder te groeien uit het kleine beeld | Rustig; een groeiend beeld zou te veel aandacht trekken |
+| Foto's die nog laden | Vagen in 0,45 s in beeld zodra ze binnen zijn; wat al geladen is, staat er meteen | Geen beeld dat plots in een leeg vak springt |
 | Naam na de intro | Geen lichtglans meer; de letters landen en blijven staan | De korte witte gloed op het einde was overbodig |
 | Knoppen naar de referenties | Gewone `.doc-btn` met een sterretje in lijn voor het woord "Referentie(s)": wit op donker, het accent op licht, verticaal op het midden van de kleine letters (2 px lager dan het tekstvak) | Subtiel, maar te herkennen als iets bijzonders |
 | Venster met referenties | Lijst met initialen, naam, functie en contact; bij wie een citaat heeft een gevulde knop "Toon citaat" die omklapt naar "Verberg citaat" | Alles te raadplegen zonder extra lengte op de pagina |
@@ -572,6 +575,13 @@ later niet opnieuw voorgesteld.
     de echte site): glijdend lijntje onder het menu, knoppen die meegeven, een
     mini-eclips in het icoon licht/donker, een zachte taalwissel en vensters die
     zacht sluiten. Css onder "Mega subtiel" in `style.css`. Niets bij minder beweging.
+  - *Drie zachte overgangen* (Victors keuze "alle 3", nov 2026): het
+    instellingenpaneel en het uitklapmenu op gsm vagen open en dicht (0,2 s), de
+    lichtbak vaagt in en uit (0,22 s) en foto's die nog moeten laden vagen in
+    (0,45 s). Gebouwd met opacity en visibility in plaats van display, zodat het
+    sluiten ook zichtbaar is en de focus bij het openen meteen werkt. Het gsm-menu
+    draagt zijn glas ook dicht, anders versprong de tint tijdens het uitvagen. Niets
+    bij minder beweging.
   - *Openingszin in het verloop van de knoppen* (Victors keuze C uit vier, nov 2026):
     "Ik schrijf, ontwerp en organiseer." loopt van karmijn naar goud. Daarmee komt
     karmijn, dat spaarzaam blijft, op één plek meer in de hero. Niet gekozen: A

@@ -305,12 +305,22 @@ ul { padding: 0; list-style: none; }
   :root[data-mode="light"] .nav::before { background: color-mix(in srgb, var(--c-bg) 68%, transparent); }
   /* uitklapmenu (gsm) en instellingenpaneel: hetzelfde glas, iets dichter, zodat
      de tekst erop goed leesbaar blijft boven een foto */
-  .nav .nav-links.open, .nav .settings-pop {
+  /* het gsm-menu draagt het glas ook dicht (onzichtbaar), zodat de tint niet
+     verspringt terwijl het uitvaagt */
+  .nav .settings-pop {
     background: color-mix(in srgb, var(--c-bg) 72%, transparent);
     -webkit-backdrop-filter: blur(18px) saturate(1.6);
     backdrop-filter: blur(18px) saturate(1.6);
   }
-  :root[data-mode="light"] .nav :is(.nav-links.open, .settings-pop) { background: color-mix(in srgb, var(--c-bg) 74%, transparent); }
+  :root[data-mode="light"] .nav .settings-pop { background: color-mix(in srgb, var(--c-bg) 74%, transparent); }
+  @media (max-width: 900px) {
+    .nav .nav-links {
+      background: color-mix(in srgb, var(--c-bg) 72%, transparent);
+      -webkit-backdrop-filter: blur(18px) saturate(1.6);
+      backdrop-filter: blur(18px) saturate(1.6);
+    }
+    :root[data-mode="light"] .nav .nav-links { background: color-mix(in srgb, var(--c-bg) 74%, transparent); }
+  }
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
 .brand {
@@ -346,6 +356,11 @@ ul { padding: 0; list-style: none; }
   display: none;
 }
 .settings-pop.open { display: block; }
+/* zacht open en dicht (Victors keuze, nov 2026): het paneel staat altijd in de
+   opmaak, onzichtbaar en niet bereikbaar (visibility) tot het open gaat */
+.settings-pop { display: block; visibility: hidden; opacity: 0; transform: translateY(-4px);
+  transition: opacity .2s cubic-bezier(.2, 0, 0, 1), transform .2s cubic-bezier(.2, 0, 0, 1), visibility 0s .2s; }
+.settings-pop.open { visibility: visible; opacity: 1; transform: none; transition: opacity .2s cubic-bezier(.2, 0, 0, 1), transform .2s cubic-bezier(.2, 0, 0, 1), visibility 0s; }
 /* Het paneel groeit niet mee met de tekstgrootte (nov 2026, Victors vraag): alle
    maten hierin staan in px, niet in rem. Anders schoven de knoppen "-" en "+"
    bij elke stap een stukje op, en klikte je bij snel na elkaar inzoomen naast
@@ -1352,6 +1367,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   padding: 40px; background: rgba(6, 5, 5, .92);
 }
 .lightbox.open { display: flex; }
+/* zacht in en uit (Victors keuze, nov 2026); het beeld blijft staan tot hij weg is */
+.lightbox { display: flex; visibility: hidden; opacity: 0; transition: opacity .22s cubic-bezier(.2, 0, 0, 1), visibility 0s .22s; }
+.lightbox.open { visibility: visible; opacity: 1; transition: opacity .22s cubic-bezier(.2, 0, 0, 1), visibility 0s; }
 .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 30px 80px -20px #000; }
 .lightbox-close {
   position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: var(--r-s);
@@ -1388,6 +1406,10 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
     display: none;
   }
   .nav-links.open { display: flex; }
+  /* zacht open en dicht, zoals het instellingenpaneel (Victors keuze, nov 2026) */
+  .nav-links { display: flex; visibility: hidden; opacity: 0; transform: translateY(-6px);
+    transition: opacity .2s cubic-bezier(.2, 0, 0, 1), transform .2s cubic-bezier(.2, 0, 0, 1), visibility 0s .2s; }
+  .nav-links.open { visibility: visible; opacity: 1; transform: none; transition: opacity .2s cubic-bezier(.2, 0, 0, 1), transform .2s cubic-bezier(.2, 0, 0, 1), visibility 0s; }
   .nav-links a { padding: 14px 0; font-size: 1.05rem; border-bottom: 1px solid rgb(var(--c-edge) / .08); }
   .nav-links a.active { border-bottom-color: rgb(var(--c-edge) / .08); }
   .burger { display: inline-flex; }
@@ -2122,3 +2144,21 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
   -webkit-background-clip: text; background-clip: text;
   color: transparent; -webkit-text-fill-color: transparent;
 }
+
+/* Foto's die nog moeten laden, vervagen in beeld (Victors keuze, nov 2026): main.js
+   zet .laadt op een grote foto die bij het in beeld komen nog niet binnen is, en
+   bij het laden .foto-in. Met een animatie en niet met een transition, zodat de
+   overgangen van de gradering en de zoom niet overschreven worden. Al geladen
+   foto's tonen meteen. */
+.frame img.laadt, .org-foto img.laadt { opacity: 0; }
+.frame img.foto-in, .org-foto img.foto-in { animation: foto-in .45s cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes foto-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-pop, .settings-pop.open, .nav-links, .nav-links.open, .lightbox, .lightbox.open { transition: none; transform: none; }
+  .frame img.laadt, .org-foto img.laadt { opacity: 1; }
+  .frame img.foto-in, .org-foto img.foto-in { animation: none; }
+}
+:root[data-motion="reduce"] :is(.settings-pop, .nav-links, .lightbox) { transition: none !important; transform: none !important; }
+:root[data-motion="reduce"] :is(.frame, .org-foto) img.laadt { opacity: 1; }
+:root[data-motion="reduce"] :is(.frame, .org-foto) img.foto-in { animation: none; }
