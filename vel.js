@@ -66,16 +66,38 @@
     const licht = wortel.dataset.mode === "light";
     opties.forEach((o) => o.setAttribute("aria-pressed", String((o.dataset.modus === "light") === licht)));
   };
-  opties.forEach((o) => o.addEventListener("click", () => {
-    const licht = o.dataset.modus === "light";
+  const zetThema = (licht, muis) => {
     if (licht) wortel.dataset.mode = "light"; else wortel.removeAttribute("data-mode");
     if (themaKleur) themaKleur.content = licht ? "#f6f1ea" : "#0c0a0a";
     try { localStorage.setItem("cv-modus", licht ? "light" : "dark"); } catch (e) {}
     toonKeuze();
     // met de muis gekozen: de focus terug naar het vel, zodat Enter het meteen wegveegt
-    if (window.event && window.event.detail > 0) vel.focus({ preventScroll: true });
+    if (muis) vel.focus({ preventScroll: true });
     // de knop in de menubalk en de overgangen tussen secties volgen via data-mode
     window.dispatchEvent(new Event("cv-layout"));
+  };
+  /* Ook hier de wissel "Eclips" (Victors vraag, nov 2026), zoals bij de knop in
+     de menubalk (main.js, css onder "Wissel licht en donker"): de nieuwe versie
+     groeit als een cirkel met een zachte rand vanuit het bolletje waarop je
+     klikt. Is dat thema al gekozen, of kent de browser geen view transitions,
+     dan wisselt het meteen. (Bij minder beweging ligt er geen vel.) */
+  let wisselBezig = false;
+  opties.forEach((o) => o.addEventListener("click", (e) => {
+    const licht = o.dataset.modus === "light", muis = e.detail > 0;
+    if (licht === (wortel.dataset.mode === "light") || !document.startViewTransition) { zetThema(licht, muis); return; }
+    if (wisselBezig) return;
+    wisselBezig = true;
+    const r = (o.querySelector(".vel-bol") || o).getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    wortel.style.setProperty("--vx", x.toFixed(1) + "px");
+    wortel.style.setProperty("--vy", y.toFixed(1) + "px");
+    wortel.classList.add("eclips");
+    const t = document.startViewTransition(() => zetThema(licht, muis));
+    t.ready.then(() => {
+      const straal = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      wortel.animate({ "--vr": ["0px", straal + "px"] },
+        { duration: 1200, easing: "cubic-bezier(.65, 0, .35, 1)", fill: "both", pseudoElement: "::view-transition-new(root)" });
+    }).catch(() => {});
+    t.finished.finally(() => { wortel.classList.remove("eclips"); wisselBezig = false; });
   }));
   toonKeuze();
   const hint = vel.querySelector(".vel-hint");
@@ -114,6 +136,9 @@
     let i = 0;
     const volgende = () => {
       if (weg) return;
+      // tijdens de wissel "Eclips" even niet typen: het deel buiten de cirkel is
+      // een stilstaand beeld, en dan sprong de naam vooruit zodra de cirkel erover kwam
+      if (wortel.classList.contains("eclips")) { setTimeout(volgende, 120); return; }
       if (i >= letters.length) { setTimeout(() => hint.classList.add("toon"), 500); return; }
       const { s, c, el } = letters[i];
       if (letters[i].eerste && wagen.parentNode !== el) zetWagen(el, s);

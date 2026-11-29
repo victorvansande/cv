@@ -530,7 +530,9 @@ later niet opnieuw voorgesteld.
     nov 2026, getoond als video op de echte site). Eerst wisselde alles meteen. Niet
     gekozen: "Vervloeien" (de hele pagina vloeit in 1 s over; halverwege grijzig)
     en "Daglicht" (naar licht stijgt het licht van onderen op, naar donker valt de
-    avond van boven, 1,4 s). Het vel papier wisselt nog meteen.
+    avond van boven, 1,4 s). Ook de bolletjes op het vel papier wisselen met de
+    eclips, vanuit het bolletje waarop je klikt (Victors vraag); het typen pauzeert
+    zolang.
   - *Een klik of tik op het vel gaat ook door* (Victors vraag, nov 2026): wie niet
     begreep dat je moet vegen, slepen of swipen, miste de hele site. Een korte klik
     zonder beweging laat het vel weggaan zoals na een veeg; slepen zonder

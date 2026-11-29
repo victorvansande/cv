@@ -221,8 +221,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   verste hoek (1,2 s), de css onder "Wissel licht en donker" maskeert
   `::view-transition-new(root)` met een cirkel met zachte rand, enkel zolang de
   klasse `.eclips` op `<html>` staat. Een tweede klik tijdens de wissel telt niet.
-  Zonder `startViewTransition` of bij minder beweging wisselt het meteen. Het vel
-  (`vel.js`) wisselt nog meteen. Weinig beweging: enkel de intro, hovers en het lint onder Contact (zie daar). Alles staat open,
+  Zonder `startViewTransition` of bij minder beweging wisselt het meteen. Ook de
+  bolletjes op het vel (`vel.js`) wisselen sinds nov 2026 met de eclips, vanuit het
+  bolletje waarop je klikt (een klik op het al gekozen thema doet niets); zolang
+  de klasse `.eclips` staat, pauzeert het typen, anders sprong de naam vooruit
+  waar de cirkel over het stilstaande beeld van het oude vel kwam. Weinig beweging: enkel de intro, hovers en het lint onder Contact (zie daar). Alles staat open,
   behalve de twee galerijen (werk en fotografie): die zijn op Victors vraag een
   `<details class="fold">` met als voorproef een waaier van zes overlappende,
   licht gedraaide kaartjes (`.peek-kaart`, `--i`), die bij hover verder openwaaiert.
