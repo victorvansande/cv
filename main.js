@@ -905,7 +905,31 @@
       try { localStorage.setItem("cv-modus", licht ? "light" : "dark"); } catch (e) {}
       zetLabel();
     };
-    modeBtn.addEventListener("click", () => zetModus(document.documentElement.dataset.mode !== "light"));
+    /* Wissel "Eclips" (Victors keuze uit drie voorstellen, nov 2026): de nieuwe
+       versie groeit als een cirkel met een zachte rand vanuit de knop over de
+       pagina, een knipoog naar de zonsverduistering in de hero. Via een view
+       transition: de browser maakt een beeld van de oude en de nieuwe versie, en
+       de css (onder "Wissel licht en donker") maskeert de nieuwe met een cirkel
+       waarvan de straal (--vr) hier van 0 tot de verste hoek groeit. Zonder view
+       transitions of bij minder beweging wisselt alles meteen, zoals vroeger. */
+    let wisselBezig = false;
+    modeBtn.addEventListener("click", () => {
+      const licht = wortel.dataset.mode !== "light";
+      if (!document.startViewTransition || geenBeweging()) { zetModus(licht); return; }
+      if (wisselBezig) return;
+      wisselBezig = true;
+      const r = modeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      wortel.style.setProperty("--vx", x.toFixed(1) + "px");
+      wortel.style.setProperty("--vy", y.toFixed(1) + "px");
+      wortel.classList.add("eclips");
+      const t = document.startViewTransition(() => zetModus(licht));
+      t.ready.then(() => {
+        const straal = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        wortel.animate({ "--vr": ["0px", straal + "px"] },
+          { duration: 1200, easing: "cubic-bezier(.65, 0, .35, 1)", fill: "both", pseudoElement: "::view-transition-new(root)" });
+      }).catch(() => {});
+      t.finished.finally(() => { wortel.classList.remove("eclips"); wisselBezig = false; });
+    });
     window.addEventListener("cv-layout", zetLabel);
     zetLabel();
   }

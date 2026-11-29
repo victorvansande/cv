@@ -2012,3 +2012,18 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 :root[data-motion="reduce"].intro #home .hb figcaption,
 :root[data-motion="reduce"].intro #home .hb-beeld { animation: none; }
 @media print { .hb-beeld { display: none; } .hb > .hero { width: auto; padding: 0; color: #000; --g-ink: #000; --g-soft: #222; --g-dim: #555; } }
+
+/* ---------- Wissel licht en donker: "Eclips" ----------
+   Victors keuze uit drie voorstellen (nov 2026): de nieuwe versie groeit als een
+   cirkel met een zachte rand (140 px) vanuit de knop in de menubalk. main.js zet
+   het middelpunt (--vx, --vy) en laat de straal --vr groeien; enkel tijdens de
+   wissel staat de klasse .eclips op <html>, zodat geen andere overgang dit erft.
+   Niet gekozen: "Vervloeien" (de hele pagina vloeit over; halverwege grijzig) en
+   "Daglicht" (licht stijgt van onderen op, de avond valt van boven). */
+@property --vr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+:root.eclips::view-transition-old(root),
+:root.eclips::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root.eclips::view-transition-new(root) {
+  -webkit-mask-image: radial-gradient(circle at var(--vx) var(--vy), #000 var(--vr), transparent calc(var(--vr) + 140px));
+          mask-image: radial-gradient(circle at var(--vx) var(--vy), #000 var(--vr), transparent calc(var(--vr) + 140px));
+}

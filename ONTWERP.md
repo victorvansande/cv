@@ -204,6 +204,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
 | Hint op het vel (typemachine) | Een dun pijltje naar boven dat traag op en neer deint, zonder tekst (de tekst blijft voor schermlezers) | Suggereert het vegen zonder het te benoemen; eerder stonden er een maatlat van streepjes en "veeg omhoog" |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf loopt |
+| Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
 | Naam na de intro | Geen lichtglans meer; de letters landen en blijven staan | De korte witte gloed op het einde was overbodig |
 | Knoppen naar de referenties | Gewone `.doc-btn` met een sterretje in lijn voor het woord "Referentie(s)": wit op donker, het accent op licht, verticaal op het midden van de kleine letters (2 px lager dan het tekstvak) | Subtiel, maar te herkennen als iets bijzonders |
 | Venster met referenties | Lijst met initialen, naam, functie en contact; bij wie een citaat heeft een gevulde knop "Toon citaat" die omklapt naar "Verberg citaat" | Alles te raadplegen zonder extra lengte op de pagina |
@@ -525,3 +526,8 @@ later niet opnieuw voorgesteld.
     gedragsverandering en UX-researcher, omdat er voor UX nog geen bewijs op de
     site staat. Wordt later herbekeken.
   - *Geen lichte vlek meer bij de cursor op de knoppen* (E3, Victors vraag).
+  - *Wissel tussen licht en donker: "Eclips"* (Victors keuze uit drie voorstellen,
+    nov 2026, getoond als video op de echte site). Eerst wisselde alles meteen. Niet
+    gekozen: "Vervloeien" (de hele pagina vloeit in 1 s over; halverwege grijzig)
+    en "Daglicht" (naar licht stijgt het licht van onderen op, naar donker valt de
+    avond van boven, 1,4 s). Het vel papier wisselt nog meteen.

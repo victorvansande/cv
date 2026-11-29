@@ -212,7 +212,15 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   op `<html>`): per sectie een lichte tint uit dezelfde foto en een dieper
   accent. De keuze staat in `localStorage` onder `cv-modus`, bewust niet onder
   het oude `cv-mode` van `v1/`, waar licht de standaard was. Standaard donker.
-  Wie een nieuw palet `.g-*` toevoegt, voegt ook de lichte tegenhanger toe. Weinig beweging: enkel de intro, hovers en het lint onder Contact (zie daar). Alles staat open,
+  Wie een nieuw palet `.g-*` toevoegt, voegt ook de lichte tegenhanger toe.
+  De wissel met de knop in de menubalk is sinds nov 2026 een view transition,
+  "Eclips" (Victors keuze uit drie): main.js (bij `modeBtn`) zet het middelpunt
+  `--vx`/`--vy` op de knop en laat de geregistreerde `--vr` groeien tot de
+  verste hoek (1,2 s), de css onder "Wissel licht en donker" maskeert
+  `::view-transition-new(root)` met een cirkel met zachte rand, enkel zolang de
+  klasse `.eclips` op `<html>` staat. Een tweede klik tijdens de wissel telt niet.
+  Zonder `startViewTransition` of bij minder beweging wisselt het meteen. Het vel
+  (`vel.js`) wisselt nog meteen. Weinig beweging: enkel de intro, hovers en het lint onder Contact (zie daar). Alles staat open,
   behalve de twee galerijen (werk en fotografie): die zijn op Victors vraag een
   `<details class="fold">` met als voorproef een waaier van zes overlappende,
   licht gedraaide kaartjes (`.peek-kaart`, `--i`), die bij hover verder openwaaiert.
