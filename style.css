@@ -1225,6 +1225,7 @@ ul { padding: 0; list-style: none; }
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(to top, #0d1c10 0%, rgb(13 28 16 / .94) 30%, rgb(13 28 16 / .55) 52%, rgb(13 28 16 / 0) 72%);
 }
+.ct-frame figcaption { margin: 0 0 10px; } /* boven de foto, niet eronder */
 .ct-inhoud { padding: 0 clamp(24px, 3.2vw, 44px) 10px; }
 .ct-inhoud .contact { padding-top: 0; }
 .ct-inhoud .contact-list { margin-top: 36px; }

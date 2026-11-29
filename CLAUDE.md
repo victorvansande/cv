@@ -427,7 +427,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   2026), met een iets dichtere tint voor de leesbaarheid.
 - **Contact in de foto** (nov 2026, Victors keuze A "Avondval" uit drie): de
   titel, de tekst met de knoppen en de gegevens staan onderaan in de dronefoto
-  (`figure.frame.ct-frame > .ct-foto > picture + .ct-inhoud`, de figcaption eronder).
+  (`figure.frame.ct-frame > figcaption + .ct-foto > picture + .ct-inhoud`; het bijschrift staat boven de foto, eronder stond het verloren boven het lint).
   Een verloop in de donkere grondkleur van veld stijgt van onderen op tot ongeveer
   halverwege (`.ct-foto::before`); bovenaan houdt `padding-top` de zonsondergang vrij,
   de inhoud bepaalt de rest van de hoogte. De foto blijft ook in licht donker: binnen
