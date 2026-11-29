@@ -209,16 +209,22 @@
      wordt gemeten over de laatste ~80 ms, zodat een snelle veeg op het einde
      telt, ook na een trage aanzet. */
   let y0 = 0, dy = 0, sleept = false, raf = 0, punten = [];
+  /* Een gewone klik of tik telt ook (Victors vraag, nov 2026): wie niet begrijpt
+     dat je moet vegen, miste anders de hele site. Kort (< 500 ms) en amper
+     bewogen (< 10 px) is een klik; dan gaat het vel weg zoals na een veeg. */
+  let tik0 = 0, tikY = 0, tikMax = 0;
   const teken = () => { raf = 0; zetP(dy < 0 ? -dy / innerHeight : -dy * 0.18 / innerHeight); };
   vel.addEventListener("pointerdown", (e) => {
     if (weg || e.target.closest(".vel-hint, .vel-keuze")) return;
     cancelAnimationFrame(anim);
     sleept = true; y0 = e.clientY - (p > 0 ? -p * innerHeight : 0); dy = e.clientY - y0; punten = [[performance.now(), e.clientY]];
+    tik0 = performance.now(); tikY = e.clientY; tikMax = 0;
     vel.setPointerCapture(e.pointerId);
   });
   vel.addEventListener("pointermove", (e) => {
     if (!sleept) return;
     dy = e.clientY - y0;
+    tikMax = Math.max(tikMax, Math.abs(e.clientY - tikY));
     const nu = performance.now();
     punten.push([nu, e.clientY]);
     while (punten.length > 2 && nu - punten[0][0] > 80) punten.shift();
@@ -228,6 +234,7 @@
     if (!sleept) return;
     sleept = false;
     cancelAnimationFrame(raf); raf = 0; teken();
+    if (tikMax < 10 && performance.now() - tik0 < 500) { opzij(); return; }
     const a = punten[0], b = punten[punten.length - 1];
     const vy = b && a && b[0] > a[0] ? (b[1] - a[1]) / (b[0] - a[0]) : 0;   // px per ms, negatief = omhoog
     const vaart = -vy * 1000 / innerHeight;                                // fractie van het scherm per seconde

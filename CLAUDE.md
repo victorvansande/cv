@@ -123,7 +123,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   "portfolio/cv" (`.vel-sub`, Victors vraag; eerst stond er "- CV" achter de
   naam). Een regel zonder cursor houdt de plaats ervan vrij (`.vrij`), zodat de
   gecentreerde regels niet verspringen als de cursor naar de volgende regel gaat. Het
-  vel veeg je omhoog weg (ook scrollen, Enter, spatie, pijltjes), en de site
+  vel veeg je omhoog weg (ook scrollen, Enter, spatie, pijltjes, en sinds nov 2026
+  ook gewoon een klik of tik: korter dan 500 ms en minder dan 10 px bewogen, want wie
+  niet begreep dat je moet vegen, miste de hele site; Victors vraag), en de site
   eronder stelt scherp via een `backdrop-filter`-laag (`.vel-waas`, `--vp`).
   Het inlinescript in de head zet `vel-open` al voor de eerste paint (anders zie
   je eerst even de site); de waas staat enkel aan terwijl het vel beweegt

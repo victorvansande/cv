@@ -214,7 +214,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   `cubic-bezier(.2, 0, 0, 1)`. De gradering van de foto's is bewust traag (0,9 tot 1,2 s).
 - Elke animatie heeft een variant voor minder beweging.
 - Elk gebaar heeft een alternatief met een klik of toets (galerij: pijltjes;
-  vel: Enter en pijltjes; kaart: "Draai om").
+  vel: een klik of tik op het vel, Enter en pijltjes; kaart: "Draai om").
 
 ## 5. Vormen en maten
 
@@ -531,3 +531,8 @@ later niet opnieuw voorgesteld.
     gekozen: "Vervloeien" (de hele pagina vloeit in 1 s over; halverwege grijzig)
     en "Daglicht" (naar licht stijgt het licht van onderen op, naar donker valt de
     avond van boven, 1,4 s). Het vel papier wisselt nog meteen.
+  - *Een klik of tik op het vel gaat ook door* (Victors vraag, nov 2026): wie niet
+    begreep dat je moet vegen, slepen of swipen, miste de hele site. Een korte klik
+    zonder beweging laat het vel weggaan zoals na een veeg; slepen zonder
+    loslaten, lang indrukken en de knopjes voor licht en donker doen dat niet. De
+    hint blijft enkel het pijltje (suggereren, niet benoemen).
