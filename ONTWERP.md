@@ -60,6 +60,10 @@ het ontwerp en over de stappen bij een wijziging.
   animatie die vanzelf blijft lopen. Daarom traag (38 px/s), stil bij hover en
   bij minder beweging, en enkel actief in beeld.
 
+- **Glas ook voor het uitklapmenu en het instellingenpaneel** (Victors vraag,
+  nov 2026), zoals de menubalk: de kleuren van de site schijnen erdoor.
+- **Vel: "portfolio/cv" onder de naam** in plaats van "- CV" erachter, kleiner
+  en gedempt, zodat de naam het eerst gelezen wordt.
 - **De periode zonder werk** (sep 2025 tot mei 2026, bij Ervaring) staat er
   enkel ter informatie (Victors vraag): kleinere, gedempte tekst, minder
   ruimte en geen duur eronder, zodat ze niet leest als een functie.

@@ -225,6 +225,12 @@ ul { padding: 0; list-style: none; }
   font-size: clamp(1.15rem, 3vw, 2.2rem); line-height: 1.1; letter-spacing: .05em; white-space: pre;
   filter: url(#vel-inkt);
 }
+/* de tweede regel: kleiner, gedempt en ruim gespatieerd, zodat de naam het
+   eerst gelezen wordt */
+.vel-sub { margin-top: .9em; font-size: clamp(.78rem, 1.35vw, 1rem); letter-spacing: .32em; color: var(--vel-dim); }
+/* een regel zonder cursor houdt er de plaats van vrij (vel.js), anders
+   verschoof de gecentreerde regel wanneer de cursor wegging of erbij kwam */
+.vel-regel.vrij::after { content: ""; display: inline-block; width: .55em; }
 .vel-letter { display: inline-block; opacity: 0; }
 .vel-letter.aan { animation: vel-aanslag 90ms ease-out forwards; }
 @keyframes vel-aanslag {
@@ -279,14 +285,27 @@ ul { padding: 0; list-style: none; }
    een volledig zwart vlak lazen die als een witte gloed bovenaan, en dat is geen
    glas (Victors vraag, nov 2026). Zonder ondersteuning voor backdrop-filter
    blijft de bijna dekkende balk staan. */
+/* Het glas zit op een laag onder de balk (::before) en niet op de balk zelf:
+   een element met backdrop-filter laat zijn kinderen enkel vervagen wat in dat
+   element zit. Zo kunnen het uitklapmenu op gsm en het instellingenpaneel, die
+   in de balk staan, ook zelf glas zijn over de site (Victors vraag). */
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .nav {
+  .nav { background: none; border-bottom-color: rgb(var(--c-edge) / .09); }
+  .nav::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: color-mix(in srgb, var(--c-bg) 66%, transparent);
     -webkit-backdrop-filter: blur(18px) saturate(1.6);
     backdrop-filter: blur(18px) saturate(1.6);
-    border-bottom-color: rgb(var(--c-edge) / .09);
   }
-  :root[data-mode="light"] .nav { background: color-mix(in srgb, var(--c-bg) 68%, transparent); }
+  :root[data-mode="light"] .nav::before { background: color-mix(in srgb, var(--c-bg) 68%, transparent); }
+  /* uitklapmenu (gsm) en instellingenpaneel: hetzelfde glas, iets dichter, zodat
+     de tekst erop goed leesbaar blijft boven een foto */
+  .nav .nav-links.open, .nav .settings-pop {
+    background: color-mix(in srgb, var(--c-bg) 72%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+  }
+  :root[data-mode="light"] .nav :is(.nav-links.open, .settings-pop) { background: color-mix(in srgb, var(--c-bg) 74%, transparent); }
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
 .brand {

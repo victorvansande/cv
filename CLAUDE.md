@@ -111,8 +111,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `.tel-maat` (houdt de breedte vast) en `.tel-live` (aria-hidden, telt op).
   `hertelGetallen()` zet het scheidingsteken volgens de taal (10.000 / 10,000).
 - **Het vel papier** (`vel.js`, sinds nov 2026): bij het eerste bezoek in een
-  sessie ligt een vel papier over de site waarop "Victor Van Sande - CV" getypt
-  wordt in Special Elite met een inktfilter (`#vel-inkt` in `index.html`). Het
+  sessie ligt een vel papier over de site waarop "Victor Van Sande" getypt
+  wordt in Special Elite met een inktfilter (`#vel-inkt` in `index.html`), en
+  na een regelterugloop daaronder kleiner, gedempt en ruim gespatieerd
+  "portfolio/cv" (`.vel-sub`, Victors vraag; eerst stond er "- CV" achter de
+  naam). Een regel zonder cursor houdt de plaats ervan vrij (`.vrij`), zodat de
+  gecentreerde regels niet verspringen als de cursor naar de volgende regel gaat. Het
   vel veeg je omhoog weg (ook scrollen, Enter, spatie, pijltjes), en de site
   eronder stelt scherp via een `backdrop-filter`-laag (`.vel-waas`, `--vp`).
   Het inlinescript in de head zet `vel-open` al voor de eerste paint (anders zie
@@ -416,7 +420,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - **Menubalk**: glas (backdrop-filter blur en saturate over een halfdoorzichtige
   tint, enkel een dunne lijn onderaan), met de bijna dekkende balk als terugval.
   Geen lichtverloop, lichtrand of schaduw: op zwart lazen die als een witte
-  gloed (Victors vraag, nov 2026).
+  gloed (Victors vraag, nov 2026). Het glas zit op `.nav::before`, niet op de
+  balk zelf: een element met backdrop-filter laat zijn kinderen enkel vervagen
+  wat erin zit. Zo zijn ook het uitklapmenu op gsm (`.nav-links.open`) en het
+  instellingenpaneel (`.settings-pop`) glas over de site (Victors vraag, nov
+  2026), met een iets dichtere tint voor de leesbaarheid.
 - **Raakvlakken**: kleine knoppen (menubalk, galerij, diploma's) krijgen een
   onzichtbare `::after` rond zich, zodat ze 44 px hoog zijn zonder er anders uit
   te zien (css onderaan "Toegankelijkheid zonder zichtbaar verschil"). `404.html`
