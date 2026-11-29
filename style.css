@@ -471,7 +471,18 @@ ul { padding: 0; list-style: none; }
   /* ruimte voor de uithalen bij background-clip: text, zonder dat de tekstloop verschuift */
   padding-inline: .06em; margin-inline: -.06em;
 }
-.hero-side { grid-column: 8 / span 5; }
+.hero-side { grid-column: 8 / span 5; grid-row: 1 / span 2; }
+/* De regel met huidige rol, beschikbaarheid en regio staat onder de naam (Victors
+   keuze C uit vier, nov 2026): naast de langere tekst rechts bleef onder de naam
+   anders een groot leeg vlak. Naam in rij 1, deze regel in rij 2, de tekst rechts
+   over beide rijen. */
+.hero-name { grid-row: 1; }
+.hero > .hero-onder { grid-column: 1 / span 7; grid-row: 2; align-self: start; margin-top: -14px; }
+/* de regio breekt nooit na het streepje: als het niet past, gaat ze in haar geheel naar de volgende regel */
+.hero-meta [data-i18n="tldr_avail_sub"] { white-space: nowrap; } /* dichter bij de naam dan de rij-afstand van 28 px */
+/* de tekst rechts loopt over beide rijen; zijn extra hoogte gaat naar de onderste
+   rij, anders groeide ook de rij van de naam en zakte deze regel van de naam weg */
+@media (min-width: 1181px) { .hb > .hero { grid-template-rows: auto 1fr; } }
 /* portret als afgeronde rechthoek naast "Victor" (geen volledige pil, zoals de
    rest van de site); main.js zet plaats, maat en hoekafronding (--pr, 14 % van
    de hoogte) */
@@ -1470,13 +1481,16 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    Alles eindigt samen met de pil (1,45 s), daarna ruimt main.js op. */
 :root.intro #home .frame,
 :root.intro #home .hero-side,
+:root.intro #home .hero-onder,
 :root.intro #home .essentie { animation: v-rest .8s cubic-bezier(.2, .7, .2, 1) .25s both; will-change: opacity, transform; }
 :root.intro #home .hero-side { animation-delay: .45s; }
+:root.intro #home .hero-onder { animation-delay: .5s; }
 :root.intro #home .essentie { animation-duration: .85s; animation-delay: .6s; }
 :root.intro:not(.go) .hero-name,
 :root.intro:not(.go) .hero-name .grad-text,
 :root.intro:not(.go) #home .frame,
 :root.intro:not(.go) #home .hero-side,
+:root.intro:not(.go) #home .hero-onder,
 :root.intro:not(.go) #home .essentie { animation-play-state: paused; }
 @keyframes v-name {
   /* main.js meet de schermmaat en zet --vtx, --vty en --vs zo dat de naam bij
@@ -1502,13 +1516,14 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    klasse weg, maar deze regels vangen het op als het script niet loopt */
 @media (prefers-reduced-motion: reduce) {
   :root.intro .hero-name, :root.intro .hero-name .grad-text,
-  :root.intro #home .frame, :root.intro #home .hero-side, :root.intro #home .essentie { animation: none; }
+  :root.intro #home .frame, :root.intro #home .hero-side, :root.intro #home .hero-onder, :root.intro #home .essentie { animation: none; }
   :root.intro .hero-name .grad-text { background-image: var(--grad-ink); }
 }
 :root[data-motion="reduce"].intro .hero-name,
 :root[data-motion="reduce"].intro .hero-name .grad-text,
 :root[data-motion="reduce"].intro #home .frame,
 :root[data-motion="reduce"].intro #home .hero-side,
+:root[data-motion="reduce"].intro #home .hero-onder,
 :root[data-motion="reduce"].intro #home .essentie { animation: none; }
 :root[data-motion="reduce"].intro .hero-name .grad-text { background-image: var(--grad-ink); }
 
@@ -1994,6 +2009,9 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
   .hb-beeld::after { background: linear-gradient(to bottom, rgb(12 10 10 / 0) 0, rgb(12 10 10 / 0) calc(clamp(320px, 44vw, 460px) * .45), var(--g-bg) clamp(320px, 44vw, 460px)); }
   .hb > .hero { align-self: end; padding: calc(clamp(320px, 44vw, 460px) * .62) clamp(24px, 3.4vw, 40px) 36px; }
   .hb > .hero > .hero-name { grid-column: 1 / -1; }
+  /* onder elkaar: naam, de regel eronder, dan de tekst (gewone volgorde) */
+  .hb > .hero > :is(.hero-name, .hero-onder, .hero-side) { grid-row: auto; }
+  .hb > .hero > .hero-onder { grid-column: 1 / -1; font-size: .93rem; margin-top: -10px; }
 }
 @media (min-width: 901px) and (max-width: 1180px) {
   .hb > .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); }

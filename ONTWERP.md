@@ -576,3 +576,10 @@ later niet opnieuw voorgesteld.
     "Ik schrijf, ontwerp en organiseer." loopt van karmijn naar goud. Daarmee komt
     karmijn, dat spaarzaam blijft, op één plek meer in de hero. Niet gekozen: A
     (openingszin in goud), B (de rollen in goud), D (beide in goud).
+  - *Huidige rol, beschikbaarheid en regio onder de naam* (Victors keuze C uit vier,
+    nov 2026): sinds de tekst rechts langer werd, bleef onder de naam een groot
+    leeg vlak. Die regel staat nu net onder de naam (op de pc in een eigen rij, de
+    tekst rechts loopt over beide rijen; de onderste rij vangt de extra hoogte op).
+    Op gsm en halve vensters staat ze onder de naam, voor de rest. Niet gekozen: A
+    (naam lijnt onderaan uit met de tekst), B (knoppen onder de naam), D (gegevens
+    en knoppen onder de naam; liet rechts een gat).

@@ -507,6 +507,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   transition met `.taalwissel`, 0,22 s) en referentievensters die zacht sluiten
   (`sluitZacht` in main.js, klasse `.sluit`, ook bij Escape via het cancel-event).
   Tijdens de eclips krijgt geen andere knop een klik: dat is de view transition.
+- **Onder de naam in de hero** staat de regel met huidige rol, beschikbaarheid en
+  regio (`.hero-meta.hero-onder`, sinds nov 2026, Victors keuze): buiten
+  `.hero-side`, direct na de h1. Op de pc staat ze in rij 2 van het raster (de naam
+  in rij 1, `.hero-side` over beide rijen, `grid-template-rows: auto 1fr`, anders
+  verdeelde het raster de extra hoogte van de tekst rechts ook over de rij van de
+  naam). De regel staat in de intro mee in de trap (`v-rest`, 0,5 s). De selector
+  is `.hero > .hero-onder`: de algemene `.hero-meta` staat verderop en won anders.
 - De openingszin van de hero (`hero_role` in `.hero-lead`) loopt van karmijn naar
   goud zoals de heroknoppen (Victors keuze, nov 2026), een gewone inline span met
   `background-clip: text`, geen inline-block letters (WebKit).
