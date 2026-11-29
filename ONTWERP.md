@@ -538,3 +538,19 @@ later niet opnieuw voorgesteld.
     zonder beweging laat het vel weggaan zoals na een veeg; slepen zonder
     loslaten, lang indrukken en de knopjes voor licht en donker doen dat niet. De
     hint blijft enkel het pijltje (suggereren, niet benoemen).
+  - *Openingstekst en doelrollen na een vragenlijst* (B1, Victors keuze, nov 2026).
+    Uit zijn antwoorden: mensen komen naar hem om iets helder te schrijven, iets
+    vorm te geven en om mee te denken; zijn verschil is tekst én beeld zelf maken;
+    hij organiseert en houdt het overzicht; analytisch en warm in de omgang; eerst
+    uitzoeken, en besluiteloosheid stoort hem; de meeste energie uit contact met
+    mensen; wil naar cultuur, media of een bureau, over drie jaar strategie bepalen,
+    liever niet lesgeven; één woord om te onthouden: veelzijdig; jeugdwerk niet
+    centraal. Gekozen tekst (variant C, "Hoe ik werk"): "Ik schrijf, ontwerp en
+    organiseer. Ik denk analytisch en werk graag met mensen: eerst uitzoeken wie ik
+    wil bereiken, dan beslissen en maken. Een tekst krijgt bij mij vaak meteen zijn
+    beeld, want buiten het werk fotografeer ik ook." Doelrollen: communicatie- of
+    PR-medewerker, contentmaker of eventcoördinator, bij voorkeur in de cultuur,
+    de media of bij een bureau. Titel en linkafbeelding: "Communicatie, content en
+    events". Niet gekozen: variant A (zakelijker, tekst, beeld en website) en B
+    (met de 10.000+ bezoekers vooraan, herhaalde "In één oogopslag"); rollen zonder
+    sectoren, met junior accountmanager, of de voorlopige set van voorstel A.

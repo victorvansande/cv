@@ -10,8 +10,8 @@ window.I18N = {
        main.js zelf oppikt bij het wisselen van taal */
     skip_link: `Skip to the content`,
     colofon: `Site designed by Victor Van Sande`,
-    doc_title: `Victor Van Sande · Communication, content and projects`,
-    doc_desc: `Portfolio and CV of Victor Van Sande, master in communication studies. Looking for a role as a communications officer, content marketer or project coordinator.`,
+    doc_title: `Victor Van Sande · Communication, content and events`,
+    doc_desc: `Portfolio and CV of Victor Van Sande, master in communication studies. Looking for a role as a communications or PR officer, content creator or event coordinator, preferably in culture, media or at an agency.`,
     /* nav */
     nav_werk: `Portfolio`,
     nav_over: `About`,
@@ -25,8 +25,8 @@ window.I18N = {
 
     /* hero */
     hero_eyebrow: `Available part-time`,
-    hero_role: `Communication, content and projects.`,
-    hero_zoek: `I am looking for a role as a <b>communications officer</b>, <b>content marketer</b> or <b>project coordinator</b>.`,
+    hero_role: `I write, design and organise.`,
+    hero_zoek: `I am looking for a role as a <b>communications or PR officer</b>, <b>content creator</b> or <b>event coordinator</b>, preferably in culture, media or at an agency.`,
     set_view: `View`,
     set_compact: `Compact view`,
     stack_more: `Read more`,
@@ -37,7 +37,7 @@ window.I18N = {
     vel_hint: `Swipe up`,
     lint_txt: `Let's work together`,
     ess_h: `At a glance`,
-    hero_lead_2: `I approach communication analytically and scientifically, without losing sight of the person behind the message.`,
+    hero_lead_2: `I think analytically and like working with people: first find out who I want to reach, then decide and make. A text often gets its image right away, since I also photograph outside work.`,
     hero_cta_work: `See my work`,
     hero_kort: `Short on time? Read the compact version`,
     hero_cta_cv: `Download/print CV`,

@@ -263,7 +263,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   het verkleinen van het venster herstelde het zich, want dan werd opnieuw
   gemeten). `koppen()` slaat daarom de compacte weergave over en draait opnieuw
   bij elke wissel van `data-view`. Elke nieuwe meting volgt die regel. Ook de
-  hero lijnt zo uit: de bovenkant van de hoofdletters van de eerste regel van de inleiding ("Communicatie, content en projecten.")
+  hero lijnt zo uit: de bovenkant van de hoofdletters van de eerste regel van de inleiding ("Ik schrijf, ontwerp en organiseer.")
   op die van "VICTOR" (`heroLijn`, gemeten met offsetTop, dat transformaties
   negeert, zodat het ook tijdens de intro klopt), en ook het slot van Contact: de eerste regel rechts op "STUUR" (`contactLijn`, enkel als ze naast elkaar staan, boven 1180 px). Naast een titel mag de tekst 70 tekens breed zijn. De grote foto's
   hebben hoeken van 12 px; op gsm onder 700 px lopen ze van rand tot rand,
@@ -599,10 +599,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 Bekend bij Victor, nog niet beslist. Uit de review van nov 2026 vroeg Victor
 om hem hier later aan te herinneren (de nummers verwijzen naar die review):
 
-- **B1** Doelrollen staan er voorlopig (Victor koos voorstel A "tijdelijk":
-  communicatiemedewerker, contentmarketeer, projectcoördinator; zie ONTWERP.md).
-  Later herbekijken, en daarmee ook de beslissing over fotografie en effecten
-  (G2, en daarmee D3 en E3). De vlek bij de cursor is al weg (E3).
+- **G2** Met de doelrollen van nov 2026 (communicatie of PR, content, events,
+  bij voorkeur cultuur, media of een bureau; zie ONTWERP.md) de beslissing over
+  fotografie en effecten nemen, en daarmee D3 en E3. De vlek bij de cursor is al
+  weg (E3).
 - **B2** Echt werk toevoegen als cases (doel, aanpak, resultaat met een cijfer):
   Victor levert documenten aan die hij voor zijn werk maakte (Gekkoo, KSA).
   De portfoliogalerij wordt daarbij een raster met duidelijke titels, met
