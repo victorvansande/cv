@@ -2226,3 +2226,88 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 @media (max-width: 900px) and (pointer: coarse) {
   .hero-name { font-size: calc((100vw - 2 * var(--gutter)) * .248); }
 }
+
+/* ---------- Hero in de foto ----------
+   Victors keuze (nov 2026), voorstel B "Sikkel rechts" uit drie, samen met
+   Contact in de foto: de opening en het einde van de site staan in hun foto,
+   de secties ertussen niet (dat herhaalde zich te veel en maakte de lichte
+   versie donker). De zonsverduistering staat rechts en loopt links over in het
+   zwart; de naam, de inleiding en de knoppen staan op dat zwart, zodat de
+   sikkel vrij blijft. Onder 1181 px staat de foto bovenaan en de tekst eronder.
+   De figure staat op display: contents: het bijschrift, het beeld (.hb-beeld)
+   en de tekst (.hero) liggen zo in één raster. De naam kan niet in de figure
+   zelf, want de intro laat de foto infaden terwijl de naam al groot in beeld
+   staat. Zoals bij Contact blijft de foto in licht donker: in het beeld en de
+   tekst gelden altijd de donkere kleuren van het palet eclipse. */
+.hb { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hb > .frame-hero { display: contents; }
+.hb figcaption { grid-row: 1; grid-column: 1; margin: 0 0 10px; }
+.hb-beeld, .hb > .hero {
+  --g-bg: #0c0a0a; --g-ink: #efe9e2; --g-soft: #c9c1b8; --g-dim: #9a9087; --g-line: #36291c; --g-acc: #e0a870; --g-acc2: #d75363;
+  --grad-ink: linear-gradient(var(--g-ink), var(--g-ink));
+}
+.hb-beeld {
+  grid-row: 2; grid-column: 1; position: relative; overflow: hidden; isolation: isolate;
+  border-radius: var(--r-l); background: var(--g-bg); min-height: clamp(560px, 46vw, 700px);
+}
+/* .hb .hb-beeld ervoor: .frame-hero img en de regels per schermbreedte wegen anders mee */
+.hb .hb-beeld img {
+  --fr: 0px; position: absolute; top: 0; bottom: 0; left: 40%; right: -4%; z-index: -2;
+  width: auto; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 52%;
+}
+.hb-beeld::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(to right, var(--g-bg) 0%, var(--g-bg) 44%, rgb(12 10 10 / .7) 53%, rgb(12 10 10 / 0) 70%), /* tot voorbij de linkerrand van de foto (40 %), anders zag je die rand als een dun lijntje */
+    linear-gradient(to top, rgb(12 10 10 / .55), rgb(12 10 10 / 0) 30%);
+}
+.hb > .hero {
+  grid-row: 2; grid-column: 1; position: relative; z-index: 1; align-self: center;
+  grid-template-columns: minmax(0, 1fr); row-gap: 28px; width: min(640px, 52%);
+  padding: 56px clamp(28px, 3.4vw, 48px); color: var(--g-ink);
+}
+.hb > .hero > .hero-name { grid-column: 1; font-size: clamp(4rem, 7.4vw, 8.2rem); }
+.hb > .hero > .hero-side { grid-column: 1; }
+.hb > .hero .btn-line { border-color: color-mix(in srgb, var(--g-ink) 40%, transparent); }
+/* tot 1180 px: de foto bovenaan, de tekst eronder op het zwart */
+@media (max-width: 1180px) {
+  .hb-beeld { min-height: 0; }
+  .hb .hb-beeld img { left: 0; right: 0; bottom: auto; width: 100%; height: clamp(320px, 44vw, 460px); object-position: 50% 50%; }
+  .hb-beeld::after { background: linear-gradient(to bottom, rgb(12 10 10 / 0) 0, rgb(12 10 10 / 0) calc(clamp(320px, 44vw, 460px) * .45), var(--g-bg) clamp(320px, 44vw, 460px)); }
+  .hb > .hero { width: auto; align-self: end; padding: calc(clamp(320px, 44vw, 460px) * .62) clamp(24px, 3.4vw, 40px) 36px; }
+  .hb > .hero > .hero-name { grid-column: 1 / -1; }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .hb > .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter) - 2 * clamp(24px, 3.4vw, 40px) - 16px) * .25); }
+  .hb > .hero > .hero-side { grid-column: 1 / -1; }
+  /* de naam is hier zo breed als het venster: hij begint lager, zodat hij niet over de sikkel valt */
+  .hb > .hero { padding-top: calc(clamp(320px, 44vw, 460px) * .8); }
+}
+@media (max-width: 900px) {
+  .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter) - 2 * clamp(24px, 3.4vw, 40px) - 16px) * .25); }
+}
+@media (max-width: 900px) and (pointer: coarse) {
+  .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter) - 2 * clamp(24px, 3.4vw, 40px)) * .248); }
+}
+@media (max-width: 700px) {
+  .hb-beeld { border-radius: 0; margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
+  .hb .hb-beeld img { height: 330px; }
+  .hb-beeld::after { background: linear-gradient(to bottom, rgb(12 10 10 / 0) 0, rgb(12 10 10 / 0) 150px, var(--g-bg) 330px); }
+  .hb > .hero { padding: 250px 0 30px; }
+  .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter) - 16px) * .25); }
+  .hb figcaption { padding: 0; }
+}
+@media (max-width: 700px) and (pointer: coarse) {
+  .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter)) * .248); }
+}
+/* de intro liet de figure infaden; die heeft nu geen eigen vak meer, dus faden
+   het bijschrift en het beeld zelf in, met dezelfde timing */
+:root.intro #home .hb figcaption,
+:root.intro #home .hb-beeld { animation: v-rest .8s cubic-bezier(.2, .7, .2, 1) .25s both; will-change: opacity, transform; }
+:root.intro:not(.go) #home .hb figcaption,
+:root.intro:not(.go) #home .hb-beeld { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { :root.intro #home .hb figcaption, :root.intro #home .hb-beeld { animation: none; } }
+:root[data-motion="reduce"].intro #home .hb figcaption,
+:root[data-motion="reduce"].intro #home .hb-beeld { animation: none; }
+@media print { .hb-beeld { display: none; } .hb > .hero { width: auto; padding: 0; color: #000; --g-ink: #000; --g-soft: #222; --g-dim: #555; } }

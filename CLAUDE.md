@@ -425,6 +425,18 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   wat erin zit. Zo zijn ook het uitklapmenu op gsm (`.nav-links.open`) en het
   instellingenpaneel (`.settings-pop`) glas over de site (Victors vraag, nov
   2026), met een iets dichtere tint voor de leesbaarheid.
+- **Hero in de foto** (nov 2026, Victors keuze, voorstel B "Sikkel rechts" uit
+  drie): de zonsverduistering staat rechts en loopt links over in het zwart, waar
+  de naam met de pil, de inleiding en de knoppen staan. Opbouw: `.hb` is een raster
+  met `figure.frame-hero` op `display: contents` (bijschrift in rij 1, `.hb-beeld`
+  met de foto in rij 2) en `.hero` in dezelfde cel als het beeld. De naam staat
+  bewust niet in de figure: de intro laat de foto infaden (nu `.hb-beeld` en het
+  bijschrift zelf, want een figure op `display: contents` heeft geen vak) terwijl de
+  naam al groot in beeld staat. Onder 1181 px staat de foto bovenaan en de tekst
+  eronder. In het beeld en de tekst gelden altijd de donkere `--g-*` van eclipse,
+  ook `--grad-ink` en `--g-acc2`, zodat de naam ook in licht licht blijft. Enkel de
+  opening en het einde staan in hun foto; elke sectie zo is geprobeerd en afgewezen
+  (zie ONTWERP.md).
 - **Contact in de foto** (nov 2026, Victors keuze A "Avondval" uit drie): de
   titel, de tekst met de knoppen en de gegevens staan onderaan in de dronefoto
   (`figure.frame.ct-frame > figcaption + .ct-foto > picture + .ct-inhoud`; het bijschrift staat boven de foto, eronder stond het verloren boven het lint).

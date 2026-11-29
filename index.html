@@ -53,7 +53,7 @@
       } catch (e) { /* private mode: intro wordt gewoon overgeslagen */ }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=368" />
+  <link rel="stylesheet" href="style.css?v=369" />
   <script src="i18n.js?v=104" defer></script>
   <script src="vel.js?v=9" defer></script>
   <script src="main.js?v=136" defer></script>
@@ -267,23 +267,33 @@
        beweegt. De tinten zijn gemeten op de foto's zelf (zie style.css). -->
   <div class="sec grade g-eclipse" id="home">
     <div class="wrap">
-      <figure class="frame frame-hero">
-        <picture><source media="(max-width: 700px)" srcset="assets/photos/m/zonsverduistering.webp" type="image/webp" /><img src="assets/photos/zonsverduistering.jpg" alt="Close-up van een zonsverduistering met een gloeiende rand" width="1600" height="1200" fetchpriority="high" /></picture>
-        <figcaption data-i18n="photo_eclipse_t">Astrofotografie · Zonsverduistering</figcaption>
-      </figure>
-      <div class="hero">
-        <h1 class="hero-name prism-host" translate="no"><span class="grad-text">Victor Van Sande</span></h1>
-        <div class="hero-side">
-          <p class="hero-lead"><span data-i18n="hero_role">Communicatiewetenschapper.</span> <span data-i18n="hero_lead_2">Ik benader communicatie op een analytische, wetenschappelijke manier, zonder daarbij de mens achter de boodschap uit het oog te verliezen.</span></p>
-          <p class="hero-meta"><span data-i18n="tldr_role_val">Fondsenwerver bij Gekkoo</span> · <span data-i18n="hero_eyebrow">Halftijds beschikbaar</span> · <span data-i18n="tldr_avail_sub">Regio Herentals&ndash;Antwerpen</span></p>
-          <div class="btn-row">
-            <a href="assets/cv-victor-van-sande.pdf" download class="btn"><span data-i18n="hero_cta_cv">Download/print CV</span></a>
-            <a href="#portfolio" class="btn btn-line"><span data-i18n="hero_cta_work">Bekijk mijn portfolio</span></a>
+      <!-- Hero in de foto (Victors keuze, nov 2026, voorstel B "Sikkel rechts"):
+           de zonsverduistering staat rechts en loopt links over in het zwart,
+           waar de naam, de inleiding en de knoppen staan. De figure staat op
+           display: contents, zodat bijschrift, foto en tekst in één raster
+           (.hb) kunnen liggen: de naam mag niet in de figure zelf, want de
+           intro laat de foto infaden en de naam moet dan al zichtbaar zijn.
+           De foto blijft ook in licht donker (style.css, "Hero in de foto"). -->
+      <div class="hb">
+        <figure class="frame frame-hero">
+          <figcaption data-i18n="photo_eclipse_t">Astrofotografie · Zonsverduistering</figcaption>
+          <div class="hb-beeld"><picture><source media="(max-width: 700px)" srcset="assets/photos/m/zonsverduistering.webp" type="image/webp" /><img src="assets/photos/zonsverduistering.jpg" alt="Close-up van een zonsverduistering met een gloeiende rand" width="1600" height="1200" fetchpriority="high" /></picture></div>
+        </figure>
+        <div class="hero">
+          <h1 class="hero-name prism-host" translate="no"><span class="grad-text">Victor Van Sande</span></h1>
+          <div class="hero-side">
+            <p class="hero-lead"><span data-i18n="hero_role">Communicatiewetenschapper.</span> <span data-i18n="hero_lead_2">Ik benader communicatie op een analytische, wetenschappelijke manier, zonder daarbij de mens achter de boodschap uit het oog te verliezen.</span></p>
+            <p class="hero-meta"><span data-i18n="tldr_role_val">Fondsenwerver bij Gekkoo</span> · <span data-i18n="hero_eyebrow">Halftijds beschikbaar</span> · <span data-i18n="tldr_avail_sub">Regio Herentals&ndash;Antwerpen</span></p>
+            <div class="btn-row">
+              <a href="assets/cv-victor-van-sande.pdf" download class="btn"><span data-i18n="hero_cta_cv">Download/print CV</span></a>
+              <a href="#portfolio" class="btn btn-line"><span data-i18n="hero_cta_work">Bekijk mijn portfolio</span></a>
+            </div>
+            <!-- Naar de compacte weergave (stapel.js); zonder script verborgen,
+                 want dan is er geen stapel. -->
+            <button type="button" class="kort-knop" data-naar-compact hidden><span data-i18n="hero_kort">Weinig tijd? Lees de compacte versie</span><span class="kort-pijl" aria-hidden="true">&rarr;</span></button>
           </div>
-          <!-- Naar de compacte weergave (stapel.js); zonder script verborgen,
-               want dan is er geen stapel. -->
-          <button type="button" class="kort-knop" data-naar-compact hidden><span data-i18n="hero_kort">Weinig tijd? Lees de compacte versie</span><span class="kort-pijl" aria-hidden="true">&rarr;</span></button>
         </div>
+
       </div>
 
       <!-- De essentie staat open. Ze zat achter een knop, maar wie snel wil
