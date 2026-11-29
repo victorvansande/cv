@@ -425,6 +425,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   wat erin zit. Zo zijn ook het uitklapmenu op gsm (`.nav-links.open`) en het
   instellingenpaneel (`.settings-pop`) glas over de site (Victors vraag, nov
   2026), met een iets dichtere tint voor de leesbaarheid.
+- **Iconen bij Contact** (nov 2026, Victors keuze F uit zes voorstellen): elk veld
+  van `.contact-list` heeft een icoon uit Streamline Flex (lijn, CC BY 4.0) als
+  inline svg (`.cl-ico`, 18 px, in het accent). De vertaalsleutel staat daarom op een
+  eigen span in de `dt`, niet op de `dt` zelf (anders wist de taalwissel het icoon).
+  Naamsvermelding in een commentaar boven de lijst en in README.md. Bij LinkedIn
+  een naamkaartje: Streamline heeft geen merklogo's. Het mailadres breekt op heel
+  smalle schermen na de `@` (`<wbr>`).
 - **Glas voor alles wat openklapt** (nov 2026, Victors vraag): naast het
   uitklapmenu en de instellingen zijn ook de referentievensters (`.refbox`), het
   voorproefvenster (`.docbox-paneel`, draagt `g-schelde` van Portfolio) en het

@@ -58,3 +58,10 @@ moet de PDF apart opnieuw gegenereerd worden, want die loopt niet automatisch me
 ```powershell
 powershell -ExecutionPolicy Bypass -File assets/og-gen.ps1
 ```
+
+## Naamsvermelding
+
+De iconen bij de contactgegevens komen uit Streamline Flex (lijnversie) van
+Streamline (streamlinehq.com), onder de licentie CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Ze staan ongewijzigd als
+inline svg in `index.html`.

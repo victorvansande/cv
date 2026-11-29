@@ -417,3 +417,9 @@ later niet opnieuw voorgesteld.
   tint de grondkleur van de sectie waar ze bij horen. Het voorproefvenster had eerst
   de algemene kleuren van de site; het draagt nu het palet van Portfolio. De lichtbak
   voor foto's blijft bewust donker: een foto bekijk je op een rustige, donkere grond.
+- **Iconen bij de contactgegevens** (Victors keuze, nov 2026): Streamline Flex, voorstel
+  F uit zes (proefpagina met Phosphor, Iconoir, Solar, MingCute, Teenyicons en
+  Streamline Flex). Gekozen om de licht gebogen lijnen die met de hand getekend lijken,
+  dicht bij het typemachinevel en de analoge foto's. Niet gekozen: Phosphor Light (fijn,
+  gaat op in de letter), Iconoir (open schets), Solar (twee tinten), MingCute (zacht en
+  vol) en Teenyicons (klein raster, het strakst).

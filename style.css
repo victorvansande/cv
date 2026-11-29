@@ -1204,7 +1204,16 @@ ul { padding: 0; list-style: none; }
    een pijl die bij hover een stukje opschuift */
 .contact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 40px; border-top: 1px solid var(--g-line); }
 .contact-list > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--g-line); }
-.contact-list dt { font-size: .83rem; color: var(--g-dim); flex-shrink: 0; }
+.contact-list dt { display: inline-flex; align-items: center; gap: 10px; font-size: .83rem; color: var(--g-dim); flex-shrink: 0; }
+/* de iconen (Streamline Flex, CC BY 4.0, zie de html) in het accent, zoals de pijltjes */
+.cl-ico { flex-shrink: 0; color: var(--g-acc); }
+/* op smalle gsm's (iPhone SE, 375 px) brak het mailadres door het icoon af op
+   "gmail.co / m": daar iets minder ruimte rond het icoon en een iets kleinere waarde */
+@media (max-width: 400px) {
+  .contact-list dt { gap: 7px; }
+  .contact-list > div { gap: 10px; }
+  .contact-list dd { font-size: 1.04rem; }
+}
 .contact-list dd { margin: 0; font-weight: 500; font-size: 1.15rem; text-align: right; overflow-wrap: anywhere; }
 .contact-list a { text-decoration: none; }
 .contact-list a::after { content: "\2192"; display: inline-block; margin-left: .35em; color: var(--g-acc); transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
