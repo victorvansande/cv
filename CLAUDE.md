@@ -161,7 +161,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   inktkleur (`.gesplitst`): WebKit (iPhone) tekent background-clip: text niet
   door in inline-block letters, en dan was de naam onzichtbaar. Daarna
   is de naam bij hover een Tech Text (eigen bouw naar React Bits): de
-  letter onder de cursor wordt een lijnletter met een glijdend kader en label,
+  letter onder de cursor vult zich met de Grainient van de knoppen (karmijn naar goud, met korrel, `background-clip: text`; eerst een lijnletter met knipperende vierkantjes, die op Victors vraag weg zijn) met een glijdend kader en label,
   een klik laat letters opspringen. Elke klikbare knop in een sectie (`.btn`,
   `.doc-btn` "Bekijk diploma/brevet" en de referentieknoppen, `.gal-btn` de galerijpijltjes, `.stack-hoek a`, `.ref-citeer` in de referentievensters)
   krijgt bij hover een korrelig verloop ("Grainient", css onder die naam; sinds nov 2026 een
@@ -174,7 +174,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   (`inset: -1px`), anders bleef in elke hoek een donker sikkeltje over. Wie een
   nieuwe knop toevoegt, zet hem in die lijst (ook in main.js voor de cursorvlek). In het palet van de hero (`.g-eclipse`) loopt het verloop van
   karmijn (`--g-acc2`) naar goud, en de nummers van "In één oogopslag" en het
-  kader, label en de vlekjes van de Tech Text op de naam staan in
+  kader en label van de Tech Text op de naam staan in
   karmijn (css onder "Hero: karmijn als tweede accent"). Niet de trefwoorden en niet de menubalk. Rechts van "Victor" staat een
   pil met het portret (`.hero-pil`, `assets/victor-profiel.jpg`), die in de h1 zelf
   staat zodat ze tijdens de intro mee krimpt met de naam (eerst stond ze in `.hero`
@@ -187,7 +187,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - **Volgorde van de secties** (sinds nov 2026, op feedback): Portfolio (`#portfolio`; heette eerst "Werk" met id `#werk`, en Over mij is `#over-mij`; oude adressen zet een inlinescript in de kop om. Elk adres volgt de naam van zijn sectie: controleer dat bij elke hernoeming), Ervaring
   (Gekkoo), Opleiding met de masterproef, Over mij, KSA Herentals, Contact.
   KSA staat dus los van `#ervaring` in een eigen `div.sec#ksa`. De PDF's volgen:
-  Opleiding op blad 1, KSA op blad 2; in de ATS-versie KSA onder Vrijwilligerswerk na de masterproef.
+  Opleiding op blad 1, KSA op blad 2; in de ATS-versie KSA onder Vrijwilligerswerk. De masterproef staat niet meer als apart luik in de PDF's (Victors vraag, nov 2026: niemand zet die zo groot op een cv).
 - **Ontwerp (sinds nov 2026, richting "Gegradeerd")**: elke sectie opent met een
   eigen foto in breedbeeld en haalt haar kleuren uit die foto, via de klassen
   `.g-*` bovenaan `style.css` (achtergrond = donkerste tint, accent = heldere

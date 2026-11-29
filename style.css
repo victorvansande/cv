@@ -1466,8 +1466,27 @@ ul { padding: 0; list-style: none; }
    niet door in inline-block letters, en dan was de naam onzichtbaar */
 .hero-name .grad-text.gesplitst { background: none; color: var(--g-ink); -webkit-text-fill-color: currentColor; }
 .hero-name.tech .grad-text { background: none !important; color: var(--g-ink); -webkit-text-fill-color: currentColor; }
-.hero-name.tech .tch.lijn, .hero-name .tch.kick { -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px var(--g-ink); }
-.tch.kick { animation: tch-kick .75s cubic-bezier(.3, 1.6, .5, 1) both; }
+/* de letter onder de cursor (en de buren die opspringen na een klik) vult zich
+   met de Grainient van de knoppen: dezelfde golf van karmijn naar goud met
+   grijze korrel in soft-light, geknipt tot de letter. Eerst werd ze een
+   lijnletter (Victors vraag, nov 2026). De letter krijgt boven en onder wat
+   ruimte (padding, weggewerkt met een negatieve marge): de regelhoogte van de
+   naam is kleiner dan de letters, en een achtergrond geknipt tot de tekst
+   tekent enkel binnen het vak van de letter. */
+.hero-name .tch { --w-a: var(--g-acc2, var(--g-acc)); --w-b: color-mix(in oklab, var(--g-acc2, var(--g-acc)) 50%, var(--g-acc)); --w-c: var(--g-acc); }
+.hero-name.tech .tch.lijn, .hero-name .tch.kick {
+  padding-block: .2em; margin-block: -.2em;
+  color: transparent; -webkit-text-fill-color: transparent;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.65'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(115deg, var(--w-a) 0, var(--w-b) 60px, var(--w-c) 120px, var(--w-b) 180px, var(--w-a) 240px);
+  background-size: 160px 160px, 1060px 100%;
+  background-blend-mode: soft-light, normal;
+  -webkit-background-clip: text; background-clip: text;
+}
+.hero-name.tech .tch.lijn { animation: tch-golf 6s linear infinite; }
+.tch.kick { animation: tch-kick .75s cubic-bezier(.3, 1.6, .5, 1) both, tch-golf 6s linear infinite; }
+@keyframes tch-golf { to { background-position: 160px 80px, 265px 0; } }
 @keyframes tch-kick {
   0% { transform: none; }
   30% { transform: translateY(calc(var(--kick, 1) * -.22em)); }
@@ -1488,13 +1507,9 @@ ul { padding: 0; list-style: none; }
   font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: .02em;
   text-transform: none; line-height: 1; padding: 3px 5px; color: var(--g-bg); background: var(--g-acc);
 }
-.tch-specks { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s; }
-.hero-name.tech .tch-specks { opacity: 1; }
-.tch-specks i { position: absolute; width: 4px; height: 4px; background: var(--g-acc); animation: tch-speck 1.4s steps(1) infinite; }
-@keyframes tch-speck { 0% { opacity: 1; } 35% { opacity: 0; } 70% { opacity: .6; } }
-@media (prefers-reduced-motion: reduce) { .tch-kader { transition: none; } .tch-specks i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tch-kader { transition: none; } .hero-name .tch { animation: none !important; } }
 :root[data-motion="reduce"] .tch-kader { transition: none; }
-:root[data-motion="reduce"] .tch-specks i { animation: none; }
+:root[data-motion="reduce"] .hero-name .tch { animation: none !important; }
 
 /* ---------- Mailkeuze (main.js) ----------
    Klein menu bij elke mailto-link: Gmail, Outlook, eigen mailprogramma of
@@ -1695,9 +1710,9 @@ ul { padding: 0; list-style: none; }
 .g-eclipse { --g-acc2: #d75363; }
 :root[data-mode="light"] .g-eclipse { --g-acc2: #a3203a; }
 .g-eclipse .facts dt::before { color: var(--g-acc2); }
-/* ook het kader, de hoekjes, het label en de vlekjes van de Tech Text op de naam */
+/* ook het kader, de hoekjes en het label van de Tech Text op de naam */
 .g-eclipse :is(.tch-kader, .tch-h) { border-color: var(--g-acc2); }
-.g-eclipse :is(.tch-label, .tch-specks i) { background: var(--g-acc2); }
+.g-eclipse .tch-label { background: var(--g-acc2); }
 /* de golf van de hero loopt van karmijn via een mengtint naar goud */
 .g-eclipse :is(.btn, .stack-hoek a) { --w-a: var(--g-acc2); --w-b: color-mix(in oklab, var(--g-acc2) 50%, var(--g-acc)); --w-c: var(--g-acc); }
 @media (hover: hover) { .g-eclipse :is(.btn, .stack-hoek a):hover { border-color: color-mix(in oklab, var(--g-acc2) 80%, #000); } }

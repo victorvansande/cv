@@ -272,7 +272,7 @@
       const regels = [], rects = [];
       const tw = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
       for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-        if (!n.textContent.trim() || n.parentElement.closest(".tch-kader, .tch-specks")) continue;
+        if (!n.textContent.trim() || n.parentElement.closest(".tch-kader")) continue;
         const r = document.createRange(); r.selectNodeContents(n);
         rects.push(...r.getClientRects());
       }
@@ -318,12 +318,12 @@
      Zodra alle animaties gespeeld hebben (de klasse intro is weg), wordt de
      naam bij hover een
      "Tech Text", eigen bouw naar die van React Bits: de letter onder de cursor
-     wordt een lijnletter, een dun kader glijdt van letter naar letter met de
-     letter en zijn grootte als label, er knipperen kleine vierkantjes rond, en
-     een klik laat de letter opspringen met een golf door de buren.
-     Css kan de lijn van een tekstletter niet stippelen; de lijnletter krijgt
-     daarom een doorlopende lijn, een van de stijlen die de component zelf ook
-     kent. Zolang de naam in deze modus staat, verliest hij tijdelijk zijn
+     vult zich met het korrelige verloop van de knoppen (de Grainient, karmijn
+     naar goud), een dun kader glijdt van letter naar letter met de letter en
+     zijn grootte als label, en een klik laat de letter opspringen met een golf
+     door de buren. Eerst werd de letter een lijnletter en knipperden er kleine
+     vierkantjes rond; op Victors vraag (nov 2026) zijn de vierkantjes weg en is
+     de letter gevuld in plaats van hol. Zolang de naam in deze modus staat, verliest hij tijdelijk zijn
      background-clip (anders kan één letter niet hol worden). */
   const naamTekst = document.querySelector(".hero-name .grad-text");
   const naamH1 = document.querySelector(".hero-name");
@@ -358,43 +358,29 @@
         });
         naamTekst.appendChild(woord);
       });
-      // het kader met label en de vierkantjes leven in de kop zelf
+      // het kader met label leeft in de kop zelf
       const kader = document.createElement("span");
       kader.className = "tch-kader"; kader.setAttribute("aria-hidden", "true");
       kader.innerHTML = '<i class="tch-h tl"></i><i class="tch-h tr"></i><i class="tch-h bl"></i><i class="tch-h br"></i><b class="tch-label"></b>';
       const label = kader.querySelector(".tch-label");
-      const specks = document.createElement("span");
-      specks.className = "tch-specks"; specks.setAttribute("aria-hidden", "true");
-      naamH1.append(kader, specks);
+      naamH1.append(kader);
       naamTekst.classList.add("gesplitst");
 
       let actief = null;
-      const zaai = (l) => {
-        specks.textContent = "";
-        if (geenBeweging()) return;
-        const r = l.getBoundingClientRect(), h = naamH1.getBoundingClientRect();
-        for (let i = 0; i < 12; i++) {
-          const sp = document.createElement("i");
-          const x = r.left - h.left + (Math.random() * 1.6 - .3) * r.width;
-          const y = r.top - h.top + (Math.random() * 1.4 - .2) * r.height;
-          sp.style.left = x.toFixed(0) + "px"; sp.style.top = y.toFixed(0) + "px";
-          sp.style.animationDelay = (Math.random() * 1.2).toFixed(2) + "s";
-          specks.appendChild(sp);
-        }
-      };
       const kies = (l) => {
         if (l === actief) return;
         if (actief) actief.classList.remove("lijn");
         actief = l;
         if (!l) { naamH1.classList.remove("tech"); return; }
+        // eerst meten, dan pas de klasse: de gevulde letter krijgt wat ruimte
+        // boven en onder (padding), en het kader hoort om de letter zelf
+        const r = l.getBoundingClientRect(), h = naamH1.getBoundingClientRect();
         naamH1.classList.add("tech");
         l.classList.add("lijn");
-        const r = l.getBoundingClientRect(), h = naamH1.getBoundingClientRect();
         kader.style.transform = "translate(" + (r.left - h.left).toFixed(1) + "px," + (r.top - h.top).toFixed(1) + "px)";
         kader.style.width = r.width.toFixed(1) + "px";
         kader.style.height = r.height.toFixed(1) + "px";
         label.textContent = l.textContent + " · " + Math.round(parseFloat(getComputedStyle(l).fontSize)) + "px";
-        zaai(l);
       };
       naamH1.addEventListener("pointermove", (e) => {
         const l = e.target.closest && e.target.closest(".tch");
@@ -402,7 +388,7 @@
       });
       naamH1.addEventListener("pointerleave", () => kies(null));
       // klik: de letter springt op en een golf loopt door de buren, die tijdens
-      // het bewegen ook even hun lijn tonen
+      // het bewegen ook even het verloop tonen
       naamH1.addEventListener("click", (e) => {
         const l = e.target.closest && e.target.closest(".tch");
         if (!l || geenBeweging()) return;
