@@ -326,7 +326,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   snap-punt (`.stack-snap`, één schermhoogte uit elkaar, met `scroll-padding-top`
   60 px); `scroll-snap-type: y mandatory` staat pas aan zodra de klasse
   `klikt` op `<html>` staat (een beeld na het aanzetten), anders koos Chrome bij
-  het laden een verkeerd doel en bleef hij daar hangen. De voortgang rekent
+  het laden een verkeerd doel en bleef hij daar hangen. Het menu volgt de kaart in beeld (`zetNav` in `stapel.js`: het hoofdstuk van haar "Lees verder", de masterproef onder Opleiding, de eerste kaart en KSA zonder item); `main.js` kiest in de compacte weergave niet, anders won altijd Contact (nov 2026 gezien en hersteld). De voortgang rekent
   vanaf de lijn waar het podium kleeft (`plak()`, de top van `.stack-stage`,
   60 px), niet vanaf de bovenrand van het scherm.
   Geen gewone footer in de compacte weergave: de inhoud staat als `.stack-voet`

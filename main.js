@@ -996,8 +996,12 @@
     addEventListener("scroll", planKies, { passive: true });
     addEventListener("resize", planKies);
     // na een wissel tussen licht en donker verandert elk accent: opnieuw kiezen
-    new MutationObserver(() => { current = ""; kies(); }).observe(wortel, { attributes: true, attributeFilter: ["data-mode"] });
-    kies();
+    // in de compacte weergave niet: daar wint anders altijd de laatste sectie
+    // (Contact), want verborgen secties staan allemaal op top 0. Bij de terugkeer
+    // naar de volledige site opnieuw kiezen.
+    const kiesHier = () => { current = ""; if (wortel.dataset.view !== "compact") kies(); };
+    new MutationObserver(kiesHier).observe(wortel, { attributes: true, attributeFilter: ["data-mode", "data-view"] });
+    kiesHier();
     /* Glijdend lijntje (Victors keuze, nov 2026): op de pc staat onder het menu één
        lijntje dat naar het actieve hoofdstuk glijdt (0,32 s), in plaats van een
        onderlijn die van link naar link springt. Het volgt de klasse active, dus ook

@@ -244,7 +244,25 @@
   /* Het accent van elke kaart, voor de kleur van de voortgangsbalk. Opnieuw
      gelezen na een wissel tussen licht en donker, want dan verandert elk palet. */
   let accenten = [];
-  const leesAccenten = () => { accenten = kaarten.map((k) => getComputedStyle(k).getPropertyValue("--g-acc").trim()); };
+  /* Het menu volgt de kaart in beeld: het hoofdstuk waar haar "Lees verder" naartoe
+     gaat (de masterproef hoort bij Opleiding, de eerste kaart bij geen enkel
+     item), met het accent van die kaart voor het lijntje. Zonder dit bleef Contact
+     de hele tijd actief. */
+  const navAs = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const navLijst = document.querySelector(".nav-links");
+  const navVan = kaarten.map((k) => {
+    const a = k.querySelector(".stack-more"), h = a ? a.getAttribute("href") : "";
+    const el = h ? document.querySelector(h) : null, sec = el && el.closest(".sec[id]");
+    return sec ? "#" + sec.id : h;
+  });
+  let navKaart = -1;
+  const zetNav = (r) => {
+    if (r === navKaart) return;
+    navKaart = r;
+    navAs.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === navVan[r]));
+    if (navLijst && accenten[r]) navLijst.style.setProperty("--nav-acc", accenten[r]);
+  };
+  const leesAccenten = () => { accenten = kaarten.map((k) => getComputedStyle(k).getPropertyValue("--g-acc").trim()); navKaart = -1; };
   leesAccenten();
   new MutationObserver(() => { leesAccenten(); if (aan()) teken(); }).observe(wortel, { attributes: true, attributeFilter: ["data-mode"] });
 
@@ -314,6 +332,7 @@
       if (a && z) balk.style.background = f < 0.002 || a === z ? a : "color-mix(in oklab, " + a + " " + ((1 - f) * 100).toFixed(1) + "%, " + z + ")";
     }
     if (teller) teller.textContent = (Math.round(huidig) + 1) + " / " + n;
+    zetNav(Math.round(huidig));
     /* Op weg naar de laatste kaart maken balk en teller plaats voor de footer:
        ze vloeien in elkaar over op dezelfde plek, mee met het scrollen. */
     if (ui && voet) {
