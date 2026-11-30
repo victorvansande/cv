@@ -44,13 +44,16 @@ het ontwerp en over de stappen bij een wijziging.
   samenvatting bovenaan. "In één oogopslag" had toen zes vakjes in drie
   kolommen, "Wat me drijft" drie kaarten.
   Sinds nov 2026 heeft "In één oogopslag" nog vier vakjes op één rij (Opleiding,
-  Leiderschap, Masterproef, Talen), onder 1080 px twee kolommen, ook op gsm
-  (Victors akkoord). Victor vroeg of het blok nog nodig was naast de compacte
+  Leiderschap, Masterproef, Talen), onder 1080 px twee kolommen, op gsm één
+  (Victors akkoord). Twee kolommen op gsm, met afbreken (`hyphens`), is geprobeerd
+  en afgewezen: op Victors iPhone brak Safari bijna elke regel af ("He-rentals",
+  "Mislei-ding") en waren de kolommen te smal om vlot te lezen. Chromium brak er
+  veel minder af, dus dat was hier niet te zien. Victor vroeg of het blok nog nodig was naast de compacte
   versie, want de site moest compacter. Het blijft: de compacte versie zit achter
   een link en de meeste bezoekers klikken die nooit, dus voor wie scant is dit de
   enige samenvatting; het nam op de pc maar 4 % van de pagina in. Weg zijn Huidige
   rol (stond al in de regel onder de naam) en Sterk in (een claim zonder bewijs).
-  Resultaat: op de pc van 429 naar 306 px, op een iPhone 13 van 988 naar 575 px.
+  Resultaat: op de pc van 429 naar 306 px, op een iPhone 13 van 988 naar 670 px.
   Daarna kwam er bij Ervaring en Over mij toch weer een korte inleiding (Victors
   vraag, nov 2026): zonder stond de ondertitel er alleen naast de grote titel,
   en dat oogde leeg. Elk hoofdstuk heeft nu **titel, ondertitel en een korte

@@ -577,15 +577,16 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* In één oogopslag: elk item onder een dun lijntje, met een klein nummer in
    het accent (via css, zodat de tekst zelf ongemoeid blijft) */
 /* vier vakjes op één rij (nov 2026, Victors akkoord: Huidige rol stond al onder de
-   naam, Sterk in was een claim zonder bewijs); onder 1080 px twee kolommen, ook op gsm */
+   naam, Sterk in was een claim zonder bewijs); onder 1080 px twee kolommen, op gsm
+   één (twee kolommen waren daar te smal en lazen niet vlot, op Victors iPhone gezien) */
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; margin-top: 18px; counter-reset: feit; }
 .facts > div { counter-increment: feit; padding: 18px 0 20px; border-top: 1px solid var(--g-line); }
 .facts dt { display: flex; gap: 10px; align-items: baseline; font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--g-dim); }
 .facts dt::before { content: counter(feit, decimal-leading-zero); font-family: var(--font-head); font-weight: 700; font-size: .95rem; letter-spacing: .02em; color: var(--g-acc); }
 .facts dd { font-weight: 500; line-height: 1.4; margin-top: 8px; font-size: 1.06rem; }
-/* op gsm staan de vakjes in twee smalle kolommen: een lang woord als
-   "Communicatiewetenschappen" liep op 320 px in de kolom ernaast */
-.facts dd { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+/* vangnet voor een heel lang woord op een smal scherm; bewust geen hyphens:
+   Safari brak daarmee bijna elke regel af ("He-rentals"), dat las niet vlot */
+.facts dd { overflow-wrap: break-word; }
 .facts dd.sub { font-weight: 400; font-size: .89rem; color: var(--g-soft); margin-top: 4px; }
 /* Eén citaat onder de feiten (review B5): zoals de citaten in de
    referentievensters een lijn in het accent links, hier wat groter en in de
@@ -1469,7 +1470,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .brand { font-size: 1.15rem; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
   .gallery-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .list-2 { grid-template-columns: minmax(0, 1fr); }
+  .facts, .list-2 { grid-template-columns: minmax(0, 1fr); }
+  .facts > div { padding: 14px 0 15px; } /* één kolom: iets minder lucht per vakje */
   .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .contact-list { grid-template-columns: minmax(0, 1fr); }
