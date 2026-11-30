@@ -455,7 +455,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   bewust niet in de figure: de intro laat de foto infaden (nu `.hb-beeld` en het
   bijschrift zelf, want een figure op `display: contents` heeft geen vak) terwijl de
   naam al groot in beeld staat. Onder 1181 px staat de foto bovenaan en de tekst
-  eronder. In het beeld en de tekst gelden altijd de donkere `--g-*` van eclipse,
+  eronder. Onder 700 px, waar de foto van rand tot rand loopt, staat het bijschrift
+  niet boven de foto maar verticaal langs de rechterrand erin, van onder naar boven
+  (Victors keuze B uit drie, nov 2026), zodat de foto meteen op de menubalk aansluit.
+  Gedraaid met de losse eigenschap `rotate`, want de intro animeert `transform`. In het beeld en de tekst gelden altijd de donkere `--g-*` van eclipse,
   ook `--grad-ink` en `--g-acc2`, zodat de naam ook in licht licht blijft. Enkel de
   opening en het einde staan in hun foto; elke sectie zo is geprobeerd en afgewezen
   (zie ONTWERP.md).

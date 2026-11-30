@@ -2054,7 +2054,19 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
   .hb-beeld::after { background: linear-gradient(to bottom, rgb(12 10 10 / 0) 0, rgb(12 10 10 / 0) 150px, var(--g-bg) 330px); }
   .hb > .hero { padding: 250px 0 30px; }
   .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter) - 16px) * .25); }
-  .hb figcaption { padding: 0; }
+  /* Het bijschrift staat hier verticaal langs de rechterrand in de foto, van onder
+     naar boven te lezen (Victors keuze B uit drie, nov 2026): boven de foto stond het
+     als een losse strook tussen de menubalk en het beeld, nu sluit de foto meteen
+     aan. Altijd licht, want de foto blijft ook in licht donker. De losse eigenschap
+     rotate, niet transform: de intro (v-rest) animeert transform. */
+  .hb figcaption {
+    grid-row: 2; grid-column: 1; align-self: start; justify-self: end;
+    position: relative; z-index: 2; pointer-events: none;
+    margin: 16px calc(14px - var(--gutter)) 0 0; padding: 0;
+    writing-mode: vertical-rl; rotate: 180deg;
+    font-size: .7rem; letter-spacing: .1em;
+    color: rgb(239 233 226 / .7); text-shadow: 0 1px 10px rgb(0 0 0 / .7);
+  }
 }
 @media (max-width: 700px) and (pointer: coarse) {
   .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter)) * .248); }

@@ -575,6 +575,13 @@ later niet opnieuw voorgesteld.
     de echte site): glijdend lijntje onder het menu, knoppen die meegeven, een
     mini-eclips in het icoon licht/donker, een zachte taalwissel en vensters die
     zacht sluiten. Css onder "Mega subtiel" in `style.css`. Niets bij minder beweging.
+  - *Bijschrift van de hero op gsm verticaal in de foto* (Victors keuze B uit drie,
+    nov 2026): onder 700 px stond het bijschrift als een losse strook tussen de
+    menubalk en de foto. Nu staat het klein langs de rechterrand in de foto, van
+    onder naar boven te lezen, zoals een fotovermelding in een tijdschrift, en sluit
+    de foto meteen aan op de menubalk. Niet gekozen: A (bovenaan links in de foto,
+    nog altijd vlak onder de menubalk) en C (rechts onderaan, concurreert met de
+    naam en de pil). Op de pc en tablet blijft het boven de foto.
   - *Drie zachte overgangen* (Victors keuze "alle 3", nov 2026): het
     instellingenpaneel en het uitklapmenu op gsm vagen open en dicht (0,2 s), de
     lichtbak vaagt in en uit (0,22 s) en foto's die nog moeten laden vagen in
