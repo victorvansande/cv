@@ -474,7 +474,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   halverwege (`.ct-foto::before`); bovenaan houdt `padding-top` de zonsondergang vrij,
   de inhoud bepaalt de rest van de hoogte. De foto blijft ook in licht donker: binnen
   `.ct-foto` staan de donkere `--g-*` van veld vast. `contactLijn` werkt er gewoon in.
-  Op gsm van rand tot rand, zonder hoeken. Uitzondering: in de lichte versie op gsm
+  Op gsm van rand tot rand, zonder hoeken, en de foto enkel bovenaan op haar eigen
+  verhouding (hoogte 75vw): eerst vulde ze het hele blok van zo'n 900 px en zag je maar
+  een derde van de breedte. Uitzondering: in de lichte versie op gsm
   (onder 700 px) vloeit de foto onderaan over in de lichte grond van veld en staat de
   inhoud in de lichte kleuren (Victors keuze B, nov 2026): de foto is daar maar een
   strook, en alles eronder liep als een effen donker blok door. Twee lagen achter

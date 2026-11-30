@@ -582,6 +582,9 @@ later niet opnieuw voorgesteld.
     foto onderaan over in de lichte grond van veld en staat de inhoud in de lichte
     kleuren. Niet gekozen: A (de titel nog in de donkere foto, pas daaronder licht;
     een zware donkere band die uitvloeit). Op de pc en in donker blijft "Avondval".
+    Daarbij bleek de foto op gsm ongeveer drie keer ingezoomd (ze vulde het hele blok,
+    zo'n 900 px hoog, en je zag maar 32 % van de breedte; Victors opmerking). Nu staat
+    ze op gsm op haar eigen verhouding over de volle breedte, in licht en donker.
   - *Bijschrift van de hero op gsm verticaal in de foto* (Victors keuze B uit drie,
     nov 2026): onder 700 px stond het bijschrift als een losse strook tussen de
     menubalk en de foto. Nu staat het klein langs de rechterrand in de foto, van

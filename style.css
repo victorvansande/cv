@@ -1312,9 +1312,13 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .ct-inhoud .contact-list { margin-top: 36px; }
 .ct-inhoud .btn-line { border-color: color-mix(in srgb, var(--g-ink) 40%, transparent); }
 @media (max-width: 700px) {
-  .ct-foto { border-radius: 0; padding-top: 290px; }
-  .ct-frame .ct-foto img { object-position: 50% 18%; }
-  .ct-foto::before { background: linear-gradient(to top, #0d1c10 0%, rgb(13 28 16 / .95) 58%, rgb(13 28 16 / .5) 76%, rgb(13 28 16 / 0) 92%); }
+  /* De foto staat hier op haar eigen verhouding (4:3) over de volle breedte, enkel
+     bovenaan. Eerst vulde ze het hele blok (zo'n 900 px hoog) en was ze ongeveer drie
+     keer ingezoomd: je zag maar een derde van de breedte (Victors opmerking, nov 2026).
+     Onderaan vloeit ze over in de grond; de titel begint net boven de onderrand. */
+  .ct-foto { border-radius: 0; padding-top: calc(75vw - 24px); }
+  .ct-frame .ct-foto img { bottom: auto; height: 75vw; object-position: 50% 50%; }
+  .ct-foto::before { background: linear-gradient(to bottom, rgb(13 28 16 / 0) 0, rgb(13 28 16 / 0) calc(75vw - 170px), rgb(13 28 16 / .6) calc(75vw - 90px), #0d1c10 calc(75vw - 10px)); }
   .ct-inhoud { padding: 0 var(--gutter) 4px; }
   /* Lichte versie op gsm (Victors keuze B uit twee, nov 2026): hier is de foto maar een
      strook en liep alles eronder als een effen donkergroen blok door, dat las als
@@ -1332,7 +1336,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   :root[data-mode="light"] .ct-inhoud .contact::after {
     content: ""; position: absolute; left: -100vmax; right: -100vmax; z-index: -1; pointer-events: none;
   }
-  :root[data-mode="light"] .ct-inhoud .contact::before { bottom: 100%; height: 110px; background: linear-gradient(to bottom, color-mix(in srgb, var(--g-bg) 0%, transparent), var(--g-bg)); }
+  :root[data-mode="light"] .ct-inhoud .contact::before { bottom: 100%; height: 90px; background: linear-gradient(to bottom, color-mix(in srgb, var(--g-bg) 0%, transparent), var(--g-bg)); }
   :root[data-mode="light"] .ct-inhoud .contact::after { top: 0; bottom: -100vmax; background: var(--g-bg); }
 }
 @media print {
