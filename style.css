@@ -2096,6 +2096,19 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
   -webkit-mask-image: radial-gradient(circle at var(--vx) var(--vy), #000 var(--vr), transparent calc(var(--vr) + 140px));
           mask-image: radial-gradient(circle at var(--vx) var(--vy), #000 var(--vr), transparent calc(var(--vr) + 140px));
 }
+/* Tijdens de wissel is de menubalk (en wat eruit openklapt) bijna dekkend, zoals de
+   terugval zonder glas. WebKit (elke browser op een iPhone) laat in de momentopname
+   van een view transition de vervaging van backdrop-filter weg: enkel de tint bleef,
+   en de tekst eronder stond scherp onder de menubalk (op Victors iPhone gezien, nov
+   2026). Erin meteen, zodat de momentopname het al heeft; eruit zacht terug naar glas.
+   De dubbele .nav weegt op tegen de regels voor de lichte versie bovenaan. */
+.nav::before { transition: background-color .4s ease; }
+:root.eclips .nav.nav::before,
+:root.eclips .nav.nav .settings-pop { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); }
+@media (max-width: 900px) { :root.eclips .nav.nav .nav-links { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); } }
+:root.eclips .nav.nav::before { transition: none; }
+@media (prefers-reduced-motion: reduce) { .nav::before { transition: none; } }
+:root[data-motion="reduce"] .nav::before { transition: none; }
 
 /* ---------- Mega subtiel (Victors keuze uit voorstellen op video, nov 2026) ----------
    Kleine bewegingen die enkel iets bevestigen: waar je bent, dat je klikte, wat er

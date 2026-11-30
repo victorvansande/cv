@@ -443,7 +443,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   balk zelf: een element met backdrop-filter laat zijn kinderen enkel vervagen
   wat erin zit. Zo zijn ook het uitklapmenu op gsm (`.nav-links.open`) en het
   instellingenpaneel (`.settings-pop`) glas over de site (Victors vraag, nov
-  2026), met een iets dichtere tint voor de leesbaarheid.
+  2026), met een iets dichtere tint voor de leesbaarheid. Tijdens de eclips (wissel
+  licht en donker) is de menubalk bijna dekkend (94 %, `:root.eclips .nav.nav::before`):
+  WebKit laat in de momentopname van een view transition de vervaging weg, en dan
+  stond de tekst eronder scherp onder de balk (op Victors iPhone gezien, nov 2026).
+  Daarna glijdt de tint in 0,4 s terug naar glas. Chromium toont dat probleem niet,
+  dus het is hier enkel na te bootsen door die klasse te controleren.
 - **Hero in de foto** (nov 2026, Victors keuze: zoals Contact, "Avondval"): de
   foto over de volle breedte, de donkere grond stijgt van onderen op, en de naam met
   de pil (links) en de inleiding met de knoppen (rechts) staan onderaan in de foto.
