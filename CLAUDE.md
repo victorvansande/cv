@@ -308,7 +308,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   vraag nov 2026; de kop wist een oude keuze in localStorage), of via de tekstlink "Weinig tijd? Lees
   de compacte versie" onder de knoppen in de hero (`.kort-knop`, `data-naar-compact`,
   `hero_kort`; zonder script verborgen). De kaarten staan als gewone html in
-  `#compact` en hergebruiken bestaande vertaalsleutels; wie een onderdeel
+  `#compact` en hergebruiken bestaande vertaalsleutels, behalve de teksten met de essentie (`stack_gekkoo_p`, `stack_edu_p`, `stack_thesis_p`, `stack_ksa_p`; de eerste kaart toont `hero_zoek` en de beschikbaarheid, zie ONTWERP.md); wie een onderdeel
   toevoegt of hernoemt, past ook de kaart aan. "Lees verder" zet de gewone
   weergave terug en springt naar de sectie. Extra knoppen (cv, mail) staan als rond
   icoon rechtsboven in het accent van de kaart (`.stack-hoek`), met een label

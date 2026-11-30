@@ -347,6 +347,18 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   staat in sessionStorage, niet meer in localStorage. Wie de compacte versie ooit
   koos, kwam anders bij elk volgend bezoek (ook via een gedeelde link) zonder vel
   in de compacte weergave terecht.
+- **De voorkant van de compacte kaarten draagt de essentie** (nov 2026, Victors
+  akkoord): wie enkel de compacte versie leest, draait de kaarten doorgaans niet
+  om. Daarom staat op de eerste kaart wat Victor zoekt (`hero_zoek`) en vanaf
+  wanneer (`.stack-meta`, zoals onder de naam in de hero); eerst stonden daar enkel
+  zijn manier van werken en de fotografie, en de beschikbaarheid pas op de laatste
+  kaart. Gekkoo noemt ook de vorige rol met content en grafisch design (die past
+  het best bij de doelrollen), Opleiding de master aan UAntwerpen, de masterproef
+  haar sterkste bevinding, en KSA de cijfers (20 jongvolwassenen, 10.000+
+  bezoekers, de website) in plaats van een algemene zin over jeugdwerk. Eigen
+  sleutels `stack_*_p`; de teksten op de site zelf blijven ongewijzigd. Op gsm is
+  de foto van de eerste kaart lager (28 %, op lage schermen 20 % en zonder de
+  label erboven), anders werd de zoekzin na twee regels afgekapt.
 - **Tellers van de masterproef op gsm** (Victors vraag, nov 2026): geen twee
   gelijke kolommen meer (de tweede begon op de helft van het scherm, niet links en
   niet gecentreerd), maar een groepje links met een dun lijntje ertussen.

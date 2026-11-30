@@ -171,6 +171,10 @@ window.I18N = {
 
     /* education */
     edu_h2: `Three degrees that <span class="grad-text em-serif">build on each other</span>`,
+    stack_gekkoo_p: `Since September 2026 I have been raising funds for Gekkoo. Before that, as content and communications officer, I was responsible for content creation, graphic design and external communication.`,
+    stack_edu_p: `A bachelor in applied psychology, a Bachelor of Education and a master in communication studies at the University of Antwerp.`,
+    stack_thesis_p: `Quantitative research on trust and conspiracy thinking among 241 Flemish people. People who trust the media and the government less tend to think more conspiratorially.`,
+    stack_ksa_p: `As head leader I coordinated a team of around 20 young adults and organised dozens of events, together drawing over 10,000 visitors. I also built ksaherentals.be myself, and I still manage the site.`,
     edu_lead: `Psychology, a Bachelor of Education and communication studies, in that order. Each programme built on the one before it.`,
     edu1_school: `University of Antwerp`,
     edu2_school: `Karel de Grote University of Applied Sciences`,

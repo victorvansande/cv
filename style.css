@@ -931,6 +931,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* een titel met een lang woord (WETENSCHAPPELIJKE) iets kleiner, anders zit hij krap tegen de rechterrand */
 .stack-title.stack-title-lang { font-size: clamp(1.75rem, 3vw, 2.7rem); }
 .stack-text { color: var(--g-soft); font-size: .96rem; }
+/* beschikbaarheid en regio onder de naam op de eerste kaart, zoals onder de naam in de hero */
+.stack-meta { color: var(--g-dim); font-size: .84rem; letter-spacing: .02em; }
+.stack-meta span { white-space: nowrap; } /* "Herentals–Antwerpen" brak anders af na het streepje */
 .stack-body .btn-row { margin-top: 8px; }
 /* Extra knoppen (cv, mail) staan als rond icoon rechtsboven op de kaart, in
    het accent van de kaart; het label schuift open bij hover of focus. Het
@@ -1003,6 +1006,16 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    titel amper een regel tekst over */
 @media (max-width: 700px) and (max-height: 700px) {
   .stack-front { --foto: 30%; }
+}
+/* de eerste kaart draagt naast de naam ook het portret, de beschikbaarheid en de
+   zoekzin: daar is de foto lager, anders werd die zin na twee regels afgekapt
+   (nov 2026). De sikkel van de zonsverduistering blijft in beeld. */
+@media (max-width: 700px) {
+  .stack-card:first-of-type .stack-front { --foto: 28%; }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  .stack-card:first-of-type .stack-front { --foto: 20%; }
+  .stack-card:first-of-type .stack-front .label { display: none; } /* de zoekzin gaat voor */
 }
 
 /* ---------- Lenticulaire carrousel (fotografie) en ring (werk) ----------
