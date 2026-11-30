@@ -1812,6 +1812,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 @media (hover: hover) {
   [data-ref]:is(.btn, .doc-btn):hover { background: var(--g-ink); border-color: var(--g-ink); color: var(--g-bg); }
   [data-ref]:is(.btn, .doc-btn):hover::before { opacity: 0; }
+  /* het sterretje vult zich bij hover, in de kleur van de tekst (Victors vraag, nov 2026) */
+  [data-ref].doc-btn:hover .ref-ster path { fill: currentColor; }
 }
 /* meteen naar de inktkleur en terug, zonder overgang: het verloop vervaagde
    sneller dan de achtergrond opkwam, en heel even zag je de donkere grond van

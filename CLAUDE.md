@@ -79,7 +79,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   het palet van hun hoofdstuk. De drie knoppen dragen het korrelige verloop al
   in rust en worden bij hover meteen effen in de inktkleur, zonder overgang (met
   een overgang zag je heel even de grond van de sectie tussen verloop en inkt;
-  die regel staat na het verloop in `style.css`, want die is even sterk). Wie een citaat heeft, krijgt in het venster een
+  die regel staat na het verloop in `style.css`, want die is even sterk). Het sterretje (`.ref-ster`, een lijnster) vult zich bij hover in de kleur van de tekst: wit in licht, donker in donker, waar wit op de lichte inktkleur zou wegvallen. Wie een citaat heeft, krijgt in het venster een
   knop "Toon citaat". Victor koos uitdrukkelijk om de contactgegevens van alle
   referenties te tonen, en bevestigde dat na de review van nov 2026 (die
   voorstelde de gsm-nummers weg te halen): alles blijft staan. Voeg geen referentie toe en wijzig er geen zonder zijn
