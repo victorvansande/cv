@@ -575,6 +575,13 @@ later niet opnieuw voorgesteld.
     de echte site): glijdend lijntje onder het menu, knoppen die meegeven, een
     mini-eclips in het icoon licht/donker, een zachte taalwissel en vensters die
     zacht sluiten. Css onder "Mega subtiel" in `style.css`. Niets bij minder beweging.
+  - *Contact in licht op gsm: de foto vloeit over in licht* (Victors keuze B uit
+    twee, nov 2026): op gsm is de foto van Contact maar een strook van 290 px, en
+    alles eronder (titel, tekst, knoppen, gegevens) liep in de lichte versie als een
+    effen donkergroen blok door. Dat las als vergeten, niet als avond. Nu vloeit de
+    foto onderaan over in de lichte grond van veld en staat de inhoud in de lichte
+    kleuren. Niet gekozen: A (de titel nog in de donkere foto, pas daaronder licht;
+    een zware donkere band die uitvloeit). Op de pc en in donker blijft "Avondval".
   - *Bijschrift van de hero op gsm verticaal in de foto* (Victors keuze B uit drie,
     nov 2026): onder 700 px stond het bijschrift als een losse strook tussen de
     menubalk en de foto. Nu staat het klein langs de rechterrand in de foto, van

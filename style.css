@@ -1316,6 +1316,24 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .ct-frame .ct-foto img { object-position: 50% 18%; }
   .ct-foto::before { background: linear-gradient(to top, #0d1c10 0%, rgb(13 28 16 / .95) 58%, rgb(13 28 16 / .5) 76%, rgb(13 28 16 / 0) 92%); }
   .ct-inhoud { padding: 0 var(--gutter) 4px; }
+  /* Lichte versie op gsm (Victors keuze B uit twee, nov 2026): hier is de foto maar een
+     strook en liep alles eronder als een effen donkergroen blok door, dat las als
+     vergeten. Nu vloeit de foto onderaan over in de lichte grond van veld en staat de
+     inhoud in de lichte kleuren, zoals elk hoofdstuk. Op de pc en in donker blijft
+     alles in de foto ("Avondval"). Twee lagen achter .contact: ::before is het verloop
+     boven de titel (over de foto), ::after de effen grond tot onderaan .ct-foto
+     (die knipt met overflow: hidden). */
+  :root[data-mode="light"] .ct-inhoud :is(.contact, .contact-list) {
+    --g-bg: #e5f3e1; --g-ink: #121a13; --g-soft: #445043; --g-dim: #626f60; --g-line: #d3e0cf; --g-acc: #506e28;
+    color: var(--g-ink);
+  }
+  :root[data-mode="light"] .ct-inhoud .contact { position: relative; }
+  :root[data-mode="light"] .ct-inhoud .contact::before,
+  :root[data-mode="light"] .ct-inhoud .contact::after {
+    content: ""; position: absolute; left: -100vmax; right: -100vmax; z-index: -1; pointer-events: none;
+  }
+  :root[data-mode="light"] .ct-inhoud .contact::before { bottom: 100%; height: 110px; background: linear-gradient(to bottom, color-mix(in srgb, var(--g-bg) 0%, transparent), var(--g-bg)); }
+  :root[data-mode="light"] .ct-inhoud .contact::after { top: 0; bottom: -100vmax; background: var(--g-bg); }
 }
 @media print {
   .frame.ct-frame { display: block; }

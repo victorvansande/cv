@@ -474,7 +474,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   halverwege (`.ct-foto::before`); bovenaan houdt `padding-top` de zonsondergang vrij,
   de inhoud bepaalt de rest van de hoogte. De foto blijft ook in licht donker: binnen
   `.ct-foto` staan de donkere `--g-*` van veld vast. `contactLijn` werkt er gewoon in.
-  Op gsm van rand tot rand, zonder hoeken.
+  Op gsm van rand tot rand, zonder hoeken. Uitzondering: in de lichte versie op gsm
+  (onder 700 px) vloeit de foto onderaan over in de lichte grond van veld en staat de
+  inhoud in de lichte kleuren (Victors keuze B, nov 2026): de foto is daar maar een
+  strook, en alles eronder liep als een effen donker blok door. Twee lagen achter
+  `.contact` (`::before` het verloop boven de titel, `::after` de effen grond tot
+  onderaan, geknipt door `overflow: hidden` van `.ct-foto`).
 - **Iconen bij Contact** (nov 2026, Victors keuze F uit zes voorstellen): elk veld
   van `.contact-list` heeft een icoon uit Streamline Flex (lijn, CC BY 4.0) als
   inline svg (`.cl-ico`, 18 px, in het accent). De vertaalsleutel staat daarom op een
