@@ -908,6 +908,12 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .stack-back-inhoud .row :is(h3, h4) { font-size: 1rem; }
 .stack-back-inhoud .facts, .stack-back-inhoud .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; margin-top: 0; padding-top: 0; border: 0; }
 .stack-back-inhoud .cols-3 { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+/* contact op de achterkant: label boven de waarde, alles links. Naast elkaar
+   paste het niet in de smallere kaart: op Victors iPhone brak het mailadres af,
+   stond het pijltje op een eigen regel en liep de locatie rechts over twee regels. */
+.stack-back-inhoud .contact-list { row-gap: 0; }
+.stack-back-inhoud .contact-list > div { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 0; }
+.stack-back-inhoud .contact-list dd { text-align: left; font-size: 1.04rem; }
 .stack-back-inhoud .numbers dt { font-size: 2.2rem; }
 .stack-back-inhoud .tags { display: none; }
 @media (prefers-reduced-motion: reduce) { .stack-flip { transition: none; } }
