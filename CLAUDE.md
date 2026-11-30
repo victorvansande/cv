@@ -167,7 +167,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   (`__pilVoorIntro`) en ontvouwt zich naast "Victor" zodra de naam geland is.
   Daarna worden de letters opgesplitst en is de naam gewone tekst in de
   inktkleur (`.gesplitst`): WebKit (iPhone) tekent background-clip: text niet
-  door in inline-block letters, en dan was de naam onzichtbaar. Daarna
+  door in inline-block letters, en dan was de naam onzichtbaar. Schermlezers lezen de naam uit een verborgen `.sr-tekst` in de h1 (de letters staan op aria-hidden; een aria-label op een gewone span werd genegeerd); de meting van de pil slaat die over. Daarna
   is de naam bij hover een Tech Text (eigen bouw naar React Bits): de
   letter onder de cursor vult zich met de Grainient van de knoppen (karmijn naar goud, met korrel, `background-clip: text`; eerst een lijnletter met knipperende vierkantjes, die op Victors vraag weg zijn) met een glijdend kader en label,
   een klik laat letters opspringen. Elke klikbare knop in een sectie (`.btn`,

@@ -55,7 +55,7 @@ window.I18N = {
     designs_toggle_open: `See examples of my design and project work`,
     designs_toggle_sub: `13 pieces: infographics, brochures, presentations & papers`,
     design_kokerjuffer_t: `Infographic · The Caddisfly`,
-    design_kokerjuffer_s: `Science communication, Karel de Grote Hogeschool`,
+    design_kokerjuffer_s: `Science communication, Karel de Grote University of Applied Sciences`,
     design_ph_t: `Infographic · pH measurement`,
     design_ph_s: `Step-by-step explanation of a measurement process`,
     design_dune_t: `Example poster · Dune`,
@@ -173,6 +173,8 @@ window.I18N = {
     edu_h2: `Three degrees that <span class="grad-text em-serif">build on each other</span>`,
     edu_lead: `Psychology, a Bachelor of Education and communication studies, in that order. Each programme built on the one before it.`,
     edu1_school: `University of Antwerp`,
+    edu2_school: `Karel de Grote University of Applied Sciences`,
+    edu3_school: `Thomas More University of Applied Sciences`,
     edu1_date: `Sep 2023 – Sep 2025`,
     edu2_date: `Sep 2020 – Jun 2023`,
     edu3_date: `Sep 2017 – Jun 2020`,
@@ -239,6 +241,7 @@ window.I18N = {
     /* certificates */
     cert_eyebrow: `Certificates`,
     cert_note: `Together a partial qualification as Event First-Aider.`,
+    cert_org: `Red Cross`,
     cert1_h: `First Aid (basic course)`,
     cert2_h: `Helper (advanced course)`,
     diploma_btn: `View diploma`,
@@ -391,6 +394,8 @@ window.I18N.enAlt = {
 };
 window.I18N.enAria = {
   "Hoofdmenu": "Main menu",
+  "Licht / donker": "Light / dark",
+  "Instellingen": "Settings",
   "Lichte versie": "Light version",
   "Donkere versie": "Dark version",
   "Taal / Language": "Language / Taal",

@@ -337,13 +337,13 @@ ul { padding: 0; list-style: none; }
 /* het lijntje onder het hoofdstuk in beeld, in het accent van dat hoofdstuk
    (--nav-acc, gezet door main.js) */
 .nav-links a.active { color: var(--c-ink); border-bottom-color: var(--nav-acc, currentColor); }
-.lang-toggle, .settings-toggle, .burger, .mode-toggle {
+.settings-toggle, .burger, .mode-toggle {
   height: 36px; min-width: 36px; padding: 0 10px;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   background: transparent; border: 1px solid rgb(var(--c-edge) / .22); border-radius: var(--r-s);
   cursor: pointer; font-size: .87rem; font-weight: 600; letter-spacing: .04em;
 }
-@media (hover: hover) { .lang-toggle:hover, .settings-toggle:hover, .burger:hover, .mode-toggle:hover { border-color: rgb(var(--c-edge) / .5); } }
+@media (hover: hover) { .settings-toggle:hover, .burger:hover, .mode-toggle:hover { border-color: rgb(var(--c-edge) / .5); } }
 
 .settings-wrap { position: relative; }
 .settings-pop {
@@ -712,7 +712,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    de ene job er net naast en viel ze bij de andere alleen op een nieuwe regel,
    wat los en toevallig oogde (Victors vraag, nov 2026) */
 @media (max-width: 700px) { .job-regel .row-place { display: block; margin-top: 1px; } }
-.nb { white-space: nowrap; } /* jaartallen als "(2023–2024)" niet afbreken na het streepje */
 /* knop en tekst op dezelfde basislijn, niet op hetzelfde midden: de tekst is
    groter dan het label van de knop, en gecentreerd stond dat label een paar
    pixels hoger dan de tekst ernaast (Victors vraag, nov 2026) */
@@ -1250,7 +1249,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* op de achterkant van een compacte kaart (een kopie) staat altijd het eindgetal */
 .stack-back .tel-live { display: none; }
 .stack-back .tel-maat { visibility: visible; }
-.tel-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tel-sr, .sr-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .tel-d { animation: none !important; } }
 .numbers dd { margin-top: 4px; font-size: .91rem; color: var(--g-soft); }
 /* Op gsm stonden de twee tellers in twee gelijke kolommen: de tweede begon op
@@ -1586,12 +1585,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 :root[data-motion="reduce"].intro #home .essentie { animation: none; }
 :root[data-motion="reduce"].intro .hero-name .grad-text { background-image: var(--grad-ink); }
 
-/* ---------- De naam na de intro ----------
-   De naam staat in de inktkleur, binnen background-clip: text, tot main.js de
-   letters opsplitst. Er schoof hier eerst een witte lichtglans over; die is op
-   Victors vraag weg. */
-.prism-host:not(.in-l) .grad-text { background-image: var(--grad-ink); }
-
 /* ---------- Tech Text op de naam ----------
    main.js splitst de naam na de intro in letters. In de hover-modus (.tech)
    valt de background-clip weg, zodat één letter hol kan worden. */
@@ -1894,8 +1887,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* ---------- Toegankelijkheid zonder zichtbaar verschil (audit) ----------
    Grotere raakvlakken: een onzichtbare laag rond kleine knoppen, zodat ze op
    een gsm minstens 44 px hoog zijn, zonder dat ze er anders uitzien. */
-.brand, .lang-toggle, .settings-toggle, .burger, .mode-toggle, .gal-btn, .doc-btn { position: relative; }
-.brand::after, .lang-toggle::after, .settings-toggle::after, .burger::after, .mode-toggle::after, .gal-btn::after, .doc-btn::after {
+.brand, .settings-toggle, .burger, .mode-toggle, .gal-btn, .doc-btn { position: relative; }
+.brand::after, .settings-toggle::after, .burger::after, .mode-toggle::after, .gal-btn::after, .doc-btn::after {
   content: ""; position: absolute; inset: -5px -3px;
 }
 .brand::after { inset: -8px -4px; }
@@ -1965,7 +1958,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
   .nav-inner { gap: 8px; }
   .nav-right { gap: 4px; }
   .brand { font-size: 1.02rem; letter-spacing: .02em; }
-  .lang-toggle, .settings-toggle, .burger, .mode-toggle { min-width: 34px; padding: 0 8px; }
+  .settings-toggle, .burger, .mode-toggle { min-width: 34px; padding: 0 8px; }
 }
 /* Liggende gsm: het scherm is maar zo'n 390 px hoog. De kaarten van de
    compacte weergave worden hoger en de tekst korter, anders vielen de knoppen

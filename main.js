@@ -272,7 +272,7 @@
       const regels = [], rects = [];
       const tw = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
       for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-        if (!n.textContent.trim() || n.parentElement.closest(".tch-kader")) continue;
+        if (!n.textContent.trim() || n.parentElement.closest(".tch-kader, .sr-tekst")) continue;
         const r = document.createRange(); r.selectNodeContents(n);
         rects.push(...r.getClientRects());
       }
@@ -343,8 +343,13 @@
     const splits = () => {
       // letters opsplitsen; woorden blijven bij elkaar, zodat de regels breken zoals voorheen
       const tekst = naamTekst.textContent;
-      naamTekst.setAttribute("aria-label", tekst);
       naamTekst.textContent = "";
+      // de naam voor schermlezers als verborgen tekst: een aria-label op een gewone
+      // span is niet toegestaan en wordt doorgaans genegeerd, en de letters zelf
+      // staan op aria-hidden, dan klonk de h1 leeg (axe, nov 2026)
+      const sr = document.createElement("span");
+      sr.className = "sr-tekst"; sr.textContent = tekst;
+      naamTekst.appendChild(sr);
       const letters = [];
       tekst.split(/(\s+)/).forEach((stuk) => {
         if (!stuk) return;
@@ -746,6 +751,12 @@
       const nl = el.dataset.nlAria, foto = /^Foto (\d+)$/.exec(nl);
       const e = ariaEn[nl] || (foto ? "Photo " + foto[1] : null);
       if (e) el.setAttribute("aria-label", en ? e : nl);
+    });
+    // de tooltips (title) van de knoppen in de menubalk, uit dezelfde lijst
+    document.querySelectorAll("[title]").forEach((el) => {
+      if (el.dataset.nlTitle === undefined) el.dataset.nlTitle = el.getAttribute("title");
+      const e = ariaEn[el.dataset.nlTitle];
+      if (e) el.setAttribute("title", en ? e : el.dataset.nlTitle);
     });
     document.querySelectorAll('[aria-roledescription="carrousel"], [aria-roledescription="carousel"]').forEach((el) =>
       el.setAttribute("aria-roledescription", en ? "carousel" : "carrousel"));

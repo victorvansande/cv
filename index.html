@@ -55,10 +55,10 @@
       } catch (e) { /* private mode: intro wordt gewoon overgeslagen */ }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=390" />
-  <script src="i18n.js?v=112" defer></script>
+  <link rel="stylesheet" href="style.css?v=391" />
+  <script src="i18n.js?v=113" defer></script>
   <script src="vel.js?v=11" defer></script>
-  <script src="main.js?v=141" defer></script>
+  <script src="main.js?v=142" defer></script>
   <script src="galerij.js?v=6" defer></script>
   <script src="stapel.js?v=18" defer></script>
   <script src="lint.js?v=4" defer></script>
@@ -180,7 +180,9 @@
         <picture><source media="(max-width: 700px)" srcset="assets/photos/m/zonsverduistering.webp" type="image/webp" /><img width="1600" height="1200" src="assets/photos/zonsverduistering.jpg" alt="Close-up van een zonsverduistering met een gloeiende rand" loading="lazy" /></picture>
         <div class="stack-body">
           <p class="label"><span data-i18n="hero_role">Ik schrijf, ontwerp en organiseer.</span></p>
-          <div class="stack-naam"><span class="stack-portret" aria-hidden="true"><img src="assets/victor-profiel.jpg" alt="" width="400" height="400" loading="lazy" decoding="async" /></span><h2 class="stack-title" translate="no"><span class="em-serif">Victor</span> Van Sande</h2></div>
+          <!-- h1: in de compacte weergave staat de hero op display: none, en zonder
+               deze kop had de pagina daar geen h1 (axe, nov 2026) -->
+          <div class="stack-naam"><span class="stack-portret" aria-hidden="true"><img src="assets/victor-profiel.jpg" alt="" width="400" height="400" loading="lazy" decoding="async" /></span><h1 class="stack-title" translate="no"><span class="em-serif">Victor</span> Van Sande</h1></div>
           <p class="stack-text"><span data-i18n="hero_lead_2">Ik denk analytisch en werk graag met mensen: eerst uitzoeken wie ik wil bereiken, dan beslissen en maken. Een tekst krijgt bij mij vaak meteen zijn beeld, want buiten het werk fotografeer ik ook.</span></p>
           <div class="btn-row"><a href="#home" class="btn btn-line stack-more" data-i18n="stack_more">Lees verder</a></div>
         </div>
@@ -505,7 +507,7 @@
         <article class="row">
           <div class="row-when" data-periode="2020-09/2023-06"><span class="row-date" data-i18n="edu2_date">sep 2020 – jun 2023</span></div>
           <div>
-            <h3><span data-i18n="edu2_sub">Educatieve Bachelor: Wetenschappen &amp; Engels</span> <span class="row-org">Karel de Grote Hogeschool</span></h3>
+            <h3><span data-i18n="edu2_sub">Educatieve Bachelor: Wetenschappen &amp; Engels</span> <span class="row-org" data-i18n="edu2_school">Karel de Grote Hogeschool</span></h3>
             <p data-i18n="edu2_p">Deze opleiding richtte zich op Engels en de natuurwetenschappen, en op hoe je die vakken aan jongeren overbrengt. Dit bevestigde bovendien mijn C2-niveau Engels. Zo gaf ik tijdens mijn stages les Engels en wetenschappen.</p>
             <p class="row-foot"><span class="honour" data-i18n="edu2_badge">Afgestudeerd met onderscheiding</span><button type="button" class="doc-btn" data-full="assets/diploma-kdg-bachelor.png" data-alt="Diploma Educatieve Bachelor secundair onderwijs, Karel de Grote Hogeschool"><span data-i18n="diploma_btn">Bekijk diploma</span></button></p>
           </div>
@@ -513,7 +515,7 @@
         <article class="row">
           <div class="row-when" data-periode="2017-09/2020-06"><span class="row-date" data-i18n="edu3_date">sep 2017 – jun 2020</span></div>
           <div>
-            <h3><span data-i18n="edu3_sub">Bachelor in de Toegepaste Psychologie</span> <span class="row-org">Thomas More Hogeschool</span></h3>
+            <h3><span data-i18n="edu3_sub">Bachelor in de Toegepaste Psychologie</span> <span class="row-org" data-i18n="edu3_school">Thomas More Hogeschool</span></h3>
             <p data-i18n="edu3_p">In mijn eerste opleiding leerde ik zowel groepen als individuen begeleiden, telkens toegepast in een reële context. Met de officiële titel psychologisch consulent kan ik hulpvragen inschatten, erover reflecteren en gericht feedback geven, op basis van actuele wetenschappelijke inzichten.</p>
             <p class="row-foot"><span class="honour" data-i18n="edu3_badge">Titel: psychologisch consulent</span><button type="button" class="doc-btn" data-full="assets/diploma-thomasmore-psychologie.png" data-alt="Diploma Bachelor Toegepaste Psychologie, Thomas More Hogeschool"><span data-i18n="diploma_btn">Bekijk diploma</span></button></p>
           </div>
@@ -524,8 +526,8 @@
       <div class="sub-block">
         <h3 class="label"><span data-i18n="cert_eyebrow">Certificaten</span> · <span data-i18n="cert_note">Samen een deelkwalificatie Eventhulpverlener.</span></h3>
         <div class="rows rows-tight">
-          <div class="row"><span class="row-date">Rode Kruis</span><div class="row-split"><span data-i18n="cert1_h">Eerste Hulp (basiscursus)</span><button type="button" class="doc-btn" data-full="assets/diploma-ehbo-basis.png" data-alt="Brevet Eerste Hulp basiscursus, Rode Kruis-Vlaanderen"><span data-i18n="brevet_btn">Bekijk brevet</span></button></div></div>
-          <div class="row"><span class="row-date">Rode Kruis</span><div class="row-split"><span data-i18n="cert2_h">Helper (vervolgcursus)</span><button type="button" class="doc-btn" data-full="assets/diploma-ehbo-helper.png" data-alt="Brevet Helper vervolgcursus, Rode Kruis-Vlaanderen"><span data-i18n="brevet_btn">Bekijk brevet</span></button></div></div>
+          <div class="row"><span class="row-date" data-i18n="cert_org">Rode Kruis</span><div class="row-split"><span data-i18n="cert1_h">Eerste Hulp (basiscursus)</span><button type="button" class="doc-btn" data-full="assets/diploma-ehbo-basis.png" data-alt="Brevet Eerste Hulp basiscursus, Rode Kruis-Vlaanderen"><span data-i18n="brevet_btn">Bekijk brevet</span></button></div></div>
+          <div class="row"><span class="row-date" data-i18n="cert_org">Rode Kruis</span><div class="row-split"><span data-i18n="cert2_h">Helper (vervolgcursus)</span><button type="button" class="doc-btn" data-full="assets/diploma-ehbo-helper.png" data-alt="Brevet Helper vervolgcursus, Rode Kruis-Vlaanderen"><span data-i18n="brevet_btn">Bekijk brevet</span></button></div></div>
         </div>
       </div>
     </div>
