@@ -1078,7 +1078,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .langs div { align-items: center; padding: 14px 0; }
 .langs dt { display: flex; flex-direction: column; }
 .taal-groet { font-family: var(--font-head); font-weight: 700; font-size: 1.45rem; line-height: 1; text-transform: uppercase; letter-spacing: .01em; color: var(--g-ink); }
-.langs dt > [data-i18n] { font-weight: 400; font-size: .85rem; color: var(--g-dim); margin-top: 4px; }
+.langs dt > :not(.taal-groet) { /* niet via data-i18n: de kopie op de compacte kaart mist dat attribuut */ font-weight: 400; font-size: .85rem; color: var(--g-dim); margin-top: 4px; }
 /* zes blokjes voor A1 tot C2 (variant B4, Victors keuze): de behaalde vullen
    zich van een diepe naar een heldere tint van het accent, de rest staat er
    enkel als omtrek */
@@ -1215,17 +1215,19 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    complotdenken), twee aparte cirkels (aparte dimensies) en een schild
    (factchecking en mediawijsheid). Het pictogram is een masker, zodat het de
    accentkleur van de sectie volgt, ook in de lichte versie. Gekoppeld aan de
-   vertaalsleutel en niet aan de volgorde: sinds er een vierde bevinding bij kwam
-   (nov 2026), schoven de pictogrammen anders op. */
+   bevinding en niet aan de volgorde: sinds er een vierde bevinding bij kwam
+   (nov 2026), schoven de pictogrammen anders op. Via een eigen klasse (ic-*),
+   niet via data-i18n: stapel.js haalt dat attribuut weg in de kopie op de
+   achterkant van de compacte kaart, en daar stonden dan effen vierkantjes. */
 .findings li { padding-left: 32px; }
 .findings li::before {
   content: ""; position: absolute; left: 0; top: 15px; width: 18px; height: 18px; background: var(--g-acc);
   -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat;
 }
-.findings li[data-i18n="find1"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.8-4.8'/%3E%3Cpath d='M8 11.5l2 1.5 3-4'/%3E%3C/svg%3E"); }
-.findings li[data-i18n="find1b"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8'/%3E%3Cpath d='M15 7h6v6'/%3E%3C/svg%3E"); }
-.findings li[data-i18n="find2"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='12' r='5'/%3E%3Ccircle cx='16' cy='12' r='5'/%3E%3C/svg%3E"); }
-.findings li[data-i18n="find3"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 5-3.2 8.3-7 10-3.8-1.7-7-5-7-10V6z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E"); }
+.findings li.ic-find1 { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.8-4.8'/%3E%3Cpath d='M8 11.5l2 1.5 3-4'/%3E%3C/svg%3E"); }
+.findings li.ic-find1b { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8'/%3E%3Cpath d='M15 7h6v6'/%3E%3C/svg%3E"); }
+.findings li.ic-find2 { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='12' r='5'/%3E%3Ccircle cx='16' cy='12' r='5'/%3E%3C/svg%3E"); }
+.findings li.ic-find3 { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 5-3.2 8.3-7 10-3.8-1.7-7-5-7-10V6z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E"); }
 .numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 24px; }
 .numbers dt { font-family: var(--font-head); font-weight: 700; font-size: 3rem; line-height: 1; color: var(--g-ink); }
 /* tellers: de onzichtbare kopie houdt de breedte vast, de zichtbare telt op

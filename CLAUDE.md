@@ -314,7 +314,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   icoon rechtsboven in het accent van de kaart (`.stack-hoek`), met een label
   dat openschuift bij hover. Elke kaart is om te draaien
   ("Draai om"); de achterkant is een kopie van de echte inhoud van dat
-  onderdeel (`ACHTER` in `stapel.js`), opnieuw gekopieerd na een taalwissel. Geen intro in compacte weergave.
+  onderdeel (`ACHTER` in `stapel.js`), opnieuw gekopieerd na een taalwissel. De kopie verliest haar `id`'s en `data-i18n`-attributen: hang dus nooit opmaak aan `[data-i18n=...]` of een id binnen wat gekopieerd wordt, maar aan een klasse (zo stonden de pictogrammen van de bevindingen van de masterproef er eerst als effen vierkantjes; nu `.ic-find1` enz.). Geen intro in compacte weergave.
   De kaart staat op de pc op 12vh van de bovenrand (op gsm 7vh), zodat de ruimte
   erboven en eronder in evenwicht is en de vervaagde vorige kaarten bovenaan
   plaats krijgen; hoeveel elke vorige kaart uitsteekt staat in `--peek` op
