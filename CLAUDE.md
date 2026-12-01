@@ -144,6 +144,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `vel.js`; 0 bij zwevende scrollbalken), zodat de site niet opschuift als de
   balk na het vel verschijnt. Het papier heeft een fijne korrel
   en licht reliëf (`.vel::before`, feDiffuseLighting).
+  Onder "portfolio/cv" kies je de weergave (dec 2026, Victors keuze "Blinddruk"):
+  twee knopjes `.vel-blind` in `.vel-weergave` (`aria-pressed`, verschijnen met het
+  pijltje). Het gekozene ligt ingedrukt, het andere ligt erop; standaard
+  "volledig". "Compact" drukt in, roept na 320 ms `window.__naarCompact` aan
+  (`stapel.js`) en veegt het vel weg; main.js slaat de intro dan over. Ze staan
+  bewust zonder z-index, zodat de korrel van het papier erover ligt.
   `vel.js` laadt voor `main.js` en zet `window.__velWeg` en `window.__velBijna`;
   de Venster-intro start al op `__velBijna`, zodra het vel voor de helft weg is
   en zeker weggaat, zodat vel en naam in één beweging overlopen. Geen vel bij minder beweging, in de

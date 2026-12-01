@@ -35,6 +35,8 @@ window.I18N = {
     vel_licht: `Light`,
     vel_donker: `Dark`,
     vel_hint: `Swipe up`,
+    vel_volledig: `full`,
+    vel_compact: `compact`,
     lint_txt: `Let's work together`,
     ess_h: `At a glance`,
     hero_lead_2: `I think analytically and like working with people: first find out who I want to reach, then decide and make. A text often gets its image right away, since I also photograph outside work.`,
@@ -413,5 +415,6 @@ window.I18N.enAria = {
   "Sluiten": "Close",
   "Vorige": "Previous",
   "Volgende": "Next",
-  "Thema": "Theme"
+  "Thema": "Theme",
+  "Weergave": "View"
 };

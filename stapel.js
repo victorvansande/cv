@@ -383,6 +383,9 @@
     b.hidden = false;
     b.addEventListener("click", () => { zet(false, true); scrollTo({ top: 0, behavior: "instant" }); });
   });
+  /* voor het vel papier (vel.js): wie daar "compact" kiest, komt meteen in de
+     compacte weergave terecht terwijl het vel weggaat */
+  window.__naarCompact = () => { zet(true, true); scrollTo({ top: 0, behavior: "instant" }); };
   zet(aan(), false);
 
   /* "Lees verder": terug naar de gewone weergave en naar het onderdeel. De

@@ -257,6 +257,32 @@ ul { padding: 0; list-style: none; }
 .vel-regel.schok-b { animation: vel-schok-b 90ms ease-out; }
 @keyframes vel-schok-a { 30% { translate: 0 1.2px; } }
 @keyframes vel-schok-b { 30% { translate: 0 1.2px; } }
+/* Volledig of compact, in blinddruk (Victors keuze A, dec 2026): twee knopjes in
+   het papier, zonder inkt. Het gekozene ligt ingedrukt (schaduw binnenin, linksboven
+   donker en rechtsonder licht), het andere ligt erop (schaduw erbuiten). De
+   woorden staan in het papier zelf, iets donkerder dan het vel; het gekozene en
+   een knopje onder de muis krijgen inkt. Geen z-index: de korrel van het papier
+   (.vel::before) ligt er zo ook over. Ze verschijnen samen met het pijltje. */
+.vel-weergave { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: clamp(40px, 7vh, 64px); opacity: 0; transition: opacity .8s; pointer-events: none; }
+.vel-weergave.toon { opacity: 1; pointer-events: auto; }
+.vel-blind {
+  --diep: rgba(60, 45, 30, .26); --licht: rgba(255, 255, 255, .85);
+  padding: 13px 24px; border: 0; border-radius: var(--r-s);
+  font-family: "Special Elite", "Courier New", monospace; font-size: clamp(.72rem, 1.05vw, .85rem); letter-spacing: .26em;
+  color: color-mix(in srgb, var(--vel-ink) 52%, var(--vel-bg)); cursor: pointer;
+  background: color-mix(in srgb, var(--vel-ink) 2%, transparent);
+  text-shadow: 0 1px 0 var(--licht);
+  box-shadow: 1px 1px 2px var(--diep), -1px -1px 2px var(--licht), inset 0 0 0 1px color-mix(in srgb, var(--vel-ink) 4%, transparent);
+  transition: box-shadow .25s ease, color .25s ease, background-color .25s ease;
+}
+.vel-blind[aria-pressed="true"] {
+  color: color-mix(in srgb, var(--vel-ink) 80%, var(--vel-bg));
+  background: color-mix(in srgb, var(--vel-ink) 4%, transparent);
+  box-shadow: inset 2px 2px 3px var(--diep), inset -2px -2px 3px var(--licht), 0 0 0 1px color-mix(in srgb, var(--vel-ink) 5%, transparent);
+}
+@media (hover: hover) { .vel-blind:hover { color: var(--vel-ink); } }
+.vel-blind:focus-visible { outline: 1px dashed var(--vel-dim); outline-offset: 4px; }
+:root:not([data-mode="light"]) .vel-blind { --diep: rgba(0, 0, 0, .7); --licht: rgba(255, 255, 255, .07); text-shadow: 0 -1px 0 rgba(0, 0, 0, .6); }
 .vel-hint {
   position: absolute; z-index: 1; left: 50%; bottom: max(28px, env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);

@@ -136,6 +136,14 @@ het ontwerp en over de stappen bij een wijziging.
 - **"Weinig tijd? Lees de compacte versie"** (nov 2026, Victors vraag): een
   stille tekstlink onder de twee knoppen in de hero, geen derde knop, zodat de
   knoppen hun gewicht houden. Zelfde werking als de schakelaar in de instellingen.
+- **Volledig of compact kiezen op het vel** (dec 2026, Victors keuze A uit vier
+  voorstellen, op het echte vel getoond): twee knopjes in blinddruk onder
+  "portfolio/cv", zonder inkt in het papier. Het gekozene ligt ingedrukt, het
+  andere ligt erop (Victors vraag); "volledig" staat standaard ingedrukt, want
+  vegen geeft de volledige site. Niet gekozen: B (getypte aankruisvakjes
+  `[ ] volledig`), C (een ezelsoor rechtsonder met "compacte versie", vegen bleef
+  volledig) en D (een afscheurstrook met twee bonnen onderaan). De link "Weinig
+  tijd?" in de hero blijft: wie het vel niet krijgt, heeft die nodig.
 - **"Bekijk de volledige versie"** (dec 2026, Victors vraag): de weg terug uit de
   compacte weergave, als dezelfde stille tekstlink, naast de teller onder de
   stapel (met een dun streepje ertussen), zodat ze op elke kaart te vinden is. Op

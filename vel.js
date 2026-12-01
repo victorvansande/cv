@@ -101,6 +101,26 @@
   }));
   toonKeuze();
   const hint = vel.querySelector(".vel-hint");
+  /* ---- volledig of compact ----
+     Twee knopjes in blinddruk (Victors keuze, dec 2026): het gekozene ligt in het
+     papier gedrukt, het andere ligt erop. "Volledig" staat standaard ingedrukt,
+     want vegen geeft de volledige site. Een klik op "compact" drukt dat in, laat
+     "volledig" opveren, zet de compacte weergave aan (stapel.js) en veegt het
+     vel weg; een klik op "volledig" veegt het meteen weg. */
+  const weergave = vel.querySelector(".vel-weergave");
+  const blinden = weergave ? [...weergave.querySelectorAll(".vel-blind")] : [];
+  blinden.forEach((b) => b.addEventListener("click", () => {
+    if (weg) return;
+    const compact = b.dataset.weergave === "compact";
+    blinden.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    if (!compact) { opzij(); return; }
+    weg = true;                                   // geen tweede keuze meer in de korte pauze
+    setTimeout(() => {
+      if (window.__naarCompact) window.__naarCompact();
+      weg = false;
+      opzij();
+    }, 320);
+  }));
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   /* ---- typen ---- */
@@ -139,7 +159,7 @@
       // tijdens de wissel "Eclips" even niet typen: het deel buiten de cirkel is
       // een stilstaand beeld, en dan sprong de naam vooruit zodra de cirkel erover kwam
       if (wortel.classList.contains("eclips")) { setTimeout(volgende, 120); return; }
-      if (i >= letters.length) { setTimeout(() => hint.classList.add("toon"), 500); return; }
+      if (i >= letters.length) { setTimeout(() => { hint.classList.add("toon"); if (weergave) weergave.classList.add("toon"); }, 500); return; }
       const { s, c, el } = letters[i];
       if (letters[i].eerste && wagen.parentNode !== el) zetWagen(el, s);
       s.classList.add("aan");
@@ -240,7 +260,7 @@
   let tik0 = 0, tikY = 0, tikMax = 0;
   const teken = () => { raf = 0; zetP(dy < 0 ? -dy / innerHeight : -dy * 0.18 / innerHeight); };
   vel.addEventListener("pointerdown", (e) => {
-    if (weg || e.target.closest(".vel-hint, .vel-keuze")) return;
+    if (weg || e.target.closest(".vel-hint, .vel-keuze, .vel-weergave")) return;
     cancelAnimationFrame(anim);
     sleept = true; y0 = e.clientY - (p > 0 ? -p * innerHeight : 0); dy = e.clientY - y0; punten = [[performance.now(), e.clientY]];
     tik0 = performance.now(); tikY = e.clientY; tikMax = 0;
@@ -272,8 +292,8 @@
   addEventListener("wheel", (e) => { if (!weg && e.deltaY > 12) opzij(); }, { passive: true });
   addEventListener("keydown", (e) => {
     if (weg) return;
-    // Enter en spatie op een themaknop kiezen het thema, en vegen het vel niet weg
-    if (e.target.closest && e.target.closest(".vel-keuze") && (e.key === "Enter" || e.key === " ")) return;
+    // Enter en spatie op een knopje (thema of weergave) kiezen, en vegen het vel niet weg
+    if (e.target.closest && e.target.closest(".vel-keuze, .vel-weergave") && (e.key === "Enter" || e.key === " ")) return;
     if (["Enter", " ", "ArrowUp", "ArrowDown", "PageDown", "Escape"].includes(e.key)) {
       e.preventDefault();
       opzij();

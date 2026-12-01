@@ -104,6 +104,8 @@
        vergroot onder het vel (vel-los); voor het meten van de naam en de pil
        gaat die vergroting even uit, anders kloppen de maten niet. */
     Promise.all([klaar, window.__velBijna || window.__velWeg || Promise.resolve()]).then(() => {
+      // op het vel "compact" gekozen: geen hero in beeld, dus ook geen intro
+      if (wortel.dataset.view === "compact") { wortel.classList.remove("intro", "go"); return; }
       const wrap = document.querySelector("#home > .wrap");
       if (wrap) wrap.style.transform = "none";
       plaats();
