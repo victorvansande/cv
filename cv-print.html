@@ -45,12 +45,10 @@
   .hd h1 { font-family: var(--head); font-weight: 800; font-size: 40pt; line-height: .86; text-transform: uppercase; letter-spacing: .2pt; }
   .hd .role { font-weight: 600; font-size: 10.4pt; margin-top: 2.6mm; }
   .hd .role span { color: var(--a-eclipse); }
-  /* Sinds dec 2026 (feedback op het cv, Victors akkoord): het profiel staat in de
-     kop rechts van de naam, op de plaats van de contactgegevens; die staan klein
-     onder de rol. LinkedIn is weg, de beschikbaarheid staat in het profiel. */
-  .hd-contact { font-size: 8.3pt; color: var(--soft); line-height: 1.7; margin-top: 2.2mm; }
-  .hd-contact b { color: var(--ink); font-weight: 500; }
-  .hd .profiel { flex: 0 1 108mm; line-height: 1.5; }
+  /* rechtsboven uitgelijnd (Victors vraag, dec 2026): het script onderaan zet de
+     bovenkant van de eerste regel op die van de hoofdletters van "VICTOR" */
+  .hd-right { align-self: flex-start; text-align: right; font-size: 8.3pt; color: var(--soft); line-height: 1.75; }
+  .hd-right b { color: var(--ink); font-weight: 500; }
   /* portret in een pil rechts van "Victor", even hoog als de hoofdletters en
      tot waar "Sande" eindigt; het script onderaan zet de maten */
   .hd h1 { position: relative; }
@@ -59,16 +57,16 @@
   .rule { height: 1px; background: var(--ink); margin-top: 4mm; }
 
   /* ---------- Kolommen ---------- */
-  .cols { display: flex; gap: 10mm; margin-top: 5mm; }
+  .cols { display: flex; gap: 10mm; margin-top: 6mm; }
   .side { width: 52mm; flex: none; }
   .main { flex: 1; min-width: 0; }
 
   .lbl { font-size: 7pt; font-weight: 600; letter-spacing: 1.3pt; text-transform: uppercase; color: var(--a-eclipse); margin-bottom: 2.4mm; }
-  .side .block { margin-bottom: 4.5mm; }
+  .side .block { margin-bottom: 5mm; }
   .side .block:last-child { margin-bottom: 0; }
 
   .slist { list-style: none; border-top: 1px solid var(--line); }
-  .slist li { padding: 1mm 0; border-bottom: 1px solid var(--line); font-size: 8.3pt; color: var(--soft); line-height: 1.4; }
+  .slist li { padding: 1.15mm 0; border-bottom: 1px solid var(--line); font-size: 8.3pt; color: var(--soft); line-height: 1.4; }
   .slist li b { color: var(--ink); font-weight: 600; }
   .lang { display: flex; justify-content: space-between; align-items: baseline; padding: 1.15mm 0; border-bottom: 1px solid var(--line); font-size: 8.4pt; }
   .langs { border-top: 1px solid var(--line); }
@@ -136,6 +134,8 @@
   .qr-end-txt b { display: block; font-family: var(--head); font-weight: 700; font-size: 14pt; text-transform: uppercase; letter-spacing: .3pt; line-height: 1; }
   .qr-end-txt p { color: var(--soft); font-size: 8.5pt; margin-top: 1.4mm; line-height: 1.5; }
   .qr-end-txt span { display: block; margin-top: 1mm; color: var(--a-eclipse); font-size: 8.4pt; font-weight: 600; }
+  /* geen los woord op de laatste regel van een alinea */
+  p { text-wrap: pretty; }
 </style>
 </head>
 <body>
@@ -146,10 +146,14 @@
   <header class="hd">
     <div>
       <h1><span class="nm-1">Victor</span><br><span class="nm-2">Van Sande</span><span class="pil"><img src="assets/victor-profiel.jpg" alt=""></span></h1>
-      <p class="role">Communicatie, content en events</p>
-      <p class="hd-contact">Regio Herentals–Antwerpen<br><b>victorvansande@gmail.com</b> · <b>0479 87 81 52</b></p>
+      <p class="role">Communicatie, content en events <span>· Fondsenwerver bij Gekkoo</span></p>
     </div>
-    <p class="profiel">Communicatiewetenschapper met expertise in media, (web)design, psychologie, technologie en leiderschap. Ik benader die vakgebieden op een <b>analytische, wetenschappelijke</b> manier, zonder daarbij de mens achter de boodschap uit het oog te verliezen. Bovendien hecht ik veel belang aan correcte informatie en het tegengaan van misinformatie, wat ook het onderwerp van mijn masterproef verklaart. Ik zoek een rol als communicatie- of PR-medewerker, contentmaker of eventcoördinator, bij voorkeur in de cultuur, de media of bij een bureau, en ben voltijds beschikbaar vanaf januari 2027.</p>
+    <div class="hd-right">
+      Regio Herentals–Antwerpen<br>
+      Voltijds beschikbaar vanaf januari 2027<br>
+      <b>victorvansande@gmail.com</b><br>
+      <b>0479&nbsp;87&nbsp;81&nbsp;52</b>
+    </div>
   </header>
   <div class="rule"></div>
 
@@ -213,6 +217,10 @@
     </aside>
 
     <div class="main">
+      <div class="blk">
+        <div class="lbl">Profiel</div>
+        <p class="profiel">Communicatiewetenschapper met expertise in media, (web)design, psychologie, technologie en leiderschap. Ik benader die vakgebieden op een <b>analytische, wetenschappelijke</b> manier, zonder daarbij de mens achter de boodschap uit het oog te verliezen. Bovendien hecht ik veel belang aan correcte informatie en het tegengaan van misinformatie, wat ook het onderwerp van mijn masterproef verklaart. Ik zoek een rol als communicatie- of PR-medewerker, contentmaker of eventcoördinator, bij voorkeur in de cultuur, de media of bij een bureau.</p>
+      </div>
 
       <div class="blk acc-theater">
         <div class="sec-h"><h2>Ervaring</h2><span class="ln"></span></div>
@@ -275,7 +283,7 @@
         <div class="item">
           <div class="yr">sep 2019 – sep 2026</div>
           <div><div class="t">Hoofdleider</div>
-          <p class="p">Een team van gemiddeld 20 jongvolwassenen gecoördineerd, grootschalige events georganiseerd en de organisatie vertegenwoordigd in de lokale gemeenschap. Als hoofdverantwoordelijke tientallen evenementen georganiseerd, samen goed voor meer dan 10.000 bezoekers.</p></div>
+          <p class="p">Een team van gemiddeld 20&nbsp;jongvolwassenen gecoördineerd, grootschalige events georganiseerd en de organisatie vertegenwoordigd in de lokale gemeenschap. Als hoofdverantwoordelijke tientallen evenementen georganiseerd, samen goed voor meer dan 10.000&nbsp;bezoekers.</p></div>
         </div>
         <div class="item">
           <div class="yr">sep 2015 – sep 2026</div>
@@ -334,6 +342,20 @@
     Object.assign(pil.style, { display: "block", left: (links - h.left) + "px", top: (top - h.top) + "px", width: breed + "px", height: kap + "px" });
     const z = Math.max(breed, kap), kl = (v, min) => Math.min(0, Math.max(min, v));
     Object.assign(img.style, { width: z + "px", height: z + "px", left: kl(breed / 2 - .41 * z, breed - z) + "px", top: kl(kap / 2 - .33 * z, kap - z) + "px" });
+  });
+</script>
+<script>
+  /* Het blok met de contactgegevens staat rechtsboven: de bovenkant van zijn
+     eerste regel komt op de bovenkant van de hoofdletters van "VICTOR". */
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    const rechts = document.querySelector(".hd-right"), naam = document.querySelector(".hd .nm-1");
+    if (!rechts || !naam) return;
+    const c = document.createElement("canvas").getContext("2d");
+    const kap = (el) => { const s = getComputedStyle(el); c.font = s.fontWeight + " " + s.fontSize + " " + s.fontFamily; return c.measureText("H").actualBoundingBoxAscent; };
+    const basis = (el, laatste) => { const s = document.createElement("span"); s.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+      if (laatste) el.appendChild(s); else el.insertBefore(s, el.firstChild); const y = s.getBoundingClientRect().top; s.remove(); return y; };
+    const verschil = (basis(naam, true) - kap(naam)) - (basis(rechts, false) - kap(rechts));
+    rechts.style.marginTop = verschil.toFixed(2) + "px";
   });
 </script>
 </body>

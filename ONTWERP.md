@@ -152,17 +152,21 @@ het ontwerp en over de stappen bij een wijziging.
   grijstinten van het verzorgde cv, het goud van de hero als enige accent, en
   afgeronde rechthoeken. De opbouw bleef: één kolom, geen tabellen, kleine
   letterspatiëring, de naam zonder text-transform.
-- **Kop van de PDF's** (dec 2026, na feedback van een vriend op het cv, Victors
-  akkoord): het profiel staat in de kop rechts van de naam, waar eerst de
-  contactgegevens stonden, want een recruiter leest vooral het bovenste deel. Mail
-  en telefoon staan klein onder de rol en blijven op het cv (een cv wordt
-  doorgestuurd en door ATS gelezen); LinkedIn is weg, de beschikbaarheid staat als
-  bijzin in het profiel. "· Fondsenwerver bij Gekkoo" is weg uit de rol (staat
-  bovenaan bij Ervaring), en "expertise in communicatie" werd "expertise in media"
-  (dubbel naast communicatiewetenschapper). Niet overgenomen: de certificaten
-  ruilen voor de stages, want EHBO en Eventhulpverlener passen bij de rol van
-  eventcoördinator. Om de zijkolom op blad 1 binnen de marge te houden, staan de
-  lijsten iets dichter (1 mm per regel, 4,5 mm tussen de blokken).
+- **Kop van de PDF's** (dec 2026, na feedback van een vriend op het cv): eerst
+  stond het profiel in de kop rechts van de naam en de contactgegevens klein onder
+  de rol, met certificaten en kerngebieden als kandidaten om te verhuizen. Victor
+  vond de oude opmaak mooier en koos een middenweg ("versie 1"): de layout van
+  voor de feedback blijft (contactgegevens rechts in de kop, het profiel bovenaan
+  de hoofdkolom, "· Fondsenwerver bij Gekkoo" in het goud naast de rol), met enkel
+  de tekstpunten: "expertise in media" in plaats van "in communicatie" (dubbel
+  naast communicatiewetenschapper), de zin over correcte informatie, LinkedIn weg,
+  regio en beschikbaarheid op twee regels (eerst brak "2027" alleen af). Het blok
+  rechts staat rechtsboven: een script legt de bovenkant van zijn eerste regel op
+  die van de hoofdletters van "VICTOR". Afgewezen: het profiel in de kop, het
+  profiel over de volle breedte bovenaan, KSA naar blad 1, en "Wat me drijft" op
+  het cv (Victor: irrelevant voor recruiters; de site draagt de persoonlijkheid).
+  Ook getoond en niet gekozen: certificaten ruilen voor stages (EHBO en
+  Eventhulpverlener passen bij eventcoördinator).
 - **Cijfers van de masterproef** (dec 2026, Victors vraag): "241 respondenten" en
   "18–65 jaar" zeiden niets over de resultaten. In het opengeklapte deel staan nu
   eerst vier resultaten (33 % verklaarde variantie, r = −.54, 4,5/5 en 4,2/5 uit de

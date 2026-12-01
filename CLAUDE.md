@@ -630,10 +630,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
     `2` geven, en kijk of het laatste item van de zijkolom op blad 1 er nog staat
     (blad 1 heeft `overflow: hidden`, dus wat niet past valt stil weg).
   - `cv-print.html` volgt sinds nov 2026 de stijl van de site, op wit papier.
-    Sinds dec 2026 staat het profiel in de kop rechts van de naam (`.hd .profiel`)
-    en de contactgegevens klein onder de rol (`.hd-contact`, zonder LinkedIn); zie
-    ONTWERP.md. De zijkolom van blad 1 zit krap: de laatste regel staat ongeveer
-    9 mm boven de rand, dus wie er iets toevoegt, kijkt dat na.
+    De contactgegevens staan rechts in de kop (`.hd-right`, zonder LinkedIn),
+    rechtsboven uitgelijnd: een script onderaan legt de bovenkant van de eerste
+    regel op die van de hoofdletters van "VICTOR" (dec 2026; zie ONTWERP.md). De
+    zijkolom van blad 1 zit krap (net binnen de ondermarge van 11 mm), dus wie er
+    iets toevoegt, meet dat na.
     De vorige PDF en haar bron staan in `v1/` en horen bij de archiefversie.
   - Elders op Linux: hetzelfde met `chromium` of `google-chrome`. Is er geen
     browser, laat de PDF dan staan en meld aan Victor dat hij ze lokaal
