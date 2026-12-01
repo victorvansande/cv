@@ -526,7 +526,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `opacity`, niet met `display: none` (anders is het sluiten niet te zien). Foto's
   met `loading="lazy"` in `.frame` en `.org-foto` die nog niet binnen zijn, krijgen
   in main.js `.laadt` en bij het laden `.foto-in` (een animatie, geen transition,
-  zodat de gradering en de zoom hun eigen overgang houden).
+  zodat de gradering en de zoom hun eigen overgang houden). Laadt zo'n foto niet
+  (dec 2026 gezien: de foto bij Gekkoo, met een kapot icoon en de alt-tekst), dan
+  volgt één nieuwe poging (zonder de webp-`source`, of de jpg opnieuw) en anders
+  verdwijnt het kader (`.foto-weg` op de figure); bij de hero, de masterproef en
+  Contact enkel de foto, want daar staat tekst in het kader (main.js, "Foto's die
+  niet laden").
   Tijdens de eclips krijgt geen andere knop een klik: dat is de view transition.
 - **Onder de naam in de hero** staat de regel met huidige rol, beschikbaarheid en
   regio (`.hero-meta.hero-onder`, sinds nov 2026, Victors keuze): buiten

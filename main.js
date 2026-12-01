@@ -1028,7 +1028,8 @@
      Enkel de grote foto's (en de kleine bij Gekkoo) met loading="lazy" die nog niet
      binnen zijn: die krijgen .laadt (onzichtbaar) en bij het laden .foto-in, een
      korte animatie (css onder "Foto's die nog moeten laden"). Wat al in de cache
-     zat, staat er meteen. Mislukt het laden, dan valt de klasse ook weg. */
+     zat, staat er meteen. Mislukt het laden, dan neemt "Foto's die niet laden"
+     hieronder het over (een nieuwe poging laadt dan alsnog met .foto-in). */
   if (!geenBeweging()) {
     document.querySelectorAll('main .frame img[loading="lazy"], main .org-foto img[loading="lazy"]').forEach((im) => {
       if (im.complete && im.naturalWidth) return;
@@ -1039,9 +1040,41 @@
         im.addEventListener("animationend", () => im.classList.remove("foto-in"), { once: true });
       };
       im.addEventListener("load", klaar, { once: true });
-      im.addEventListener("error", () => im.classList.remove("laadt"), { once: true });
     });
   }
+
+  /* ---- Foto's die niet laden ----
+     Eens gezien op een gsm (dec 2026): de foto bij Gekkoo laadde niet, en dan stond
+     er een kapot icoon met een lange alt-tekst. Zoals bij de portretpil volgt bij
+     een fout één nieuwe poging: kwam de foto uit een <source> (de webp op gsm),
+     dan valt die weg en laadt de jpg; anders dezelfde jpg opnieuw. Lukt ook dat
+     niet, dan verdwijnt het kader stil (.foto-weg op de figure). Bij de hero, de
+     masterproef en Contact staat er tekst in het kader: daar verdwijnt enkel de
+     foto, en blijft de grond van de sectie. Niet in de compacte weergave: de
+     achterkant van de kaarten is een kopie, die volgt na cv-layout vanzelf. */
+  const fotoWeg = (im) => {
+    im.classList.remove("laadt");
+    const fig = im.closest("figure");
+    if (fig && !fig.matches(".frame-hero, .mp-frame, .ct-frame")) fig.classList.add("foto-weg");
+    else im.classList.add("foto-weg");
+    window.dispatchEvent(new Event("cv-layout"));
+  };
+  document.querySelectorAll("main .frame img, main .org-foto img").forEach((im) => {
+    if (im.closest("#compact")) return;
+    let pogingen = 0;
+    const fout = () => {
+      if (pogingen++ > 0) { fotoWeg(im); return; }
+      setTimeout(() => {
+        const uitBron = im.currentSrc && im.currentSrc !== im.src;
+        const bronnen = im.parentElement.tagName === "PICTURE" ? im.parentElement.querySelectorAll("source") : [];
+        if (uitBron && bronnen.length) bronnen.forEach((b) => b.remove());
+        else im.src = im.getAttribute("src").split("?")[0] + "?p=2";
+      }, 400);
+    };
+    im.addEventListener("error", fout);
+    // al mislukt voor dit script liep (de hero laadt meteen)
+    if (im.complete && !im.naturalWidth && im.currentSrc) fout();
+  });
 
   /* ---- Diploma lightbox ---- */
   const lb = document.querySelector(".lightbox");

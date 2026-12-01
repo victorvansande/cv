@@ -2224,6 +2224,11 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 .frame img.laadt, .org-foto img.laadt { opacity: 0; }
 .frame img.foto-in, .org-foto img.foto-in { animation: foto-in .45s cubic-bezier(.2, 0, 0, 1) both; }
 @keyframes foto-in { from { opacity: 0; } }
+/* Foto's die ook na een tweede poging niet laden (main.js, "Foto's die niet laden"):
+   het kader verdwijnt, of waar er tekst in staat (hero, masterproef, Contact) enkel
+   de foto, zodat er nooit een kapot icoon met alt-tekst staat. */
+figure.foto-weg { display: none; }
+img.foto-weg { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .settings-pop, .settings-pop.open, .nav-links, .nav-links.open, .lightbox, .lightbox.open { transition: none; transform: none; }
