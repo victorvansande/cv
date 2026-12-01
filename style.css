@@ -739,6 +739,14 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 }
 @media (hover: hover) { .tags span:hover { color: var(--g-ink); border-color: color-mix(in oklab, var(--g-acc) 55%, var(--g-line)); } }
 .tags-wide { margin-top: 14px; }
+/* Over mij: de tools zakken naar onderen, zodat hun onderkant gelijk ligt met die
+   van de talen ernaast (Victors vraag, dec 2026); de 44 px tussen vaardigheden en
+   tools blijft het minimum. Enkel als de twee kolommen naast elkaar staan. */
+@media (min-width: 901px) {
+  .over-rechts { display: flex; flex-direction: column; padding-bottom: 18px; } /* zoveel lucht staat er onder de blokjes van Frans */
+  .over-rechts > .list-2 { margin-bottom: 44px; }
+  .over-rechts > .label-gap { margin-top: auto; }
+}
 
 .doc-btn {
   min-height: 34px; padding: 0 12px; background: transparent; cursor: pointer;

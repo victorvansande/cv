@@ -136,6 +136,10 @@ het ontwerp en over de stappen bij een wijziging.
 - **"Weinig tijd? Lees de compacte versie"** (nov 2026, Victors vraag): een
   stille tekstlink onder de twee knoppen in de hero, geen derde knop, zodat de
   knoppen hun gewicht houden. Zelfde werking als de schakelaar in de instellingen.
+- **Over mij: tools gelijk met de talen** (dec 2026, Victors vraag): in de brede
+  weergave zakken de tools naar onderen (`.over-rechts`, flex met `margin-top:
+  auto`), zodat de onderkant van de trefwoorden gelijk ligt met de blokjes van
+  Frans ernaast; de 44 px tussen vaardigheden en tools blijft het minimum.
 - **Correcte informatie als drijfveer** (dec 2026, Victors vraag): de interesse
   achter het onderwerp van de masterproef (correct geïnformeerd zijn,
   misinformatie herkennen en tegengaan) staat als vierde kaart onder "Wat me
