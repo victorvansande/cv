@@ -142,6 +142,12 @@ het ontwerp en over de stappen bij een wijziging.
   drijft" en als slotzin bij de inleiding van de masterproef. "Wat me drijft" heeft
   daardoor vier kaarten: op de pc naast elkaar, tot 1180 px twee keer twee, op gsm
   onder elkaar. In de PDF's staat ze als zin in het profiel.
+- **ATS-versie in de huidige stijl** (dec 2026, Victors vraag): ze stond nog in het
+  felle rood, de systeemletter en met de ronde pil van de vorige versie (v1). Nu de
+  naam en de koppen in Big Shoulders, de tekst in Familjen Grotesk, de inkt en
+  grijstinten van het verzorgde cv, het goud van de hero als enige accent, en
+  afgeronde rechthoeken. De opbouw bleef: één kolom, geen tabellen, kleine
+  letterspatiëring, de naam zonder text-transform.
 - **Kop van de PDF's** (dec 2026, na feedback van een vriend op het cv, Victors
   akkoord): het profiel staat in de kop rechts van de naam, waar eerst de
   contactgegevens stonden, want een recruiter leest vooral het bovenste deel. Mail
@@ -312,8 +318,10 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   (dus geen Inter, Geist, DM Sans, Manrope, Plus Jakarta, Outfit, Sora, Space
   Grotesk, Instrument, Bricolage, Figtree, Poppins of IBM Plex). Familjen is een
   rustige Zweedse grotesk met warme details in de g, de y en de cijfers. Geldt voor
-  de site, de 404, beide PDF's en de linkafbeelding; de titels blijven in Big
-  Shoulders, de ATS-PDF in systeemletters. Sinds nov 2026 (review A3) staan alle
+  de site, de 404, alle drie de PDF's en de linkafbeelding; de titels blijven in Big
+  Shoulders. De ATS-PDF stond eerst in systeemletters en sinds dec 2026 ook in
+  Familjen en Big Shoulders: een ATS leest enkel de tekst, en die komt er met
+  pdftotext ongeschonden uit (ingebedde letters met tekentabel, geen ligaturen). Sinds nov 2026 (review A3) staan alle
   lettertypes zelf gehost in `fonts/`, niet meer bij Google Fonts. Ook overwogen: Schibsted Grotesk,
   Sofia Sans, Wix Madefor Text, Radio Canada, Commissioner, Proza Libre, Newsreader
   en Literata; afgevallen door gebreken: Golos Text (geen cursief), Alegreya Sans
@@ -437,7 +445,8 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 2. `style.css`: de `.g-*` regel (donker) en de lichte tegenhanger, alle zes de
    waarden (`--g-bg`, `--g-ink`, `--g-soft`, `--g-dim`, `--g-line`, `--g-acc`).
 3. PDF's: `--a-*` in `cv-print.html` en `cv-print-en.html`, daarna beide opnieuw
-   genereren (2 bladen). De ATS-versie heeft geen kleur.
+   genereren (2 bladen). De ATS-versie gebruikt enkel het goud van de hero
+   (`--acc`, gelijk aan `--a-eclipse`), voor de koppen, de rol en de beschikbaarheid.
 4. Volgt vanzelf: de compacte kaart, de overgang tussen hoofdstukken, het lijntje
    in de menubalk, de voortgangsbalk, de Grainient van de knoppen.
 5. Hoofdstuk 3 van dit bestand bijwerken, met de reden en wat afgewezen is.

@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
 <title>Victor Van Sande, cv (ATS-versie)</title>
+<link rel="stylesheet" href="fonts/fonts.css" />
 <!--
   ATS-versie van het cv: één kolom, standaardkoppen, geen zijbalk, geen tekst
   in beeld, geen tabellen voor de opmaak.
@@ -30,6 +31,12 @@
   Datums staan rechts op dezelfde regel via flexbox. Dat is veilig: de
   leesvolgorde volgt de broncode, niet de plek op de pagina.
 
+  Sinds dec 2026 volgt de vorm de huidige stijl (Victors vraag): de naam en de
+  koppen in Big Shoulders, de tekst in Familjen Grotesk, de inkt en grijstinten
+  van cv-print.html en het goud van de hero als enige accent. Eerst stond hier
+  nog het felle rood en de systeemletter van de vorige versie (v1). De naam staat
+  bewust zonder text-transform: zo komt hij als "Victor Van Sande" uit de pdf.
+
   Inhoud gelijk aan cv-print.html; alleen de vorm verschilt. Wijzig je daar
   iets, wijzig het hier ook.
 -->
@@ -37,37 +44,39 @@
   @page { size: A4; margin: 12mm 15mm; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --red: #e11d2e; --ink: #1b1e2a; --soft: #4c5163; --dim: #8b90a1; --line: #e7e8ee;
+    --head: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    --ink: #17130f; --soft: #4a443d; --dim: #7d756c; --line: #e2ddd6;
+    --acc: #9a6430;   /* goud van de zonsverduistering, zoals in cv-print.html */
   }
   body {
-    font-family: "Segoe UI", "Inter", Arial, sans-serif;
-    font-size: 9.2pt; line-height: 1.42; color: var(--ink); background: #fff;
+    font-family: "Familjen Grotesk", "Segoe UI", Arial, sans-serif;
+    font-size: 9.2pt; line-height: 1.45; color: var(--ink); background: #fff;
+    -webkit-font-smoothing: antialiased;
   }
   /* Geen woordafbreking: een afgebroken woord komt in twee stukken uit de pdf. */
   p, li { hyphens: none; }
 
   /* ---------- Kop ---------- */
-  .hd h1 { font-size: 21pt; font-weight: 700; line-height: 1.15; letter-spacing: -.3pt; }
-  .hd h1 .r { color: var(--red); }
-  .hd .role { color: var(--red); font-weight: 600; font-size: 11pt; margin-top: 4px; }
+  .hd h1 { font-family: var(--head); font-size: 30pt; font-weight: 800; line-height: 1; letter-spacing: .2pt; }
+  .hd .role { color: var(--acc); font-weight: 600; font-size: 10.6pt; margin-top: 3px; }
   .contact {
     margin-top: 6px; font-size: 8.8pt; color: var(--soft);
     display: flex; flex-wrap: wrap; gap: 2px 14px;
   }
   .contact .sep { color: var(--line); }
   .beschikbaar {
-    display: inline-block; margin-top: 7px; padding: 3px 10px 4px;
-    border: 1px solid var(--red); border-radius: 999px;
-    color: var(--red); font-size: 8.4pt; font-weight: 600;
+    display: inline-block; margin-top: 7px; padding: 2.5px 9px 3.5px;
+    border: 1px solid var(--acc); border-radius: 1.1mm;
+    color: var(--acc); font-size: 8.4pt; font-weight: 600;
   }
-  .rule { height: 2.4px; background: var(--red); border-radius: 2px; margin-top: 4mm; }
+  .rule { height: 1px; background: var(--ink); margin-top: 4mm; }
 
   /* ---------- Secties ---------- */
   /* Letterspatiëring bewust klein: bij ruime spatiëring zetten sommige
      uitleesprogramma's een spatie tussen elke letter van de kop. */
   h2 {
-    font-size: 8.6pt; font-weight: 700; letter-spacing: .5pt; text-transform: uppercase;
-    color: var(--red); margin: 4.4mm 0 1.8mm; padding-bottom: 1.2mm;
+    font-family: var(--head); font-size: 13pt; font-weight: 700; line-height: 1.1; letter-spacing: .3pt; text-transform: uppercase;
+    color: var(--acc); margin: 4.4mm 0 1.8mm; padding-bottom: 1.2mm;
     border-bottom: 1px solid var(--line);
     page-break-after: avoid;
   }
@@ -76,7 +85,7 @@
   /* ---------- Onderdelen ---------- */
   .item { page-break-inside: avoid; margin-bottom: 2.2mm; padding-left: 3.6mm; border-left: 2px solid var(--line); }
   .item:last-child { margin-bottom: 0; }
-  h3 { font-size: 10pt; font-weight: 700; line-height: 1.35; page-break-after: avoid; }
+  h3 { font-size: 10pt; font-weight: 600; line-height: 1.35; page-break-after: avoid; }
   .meta {
     display: flex; justify-content: space-between; align-items: baseline; gap: 6mm;
     font-size: 8.8pt; color: var(--soft); margin-top: .6mm;
@@ -89,8 +98,8 @@
   li { margin-bottom: .5mm; }
   .chips { display: flex; flex-wrap: wrap; gap: 4px 5px; margin-top: 1mm; }
   .chip {
-    font-size: 8pt; padding: 2.5px 8px; border: 1px solid var(--line); border-radius: 5px;
-    color: var(--soft); background: #fafafb;
+    font-size: 8pt; padding: 2px 7px; border: 1px solid var(--line); border-radius: 1.1mm;
+    color: var(--soft);
   }
   .talen { display: flex; flex-wrap: wrap; gap: 2px 10mm; margin-top: 1mm; }
   .taal { font-size: 9.2pt; }
@@ -101,15 +110,15 @@
   .qr-end { margin-top: 3mm; padding-top: 2.6mm; border-top: 1px solid var(--line);
     display: flex; align-items: center; gap: 6mm; page-break-inside: avoid; }
   .qr { width: 15mm; height: 15mm; flex: none; shape-rendering: crispEdges; }
-  .qr-end-txt b { display: block; font-size: 9.2pt; font-weight: 700; }
+  .qr-end-txt b { display: block; font-family: var(--head); font-size: 12pt; font-weight: 700; text-transform: uppercase; letter-spacing: .3pt; }
   .qr-end-txt p { color: var(--soft); font-size: 8.8pt; margin-top: 2px; line-height: 1.5; }
-  .qr-end-txt span { display: block; margin-top: 3px; color: var(--red); font-size: 8.6pt; font-weight: 600; }
+  .qr-end-txt span { display: block; margin-top: 3px; color: var(--acc); font-size: 8.6pt; font-weight: 600; }
 </style>
 </head>
 <body>
 
   <header class="hd">
-    <h1>Victor <span class="r">Van Sande</span></h1>
+    <h1>Victor Van Sande</h1>
     <p class="role">Communicatie, content en events</p>
     <p class="contact">
       <span>victorvansande@gmail.com</span>
