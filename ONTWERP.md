@@ -136,6 +136,23 @@ het ontwerp en over de stappen bij een wijziging.
 - **"Weinig tijd? Lees de compacte versie"** (nov 2026, Victors vraag): een
   stille tekstlink onder de twee knoppen in de hero, geen derde knop, zodat de
   knoppen hun gewicht houden. Zelfde werking als de schakelaar in de instellingen.
+- **Correcte informatie als drijfveer** (dec 2026, Victors vraag): de interesse
+  achter het onderwerp van de masterproef (correct geïnformeerd zijn,
+  misinformatie herkennen en tegengaan) staat als vierde kaart onder "Wat me
+  drijft" en als slotzin bij de inleiding van de masterproef. "Wat me drijft" heeft
+  daardoor vier kaarten: op de pc naast elkaar, tot 1180 px twee keer twee, op gsm
+  onder elkaar. In de PDF's staat ze als zin in het profiel.
+- **Kop van de PDF's** (dec 2026, na feedback van een vriend op het cv, Victors
+  akkoord): het profiel staat in de kop rechts van de naam, waar eerst de
+  contactgegevens stonden, want een recruiter leest vooral het bovenste deel. Mail
+  en telefoon staan klein onder de rol en blijven op het cv (een cv wordt
+  doorgestuurd en door ATS gelezen); LinkedIn is weg, de beschikbaarheid staat als
+  bijzin in het profiel. "· Fondsenwerver bij Gekkoo" is weg uit de rol (staat
+  bovenaan bij Ervaring), en "expertise in communicatie" werd "expertise in media"
+  (dubbel naast communicatiewetenschapper). Niet overgenomen: de certificaten
+  ruilen voor de stages, want EHBO en Eventhulpverlener passen bij de rol van
+  eventcoördinator. Om de zijkolom op blad 1 binnen de marge te houden, staan de
+  lijsten iets dichter (1 mm per regel, 4,5 mm tussen de blokken).
 - **Cijfers van de masterproef** (dec 2026, Victors vraag): "241 respondenten" en
   "18–65 jaar" zeiden niets over de resultaten. In het opengeklapte deel staan nu
   eerst vier resultaten (33 % verklaarde variantie, r = −.54, 4,5/5 en 4,2/5 uit de

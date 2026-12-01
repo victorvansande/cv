@@ -45,8 +45,12 @@
   .hd h1 { font-family: var(--head); font-weight: 800; font-size: 40pt; line-height: .86; text-transform: uppercase; letter-spacing: .2pt; }
   .hd .role { font-weight: 600; font-size: 10.4pt; margin-top: 2.6mm; }
   .hd .role span { color: var(--a-eclipse); }
-  .hd-right { text-align: right; font-size: 8.3pt; color: var(--soft); line-height: 1.75; }
-  .hd-right b { color: var(--ink); font-weight: 500; }
+  /* Sinds dec 2026 (feedback op het cv, Victors akkoord): het profiel staat in de
+     kop rechts van de naam, op de plaats van de contactgegevens; die staan klein
+     onder de rol. LinkedIn is weg, de beschikbaarheid staat in het profiel. */
+  .hd-contact { font-size: 8.3pt; color: var(--soft); line-height: 1.7; margin-top: 2.2mm; }
+  .hd-contact b { color: var(--ink); font-weight: 500; }
+  .hd .profiel { flex: 0 1 108mm; line-height: 1.5; }
   /* portret in een pil rechts van "Victor", even hoog als de hoofdletters en
      tot waar "Sande" eindigt; het script onderaan zet de maten */
   .hd h1 { position: relative; }
@@ -55,16 +59,16 @@
   .rule { height: 1px; background: var(--ink); margin-top: 4mm; }
 
   /* ---------- Kolommen ---------- */
-  .cols { display: flex; gap: 10mm; margin-top: 6mm; }
+  .cols { display: flex; gap: 10mm; margin-top: 5mm; }
   .side { width: 52mm; flex: none; }
   .main { flex: 1; min-width: 0; }
 
   .lbl { font-size: 7pt; font-weight: 600; letter-spacing: 1.3pt; text-transform: uppercase; color: var(--a-eclipse); margin-bottom: 2.4mm; }
-  .side .block { margin-bottom: 5mm; }
+  .side .block { margin-bottom: 4.5mm; }
   .side .block:last-child { margin-bottom: 0; }
 
   .slist { list-style: none; border-top: 1px solid var(--line); }
-  .slist li { padding: 1.15mm 0; border-bottom: 1px solid var(--line); font-size: 8.3pt; color: var(--soft); line-height: 1.4; }
+  .slist li { padding: 1mm 0; border-bottom: 1px solid var(--line); font-size: 8.3pt; color: var(--soft); line-height: 1.4; }
   .slist li b { color: var(--ink); font-weight: 600; }
   .lang { display: flex; justify-content: space-between; align-items: baseline; padding: 1.15mm 0; border-bottom: 1px solid var(--line); font-size: 8.4pt; }
   .langs { border-top: 1px solid var(--line); }
@@ -142,14 +146,10 @@
   <header class="hd">
     <div>
       <h1><span class="nm-1">Victor</span><br><span class="nm-2">Van Sande</span><span class="pil"><img src="assets/victor-profiel.jpg" alt=""></span></h1>
-      <p class="role">Communicatie, content en events <span>· Fondsenwerver bij Gekkoo</span></p>
+      <p class="role">Communicatie, content en events</p>
+      <p class="hd-contact">Regio Herentals–Antwerpen<br><b>victorvansande@gmail.com</b> · <b>0479 87 81 52</b></p>
     </div>
-    <div class="hd-right">
-      Regio Herentals–Antwerpen · voltijds beschikbaar vanaf januari 2027<br>
-      <b>victorvansande@gmail.com</b><br>
-      <b>0479 87 81 52</b><br>
-      linkedin.com/in/victorvansande
-    </div>
+    <p class="profiel">Communicatiewetenschapper met expertise in media, (web)design, psychologie, technologie en leiderschap. Ik benader die vakgebieden op een <b>analytische, wetenschappelijke</b> manier, zonder daarbij de mens achter de boodschap uit het oog te verliezen. Bovendien hecht ik veel belang aan correcte informatie en het tegengaan van misinformatie, wat ook het onderwerp van mijn masterproef verklaart. Ik zoek een rol als communicatie- of PR-medewerker, contentmaker of eventcoördinator, bij voorkeur in de cultuur, de media of bij een bureau, en ben voltijds beschikbaar vanaf januari 2027.</p>
   </header>
   <div class="rule"></div>
 
@@ -213,10 +213,6 @@
     </aside>
 
     <div class="main">
-      <div class="blk">
-        <div class="lbl">Profiel</div>
-        <p class="profiel">Communicatiewetenschapper met expertise in communicatie, media, (web)design, psychologie, technologie en leiderschap. Ik benader die vakgebieden op een <b>analytische, wetenschappelijke</b> manier, zonder daarbij de mens achter de boodschap uit het oog te verliezen. Ik zoek een rol als communicatie- of PR-medewerker, contentmaker of eventcoördinator, bij voorkeur in de cultuur, de media of bij een bureau.</p>
-      </div>
 
       <div class="blk acc-theater">
         <div class="sec-h"><h2>Ervaring</h2><span class="ln"></span></div>

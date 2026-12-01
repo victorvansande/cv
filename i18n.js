@@ -169,6 +169,8 @@ window.I18N = {
     int_tech_p: `New technologies and their impact on people and society.`,
     int_psych_h: `Psychology`,
     int_psych_p: `How people think and feel keeps fascinating me, on and off the clock.`,
+    int_info_h: `Accurate information`,
+    int_info_p: `Being well informed and recognising misinformation, in myself and in others. This is also what led me to the topic of my master's thesis.`,
 
     /* education */
     edu_h2: `Three degrees that <span class="grad-text em-serif">build on each other</span>`,
@@ -199,7 +201,7 @@ window.I18N = {
     mp_open: `View the master's thesis`,
     mp_dicht: `Close the master's thesis`,
     thesis_title: `The Power of Deception`,
-    thesis_sub: `A quantitative analysis of epistemic trust, media trust and conspiracy thinking among Flemish people. The study examines how different forms of (dis)trust relate to susceptibility to conspiracy theories in a post-truth society.`,
+    thesis_sub: `A quantitative analysis of epistemic trust, media trust and conspiracy thinking among Flemish people. The study examines how different forms of (dis)trust relate to susceptibility to conspiracy theories in a post-truth society. The topic grew out of an interest I have had for a long time: being correctly informed, and recognising and countering misinformation.`,
     stat_respondents: `respondents`,
     stat_age: `years, Flanders`,
     stat_r2: `of the variation in conspiracy thinking explained by (mis)trust`,

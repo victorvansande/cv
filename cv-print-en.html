@@ -45,8 +45,12 @@
   .hd h1 { font-family: var(--head); font-weight: 800; font-size: 40pt; line-height: .86; text-transform: uppercase; letter-spacing: .2pt; }
   .hd .role { font-weight: 600; font-size: 10.4pt; margin-top: 2.6mm; }
   .hd .role span { color: var(--a-eclipse); }
-  .hd-right { text-align: right; font-size: 8.3pt; color: var(--soft); line-height: 1.75; }
-  .hd-right b { color: var(--ink); font-weight: 500; }
+  /* Sinds dec 2026 (feedback op het cv, Victors akkoord): het profiel staat in de
+     kop rechts van de naam, op de plaats van de contactgegevens; die staan klein
+     onder de rol. LinkedIn is weg, de beschikbaarheid staat in het profiel. */
+  .hd-contact { font-size: 8.3pt; color: var(--soft); line-height: 1.7; margin-top: 2.2mm; }
+  .hd-contact b { color: var(--ink); font-weight: 500; }
+  .hd .profiel { flex: 0 1 108mm; line-height: 1.5; }
   /* portret in een pil rechts van "Victor", even hoog als de hoofdletters en
      tot waar "Sande" eindigt; het script onderaan zet de maten */
   .hd h1 { position: relative; }
@@ -55,16 +59,16 @@
   .rule { height: 1px; background: var(--ink); margin-top: 4mm; }
 
   /* ---------- Kolommen ---------- */
-  .cols { display: flex; gap: 10mm; margin-top: 6mm; }
+  .cols { display: flex; gap: 10mm; margin-top: 5mm; }
   .side { width: 52mm; flex: none; }
   .main { flex: 1; min-width: 0; }
 
   .lbl { font-size: 7pt; font-weight: 600; letter-spacing: 1.3pt; text-transform: uppercase; color: var(--a-eclipse); margin-bottom: 2.4mm; }
-  .side .block { margin-bottom: 5mm; }
+  .side .block { margin-bottom: 4.5mm; }
   .side .block:last-child { margin-bottom: 0; }
 
   .slist { list-style: none; border-top: 1px solid var(--line); }
-  .slist li { padding: 1.15mm 0; border-bottom: 1px solid var(--line); font-size: 8.3pt; color: var(--soft); line-height: 1.4; }
+  .slist li { padding: 1mm 0; border-bottom: 1px solid var(--line); font-size: 8.3pt; color: var(--soft); line-height: 1.4; }
   .slist li b { color: var(--ink); font-weight: 600; }
   .lang { display: flex; justify-content: space-between; align-items: baseline; padding: 1.15mm 0; border-bottom: 1px solid var(--line); font-size: 8.4pt; }
   .langs { border-top: 1px solid var(--line); }
@@ -142,14 +146,10 @@
   <header class="hd">
     <div>
       <h1><span class="nm-1">Victor</span><br><span class="nm-2">Van Sande</span><span class="pil"><img src="assets/victor-profiel.jpg" alt=""></span></h1>
-      <p class="role">Communication, content and events <span>· Fundraiser at Gekkoo</span></p>
+      <p class="role">Communication, content and events</p>
+      <p class="hd-contact">Herentals–Antwerp area<br><b>victorvansande@gmail.com</b> · <b>0479 87 81 52</b></p>
     </div>
-    <div class="hd-right">
-      Herentals–Antwerp area · available full-time from January 2027<br>
-      <b>victorvansande@gmail.com</b><br>
-      <b>0479 87 81 52</b><br>
-      linkedin.com/in/victorvansande
-    </div>
+    <p class="profiel">Communication Studies graduate with expertise in media, (web)design, psychology, technology and leadership. I approach these fields in an <b>analytical, scientific</b> way, without losing sight of the person behind the message. I attach great importance to accurate information and to countering misinformation, which also explains the topic of my master's thesis. I am looking for a role as a communications or PR officer, content creator or event coordinator, preferably in culture, media or at an agency, and I am available full-time from January 2027.</p>
   </header>
   <div class="rule"></div>
 
@@ -213,10 +213,6 @@
     </aside>
 
     <div class="main">
-      <div class="blk">
-        <div class="lbl">Profile</div>
-        <p class="profiel">Communication Studies graduate with expertise in communication, media, (web)design, psychology, technology and leadership. I approach these fields in an <b>analytical, scientific</b> way, without losing sight of the person behind the message. I am looking for a role as a communications or PR officer, content creator or event coordinator, preferably in culture, media or at an agency.</p>
-      </div>
 
       <div class="blk acc-theater">
         <div class="sec-h"><h2>Experience</h2><span class="ln"></span></div>
