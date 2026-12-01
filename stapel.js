@@ -339,6 +339,10 @@
       const e = clamp((huidig - (n - 1.6)) / 0.6, 0, 1);
       ui.style.opacity = (1 - e).toFixed(3);
       voet.style.opacity = e.toFixed(3);
+      // de link naar de volledige versie staat in beide: enkel de zichtbare is te bedienen
+      ui.style.visibility = e > 0.5 ? "hidden" : "";
+      voet.style.visibility = e > 0.5 ? "visible" : "";
+      voet.style.pointerEvents = e > 0.5 ? "auto" : "";
       voet.style.transform = "translate(-50%, " + ((1 - e) * 6).toFixed(1) + "px)";
     }
   };
@@ -372,6 +376,12 @@
   document.querySelectorAll("[data-naar-compact]").forEach((b) => {
     b.hidden = false;
     b.addEventListener("click", () => { zet(true, true); scrollTo(0, 0); });
+  });
+  /* "Bekijk de volledige versie" onder de stapel: terug naar de gewone weergave,
+     bovenaan de site, en de keuze wordt onthouden (Victors vraag, dec 2026). */
+  document.querySelectorAll("[data-naar-volledig]").forEach((b) => {
+    b.hidden = false;
+    b.addEventListener("click", () => { zet(false, true); scrollTo({ top: 0, behavior: "instant" }); });
   });
   zet(aan(), false);
 

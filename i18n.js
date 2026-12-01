@@ -40,6 +40,7 @@ window.I18N = {
     hero_lead_2: `I think analytically and like working with people: first find out who I want to reach, then decide and make. A text often gets its image right away, since I also photograph outside work.`,
     hero_cta_work: `See my work`,
     hero_kort: `Short on time? Read the compact version`,
+    stack_vol: `View the full version`,
     hero_cta_cv: `Download/print CV`,
 
     /* highlights */

@@ -136,6 +136,11 @@ het ontwerp en over de stappen bij een wijziging.
 - **"Weinig tijd? Lees de compacte versie"** (nov 2026, Victors vraag): een
   stille tekstlink onder de twee knoppen in de hero, geen derde knop, zodat de
   knoppen hun gewicht houden. Zelfde werking als de schakelaar in de instellingen.
+- **"Bekijk de volledige versie"** (dec 2026, Victors vraag): de weg terug uit de
+  compacte weergave, als dezelfde stille tekstlink, naast de teller onder de
+  stapel (met een dun streepje ertussen), zodat ze op elke kaart te vinden is. Op
+  de laatste kaart neemt de footer de plaats van de teller in; daar staat ze als
+  derde regel. Ze opent de site bovenaan, zonder de lange scroll terug.
 - **Foto in de hero** staat op `object-position: 50% 64%`: de sikkel zit onder
   het midden van de foto. De hele zon past niet in het kader op de pc zonder in
   te zoomen (Victor wil geen kwaliteitsverlies) of het kader hoger te maken.

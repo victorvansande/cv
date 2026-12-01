@@ -329,6 +329,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   het laden een verkeerd doel en bleef hij daar hangen. Het menu volgt de kaart in beeld (`zetNav` in `stapel.js`: het hoofdstuk van haar "Lees verder", de masterproef onder Opleiding, de eerste kaart en KSA zonder item); `main.js` kiest in de compacte weergave niet, anders won altijd Contact (nov 2026 gezien en hersteld). De voortgang rekent
   vanaf de lijn waar het podium kleeft (`plak()`, de top van `.stack-stage`,
   60 px), niet vanaf de bovenrand van het scherm.
+  De weg terug naar de volledige site (dec 2026, Victors vraag): de tekstlink
+  "Bekijk de volledige versie" (`.vol-knop`, `data-naar-volledig`, `stack_vol`)
+  staat naast de teller in `.stack-ui` en nog eens als derde regel in
+  `.stack-voet`; `stapel.js` maakt enkel de zichtbare van de twee bedienbaar
+  (`visibility`), en springt zonder scrollanimatie naar boven.
   Geen gewone footer in de compacte weergave: de inhoud staat als `.stack-voet`
   in het podium en vloeit op weg naar de laatste kaart over met de
   voortgangsbalk, op dezelfde plek. Wie de footer aanpast, past ook die aan.
