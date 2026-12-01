@@ -104,8 +104,6 @@
        vergroot onder het vel (vel-los); voor het meten van de naam en de pil
        gaat die vergroting even uit, anders kloppen de maten niet. */
     Promise.all([klaar, window.__velBijna || window.__velWeg || Promise.resolve()]).then(() => {
-      // op het vel "compact" gekozen: geen hero in beeld, dus ook geen intro
-      if (wortel.dataset.view === "compact") { wortel.classList.remove("intro", "go"); return; }
       const wrap = document.querySelector("#home > .wrap");
       if (wrap) wrap.style.transform = "none";
       plaats();
@@ -616,7 +614,7 @@
      14.716 in het Nederlands, 14,716 in het Engels. */
   const telTaal = () => (document.documentElement.lang === "en" ? "en" : "nl");
   const telTekst = (el) => el.dataset.count !== undefined
-    ? parseFloat(el.dataset.count).toLocaleString(telTaal()) + (el.dataset.suffix || "")
+    ? parseFloat(el.dataset.count).toLocaleString(telTaal()) + ((telTaal() === "en" && el.dataset.suffixEn !== undefined ? el.dataset.suffixEn : el.dataset.suffix) || "")
     : (el.dataset.vast || (el.dataset.vast = el.textContent.trim()));
   const telBouw = (el) => {
     if (el.querySelector(".tel-sr")) return;
@@ -629,11 +627,13 @@
   const telVakjes = (el, tekst) => {
     const live = el.querySelector(".tel-live");
     live.textContent = "";
+    const duizend = el.dataset.count !== undefined && Number.isInteger(parseFloat(el.dataset.count));
     return [...tekst].map((c) => {
       const sp = document.createElement("span");
       sp.textContent = c;
-      // enkel het scheidingsteken van duizendtallen staat gedempt, het streepje van 18–65 niet
-      sp.className = /\d/.test(c) ? "tel-d" : (/[.,]/.test(c) ? "tel-sep" : "tel-teken");
+      // enkel het scheidingsteken van duizendtallen staat gedempt, het streepje van 18–65
+      // niet, en ook de komma of het punt van een decimaal getal niet (4,5/5 of −.54)
+      sp.className = /\d/.test(c) ? "tel-d" : (/[.,]/.test(c) && duizend ? "tel-sep" : "tel-teken");
       live.appendChild(sp);
       return sp;
     });

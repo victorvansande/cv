@@ -136,14 +136,19 @@ het ontwerp en over de stappen bij een wijziging.
 - **"Weinig tijd? Lees de compacte versie"** (nov 2026, Victors vraag): een
   stille tekstlink onder de twee knoppen in de hero, geen derde knop, zodat de
   knoppen hun gewicht houden. Zelfde werking als de schakelaar in de instellingen.
-- **Volledig of compact kiezen op het vel** (dec 2026, Victors keuze A uit vier
-  voorstellen, op het echte vel getoond): twee knopjes in blinddruk onder
-  "portfolio/cv", zonder inkt in het papier. Het gekozene ligt ingedrukt, het
-  andere ligt erop (Victors vraag); "volledig" staat standaard ingedrukt, want
-  vegen geeft de volledige site. Niet gekozen: B (getypte aankruisvakjes
-  `[ ] volledig`), C (een ezelsoor rechtsonder met "compacte versie", vegen bleef
-  volledig) en D (een afscheurstrook met twee bonnen onderaan). De link "Weinig
-  tijd?" in de hero blijft: wie het vel niet krijgt, heeft die nodig.
+- **Cijfers van de masterproef** (dec 2026, Victors vraag): "241 respondenten" en
+  "18–65 jaar" zeiden niets over de resultaten. In het opengeklapte deel staan nu
+  eerst vier resultaten (33 % verklaarde variantie, r = −.54, 4,5/5 en 4,2/5 uit de
+  bijkomende stellingen) en daarna de steekproef als context; wie openklapt, wil
+  meer weten, dus zes cijfers mogen. De dichte strook toont 33 % en 241. Op gsm
+  staat elk cijfer op een eigen regel met het label ernaast.
+- **Geen keuze tussen volledig en compact op het vel** (dec 2026): uit vier
+  voorstellen koos Victor eerst twee knopjes in blinddruk onder "portfolio/cv"
+  (het gekozene ingedrukt, het andere erop), en liet ze na het inbouwen weer
+  weghalen. Het vel blijft enkel de naam, de keuze licht/donker en het pijltje.
+  Niet gekozen waren getypte aankruisvakjes, een ezelsoor en een afscheurstrook.
+  De compacte versie blijft bereikbaar via "Weinig tijd?" in de hero en de
+  instellingen. Niet opnieuw voorstellen, tenzij Victor er zelf om vraagt.
 - **"Bekijk de volledige versie"** (dec 2026, Victors vraag): de weg terug uit de
   compacte weergave, als dezelfde stille tekstlink, naast de teller onder de
   stapel (met een dun streepje ertussen), zodat ze op elke kaart te vinden is. Op

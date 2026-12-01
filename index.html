@@ -55,12 +55,12 @@
       } catch (e) { /* private mode: intro wordt gewoon overgeslagen */ }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=396" />
-  <script src="i18n.js?v=116" defer></script>
-  <script src="vel.js?v=12" defer></script>
-  <script src="main.js?v=145" defer></script>
+  <link rel="stylesheet" href="style.css?v=399" />
+  <script src="i18n.js?v=118" defer></script>
+  <script src="vel.js?v=13" defer></script>
+  <script src="main.js?v=147" defer></script>
   <script src="galerij.js?v=6" defer></script>
-  <script src="stapel.js?v=21" defer></script>
+  <script src="stapel.js?v=22" defer></script>
   <script src="lint.js?v=4" defer></script>
   <!-- Voorkeuren al in de kop toepassen, zodat de pagina niet zichtbaar
        verspringt. Kleurthema en licht/donker zijn weg: elke sectie haalt haar
@@ -94,13 +94,6 @@
     </div>
     <p class="vel-regel" aria-hidden="true"></p>
     <p class="vel-regel vel-sub" aria-hidden="true"></p>
-    <!-- meteen kiezen tussen de volledige en de compacte versie (Victors keuze A,
-         "Blinddruk", dec 2026): de gekozen ligt ingedrukt in het papier, de andere
-         ligt erop. Vegen of klikken naast de knopjes blijft "volledig". -->
-    <div class="vel-weergave" role="group" aria-label="Weergave">
-      <button type="button" class="vel-blind" data-weergave="volledig" aria-pressed="true"><span data-i18n="vel_volledig">volledig</span></button>
-      <button type="button" class="vel-blind" data-weergave="compact" aria-pressed="false"><span data-i18n="vel_compact">compact</span></button>
-    </div>
     <button type="button" class="vel-hint"><svg class="vel-pijl" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10.5 11 2l9 8.5"/></svg><span class="vel-hint-txt" data-i18n="vel_hint">Veeg omhoog</span></button>
   </div>
 
@@ -559,7 +552,7 @@
           <div class="mp-kop" aria-hidden="true"><div class="mp-kop-in">
             <p class="label" data-i18n="thesis_tag">Masterproef · UAntwerpen</p>
             <p class="mp-titel" data-i18n="thesis_title">De Macht van Misleiding</p>
-            <p class="mp-onder">241 <span data-i18n="stat_respondents">respondenten</span> <span class="mp-punt">·</span> 18&ndash;65 <span data-i18n="stat_age">jaar, Vlaanderen</span></p>
+            <p class="mp-onder"><span data-i18n="mp_onder_r2">33&nbsp;% van de verschillen in complotdenken verklaard door (wan)vertrouwen</span> <span class="mp-punt">·</span> 241 <span data-i18n="stat_respondents">respondenten</span></p>
           </div></div>
           <button type="button" class="btn btn-line mp-knop" aria-expanded="true" aria-controls="mp-vouw" hidden><span class="mp-k-tekst"><span class="mp-k-open" data-i18n="mp_open">Bekijk de masterproef</span><span class="mp-k-dicht" data-i18n="mp_dicht">Klap de masterproef dicht</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
@@ -583,7 +576,14 @@
             </ul>
           </div>
           <div>
+            <!-- De resultaten eerst, de steekproef als context erna (Victors vraag, dec 2026:
+                 wie de masterproef openklapt, wil de cijfers zien). Bronnen in de masterproef:
+                 adjusted R² = .327 (§4.4), Pearson r (tabel 7), gemiddelden op 5 (tabel 11). -->
             <dl class="numbers">
+              <div><dt><span data-count="33" data-suffix="&nbsp;%" data-suffix-en="%">33&nbsp;%</span></dt><dd data-i18n="stat_r2">van de verschillen in complotdenken verklaard door (wan)vertrouwen</dd></div>
+              <div><dt><span data-flap>&minus;.54</span></dt><dd data-i18n="stat_r">samenhang (r) tussen mediavertrouwen en complotdenken, de sterkste</dd></div>
+              <div><dt><span data-count="4.5" data-suffix="/5">4,5/5</span></dt><dd data-i18n="stat_sociaal">gemiddeld akkoord dat sociale media misinformatie mee verspreiden</dd></div>
+              <div><dt><span data-count="4.2" data-suffix="/5">4,2/5</span></dt><dd data-i18n="stat_vaker">gemiddeld gevoel vaker misinformatie tegen te komen dan vroeger</dd></div>
               <div><dt><span data-count="241">241</span></dt><dd data-i18n="stat_respondents">respondenten</dd></div>
               <div><dt><span data-flap>18&ndash;65</span></dt><dd data-i18n="stat_age">jaar, Vlaanderen</dd></div>
             </dl>

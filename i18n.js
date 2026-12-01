@@ -35,8 +35,6 @@ window.I18N = {
     vel_licht: `Light`,
     vel_donker: `Dark`,
     vel_hint: `Swipe up`,
-    vel_volledig: `full`,
-    vel_compact: `compact`,
     lint_txt: `Let's work together`,
     ess_h: `At a glance`,
     hero_lead_2: `I think analytically and like working with people: first find out who I want to reach, then decide and make. A text often gets its image right away, since I also photograph outside work.`,
@@ -204,6 +202,11 @@ window.I18N = {
     thesis_sub: `A quantitative analysis of epistemic trust, media trust and conspiracy thinking among Flemish people. The study examines how different forms of (dis)trust relate to susceptibility to conspiracy theories in a post-truth society.`,
     stat_respondents: `respondents`,
     stat_age: `years, Flanders`,
+    stat_r2: `of the variation in conspiracy thinking explained by (mis)trust`,
+    stat_r: `correlation (r) between media trust and conspiracy thinking, the strongest`,
+    stat_sociaal: `average agreement that social media help spread misinformation`,
+    stat_vaker: `average sense of encountering misinformation more often than before`,
+    mp_onder_r2: `33% of the variation in conspiracy thinking explained by (mis)trust`,
     find1: `People who trust the media and the government less tend to think more conspiratorially. This proved the strongest predictor.`,
     find1b: `General distrust is also linked to more conspiracy thinking, independently of media trust.`,
     find2: `Trust and distrust function as separate dimensions, not as opposites.`,
@@ -415,6 +418,5 @@ window.I18N.enAria = {
   "Sluiten": "Close",
   "Vorige": "Previous",
   "Volgende": "Next",
-  "Thema": "Theme",
-  "Weergave": "View"
+  "Thema": "Theme"
 };
