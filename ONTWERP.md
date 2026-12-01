@@ -161,8 +161,10 @@ het ontwerp en over de stappen bij een wijziging.
   de tekstpunten: "expertise in media" in plaats van "in communicatie" (dubbel
   naast communicatiewetenschapper), de zin over correcte informatie, LinkedIn weg,
   regio en beschikbaarheid op twee regels (eerst brak "2027" alleen af). Het blok
-  rechts staat rechtsboven: een script legt de bovenkant van zijn eerste regel op
-  die van de hoofdletters van "VICTOR". Afgewezen: het profiel in de kop, het
+  rechts is even hoog als de naam en daardoor groter (ongeveer 11,6 pt in plaats van
+  8,3 pt; Victor: het is belangrijke informatie): een script kiest de lettergrootte
+  zodat de eerste regel op de hoofdletters van "VICTOR" begint en de laatste op de
+  onderlijn van "VAN SANDE" staat. Afgewezen: het profiel in de kop, het
   profiel over de volle breedte bovenaan, KSA naar blad 1, en "Wat me drijft" op
   het cv (Victor: irrelevant voor recruiters; de site draagt de persoonlijkheid).
   Ook getoond en niet gekozen: certificaten ruilen voor stages (EHBO en

@@ -631,8 +631,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
     (blad 1 heeft `overflow: hidden`, dus wat niet past valt stil weg).
   - `cv-print.html` volgt sinds nov 2026 de stijl van de site, op wit papier.
     De contactgegevens staan rechts in de kop (`.hd-right`, zonder LinkedIn),
-    rechtsboven uitgelijnd: een script onderaan legt de bovenkant van de eerste
-    regel op die van de hoofdletters van "VICTOR" (dec 2026; zie ONTWERP.md). De
+    even hoog als de naam: een script onderaan kiest de lettergrootte (regelafstand
+    1,7, hoogstens 12 pt) zodat de eerste regel op de bovenkant van de hoofdletters
+    van "VICTOR" begint en de laatste op de onderlijn van "VAN SANDE" staat (dec
+    2026; zie ONTWERP.md). De
     zijkolom van blad 1 zit krap (net binnen de ondermarge van 11 mm), dus wie er
     iets toevoegt, meet dat na.
     De vorige PDF en haar bron staan in `v1/` en horen bij de archiefversie.

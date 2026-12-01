@@ -345,16 +345,28 @@
   });
 </script>
 <script>
-  /* Het blok met de contactgegevens staat rechtsboven: de bovenkant van zijn
-     eerste regel komt op de bovenkant van de hoofdletters van "VICTOR". */
+  /* Het blok met de contactgegevens staat rechtsboven en is even hoog als de
+     naam (Victors vraag, dec 2026): de bovenkant van de eerste regel komt op de
+     bovenkant van de hoofdletters van "VICTOR", de onderlijn van de laatste regel
+     op die van "VAN SANDE". De lettergrootte volgt daaruit, bij een vaste
+     regelafstand van 1,7 (hoogstens 12 pt). */
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-    const rechts = document.querySelector(".hd-right"), naam = document.querySelector(".hd .nm-1");
-    if (!rechts || !naam) return;
+    const rechts = document.querySelector(".hd-right"), naam = document.querySelector(".hd .nm-1"), naam2 = document.querySelector(".hd .nm-2");
+    if (!rechts || !naam || !naam2) return;
+    const LH = 1.7, regels = Math.max(1, rechts.querySelectorAll("br").length + 1);
+    const proef = document.createElement("canvas").getContext("2d"), rs = getComputedStyle(rechts);
+    proef.font = rs.fontWeight + " 100px " + rs.fontFamily;
+    const kapVerh = proef.measureText("H").actualBoundingBoxAscent / 100;
     const c = document.createElement("canvas").getContext("2d");
     const kap = (el) => { const s = getComputedStyle(el); c.font = s.fontWeight + " " + s.fontSize + " " + s.fontFamily; return c.measureText("H").actualBoundingBoxAscent; };
     const basis = (el, laatste) => { const s = document.createElement("span"); s.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
       if (laatste) el.appendChild(s); else el.insertBefore(s, el.firstChild); const y = s.getBoundingClientRect().top; s.remove(); return y; };
-    const verschil = (basis(naam, true) - kap(naam)) - (basis(rechts, false) - kap(rechts));
+    const naamTop = () => basis(naam, true) - kap(naam);
+    const hoogte = basis(naam2, true) - naamTop();            // van hoofdletter tot onderlijn
+    const fs = Math.min(16, hoogte / (kapVerh + (regels - 1) * LH));
+    rechts.style.fontSize = fs.toFixed(2) + "px";
+    rechts.style.lineHeight = String(LH);
+    const verschil = naamTop() - (basis(rechts, false) - kap(rechts));
     rechts.style.marginTop = verschil.toFixed(2) + "px";
   });
 </script>
