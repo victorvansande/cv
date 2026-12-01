@@ -635,8 +635,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
     1,7, hoogstens 12 pt) zodat de eerste regel op de bovenkant van de hoofdletters
     van "VICTOR" begint en de laatste op de onderlijn van "VAN SANDE" staat (dec
     2026; zie ONTWERP.md). De
-    zijkolom van blad 1 zit krap (net binnen de ondermarge van 11 mm), dus wie er
-    iets toevoegt, meet dat na.
+    zijkolom van blad 1 houdt ongeveer 8 mm over boven de ondermarge van 11 mm;
+    wie er iets toevoegt, meet dat na. De tools staan op drie volle rijen dankzij
+    hun volgorde en maat (7,2 pt, 1,5 mm opvulling, 1 mm tussenruimte): een nieuwe
+    tool of een andere naam vraagt een nieuwe puzzel.
     De vorige PDF en haar bron staan in `v1/` en horen bij de archiefversie.
   - Elders op Linux: hetzelfde met `chromium` of `google-chrome`. Is er geen
     browser, laat de PDF dan staan en meld aan Victor dat hij ze lokaal

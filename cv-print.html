@@ -74,8 +74,8 @@
   .lang span { color: var(--dim); font-size: 7.8pt; }
   /* geen streep onder het laatste item van een opsomming, zoals op de site */
   .slist li:last-child, .langs .lang:last-child, .roles .item:last-child { border-bottom: 0; }
-  .tools { display: flex; flex-wrap: wrap; gap: 1.2mm; }
-  .tool { font-size: 7.4pt; padding: .5mm 2mm; border: 1px solid var(--line); color: var(--soft); border-radius: 1.1mm; }
+  .tools { display: flex; flex-wrap: wrap; gap: 1mm; }
+  .tool { font-size: 7.2pt; padding: .5mm 1.5mm; border: 1px solid var(--line); color: var(--soft); border-radius: 1.1mm; }
 
   /* ---------- Hoofdkolom ---------- */
   .blk { margin-bottom: 6mm; }
@@ -184,13 +184,14 @@
       <div class="block">
         <div class="lbl">Tools</div>
         <div class="tools">
+          <!-- volgorde zo gekozen dat de tools op drie volle rijen passen (dec 2026) -->
           <span class="tool">Canva</span>
-          <span class="tool">DaVinci Resolve</span>
           <span class="tool">Lightroom</span>
           <span class="tool">Google Analytics</span>
+          <span class="tool">DaVinci Resolve</span>
+          <span class="tool">Microsoft 365</span>
           <span class="tool">SPSS</span>
           <span class="tool">Qualtrics</span>
-          <span class="tool">Microsoft 365</span>
           <span class="tool">Markdown &amp; documentatie</span>
         </div>
       </div>

@@ -146,6 +146,12 @@ het ontwerp en over de stappen bij een wijziging.
   drijft" en als slotzin bij de inleiding van de masterproef. "Wat me drijft" heeft
   daardoor vier kaarten: op de pc naast elkaar, tot 1180 px twee keer twee, op gsm
   onder elkaar. In de PDF's staat ze als zin in het profiel.
+- **Tools in de PDF's op drie volle rijen** (dec 2026, Victors vraag): eerst vielen
+  Microsoft 365 en "Markdown & documentatie" elk alleen op een eigen rij. Met de
+  labels iets kleiner (7,2 pt, 1,5 mm opvulling, 1 mm ertussen) en een andere
+  volgorde (Canva, Lightroom, Google Analytics / DaVinci Resolve, Microsoft 365,
+  SPSS / Qualtrics, Markdown) passen ze op drie rijen, met minstens 6 px speling
+  in beide talen. Een indeling per soort (beeld, data, kantoor) paste niet.
 - **ATS-versie in de huidige stijl** (dec 2026, Victors vraag): ze stond nog in het
   felle rood, de systeemletter en met de ronde pil van de vorige versie (v1). Nu de
   naam en de koppen in Big Shoulders, de tekst in Familjen Grotesk, de inkt en
