@@ -174,9 +174,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Daarna worden de letters opgesplitst en is de naam gewone tekst in de
   inktkleur (`.gesplitst`): WebKit (iPhone) tekent background-clip: text niet
   door in inline-block letters, en dan was de naam onzichtbaar. Schermlezers lezen de naam uit een verborgen `.sr-tekst` in de h1 (de letters staan op aria-hidden; een aria-label op een gewone span werd genegeerd); de meting van de pil slaat die over. Daarna
-  is de naam bij hover een Tech Text (eigen bouw naar React Bits): de
-  letter onder de cursor vult zich met de Grainient van de knoppen (karmijn naar goud, met korrel, `background-clip: text`; eerst een lijnletter met knipperende vierkantjes, die op Victors vraag weg zijn) met een glijdend kader en label,
-  een klik laat letters opspringen. Elke klikbare knop in een sectie (`.btn`,
+  verschijnt elke letter waar de muis overkomt (of waarop je klikt of tikt) 0,65 s
+  in Special Elite, het lettertype van het vel, met wat uitgelopen inkt: de
+  "aanslag van de typemachine" (`.tch.tik`, sinds dec 2026, Victors keuze E uit
+  vijf voorstellen in een proefbank). De typemachineletter is een laag
+  (`::after`, `data-c`) over de echte letter, die doorzichtig wordt, zodat niets
+  verschuift. Dit verving de Tech Text (een gevulde letter met een glijdend kader
+  en label, letters die opsprongen bij een klik), die gedateerd oogde. Elke klikbare knop in een sectie (`.btn`,
   `.doc-btn` "Bekijk diploma/brevet" en de referentieknoppen, `.gal-btn` de galerijpijltjes, `.stack-hoek a`, `.ref-citeer` in de referentievensters)
   krijgt bij hover een korrelig verloop ("Grainient", css onder die naam; sinds nov 2026 een
   golf die schuin door de knop schuift, 6 s per lus, en enkel bij de drie
@@ -187,8 +191,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   44 px). Bij knoppen met een rand van 1 px bedekt het verloop de rand mee
   (`inset: -1px`), anders bleef in elke hoek een donker sikkeltje over. Wie een
   nieuwe knop toevoegt, zet hem in die lijst (de lichte vlek die de cursor volgde, is sinds nov 2026 weg). In het palet van de hero (`.g-eclipse`) loopt het verloop van
-  karmijn (`--g-acc2`) naar goud, en de nummers van "In één oogopslag" en het
-  kader en label van de Tech Text op de naam staan in
+  karmijn (`--g-acc2`) naar goud, en de nummers van "In één oogopslag" staan in
   karmijn (css onder "Hero: karmijn als tweede accent"). Niet de trefwoorden en niet de menubalk. Rechts van "Victor" staat een
   pil met het portret (`.hero-pil`, `assets/victor-profiel.jpg`), die in de h1 zelf
   staat zodat ze tijdens de intro mee krimpt met de naam (eerst stond ze in `.hero`
@@ -433,8 +436,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   PDF-bronnen en `assets/og-source.html`. Geen verkeer meer naar Google Fonts.
   Een nieuw gewicht of lettertype: het bestand uit het Fontsource-pakket in
   `fonts/` zetten en een `@font-face` in `fonts.css` toevoegen (de unicode-range
-  staat in de css van het pakket per gewicht). IBM Plex Mono staat er enkel nog
-  in 400 (het label van de Tech Text op de naam).
+  staat in de css van het pakket per gewicht). IBM Plex Mono is sinds dec 2026
+  weg: het diende enkel nog voor het label van de Tech Text op de naam.
 - **Diplomascans** (sinds nov 2026, review A2): de site toont afgeschermde versies
   als PNG (`assets/diploma-*.png`): geboortedatum, geboorteplaats en handtekeningen
   zijn vervaagd, verder is geen pixel veranderd. PNG omdat Victor nooit

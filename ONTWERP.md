@@ -266,8 +266,8 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   het goud de hoofdkleur blijft. Gekozen uit drie: corona-rood (40°, uit de foto,
   te oranje), granaat (28°) en karmijn (16°, Victors keuze, het dichtst bij zijn
   rood-roze). Enkel in de heroknoppen (verloop van karmijn naar goud), de nummers
-  van "In één oogopslag" en het kader van de Tech Text op de naam (Victors vraag,
-  eerst was dat goud); spaarzaam houden, anders verliest het zijn kracht. Niet
+  van "In één oogopslag" (eerst ook het kader van de Tech Text op de naam, dat
+  in dec 2026 verdween); spaarzaam houden, anders verliest het zijn kracht. Niet
   in de PDF's, omdat die knoppen en nummers daar niet staan.
 - Het ongebruikte palet `g-bos` (violet met olijf) is in nov 2026 uit `style.css` gehaald.
 - Een nieuw palet moet duidelijk verschillen van deze tabel, in tint en niet
@@ -294,6 +294,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Lichtbak (diploma's) | Vaagt in 0,22 s in en uit, zonder te groeien uit het kleine beeld | Rustig; een groeiend beeld zou te veel aandacht trekken |
 | Foto's die nog laden | Vagen in 0,45 s in beeld zodra ze binnen zijn; wat al geladen is, staat er meteen | Geen beeld dat plots in een leeg vak springt |
 | Naam na de intro | Geen lichtglans meer; de letters landen en blijven staan | De korte witte gloed op het einde was overbodig |
+| Naam bij hover | "Aanslag van de typemachine": de letter onder de muis (of een aangeklikte letter) staat 0,65 s in Special Elite met wat uitgelopen inkt; over de naam bewegen lijkt hem opnieuw te typen | Een knipoog naar het vel bij de start. Victors keuze E uit vijf voorstellen in een proefbank (dec 2026), eerst enkel bij een klik, op zijn vraag ook bij hover. Niet gekozen: inkt die opstijgt, een venster op de verduistering, een golf onder de cursor, een vertrekbord. Vervangt de Tech Text (kader met label, letters die opsprongen), die gedateerd oogde |
 | Knoppen naar de referenties | Gewone `.doc-btn` met een sterretje in lijn voor het woord "Referentie(s)": wit op donker, het accent op licht, verticaal op het midden van de kleine letters (2 px lager dan het tekstvak) | Subtiel, maar te herkennen als iets bijzonders |
 | Venster met referenties | Lijst met initialen, naam, functie en contact; bij wie een citaat heeft een gevulde knop "Toon citaat" die omklapt naar "Verberg citaat" | Alles te raadplegen zonder extra lengte op de pagina |
 | Compacte kaarten | Klikken vast in focus; klik naast de kaart draait haar om (naar die kant); eigen scrollbalk op de achterkant | Makkelijk scherp krijgen, minder knoppen nodig |

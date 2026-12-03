@@ -64,8 +64,7 @@ powershell -ExecutionPolicy Bypass -File assets/og-gen.ps1
 
 ## Naamsvermelding
 
-De lettertypes (Big Shoulders Display, Familjen Grotesk, IBM Plex Mono, Special
-Elite) staan onder de SIL Open Font License 1.1; de licentieteksten staan in `fonts/`.
+De lettertypes (Big Shoulders Display, Familjen Grotesk, Special Elite) staan onder de SIL Open Font License 1.1; de licentieteksten staan in `fonts/`.
 
 De iconen bij de contactgegevens komen uit Streamline Flex (lijnversie) van
 Streamline (streamlinehq.com), onder de licentie CC BY 4.0

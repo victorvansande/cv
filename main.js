@@ -268,11 +268,11 @@
       meet.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
       const m = meet.measureText("VICTOR");
       const kap = m.actualBoundingBoxAscent, asc = m.fontBoundingBoxAscent;
-      // enkel de tekst van de naam zelf meten, niet het kader of de label van Tech Text
+      // enkel de tekst van de naam zelf meten, niet de verborgen tekst voor schermlezers
       const regels = [], rects = [];
       const tw = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
       for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-        if (!n.textContent.trim() || n.parentElement.closest(".tch-kader, .sr-tekst")) continue;
+        if (!n.textContent.trim() || n.parentElement.closest(".sr-tekst")) continue;
         const r = document.createRange(); r.selectNodeContents(n);
         rects.push(...r.getClientRects());
       }
@@ -314,17 +314,17 @@
     new MutationObserver(plan).observe(wortel, { attributes: true, attributeFilter: ["class", "data-view"] });
   })();
 
-  /* ---- De naam na de intro: Tech Text bij hover ----
-     Zodra alle animaties gespeeld hebben (de klasse intro is weg), wordt de
-     naam bij hover een
-     "Tech Text", eigen bouw naar die van React Bits: de letter onder de cursor
-     vult zich met het korrelige verloop van de knoppen (de Grainient, karmijn
-     naar goud), een dun kader glijdt van letter naar letter met de letter en
-     zijn grootte als label, en een klik laat de letter opspringen met een golf
-     door de buren. Eerst werd de letter een lijnletter en knipperden er kleine
-     vierkantjes rond; op Victors vraag (nov 2026) zijn de vierkantjes weg en is
-     de letter gevuld in plaats van hol. Zolang de naam in deze modus staat, verliest hij tijdelijk zijn
-     background-clip (anders kan één letter niet hol worden). */
+  /* ---- De naam na de intro: aanslag van de typemachine ----
+     Zodra alle animaties gespeeld hebben (de klasse intro is weg), worden de
+     letters opgesplitst. Komt de muis over een letter, of klik je erop, dan
+     verschijnt die letter heel even in Special Elite, het lettertype van het
+     vel bij de start, met wat uitgelopen inkt, en springt ze terug (Victors
+     keuze E uit vijf voorstellen in een proefbank, dec 2026). Beweeg je over de
+     naam, dan lijkt hij opnieuw getypt te worden. Dit vervangt de Tech Text
+     (een gevulde letter met een glijdend kader en label, en letters die
+     opsprongen bij een klik), die gedateerd oogde. De typemachineletter is een
+     laag (::after) over de echte letter, die zelf doorzichtig wordt: zo houdt
+     elke letter haar breedte en hoogte en verschuift er niets. */
   const naamTekst = document.querySelector(".hero-name .grad-text");
   const naamH1 = document.querySelector(".hero-name");
   const geenBeweging = () => matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
@@ -358,56 +358,29 @@
         woord.className = "tch-w"; woord.setAttribute("aria-hidden", "true");
         [...stuk].forEach((c) => {
           const l = document.createElement("span");
-          l.className = "tch"; l.textContent = c;
+          l.className = "tch"; l.textContent = c; l.dataset.c = c;
           woord.appendChild(l); letters.push(l);
         });
         naamTekst.appendChild(woord);
       });
-      // het kader met label leeft in de kop zelf
-      const kader = document.createElement("span");
-      kader.className = "tch-kader"; kader.setAttribute("aria-hidden", "true");
-      kader.innerHTML = '<i class="tch-h tl"></i><i class="tch-h tr"></i><i class="tch-h bl"></i><i class="tch-h br"></i><b class="tch-label"></b>';
-      const label = kader.querySelector(".tch-label");
-      naamH1.append(kader);
       naamTekst.classList.add("gesplitst");
+      // het lettertype van het vel laden, ook als het vel er niet was (herbezoek)
+      if (document.fonts && document.fonts.load) document.fonts.load('1em "Special Elite"').catch(() => {});
 
-      let actief = null;
-      const kies = (l) => {
-        if (l === actief) return;
-        if (actief) actief.classList.remove("lijn");
-        actief = l;
-        if (!l) { naamH1.classList.remove("tech"); return; }
-        // eerst meten, dan pas de klasse: de gevulde letter krijgt wat ruimte
-        // boven en onder (padding), en het kader hoort om de letter zelf
-        const r = l.getBoundingClientRect(), h = naamH1.getBoundingClientRect();
-        naamH1.classList.add("tech");
-        l.classList.add("lijn");
-        kader.style.transform = "translate(" + (r.left - h.left).toFixed(1) + "px," + (r.top - h.top).toFixed(1) + "px)";
-        kader.style.width = r.width.toFixed(1) + "px";
-        kader.style.height = r.height.toFixed(1) + "px";
-        label.textContent = l.textContent + " · " + Math.round(parseFloat(getComputedStyle(l).fontSize)) + "px";
+      const tik = (l) => {
+        if (!l || l.classList.contains("tik")) return;
+        l.classList.add("tik");
+        setTimeout(() => l.classList.remove("tik"), 650);
       };
+      let vorige = null;
       naamH1.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;  // enkel muis of pen: een vinger scrolt
         const l = e.target.closest && e.target.closest(".tch");
-        if (l) kies(l);
+        if (l && l !== vorige) tik(l);
+        vorige = l;
       });
-      naamH1.addEventListener("pointerleave", () => kies(null));
-      // klik: de letter springt op en een golf loopt door de buren, die tijdens
-      // het bewegen ook even het verloop tonen
-      naamH1.addEventListener("click", (e) => {
-        const l = e.target.closest && e.target.closest(".tch");
-        if (!l || geenBeweging()) return;
-        kies(l);
-        const i = letters.indexOf(l);
-        letters.forEach((x, k) => {
-          const d = Math.abs(k - i);
-          if (d > 4) return;
-          x.style.setProperty("--kick", (1 - d * 0.22).toFixed(2));
-          x.style.animationDelay = (d * 55) + "ms";
-          x.classList.remove("kick"); void x.offsetWidth; x.classList.add("kick");
-        });
-      });
-      letters.forEach((x) => x.addEventListener("animationend", (e) => { if (e.animationName === "tch-kick") x.classList.remove("kick"); }));
+      naamH1.addEventListener("pointerleave", () => { vorige = null; });
+      naamH1.addEventListener("click", (e) => tik(e.target.closest && e.target.closest(".tch")));
     };
     zetKlaar();
     new MutationObserver(zetKlaar).observe(wortel, { attributes: true, attributeFilter: ["class"] });
