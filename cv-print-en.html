@@ -118,7 +118,12 @@
   /* ---------- Blad 2 ---------- */
   .mini-hd { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4mm; }
   .mini-hd .nm { font-family: var(--head); font-weight: 800; font-size: 16pt; text-transform: uppercase; letter-spacing: .3pt; }
-  .mini-hd .pg { color: var(--dim); font-size: 7.8pt; letter-spacing: .3pt; }
+  /* paginanummer onderaan elk blad, gecentreerd in de ondermarge (Victors vraag,
+     dec 2026; eerst stond er "Curriculum vitae · blad 2" rechts in de kop van blad 2) */
+  .pnr { position: absolute; left: 0; right: 0; bottom: 4.6mm; text-align: center;
+    font-family: var(--head); font-weight: 700; font-size: 8.5pt; letter-spacing: 1.2pt;
+    color: var(--soft); font-variant-numeric: tabular-nums; }
+  .pnr span { color: #b3aba1; font-weight: 600; }
   .two { display: flex; gap: 10mm; }
   .two > div { flex: 1; min-width: 0; }
 
@@ -260,6 +265,7 @@
       </div>
     </div>
   </div>
+  <div class="pnr" aria-hidden="true">1 <span>/ 2</span></div>
 </section>
 
 <!-- ============ BLAD 2 ============ -->
@@ -267,7 +273,6 @@
   <img class="band" src="assets/photos/antwerpen-centraal-vensters.jpg" alt="" style="object-position: 50% 30%">
   <div class="mini-hd">
     <div class="nm">Victor Van Sande</div>
-    <div class="pg">Curriculum vitae · page 2</div>
   </div>
   <div class="rule"></div>
 
@@ -327,6 +332,7 @@
       <span>victorvansande.be</span>
     </div>
   </div>
+  <div class="pnr" aria-hidden="true">2 <span>/ 2</span></div>
 </section>
 
 <script>

@@ -175,6 +175,11 @@ het ontwerp en over de stappen bij een wijziging.
   het cv (Victor: irrelevant voor recruiters; de site draagt de persoonlijkheid).
   Ook getoond en niet gekozen: certificaten ruilen voor stages (EHBO en
   Eventhulpverlener passen bij eventcoördinator).
+- **Paginanummers in de PDF's** (dec 2026, Victors vraag): rechts in de kop van
+  blad 2 stond "Curriculum vitae · blad 2"; dat is weg. Onderaan elk blad staat
+  nu gecentreerd in de ondermarge "1 / 2" en "2 / 2" (`.pnr`): het nummer in Big
+  Shoulders in de zachte inktkleur, "/ 2" lichter. Enkel in de twee gestileerde
+  PDF's, niet in de ATS-versie.
 - **Cijfers van de masterproef** (dec 2026, Victors vraag): "241 respondenten" en
   "18–65 jaar" zeiden niets over de resultaten. In het opengeklapte deel staan nu
   eerst vier resultaten (33 % verklaarde variantie, r = −.54, 4,5/5 en 4,2/5 uit de
