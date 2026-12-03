@@ -1339,4 +1339,74 @@
     }, true);
   })();
 
+  /* ---- Citaten die wisselen (dec 2026, Victors vraag) ----
+     Onder "In één oogopslag" staan vijf citaten uit de referenties, letterlijk.
+     Om de 7 s komt het volgende; het streepje van het getoonde vult zich tot dan.
+     De wissel staat stil zolang de muis erop staat, met het toetsenbord erin,
+     buiten beeld, in een verborgen tabblad en bij minder beweging (dan enkel met
+     de streepjes). Geen pauzeknop: zoals bij het lint volstaat dat voor Victor.
+     Geen aria-live: een schermlezer die om de 7 s iets voorleest, stoort meer
+     dan hij helpt. Zonder script staat enkel het eerste citaat er (hidden). */
+  (() => {
+    const doos = document.querySelector(".essentie .ess-citaten");
+    if (!doos) return;
+    const citaten = [...doos.querySelectorAll(":scope > .ess-citaat")];
+    if (citaten.length < 2) return;
+    const DUUR = 7000;
+    citaten.forEach((c) => { c.hidden = false; });
+    doos.classList.add("wisselt");
+    doos.style.setProperty("--duur", DUUR + "ms");
+    const rij = document.createElement("div");
+    rij.className = "ess-stippen";
+    rij.setAttribute("role", "group");
+    rij.setAttribute("aria-label", "Citaten");
+    const knoppen = citaten.map((c, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ess-stip";
+      b.setAttribute("aria-label", "Citaat " + (i + 1));
+      b.addEventListener("click", () => toon(i));
+      rij.appendChild(b);
+      return b;
+    });
+    doos.appendChild(rij);
+    let nu = 0, klok = null, rest = DUUR, sinds = 0, inBeeld = false, erop = false, focus = false;
+    const loopt = () => !geenBeweging() && inBeeld && !erop && !focus && !document.hidden;
+    const zet = () => {
+      const ja = loopt();
+      doos.classList.toggle("stil", !ja);
+      if (ja && !klok) {
+        sinds = performance.now();
+        klok = setTimeout(() => { klok = null; toon(nu + 1); }, Math.max(0, rest));
+      } else if (!ja && klok) {
+        clearTimeout(klok); klok = null;
+        rest -= performance.now() - sinds;
+      }
+    };
+    const toon = (i) => {
+      nu = (i + citaten.length) % citaten.length;
+      citaten.forEach((c, j) => c.classList.toggle("aan", j === nu));
+      knoppen.forEach((b, j) => {
+        b.setAttribute("aria-current", j === nu ? "true" : "false");
+        b.classList.remove("vult");
+      });
+      void knoppen[nu].offsetWidth;  // het vullen start opnieuw, ook bij een klik op het getoonde
+      knoppen[nu].classList.add("vult");
+      if (klok) { clearTimeout(klok); klok = null; }
+      rest = DUUR;
+      zet();
+    };
+    doos.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { erop = true; zet(); } });
+    doos.addEventListener("pointerleave", () => { erop = false; zet(); });
+    // enkel focus van het toetsenbord: na een klik op een streepje blijft de focus
+    // erop staan, en dan zou de wissel stil blijven tot je ergens anders klikt
+    doos.addEventListener("focusin", (e) => { focus = e.target.matches(":focus-visible"); zet(); });
+    doos.addEventListener("focusout", (e) => { if (!doos.contains(e.relatedTarget)) { focus = false; zet(); } });
+    document.addEventListener("visibilitychange", zet);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((r) => { inBeeld = r[0].isIntersecting; zet(); }, { threshold: 0.6 }).observe(doos);
+    }
+    toon(0);
+  })();
+
 })();

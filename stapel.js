@@ -48,7 +48,7 @@
      wat verderop staat. Na een taalwissel wordt opnieuw gekopieerd. De kaart
      behoudt haar maat; wat niet past, scrol je binnen de achterkant. */
   const ACHTER = {
-    "#home": [".essentie .facts", ".essentie .ess-citaat"],
+    "#home": [".essentie .facts", ".essentie .ess-citaten"],
     "#portfolio": ["#portfolio .cols-3"],
     "#ervaring": ["#ervaring .org > .rows"],
     "#ksa": ["#ksa > .grade > .wrap > .rows"],

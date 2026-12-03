@@ -590,15 +590,44 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    Safari brak daarmee bijna elke regel af ("He-rentals"), dat las niet vlot */
 .facts dd { overflow-wrap: break-word; }
 .facts dd.sub { font-weight: 400; font-size: .89rem; color: var(--g-soft); margin-top: 4px; }
-/* Eén citaat onder de feiten (review B5): zoals de citaten in de
+/* Citaten onder de feiten (review B5): zoals de citaten in de
    referentievensters een lijn in het accent links, hier wat groter en in de
-   inktkleur, met de naam eronder. Geen knop of beweging: het is tekst. */
-.ess-citaat { margin: 4px 0 0; padding-top: 22px; border-top: 1px solid var(--g-line); }
+   inktkleur, met de naam eronder. Sinds dec 2026 (Victors vraag) wisselen er
+   vijf om de 7 s (main.js, "Citaten die wisselen"): ze liggen in één rastercel
+   op elkaar, zodat de hoogte die van het langste is en niets verspringt, en
+   vloeien in elkaar over. Een verborgen citaat staat op visibility: hidden, dus
+   een schermlezer leest enkel het getoonde. Eronder één streepje per citaat: het
+   getoonde vult zich in het accent tot het volgende komt, en dat vullen staat
+   stil zolang de wissel stilstaat (hover, focus, buiten beeld). */
+.ess-citaten { margin: 4px 0 0; padding-top: 22px; border-top: 1px solid var(--g-line); }
+.ess-citaat { margin: 0; }
 .ess-citaat blockquote { margin: 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--g-acc); max-width: 62ch; }
 .ess-citaat blockquote p { font-size: 1.12rem; line-height: 1.5; color: var(--g-ink); font-style: italic; }
 .ess-citaat figcaption { margin-top: 10px; padding-left: 20px; font-size: .89rem; color: var(--g-dim); }
 .ess-citaat figcaption b { font-weight: 600; color: var(--g-soft); }
-.stack-back-inhoud .ess-citaat { margin-top: 18px; }
+.ess-citaten.wisselt { display: grid; }
+.ess-citaten.wisselt > .ess-citaat { grid-area: 1 / 1; opacity: 0; visibility: hidden; translate: 0 6px; transition: opacity .5s ease, translate .5s ease, visibility 0s .5s; }
+.ess-citaten.wisselt > .ess-citaat.aan { opacity: 1; visibility: visible; translate: none; transition: opacity .6s ease .2s, translate .7s cubic-bezier(.32, .72, 0, 1) .2s, visibility 0s; }
+.ess-stippen { grid-area: 2 / 1; display: flex; margin: 8px 0 -6px 16px; }
+.ess-stip { position: relative; width: 28px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.ess-stip::before { content: ""; position: absolute; left: 4px; right: 4px; top: 11px; height: 2px; border-radius: 1px;
+  background: linear-gradient(var(--g-acc), var(--g-acc)) no-repeat 0 0 / 0 100%, var(--g-line); transition: background-color .2s; }
+.ess-stip:hover::before { background-color: color-mix(in oklab, var(--g-dim) 60%, transparent); }
+.ess-stip[aria-current="true"]::before { background-size: 100% 100%, auto; background-color: color-mix(in oklab, var(--g-acc) 35%, var(--g-line)); }
+.ess-stip.vult::before { animation: ess-vul var(--duur, 7s) linear both; }
+.ess-citaten.stil .ess-stip.vult::before { animation-play-state: paused; }
+@keyframes ess-vul { from { background-size: 0 100%, auto; } to { background-size: 100% 100%, auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .ess-citaten.wisselt > .ess-citaat, .ess-citaten.wisselt > .ess-citaat.aan { transition: none; translate: none; }
+  .ess-stip.vult::before { animation: none; }
+}
+:root[data-motion="reduce"] .ess-citaten.wisselt > .ess-citaat { transition: none; translate: none; }
+:root[data-motion="reduce"] .ess-stip.vult::before { animation: none; }
+/* op de achterkant van de eerste compacte kaart staan ze gewoon onder elkaar */
+.stack-back-inhoud .ess-citaten { display: block; margin-top: 18px; }
+.stack-back-inhoud .ess-citaten > .ess-citaat { display: block; opacity: 1; visibility: visible; translate: none; }
+.stack-back-inhoud .ess-citaat + .ess-citaat { margin-top: 18px; }
+.stack-back-inhoud .ess-stippen { display: none; }
 
 /* ---------- Sectiekop ---------- */
 .sec-head {
@@ -1933,6 +1962,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* de streepjes onder de fotogalerij: 44 px hoog raakvlak, de lijn blijft even dun */
 .gal-seg { height: 44px; margin: -13px 0; }
 .gal-seg::after { top: 21px; }
+/* de streepjes onder de citaten: 44 px hoog raakvlak, zonder dat ze elkaar overlappen */
+.ess-stip::after { content: ""; position: absolute; inset: -10px 0; }
 /* geen vertraging bij een tik (dubbeltik-zoom) op knoppen en links */
 a, button, summary, label { touch-action: manipulation; }
 /* Niet te selecteren (nov 2026, Victors vraag, vaste regel): knoppen en andere
@@ -2199,7 +2230,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 /* Een knop geeft mee als je hem indrukt: heel even 3 % kleiner. Met de losse
    eigenschap scale, zodat het niet botst met een transform die een knop al heeft. */
-:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop):active:not(:disabled) { scale: .97; }
+:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip):active:not(:disabled) { scale: .97; }
 
 /* Mini-eclips in het knopje licht/donker: de zon schuift weg en de maan schuift in
    (en omgekeerd), tegelijk met de grote eclips. Geen overflow: hidden op de knop,
@@ -2226,10 +2257,10 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 @media (prefers-reduced-motion: reduce) {
   .nav-lijn, .mode-toggle .sun, .mode-toggle .moon { transition: none; }
-  :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop):active { scale: none; }
+  :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip):active { scale: none; }
 }
 :root[data-motion="reduce"] :is(.nav-lijn, .mode-toggle .sun, .mode-toggle .moon) { transition: none; }
-:root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop):active { scale: none; }
+:root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip):active { scale: none; }
 
 /* ---------- Hero: de openingszin in het verloop van de knoppen ----------
    "Ik schrijf, ontwerp en organiseer." loopt van karmijn naar goud, zoals de knoppen

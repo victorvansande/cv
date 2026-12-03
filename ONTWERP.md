@@ -601,8 +601,20 @@ later niet opnieuw voorgesteld.
     aanpakken. Hij integreert en leert zeer snel nieuwe materie."). Gekozen omdat ze
     van zijn huidige leidinggevende komen (voor een werkgever weegt dat het zwaarst)
     en concreet gedrag beschrijven. Opgemaakt zoals de citaten in de vensters: een
-    lijn in het accent links, cursief, de naam eronder; geen knop of beweging. Ook op
-    de achterkant van de eerste compacte kaart.
+    lijn in het accent links, cursief, de naam eronder. Ook op de achterkant van de
+    eerste compacte kaart.
+  - *Vijf citaten die wisselen* (dec 2026, Victors vraag, de keuze liet hij aan
+    Claude): om de 7 s het volgende, zacht overvloeiend, met een streepje per citaat
+    dat zich vult tot het volgende komt (en klikbaar is). Gekozen op wat een
+    werkgever het meest zegt, afwisselend per persoon: Janssens (aanpakken, snel
+    leren), De Vries (maturiteit en interpersoonlijke vaardigheden), De Bruijn
+    (creatief en kritisch), Janssens (fijn in je team, meerwaarde), De Vries
+    (analytisch met warmte). Elk letterlijk, met hele zinnen. Niet gekozen: de lange
+    zin van De Vries over onderzoek en complexe informatie (drie regels, en dan staat
+    er onder elk korter citaat veel lucht). De citaten liggen op elkaar in één
+    rastercel, zodat de hoogte vastligt en niets eronder verspringt. Stil bij hover,
+    toetsenbordfocus, buiten beeld en bij minder beweging; geen pauzeknop en geen
+    aria-live (zie het lint). Op de compacte kaart staan ze onder elkaar.
   - *De compacte weergave blijft* (D1), ook al herhaalt ze letterlijk de inleidingen.
   - *De originele diplomascans blijven in de repo* op GitHub (Victors keuze), ook al
     is die publiek.

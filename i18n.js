@@ -326,6 +326,13 @@ window.I18N = {
     /* vertaald citaat (zie ref_janssens_q1): de eerste twee zinnen */
     ess_citaat: `Victor is someone who gets things done. He integrates and learns new material very quickly.`,
     ess_citaat_wie: `· team leader at Gekkoo, my current employer`,
+    /* de andere citaten die wisselen: zinnen uit de vertaalde referenties hierboven */
+    ess_citaat2: `What struck me in particular was his combination of intellectual maturity and strong interpersonal skills.`,
+    ess_citaat3: `Victor is a student who approaches academic material in a creative and critical way.`,
+    ess_citaat4: `Victor is a great person to have on your team. An asset in terms of content, but also as a person.`,
+    ess_citaat5: `He combines a scientific and analytical mindset with genuine involvement and warmth in his dealings with others.`,
+    ess_citaat_vries: `· supervisor of my master's thesis, University of Antwerp`,
+    ess_citaat_bruijn: `· professor of Persuasive Technologies, University of Antwerp`,
 
     /* contact */
     contact_final_h2: `Feel free to send me a <span class="grad-text em-serif">message</span>`,
@@ -418,6 +425,13 @@ window.I18N.enAria = {
   "Menu": "Menu",
   "Compacte weergave": "Compact view",
   "Sluiten": "Close",
+  "Citaten": "Quotes",
+  "Citaat 1": "Quote 1",
+  "Citaat 2": "Quote 2",
+  "Citaat 3": "Quote 3",
+  "Citaat 4": "Quote 4",
+  "Citaat 5": "Quote 5",
+  "Citaat 6": "Quote 6",
   "Vorige": "Previous",
   "Volgende": "Next",
   "Thema": "Theme"
