@@ -1340,11 +1340,11 @@
   })();
 
   /* ---- Citaten die wisselen (dec 2026, Victors vraag) ----
-     Onder "In één oogopslag" staan vijf citaten uit de referenties, letterlijk.
+     Onder "In één oogopslag" staan zes citaten uit de referenties, letterlijk.
      Om de 7 s komt het volgende; het streepje van het getoonde vult zich tot dan.
      De wissel staat stil zolang de muis erop staat, met het toetsenbord erin,
      buiten beeld, in een verborgen tabblad en bij minder beweging (dan enkel met
-     de streepjes). Geen pauzeknop: zoals bij het lint volstaat dat voor Victor.
+     de streepjes en pijltjes). Geen pauzeknop: zoals bij het lint volstaat dat voor Victor.
      Geen aria-live: een schermlezer die om de 7 s iets voorleest, stoort meer
      dan hij helpt. Zonder script staat enkel het eerste citaat er (hidden). */
   (() => {
@@ -1369,6 +1369,18 @@
       rij.appendChild(b);
       return b;
     });
+    // heel subtiele pijltjes links en rechts van de streepjes (Victors vraag)
+    const pijl = (label, d, stap) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ess-pijl";
+      b.setAttribute("aria-label", label);
+      b.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+      b.addEventListener("click", () => toon(nu + stap));
+      return b;
+    };
+    rij.prepend(pijl("Vorig citaat", "m15 18-6-6 6-6", -1));
+    rij.append(pijl("Volgend citaat", "m9 18 6-6-6-6", 1));
     doos.appendChild(rij);
     let nu = 0, klok = null, rest = DUUR, sinds = 0, inBeeld = false, erop = false, focus = false;
     const loopt = () => !geenBeweging() && inBeeld && !erop && !focus && !document.hidden;

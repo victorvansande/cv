@@ -593,7 +593,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* Citaten onder de feiten (review B5): zoals de citaten in de
    referentievensters een lijn in het accent links, hier wat groter en in de
    inktkleur, met de naam eronder. Sinds dec 2026 (Victors vraag) wisselen er
-   vijf om de 7 s (main.js, "Citaten die wisselen"): ze liggen in één rastercel
+   zes om de 7 s (main.js, "Citaten die wisselen"): ze liggen in één rastercel
    op elkaar, zodat de hoogte die van het langste is en niets verspringt, en
    vloeien in elkaar over. Een verborgen citaat staat op visibility: hidden, dus
    een schermlezer leest enkel het getoonde. Eronder één streepje per citaat: het
@@ -608,7 +608,11 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .ess-citaten.wisselt { display: grid; }
 .ess-citaten.wisselt > .ess-citaat { grid-area: 1 / 1; opacity: 0; visibility: hidden; translate: 0 6px; transition: opacity .5s ease, translate .5s ease, visibility 0s .5s; }
 .ess-citaten.wisselt > .ess-citaat.aan { opacity: 1; visibility: visible; translate: none; transition: opacity .6s ease .2s, translate .7s cubic-bezier(.32, .72, 0, 1) .2s, visibility 0s; }
-.ess-stippen { grid-area: 2 / 1; display: flex; margin: 8px 0 -6px 16px; }
+.ess-stippen { grid-area: 2 / 1; display: flex; align-items: center; margin: 8px 0 -6px 10px; }
+/* de pijltjes: klein, gedempt, zonder kader; bij hover enkel de inktkleur */
+.ess-pijl { position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: color-mix(in oklab, var(--g-dim) 70%, transparent); cursor: pointer; transition: color .2s; }
+.ess-pijl:hover { color: var(--g-ink); }
+.ess-pijl::after { content: ""; position: absolute; inset: -10px -2px; }
 .ess-stip { position: relative; width: 28px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .ess-stip::before { content: ""; position: absolute; left: 4px; right: 4px; top: 11px; height: 2px; border-radius: 1px;
   background: linear-gradient(var(--g-acc), var(--g-acc)) no-repeat 0 0 / 0 100%, var(--g-line); transition: background-color .2s; }
@@ -2230,7 +2234,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 /* Een knop geeft mee als je hem indrukt: heel even 3 % kleiner. Met de losse
    eigenschap scale, zodat het niet botst met een transform die een knop al heeft. */
-:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip):active:not(:disabled) { scale: .97; }
+:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active:not(:disabled) { scale: .97; }
 
 /* Mini-eclips in het knopje licht/donker: de zon schuift weg en de maan schuift in
    (en omgekeerd), tegelijk met de grote eclips. Geen overflow: hidden op de knop,
@@ -2257,10 +2261,10 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 @media (prefers-reduced-motion: reduce) {
   .nav-lijn, .mode-toggle .sun, .mode-toggle .moon { transition: none; }
-  :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip):active { scale: none; }
+  :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active { scale: none; }
 }
 :root[data-motion="reduce"] :is(.nav-lijn, .mode-toggle .sun, .mode-toggle .moon) { transition: none; }
-:root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip):active { scale: none; }
+:root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active { scale: none; }
 
 /* ---------- Hero: de openingszin in het verloop van de knoppen ----------
    "Ik schrijf, ontwerp en organiseer." loopt van karmijn naar goud, zoals de knoppen

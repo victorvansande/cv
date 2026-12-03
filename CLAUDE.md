@@ -88,10 +88,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Grainient zet elke `.doc-btn` op `position: relative`, dus de absolute plaats
   van het kruisje heeft `.refbox-in >` nodig voor het gewicht. Bij het openen
   krijgt de titel de focus (`autofocus`), niet het kruisje.
-  Onder "In één oogopslag" staan sinds dec 2026 vijf citaten die om de 7 s
+  Onder "In één oogopslag" staan sinds dec 2026 zes citaten die om de 7 s
   wisselen (`.ess-citaten`, main.js "Citaten die wisselen", Victors vraag; eerst
-  één, review B5): zinnen van Janssens, De Vries en De Bruijn, letterlijk, met eigen
-  vertaalsleutels (`ess_citaat`, `ess_citaat2` tot `5`, `ess_citaat_wie`,
+  één, review B5), met streepjes en twee subtiele pijltjes (`.ess-pijl`): zinnen
+  van Janssens, De Vries en De Bruijn, letterlijk, met eigen
+  vertaalsleutels (`ess_citaat`, `ess_citaat2` tot `6`, `ess_citaat_wie`,
   `_vries`, `_bruijn`). Wie een citaat in een venster aanpast, past dit mee aan.
   `stapel.js` kopieert ze naar de achterkant van de eerste kaart, daar onder elkaar.
   De archiefversie `v1/index.html` bevat nog een oude, uitgecommentarieerde

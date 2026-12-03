@@ -331,6 +331,7 @@ window.I18N = {
     ess_citaat3: `Victor is a student who approaches academic material in a creative and critical way.`,
     ess_citaat4: `Victor is a great person to have on your team. An asset in terms of content, but also as a person.`,
     ess_citaat5: `He combines a scientific and analytical mindset with genuine involvement and warmth in his dealings with others.`,
+    ess_citaat6: `He approached his research with the necessary critical sense and analytical mindset, and showed that he can quickly process, structure and clearly communicate complex information.`,
     ess_citaat_vries: `· supervisor of my master's thesis, University of Antwerp`,
     ess_citaat_bruijn: `· professor of Persuasive Technologies, University of Antwerp`,
 
@@ -432,6 +433,8 @@ window.I18N.enAria = {
   "Citaat 4": "Quote 4",
   "Citaat 5": "Quote 5",
   "Citaat 6": "Quote 6",
+  "Vorig citaat": "Previous quote",
+  "Volgend citaat": "Next quote",
   "Vorige": "Previous",
   "Volgende": "Next",
   "Thema": "Theme"
