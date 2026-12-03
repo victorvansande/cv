@@ -180,6 +180,13 @@ het ontwerp en over de stappen bij een wijziging.
   nu gecentreerd in de ondermarge "1 / 2" en "2 / 2" (`.pnr`): het nummer in Big
   Shoulders in de zachte inktkleur, "/ 2" lichter. Enkel in de twee gestileerde
   PDF's, niet in de ATS-versie.
+- **"Engagement" in plaats van "Vrijwilligerswerk"** (dec 2026, Victors vraag): de
+  kop boven KSA in de twee gestileerde PDF's (Engels "Community involvement").
+  "Vrijwilligerswerk" zei enkel dat het onbetaald was, niet wat het was. Afgewezen:
+  "Leiderschap" (de rol van webdesigner valt er niet onder, Victor), "Bijkomende
+  ervaring" en "Nevenactiviteiten" (lezen als een restcategorie). De regel eronder
+  werd "jeugdbeweging · 10+ jaar", zonder het dubbele "engagement". De ATS-versie
+  houdt "Vrijwilligerswerk": een ATS herkent die standaardkop.
 - **Cijfers van de masterproef** (dec 2026, Victors vraag): "241 respondenten" en
   "18–65 jaar" zeiden niets over de resultaten. In het opengeklapte deel staan nu
   eerst vier resultaten (33 % verklaarde variantie, r = −.54, 4,5/5 en 4,2/5 uit de
