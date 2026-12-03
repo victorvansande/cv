@@ -187,6 +187,10 @@ het ontwerp en over de stappen bij een wijziging.
   ervaring" en "Nevenactiviteiten" (lezen als een restcategorie). De regel eronder
   werd "jeugdbeweging · 10+ jaar", zonder het dubbele "engagement". De ATS-versie
   houdt "Vrijwilligerswerk": een ATS herkent die standaardkop.
+- **De duur bij een periode in het accent** (dec 2026, Victors vraag): "3 mnd",
+  "7 jaar" en zo onder elke datum (`.row-dur`) staan in het accent van hun
+  hoofdstuk in plaats van gedempt grijs. Elk accent haalt minstens 4,6 op 1, ook in
+  licht, dus zonder de opacity van eerst.
 - **Cijfers van de masterproef** (dec 2026, Victors vraag): "241 respondenten" en
   "18–65 jaar" zeiden niets over de resultaten. In het opengeklapte deel staan nu
   eerst vier resultaten (33 % verklaarde variantie, r = −.54, 4,5/5 en 4,2/5 uit de

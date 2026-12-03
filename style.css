@@ -715,7 +715,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .row-when .row-date { display: block; }
 /* de duur onder de periode: klein en in de gedempte tint, zodat het een
    bijkomstigheid blijft en de datum zelf het eerst gelezen wordt */
-.row-dur { display: block; margin-top: 2px; font-size: .78rem; color: var(--g-dim); opacity: .8; font-variant-numeric: tabular-nums; }
+/* de duur in het accent van het hoofdstuk (Victors vraag, dec 2026; eerst gedempt
+   grijs): elk accent haalt minstens 4,6 op 1, ook in licht, dus geen opacity */
+.row-dur { display: block; margin-top: 2px; font-size: .78rem; color: var(--g-acc); font-variant-numeric: tabular-nums; }
 .row :is(h3, h4) { font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
 .row :is(h3, h4) + p, .row p + p { margin-top: 8px; }
 .row p { color: var(--g-soft); }
@@ -727,8 +729,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .row-quiet p { color: var(--g-dim); font-size: .89rem; line-height: 1.55; }
 .row-quiet .row-date { font-size: .83rem; padding-top: 1px; }
 .row-quiet .row-dur { display: none; }
-/* in licht haalde de duur met die .8 de contrastnorm voor kleine tekst niet (review D9) */
-:root[data-mode="light"] .row-dur { opacity: 1; }
 .row-place { color: var(--g-dim); margin-left: 10px; font-size: .93rem; }
 .rows-tight .row { padding: 14px 0; }
 .rows-tight .row > div { color: var(--g-soft); }
