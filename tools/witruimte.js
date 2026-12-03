@@ -19,8 +19,16 @@ const url = process.env.URL || "http://localhost:4322/";
     await page.goto(url);
     await page.waitForTimeout(2200);
     // langs alles scrollen, zodat de lazy foto's laden
-    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); } scrollTo(0, 0); });
-    await page.waitForTimeout(500);
+    // (dec 2026: eerst 30 ms per stap; dan waren de lazy foto's nog niet binnen en
+    // stonden ze met .laadt op opacity 0, zodat het script ze oversloeg en afstanden
+    // van 300 tot 600 px meldde die er niet zijn. Nu wachten tot elke foto geladen is.)
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } scrollTo(0, 0); });
+    // lazy foto's onderaan laadde Chromium soms ook dan niet: zet ze op eager
+    await page.evaluate(() => document.querySelectorAll("main img[loading=lazy]").forEach((im) => { im.loading = "eager"; }));
+    await page.evaluate(() => Promise.all([...document.querySelectorAll("main img")].map((im) => im.complete ? 0 : new Promise((r) => { im.addEventListener("load", r, { once: true }); im.addEventListener("error", r, { once: true }); setTimeout(r, 4000); }))));
+    await page.waitForTimeout(800);
+    // main.js zet .foto-in pas als het load-event komt terwijl de foto in beeld is
+    await page.evaluate(() => document.querySelectorAll("main img.laadt").forEach((im) => { if (im.complete) im.classList.remove("laadt"); }));
     const rij = await page.evaluate((drempel) => {
       const vakken = [];
       const zichtbaar = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity === 0) return false; } return true; };
