@@ -463,10 +463,18 @@ ul { padding: 0; list-style: none; }
    hoofdstukken bleef zichtbaar 105 tot 135 px over (onderaan 56 + bovenaan 48 +
    de opvulling van het laatste blok). Nu onderaan 32, zodat het zichtbaar rond
    100 px op de pc en 80 op gsm ligt. Regel en meetscript: ONTWERP.md, "Witruimte". */
-.sec > .wrap, .sec > .grade > .wrap, section.grade > .wrap { padding-top: 48px; padding-bottom: 32px; }
+/* Dec 2026 (Victors vraag, na een nieuwe meting): nog eens krapper, bovenaan 30
+   in plaats van 48, zodat het zichtbaar rond 80 px op de pc en 64 op gsm ligt. */
+.sec > .wrap, .sec > .grade > .wrap, section.grade > .wrap { padding-top: 30px; padding-bottom: 32px; }
+/* De masterproef is een blok binnen Opleiding, geen nieuw hoofdstuk: ze volgt het
+   ritme binnen een hoofdstuk (rond 65 px zichtbaar), eerst stond er 102 px. */
+.sec > #masterproef > .wrap { padding-top: 12px; padding-bottom: 48px; } /* onderaan het einde van Opleiding: 80 px tot Over mij (eerst 64) */
+/* Contact: de laatste rij van KSA houdt onderaan 22 px opvulling zonder streep
+   eronder (rijen elders 14), dus hier 13 px minder, anders 93 in plaats van 80. */
+#contact.sec > .wrap { padding-top: 17px; }
 
 /* ---------- Hero ---------- */
-#home > .wrap { padding-top: 20px; padding-bottom: 48px; } /* eerst 72: 123 px zichtbaar tot de foto van Portfolio */
+#home > .wrap { padding-top: 20px; padding-bottom: 56px; } /* eerst 72: 123 px zichtbaar tot de foto van Portfolio; dec 2026 van 48 naar 56: van de streepjes onder de citaten tot de foto 80 px, zoals tussen de hoofdstukken */
 .hero {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px;
   align-items: end; padding-top: 24px;
@@ -1542,7 +1550,10 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .cols-2, .cols-3 { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .cols-3.drijf { grid-template-columns: minmax(0, 1fr); }
   .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
-  .sec > .wrap, .sec > .grade > .wrap, section.grade > .wrap { padding-top: 32px; padding-bottom: 28px; }
+  .sec > .wrap, .sec > .grade > .wrap, section.grade > .wrap { padding-top: 18px; padding-bottom: 28px; }
+  .sec > #masterproef > .wrap { padding-top: 12px; padding-bottom: 44px; }
+  #contact.sec > .wrap { padding-top: 5px; }
+  #home > .wrap { padding-bottom: 52px; }
   .frame img { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 560px) {

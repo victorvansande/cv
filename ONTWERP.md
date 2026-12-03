@@ -318,7 +318,13 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 - **Witruimte** (Victors vraag, nov 2026: afstand is goed, maar hier en daar net
   te extreem). Gemeten op wat zichtbaar is (tekst en beeld), niet op de vakken:
   - tussen twee hoofdstukken (einde inhoud tot de foto van het volgende) rond
-    100 px op de pc en 80 op gsm (eerst 105 tot 135);
+    80 px op de pc en 64 op gsm (eerst 105 tot 135, daarna 100 en 80; dec 2026
+    nog eens krapper, Victors vraag: na het laatste item staat geen streep, en in
+    de lichte versie zie je de grens tussen twee hoofdstukken nauwelijks, dus las
+    100 px als een leeg vlak). Ook van de streepjes onder de citaten van "In één
+    oogopslag" tot de foto van Portfolio. De masterproef is een blok binnen
+    Opleiding en volgt het ritme hieronder (rond 65 px, eerst 102), ook al is ze in
+    de opbouw een eigen `section.grade`;
   - tussen blokken binnen een hoofdstuk rond 60 à 70 px (eerst tot 80);
   - tussen de hero en "In één oogopslag" rond 85 px op de pc (eerst 123);
   - tussen een label of kop en zijn inhoud 12 tot 24 px; rijen in een lijst houden

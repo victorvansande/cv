@@ -1,7 +1,7 @@
 // Meet de zichtbare witruimte op de site: de afstand tussen wat er echt te zien
 // is (tekst en beeld), niet tussen de vakken met hun opvulling. Zo toets je de
-// regel "Witruimte" in ONTWERP.md (nov 2026): tussen hoofdstukken rond 100 px op
-// de pc en 80 op gsm, binnen een hoofdstuk rond 60 à 70.
+// regel "Witruimte" in ONTWERP.md (nov 2026, dec 2026 krapper): tussen hoofdstukken rond 80 px op
+// de pc en 64 op gsm, binnen een hoofdstuk rond 60 à 70.
 // Gebruik: zet eerst `python3 -m http.server 4322` aan, dan
 //   NODE_PATH=$(npm root -g) node tools/witruimte.js [drempel in px, standaard 56]
 // Het toont elke afstand vanaf de drempel, op 1280 en 390 px breed, met wat erboven
@@ -42,7 +42,7 @@ const url = process.env.URL || "http://localhost:4322/";
         const r = document.createRange(); r.selectNodeContents(n);
         for (const b of r.getClientRects()) if (b.height > 0 && b.width > 0) vakken.push({ t: b.top + scrollY, b: b.bottom + scrollY, l: naam(el) });
       }
-      document.querySelectorAll("main img, main .lint svg, main .peek-kaart, footer p").forEach((im) => {
+      document.querySelectorAll("main img, main .lint svg, main .peek-kaart, main .ess-stippen, footer p").forEach((im) => {
         if (im.closest("#compact, .gallery") || !zichtbaar(im)) return;
         const b = im.getBoundingClientRect();
         if (b.height > 0 && b.width > 0) vakken.push({ t: b.top + scrollY, b: b.bottom + scrollY, l: ((im.closest("[id]") || {}).id || "") + " | [" + (im.tagName === "IMG" ? "foto " + (im.getAttribute("src") || "").split("/").pop() : im.tagName.toLowerCase()) + "]" });
