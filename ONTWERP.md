@@ -315,6 +315,12 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   bovenkant van de hoofdletters op dezelfde hoogte, en waar de tekst korter is,
   de laatste regel op de onderlijn van de titel (Victors vraag, nov 2026).
 
+- **Licht is de standaard** (Victors vraag, dec 2026; eerst donker). Wie nooit
+  zelf koos, krijgt de lichte versie, ook zonder javascript (`data-mode="light"`
+  staat al op `<html>`, met de lichte `theme-color`). Wie op het vel of met de knop
+  donker kiest, houdt dat (`cv-modus` = `dark`); een eerder bewaarde keuze blijft
+  gelden.
+
 - **Witruimte** (Victors vraag, nov 2026: afstand is goed, maar hier en daar net
   te extreem). Gemeten op wat zichtbaar is (tekst en beeld), niet op de vakken:
   - tussen twee hoofdstukken (einde inhoud tot de foto van het volgende) rond

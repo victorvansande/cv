@@ -222,7 +222,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Wel een lichte versie (knop `.mode-toggle` in de menubalk, `data-mode="light"`
   op `<html>`): per sectie een lichte tint uit dezelfde foto en een dieper
   accent. De keuze staat in `localStorage` onder `cv-modus`, bewust niet onder
-  het oude `cv-mode` van `v1/`, waar licht de standaard was. Standaard donker.
+  het oude `cv-mode` van `v1/`. Sinds dec 2026 is licht de standaard (Victors
+  vraag; eerst donker): `data-mode="light"` staat al op `<html>` in `index.html`
+  en `404.html`, de kop haalt het weg als `cv-modus` op `dark` staat.
   Wie een nieuw palet `.g-*` toevoegt, voegt ook de lichte tegenhanger toe.
   De wissel met de knop in de menubalk is sinds nov 2026 een view transition,
   "Eclips" (Victors keuze uit drie): main.js (bij `modeBtn`) zet het middelpunt
