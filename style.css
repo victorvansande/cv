@@ -1029,6 +1029,13 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 @media (prefers-reduced-motion: reduce) { .stack-hoek a, .stack-hoek a span { transition: none; } }
 .stack-ui { position: absolute; left: 50%; bottom: 4vh; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; color: var(--g-dim); font-size: .89rem; font-variant-numeric: tabular-nums; z-index: 50; }
 .stack-ui { white-space: nowrap; }
+/* Balk, teller, "Bekijk de volledige versie" en de footer liggen achter de kaarten
+   (dec 2026, Victors vraag): een kaart die bij het vegen van onderen in beeld
+   schuift, gleed eerst onder die regel door, zodat de tekst over haar knoppen
+   stond. In rust laten de kaarten er ruimte voor, dus daar verandert niets.
+   isolation op het podium, zodat z-index -1 binnen het podium blijft. */
+.stack-stage { isolation: isolate; }
+.stack-stage > .stack-ui, .stack-stage > .stack-voet { z-index: -1; }
 .stack-voet { position: absolute; left: 50%; bottom: calc(4vh - 6px); z-index: 50; width: max-content; max-width: calc(100vw - 2 * var(--gutter));
   transform: translateX(-50%); text-align: center; color: var(--g-dim); font-size: .83rem; line-height: 1.5; opacity: 0; pointer-events: none; }
 .stack-voet p { margin: 0; }

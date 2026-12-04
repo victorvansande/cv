@@ -348,6 +348,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Geen gewone footer in de compacte weergave: de inhoud staat als `.stack-voet`
   in het podium en vloeit op weg naar de laatste kaart over met de
   voortgangsbalk, op dezelfde plek. Wie de footer aanpast, past ook die aan.
+  Balk, teller en footer liggen achter de kaarten (`z-index: -1`, `isolation` op
+  `.stack-stage`; dec 2026, Victors vraag): een kaart die bij het vegen van onderen
+  inschuift, gleed eerst onder die regel door. In rust laten de kaarten er ruimte voor.
   Op gsm (onder 700 px) staat de foto bovenaan (`--foto`: 40 %, op lage schermen
   30 %) en de tekst eronder, met absolute posities: met rasterrijen liet WebKit
   de foto over de hele kaart lopen, onder de tekst. `pasTekst()` in `stapel.js`

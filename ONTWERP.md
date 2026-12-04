@@ -315,6 +315,10 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   bovenkant van de hoofdletters op dezelfde hoogte, en waar de tekst korter is,
   de laatste regel op de onderlijn van de titel (Victors vraag, nov 2026).
 
+- **Compacte weergave: de regel onderaan ligt achter de kaarten** (Victors vraag,
+  dec 2026). Een kaart die bij het vegen inschuift, bedekt de balk, de teller en
+  "Bekijk de volledige versie", in plaats van dat die tekst over haar knoppen staat.
+
 - **Licht is de standaard** (Victors vraag, dec 2026; eerst donker). Wie nooit
   zelf koos, krijgt de lichte versie, ook zonder javascript (`data-mode="light"`
   staat al op `<html>`, met de lichte `theme-color`). Wie op het vel of met de knop
