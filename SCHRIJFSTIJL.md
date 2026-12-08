@@ -60,7 +60,9 @@ en niet het bijvoeglijk naamwoord.
 masterproef staat één type inschuiving: een en-dash met spaties eromheen
 ("Thierry Baudet – een zelfverklaarde complotdenker – met zijn Forum"). Op de
 site gebruiken we die ook niet: een dubbele punt, een komma of een haakje doet
-hetzelfde werk.
+hetzelfde werk. Ook tussen twee woorden staat geen streepje: "Herentals en
+Antwerpen", niet "Herentals–Antwerpen" (dec 2026, Victor vond het lezen als een
+em-dash). Tussen cijfers, zoals "18–65 jaar", mag het wel.
 
 ## Wat eruit moet (de weggevers)
 

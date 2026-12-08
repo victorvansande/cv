@@ -76,10 +76,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   UAntwerpen) en "Citaat van mijn promotor" naast "Lees de masterproef" (eerst stond
   een klein knopje midden in de regel met de promotor, wat de regel brak). De vensters
   staan buiten `<main>` (ook bereikbaar vanuit de compacte weergave) en dragen zelf
-  het palet van hun hoofdstuk. De drie knoppen dragen het korrelige verloop al
-  in rust en worden bij hover meteen effen in de inktkleur, zonder overgang (met
-  een overgang zag je heel even de grond van de sectie tussen verloop en inkt;
-  die regel staat na het verloop in `style.css`, want die is even sterk). Het sterretje (`.ref-ster`, een lijnster) vult zich bij hover in de kleur van de tekst: wit in licht, donker in donker, waar wit op de lichte inktkleur zou wegvallen. Wie een citaat heeft, krijgt in het venster een
+  het palet van hun hoofdstuk. De drie knoppen (en "Toon citaat" in de vensters)
+  zijn een eigen soort knop: in rust een rand en tekst in het accent van het
+  hoofdstuk, met het sterretje of het aanhalingsteken; bij hover golven ze zoals
+  elke knop (dec 2026, Victors keuze A; eerst droegen ze de golf al in rust en
+  werden ze bij hover effen inkt, zodat de hover van "Lees de masterproef" leek op
+  de promotorknop in rust). Het sterretje (`.ref-ster`, een lijnster) staat in de
+  kleur van de tekst en vult zich bij hover. Wie een citaat heeft, krijgt in het venster een
   knop "Toon citaat". Victor koos uitdrukkelijk om de contactgegevens van alle
   referenties te tonen, en bevestigde dat na de review van nov 2026 (die
   voorstelde de gsm-nummers weg te halen): alles blijft staan. Voeg geen referentie toe en wijzig er geen zonder zijn
@@ -162,9 +165,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   verschuift. Dit verving de Tech Text (een gevulde letter met een glijdend kader
   en label, letters die opsprongen bij een klik), die gedateerd oogde. Elke klikbare knop in een sectie (`.btn`,
   `.doc-btn` "Bekijk diploma/brevet" en de referentieknoppen, `.gal-btn` de galerijpijltjes, `.stack-hoek a`, `.ref-citeer` in de referentievensters)
-  krijgt bij hover een korrelig verloop ("Grainient", css onder die naam; sinds nov 2026 een
-  golf die schuin door de knop schuift, 6 s per lus, en enkel bij de drie
-  referentieknoppen ook in rust loopt), enkel
+  krijgt bij hover een korrelig verloop ("Grainient", css onder die naam; de vaste
+  regel sinds dec 2026: in rust zie je wat voor knop het is, bij hover golft hij; sinds nov 2026 een
+  golf die schuin door de knop schuift, 6 s per lus, nooit in rust), enkel
   uit tinten van het accent van zijn sectie (`--gr-diep`, `--g-acc`, `--gr-licht`,
   gemengd in oklab), met grijze korrel als bovenste laag in soft-light, alles in
   één `::before` (de `::after` van `.doc-btn` en `.gal-btn` is hun raakvlak van

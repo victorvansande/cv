@@ -105,9 +105,21 @@ het ontwerp en over de stappen bij een wijziging.
   blokjes koos hij B4: behaalde blokjes in een verloop van diep naar helder
   accent, de rest als omtrek. Niet gekozen: letterladder, stippen, het niveau
   groot, lat met label, trap, blokjes met niveaus, smalle reeks, per twee.
-- **Referentieknoppen bij hover effen in de inktkleur** (Victors voorstel, mijn
-  advies): terugkeren naar een lege knop zoals "Bekijk diploma" zou lezen alsof
-  de knop uitvalt; effen inkt is een duidelijke reactie en blijft opvallen.
+- **Knoppen: in rust zie je wat voor knop het is, bij hover golft hij** (dec 2026,
+  Victors keuze A uit twee). Victor vond de knoppen willekeurig: de Grainient was
+  de hover van elke knop en tegelijk de rust van de referentieknoppen, dus de
+  hover van "Lees de masterproef" zag eruit als de promotorknop ernaast; de
+  referenties werden bij hover bovendien vlakker (effen inkt) in plaats van rijker.
+  Nu drie soorten in rust: de hoofdknop gevuld in de inktkleur (enkel hero en
+  Contact), de gewone knop met een dunne rand in de inktkleur, en de referentie
+  (de drie knoppen en "Toon citaat") met rand en tekst in het accent en het
+  sterretje of aanhalingsteken. Bij hover golven ze allemaal. Twee hoogtes (44 en
+  36 px), één tempo (in 0,14 s, uit 0,3 s). Niet gekozen (B): de Grainient enkel
+  voor de referenties, ook in rust, en een rustige hover voor de rest; dan
+  verdween de golf van bijna elke knop. Dit vervangt "Referentieknoppen bij hover
+  effen in de inktkleur" (nov 2026). Knoppen op een foto zijn glas; de knop op
+  de foto van de masterproef houdt bij hover zijn helderder glas (Victors eerdere
+  vraag).
 - **Gevulde knoppen enkel in de hero en bij Contact** (dec 2026, Victors vraag):
   een gevulde `.btn` neemt de inktkleur, en die is in de lichte versie bijna
   zwart. In de hero en bij Contact blijft het palet altijd donker, dus daar is de
@@ -307,7 +319,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 
 | Element | Gedrag | Waarom |
 |---|---|---|
-| Klikbare knoppen (`.btn`, `.doc-btn`, `.gal-btn`, `.stack-hoek a`, `.ref-citeer`) | Grainient bij hover: een korrelige "golf" uit tinten van het accent van het hoofdstuk schuift schuin door de knop (6 s per lus). De drie referentieknoppen dragen ze altijd en lopen ook in rust | Een knop mag tonen dat hij iets doet |
+| Klikbare knoppen (`.btn`, `.doc-btn`, `.gal-btn`, `.stack-hoek a`, `.ref-citeer`) | Grainient bij hover: een korrelige "golf" uit tinten van het accent van het hoofdstuk schuift schuin door de knop (6 s per lus). Nooit in rust, ook niet bij de referenties | Een knop mag tonen dat hij iets doet; dezelfde reactie overal, zodat de hover van de ene knop nooit op de rust van een andere lijkt |
 | Trefwoorden (`.tags span`) | "Stil": tekst naar inktkleur, rand naar 55 % accent, zonder overgang | Labels, geen knoppen; beweging zou een klik beloven |
 | Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
@@ -326,7 +338,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Naam na de intro | Geen lichtglans meer; na het omzetten staan de letters stil | De korte witte gloed op het einde was overbodig |
 | Naam bij hover | "Aanslag van de typemachine": de letter onder de muis (of een aangeklikte letter) staat 0,65 s in Special Elite met wat uitgelopen inkt; over de naam bewegen lijkt hem opnieuw te typen | Een knipoog naar het vel bij de start. Victors keuze E uit vijf voorstellen in een proefbank (dec 2026), eerst enkel bij een klik, op zijn vraag ook bij hover. Niet gekozen: inkt die opstijgt, een venster op de verduistering, een golf onder de cursor, een vertrekbord. Vervangt de Tech Text (kader met label, letters die opsprongen), die gedateerd oogde |
 | Knoppen naar de referenties | Gewone `.doc-btn` met een sterretje in lijn voor het woord "Referentie(s)": wit op donker, het accent op licht, verticaal op het midden van de kleine letters (2 px lager dan het tekstvak) | Subtiel, maar te herkennen als iets bijzonders |
-| Venster met referenties | Lijst met initialen, naam, functie en contact; bij wie een citaat heeft een gevulde knop "Toon citaat" die omklapt naar "Verberg citaat" | Alles te raadplegen zonder extra lengte op de pagina |
+| Venster met referenties | Lijst met initialen, naam, functie en contact; bij wie een citaat heeft een knop "Toon citaat" (rand en tekst in het accent, zoals de referentieknoppen) die omklapt naar "Verberg citaat" | Alles te raadplegen zonder extra lengte op de pagina |
 | Compacte kaarten | Klikken vast in focus; klik naast de kaart draait haar om (naar die kant); eigen scrollbalk op de achterkant | Makkelijk scherp krijgen, minder knoppen nodig |
 
 - Knoppen en randen: snel in (140 ms), trager uit (300 tot 320 ms), easing
@@ -546,9 +558,14 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 
 ### Een knop toevoegen
 
-- Gebruik `.btn-line`; een gevulde `.btn` enkel in de hero of bij Contact (in
-  licht is die elders zwart). Een ander soort knop die klikbaar is, komt in
-  de lijst van de Grainient (`style.css`).
+- De regel: in rust zie je wat voor knop het is, bij hover golft hij (Grainient).
+  Kies een van de drie soorten: `.btn-line` (gewoon), een gevulde `.btn` enkel in
+  de hero of bij Contact (in licht is die elders zwart), of een referentie
+  (`data-ref`, rand en tekst in het accent). Nooit de golf in rust, nooit een
+  hover die een andere soort knop nabootst.
+- Hoogte 44 px, of 36 px voor een kleine knop (zoals "Bekijk diploma"). Een
+  ander soort knop die klikbaar is, komt in de lijst van de Grainient
+  (`style.css`), dan krijgt hij ook het gewone tempo.
 - Een knop met enkel een icoon krijgt een `aria-label` in beide talen (`I18N.enAria`).
 - Minstens 44 px raakvlak.
 
@@ -640,7 +657,8 @@ later niet opnieuw voorgesteld.
     complotten), met een vierde bevinding voor algemeen wantrouwen en een
     voorzichtiger slotzin. Elke bevinding heeft een eigen pictogram, gekoppeld aan
     haar vertaalsleutel (de nieuwe: een stijgende lijn).
-  - *Locatie overal "Herentals–Antwerpen"* (C12): Victor woont in Herentals en
+  - *Locatie overal "Herentals en Antwerpen"* (C12; sinds dec 2026 met "en" in
+    plaats van een streepje, dat las als een em-dash, Victors vraag): Victor woont in Herentals en
     werkt in Antwerpen, en wil op beide plaatsen werken. "Provincie Antwerpen" in
     de PDF's en "Antwerpen, België" bij Contact en in de voettekst zijn gelijkgetrokken.
   - *"doorgaans" één keer* (F1): het blijft een aangeraden nuancewoord in

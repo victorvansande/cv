@@ -316,7 +316,7 @@ window.I18N = {
     tldr_thesis_lbl: `Master's thesis`,
     tldr_thesis_val: `The Power of Deception`,
     tldr_thesis_sub: `Quantitative research on trust and conspiracy thinking, 241 respondents`,
-    tldr_avail_sub: `Herentals–Antwerp area`,
+    tldr_avail_sub: `Herentals and Antwerp area`,
     tldr_lang_lbl: `Languages`,
     tldr_lang_val: `NL (native) · EN (C2) · FR (A2)`,
     tldr_lang_sub: `Enough to work in an English-speaking or international environment`,
@@ -334,16 +334,16 @@ window.I18N = {
 
     /* contact */
     contact_final_h2: `Feel free to send me a <span class="grad-text em-serif">message</span>`,
-    contact_final_lead: `I am open to questions, projects and an informal first meeting. From January 2027 I am available full-time, employed or freelance, in the Herentals–Antwerp area. I usually reply quickly.`,
+    contact_final_lead: `I am open to questions, projects and an informal first meeting. From January 2027 I am available full-time, employed or freelance, in the Herentals and Antwerp area. I usually reply quickly.`,
     contact_btn_mail: `Send me an email`,
     cm_email: `Email`,
     cm_phone: `Phone`,
     cm_location: `Location`,
-    cm_location_val: `Herentals–Antwerp, Belgium`,
+    cm_location_val: `Herentals and Antwerp, Belgium`,
     cm_linkedin: `LinkedIn`,
 
     /* footer + a11y */
-    footer_place: `Herentals–Antwerp, Belgium`,
+    footer_place: `Herentals and Antwerp, Belgium`,
     footer_updated: `Nov 2026`,
     a11y_title: `Accessibility`,
     a11y_motion: `Reduce motion`,
