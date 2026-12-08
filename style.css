@@ -2021,9 +2021,13 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
   .nav-lijn {
     position: absolute; left: 0; bottom: 0; width: 0; height: 1px; opacity: 0;
     background: var(--nav-acc, currentColor); pointer-events: none;
-    transition: transform .32s cubic-bezier(.2, .7, .2, 1), width .32s cubic-bezier(.2, .7, .2, 1), background-color .32s, opacity .2s;
+    /* in rust staat --nav-p op 124 %: enkel de nieuwe kleur. main.js laat het van
+       0 naar 124 % lopen, zodat het nieuwe accent over het oude schuift */
+    background: linear-gradient(var(--nav-r, 90deg) in oklab, var(--nav-acc, currentColor) calc(var(--nav-p) - 24%), var(--nav-oud, var(--nav-acc, currentColor)) var(--nav-p));
+    transition: transform .32s cubic-bezier(.2, .7, .2, 1), width .32s cubic-bezier(.2, .7, .2, 1), opacity .2s;
   }
 }
+@property --nav-p { syntax: "<percentage>"; inherits: false; initial-value: 124%; }
 @media (max-width: 900px) { .nav-lijn { display: none; } }
 
 /* Een knop geeft mee als je hem indrukt: heel even 3 % kleiner. Met de losse

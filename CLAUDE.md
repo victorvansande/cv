@@ -528,7 +528,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - **Mega subtiele effecten** (sinds nov 2026, Victors keuze; css onder "Mega
   subtiel" onderaan `style.css`): een lijntje onder het menu dat naar het actieve
   hoofdstuk glijdt (`.nav-lijn`, gezet door main.js op de klasse `active`, ook als
-  stapel.js het menu stuurt; enkel boven 900 px), knoppen die bij indrukken 3 %
+  stapel.js het menu stuurt; enkel boven 900 px; een nieuw accent loopt er als inkt
+  over het oude, 0,9 s in oklab, in de richting waarin je scrolt, via `--nav-p` en
+  `--nav-oud`; KSA Herentals heeft geen eigen item en duidt met `data-nav="over-mij"`
+  Over mij aan, in het accent van KSA, dec 2026), knoppen die bij indrukken 3 %
   kleiner worden (de losse eigenschap `scale`, zodat het niet botst met een
   bestaande `transform`; een nieuwe knop komt in die lijst), een mini-eclips in het
   icoon licht/donker (de zon en maan liggen op elkaar en schuiven; geen `overflow:

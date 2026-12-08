@@ -1058,7 +1058,11 @@
       const id = gekozen ? gekozen.id : "";
       if (id === current) return;
       current = id;
-      navAs.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+      /* een sectie zonder eigen menu-item wijst met data-nav naar het hoofdstuk
+         waar ze bij hoort: KSA Herentals onder Over mij (Victors vraag, dec 2026),
+         wel met haar eigen accent voor het lijntje */
+      const naar = gekozen && gekozen.dataset.nav ? gekozen.dataset.nav : id;
+      navAs.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + naar));
       /* het lijntje krijgt het accent van dat hoofdstuk: dat van zijn eerste
          palet (.grade), dus bij Opleiding petrol, ook in de masterproef */
       if (gekozen) {
@@ -1096,6 +1100,26 @@
       navStreep.style.transform = "translateX(" + a.offsetLeft + "px)";
     };
     new MutationObserver(zetStreep).observe(navLijst, { subtree: true, attributes: true, attributeFilter: ["class"] });
+    /* Nieuwe kleur loopt als inkt over het lijntje (dec 2026, Victors vraag bij KSA:
+       "maak dat kleuroverloop mooi en stijlvol"). Het oude accent blijft staan, het
+       nieuwe schuift er met een zachte rand van 24 % overheen, in de richting waarin
+       je scrolt (naar onder van links naar rechts), gemengd in oklab, 0,9 s. Ook
+       als het lijntje tegelijk naar een ander item glijdt. Css onder "Mega subtiel":
+       --nav-oud en --nav-p (geregistreerd), --nav-r de richting. */
+    let navKleur = "", navY = scrollY, navLoop = null;
+    new MutationObserver(() => {
+      const k = navLijst.style.getPropertyValue("--nav-acc").trim();
+      if (!k || k === navKleur) return;
+      const oud = navKleur; navKleur = k;
+      const terug = scrollY < navY; navY = scrollY;
+      if (!oud || geenBeweging() || !navStreep.animate) return;
+      if (navLoop) navLoop.cancel();
+      navStreep.style.setProperty("--nav-oud", oud);
+      navStreep.style.setProperty("--nav-r", terug ? "270deg" : "90deg");
+      navLoop = navStreep.animate({ "--nav-p": ["0%", "124%"] },
+        { duration: 900, easing: "cubic-bezier(.45, .05, .25, 1)" });
+      navLoop.finished.then(() => { navStreep.style.removeProperty("--nav-oud"); navLoop = null; }).catch(() => {});
+    }).observe(navLijst, { attributes: true, attributeFilter: ["style"] });
     addEventListener("resize", zetStreep);
     addEventListener("cv-layout", zetStreep);
     if (document.fonts) document.fonts.ready.then(zetStreep);

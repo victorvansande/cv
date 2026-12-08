@@ -291,7 +291,7 @@ window.I18N = {
     tag_events: `Event planning`,
     tag_social: `Social media`,
     ksa_role3_h: `Leader`,
-    ksa_role3_date: `Sep 2015 – Sep 2026`,
+    ksa_role3_date: `Sep 2016 – Sep 2026`,
     ksa_role3_p: `Alongside my role as head leader, I ran weekly activities for members myself, with an eye for story, imagination and group spirit. The two roles ran in parallel by choice.`,
     tag_creativity: `Creativity`,
     stages_eyebrow: `Internships &amp; student jobs`,

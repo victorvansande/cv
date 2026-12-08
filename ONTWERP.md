@@ -757,6 +757,14 @@ later niet opnieuw voorgesteld.
     de echte site): glijdend lijntje onder het menu, knoppen die meegeven, een
     mini-eclips in het icoon licht/donker, een zachte taalwissel en vensters die
     zacht sluiten. Css onder "Mega subtiel" in `style.css`. Niets bij minder beweging.
+  - *KSA duidt Over mij aan, met een kleur die over het lijntje loopt* (Victors
+    vraag, dec 2026): bij KSA Herentals stond niets onderlijnd in het menu. KSA gaat
+    nog steeds over Victor zelf, dus het lijntje blijft onder "Over mij" maar neemt
+    het herfstaccent van KSA over (`data-nav="over-mij"` op `#ksa`, ook in de compacte
+    weergave). De kleurwissel was een harde overgang van 0,32 s; nu schuift het
+    nieuwe accent met een zachte rand over het oude (0,9 s, gemengd in oklab), mee in
+    de richting van het scrollen. Zo zie je dat je een nieuw hoofdstuk binnengaat,
+    ook als het lijntje zelf op zijn plaats blijft.
   - *Contact in licht op gsm: de foto vloeit over in licht* (Victors keuze B uit
     twee, nov 2026): op gsm is de foto van Contact maar een strook van 290 px, en
     alles eronder (titel, tekst, knoppen, gegevens) liep in de lichte versie als een

@@ -246,14 +246,15 @@
   let accenten = [];
   /* Het menu volgt de kaart in beeld: het hoofdstuk waar haar "Lees verder" naartoe
      gaat (de masterproef hoort bij Opleiding, de eerste kaart bij geen enkel
-     item), met het accent van die kaart voor het lijntje. Zonder dit bleef Contact
+     item, KSA bij Over mij), met het accent van die kaart voor het lijntje. Zonder dit bleef Contact
      de hele tijd actief. */
   const navAs = [...document.querySelectorAll('.nav-links a[href^="#"]')];
   const navLijst = document.querySelector(".nav-links");
   const navVan = kaarten.map((k) => {
     const a = k.querySelector(".stack-more"), h = a ? a.getAttribute("href") : "";
     const el = h ? document.querySelector(h) : null, sec = el && el.closest(".sec[id]");
-    return sec ? "#" + sec.id : h;
+    // KSA heeft geen eigen menu-item: data-nav wijst naar Over mij, zoals in main.js
+    return sec ? "#" + (sec.dataset.nav || sec.id) : h;
   });
   let navKaart = -1;
   const zetNav = (r) => {
