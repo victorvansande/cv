@@ -47,8 +47,8 @@
   --c-ink: #efe9e2; --c-soft: #c9c1b8; --c-dim: #9a9087; --c-acc: #d9a877;
   --c-edge: 239 233 226; --c-track: #3a332f;
 
-  /* de naam in de hero; de intro en de klikgloed werken met
-     background-clip: text, vandaar een verloop in plaats van een kleur */
+  /* de naam in de hero werkt met background-clip: text, vandaar een verloop
+     in plaats van een kleur */
   --grad-ink: linear-gradient(var(--g-ink), var(--g-ink));
   color-scheme: dark;
 }
@@ -103,10 +103,8 @@
 /* ---------- Basis ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
-/* De ruimte voor de scrollbalk staat altijd vast. Zonder dit verdween de balk
-   zolang het vel openlag (overflow: hidden) en kwam hij terug op het moment dat
-   het vel wegging: de hele pagina schoof dan 15 px opzij (Windows), net als de
-   naam van de intro. */
+/* De ruimte voor de scrollbalk staat altijd vast, zodat de pagina nooit 15 px
+   opzij schuift (Windows) wanneer de balk verschijnt of verdwijnt. */
 html { scrollbar-gutter: stable; }
 /* een <picture> kiest enkel de bron (webp op gsm); voor de opmaak telt de img zelf */
 picture { display: contents; }
@@ -140,143 +138,6 @@ ul { padding: 0; list-style: none; }
   font-weight: 600; text-decoration: none;
 }
 .skip-link:focus { top: 12px; }
-
-/* ---------- Het vel papier (eerste bezoek) ----------
-   vel.js toont het enkel bij het eerste bezoek in een sessie; zonder de
-   klasse vel-open staat het nergens. Terwijl het openstaat, scrolt de pagina
-   niet mee: omhoog vegen of scrollen schuift het vel weg. De waas eronder
-   vervaagt enkel wat op het scherm staat en wordt scherp naarmate --vp
-   van 0 naar 1 loopt. */
-.vel, .vel-waas { display: none; }
-:root.vel-open { overflow: hidden; scrollbar-width: none; }
-/* en de body houdt zolang de breedte van de scrollbalk vrij (--sbw, vel.js),
-   zodat de site niet opschuift wanneer de balk na het vel verschijnt */
-:root.vel-open body { padding-right: var(--sbw, 0px); }
-/* Zolang het vel er ligt, is er geen ruimte voor de scrollbalk
-   (scrollbar-width: none hierboven). Met scrollbar-gutter: stable bleef die
-   ruimte gereserveerd, en vaste elementen liggen daar niet over, ook niet
-   met 100vw: rechts stond dan een effen strook naast het papier (op Windows
-   17 px). De site verschuift daardoor een halve balkbreedte zodra het vel
-   weg is, op het moment dat de intro begint; dat valt niet op. */
-:root.vel-open:not(.vel-los) { background: #121110; }
-:root.vel-open:not(.vel-los)[data-mode="light"] { background: #f4f3ef; }
-:root.vel-open .vel-waas {
-  display: block; position: fixed; inset: 0; z-index: 9990; pointer-events: none;
-  /* een vaste vervaging die uitfadet: een blur waarvan de straal elk beeld
-     verandert, moet de gpu elk beeld opnieuw berekenen, en dat haperde */
-  -webkit-backdrop-filter: blur(12px) brightness(.55);
-  backdrop-filter: blur(12px) brightness(.55);
-  opacity: calc(1 - var(--vp, 0)); will-change: opacity;
-}
-/* Zolang het vel alles bedekt, staat de waas uit. Een backdrop-filter over
-   het hele scherm wordt elk beeld opnieuw berekend zodra er iets boven
-   beweegt (de knipperende cursor, het schokje bij elke aanslag), en dat gaf
-   het haperen tijdens het typen. Pas als het vel beweegt, zet vel.js hem aan. */
-:root.vel-open:not(.vel-los) .vel-waas { display: none; }
-:root.vel-open .vel {
-  position: fixed; inset: 0; z-index: 9999;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  --vel-bg: #f4f3ef; --vel-ink: #14110f; --vel-dim: #8a867e;
-  background-color: var(--vel-bg); color: var(--vel-ink);
-  transition: background-color .5s ease, color .5s ease;
-  touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
-  transform-origin: 50% 0;
-  will-change: transform;
-}
-/* de schaduw onder de onderrand groeit terwijl het vel opgetild wordt; een
-   eigen laag met enkel opacity, zodat er niets opnieuw getekend moet worden */
-:root.vel-open .vel::after {
-  content: ""; position: absolute; left: 4%; right: 4%; top: 100%; height: 90px; pointer-events: none;
-  background: radial-gradient(60% 100% at 50% 0, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 70%);
-  opacity: calc(.35 + var(--vp, 0) * 1.4);
-}
-/* de hero eronder komt van net iets dichterbij en zakt op zijn plaats */
-:root.vel-open.vel-los #home > .wrap {
-  transform: translate3d(0, calc((1 - var(--vp, 0)) * 28px), 0) scale(calc(1.04 - var(--vp, 0) * .04));
-  transform-origin: 50% 0; will-change: transform;
-}
-.vel:active { cursor: grabbing; }
-.vel:focus { outline: none; }
-/* papier: een fijne korrel en een heel licht reliëf, alsof er van opzij licht
-   over de vezels valt (feDiffuseLighting op ruis). Op het donkere vel licht
-   het reliëf op in plaats van te schaduwen. */
-.vel::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .26; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .26 0 0 0 0 .2 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.6' diffuseConstant='1'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
-  transition: opacity .5s ease;
-}
-:root[data-mode="dark"] .vel, :root:not([data-mode="light"]) .vel { --vel-bg: #121110; --vel-ink: #ece8e2; --vel-dim: #8a857e; }
-:root:not([data-mode="light"]) .vel::before { mix-blend-mode: soft-light; opacity: .3; }
-/* De keuze tussen licht en donker, rechtsboven op het vel: twee bolletjes,
-   naar de lintschakelaar (zwart of rood) op een typemachine. Geen kader en
-   geen pictogrammen, zodat het vel een vel blijft. Het gekozen bolletje is
-   vol. Bij hover of focus verschijnt de naam van de modus in de
-   typemachineletter, links van de bolletjes; schermlezers lezen die altijd. */
-.vel-keuze { position: absolute; z-index: 2; top: max(14px, env(safe-area-inset-top, 0px)); right: 12px; display: flex; gap: 0; }
-.vel-optie { position: relative; display: grid; place-items: center; width: 30px; height: 44px; padding: 0; border: 0; background: none; color: var(--vel-ink); cursor: pointer; }
-.vel-bol { display: block; width: 9px; height: 9px; border-radius: 50%; border: 1px solid currentColor; opacity: .45; transition: background-color .3s, opacity .3s, transform .3s; }
-.vel-optie[aria-pressed="true"] .vel-bol { background: currentColor; opacity: 1; }
-.vel-optie-txt { position: absolute; right: calc(100% + 2px); top: 50%; white-space: nowrap; pointer-events: none;
-  font-family: "Special Elite", "Courier New", monospace; font-size: .85rem; letter-spacing: .05em; text-transform: lowercase; color: var(--vel-dim);
-  opacity: 0; transform: translate(4px, -50%); transition: opacity .25s, transform .25s; }
-.vel-optie[data-modus="dark"] .vel-optie-txt { right: calc(100% + 32px); }
-@media (hover: hover) { .vel-optie:hover .vel-bol { opacity: 1; transform: scale(1.15); } .vel-optie:hover .vel-optie-txt { opacity: 1; transform: translate(0, -50%); } }
-.vel-optie:focus-visible { outline: none; }
-.vel-optie:focus-visible .vel-bol { outline: 1px dashed var(--vel-dim); outline-offset: 3px; }
-.vel-optie:focus-visible .vel-optie-txt { opacity: 1; transform: translate(0, -50%); }
-.vel-regel {
-  position: relative; z-index: 1; margin: 0; padding: 0 16px; max-width: 100%;
-  font-family: "Special Elite", "Courier New", monospace;
-  font-size: clamp(1.15rem, 3vw, 2.2rem); line-height: 1.1; letter-spacing: .05em; white-space: pre;
-  filter: url(#vel-inkt);
-}
-/* de tweede regel: kleiner, gedempt en ruim gespatieerd, zodat de naam het
-   eerst gelezen wordt */
-.vel-sub { margin-top: .9em; font-size: clamp(.78rem, 1.35vw, 1rem); letter-spacing: .32em; color: var(--vel-dim); }
-/* een regel zonder cursor houdt er de plaats van vrij (vel.js), anders
-   verschoof de gecentreerde regel wanneer de cursor wegging of erbij kwam */
-.vel-regel.vrij::after { content: ""; display: inline-block; width: .55em; }
-.vel-letter { display: inline-block; opacity: 0; }
-.vel-letter.aan { animation: vel-aanslag 90ms ease-out forwards; }
-@keyframes vel-aanslag {
-  0% { opacity: 0; transform: var(--t) translateY(-.06em) scale(1.08); }
-  45% { opacity: calc(var(--o) * 1.15); }
-  100% { opacity: var(--o); transform: var(--t); }
-}
-.vel-wagen {
-  display: inline-block; width: .5em; height: .07em; margin-left: .05em;
-  background: currentColor; opacity: .6; vertical-align: -.12em;
-  animation: vel-knip 1s steps(1) infinite;
-}
-@keyframes vel-knip { 50% { opacity: 0; } }
-/* het schokje bij elke aanslag wisselt tussen twee gelijke animaties, zodat
-   het opnieuw kan starten zonder de layout te forceren (geen offsetWidth).
-   Enkel op de getypte regel: op het hele vel trilden de bolletjes voor licht
-   en donker en het pijltje onderaan bij elke letter mee. */
-.vel-regel.schok-a { animation: vel-schok-a 90ms ease-out; }
-.vel-regel.schok-b { animation: vel-schok-b 90ms ease-out; }
-@keyframes vel-schok-a { 30% { translate: 0 1.2px; } }
-@keyframes vel-schok-b { 30% { translate: 0 1.2px; } }
-.vel-hint {
-  position: absolute; z-index: 1; left: 50%; bottom: max(28px, env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  display: flex; align-items: center; justify-content: center;
-  background: none; border: 0; padding: 14px 22px; cursor: pointer;
-  color: var(--vel-dim); opacity: 0; transition: opacity .8s, color .2s;
-}
-/* Enkel een dun pijltje naar boven dat traag op en neer deint: het suggereert
-   het vegen zonder het te benoemen (Victors keuze, nov 2026; eerder stonden
-   hier een maatlat van streepjes en de tekst "veeg omhoog"). De tekst blijft
-   voor schermlezers, onzichtbaar. */
-.vel-pijl { display: block; animation: vel-dein 2.8s ease-in-out infinite; }
-@keyframes vel-dein { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(-6px); opacity: .95; } }
-.vel-hint:not(.toon) .vel-pijl { animation-play-state: paused; }
-.vel-hint-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .vel-pijl { animation: none; opacity: .8; } }
-:root[data-motion="reduce"] .vel-pijl { animation: none; opacity: .8; }
-.vel-hint.toon { opacity: 1; }
-.vel-hint:hover { color: var(--vel-ink); }
-.vel-hint:focus-visible { outline: 1px dashed var(--vel-dim); outline-offset: 2px; }
 
 /* ---------- Navigatie ---------- */
 .nav {
@@ -480,7 +341,7 @@ ul { padding: 0; list-style: none; }
   align-items: end; padding-top: 24px;
 }
 .hero-name {
-  /* zonder kerning: na de intro worden de letters losse vakjes voor het
+  /* zonder kerning: main.js maakt van de letters losse vakjes voor de intro en het
      hovereffect, en dan valt kerning sowieso weg. Zo staat de naam van in het
      begin op zijn uiteindelijke breedte en verspringt er niets. */
   font-kerning: none; font-feature-settings: "kern" 0;
@@ -1583,103 +1444,72 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 }
 
 /* ================================================================
-   Intro "Venster" (eenmalig per sessie)
+   Intro "Drukproef" (eenmalig per sessie, sinds dec 2026)
    ----------------------------------------------------------------
-   Bij het openen staat de naam groot over het scherm, en door de letters
-   heen zie je de zonsverduistering uit de hero. Terwijl het vel nog weggaat,
-   krimpt de naam al naar zijn plaats; onderweg vult hij zich met de gewone
-   inktkleur en komt de rest van de hero erbij, zodat alles in één beweging
-   overloopt (eerst gebeurde het na elkaar, wat stroef aanvoelde). Het is de
-   echte h1 die beweegt, geen kopie: er kan dus nooit
-   een tweede naam naast de echte staan.
-
-   De foto zit in de achtergrond van de letters (background-clip: text). Het
-   overvloeien naar de inktkleur kan niet door een afbeelding te animeren;
-   daarom ligt er een effen laag in de inktkleur over de foto, waarvan de
-   dekking (--vk, een geregistreerde eigenschap) van 0 naar 1 loopt. Dat werkt
-   in beide versies, want de inktkleur is die van de huidige versie.
-
-   Startpoort: zolang .go ontbreekt staat alles stil op het beginbeeld. main.js
-   zet .go pas als het lettertype en de foto binnen zijn: zonder foto zouden
-   de letters doorzichtig zijn. Er zit een dop op het wachten.
+   Victors keuze B uit vier voorstellen. Het vel papier en de intro
+   "Venster" waren te traag: eerst typen, dan wachten op een veeg, dan nog
+   1,45 s animatie. Nu wordt de naam meteen op zijn eigen plaats getypt, in
+   Special Elite, de letter van de typemachine, met een wagentje eronder.
+   Daarna zet elke letter zich van links naar rechts om naar de letter van de
+   site, en komt de rest van de pagina scherp. Zo'n 2,6 s vanaf de eerste
+   letter, en elke klik, tik, toets of scroll slaat de rest over.
+   De animaties zelf lopen in main.js ("Intro Drukproef", Web Animations API);
+   hier enkel de beginstand en de twee lettertypes. Zolang .intro-wacht op
+   <html> staat, is enkel de (nog lege) naam er. Het inlinescript in de kop
+   zet beide klassen voor de eerste paint, en haalt ze na 5 s zelf weg als
+   main.js dan nog niet geladen is.
    ================================================================ */
-@property --vk { syntax: "<number>"; inherits: true; initial-value: 1; }
-:root.intro { --vs: 2; --vtx: 0px; --vty: -50%; }
-/* de vergrote naam mag de pagina niet breder maken dan het scherm */
 :root.intro body { overflow-x: hidden; overflow-x: clip; }
-:root.intro .hero-name {
-  position: relative; z-index: 2;
-  transform-origin: 0 0;
-  animation: v-name 1.15s cubic-bezier(.4, 0, .1, 1) both;
-  will-change: transform;
-}
-:root.intro .hero-name .grad-text {
-  background-image:
-    /* een zwakke basistint van 14%, zodat de letters ook over de zwarte delen
-       van de foto leesbaar blijven */
-    linear-gradient(color-mix(in srgb, var(--g-ink) calc((.14 + var(--vk) * .86) * 100%), transparent),
-                    color-mix(in srgb, var(--g-ink) calc((.14 + var(--vk) * .86) * 100%), transparent)),
-    url(assets/photos/zonsverduistering.jpg);
-  background-size: auto, cover;
-  background-position: 0 0, 50% 45%;
-  animation: v-ink 1.15s linear both;
-}
-/* De rest van de hero komt erbij terwijl de naam nog onderweg is, in een
-   lichte trap van boven naar onder: de foto, de tekst ernaast, de essentie.
-   Alles eindigt samen met de pil (1,45 s), daarna ruimt main.js op. */
-:root.intro #home .frame,
-:root.intro #home .hero-side,
-:root.intro #home .hero-onder,
-:root.intro #home .essentie { animation: v-rest .8s cubic-bezier(.2, .7, .2, 1) .25s both; will-change: opacity, transform; }
-:root.intro #home .hero-side { animation-delay: .45s; }
-:root.intro #home .hero-onder { animation-delay: .5s; }
-:root.intro #home .essentie { animation-duration: .85s; animation-delay: .6s; }
-:root.intro:not(.go) .hero-name,
-:root.intro:not(.go) .hero-name .grad-text,
-:root.intro:not(.go) #home .frame,
-:root.intro:not(.go) #home .hero-side,
-:root.intro:not(.go) #home .hero-onder,
-:root.intro:not(.go) #home .essentie { animation-play-state: paused; }
-@keyframes v-name {
-  /* main.js meet de schermmaat en zet --vtx, --vty en --vs zo dat de naam bij
-     de start zo groot mogelijk en volledig in beeld staat, onder de menubalk */
-  /* geen stilstand meer aan het begin: de intro start al terwijl het vel nog
-     weggaat (vel.js, __velBijna), dus de naam beweegt meteen verder */
-  from { transform: translate(var(--vtx), var(--vty)) scale(var(--vs)); }
-  to { transform: none; }
-}
-/* de foto in de letters vloeit over naar de inktkleur terwijl de naam landt,
-   niet erna */
-@keyframes v-ink {
-  0%, 38% { --vk: 0; }
-  92%, 100% { --vk: 1; }
-}
-@keyframes v-rest { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+:root.intro-wacht .nav,
+:root.intro-wacht #home .hb-beeld img,
+:root.intro-wacht #home .hb figcaption,
+:root.intro-wacht #home .hero-onder,
+:root.intro-wacht #home .hero-side,
+:root.intro-wacht #home .essentie,
+:root.intro-wacht .hero-pil,
+:root.intro-wacht .sec:not(#home),
+:root.intro-wacht footer { opacity: 0; }
+/* de pil opent in main.js; haar eigen overgang zou daar tegenin werken */
+:root.intro .hero-pil { transition: none; }
+:root.intro-wacht .hero-name .grad-text { visibility: hidden; }
+:root.intro-wacht .hero-name .tch.dp-aan { visibility: visible; }
 
-/* Gebruikt door de klikgloed: in een kloon blijft alles behalve de naam
-   ruimte innemen, maar onzichtbaar - haal je het weg, dan verschuift de
-   regelval. */
-
-/* wie minder beweging wil, krijgt geen intro; main.js haalt dan ook de
-   klasse weg, maar deze regels vangen het op als het script niet loopt */
-@media (prefers-reduced-motion: reduce) {
-  :root.intro .hero-name, :root.intro .hero-name .grad-text,
-  :root.intro #home .frame, :root.intro #home .hero-side, :root.intro #home .hero-onder, :root.intro #home .essentie { animation: none; }
-  :root.intro .hero-name .grad-text { background-image: var(--grad-ink); }
+/* het wagentje van de typemachine, zoals op het vel vroeger: een streepje
+   onder de regel, achter de laatst getypte letter */
+.dp-wagen {
+  position: absolute; z-index: 2; left: 0; top: 0; width: .42em; height: .055em;
+  background: var(--g-acc2, var(--g-acc)); border-radius: 1px; pointer-events: none;
+  transition: transform 70ms cubic-bezier(.2, .7, .2, 1);
 }
-:root[data-motion="reduce"].intro .hero-name,
-:root[data-motion="reduce"].intro .hero-name .grad-text,
-:root[data-motion="reduce"].intro #home .frame,
-:root[data-motion="reduce"].intro #home .hero-side,
-:root[data-motion="reduce"].intro #home .hero-onder,
-:root[data-motion="reduce"].intro #home .essentie { animation: none; }
-:root[data-motion="reduce"].intro .hero-name .grad-text { background-image: var(--grad-ink); }
+.dp-wagen.knip { animation: dp-knip .9s steps(1) infinite; }
+@keyframes dp-knip { 50% { opacity: 0; } }
+
+/* eerst in Special Elite, als laag over de echte letter (zoals de aanslag bij
+   hover hieronder), daarna zet elke letter zich om: de laag vervaagt en de
+   echte letter komt scherp. De inktfilter (#vel-inkt in index.html) laat de
+   randen rafelen. */
+.hero-name .tch.dp-tm { color: transparent; -webkit-text-fill-color: transparent; }
+.hero-name .tch.dp-tm::after {
+  content: attr(data-c); position: absolute; left: -.3em; right: -.3em; top: 50%; transform: translateY(-44%);
+  text-align: center; font: 400 .74em/1 "Special Elite", "Courier New", monospace;
+  color: color-mix(in oklab, var(--g-ink) 92%, var(--g-bg)); -webkit-text-fill-color: currentColor;
+  text-shadow: .012em .008em .02em color-mix(in oklab, var(--g-ink) 50%, transparent);
+  filter: url(#vel-inkt); pointer-events: none;
+}
+.hero-name .tch.dp-zet { animation: dp-inkt .5s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-name .tch.dp-zet::after { animation: dp-uit .32s ease-out both; }
+@keyframes dp-inkt {
+  from { color: transparent; -webkit-text-fill-color: transparent; filter: blur(4px); }
+  35% { color: transparent; -webkit-text-fill-color: transparent; }
+  to { color: var(--g-ink); -webkit-text-fill-color: var(--g-ink); filter: none; }
+}
+@keyframes dp-uit { to { opacity: 0; filter: blur(3px); } }
 
 /* ---------- De naam: aanslag van de typemachine ----------
-   main.js splitst de naam na de intro in letters. Komt de muis over een letter
+   main.js splitst de naam meteen in letters. Komt de muis over een letter
    (of klik je erop), dan krijgt ze 0,65 s de klasse .tik: de letter zelf wordt
    doorzichtig en een laag erover toont dezelfde letter in Special Elite, het
-   lettertype van het vel, met wat uitgelopen inkt (Victors keuze E, dec 2026;
+   lettertype van de intro, met wat uitgelopen inkt (Victors keuze E, dec 2026;
    vervangt de Tech Text). Als laag, zodat de letter haar maat houdt. */
 .hero-name { position: relative; }
 .tch-w { white-space: nowrap; }
@@ -1959,7 +1789,7 @@ a, button, summary, label { touch-action: manipulation; }
    telefoonnummer blijven wel te selecteren. Wie een nieuwe knop of bedieningselement
    toevoegt, zet het in deze lijst (ONTWERP.md, "Niet te selecteren"). */
 button, .btn, summary, label, [role="button"], [role="tab"],
-.nav, .settings-pop, .vel, .stack-hoek, .stack-ui, .doc-chip, .fold-peek, .fold-chev,
+.nav, .settings-pop, .stack-hoek, .stack-ui, .doc-chip, .fold-peek, .fold-chev,
 .gallery, .gal-ui, .lightbox, .docbox-kop, .docbox-voet, .mailkeuze button, .mailkeuze a,
 .taal-groet, .taal-lat, .lint {
   -webkit-user-select: none; user-select: none;
@@ -2039,15 +1869,6 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
   #home > .wrap { padding-top: 0; }
 }
 
-/* De pil met het portret hoort bij de intro: ze staat vooraf al op haar plaats
-   (main.js meet dat voor de intro start), en ontvouwt zich naast "Victor" net
-   wanneer de naam bijna geland is, terwijl de foto erin licht uitzoomt. */
-:root.intro .hero-pil.pil-intro { opacity: 1; transform: none; transition: none; clip-path: inset(0 100% 0 0 round var(--pr, 14px)); }
-:root.intro.go .hero-pil.pil-intro { animation: pil-open .7s cubic-bezier(.2, .7, .2, 1) .75s both; }
-:root.intro.go .hero-pil.pil-intro img { animation: pil-zoom .7s cubic-bezier(.2, .7, .2, 1) .75s both; }
-@keyframes pil-open { from { clip-path: inset(0 100% 0 0 round var(--pr, 14px)); } to { clip-path: inset(0 0 0 0 round var(--pr, 14px)); } }
-@keyframes pil-zoom { from { transform: scale(1.18); } to { transform: none; } }
-
 /* Op gsm staan twee knoppen naast elkaar in plaats van onder elkaar (Victors
    vraag, nov 2026: gestapeld oogde onaf). Ze delen de breedte naar hun tekst;
    is die te lang, dan loopt het label over twee regels, gecentreerd, en blijven
@@ -2077,9 +1898,8 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
    zo de opening en het einde van de site in hun foto, de secties ertussen niet
    (dat herhaalde zich te veel en maakte de lichte versie donker).
    De figure staat op display: contents: het bijschrift, het beeld (.hb-beeld)
-   en de tekst (.hero) liggen zo in één raster. De naam kan niet in de figure
-   zelf, want de intro laat de foto infaden terwijl de naam al groot in beeld
-   staat. Zoals bij Contact blijft de foto in licht donker: in het beeld en de
+   en de tekst (.hero) liggen zo in één raster. De naam staat niet in de figure
+   zelf, want de intro laat de foto pas infaden als de naam getypt is. Zoals bij Contact blijft de foto in licht donker: in het beeld en de
    tekst gelden altijd de donkere kleuren van het palet eclipse. */
 .hb { display: grid; grid-template-columns: minmax(0, 1fr); }
 .hb > .frame-hero { display: contents; }
@@ -2146,7 +1966,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
      naar boven te lezen (Victors keuze B uit drie, nov 2026): boven de foto stond het
      als een losse strook tussen de menubalk en het beeld, nu sluit de foto meteen
      aan. Altijd licht, want de foto blijft ook in licht donker. De losse eigenschap
-     rotate, niet transform: de intro (v-rest) animeert transform. */
+     rotate, niet transform: zo botst het nooit met een animatie op transform. */
   .hb figcaption {
     grid-row: 2; grid-column: 1; align-self: start; justify-self: end;
     position: relative; z-index: 2; pointer-events: none;
@@ -2159,15 +1979,6 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 @media (max-width: 700px) and (pointer: coarse) {
   .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter)) * .248); }
 }
-/* de intro liet de figure infaden; die heeft nu geen eigen vak meer, dus faden
-   het bijschrift en het beeld zelf in, met dezelfde timing */
-:root.intro #home .hb figcaption,
-:root.intro #home .hb-beeld { animation: v-rest .8s cubic-bezier(.2, .7, .2, 1) .25s both; will-change: opacity, transform; }
-:root.intro:not(.go) #home .hb figcaption,
-:root.intro:not(.go) #home .hb-beeld { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { :root.intro #home .hb figcaption, :root.intro #home .hb-beeld { animation: none; } }
-:root[data-motion="reduce"].intro #home .hb figcaption,
-:root[data-motion="reduce"].intro #home .hb-beeld { animation: none; }
 @media print { .hb-beeld { display: none; } .hb > .hero { width: auto; padding: 0; color: #000; --g-ink: #000; --g-soft: #222; --g-dim: #555; } }
 
 /* ---------- Wissel licht en donker: "Eclips" ----------

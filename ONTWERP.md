@@ -117,10 +117,23 @@ het ontwerp en over de stappen bij een wijziging.
 - **Compacte kaarten draaien ook bij een klik op de kaart zelf**, per helft
   (links naar links, rechts naar rechts). De rondjes rechtsboven zijn glas.
 - **Intro vloeiender** (nov 2026, Victors vraag: "actie A, dan B, dan C"): de
-  intro start al als het vel half weg is, zonder stilstand vooraf, en de
-  stappen overlappen (naam, kleur, rest van de hero in een trap, pil). Van
-  loslaten tot klaar duurt het nu ongeveer 1,8 s in plaats van bijna 3 s. De
-  site schuift niet meer op wanneer de scrollbalk na het vel verschijnt.
+  intro startte al als het vel half weg was, en de stappen overlapten. Sinds dec
+  2026 vervangen door de Drukproef (zie hieronder).
+- **Intro "Drukproef", zonder vel** (dec 2026, Victors keuze B uit vier
+  voorstellen in een proefbank): veel bezoekers vonden de opening te traag. Het
+  vel papier typte zo'n 3,8 s, wachtte op een veeg of klik, en daarna volgde nog
+  1,45 s intro. Nu wordt de naam meteen op zijn eigen plaats in de hero getypt,
+  in Special Elite met een wagentje eronder; daarna zet elke letter zich van
+  links naar rechts om naar de letter van de site, en komt de rest van de pagina
+  scherp (foto, pil, tekst, menubalk, secties). Zo'n 2,6 s vanaf de eerste
+  letter, en elke klik, tik, toets of scroll slaat de rest over. Geen intro bij
+  minder beweging, in de compacte weergave, bij een herbezoek in dezelfde sessie
+  of bij een link naar een sectie. Daarmee vielen ook de keuze licht/donker op
+  het vel en het pijltje weg; licht/donker staat in de menubalk. Niet gekozen:
+  A "Aanslag" (typen op de plaats, de pagina komt in een lichte trap omhoog),
+  C "Landen" (groot getypt in het midden, de naam krimpt naar zijn plaats) en
+  D "Ontwikkelen" (alles verschijnt tegelijk uit het donker, als een foto in het
+  bad). Het vel papier niet opnieuw voorstellen, tenzij Victor erom vraagt.
 - **Mailkeuze** (nov 2026, Victors vraag): mailto opende op zijn pc Edge. Elke
   mailto-link opent nu een klein menu (Gmail, Outlook, eigen mailprogramma,
   adres kopiëren) in de kleuren van zijn hoofdstuk.
@@ -206,7 +219,7 @@ het ontwerp en over de stappen bij een wijziging.
 - **Geen keuze tussen volledig en compact op het vel** (dec 2026): uit vier
   voorstellen koos Victor eerst twee knopjes in blinddruk onder "portfolio/cv"
   (het gekozene ingedrukt, het andere erop), en liet ze na het inbouwen weer
-  weghalen. Het vel blijft enkel de naam, de keuze licht/donker en het pijltje.
+  weghalen. Het vel zelf is sinds dec 2026 weg (Drukproef, hierboven).
   Niet gekozen waren getypte aankruisvakjes, een ezelsoor en een afscheurstrook.
   De compacte versie blijft bereikbaar via "Weinig tijd?" in de hero en de
   instellingen. Niet opnieuw voorstellen, tenzij Victor er zelf om vraagt.
@@ -292,7 +305,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
-| Hint op het vel (typemachine) | Een dun pijltje naar boven dat traag op en neer deint, zonder tekst (de tekst blijft voor schermlezers) | Suggereert het vegen zonder het te benoemen; eerder stonden er een maatlat van streepjes en "veeg omhoog" |
+| Intro bij het eerste bezoek | "Drukproef": de naam wordt getypt in de typemachineletter en zet zich om naar de letter van de site, dan komt de pagina scherp (zo'n 2,6 s); elke klik, tik, toets of scroll slaat over | Snel genoeg om niemand op te houden, en de typemachine blijft het eerste beeld |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf loopt |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
 | Lijntje onder het menu (pc) | Glijdt in 0,32 s naar het hoofdstuk in beeld | Toont rustig waar je bent |
@@ -303,7 +316,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Instellingen en uitklapmenu (gsm) | Vagen in 0,2 s open en dicht en zakken 4 tot 6 px mee | Verschenen eerst plots |
 | Lichtbak (diploma's) | Vaagt in 0,22 s in en uit, zonder te groeien uit het kleine beeld | Rustig; een groeiend beeld zou te veel aandacht trekken |
 | Foto's die nog laden | Vagen in 0,45 s in beeld zodra ze binnen zijn; wat al geladen is, staat er meteen | Geen beeld dat plots in een leeg vak springt |
-| Naam na de intro | Geen lichtglans meer; de letters landen en blijven staan | De korte witte gloed op het einde was overbodig |
+| Naam na de intro | Geen lichtglans meer; na het omzetten staan de letters stil | De korte witte gloed op het einde was overbodig |
 | Naam bij hover | "Aanslag van de typemachine": de letter onder de muis (of een aangeklikte letter) staat 0,65 s in Special Elite met wat uitgelopen inkt; over de naam bewegen lijkt hem opnieuw te typen | Een knipoog naar het vel bij de start. Victors keuze E uit vijf voorstellen in een proefbank (dec 2026), eerst enkel bij een klik, op zijn vraag ook bij hover. Niet gekozen: inkt die opstijgt, een venster op de verduistering, een golf onder de cursor, een vertrekbord. Vervangt de Tech Text (kader met label, letters die opsprongen), die gedateerd oogde |
 | Knoppen naar de referenties | Gewone `.doc-btn` met een sterretje in lijn voor het woord "Referentie(s)": wit op donker, het accent op licht, verticaal op het midden van de kleine letters (2 px lager dan het tekstvak) | Subtiel, maar te herkennen als iets bijzonders |
 | Venster met referenties | Lijst met initialen, naam, functie en contact; bij wie een citaat heeft een gevulde knop "Toon citaat" die omklapt naar "Verberg citaat" | Alles te raadplegen zonder extra lengte op de pagina |
@@ -313,7 +326,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   `cubic-bezier(.2, 0, 0, 1)`. De gradering van de foto's is bewust traag (0,9 tot 1,2 s).
 - Elke animatie heeft een variant voor minder beweging.
 - Elk gebaar heeft een alternatief met een klik of toets (galerij: pijltjes;
-  vel: een klik of tik op het vel, Enter en pijltjes; kaart: "Draai om").
+  intro: elke klik, tik, toets of scroll slaat ze over; kaart: "Draai om").
 
 ## 5. Vormen en maten
 
@@ -327,7 +340,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 
 - **Licht is de standaard** (Victors vraag, dec 2026; eerst donker). Wie nooit
   zelf koos, krijgt de lichte versie, ook zonder javascript (`data-mode="light"`
-  staat al op `<html>`, met de lichte `theme-color`). Wie op het vel of met de knop
+  staat al op `<html>`, met de lichte `theme-color`). Wie met de knop
   donker kiest, houdt dat (`cv-modus` = `dark`); een eerder bewaarde keuze blijft
   gelden.
 
@@ -348,7 +361,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   Nameten met `tools/witruimte.js` (zie CLAUDE.md). Een nieuw blok volgt dit ritme;
   kleiner dan dit niet, want Victor houdt niet van elementen die te dicht staan.
 - **Niet te selecteren** (Victors vraag, nov 2026, vaste regel): knoppen en andere
-  bediening (menubalk, instellingen, het vel, de galerijen, de lichtbak, het lint,
+  bediening (menubalk, instellingen, de galerijen, de lichtbak, het lint,
   versiering zoals de begroetingen bij de talen) zijn niet als tekst te selecteren,
   ook niet met een lange tik op gsm. Lopende tekst, titels, het mailadres en het
   telefoonnummer blijven te selecteren. De lijst staat in `style.css` onder
@@ -609,6 +622,8 @@ later niet opnieuw voorgesteld.
   - *Portfolio blijft ingeklapt* (D4): het voorstel om de galerij standaard open
     te zetten is afgewezen.
   - *Het vel papier blijft* (D6), ook al moet een eerste bezoeker eerst vegen.
+    Herzien in dec 2026: op Victors vraag (de opening was te traag) is het vel
+    vervangen door de intro "Drukproef", zonder vegen.
   - *Het MAS blijft op zijn zij* (D8): het is de bedoeling, een knipoog naar
     misleiding; het bijschrift zegt het al.
   - *Interne bestanden van de site gehaald* (B7, keuze b, en E1): de werkafspraken

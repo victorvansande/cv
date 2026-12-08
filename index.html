@@ -38,27 +38,27 @@
   <!-- Oude adressen van secties (#werk heet sinds nov 2026 #portfolio, #over heet
        #over-mij): een gedeelde link met het oude adres komt zo nog op de juiste plek -->
   <script>(function(){var m={"#werk":"#portfolio","#over":"#over-mij"};if(m[location.hash])history.replaceState(null,"",m[location.hash]);addEventListener("hashchange",function(){if(m[location.hash])location.replace(m[location.hash]);});})();</script>
-  <!-- Intro "Venster": eenmalig per sessie, moet vóór de eerste paint vaststaan om flikkeren te vermijden -->
+  <!-- Intro "Drukproef": eenmalig per sessie, moet vóór de eerste paint vaststaan
+       om flikkeren te vermijden. Geen intro bij minder beweging of in de compacte
+       weergave. Laadt main.js niet binnen 5 s, dan staat de pagina er gewoon. -->
   <script>
     (function () {
       try {
-        if (!sessionStorage.getItem("vvs-intro-seen")) {
-          var d = document.documentElement;
-          d.classList.add("intro");
-          sessionStorage.setItem("vvs-intro-seen", "1");
-          // het vel papier ligt er al vanaf de eerste paint, anders zie je
-          // eerst kort de site; vel.js neemt het daarna over
-          var rustig = matchMedia("(prefers-reduced-motion: reduce)").matches;
-          try { rustig = rustig || localStorage.getItem("cv-motion") === "reduce" || sessionStorage.getItem("cv-weergave") === "compact"; } catch (e) {}
-          if (!rustig) d.classList.add("vel-open");
-        }
+        if (sessionStorage.getItem("vvs-intro-seen")) return;
+        sessionStorage.setItem("vvs-intro-seen", "1");
+        var rustig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        try { rustig = rustig || localStorage.getItem("cv-motion") === "reduce" || sessionStorage.getItem("cv-weergave") === "compact"; } catch (e) {}
+        // een link naar een sectie (#contact) gaat meteen naar die plek
+        if (rustig || (location.hash && location.hash !== "#home")) return;
+        var d = document.documentElement;
+        d.classList.add("intro", "intro-wacht");
+        setTimeout(function () { if (!window.__drukproef) d.classList.remove("intro", "intro-wacht"); }, 5000);
       } catch (e) { /* private mode: intro wordt gewoon overgeslagen */ }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=409" />
-  <script src="i18n.js?v=123" defer></script>
-  <script src="vel.js?v=13" defer></script>
-  <script src="main.js?v=150" defer></script>
+  <link rel="stylesheet" href="style.css?v=410" />
+  <script src="i18n.js?v=124" defer></script>
+  <script src="main.js?v=151" defer></script>
   <script src="galerij.js?v=6" defer></script>
   <script src="stapel.js?v=23" defer></script>
   <script src="lint.js?v=4" defer></script>
@@ -70,10 +70,8 @@
 </head>
 <body>
   <a class="skip-link" href="#home" data-i18n="skip_link">Meteen naar de inhoud</a>
-  <!-- Het vel papier bij het eerste bezoek (vel.js). Zonder script, bij een
-       herbezoek in dezelfde sessie of bij minder beweging verschijnt het niet.
-       De inktfilter laat de randen van de getypte letters rafelen en laat hier
-       en daar wat inkt wegvallen. -->
+  <!-- De inktfilter voor de typemachineletters (de intro en de aanslag bij hover
+       over de naam): de randen rafelen en hier en daar valt wat inkt weg. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="vel-inkt" x="-5%" y="-20%" width="110%" height="140%">
       <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="ruis"/>
@@ -85,17 +83,6 @@
       <feMerge><feMergeNode in="zacht"/><feMergeNode in="zacht"/></feMerge>
     </filter>
   </svg>
-  <div class="vel-waas" aria-hidden="true"></div>
-  <div class="vel" id="vel" role="dialog" aria-modal="true" aria-label="Victor Van Sande, portfolio en cv">
-    <!-- meteen kiezen tussen licht en donker; het vel zelf volgt mee -->
-    <div class="vel-keuze" role="group" aria-label="Thema" data-i18n-aria="vel_thema">
-      <button type="button" class="vel-optie" data-modus="light"><i class="vel-bol" aria-hidden="true"></i><span class="vel-optie-txt" data-i18n="vel_licht">Licht</span></button>
-      <button type="button" class="vel-optie" data-modus="dark"><i class="vel-bol" aria-hidden="true"></i><span class="vel-optie-txt" data-i18n="vel_donker">Donker</span></button>
-    </div>
-    <p class="vel-regel" aria-hidden="true"></p>
-    <p class="vel-regel vel-sub" aria-hidden="true"></p>
-    <button type="button" class="vel-hint"><svg class="vel-pijl" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10.5 11 2l9 8.5"/></svg><span class="vel-hint-txt" data-i18n="vel_hint">Veeg omhoog</span></button>
-  </div>
 
   <!-- NAV -->
   <header class="nav">
@@ -170,7 +157,7 @@
        met de foto en de kleuren van dat onderdeel. Enkel zichtbaar wanneer
        data-view="compact" op <html> staat (instellingen, onthouden onder
        cv-weergave in sessionStorage: enkel voor dit bezoek, zodat wie de link
-       later opnieuw opent altijd op het vel en de volledige site start; de
+       later opnieuw opent altijd op de intro en de volledige site start; de
        oude keuze in localStorage wordt in de kop gewist). De gewone secties
        zijn dan verborgen. "Lees verder" zet de
        gewone weergave terug en springt naar het onderdeel. De beweging zit in

@@ -27,92 +27,26 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") zetMenu(false); });
   }
 
-  /* ---- Intro "Venster" ----
-     De animatie zelf staat volledig in style.css; hier enkel de startpoort en
-     het opruimen. Wie minder beweging wil, krijgt geen intro: dan gaat de
-     klasse meteen weg en staat de hero er gewoon.
-     De poort gaat pas open als het lettertype en de foto binnen zijn. De foto
-     vult de letters; zonder foto zouden ze doorzichtig zijn, en een lettertype
-     dat halverwege binnenkomt verandert de breedte van de naam. Er zit een dop
-     op het wachten, zodat een trage verbinding de intro nooit tegenhoudt. */
+  /* ---- Intro: wie geen intro krijgt ----
+     Het inlinescript in de kop zet de klassen intro en intro-wacht bij het
+     eerste bezoek in een sessie. Wie minder beweging wil of de compacte
+     weergave heeft, krijgt geen intro; dit vangt het op als de voorkeur pas
+     na de kop gezet werd. De intro zelf staat verderop ("Intro Drukproef"),
+     na het opsplitsen van de naam in letters. */
   const wortel = document.documentElement;
-  // in de compacte weergave staat de hero er niet, dus ook geen intro
+  window.__drukproef = true;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce" || wortel.dataset.view === "compact") {
-    wortel.classList.remove("intro", "go");
+    wortel.classList.remove("intro", "intro-wacht");
   }
-  if (wortel.classList.contains("intro")) {
-    const foto = new Image();
-    foto.src = "assets/photos/zonsverduistering.jpg";
-    const klaar = Promise.race([
-      Promise.all([
-        document.fonts ? document.fonts.ready : Promise.resolve(),
-        foto.decode ? foto.decode().catch(() => {}) : Promise.resolve(),
-      ]),
-      new Promise((r) => setTimeout(r, 1400)),
-    ]);
-    const naam = document.querySelector(".hero-name");
-    /* Beginstand per scherm: de naam zo groot mogelijk (hoogstens 2,4 keer),
-       met marge links en rechts, en verticaal gecentreerd in de ruimte onder
-       de menubalk. Gemeten zonder de animatie, anders meet je de vergroting. */
-    const plaats = () => {
-      if (!naam || wortel.classList.contains("go")) return;
-      const anim = naam.style.animation;
-      naam.style.animation = "none";
-      const r = naam.querySelector(".grad-text").getBoundingClientRect();
-      const n = naam.getBoundingClientRect();
-      naam.style.animation = anim;
-      const balk = (document.querySelector(".nav") || { offsetHeight: 0 }).offsetHeight;
-      const marge = Math.max(16, innerWidth * 0.04);
-      const sc = Math.max(1, Math.min(2.4, (innerWidth - 2 * marge) / r.width, (innerHeight - balk - 2 * marge) / r.height));
-      const doelL = (innerWidth - r.width * sc) / 2;
-      const doelT = balk + (innerHeight - balk - r.height * sc) / 2;
-      wortel.style.setProperty("--vs", sc.toFixed(3));
-      wortel.style.setProperty("--vtx", (doelL - n.left - (r.left - n.left) * sc).toFixed(1) + "px");
-      wortel.style.setProperty("--vty", (doelT - n.top - (r.top - n.top) * sc).toFixed(1) + "px");
-    };
-    plaats();
-    // eerst meten gebeurt soms nog met het vervanglettertype: opnieuw zodra
-    // de webfonts er zijn, anders springt de naam na het vel naar een andere maat
-    if (document.fonts) document.fonts.ready.then(plaats);
-    addEventListener("resize", plaats);
-    const done = () => wortel.classList.remove("intro", "go");
-    /* Opruimen pas als alles gespeeld heeft: de naam is eerst klaar, de
-       essentie en de pil eindigen samen het laatst. Wie de klasse te vroeg
-       weghaalt, breekt die animaties af en ze springen naar hun eindstand. */
-    const nogBezig = new Set(["v-name", "v-rest-essentie"]);
-    document.addEventListener("animationend", (e) => {
-      if (!wortel.classList.contains("go")) return;
-      const k = e.animationName === "v-rest" ? (e.target.classList.contains("essentie") ? "v-rest-essentie" : "") : e.animationName;
-      if (nogBezig.delete(k) && !nogBezig.size) done();
+  // iets pas doen als de pagina zichtbaar is (de intro de rest getoond heeft)
+  const naIntro = (fn) => {
+    if (!wortel.classList.contains("intro-wacht")) { fn(); return; }
+    const mo = new MutationObserver(() => {
+      if (wortel.classList.contains("intro-wacht")) return;
+      mo.disconnect(); fn();
     });
-    /* vangnet als animationend uitblijft; het telt pas wanneer de intro
-       loopt en de pagina zichtbaar is, want in een achtergrondtab staat de
-       animatie stil */
-    const arm = () => setTimeout(done, 6000);
-    const wapen = () => {
-      if (document.visibilityState === "visible") arm();
-      else document.addEventListener("visibilitychange", function onVis() {
-        if (document.visibilityState !== "visible") return;
-        document.removeEventListener("visibilitychange", onVis);
-        arm();
-      });
-    };
-    /* De intro start pas als het vel papier weg is (vel.js) en het lettertype
-       en de foto binnen zijn. Zonder vel is window.__velWeg al vervuld. */
-    /* Ze start al als het vel voor de helft weg is (window.__velBijna), zodat
-       vel en naam in elkaar overlopen. Op dat moment staat de hero nog licht
-       vergroot onder het vel (vel-los); voor het meten van de naam en de pil
-       gaat die vergroting even uit, anders kloppen de maten niet. */
-    Promise.all([klaar, window.__velBijna || window.__velWeg || Promise.resolve()]).then(() => {
-      const wrap = document.querySelector("#home > .wrap");
-      if (wrap) wrap.style.transform = "none";
-      plaats();
-      if (window.__pilVoorIntro) window.__pilVoorIntro();
-      if (document.querySelector(".hero-pil.pil-intro")) nogBezig.add("pil-open");
-      if (wrap) wrap.style.transform = "";
-      requestAnimationFrame(() => { wortel.classList.add("go"); wapen(); });
-    });
-  }
+    mo.observe(wortel, { attributes: true, attributeFilter: ["class"] });
+  };
 
   /* ---- Sectietitels die in hun kolom passen ----
      De titel vult de linkerkolom, maar een langer woord (zoals "Experience" in
@@ -173,8 +107,8 @@
   /* ---- Hero: de tekst ernaast bovenaan uitgelijnd op de naam ----
      Zoals bij de sectietitels: de bovenkant van de hoofdletters van de eerste
      regel ("Communicatiewetenschapper.") op die van "VICTOR". Gemeten met
-     offsetTop, dat transformaties negeert: tijdens de intro staat de naam
-     vergroot en schuift de tekst nog, en zo verspringt er achteraf niets.
+     offsetTop, dat transformaties negeert, zodat een animatie de meting
+     nooit verstoort.
      Enkel als de tekst naast de naam staat (niet op gsm of in halve vensters). */
   const absY = (el) => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
   const basislijn = (el) => {
@@ -229,7 +163,8 @@
      De maten komen uit de tekst zelf: een Range geeft per regel de rechterrand,
      en het canvas meet hoe hoog een hoofdletter is binnen de regel. Past de pil
      niet (de naam breekt anders, of er is te weinig plaats), dan blijft ze weg.
-     Tijdens de intro staat de naam elders; de pil komt pas daarna. */
+     Tijdens de intro staat de naam al op zijn plaats; de pil opent pas als hij
+     getypt is (zie "Intro Drukproef"). */
   (() => {
     const h1 = document.querySelector(".hero-name");
     const hero = document.querySelector(".hero");
@@ -239,10 +174,8 @@
     pil.setAttribute("aria-hidden", "true");
     pil.innerHTML = '<img src="assets/victor-profiel.jpg" alt="" width="400" height="400" decoding="async" />';
     /* De pil staat in de naam zelf, niet ernaast in de hero: zo beweegt ze
-       tijdens de intro mee met de naam (die krimpt via een transform). Eerst
-       stond ze al op haar eindplaats terwijl de naam nog groter was, en schoof
-       "Victor" bij het openen van de pil nog een eind onder haar door (op de pc
-       zo'n 130 px). Het opsplitsen van de letters raakt enkel .grad-text aan. */
+       altijd mee met de naam. Het opsplitsen van de letters raakt enkel
+       .grad-text aan. */
     h1.appendChild(pil);
     const img = pil.firstChild;
     /* Op een iPhone (in de browser van Messenger) bleef de foto eens weg: dan
@@ -257,13 +190,8 @@
     const KOPX = 0.41, KOP = 0.33;          // plaats van het hoofd in de foto (0 tot 1)
     const ZOOM = 1;                         // zo ver mogelijk uitgezoomd: de foto vult net de breedte van de pil
     const meet = document.createElement("canvas").getContext("2d");
-    const zet = (voorIntro) => {
+    const zet = () => {
       if (wortel.dataset.view === "compact") { pil.classList.remove("toon"); return; }
-      // tijdens de intro staat de naam elders: niets doen, behalve vlak voor de
-      // start, wanneer de naam nog stilstaat en gemeten kan worden zonder animatie
-      if (wortel.classList.contains("intro") && voorIntro !== true) return;
-      const anim = voorIntro === true ? h1.style.animation : null;
-      if (voorIntro === true) h1.style.animation = "none";
       const cs = getComputedStyle(h1);
       meet.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
       const m = meet.measureText("VICTOR");
@@ -283,12 +211,12 @@
         else regels.push({ top: q.top, left: q.left, right: q.right });
       });
       regels.sort((a, b) => a.top - b.top);
-      if (regels.length < 2 || !kap || !asc) { if (voorIntro === true) h1.style.animation = anim; pil.classList.remove("toon"); return; }
+      if (regels.length < 2 || !kap || !asc) { pil.classList.remove("toon"); return; }
       const fs = parseFloat(cs.fontSize);
       const hr = h1.getBoundingClientRect();
       const links = regels[0].right + fs * 0.14, rechts = Math.max(regels[1].right, regels[0].right);
       const breed = rechts - links, hoog = kap;
-      if (breed < hoog * 1.3) { if (voorIntro === true) h1.style.animation = anim; pil.classList.remove("toon"); return; }
+      if (breed < hoog * 1.3) { pil.classList.remove("toon"); return; }
       pil.style.left = (links - hr.left).toFixed(1) + "px";
       pil.style.top = (regels[0].top + asc - kap - hr.top).toFixed(1) + "px";
       pil.style.width = breed.toFixed(1) + "px";
@@ -301,24 +229,21 @@
       img.style.width = img.style.height = z.toFixed(1) + "px";
       img.style.left = kl(breed / 2 - KOPX * z, breed - z).toFixed(1) + "px";
       img.style.top = kl(hoog / 2 - KOP * z, hoog - z).toFixed(1) + "px";
-      if (voorIntro === true) { h1.style.animation = anim; pil.classList.add("pil-intro"); }
       pil.classList.add("toon");
     };
-    window.__pilVoorIntro = () => zet(true);
+    window.__pilZet = zet;
     const plan = () => requestAnimationFrame(zet);
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(plan);
     addEventListener("resize", plan);
     addEventListener("cv-layout", plan);
-    // enkel op klasse en weergave reageren: het vel zet elk beeld --vp in de
-    // style van <html>, en een meting per beeld deed het wegvegen haperen
+    // enkel op klasse en weergave reageren, niet op elke wijziging in de style van <html>
     new MutationObserver(plan).observe(wortel, { attributes: true, attributeFilter: ["class", "data-view"] });
   })();
 
-  /* ---- De naam na de intro: aanslag van de typemachine ----
-     Zodra alle animaties gespeeld hebben (de klasse intro is weg), worden de
-     letters opgesplitst. Komt de muis over een letter, of klik je erop, dan
-     verschijnt die letter heel even in Special Elite, het lettertype van het
-     vel bij de start, met wat uitgelopen inkt, en springt ze terug (Victors
+  /* ---- De naam: aanslag van de typemachine ----
+     De letters worden meteen opgesplitst (de intro typt ze één voor één). Komt de muis over een letter, of klik je erop, dan
+     verschijnt die letter heel even in Special Elite, het lettertype van de
+     intro, met wat uitgelopen inkt, en springt ze terug (Victors
      keuze E uit vijf voorstellen in een proefbank, dec 2026). Beweeg je over de
      naam, dan lijkt hij opnieuw getypt te worden. Dit vervangt de Tech Text
      (een gevulde letter met een glijdend kader en label, en letters die
@@ -329,17 +254,9 @@
   const naamH1 = document.querySelector(".hero-name");
   const geenBeweging = () => matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
   if (naamTekst && naamH1) {
-    let klaar = false;
-    /* De letters opsplitsen zodra de intro gedaan is. Er schoof hier eerst
-       nog een witte lichtglans over de naam; die is op Victors vraag weg.
-       Op iPhone en iPad (WebKit) tekent background-clip: text niet door in
+    /* Op iPhone en iPad (WebKit) tekent background-clip: text niet door in
        losse inline-block letters: de naam werd daar onzichtbaar. Na het
        opsplitsen is de naam daarom gewone tekst in de inktkleur (.gesplitst). */
-    const zetKlaar = () => {
-      if (klaar || wortel.classList.contains("intro")) return;
-      klaar = true;
-      splits();
-    };
     const splits = () => {
       // letters opsplitsen; woorden blijven bij elkaar, zodat de regels breken zoals voorheen
       const tekst = naamTekst.textContent;
@@ -364,11 +281,11 @@
         naamTekst.appendChild(woord);
       });
       naamTekst.classList.add("gesplitst");
-      // het lettertype van het vel laden, ook als het vel er niet was (herbezoek)
+      // het lettertype van de typemachine laden, ook zonder intro (herbezoek)
       if (document.fonts && document.fonts.load) document.fonts.load('1em "Special Elite"').catch(() => {});
 
       const tik = (l) => {
-        if (!l || l.classList.contains("tik")) return;
+        if (!l || l.classList.contains("tik") || wortel.classList.contains("intro")) return;
         l.classList.add("tik");
         setTimeout(() => l.classList.remove("tik"), 650);
       };
@@ -382,9 +299,146 @@
       naamH1.addEventListener("pointerleave", () => { vorige = null; });
       naamH1.addEventListener("click", (e) => tik(e.target.closest && e.target.closest(".tch")));
     };
-    zetKlaar();
-    new MutationObserver(zetKlaar).observe(wortel, { attributes: true, attributeFilter: ["class"] });
+    splits();
   }
+
+  /* ---- Intro "Drukproef" (sinds dec 2026) ----
+     Victors keuze B uit vier voorstellen; vervangt het vel papier en de intro
+     "Venster", die veel bezoekers te traag vonden (eerst typen, dan wachten op
+     een veeg, dan nog 1,45 s animatie). De naam wordt nu meteen op zijn eigen
+     plaats getypt, in Special Elite, met een wagentje eronder. Daarna zet elke
+     letter zich van links naar rechts om naar de letter van de site, en komt
+     de rest van de pagina scherp: de foto, het bijschrift, de pil, de tekst, de
+     menubalk en de secties eronder. Zo'n 2,6 s vanaf de eerste letter. Elke
+     klik, tik, toets of scroll slaat de rest meteen over.
+     De css staat in style.css onder "Intro Drukproef". Alles loopt met de Web
+     Animations API en fill: both; opruimen() haalt alles weer weg. */
+  (() => {
+    if (!wortel.classList.contains("intro")) return;
+    const $ = (s) => document.querySelector(s);
+    const h1 = naamH1;
+    const letters = [...document.querySelectorAll(".hero-name .tch")];
+    if (!h1 || !letters.length) { wortel.classList.remove("intro", "intro-wacht"); return; }
+
+    const EASE = "cubic-bezier(.2, .7, .2, 1)";
+    const anims = [], timers = [];
+    let klaar = false;
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const anim = (el, frames, opt) => {
+      if (!el) return null;
+      const a = el.animate(frames, Object.assign({ fill: "both", easing: EASE }, opt));
+      anims.push(a);
+      return a;
+    };
+
+    /* het wagentje: een streepje onder de regel, achter de laatst getypte letter */
+    const wagen = document.createElement("span");
+    wagen.className = "dp-wagen knip";
+    wagen.setAttribute("aria-hidden", "true");
+    h1.appendChild(wagen);
+    // plaats in de opmaak (offset*), los van transformaties
+    const plek = (el) => {
+      let x = 0, y = 0, e = el;
+      while (e && e !== h1) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+      return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+    };
+    const zetWagen = (l, na) => {
+      const p = plek(l);
+      // nooit voorbij de rand van de naam: op gsm viel het streepje anders half buiten beeld
+      const x = Math.min(na ? p.x + p.w + p.h * .04 : p.x, h1.clientWidth - wagen.offsetWidth);
+      wagen.style.transform = `translate(${x.toFixed(1)}px, ${(p.y + p.h * .86).toFixed(1)}px)`;
+    };
+
+    const deel = {
+      nav: $(".nav"), beeld: $("#home .hb-beeld img"), cap: $("#home .hb figcaption"),
+      onder: $("#home .hero-onder"), side: $("#home .hero-side"), ess: $("#home .essentie"),
+      pil: $(".hero-pil"), pilImg: $(".hero-pil img"),
+    };
+    const rest = [...document.querySelectorAll(".sec:not(#home), footer")];
+
+    const SLAAT_OVER = ["pointerdown", "keydown", "wheel", "touchstart"];
+    const opruimen = () => {
+      if (klaar) return;
+      klaar = true;
+      timers.forEach(clearTimeout);
+      letters.forEach((l) => l.classList.remove("dp-aan", "dp-tm", "dp-zet"));
+      wortel.classList.remove("intro-wacht");
+      anims.forEach((a) => { try { a.cancel(); } catch (e) {} });
+      wagen.remove();
+      wortel.classList.remove("intro");
+      SLAAT_OVER.forEach((t) => removeEventListener(t, opruimen, true));
+    };
+    SLAAT_OVER.forEach((t) => addEventListener(t, opruimen, { capture: true, passive: true }));
+
+    /* typen in een menselijk ritme: 35 tot 70 ms per letter, iets langer bij
+       een nieuw woord; de veertien letters duren zo rond 0,85 s */
+    const typ = (start, dan) => {
+      let t = start;
+      zetWagen(letters[0], false);
+      letters.forEach((l, i) => {
+        const nieuwWoord = i > 0 && l.parentElement !== letters[i - 1].parentElement;
+        t += 35 + Math.random() * 35 + (nieuwWoord ? 60 : 0);
+        later(() => {
+          wagen.classList.remove("knip");
+          l.classList.add("dp-aan", "dp-tm");
+          anim(l, [{ opacity: 0, transform: "translateY(-.04em)" }, { opacity: 1, transform: "none" }], { duration: 90, easing: "ease-out" });
+          zetWagen(l, true);
+        }, t);
+      });
+      later(() => wagen.classList.add("knip"), t + 60);
+      later(dan, t + 120);
+    };
+
+    const fade = (el, vertraging, duur = 700) => anim(el, [{ opacity: 0 }, { opacity: 1 }], { duration: duur, delay: vertraging });
+    const scherp = (el, vertraging, duur = 900) =>
+      anim(el, [{ opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0)" }], { duration: duur, delay: vertraging });
+    // de pil opent naast "Victor" terwijl de foto erin licht uitzoomt; enkel als ze past
+    const pilOpen = (vertraging, duur = 700) => {
+      if (!deel.pil || !deel.pil.classList.contains("toon")) return;
+      anim(deel.pil, [{ opacity: 1, clipPath: "inset(0 100% 0 0 round var(--pr, 14px))" }, { opacity: 1, clipPath: "inset(0 0 0 0 round var(--pr, 14px))" }], { duration: duur, delay: vertraging });
+      anim(deel.pilImg, [{ transform: "scale(1.18)" }, { transform: "none" }], { duration: duur, delay: vertraging });
+    };
+    // de foto heeft in rust een eigen gradering (filter): de animatie eindigt daarop, anders springt ze
+    const basis = () => { const f = deel.beeld ? getComputedStyle(deel.beeld).filter : "none"; return f === "none" ? "" : f + " "; };
+
+    /* na het typen zet elke letter zich om, van links naar rechts; de pagina
+       komt al terwijl de laatste letters zich omzetten */
+    const toon = () => {
+      anim(wagen, [{ opacity: 1 }, { opacity: 0 }], { duration: 260 });
+      letters.forEach((l, i) => later(() => l.classList.add("dp-zet"), i * 26));
+      later(() => {
+        later(() => letters.forEach((l) => l.classList.remove("dp-tm", "dp-zet")), 520);
+        const g = basis();
+        wortel.classList.remove("intro-wacht");
+        anim(deel.beeld, [{ opacity: 0, filter: g + "blur(10px)" }, { opacity: 1, filter: g + "blur(0)" }], { duration: 1100 });
+        fade(deel.cap, 250);
+        pilOpen(60);
+        scherp(deel.onder, 120); scherp(deel.side, 200); scherp(deel.ess, 300);
+        fade(deel.nav, 250, 600);
+        rest.forEach((el) => fade(el, 300));
+        later(opruimen, 1250);
+      }, letters.length * 26 + 80);
+    };
+
+    /* start zodra het lettertype en de foto binnen zijn, met een dop van 1,2 s:
+       een lettertype dat halverwege binnenkomt, verandert de breedte van de naam */
+    const ok = Promise.race([
+      Promise.all([
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+        document.fonts && document.fonts.load ? document.fonts.load('1em "Special Elite"').catch(() => {}) : Promise.resolve(),
+        deel.beeld && deel.beeld.decode ? deel.beeld.decode().catch(() => {}) : Promise.resolve(),
+      ]),
+      new Promise((r) => setTimeout(r, 1200)),
+    ]);
+    ok.then(() => {
+      if (klaar) return;
+      // in een achtergrondtab lopen de timers traag: dan meteen alles tonen
+      if (document.visibilityState !== "visible") { opruimen(); return; }
+      scrollTo(0, 0);
+      if (window.__pilZet) window.__pilZet();
+      typ(220, toon);
+    });
+  })();
 
   /* (De lichte vlek die op de knoppen de cursor volgde, is weg: Victors vraag,
      nov 2026. Het korrelige verloop zelf zit volledig in css.) */
@@ -667,8 +721,9 @@
     tellers.forEach((el) => {
       el.classList.add("wacht");
       telVakjes(el, telTekst(el)).forEach((sp) => { if (sp.className === "tel-d") sp.textContent = willekeurig(); });
-      io.observe(el);
     });
+    // tijdens de intro staan de cijfers in de hero nog onzichtbaar: pas daarna tellen
+    naIntro(() => tellers.forEach((el) => io.observe(el)));
   })();
 
   /* ---- Language switch (NL / EN) ---- */

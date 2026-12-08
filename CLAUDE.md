@@ -122,60 +122,35 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Ook kommagetallen (`data-count="4.5"` wordt 4,5 of 4.5) en een achtervoegsel
   (`data-suffix`, met `data-suffix-en` waar het Engels anders schrijft: "33 %" en
   "33%"); enkel bij gehele getallen staat het scheidingsteken gedempt.
-- **Het vel papier** (`vel.js`, sinds nov 2026): bij het eerste bezoek in een
-  sessie ligt een vel papier over de site waarop "Victor Van Sande" getypt
-  wordt in Special Elite met een inktfilter (`#vel-inkt` in `index.html`), en
-  na een regelterugloop daaronder kleiner, gedempt en ruim gespatieerd
-  "portfolio/cv" (`.vel-sub`, Victors vraag; eerst stond er "- CV" achter de
-  naam). Een regel zonder cursor houdt de plaats ervan vrij (`.vrij`), zodat de
-  gecentreerde regels niet verspringen als de cursor naar de volgende regel gaat. Het
-  vel veeg je omhoog weg (ook scrollen, Enter, spatie, pijltjes, en sinds nov 2026
-  ook gewoon een klik of tik: korter dan 500 ms en minder dan 10 px bewogen, want wie
-  niet begreep dat je moet vegen, miste de hele site; Victors vraag), en de site
-  eronder stelt scherp via een `backdrop-filter`-laag (`.vel-waas`, `--vp`).
-  Het inlinescript in de head zet `vel-open` al voor de eerste paint (anders zie
-  je eerst even de site); de waas staat enkel aan terwijl het vel beweegt
-  (`vel-los`), want een backdrop-filter onder een bewegend vel deed het typen
-  haperen; ze heeft een vaste blur die uitfadet (opacity), geen blur die elk
-  beeld verandert. De cursor schuift achter de laatst getypte letter mee. Het schokje bij elke aanslag zit enkel op de getypte regel (`.vel-regel.schok-a/b`), niet op het hele vel: anders trilden de bolletjes en het pijltje mee. Geen geluid: browsers laten dat pas toe na een eerste klik, dus het typen
-  bleef voor de meeste bezoekers stil (bewust weggelaten). Het
-  vel volgt de vinger 1-op-1 en gaat na het loslaten verder met de snelheid
-  van de veeg (gemeten over de laatste 80 ms). Onderaan staat enkel een dun pijltje naar boven dat traag op en neer deint (`.vel-pijl`, 2,8 s); de tekst "veeg omhoog" staat er enkel nog voor schermlezers (`.vel-hint-txt`, onzichtbaar). Op Victors vraag: suggereren, niet benoemen. Rechtsboven op
-  het vel kies je meteen licht of donker (`.vel-keuze`: twee bolletjes zonder kader, naar de lintschakelaar van een typemachine; de naam verschijnt bij hover of focus): het vel volgt mee en de
-  keuze geldt voor de hele site (`cv-modus`). Zolang het vel er ligt, staat de
-  scrollbalk uit (`scrollbar-width: none` op `:root.vel-open`): met
-  `scrollbar-gutter: stable` bleef er rechts een effen strook naast het papier,
-  want vaste elementen liggen niet over die ruimte, ook niet met 100vw. Zolang
-  houdt de body rechts de breedte van een scrollbalk vrij (`--sbw`, gemeten in
-  `vel.js`; 0 bij zwevende scrollbalken), zodat de site niet opschuift als de
-  balk na het vel verschijnt. Het papier heeft een fijne korrel
-  en licht reliëf (`.vel::before`, feDiffuseLighting).
-  `vel.js` laadt voor `main.js` en zet `window.__velWeg` en `window.__velBijna`;
-  de Venster-intro start al op `__velBijna`, zodra het vel voor de helft weg is
-  en zeker weggaat, zodat vel en naam in één beweging overlopen. Geen vel bij minder beweging, in de
-  compacte weergave of bij een herbezoek in dezelfde sessie.
-- **Intro-animatie "Venster"** (sinds nov 2026, vervangt de regenboogintro):
-  eenmaal per sessie (`sessionStorage` `vvs-intro-seen`, klasse `intro` op
-  `<html>`). De echte `h1.hero-name` staat eerst groot over het scherm met de
-  zonsverduistering in de letters en krimpt naar zijn plaats terwijl het vel nog
-  weggaat (1,15 s, geen stilstand vooraf). Alles overlapt (op Victors vraag, eerst
-  liep het na elkaar en voelde het stroef): de kleur vloeit over terwijl de naam
-  landt, de foto, de tekst ernaast en de essentie komen er in een lichte trap bij
-  (vanaf 0,25 s, 0,45 s en 0,6 s, met 14 px omhoog), en de pil opent als de naam
-  bijna geland is (0,75 s). Alles eindigt rond 1,45 s; main.js ruimt pas op als
-  de naam, de essentie en de pil klaar zijn (anders springen ze naar hun eindstand).
-  Voor het meten bij de start zet main.js de vergroting van de hero onder het vel
-  (`vel-los`) even uit. De css staat in `style.css` onder "Intro Venster",
-  de startpoort en de beginstand per schermmaat (`--vs`, `--vtx`, `--vty`) in
-  `main.js`. Er wordt niets gekloond. Na de intro komt er geen lichtglans meer over de
-  naam (op Victors vraag weg); de naam staat zonder kerning (`font-kerning: none`), anders verspringt hij
-  bij het opsplitsen. De portretpil wordt voor de intro al geplaatst
-  (`__pilVoorIntro`) en ontvouwt zich naast "Victor" zodra de naam geland is.
-  Daarna worden de letters opgesplitst en is de naam gewone tekst in de
+- **Intro "Drukproef"** (sinds dec 2026, Victors keuze B uit vier voorstellen;
+  vervangt het vel papier en de intro "Venster", die veel bezoekers te traag
+  vonden): eenmaal per sessie (`sessionStorage` `vvs-intro-seen`). Het
+  inlinescript in de kop zet `intro` en `intro-wacht` op `<html>` voor de eerste
+  paint, behalve bij minder beweging, in de compacte weergave of bij een link naar
+  een sectie (`#contact`), en haalt ze na 5 s zelf weg als `main.js` dan nog niet
+  geladen is (`window.__drukproef`). Zolang `intro-wacht` staat, is enkel de naam
+  er. De naam wordt op zijn eigen plaats getypt in Special Elite (`.tch.dp-tm`,
+  een laag `::after` met de inktfilter `#vel-inkt`, zoals de aanslag bij hover),
+  met een wagentje eronder (`.dp-wagen`), 35 tot 70 ms per letter. Daarna zet elke
+  letter zich om naar de letter van de site (`.dp-zet`, 26 ms na elkaar), en komt
+  de rest scherp: de foto (filter op haar eigen gradering, anders springt ze), het
+  bijschrift, de pil (opent naast "Victor"), de tekst, de essentie, de menubalk en
+  de secties eronder. Zo'n 2,6 s vanaf de eerste letter. Elke klik, tik, toets of
+  scroll slaat de rest over (`opruimen()`). Alles in `main.js` onder "Intro
+  Drukproef", met de Web Animations API (`fill: both`); de css in `style.css` onder
+  dezelfde naam. Start pas als de lettertypes en de foto binnen zijn, met een dop
+  van 1,2 s. De tellers van "In één oogopslag" starten pas na de intro (`naIntro`).
+  Niet gekozen: A "Aanslag", C "Landen", D "Ontwikkelen" (zie ONTWERP.md). Er
+  ligt geen vel meer over de site en er is geen veeg nodig; licht en donker kies
+  je in de menubalk. Wie het vel ooit terug wil, vindt `vel.js` in de geschiedenis
+  van git, voor de commit "Intro Drukproef".
+- **De naam in de hero**: de naam staat zonder kerning (`font-kerning: none`),
+  anders verspringt hij bij het opsplitsen. main.js splitst de letters meteen bij
+  het laden (de intro typt ze één voor één), en daarna is de naam gewone tekst in de
   inktkleur (`.gesplitst`): WebKit (iPhone) tekent background-clip: text niet
   door in inline-block letters, en dan was de naam onzichtbaar. Schermlezers lezen de naam uit een verborgen `.sr-tekst` in de h1 (de letters staan op aria-hidden; een aria-label op een gewone span werd genegeerd); de meting van de pil slaat die over. Daarna
   verschijnt elke letter waar de muis overkomt (of waarop je klikt of tikt) 0,65 s
-  in Special Elite, het lettertype van het vel, met wat uitgelopen inkt: de
+  in Special Elite, het lettertype van de intro, met wat uitgelopen inkt: de
   "aanslag van de typemachine" (`.tch.tik`, sinds dec 2026, Victors keuze E uit
   vijf voorstellen in een proefbank). De typemachineletter is een laag
   (`::after`, `data-c`) over de echte letter, die doorzichtig wordt, zodat niets
@@ -194,8 +169,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   karmijn (`--g-acc2`) naar goud, en de nummers van "In één oogopslag" staan in
   karmijn (css onder "Hero: karmijn als tweede accent"). Niet de trefwoorden en niet de menubalk. Rechts van "Victor" staat een
   pil met het portret (`.hero-pil`, `assets/victor-profiel.jpg`), die in de h1 zelf
-  staat zodat ze tijdens de intro mee krimpt met de naam (eerst stond ze in `.hero`
-  al op haar eindplaats en schoof "Victor" nog onder haar door): main.js meet de
+  staat zodat ze altijd met de naam meebeweegt: main.js meet de
   regels van de naam en de hoogte van een hoofdletter, en zet de pil zo dat ze
   even hoog is als de hoofdletters en eindigt waar "Sande" eindigt. Laadt de
   foto niet (gezien op een iPhone in de browser van Messenger: een leeg kader
@@ -232,11 +206,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   verste hoek (1,2 s), de css onder "Wissel licht en donker" maskeert
   `::view-transition-new(root)` met een cirkel met zachte rand, enkel zolang de
   klasse `.eclips` op `<html>` staat. Een tweede klik tijdens de wissel telt niet.
-  Zonder `startViewTransition` of bij minder beweging wisselt het meteen. Ook de
-  bolletjes op het vel (`vel.js`) wisselen sinds nov 2026 met de eclips, vanuit het
-  bolletje waarop je klikt (een klik op het al gekozen thema doet niets); zolang
-  de klasse `.eclips` staat, pauzeert het typen, anders sprong de naam vooruit
-  waar de cirkel over het stilstaande beeld van het oude vel kwam. Weinig beweging: enkel de intro, hovers en het lint onder Contact (zie daar). Alles staat open,
+  Zonder `startViewTransition` of bij minder beweging wisselt het meteen. Weinig beweging: enkel de intro, hovers en het lint onder Contact (zie daar). Alles staat open,
   behalve de twee galerijen (werk en fotografie): die zijn op Victors vraag een
   `<details class="fold">` met als voorproef een waaier van zes overlappende,
   licht gedraaide kaartjes (`.peek-kaart`, `--i`), die bij hover verder openwaaiert.
@@ -315,7 +285,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   in `.stack-naam`: op de pc `display: contents` en bovenaan het tekstvlak, op gsm
   klein naast de naam). Aan via de instellingen (`data-view="compact"` op
   `<html>`, onthouden onder `cv-weergave` in sessionStorage, dus enkel voor dat
-  bezoek: een nieuw bezoek start altijd op het vel en de volledige site, Victors
+  bezoek: een nieuw bezoek start altijd met de intro en de volledige site, Victors
   vraag nov 2026; de kop wist een oude keuze in localStorage), of via de tekstlink "Weinig tijd? Lees
   de compacte versie" onder de knoppen in de hero (`.kort-knop`, `data-naar-compact`,
   `hero_kort`; zonder script verborgen). De kaarten staan als gewone html in
