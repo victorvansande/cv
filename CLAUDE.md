@@ -232,6 +232,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   behalve de twee galerijen (werk en fotografie): die zijn op Victors vraag een
   `<details class="fold">` met als voorproef een waaier van zes overlappende,
   licht gedraaide kaartjes (`.peek-kaart`, `--i`), die bij hover verder openwaaiert.
+  De kaartjes laden een eigen miniatuur (`assets/peek/`, webp, korte zijde 300 px,
+  kwaliteit 82; scherp tot 3× bij hun hoogstens 94 px), niet het origineel: dat
+  scheelde 830 KB bij de eerste lading (audit dec 2026). Wie een kaartje van de
+  waaier vervangt, maakt er zo'n miniatuur bij. De galerij en de lichtbak zelf
+  tonen de originelen.
   Ook de masterproef staat eerst ingeklapt (sinds nov 2026, Victors keuze
   "Spiegeling" uit drie voorstellen): een strook van de foto (`--mp-band`) met de
   titel en daaronder de kerncijfers (`.mp-onder`; de gespiegelde, rimpelende titel
