@@ -248,6 +248,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   De knop is glas zoals de rondjes op de compacte kaarten (Victors vraag): geen
   rand, geen Grainient, bij hover iets helderder glas (`.mp-frame .mp-beeld
   .mp-knop`, dat gewicht is nodig tegen de algemene hoverregel van de knoppen).
+  Het pijltje zit sinds dec 2026 niet meer in de knop maar staat los, gecentreerd
+  net onder de kaart op de hoogte van het bijschrift (`.mp-pijl` in een
+  `.mp-pijl-plek` zonder hoogte, Victors vraag): het wijst aan dat de kaart
+  openklapt en doet hetzelfde als de knop; opengeklapt wijst het omhoog. Voor
+  schermlezers en het toetsenbord blijft de knop de bediening (het pijltje is
+  aria-hidden, tabindex -1).
   Geen secties die pas bij het scrollen verschijnen. De sectietitels vullen de linkerkolom
   (`.sec-head`, 4 van de 12 kolommen); een titel van twee regels krijgt
   `.sec-title-lang` (kleiner, zodat hij ruim wegblijft van de tekst ernaast).

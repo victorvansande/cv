@@ -126,6 +126,11 @@ het ontwerp en over de stappen bij een wijziging.
   vulling licht. "Lees de masterproef" en "Download het volledige document" in het
   voorproefvenster waren de enige zwarte knoppen in licht; ze zijn nu `.btn-line`,
   zoals elke andere knop in een sectie.
+- **Pijltje van de masterproef onder de kaart** (dec 2026, Victors vraag): het
+  pijltje dat naar beneden wijst, stond in de knop "Bekijk de masterproef" en las
+  daar als deel van het label. Nu staat het los, in het midden net onder de kaart:
+  zo wijst het aan dat de kaart openklapt, en een klik erop klapt ze ook open. De
+  knop blijft. Geen beweging in rust (enkel het lint loopt vanzelf).
 - **Compacte kaarten draaien ook bij een klik op de kaart zelf**, per helft
   (links naar links, rechts naar rechts). De rondjes rechtsboven zijn glas.
 - **Intro vloeiender** (nov 2026, Victors vraag: "actie A, dan B, dan C"): de

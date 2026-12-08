@@ -1130,8 +1130,18 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* .mp-frame ervoor: de algemene hoverregel van de knoppen (verderop) is even zwaar */
 @media (hover: hover) { .mp-frame .mp-beeld .mp-knop:hover { color: var(--g-ink); } }
 .mp-beeld .mp-knop:focus-visible { outline: 2px solid var(--g-ink); outline-offset: 3px; }
-.mp-knop svg { transform: rotate(180deg); transition: transform .55s var(--mp-ease, ease); }
-.mp-dicht .mp-knop svg { transform: none; }
+/* Het pijltje staat net onder de kaart, in het midden, op de hoogte van het
+   bijschrift (Victors vraag, dec 2026; eerst zat het in de knop): het wijst aan
+   dat de kaart openklapt en klapt ze zelf ook open. Een plek zonder hoogte, zodat
+   het bijschrift niet zakt. Opengeklapt wijst het omhoog. Geen beweging in rust;
+   bij hover zakt het 2 px en kleurt het in het accent. */
+.mp-pijl-plek { position: relative; height: 0; }
+.mp-pijl { position: absolute; left: 50%; top: 2px; translate: -50% 0; width: 44px; height: 36px; padding: 0;
+  display: grid; place-items: center; border: 0; background: none; cursor: pointer; color: var(--g-dim); }
+.mp-pijl[hidden] { display: none; }
+.mp-pijl svg { display: block; rotate: 180deg; transition: rotate .55s var(--mp-ease, ease), transform .2s ease; }
+.mp-dicht .mp-pijl svg { rotate: none; }
+@media (hover: hover) { .mp-pijl:hover { color: var(--g-acc); } .mp-pijl:hover svg { transform: translateY(2px); } }
 /* beide labels liggen op elkaar en wisselen met een overvloeier: zo houdt de
    knop één breedte en verspringt hij niet bij een klik */
 .mp-k-tekst { display: inline-grid; justify-items: center; }
@@ -1151,9 +1161,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .mp-kop { inset: -1px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mp-vouw, .mp-vouw .thesis, .mp-kop, .mp-kop-in > *, .mp-knop svg, .mp-k-tekst > span { transition: none !important; }
+  .mp-vouw, .mp-vouw .thesis, .mp-kop, .mp-kop-in > *, .mp-pijl svg, .mp-k-tekst > span { transition: none !important; }
 }
-:root[data-motion="reduce"] :is(.mp-vouw, .mp-vouw .thesis, .mp-kop, .mp-kop-in > *, .mp-knop svg, .mp-k-tekst > span) { transition: none !important; }
+:root[data-motion="reduce"] :is(.mp-vouw, .mp-vouw .thesis, .mp-kop, .mp-kop-in > *, .mp-pijl svg, .mp-k-tekst > span) { transition: none !important; }
 @media print { .mp-dicht .mp-vouw { grid-template-rows: 1fr; } .mp-dicht .mp-vouw .thesis { opacity: 1; transform: none; } }
 .findings { margin-top: 22px; border-top: 1px solid var(--g-line); }
 .findings li { padding: 12px 0 12px 22px; border-bottom: 1px solid var(--g-line); position: relative; color: var(--g-soft); }

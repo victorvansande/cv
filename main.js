@@ -1406,6 +1406,9 @@
     knop.hidden = false;
     if (location.hash !== "#masterproef") zet(false);
     knop.addEventListener("click", () => wissel(sec.classList.contains("mp-dicht")));
+    // het pijltje onder de kaart doet hetzelfde als de knop (Victors vraag, dec 2026)
+    const pijl = sec.querySelector(".mp-pijl");
+    if (pijl) { pijl.hidden = false; pijl.addEventListener("click", () => wissel(sec.classList.contains("mp-dicht"))); }
     const openNaarLink = () => { if (location.hash === "#masterproef") zet(true); };
     addEventListener("hashchange", openNaarLink);
     /* capture: vóór stapel.js, dat bij "Lees verder" zelf naar de sectie springt */
