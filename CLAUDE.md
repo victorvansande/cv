@@ -562,11 +562,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - De openingszin van de hero (`hero_role` in `.hero-lead`) loopt van karmijn naar
   goud zoals de heroknoppen (Victors keuze, nov 2026), een gewone inline span met
   `background-clip: text`, geen inline-block letters (WebKit).
-- **Links naar een andere website** in de tekst (gekkoo.be, ksaherentals.be;
-  sinds nov 2026, Victors vraag) krijgen `class="web-link"` en het pijltje een eigen
+- **Links naar een andere website** in de tekst (gekkoo.be, ksaherentals.be en,
+  sinds dec 2026, ksa.be bij de beschrijving van KSA; sinds nov 2026, Victors vraag) krijgen `class="web-link"` en het pijltje een eigen
   `<span class="web-pijl" aria-hidden="true">↗</span>`, in `index.html` én in
   `i18n.js`: dezelfde hover als "Weinig tijd? Lees de compacte versie" (onderlijn
-  naar het accent, tekst helderder, pijltje schuift 2 px schuin mee).
+  naar het accent, tekst helderder, pijltje schuift 2 px schuin mee). De link breekt niet
+  (`white-space: nowrap`), anders stond het pijltje alleen op de volgende regel.
 - **Trefwoorden** (`.tags span`) staan zonder hekje. Bij hover enkel een
   toestand zonder overgang (tekst naar inkt, rand naar 55 % accent): het zijn
   labels, geen knoppen, dus geen beweging die een klik belooft. Beide galerijen vervagen

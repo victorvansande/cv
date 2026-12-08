@@ -108,6 +108,12 @@ het ontwerp en over de stappen bij een wijziging.
 - **Referentieknoppen bij hover effen in de inktkleur** (Victors voorstel, mijn
   advies): terugkeren naar een lege knop zoals "Bekijk diploma" zou lezen alsof
   de knop uitvalt; effen inkt is een duidelijke reactie en blijft opvallen.
+- **Gevulde knoppen enkel in de hero en bij Contact** (dec 2026, Victors vraag):
+  een gevulde `.btn` neemt de inktkleur, en die is in de lichte versie bijna
+  zwart. In de hero en bij Contact blijft het palet altijd donker, dus daar is de
+  vulling licht. "Lees de masterproef" en "Download het volledige document" in het
+  voorproefvenster waren de enige zwarte knoppen in licht; ze zijn nu `.btn-line`,
+  zoals elke andere knop in een sectie.
 - **Compacte kaarten draaien ook bij een klik op de kaart zelf**, per helft
   (links naar links, rechts naar rechts). De rondjes rechtsboven zijn glas.
 - **Intro vloeiender** (nov 2026, Victors vraag: "actie A, dan B, dan C"): de
@@ -520,7 +526,8 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 
 ### Een knop toevoegen
 
-- Gebruik `.btn` (of `.btn-line`). Een ander soort knop die klikbaar is, komt in
+- Gebruik `.btn-line`; een gevulde `.btn` enkel in de hero of bij Contact (in
+  licht is die elders zwart). Een ander soort knop die klikbaar is, komt in
   de lijst van de Grainient (`style.css`).
 - Een knop met enkel een icoon krijgt een `aria-label` in beide talen (`I18N.enAria`).
 - Minstens 44 px raakvlak.

@@ -552,6 +552,7 @@ ul { padding: 0; list-style: none; }
 a.web-link {
   text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   text-underline-offset: 4px; text-decoration-thickness: 1px;
+  white-space: nowrap; /* het pijltje is inline-block: ondanks de &nbsp; brak de regel ervoor, en dan stond het alleen op de volgende regel */
   transition: text-decoration-color .3s cubic-bezier(.2, 0, 0, 1), color .3s cubic-bezier(.2, 0, 0, 1);
 }
 .web-pijl { display: inline-block; transition: transform .3s cubic-bezier(.2, 0, 0, 1); }

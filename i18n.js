@@ -9,7 +9,7 @@ window.I18N = {
     /* kop van het document; geen data-i18n-knooppunten maar sleutels die
        main.js zelf oppikt bij het wisselen van taal */
     skip_link: `Skip to the content`,
-    colofon: `Site designed by Victor Van Sande`,
+    colofon: `Photos and design by Victor Van Sande`,
     doc_title: `Victor Van Sande · Communication, content and events`,
     doc_desc: `Portfolio and CV of Victor Van Sande, master in communication studies. Looking for a role as a communications or PR officer, content creator or event coordinator, preferably in culture, media or at an agency.`,
     /* nav */
@@ -280,7 +280,7 @@ window.I18N = {
     tag_grants: `Grants &amp; project calls`,
     ksa_eyebrow: `10+ years of commitment`,
     ksa_lead: `A youth movement teaches you things no programme covers: working together in a very mixed team, taking responsibility, and improvising the moment the plan changes.`,
-    ksa_desc: `The youth movement with the blue shirts and orange scarves in the heart of Herentals.`,
+    ksa_desc: `The youth movement with the blue shirts and orange scarves in the heart of Herentals. <a class="web-link" href="https://www.ksa.be/" target="_blank" rel="noopener">ksa.be&nbsp;<span class="web-pijl" aria-hidden="true">↗</span></a>`,
     ksa_role1_h: `Web designer`,
     ksa_role1_date: `2022 – present`,
     ksa_role1_p: `I built <a class="web-link" href="https://ksaherentals.be" target="_blank" rel="noopener">ksaherentals.be&nbsp;<span class="web-pijl" aria-hidden="true">↗</span></a> myself and manage it as the central platform for our entire operation: member planning, activities and a monthly blog I write and publish myself.`,
