@@ -44,7 +44,7 @@
 
   /* de vaste onderdelen buiten de secties: menubalk, instellingen, voorproef */
   --c-bg: #0c0a0a; --c-bar: rgba(12, 10, 10, .94); --c-pop: #151211;
-  --c-ink: #efe9e2; --c-soft: #c9c1b8; --c-dim: #9a9087; --c-acc: #d9a877;
+  --c-ink: #efe9e2; --c-soft: #c9c1b8; --c-dim: #9a9087; --c-acc: #a6415c;
   --c-edge: 239 233 226; --c-track: #3a332f;
 
   /* de naam in de hero werkt met background-clip: text, vandaar een verloop
@@ -76,7 +76,7 @@
   --g-bg: #f6f1ea; --g-ink: #1b1612; --g-soft: #4d453d; --g-dim: #756b61; --g-line: #e0d6ca; --g-acc: #94602d;
   --grad-ink: linear-gradient(#1b1612, #1b1612);
   --c-bg: #f6f1ea; --c-bar: rgba(246, 241, 234, .95); --c-pop: #fffcf8;
-  --c-ink: #1b1612; --c-soft: #4d453d; --c-dim: #756b61; --c-acc: #94602d;
+  --c-ink: #1b1612; --c-soft: #4d453d; --c-dim: #756b61; --c-acc: #96324e;
   --c-edge: 27 22 18; --c-track: #d8cfc4;
   color-scheme: light;
 }
@@ -239,6 +239,12 @@ ul { padding: 0; list-style: none; }
 .a11y-row .sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--c-ink); transition: transform .2s; }
 .a11y-row input:checked + .sw { background: var(--c-acc); }
 .a11y-row input:checked + .sw::after { transform: translateX(16px); }
+/* de schakelaars staan aan in wijnrood, Victors lievelingskleur #96324e (dec 2026).
+   In licht is dat de kleur zelf, met een lichte knop erop (de donkere knop haalde
+   op dat rood maar 2,4:1). In donker iets lichter (#a6415c, zelfde toon en
+   verzadiging), want #96324e haalt op de donkere grond geen 3:1. */
+.a11y-row .sw::after { transition: transform .2s, background .2s; }
+:root[data-mode="light"] .a11y-row input:checked + .sw::after { background: var(--c-pop); }
 .a11y-row input:focus-visible + .sw { outline: 2px solid var(--c-acc); outline-offset: 2px; }
 /* taalkeuze in de instellingen: twee knoppen naast elkaar, de gekozen gevuld */
 .taal-keuze { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; margin-bottom: 4px; border: 1px solid rgb(var(--c-edge) / .18); border-radius: var(--r-s); }
