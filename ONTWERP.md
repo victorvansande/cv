@@ -344,6 +344,12 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   de lichte 7,2:1). In donker haalt `#96324e` op de grond van het paneel maar 2,4:1,
   dus daar staat dezelfde toon en verzadiging iets lichter: `#a6415c` (3,1:1 tegen
   de grond, 4,9:1 tegen de knop), de kleinste stap die volstaat.
+- **Wijnrood op de cv, één keer** (dec 2026, Victors vraag, "het minst mogelijke"):
+  enkel de huidige rol in de kop van `cv-print.html` en `cv-print-en.html`
+  ("· Fondsenwerver bij Gekkoo") staat in `#96324e`, zoals het karmijn naast het goud
+  in de hero. De labels en de QR-tekst blijven goud: wijnrood naast het theaterrood
+  van Gekkoo (`#a8323a`, even helder, 14° verder) leest als een vergissing. De
+  ATS-versie bleef ongewijzigd.
 - Het ongebruikte palet `g-bos` (violet met olijf) is in nov 2026 uit `style.css` gehaald.
 - Een nieuw palet moet duidelijk verschillen van deze tabel, in tint en niet
   enkel in helderheid.
