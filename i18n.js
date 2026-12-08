@@ -344,7 +344,7 @@ window.I18N = {
 
     /* footer + a11y */
     footer_place: `Herentals and Antwerp, Belgium`,
-    footer_updated: `Nov 2026`,
+    footer_updated: `Dec 2026`,
     a11y_title: `Accessibility`,
     a11y_motion: `Reduce motion`,
     a11y_contrast: `Higher contrast`,

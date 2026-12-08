@@ -1,0 +1,7 @@
+---
+# Jekyll vult dit in bij elke build van GitHub Pages, dus bij elke push naar
+# main: de maand van de laatste aanpassing aan de site. main.js leest het en
+# zet die maand in de voettekst. Zonder Jekyll (lokaal serveren) blijft de
+# tekst in de html staan.
+---
+{"maand": "{{ site.time | date: '%Y-%m' }}"}

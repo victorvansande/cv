@@ -5,6 +5,8 @@
 # en die is publiek: dit haalt ze enkel van victorvansande.be.
 # Wie een bestand toevoegt dat niet op de site hoort, zet het hier bij. Bestanden
 # en mappen die met een punt beginnen (.claude, .gitignore) laat Jekyll al weg.
+# de tijdzone voor de maand van de laatste aanpassing (bijgewerkt.json)
+timezone: Europe/Brussels
 exclude:
   - CLAUDE.md
   - ONTWERP.md

@@ -25,6 +25,17 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   een fast-forward zijn; lukt dat niet omdat `main` intussen verder staat, dan
   eerst `git fetch origin main` en `git merge origin/main`, nooit force-pushen.
   Pas na de push naar `main` staat de wijziging live. Geen pull request maken.
+- **"Laatst bijgewerkt" in de voettekst volgt de laatste aanpassing**, niet de
+  kalender (Victors vraag, dec 2026): komt er in een nieuwe maand ook maar één
+  wijziging, dan toont de site die maand; wie een maand niets wijzigt, ziet nog
+  de vorige. Dit gebeurt vanzelf: GitHub Pages bouwt de site met Jekyll bij elke
+  push naar `main`, Jekyll schrijft dat moment in `bijgewerkt.json` (`site.time`,
+  tijdzone Europe/Brussels in `_config.yml`), en `main.js` ("Laatst bijgewerkt")
+  zet de maand in beide voetteksten, ook na een taalwissel. Zet daarnaast bij
+  elke commit in een nieuwe maand de terugvaltekst gelijk (`footer_updated`: de
+  twee spans in `index.html` en de Engelse in `i18n.js`, notatie "Dec 2026"):
+  die tonen bezoekers zonder script en de lokale server, waar Jekyll niet draait.
+  `bijgewerkt.json` mag nooit in `exclude:` van `_config.yml` komen.
 - **Cache-versie ophogen** bij elke wijziging aan `style.css`, `main.js` of
   `i18n.js`: de `?v=N` in de kop van `index.html` (bij de stylesheet en de
   scripts). Anders zien

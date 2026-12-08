@@ -968,6 +968,31 @@
   zetDuur();
   window.addEventListener("cv-layout", zetDuur);
 
+  /* ---- Laatst bijgewerkt (voettekst) ----
+     De maand in de voettekst volgt de laatste aanpassing aan de site, niet de
+     kalender (Victors vraag, dec 2026): wie in januari niets wijzigt, ziet nog
+     december. GitHub Pages bouwt de site met Jekyll bij elke push naar main, en
+     Jekyll schrijft dat moment in bijgewerkt.json. De maand in de html is de
+     terugval (zonder script of lokaal, waar Jekyll niet draait). Na een
+     taalwissel (cv-layout) opnieuw, want die zet de vaste tekst terug. */
+  let bijgewerkt = null;
+  const MND = {
+    nl: ["Jan", "Feb", "Mrt", "Apr", "Mei", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"],
+    en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  };
+  const zetBijgewerkt = () => {
+    if (!bijgewerkt) return;
+    const tekst = MND[wortel.lang === "en" ? "en" : "nl"][bijgewerkt.m - 1] + " " + bijgewerkt.j;
+    document.querySelectorAll('[data-i18n="footer_updated"]').forEach((el) => { if (el.textContent !== tekst) el.textContent = tekst; });
+  };
+  fetch("bijgewerkt.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    const m = d && /^(\d{4})-(\d{2})$/.exec(d.maand);
+    if (!m) return;
+    bijgewerkt = { j: +m[1], m: +m[2] };
+    zetBijgewerkt();
+  }).catch(() => {});
+  window.addEventListener("cv-layout", zetBijgewerkt);
+
   /* ---- Lichte versie ----
      De kop zet data-mode al voor de eerste paint; hier enkel de knop, het
      bewaren en de kleur van de adresbalk op een telefoon. Het label zegt waar
