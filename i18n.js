@@ -269,7 +269,7 @@ window.I18N = {
     gekkoo_role1_h: `Fundraiser`,
     gekkoo_role1_date: `Sep 2026 – present`,
     gekkoo_role1_p: `I raise funds from companies and private donors and through project calls, to help finance and grow Gekkoo’s operations.`,
-    gekkoo_role2_h: `Content &amp; communication officer, graphic design`,
+    gekkoo_role2_h: `Content officer, communication &amp; design`,
     gekkoo_role2_date: `May 2026 – Sep 2026`,
     gekkoo_role2_p: `As content officer I handled content creation, visual and graphic design, and external communication. I maintained contact with other playground programmes and brought together my background in communication, psychology and youth work in one role. In the summer of 2026 I was also responsible for a project of my own in Essen.`,
     tag_content: `Content development`,
