@@ -753,6 +753,15 @@ later niet opnieuw voorgesteld.
   - *Links naar websites krijgen de hover van "Weinig tijd?"* (Victors vraag, nov
     2026): onderlijn naar het accent, tekst helderder en het pijltje ↗ schuift 2 px
     mee in zijn eigen richting. Vervangt het voorstel "Pijltjes bij links".
+  - *Links in de PDF's klikbaar, zoals op de site* (Victors vraag, dec 2026):
+    victorvansande.be onder de QR-code zag er niet uit als een link en was niet
+    klikbaar. Nu zijn in de twee gestileerde PDF's de links naar een website
+    (victorvansande.be, ksaherentals.be) onderlijnd in de kleur van de tekst, met
+    het pijltje ↗ zoals `.web-link` op de site; de QR-code zelf is ook een link.
+    Mail en telefoon zijn klikbaar (`mailto:`, `tel:`) zonder ander uitzicht. In de
+    ATS-versie is alles klikbaar maar ziet niets er anders uit (geen pijltjes, die
+    lezen ATS-systemen als rommel). Sollicitatiedocumenten buiten de repo krijgen op
+    Victors vraag klassiek blauwe, onderlijnde links.
   - *Vijf mega subtiele effecten* (Victors keuze, nov 2026, alle vijf na video's op
     de echte site): glijdend lijntje onder het menu, knoppen die meegeven, een
     mini-eclips in het icoon licht/donker, een zachte taalwissel en vensters die

@@ -649,6 +649,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
     wie er iets toevoegt, meet dat na. De tools staan op drie volle rijen dankzij
     hun volgorde en maat (7,2 pt, 1,5 mm opvulling, 1 mm tussenruimte): een nieuwe
     tool of een andere naam vraagt een nieuwe puzzel.
+    Links zijn klikbaar in alle drie de PDF's (dec 2026, Victors vraag): naar een
+    website met `class="web-link"` en het pijltje `.web-pijl` (↗), onderlijnd in de
+    kleur van de tekst; mail en telefoon als `mailto:`/`tel:` zonder ander uitzicht;
+    de QR-code in een link. In de ATS-versie enkel klikbaar, zonder pijltjes. Let op:
+    `.qr-end-txt > span` (met `>`), anders werd het pijltje een blok op een eigen regel.
+    Na het genereren nakijken met een grep op `/URI` in de PDF.
     De vorige PDF en haar bron staan in `v1/` en horen bij de archiefversie.
   - Elders op Linux: hetzelfde met `chromium` of `google-chrome`. Is er geen
     browser, laat de PDF dan staan en meld aan Victor dat hij ze lokaal
