@@ -323,6 +323,18 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   geen enkele kleur; het contrast van tekst en accent bleef gelijk (alles boven
   4,5:1). Eerst bijvoorbeeld Ervaring `#f8e2e2`, nu `#fee0e0`. De gewone grond van
   de pagina (`#f6f1ea`, ook de theme-color) en de donkere versie bleven zoals ze waren.
+- **Eén achtergrond die verkleurt** (dec 2026, Victors keuze A uit twee): eerst had
+  elke sectie een eigen vaste achtergrond die mee omhoog scrolde, met een verloop
+  bovenaan naar de kleur van de sectie erboven. Victor wou geen overgangen meer zien
+  maar één achtergrond die stil staat en van kleur verandert. Nu mengt één vaste laag
+  geleidelijk naar de kleur van de sectie in beeld, in de maat van het scrollen
+  (halverwege twee secties een mengtint, terug scrollen loopt mee terug). Gemengd in
+  oklab: in oklch zou het roze van Ervaring naar het petrol van Opleiding langs
+  geelgroen lopen, een kleur die bij geen van beide hoort; oklab gaat er rechtstreeks
+  heen, met heel even een grijzige tussentint. Niet gekozen: B, een wissel op tijd
+  (0,8 s zodra een sectie het midden haalt), rustiger bij snel scrollen maar los van
+  je hand. Het palet per sectie (tekst, accent, lijnen) blijft; enkel de grond is
+  gedeeld. Ook de menubalk tint mee.
 - Het ongebruikte palet `g-bos` (violet met olijf) is in nov 2026 uit `style.css` gehaald.
 - Een nieuw palet moet duidelijk verschillen van deze tabel, in tint en niet
   enkel in helderheid.

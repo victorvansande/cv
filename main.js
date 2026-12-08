@@ -634,22 +634,71 @@
     document.addEventListener("close", () => sluit(false), true); // een venster dat sluit, neemt het menu mee
   })();
 
-  /* ---- Zachte overgang tussen secties ----
-     Elke sectie krijgt de achtergrondkleur van de sectie erboven mee, zodat
-     de css bovenaan een verloop kan tekenen. Opnieuw na een wissel tussen
-     licht en donker, want dan veranderen alle kleuren. */
-  const vloei = () => {
+  /* ---- Eén achtergrond die verkleurt (dec 2026, Victors keuze A) ----
+     De secties hebben geen eigen achtergrond meer die mee omhoog scrolt: één
+     vaste laag achter de pagina (.bg-laag) neemt de grondkleur aan van de sectie
+     in beeld, en mengt tussen twee secties geleidelijk naar de volgende, in
+     oklab (de css doet het mengen met color-mix). De menging loopt over een halve
+     schermhoogte (hoogstens 420 px), gecentreerd op het moment dat de grens het
+     midden van het scherm passeert, met een smoothstep zodat begin en einde zacht
+     zijn. Scrol je terug, dan loopt de kleur mee terug. Dit vervangt vloei(), het
+     verloop bovenaan elke sectie. Alle lichte (en alle donkere) achtergronden zijn
+     even helder, dus de tekst blijft overal even leesbaar, ook in een mengtint.
+     Enkel de laag en de menubalk krijgen de kleuren (--bg-a, --bg-b, --bg-t): een
+     eigenschap op <html> zou bij elk beeld de stijl van de hele pagina herrekenen.
+     De posities worden elk beeld opnieuw gemeten (negen blokken), zodat ook
+     een galerij of de masterproef die openklapt meteen klopt. Zonder script
+     houdt elke sectie haar eigen vaste achtergrond. */
+  (() => {
     const blokken = [...document.querySelectorAll("main > .grade, main > .sec > .grade, footer.grade")];
-    let vorige = null;
-    blokken.forEach((b) => {
-      const eigen = getComputedStyle(b).backgroundColor;
-      if (vorige && vorige !== eigen) { b.style.setProperty("--vorige", vorige); b.classList.add("vloeit"); }
-      else b.classList.remove("vloeit");
-      vorige = eigen;
-    });
-  };
-  vloei();
-  new MutationObserver(vloei).observe(wortel, { attributes: true, attributeFilter: ["data-mode", "data-view"] });
+    if (!blokken.length) return;
+    const laag = document.createElement("div");
+    laag.className = "bg-laag"; laag.setAttribute("aria-hidden", "true");
+    document.body.prepend(laag);
+    const nav = document.querySelector(".nav");
+    let kleuren = [];
+    const leesKleuren = () => { kleuren = blokken.map((b) => getComputedStyle(b).getPropertyValue("--g-bg").trim()); };
+    let vorig = "";
+    const zet = (a, b, t) => {
+      const sleutel = a + b + t.toFixed(3);
+      if (sleutel === vorig) return;
+      vorig = sleutel;
+      for (const el of [laag, nav]) {
+        if (!el) continue;
+        el.style.setProperty("--bg-a", a);
+        el.style.setProperty("--bg-b", b);
+        el.style.setProperty("--bg-t", (t * 100).toFixed(1) + "%");
+      }
+    };
+    const kleur = () => {
+      if (wortel.dataset.view === "compact") return;
+      const midden = innerHeight * 0.5, Z = Math.min(innerHeight * 0.5, 420);
+      // de bovenkant van elk blok tegenover het midden van het scherm
+      // een kort blok (de ingeklapte masterproef, 360 px) krijgt een kortere
+      // menging, anders liepen twee overgangen in elkaar en sprong de kleur
+      const vak = blokken.map((b) => b.getBoundingClientRect());
+      let k = 0, t = 0;
+      for (let i = 1; i < blokken.length; i++) {
+        const z = Math.max(1, Math.min(Z, vak[i - 1].height, vak[i].height));
+        const p = (midden - (vak[i].top - z / 2)) / z;
+        if (p > 0) { k = i; t = Math.min(1, p); } else break;
+      }
+      if (k === 0) { zet(kleuren[0], kleuren[0], 0); return; }
+      zet(kleuren[k - 1], kleuren[k], t * t * (3 - 2 * t));
+    };
+    let raf = 0;
+    const plan = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; kleur(); }); };
+    addEventListener("scroll", plan, { passive: true });
+    addEventListener("resize", plan);
+    addEventListener("cv-layout", plan);
+    // na een wissel tussen licht en donker veranderen alle kleuren, en bij de
+    // terugkeer uit de compacte weergave staan de secties weer op hun plaats
+    new MutationObserver(() => { leesKleuren(); vorig = ""; plan(); }).observe(wortel, { attributes: true, attributeFilter: ["data-mode", "data-view"] });
+    leesKleuren();
+    wortel.classList.add("levend");
+    kleur();
+    if (document.fonts) document.fonts.ready.then(plan);
+  })();
 
   /* ---- Cijfers als een oud vertrekbord op de luchthaven ----
      Het eindgetal staat al in de html, zodat een schermlezer of een bezoeker

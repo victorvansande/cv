@@ -410,10 +410,19 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   kolommen en bleef rechts een leeg vlak. Contact staat nog op 8 kolommen.
   Onder 900 px vult de naam ook de volle breedte (nov 2026), met dezelfde
   berekening; op een touchscherm zonder de 16 px speling (`pointer: coarse`).
-- **Overgang tussen secties**: `vloei()` in `main.js` geeft elke sectie de
-  achtergrondkleur van de sectie erboven mee (`--vorige`, klasse `.vloeit`),
-  zodat ze bovenaan zacht in elkaar overvloeien (sinds nov 2026 over min(38vh, 360px), eerst 240 px, met een s-curve via tussenstops in oklab, Victors vraag). Herberekend bij een wissel
-  tussen licht en donker.
+- **Eén achtergrond die verkleurt** (dec 2026, Victors keuze A uit twee; vervangt
+  `vloei()`, het verloop bovenaan elke sectie): de secties hebben geen eigen
+  achtergrond meer die mee scrolt. main.js zet één vaste laag `.bg-laag` achter de
+  pagina (klasse `.levend` op `<html>`; de secties `main > .grade`, `main > .sec >
+  .grade` en `footer.grade` worden doorzichtig) en geeft haar de `--g-bg` van de
+  sectie in beeld. Tussen twee secties mengt ze naar de volgende (`--bg-a`, `--bg-b`,
+  `--bg-t`, color-mix in oklab, smoothstep), over een halve schermhoogte (hoogstens
+  420 px, korter bij een kort blok zoals de ingeklapte masterproef), gecentreerd op
+  het moment dat de grens het midden van het scherm passeert. Ook de glazen
+  menubalk tint mee (`--bg-live` op `.nav`). Zet die eigenschappen nooit op `<html>`:
+  dan herrekent elk beeld de stijl van de hele pagina. Zonder script houdt elke
+  sectie haar vaste achtergrond; in de compacte weergave staat de laag uit. Wie een
+  sectie toevoegt, geeft ze een `.grade` met palet op die plaats, dan doet ze vanzelf mee.
 - **Duur bij periodes**: elke periode staat in een `.row-when` met
   `data-periode="2019-09/2026-09"` (of `/nu`, of enkel een jaartal). `zetDuur()`
   in `main.js` rekent daaruit de duur ("7 jaar", "2 mnd") en zet die eronder, in het accent van het hoofdstuk (`.row-dur`, sinds dec 2026). Een schooljaar (vanaf augustus of september tot juni, juli of augustus) rondt af op hele jaren, met de grote vakantie erbij: "sep 2020 - jun 2023" is 3 jaar (Victors vraag, nov 2026).
