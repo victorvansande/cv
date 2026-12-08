@@ -316,6 +316,13 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   van "In één oogopslag" (eerst ook het kader van de Tech Text op de naam, dat
   in dec 2026 verdween); spaarzaam houden, anders verliest het zijn kracht. Niet
   in de PDF's, omdat die knoppen en nummers daar niet staan.
+- **Lichte achtergronden een tikkeltje voller** (dec 2026, Victors vraag: de pastel
+  vibe was goed, maar mocht iets heviger): in de lichte versie kregen de achtergrond
+  (`--g-bg`) en de lijnen (`--g-line`) van elk hoofdstuk 1,4 keer zoveel chroma in
+  OKLCH, met dezelfde helderheid en kleurtoon. Zo blijft het pastel en verschuift
+  geen enkele kleur; het contrast van tekst en accent bleef gelijk (alles boven
+  4,5:1). Eerst bijvoorbeeld Ervaring `#f8e2e2`, nu `#fee0e0`. De gewone grond van
+  de pagina (`#f6f1ea`, ook de theme-color) en de donkere versie bleven zoals ze waren.
 - Het ongebruikte palet `g-bos` (violet met olijf) is in nov 2026 uit `style.css` gehaald.
 - Een nieuw palet moet duidelijk verschillen van deze tabel, in tint en niet
   enkel in helderheid.

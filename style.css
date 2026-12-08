@@ -85,14 +85,14 @@
    datums, duur en plaatsen haalden eerst maar 3,75 tot 4,4 (review D9, nov 2026,
    Victors akkoord). Zelfde kleurtoon, enkel iets donkerder in OKLCH; ook het goud
    van de hero in licht (label "In één oogopslag"). Wie een palet toevoegt, meet dit na. */
-:root[data-mode="light"] .g-eclipse  { --g-bg: #f7ecde; --g-ink: #1b1612; --g-soft: #4d453d; --g-dim: #72685e; --g-line: #e3d6c7; --g-acc: #975d22; }
-:root[data-mode="light"] .g-schelde  { --g-bg: #e3ebf4; --g-ink: #141a21; --g-soft: #46505b; --g-dim: #5e6975; --g-line: #d3dce5; --g-acc: #3a546a; }
-:root[data-mode="light"] .g-theater  { --g-bg: #f8e2e2; --g-ink: #211113; --g-soft: #573d40; --g-dim: #796062; --g-line: #ebd3d4; --g-acc: #ab2833; }
-:root[data-mode="light"] .g-herfst   { --g-bg: #f6edd8; --g-ink: #1d1a10; --g-soft: #4f4835; --g-dim: #726a55; --g-line: #e4dabf; --g-acc: #925614; }
-:root[data-mode="light"] .g-centraal { --g-bg: #e4eeee; --g-ink: #121a1b; --g-soft: #435456; --g-dim: #5c6c6e; --g-line: #d2dfdf; --g-acc: #2c6a6c; }
-:root[data-mode="light"] .g-gracht   { --g-bg: #e3f3ec; --g-ink: #121a17; --g-soft: #42514b; --g-dim: #606f69; --g-line: #d2e0da; --g-acc: #b23a5a; }
-:root[data-mode="light"] .g-urbex    { --g-bg: #e4e8f5; --g-ink: #131620; --g-soft: #444b5c; --g-dim: #606778; --g-line: #d6dae6; --g-acc: #a74221; }
-:root[data-mode="light"] .g-veld     { --g-bg: #e5f3e1; --g-ink: #121a13; --g-soft: #445043; --g-dim: #626f60; --g-line: #d3e0cf; --g-acc: #506e28; }
+:root[data-mode="light"] .g-eclipse  { --g-bg: #fbebd8; --g-ink: #1b1612; --g-soft: #4d453d; --g-dim: #72685e; --g-line: #e7d5c0; --g-acc: #975d22; }
+:root[data-mode="light"] .g-schelde  { --g-bg: #e0ebf8; --g-ink: #141a21; --g-soft: #46505b; --g-dim: #5e6975; --g-line: #d0dde9; --g-acc: #3a546a; }
+:root[data-mode="light"] .g-theater  { --g-bg: #fee0e0; --g-ink: #211113; --g-soft: #573d40; --g-dim: #796062; --g-line: #f2d0d2; --g-acc: #ab2833; }
+:root[data-mode="light"] .g-herfst   { --g-bg: #f9edcf; --g-ink: #1d1a10; --g-soft: #4f4835; --g-dim: #726a55; --g-line: #e8dab4; --g-acc: #925614; }
+:root[data-mode="light"] .g-centraal { --g-bg: #e1efef; --g-ink: #121a1b; --g-soft: #435456; --g-dim: #5c6c6e; --g-line: #cee0e0; --g-acc: #2c6a6c; }
+:root[data-mode="light"] .g-gracht   { --g-bg: #def5eb; --g-ink: #121a17; --g-soft: #42514b; --g-dim: #606f69; --g-line: #cee2d9; --g-acc: #b23a5a; }
+:root[data-mode="light"] .g-urbex    { --g-bg: #e2e8fa; --g-ink: #131620; --g-soft: #444b5c; --g-dim: #606778; --g-line: #d4daeb; --g-acc: #a74221; }
+:root[data-mode="light"] .g-veld     { --g-bg: #e1f5dc; --g-ink: #121a13; --g-soft: #445043; --g-dim: #626f60; --g-line: #d0e2ca; --g-acc: #506e28; }
 /* het donkere zwart onder de doc-chip en de lichtbak blijft: dat is een
    overlay op beeld, geen achtergrond van de pagina */
 
@@ -1298,7 +1298,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
      boven de titel (over de foto), ::after de effen grond tot onderaan .ct-foto
      (die knipt met overflow: hidden). */
   :root[data-mode="light"] .ct-inhoud :is(.contact, .contact-list) {
-    --g-bg: #e5f3e1; --g-ink: #121a13; --g-soft: #445043; --g-dim: #626f60; --g-line: #d3e0cf; --g-acc: #506e28;
+    --g-bg: #e1f5dc; --g-ink: #121a13; --g-soft: #445043; --g-dim: #626f60; --g-line: #d0e2ca; --g-acc: #506e28;
     color: var(--g-ink);
   }
   :root[data-mode="light"] .ct-inhoud .contact { position: relative; }
