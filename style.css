@@ -1451,7 +1451,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    1,45 s animatie. Nu wordt de naam meteen op zijn eigen plaats getypt, in
    Special Elite, de letter van de typemachine, met een wagentje eronder.
    Daarna zet elke letter zich van links naar rechts om naar de letter van de
-   site, en komt de rest van de pagina scherp. Zo'n 2,6 s vanaf de eerste
+   site, en komt de rest van de pagina scherp. Zo'n 3,5 s vanaf de eerste
    letter, en elke klik, tik, toets of scroll slaat de rest over.
    De animaties zelf lopen in main.js ("Intro Drukproef", Web Animations API);
    hier enkel de beginstand en de twee lettertypes. Zolang .intro-wacht op
@@ -1496,8 +1496,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   text-shadow: .012em .008em .02em color-mix(in oklab, var(--g-ink) 50%, transparent);
   filter: url(#vel-inkt); pointer-events: none;
 }
-.hero-name .tch.dp-zet { animation: dp-inkt .5s cubic-bezier(.2, .7, .2, 1) both; }
-.hero-name .tch.dp-zet::after { animation: dp-uit .32s ease-out both; }
+.hero-name .tch.dp-zet { animation: dp-inkt .56s cubic-bezier(.3, .6, .25, 1) both; }
+.hero-name .tch.dp-zet::after { animation: dp-uit .36s ease-out both; }
 @keyframes dp-inkt {
   from { color: transparent; -webkit-text-fill-color: transparent; filter: blur(4px); }
   35% { color: transparent; -webkit-text-fill-color: transparent; }

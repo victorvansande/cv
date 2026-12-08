@@ -131,11 +131,16 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   geladen is (`window.__drukproef`). Zolang `intro-wacht` staat, is enkel de naam
   er. De naam wordt op zijn eigen plaats getypt in Special Elite (`.tch.dp-tm`,
   een laag `::after` met de inktfilter `#vel-inkt`, zoals de aanslag bij hover),
-  met een wagentje eronder (`.dp-wagen`), 35 tot 70 ms per letter. Daarna zet elke
-  letter zich om naar de letter van de site (`.dp-zet`, 26 ms na elkaar), en komt
-  de rest scherp: de foto (filter op haar eigen gradering, anders springt ze), het
-  bijschrift, de pil (opent naast "Victor"), de tekst, de essentie, de menubalk en
-  de secties eronder. Zo'n 2,6 s vanaf de eerste letter. Elke klik, tik, toets of
+  met een wagentje eronder (`.dp-wagen`), 55 tot 85 ms per letter en 120 ms extra
+  bij een nieuw woord. Dan 320 ms rust, zodat je de naam leest. Daarna zet elke
+  letter zich om naar de letter van de site (`.dp-zet`, 38 ms na elkaar, 0,56 s),
+  en komt de rest in de volgorde van de blik: de foto (vanaf 0,2 s, 1,5 s, filter op
+  haar eigen gradering, anders springt ze), de pil zodra "Victor" omgezet is
+  (0,52 s), de tekst van boven naar onder (0,7 / 0,84 / 1 s, scherp en 10 px
+  omhoog), het bijschrift, en als laatste de menubalk en de secties eronder
+  (1,1 s). Zo'n 3,5 s vanaf de eerste letter. De eerste versie (2,6 s, alles binnen
+  0,3 s na elkaar) voelde gejaagd (Victors feedback, dec 2026); alle tijden staan
+  samen in `T` in main.js. Elke klik, tik, toets of
   scroll slaat de rest over (`opruimen()`). Alles in `main.js` onder "Intro
   Drukproef", met de Web Animations API (`fill: both`); de css in `style.css` onder
   dezelfde naam. Start pas als de lettertypes en de foto binnen zijn, met een dop

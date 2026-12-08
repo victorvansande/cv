@@ -309,8 +309,8 @@
      plaats getypt, in Special Elite, met een wagentje eronder. Daarna zet elke
      letter zich van links naar rechts om naar de letter van de site, en komt
      de rest van de pagina scherp: de foto, het bijschrift, de pil, de tekst, de
-     menubalk en de secties eronder. Zo'n 2,6 s vanaf de eerste letter. Elke
-     klik, tik, toets of scroll slaat de rest meteen over.
+     menubalk en de secties eronder. Zo'n 3,5 s vanaf de eerste letter. Elke
+     klik, tik, toets of scroll slaat de rest meteen over. De tijden staan in T.
      De css staat in style.css onder "Intro Drukproef". Alles loopt met de Web
      Animations API en fill: both; opruimen() haalt alles weer weg. */
   (() => {
@@ -370,30 +370,55 @@
     };
     SLAAT_OVER.forEach((t) => addEventListener(t, opruimen, { capture: true, passive: true }));
 
-    /* typen in een menselijk ritme: 35 tot 70 ms per letter, iets langer bij
-       een nieuw woord; de veertien letters duren zo rond 0,85 s */
+    /* De tijdlijn op één plek (dec 2026, tweede ronde). De eerste versie
+       duurde 2,6 s maar voelde gejaagd: de letters kwamen sneller dan een
+       typemachine (rond 50 ms), na de laatste letter was er geen moment om de
+       naam te lezen, de veertien letters zetten zich om in 0,36 s (één flits),
+       en daarna begonnen zeven delen binnen 0,3 s, zodat alles tegelijk kwam.
+       Nu in drie bewegingen met elk hun eigen tempo: typen, een korte rust,
+       omzetten, en dan de pagina in een volgorde die de blik volgt: eerst de
+       foto, dan de pil naast de naam zodra "Victor" omgezet is, dan de tekst
+       van boven naar onder, en als laatste de menubalk en de rest. Zo'n 3,5 s
+       vanaf de eerste letter; vanaf 2,6 s staat alles wat belangrijk is. */
+    const T = {
+      voor: 420,                 // het wagentje knippert eerst even alleen
+      letter: [55, 85],          // per letter, willekeurig daartussen
+      woord: 120,                // extra bij een nieuw woord
+      rust: 320,                 // na de laatste letter: de naam even laten staan
+      zetStap: 38,               // omzetten, letter na letter (duur in style.css: .56 s)
+      foto: 200, fotoDuur: 1500, // vanaf de start van het omzetten
+      pil: 520, pilDuur: 800,
+      onder: 700, side: 840, ess: 1000, tekstDuur: 950,
+      cap: 900, capDuur: 800,
+      nav: 1100, restDuur: 850,
+      einde: 2000,
+    };
+    const ZACHT = "cubic-bezier(.3, .6, .25, 1)";
+
+    /* typen in een menselijk ritme, met een korte druk van de toets */
     const typ = (start, dan) => {
       let t = start;
       zetWagen(letters[0], false);
       letters.forEach((l, i) => {
         const nieuwWoord = i > 0 && l.parentElement !== letters[i - 1].parentElement;
-        t += 35 + Math.random() * 35 + (nieuwWoord ? 60 : 0);
+        t += (i ? T.letter[0] + Math.random() * (T.letter[1] - T.letter[0]) : 0) + (nieuwWoord ? T.woord : 0);
         later(() => {
           wagen.classList.remove("knip");
           l.classList.add("dp-aan", "dp-tm");
-          anim(l, [{ opacity: 0, transform: "translateY(-.04em)" }, { opacity: 1, transform: "none" }], { duration: 90, easing: "ease-out" });
+          anim(l, [{ opacity: 0, transform: "translateY(-.05em)" }, { opacity: 1, transform: "none" }], { duration: 110, easing: "ease-out" });
           zetWagen(l, true);
         }, t);
       });
-      later(() => wagen.classList.add("knip"), t + 60);
-      later(dan, t + 120);
+      later(() => wagen.classList.add("knip"), t + 80);
+      later(dan, t + T.rust);
     };
 
-    const fade = (el, vertraging, duur = 700) => anim(el, [{ opacity: 0 }, { opacity: 1 }], { duration: duur, delay: vertraging });
-    const scherp = (el, vertraging, duur = 900) =>
-      anim(el, [{ opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0)" }], { duration: duur, delay: vertraging });
+    const fade = (el, vertraging, duur) => anim(el, [{ opacity: 0 }, { opacity: 1 }], { duration: duur, delay: vertraging, easing: ZACHT });
+    // de tekst komt scherp en schuift een klein eind omhoog
+    const scherp = (el, vertraging) =>
+      anim(el, [{ opacity: 0, filter: "blur(6px)", transform: "translateY(10px)" }, { opacity: 1, filter: "blur(0)", transform: "none" }], { duration: T.tekstDuur, delay: vertraging, easing: ZACHT });
     // de pil opent naast "Victor" terwijl de foto erin licht uitzoomt; enkel als ze past
-    const pilOpen = (vertraging, duur = 700) => {
+    const pilOpen = (vertraging, duur) => {
       if (!deel.pil || !deel.pil.classList.contains("toon")) return;
       anim(deel.pil, [{ opacity: 1, clipPath: "inset(0 100% 0 0 round var(--pr, 14px))" }, { opacity: 1, clipPath: "inset(0 0 0 0 round var(--pr, 14px))" }], { duration: duur, delay: vertraging });
       anim(deel.pilImg, [{ transform: "scale(1.18)" }, { transform: "none" }], { duration: duur, delay: vertraging });
@@ -401,23 +426,21 @@
     // de foto heeft in rust een eigen gradering (filter): de animatie eindigt daarop, anders springt ze
     const basis = () => { const f = deel.beeld ? getComputedStyle(deel.beeld).filter : "none"; return f === "none" ? "" : f + " "; };
 
-    /* na het typen zet elke letter zich om, van links naar rechts; de pagina
+    /* na de rust zet elke letter zich om, van links naar rechts; de pagina
        komt al terwijl de laatste letters zich omzetten */
     const toon = () => {
-      anim(wagen, [{ opacity: 1 }, { opacity: 0 }], { duration: 260 });
-      letters.forEach((l, i) => later(() => l.classList.add("dp-zet"), i * 26));
-      later(() => {
-        later(() => letters.forEach((l) => l.classList.remove("dp-tm", "dp-zet")), 520);
-        const g = basis();
-        wortel.classList.remove("intro-wacht");
-        anim(deel.beeld, [{ opacity: 0, filter: g + "blur(10px)" }, { opacity: 1, filter: g + "blur(0)" }], { duration: 1100 });
-        fade(deel.cap, 250);
-        pilOpen(60);
-        scherp(deel.onder, 120); scherp(deel.side, 200); scherp(deel.ess, 300);
-        fade(deel.nav, 250, 600);
-        rest.forEach((el) => fade(el, 300));
-        later(opruimen, 1250);
-      }, letters.length * 26 + 80);
+      anim(wagen, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-out" });
+      letters.forEach((l, i) => later(() => l.classList.add("dp-zet"), i * T.zetStap));
+      later(() => letters.forEach((l) => l.classList.remove("dp-tm", "dp-zet")), (letters.length - 1) * T.zetStap + 600);
+      const g = basis();
+      wortel.classList.remove("intro-wacht");
+      anim(deel.beeld, [{ opacity: 0, filter: g + "blur(8px)", transform: "scale(1.03)" }, { opacity: 1, filter: g + "blur(0)", transform: "none" }], { duration: T.fotoDuur, delay: T.foto, easing: ZACHT });
+      pilOpen(T.pil, T.pilDuur);
+      scherp(deel.onder, T.onder); scherp(deel.side, T.side); scherp(deel.ess, T.ess);
+      fade(deel.cap, T.cap, T.capDuur);
+      fade(deel.nav, T.nav, T.restDuur);
+      rest.forEach((el) => fade(el, T.nav, T.restDuur));
+      later(opruimen, T.einde);
     };
 
     /* start zodra het lettertype en de foto binnen zijn, met een dop van 1,2 s:
@@ -436,7 +459,7 @@
       if (document.visibilityState !== "visible") { opruimen(); return; }
       scrollTo(0, 0);
       if (window.__pilZet) window.__pilZet();
-      typ(220, toon);
+      typ(T.voor, toon);
     });
   })();
 

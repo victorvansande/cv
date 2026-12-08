@@ -125,8 +125,8 @@ het ontwerp en over de stappen bij een wijziging.
   1,45 s intro. Nu wordt de naam meteen op zijn eigen plaats in de hero getypt,
   in Special Elite met een wagentje eronder; daarna zet elke letter zich van
   links naar rechts om naar de letter van de site, en komt de rest van de pagina
-  scherp (foto, pil, tekst, menubalk, secties). Zo'n 2,6 s vanaf de eerste
-  letter, en elke klik, tik, toets of scroll slaat de rest over. Geen intro bij
+  scherp (foto, pil, tekst, menubalk, secties). Zo'n 3,5 s vanaf de eerste
+  letter (eerst 2,6 s, zie hieronder), en elke klik, tik, toets of scroll slaat de rest over. Geen intro bij
   minder beweging, in de compacte weergave, bij een herbezoek in dezelfde sessie
   of bij een link naar een sectie. Daarmee vielen ook de keuze licht/donker op
   het vel en het pijltje weg; licht/donker staat in de menubalk. Niet gekozen:
@@ -134,6 +134,13 @@ het ontwerp en over de stappen bij een wijziging.
   C "Landen" (groot getypt in het midden, de naam krimpt naar zijn plaats) en
   D "Ontwikkelen" (alles verschijnt tegelijk uit het donker, als een foto in het
   bad). Het vel papier niet opnieuw voorstellen, tenzij Victor erom vraagt.
+  Tweede ronde (Victors feedback: "rushed, net iets te snel op elkaar"): de eerste
+  versie typte sneller dan een typemachine, liet geen moment om de naam te lezen,
+  zette alle letters om in één flits en liet zeven delen binnen 0,3 s beginnen.
+  Nu drie bewegingen met elk hun tempo (typen, korte rust, omzetten) en daarna
+  een volgorde die de blik volgt: foto, pil, tekst van boven naar onder, menubalk
+  en rest. Eén zachte uitloop voor alles. Zo'n 3,5 s; alles wat telt, staat er na
+  2,6 s, en overslaan kan altijd.
 - **Mailkeuze** (nov 2026, Victors vraag): mailto opende op zijn pc Edge. Elke
   mailto-link opent nu een klein menu (Gmail, Outlook, eigen mailprogramma,
   adres kopiëren) in de kleuren van zijn hoofdstuk.
