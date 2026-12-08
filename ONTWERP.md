@@ -371,6 +371,18 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 - Elk gebaar heeft een alternatief met een klik of toets (galerij: pijltjes;
   intro: elke klik, tik, toets of scroll slaat ze over; kaart: "Draai om").
 
+- **Tijdens het scrollen reageert de pagina niet op de muis** (dec 2026, Victors
+  vraag "doe wat het beste is"): hij vond het scrollen soms plots sneller of
+  stokkend. Gemeten in Chromium: geen verspringende inhoud, maar met de muis stil
+  midden op de pagina zoomden de foto's die onder de cursor door schoven in, en een
+  opengeklapte carrousel ving het wiel, zodat de pagina bleef hangen. Een onzichtbaar
+  schild zolang er gescrold wordt lost beide op; de traagste 5 % van de beelden ging
+  van 23 naar 17 ms, op een trage processor van 11 tot 24 haperende beelden naar 2
+  tot 3. Wie stilstaat boven een carrousel, draait die zoals voorheen met het wiel.
+  Niet gedaan: een bibliotheek voor "glad" scrollen (maakt het net onnatuurlijk) en
+  een zachter vastklikken in de compacte weergave (Victor merkte het op de volledige
+  pagina).
+
 ## 5. Vormen en maten
 
 - **Sectiekoppen:** titel en tekst ernaast staan op elkaar uitgelijnd: de

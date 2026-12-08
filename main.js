@@ -634,6 +634,38 @@
     document.addEventListener("close", () => sluit(false), true); // een venster dat sluit, neemt het menu mee
   })();
 
+  /* ---- Tijdens het scrollen reageert de pagina niet op de muis (dec 2026) ----
+     Victor vond het scrollen soms vreemd: plots sneller, of het stokte. Gemeten:
+     scrol je met het wiel terwijl de muis stil op de pagina staat, dan schuiven
+     foto's, waaiers en carrousels onder de cursor door. Elke foto zoomt dan in
+     (hover), een waaier waaiert open, en een opengeklapte carrousel vangt het wiel
+     (wielStappen in galerij.js): de pagina stopte plots en ging pas verder als de
+     carrousel voorbij was. Zolang er gescrold wordt, ligt daarom een onzichtbaar
+     schild over de pagina (.scrol-schild, onder de menubalk): het wiel blijft bij
+     de pagina, er start geen hover en de browser hoeft niets opnieuw te tekenen.
+     160 ms na de laatste beweging verdwijnt het; wie stilstaat boven een carrousel
+     en dan het wiel draait, draait de carrousel zoals voorheen. Eerst stond hier
+     een klasse op <html> met pointer-events: none op de inhoud: dat herrekende bij
+     elk begin van het scrollen de stijl van de hele pagina, en het schild meet
+     beter (de traagste 5 % van de beelden 17 ms in plaats van 23). Niet zolang een
+     muisknop ingedrukt is (tekst selecteren terwijl de pagina meescrolt, de
+     scrollbalk slepen), en enkel met een muis. */
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let scrolTik = 0, aan = false, knopIn = false;
+    const schild = document.createElement("div");
+    schild.className = "scrol-schild"; schild.setAttribute("aria-hidden", "true");
+    document.body.appendChild(schild);
+    addEventListener("pointerdown", () => { knopIn = true; }, true);
+    addEventListener("pointerup", () => { knopIn = false; }, true);
+    addEventListener("pointercancel", () => { knopIn = false; }, true);
+    addEventListener("scroll", () => {
+      if (knopIn) return;
+      if (!aan) { aan = true; schild.style.display = "block"; }
+      clearTimeout(scrolTik);
+      scrolTik = setTimeout(() => { aan = false; schild.style.display = ""; }, 160);
+    }, { passive: true });
+  }
+
   /* ---- Eén achtergrond die verkleurt (dec 2026, Victors keuze A) ----
      De secties hebben geen eigen achtergrond meer die mee omhoog scrolt: één
      vaste laag achter de pagina (.bg-laag) neemt de grondkleur aan van de sectie

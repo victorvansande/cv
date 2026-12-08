@@ -423,6 +423,16 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   dan herrekent elk beeld de stijl van de hele pagina. Zonder script houdt elke
   sectie haar vaste achtergrond; in de compacte weergave staat de laag uit. Wie een
   sectie toevoegt, geeft ze een `.grade` met palet op die plaats, dan doet ze vanzelf mee.
+- **Scrollen zonder hover** (dec 2026, Victor vond het scrollen soms vreemd: plots
+  sneller of stokkend): zolang de pagina scrolt, legt main.js een onzichtbaar schild
+  over de inhoud (`.scrol-schild`, z-index 90, onder de menubalk), en 160 ms na de
+  laatste beweging haalt het dat weg. Zo vangt een opengeklapte carrousel het wiel
+  niet meer als ze onder een stilstaande cursor door schuift (gemeten: de pagina bleef
+  daar hangen), en starten er geen hovers op foto's en waaiers. Enkel met een muis,
+  niet zolang een muisknop ingedrukt is (tekst selecteren). Geen klasse op `<html>`
+  met pointer-events: dat herrekende bij elk begin van het scrollen de hele stijl en
+  mat slechter. Geen bibliotheek die het scrollen overneemt (Lenis en dergelijke):
+  die maken het scrollen net onnatuurlijk.
 - **Duur bij periodes**: elke periode staat in een `.row-when` met
   `data-periode="2019-09/2026-09"` (of `/nu`, of enkel een jaartal). `zetDuur()`
   in `main.js` rekent daaruit de duur ("7 jaar", "2 mnd") en zet die eronder, in het accent van het hoofdstuk (`.row-dur`, sinds dec 2026). Een schooljaar (vanaf augustus of september tot juni, juli of augustus) rondt af op hele jaren, met de grote vakantie erbij: "sep 2020 - jun 2023" is 3 jaar (Victors vraag, nov 2026).

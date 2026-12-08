@@ -1752,6 +1752,13 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .docbox-blad { background: color-mix(in srgb, var(--g-bg) 45%, transparent); }
 }
 
+/* ---------- Tijdens het scrollen geen hover (main.js, .scrol-schild) ----------
+   Zolang de pagina scrolt, ligt een onzichtbaar schild over de inhoud: het wiel
+   gaat niet naar wat toevallig onder de cursor door schuift (een carrousel ving
+   het anders en de pagina stokte), en er start geen hover op foto's of waaiers.
+   Onder de menubalk (z-index 100), die blijft bedienbaar. */
+.scrol-schild { display: none; position: fixed; inset: 0; z-index: 90; }
+
 /* ---------- Eén achtergrond die verkleurt (dec 2026, Victors keuze A) ----------
    main.js (klasse .levend op <html>) zet één vaste laag achter de pagina, die de
    grondkleur van de sectie in beeld aanneemt en tussen twee secties naar de
