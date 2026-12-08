@@ -119,6 +119,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   twee knoppen "Nederlands" en "English" (`.taal-keuze`, `aria-pressed`, elke taal
   in haar eigen taal). Enkel licht/donker staat nog los in de menubalk; de oude
   knop "NL EN" (`.lang-toggle`) is weg.
+  De schakelaars in het paneel staan aan in wijnrood, Victors lievelingskleur
+  (`--c-acc`, dat enkel daar dient: `#96324e` in licht met een lichte knop, `#a6415c`
+  in donker voor 3:1 tegen de grond; dec 2026, zie ONTWERP.md).
 - **Vertalingen.** Nederlands staat inline in `index.html` met `data-i18n="sleutel"`.
   Engels staat in `window.I18N.en` in `i18n.js`, als template literals. Elke
   nieuwe zichtbare tekst krijgt dus een sleutel in beide bestanden, ook
@@ -574,7 +577,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `.hero-side`, direct na de h1. Op de pc staat ze in rij 2 van het raster (de naam
   in rij 1, `.hero-side` over beide rijen, `grid-template-rows: auto 1fr`, anders
   verdeelde het raster de extra hoogte van de tekst rechts ook over de rij van de
-  naam). De regel staat in de intro mee in de trap (`v-rest`, 0,5 s). De selector
+  naam). De regel komt in de intro als eerste van de tekst in beeld (`T.onder`, 0,7 s). De selector
   is `.hero > .hero-onder`: de algemene `.hero-meta` staat verderop en won anders.
 - De openingszin van de hero (`hero_role` in `.hero-lead`) loopt van karmijn naar
   goud zoals de heroknoppen (Victors keuze, nov 2026), een gewone inline span met
@@ -659,6 +662,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
     `2` geven, en kijk of het laatste item van de zijkolom op blad 1 er nog staat
     (blad 1 heeft `overflow: hidden`, dus wat niet past valt stil weg).
   - `cv-print.html` volgt sinds nov 2026 de stijl van de site, op wit papier.
+    Accenten zoals op de site: goud voor de labels en de kop, elk hoofdstuk zijn
+    eigen kleur, en één keer wijnrood (`#96324e`): de huidige rol in de kop, zoals
+    het karmijn naast het goud in de hero (dec 2026). Niet meer: naast het
+    theaterrood van Gekkoo leest het als een vergissing.
     De contactgegevens staan rechts in de kop (`.hd-right`, zonder LinkedIn),
     even hoog als de naam: een script onderaan kiest de lettergrootte (regelafstand
     1,7, hoogstens 12 pt) zodat de eerste regel op de bovenkant van de hoofdletters

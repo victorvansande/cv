@@ -567,7 +567,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* een foto bij de werkgever, klein onder de beschrijving; een klik opent de lichtbak */
 .org-foto { margin: 20px 0 0; }
 .org-foto .diploma-thumb { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-.org-foto .diploma-thumb img { display: block; width: 100%; height: auto; aspect-ratio: auto; border-radius: var(--r-m); }
+/* "auto 4 / 3": de eigen verhouding van de foto, en 4:3 zolang ze nog niet binnen is.
+   Met enkel "auto" was ze tot dan 0 px hoog en schoof de tekst eronder op (audit dec 2026) */
+.org-foto .diploma-thumb img { display: block; width: 100%; height: auto; aspect-ratio: auto 4 / 3; border-radius: var(--r-m); }
 .org-foto figcaption { margin-top: 8px; font-size: .83rem; letter-spacing: .06em; color: var(--g-dim); }
 .org > .rows { grid-column: 5 / span 8; }
 /* Eén lijn bovenaan over beide kolommen, en links even veel ruimte als in een
@@ -1616,6 +1618,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .ref-lijst > li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 14px; align-items: start; padding: 18px 0; border-top: 1px solid var(--g-line); }
 .ref-ini { width: 44px; height: 44px; border-radius: var(--r-m); display: grid; place-items: center; font-family: var(--font-head); font-weight: 700;
   background: color-mix(in oklab, var(--g-acc) 16%, transparent); color: var(--g-acc); }
+/* in licht een lichter vlak en een iets diepere letter: eerst haalden de letters maar 4,0 tot 4,4:1 (audit dec 2026) */
+:root[data-mode="light"] .ref-ini { background: color-mix(in oklab, var(--g-acc) 9%, transparent); color: color-mix(in oklab, var(--g-acc) 90%, var(--g-ink)); }
 .ref-wie b { display: block; font-weight: 600; }
 .ref-wie > span { display: block; font-size: .89rem; color: var(--g-dim); line-height: 1.4; }
 .ref-contact { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .89rem; margin-top: 8px; }
@@ -1729,7 +1733,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    hero, dus ook de eerste compacte kaart en de 404-pagina krijgen het. Op de
    knoppen loopt het verloop van karmijn (links) via een mengtint naar goud
    (rechts); de nummers van "In één oogopslag"
-   staan in karmijn, net als het kader van de Tech Text op de naam. */
+   staan in karmijn. */
 .g-eclipse { --g-acc2: #d75363; }
 :root[data-mode="light"] .g-eclipse { --g-acc2: #a3203a; }
 .g-eclipse .facts dt::before { color: var(--g-acc2); }
