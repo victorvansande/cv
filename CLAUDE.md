@@ -68,7 +68,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - **Solliciteren** (sinds dec 2026, Victors vraag): stuurt Victor een vacature
   door, of typt hij `/solliciteer`, volg dan de skill in
   `.claude/skills/solliciteer/` (`SKILL.md`). Die maakt een motivatiebrief en een
-  aangepast cv als PDF in de scratchpad, met een sjabloon voor de brief in de stijl
+  aangepast cv als PDF in de scratchpad, en een begeleidende mail die klaar is om
+  te versturen, met een sjabloon voor de brief in de stijl
   van `cv-print.html` en een script dat maakt en controleert (`maak.js`). De map
   begint met een punt, dus Jekyll zet ze niet op de site.
 - **Domein** (sinds nov 2026): de site draait op `victorvansande.be` (bestand

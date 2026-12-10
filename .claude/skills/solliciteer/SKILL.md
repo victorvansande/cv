@@ -1,12 +1,13 @@
 ---
 name: solliciteer
-description: Maakt voor één vacature een sollicitatiepakket voor Victor Van Sande, een motivatiebrief en een aangepast cv als PDF, in de stijl van victorvansande.be en met inhoud enkel uit zijn site. Gebruik dit als Victor een vacature doorstuurt (pdf, link of tekst) of vraagt om een motivatiebrief, een sollicitatie, een aangepast cv of een sollicitatiepakket.
+description: Maakt voor één vacature een sollicitatiepakket voor Victor Van Sande, een motivatiebrief en een aangepast cv als PDF en een begeleidende mail, in de stijl van victorvansande.be en met inhoud enkel uit zijn site. Gebruik dit als Victor een vacature doorstuurt (pdf, link of tekst) of vraagt om een motivatiebrief, een sollicitatie, een aangepast cv of een sollicitatiepakket.
 ---
 
 # Sollicitatiepakket
 
 Victor geeft een vacature (pdf, link of geplakte tekst; als argument: $ARGUMENTS).
-Jij maakt er een motivatiebrief en een aangepast cv voor, als twee PDF's. Je werkt
+Jij maakt er een motivatiebrief en een aangepast cv voor, als twee PDF's, en een
+begeleidende mail die klaar is om te versturen. Je werkt
 alles af zonder tussentijds te vragen. Vraag enkel iets als een harde eis van de
 vacature volledig buiten zijn profiel valt, zoals een ander vakgebied of een
 verplicht diploma dat hij niet heeft.
@@ -139,7 +140,36 @@ site staan. De masterproef komt niet als apart luik terug (Victors keuze).
 **ATS-versie.** Verloopt de sollicitatie via een portaal of scansoftware, maak dan
 ook de ATS-versie uit `cv-print-ats.html`, met dezelfde inhoudelijke aanpassingen.
 
-## 5. Maken en controleren
+## 5. Begeleidende mail
+
+Altijd, ook als de vacature niet om een mail vraagt (via een portaal dient de mail
+dan als tekst voor een vrij veld of als opvolging). De mail is volledig af: Victor
+kopieert hem en voegt de PDF's toe, zonder iets in te vullen.
+
+**Inhoud.**
+- **Aan**: het adres uit de vacature, en de contactpersoon als die er een noemt.
+- **Onderwerp**: "Sollicitatie <functie zoals in de vacature>, Victor Van Sande".
+  Vermeldt de vacature een referentienummer, dan komt dat erbij.
+- **Bijlagen**: de bestandsnamen van de PDF's die hij meestuurt.
+- **Tekst**: zo'n 60 tot 100 woorden, in drie korte alinea's, met dezelfde aanhef
+  en dezelfde aanspreekvorm (jullie of u) als de brief:
+  1. Waarvoor hij solliciteert, en dat cv en motivatiebrief in de bijlage zitten.
+  2. Eén of twee zinnen met zijn sterkste punt voor deze vacature, met een feit of
+     cijfer. Niet de openingszin van de brief herhalen.
+  3. Beschikbaarheid en een vriendelijke uitnodiging voor een gesprek.
+- **Slot**: "Met vriendelijke groeten," en daaronder Victor Van Sande, 0479 87 81 52
+  en victorvansande.be, elk op een eigen regel.
+
+**Toon.** Kort, duidelijk en professioneel, maar vriendelijk. Toon enthousiasme met
+woorden, waar het past ("Ik zou erg graag …", "sprak me meteen aan"), maar zonder
+uitroeptekens en zonder overdrijven. Dezelfde stijlregels als de brief (stap 3):
+geen streepjes, geen AI-taal. Gewone tekst zonder opmaak, zodat hij in elk
+mailprogramma goed overkomt.
+
+**Bestand.** Schrijf de mail ook weg als "Mail Victor Van Sande - <Bedrijf>.txt" in
+dezelfde map, met de regels Aan, Onderwerp en Bijlagen bovenaan.
+
+## 6. Maken en controleren
 
 - Werk in de scratchpad, in `brieven/<bedrijf>/`.
 - Namen:
@@ -161,15 +191,19 @@ Dit script geeft het volgende terug:
 
 Herstel en draai opnieuw tot alles "ok" is.
 
-## 6. Grenzen
+## 7. Grenzen
 
 - Niets van een sollicitatie in de repo zetten, niet committen en niet pushen: de
   repo is publiek (CLAUDE.md, "Geen sollicitatie-specifieke cv's").
-- Geen mails versturen en niets indienen.
+- Geen mails versturen, geen concepten in Gmail aanmaken en niets indienen, tenzij
+  Victor daar uitdrukkelijk om vraagt.
 
-## 7. Wat Victor terugkrijgt
+## 8. Wat Victor terugkrijgt
 
-- Beide PDF's (of drie, met de ATS-versie) via SendUserFile, met het volledige pad.
+- Beide PDF's (of drie, met de ATS-versie) en het tekstbestand met de mail via
+  SendUserFile, met het volledige pad.
+- De mail ook in het antwoord zelf, in een codeblok, zodat hij met één klik te
+  kopiëren is: eerst Aan, Onderwerp en Bijlagen, dan de tekst.
 - De tabel uit stap 2, kort.
 - Wat er in het cv veranderd is, in een paar regels.
 - Een genummerde lijst met wat hij zelf moet nakijken: gaten, afgeleide beweringen,
