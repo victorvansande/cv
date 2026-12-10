@@ -31,13 +31,13 @@
   .adres b { color: var(--ink); font-weight: 600; }
   .lbl { font-size: 7pt; font-weight: 600; letter-spacing: 1.3pt; text-transform: uppercase; color: var(--goud); margin-bottom: 1.2mm; }
   .datum { text-align: right; }
-  .onderwerp { margin-top: 6.5mm; display: flex; align-items: baseline; gap: 3mm; }
-  .onderwerp h2 { font-family: var(--head); font-weight: 700; font-size: 19pt; line-height: .95; text-transform: uppercase; letter-spacing: .2pt; color: var(--goud); }
-  .onderwerp .ln { flex: 1; height: 1px; background: var(--line); align-self: center; }
+  /* onderwerp en naam in gewone tekst, zoals de rest van de brief (Victors keuze,
+     dec 2026: de koppen in Big Shoulders waren te veel opmaak) */
+  .onderwerp { margin-top: 6.5mm; }
   .tekst { margin-top: 5mm; max-width: 162mm; }
   .tekst p { margin-bottom: 2.8mm; text-wrap: pretty; }
   .groet { margin-top: 4mm; }
-  .naam { font-family: var(--head); font-weight: 800; font-size: 17pt; text-transform: uppercase; letter-spacing: .3pt; margin-top: 5.5mm; line-height: 1; }
+  .naam { margin-top: 5.5mm; }
 </style>
 </head>
 <body>
@@ -71,7 +71,7 @@
     </div>
   </div>
 
-  <div class="onderwerp"><h2>Sollicitatie FUNCTIE</h2><span class="ln"></span></div>
+  <p class="onderwerp">Sollicitatie FUNCTIE</p>
 
   <div class="tekst">
     <p>AANHEF,</p>
@@ -92,7 +92,7 @@
     <p>ALINEA 5</p>
 
     <p class="groet">Met vriendelijke groeten,</p>
-    <div class="naam">Victor Van Sande</div>
+    <p class="naam">Victor Van Sande</p>
   </div>
 </section>
 <script>
