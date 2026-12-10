@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Victor Van Sande, motivatiebrief BEDRIJF</title>
+<!-- De base wijst naar de root van de repo, zodat lettertypes en foto's laden;
+     vervang REPO door het absolute pad (in de cloud /home/user/cv). -->
+<base href="file:///REPO/">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root { --head: "Big Shoulders Display", "Arial Narrow", sans-serif; --ink: #17130f; --soft: #4a443d; --dim: #7d756c; --line: #e2ddd6; --goud: #9a6430; --link: #2c6194; }
+  html, body { background: #fff; }
+  body { font-family: "Familjen Grotesk", "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 9.25pt; line-height: 1.56; -webkit-font-smoothing: antialiased; }
+  .sheet { width: 210mm; height: 297mm; padding: 11mm 14mm 11mm; position: relative; overflow: hidden; }
+  .band { width: 100%; height: 18mm; object-fit: cover; display: block; border-radius: 1.6mm; }
+  .hd { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; margin-top: 4.5mm; }
+  .hd h1 { font-family: var(--head); font-weight: 800; font-size: 40pt; line-height: .86; text-transform: uppercase; letter-spacing: .2pt; position: relative; }
+  .hd .role { font-weight: 600; font-size: 10.4pt; margin-top: 2.6mm; }
+  .hd .role span { color: #96324e; }
+  .hd-right { align-self: flex-start; text-align: right; font-size: 8.3pt; color: var(--soft); line-height: 1.75; }
+  .hd-right b { color: var(--ink); font-weight: 500; }
+  .pil { position: absolute; border-radius: 1.6mm; overflow: hidden; display: none; }
+  .pil img { position: absolute; display: block; max-width: none; }
+  .rule { height: 1px; background: var(--ink); margin-top: 4mm; }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: .07em; }
+  .hd-right a { color: var(--link); }
+
+  .adres { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 5.5mm; font-size: 8.8pt; color: var(--soft); line-height: 1.6; }
+  .adres b { color: var(--ink); font-weight: 600; }
+  .lbl { font-size: 7pt; font-weight: 600; letter-spacing: 1.3pt; text-transform: uppercase; color: var(--goud); margin-bottom: 1.2mm; }
+  .datum { text-align: right; }
+  .onderwerp { margin-top: 6.5mm; display: flex; align-items: baseline; gap: 3mm; }
+  .onderwerp h2 { font-family: var(--head); font-weight: 700; font-size: 19pt; line-height: .95; text-transform: uppercase; letter-spacing: .2pt; color: var(--goud); }
+  .onderwerp .ln { flex: 1; height: 1px; background: var(--line); align-self: center; }
+  .tekst { margin-top: 5mm; max-width: 162mm; }
+  .tekst p { margin-bottom: 2.8mm; text-wrap: pretty; }
+  .groet { margin-top: 4mm; }
+  .naam { font-family: var(--head); font-weight: 800; font-size: 17pt; text-transform: uppercase; letter-spacing: .3pt; margin-top: 5.5mm; line-height: 1; }
+</style>
+</head>
+<body>
+<section class="sheet">
+  <img class="band" src="assets/photos/zonsverduistering.jpg" alt="">
+  <header class="hd">
+    <div>
+      <h1><span class="nm-1">Victor</span><br><span class="nm-2">Van Sande</span><span class="pil"><img src="assets/victor-profiel.jpg" alt=""></span></h1>
+      <p class="role">Communicatie, content en events <span>· Fondsenwerver bij Gekkoo</span></p>
+    </div>
+    <div class="hd-right">
+      Regio Herentals en Antwerpen<br>
+      Voltijds beschikbaar vanaf januari 2027<br>
+      <b><a href="mailto:victorvansande@gmail.com">victorvansande@gmail.com</a></b><br>
+      <b><a href="tel:+32479878152">0479&nbsp;87&nbsp;81&nbsp;52</a></b>
+    </div>
+  </header>
+  <div class="rule"></div>
+
+  <div class="adres">
+    <div>
+      <div class="lbl">Aan</div>
+      <b>BEDRIJF</b><br>
+      STRAAT EN NUMMER<br>
+      POSTCODE GEMEENTE<br>
+      <a href="mailto:E-MAIL">E-MAIL</a>
+    </div>
+    <div class="datum">
+      <div class="lbl">Datum</div>
+      DATUM VAN VANDAAG
+    </div>
+  </div>
+
+  <div class="onderwerp"><h2>Sollicitatie FUNCTIE</h2><span class="ln"></span></div>
+
+  <div class="tekst">
+    <p>AANHEF,</p>
+
+    <!-- Vijf alinea's, samen ongeveer 350 tot 400 woorden (zie SKILL.md):
+         1 waarom deze functie bij dit bedrijf, 2 ervaring, 3 opleiding en inhoud,
+         4 werkhouding en tools met een letterlijk stukje uit een referentie,
+         5 beschikbaarheid, regio, victorvansande.be en een gesprek.
+         Links: <a href="https://victorvansande.be">victorvansande.be</a> -->
+    <p>ALINEA 1</p>
+
+    <p>ALINEA 2</p>
+
+    <p>ALINEA 3</p>
+
+    <p>ALINEA 4</p>
+
+    <p>ALINEA 5</p>
+
+    <p class="groet">Met vriendelijke groeten,</p>
+    <div class="naam">Victor Van Sande</div>
+  </div>
+</section>
+<script>
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    const h1 = document.querySelector(".hd h1"), pil = h1.querySelector(".pil"), img = pil.firstChild;
+    const r1 = h1.querySelector(".nm-1").getBoundingClientRect(), r2 = h1.querySelector(".nm-2").getBoundingClientRect(), h = h1.getBoundingClientRect();
+    const cs = getComputedStyle(h1), c = document.createElement("canvas").getContext("2d");
+    c.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+    const m = c.measureText("VICTOR"), kap = m.actualBoundingBoxAscent, asc = m.fontBoundingBoxAscent;
+    const fs = parseFloat(cs.fontSize), links = r1.right + fs * .14, breed = r2.right - links;
+    const top = r1.top + (r1.height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + asc - kap;
+    Object.assign(pil.style, { display: "block", left: (links - h.left) + "px", top: (top - h.top) + "px", width: breed + "px", height: kap + "px" });
+    const z = Math.max(breed, kap), kl = (v, min) => Math.min(0, Math.max(min, v));
+    Object.assign(img.style, { width: z + "px", height: z + "px", left: kl(breed / 2 - .41 * z, breed - z) + "px", top: kl(kap / 2 - .33 * z, kap - z) + "px" });
+  });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    const rechts = document.querySelector(".hd-right"), naam = document.querySelector(".hd .nm-1"), naam2 = document.querySelector(".hd .nm-2");
+    const LH = 1.7, regels = rechts.querySelectorAll("br").length + 1;
+    const proef = document.createElement("canvas").getContext("2d"), rs = getComputedStyle(rechts);
+    proef.font = rs.fontWeight + " 100px " + rs.fontFamily;
+    const kapVerh = proef.measureText("H").actualBoundingBoxAscent / 100;
+    const c = document.createElement("canvas").getContext("2d");
+    const kap = (el) => { const s = getComputedStyle(el); c.font = s.fontWeight + " " + s.fontSize + " " + s.fontFamily; return c.measureText("H").actualBoundingBoxAscent; };
+    const basis = (el, laatste) => { const s = document.createElement("span"); s.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+      if (laatste) el.appendChild(s); else el.insertBefore(s, el.firstChild); const y = s.getBoundingClientRect().top; s.remove(); return y; };
+    const naamTop = () => basis(naam, true) - kap(naam);
+    const hoogte = basis(naam2, true) - naamTop();
+    rechts.style.fontSize = Math.min(16, hoogte / (kapVerh + (regels - 1) * LH)).toFixed(2) + "px";
+    rechts.style.lineHeight = String(LH);
+    rechts.style.marginTop = (naamTop() - (basis(rechts, false) - kap(rechts))).toFixed(2) + "px";
+  });
+</script>
+</body>
+</html>

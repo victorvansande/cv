@@ -65,6 +65,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 
 - **Geen sollicitatie-specifieke cv's in deze repo.** Die horen niet in een
   publieke repo; ze gaan als los bestand naar Victor.
+- **Solliciteren** (sinds dec 2026, Victors vraag): stuurt Victor een vacature
+  door, of typt hij `/solliciteer`, volg dan de skill in
+  `.claude/skills/solliciteer/` (`SKILL.md`). Die maakt een motivatiebrief en een
+  aangepast cv als PDF in de scratchpad, met een sjabloon voor de brief in de stijl
+  van `cv-print.html` en een script dat maakt en controleert (`maak.js`). De map
+  begint met een punt, dus Jekyll zet ze niet op de site.
 - **Domein** (sinds nov 2026): de site draait op `victorvansande.be` (bestand
   `CNAME` in de root, door Victor op GitHub aangemaakt); het oude adres
   `victorvansande.github.io/cv` stuurt door. Gebruik relatieve paden, behalve in
