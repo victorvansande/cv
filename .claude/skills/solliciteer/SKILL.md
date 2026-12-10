@@ -151,12 +151,13 @@ kopieert hem en voegt de PDF's toe, zonder iets in te vullen.
 - **Onderwerp**: "Sollicitatie <functie zoals in de vacature>, Victor Van Sande".
   Vermeldt de vacature een referentienummer, dan komt dat erbij.
 - **Bijlagen**: de bestandsnamen van de PDF's die hij meestuurt.
-- **Tekst**: zo'n 60 tot 100 woorden, in drie korte alinea's, met dezelfde aanhef
+- **Tekst**: zo'n 40 tot 70 woorden, in twee korte alinea's, met dezelfde aanhef
   en dezelfde aanspreekvorm (jullie of u) als de brief:
-  1. Waarvoor hij solliciteert, en dat cv en motivatiebrief in de bijlage zitten.
-  2. Eén of twee zinnen met zijn sterkste punt voor deze vacature, met een feit of
-     cijfer. Niet de openingszin van de brief herhalen.
-  3. Beschikbaarheid en een vriendelijke uitnodiging voor een gesprek.
+  1. Waarvoor hij solliciteert, dat de vacature hem aanspreekt, en dat cv en
+     motivatiebrief in de bijlage zitten.
+  2. Beschikbaarheid en een vriendelijke uitnodiging voor een gesprek.
+- Geen ervaring, opleiding of andere historiek in de mail (Victors keuze, dec
+  2026): die staat al in het cv en de brief.
 - **Slot**: "Met vriendelijke groeten," en daaronder Victor Van Sande, 0479 87 81 52
   en victorvansande.be, elk op een eigen regel.
 
