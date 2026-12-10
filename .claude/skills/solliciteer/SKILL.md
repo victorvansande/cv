@@ -101,9 +101,10 @@ verontschuldigen en niet verbloemen.
   zonder voorste slash na `file:///`).
 - Vul de hoofdletterwoorden in: BEDRIJF, adres, e-mail, DATUM VAN VANDAAG,
   FUNCTIE, AANHEF, ALINEA 1 tot 5.
-- Laat de kop staan: die volgt blad 1 van `cv-print.html`. Enkel de rol onder de
-  naam (`.role`) zet je gelijk met die van het aangepaste cv (stap 4), zodat brief
-  en cv hetzelfde zeggen.
+- Laat de kop staan: de naam met portretpil en de gegevens rechts, zoals blad 1 van
+  `cv-print.html`, maar zonder de rol onder de naam (Victors keuze, dec 2026).
+- Onderwerp en naam onderaan staan in gewone tekst, en de tekst is uitgevuld over de
+  volle breedte, zonder automatisch afbreken. Dat staat al in het sjabloon.
 - Alle links zijn klikbaar en staan in gedempt blauw (#2c6194), onderlijnd. Dat
   staat al in het sjabloon.
 - Past de brief niet op één blad: kort eerst de tekst in. Pas daarna, als het nog
@@ -118,7 +119,7 @@ kop, zodat lettertypes en foto's laden.
 
 **Wat je aanpast**, enkel met wat op de site staat:
 - De rol onder de naam, afgestemd op de vacature. Hij moet zo kort zijn dat de
-  gegevens rechts op vier regels blijven. Dezelfde rol staat in de kop van de brief.
+  gegevens rechts op vier regels blijven.
 - Het profiel, vooral de laatste zin: welke rol hij zoekt, afgestemd op deze
   vacature.
 - De volgorde van kerncompetenties, tools en kerngebieden: het relevantste eerst,

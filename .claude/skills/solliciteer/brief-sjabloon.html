@@ -12,13 +12,12 @@
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   :root { --head: "Big Shoulders Display", "Arial Narrow", sans-serif; --ink: #17130f; --soft: #4a443d; --dim: #7d756c; --line: #e2ddd6; --goud: #9a6430; --link: #2c6194; }
   html, body { background: #fff; }
-  body { font-family: "Familjen Grotesk", "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 9.25pt; line-height: 1.56; -webkit-font-smoothing: antialiased; }
+  body { font-family: "Familjen Grotesk", "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   .sheet { width: 210mm; height: 297mm; padding: 11mm 14mm 11mm; position: relative; overflow: hidden; }
   .band { width: 100%; height: 18mm; object-fit: cover; display: block; border-radius: 1.6mm; }
-  .hd { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; margin-top: 4.5mm; }
+  .hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; margin-top: 4.5mm; }
+  /* geen rol onder de naam in de brief (Victors keuze, dec 2026): enkel naam en gegevens */
   .hd h1 { font-family: var(--head); font-weight: 800; font-size: 40pt; line-height: .86; text-transform: uppercase; letter-spacing: .2pt; position: relative; }
-  .hd .role { font-weight: 600; font-size: 10.4pt; margin-top: 2.6mm; }
-  .hd .role span { color: #96324e; }
   .hd-right { align-self: flex-start; text-align: right; font-size: 8.3pt; color: var(--soft); line-height: 1.75; }
   .hd-right b { color: var(--ink); font-weight: 500; }
   .pil { position: absolute; border-radius: 1.6mm; overflow: hidden; display: none; }
@@ -34,8 +33,12 @@
   /* onderwerp en naam in gewone tekst, zoals de rest van de brief (Victors keuze,
      dec 2026: de koppen in Big Shoulders waren te veel opmaak) */
   .onderwerp { margin-top: 6.5mm; }
-  .tekst { margin-top: 5mm; max-width: 162mm; }
-  .tekst p { margin-bottom: 2.8mm; text-wrap: pretty; }
+  /* uitgevuld over de volle breedte, zodat de rechterkant op de lijn onder de kop
+     en de datum valt (Victors vraag, dec 2026). Geen automatisch afbreken: Chromium
+     brak Nederlandse woorden fout af ("beves-tigde"), en bij zo'n 110 tekens per
+     regel blijft de woordafstand ook zonder afbreken rustig. */
+  .tekst { margin-top: 5mm; text-align: justify; hyphens: manual; }
+  .tekst p { margin-bottom: 3.2mm; text-wrap: pretty; }
   .groet { margin-top: 4mm; }
   .naam { margin-top: 5.5mm; }
 </style>
@@ -46,7 +49,6 @@
   <header class="hd">
     <div>
       <h1><span class="nm-1">Victor</span><br><span class="nm-2">Van Sande</span><span class="pil"><img src="assets/victor-profiel.jpg" alt=""></span></h1>
-      <p class="role">Communicatie, content en events <span>· Fondsenwerver bij Gekkoo</span></p>
     </div>
     <div class="hd-right">
       Regio Herentals en Antwerpen<br>
