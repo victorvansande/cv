@@ -8,10 +8,13 @@
    Een raster van punten in het accent van elk hoofdstuk neemt op elke slag een
    vorm aan die iets betekent: de zonsverduistering van de hero, drie cirkels
    die in elkaar overlopen (schrijven, ontwerpen, organiseren), een volgspot
-   (Gekkoo), de vensterbogen van Antwerpen-Centraal, een puntenwolk rond een
-   dalende lijn (de masterproef, r = -.54), de grachtenpanden als raster
-   (fotografie), groeiende kolommen (KSA) en de zon boven het kampeerveld
-   (Contact). Eigen bouw, geïnspireerd op de Pattern Waves van React Bits.
+   (Gekkoo), een afstudeerhoed met een kwastje dat nazwaait (opleiding), een
+   puntenwolk rond een dalende lijn (de masterproef, r = -.54), de grachtenpanden
+   als raster (fotografie), een kampvuur met vonken (KSA) en de zon boven het
+   kampeerveld (Contact). Hoed en kampvuur kwamen in de plaats van vensterbogen
+   en groeiende kolommen, die als drie staafjes en een grafiek lazen (Victors
+   keuze uit telkens drie, dec 2026; niet gekozen: de koepel van Centraal en een
+   diplomarol, een tent met vlag en een kompas). Eigen bouw, geïnspireerd op de Pattern Waves van React Bits.
 
    Hij is ook de intro van de site (Victors vraag, dec 2026, in de plaats van de
    typemachine): bij het eerste bezoek in een sessie speelt hij vanzelf (klasse
@@ -56,10 +59,10 @@
     { t: 0,    p: "eclipse",  vorm: "eclips",    lbl: "lbl",    r: [["naam1", .1], ["naam2", .42]] },
     { t: 1.5,  p: "schelde",  vorm: "venn",      lbl: "lbl1",   r: [["w1", 0], ["w2", .55], ["w3", 1.1]] },
     { t: 3.35, p: "theater",  vorm: "spot",      lbl: "m1l",    r: [["m1", 0]] },
-    { t: 3.9,  p: "centraal", vorm: "bogen",     lbl: "m2l",    r: [["m2", 0]] },
+    { t: 3.9,  p: "centraal", vorm: "hoed",      lbl: "m2l",    r: [["m2", 0]] },
     { t: 4.45, p: "urbex",    vorm: "spreiding", lbl: "m3l",    r: [["m3", 0]] },
     { t: 5.0,  p: "gracht",   vorm: "raster",    lbl: "m4l",    r: [["m4", 0]] },
-    { t: 5.55, p: "herfst",   vorm: "groei",     lbl: "m5l",    r: [["m5", 0]] },
+    { t: 5.55, p: "herfst",   vorm: "vuur",      lbl: "m5l",    r: [["m5", 0]] },
     { t: 6.1,  p: "veld",     vorm: "avond",     lbl: "slotl",  r: [["slot1", .05], ["slot2", .35]], slot: true }
   ];
   const EIND = S[S.length - 1].t + 1.9;
@@ -74,6 +77,12 @@
   const eo5 = (x) => 1 - Math.pow(1 - x, 5);
   const terug = (x) => 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2); // veert iets door
   const ss = (x) => x * x * (3 - 2 * x);
+  // afstand van punt (px, py) tot het lijnstuk van (x1, y1) naar (x2, y2)
+  const lijnD = (px, py, x1, y1, x2, y2) => {
+    const vx = x2 - x1, vy = y2 - y1, l = vx * vx + vy * vy || 1;
+    const t = Math.min(1, Math.max(0, ((px - x1) * vx + (py - y1) * vy) / l));
+    return Math.hypot(px - x1 - t * vx, py - y1 - t * vy);
+  };
   const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
   // mengen in oklab, zoals de achtergrond van de site
   const lin = (c) => (c /= 255) <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4);
@@ -182,15 +191,16 @@
         const e = 1 - ((ddx / (R * .95)) ** 2 + ((p.y - vloer) / (R * .2)) ** 2);
         return Math.max(v, e > 0 ? .25 + .75 * cl(e * 2.2) : 0);
       }
-      case "bogen": { // de vensters van Antwerpen-Centraal, een boog per slagje
-        const aw = R * .44, gap = R * .16, tot = 3 * aw + 2 * gap, onder = cy + R * .8, hoog = R * 1.62;
-        for (let j = 0; j < 3; j++) {
-          const l = cx - tot / 2 + j * (aw + gap), mx = l + aw / 2, top = onder - hoog + aw / 2;
-          let rand = false, binnen = false;
-          if (p.y >= top && p.y <= onder && p.x >= l && p.x <= l + aw) { binnen = true; rand = Math.min(p.x - l, l + aw - p.x, onder - p.y) < sp * .9; }
-          else if (p.y < top) { const r = Math.hypot(p.x - mx, p.y - top); if (r <= aw / 2) { binnen = true; rand = aw / 2 - r < sp * .9; } }
-          if (binnen) { const m = eo(seg(lt, j * .09, j * .09 + .2)); const roede = (p.iy % 4 === 0 || p.ix % 3 === 1) ? .5 : .2; return .05 + m * ((rand ? .95 : roede) - .05); }
-        }
+      case "hoed": { // opleiding: de afstudeerhoed, met een kwastje dat nazwaait
+        const by = cy - R * .3, bw = R * 1.25, bh = R * .42;
+        const q = Math.abs(dx) / bw + Math.abs(p.y - by) / bh;
+        const zw = R * .14 * Math.sin(lt * 10) * Math.exp(-lt * 2.5);
+        const kx = cx + bw * .9, ky = by + R * .03, ex = kx + zw, ey = by + R * .8;
+        if (lijnD(p.x, p.y, cx, by, kx, ky) < sp * .5 || lijnD(p.x, p.y, kx, ky, ex, ey) < sp * .5) return 1;
+        if (Math.hypot(p.x - ex, p.y - ey - R * .1) < R * .13) return 1;
+        if (q <= 1) return q > 1 - sp / (bh * 1.1) ? 1 : .42 + .14 * ((p.ix + p.iy) % 2);
+        const bt = by + bh * .4, bb = by + R * .78 + R * .1 * (1 - (dx / (R * .62)) ** 2);
+        if (Math.abs(dx) <= R * .62 && p.y >= bt && p.y <= bb) return (R * .62 - Math.abs(dx) < sp * .9 || bb - p.y < sp * .9) ? .9 : .26;
         return .05;
       }
       case "spreiding": { // de masterproef: een wolk rond een dalende lijn
@@ -209,13 +219,20 @@
         const o = (v * foto.w + u) * 4, l = (.2126 * foto.d[o] + .7152 * foto.d[o + 1] + .0722 * foto.d[o + 2]) / 255;
         return .06 + .94 * Math.pow(l, 1.5);
       }
-      case "groei": { // KSA: kolommen die opschieten
-        const bw = R * 2.2, bh = R * 1.7, bx = cx - bw / 2, onder = cy + bh / 2;
-        if (p.x < bx || p.x > bx + bw || p.y > onder + sp * .5) return .04;
-        const k = p.ix, f = terug(seg(lt, (k % 40) * .006, .3 + (k % 40) * .006)) * (.35 + .65 * (.5 + .5 * Math.sin(k * .55)) * (.6 + .4 * hash(k, 1)));
-        const n = (onder - p.y) / bh;
-        if (n < f - .001) return .55 + .3 * p.h;
-        return n < f + sp / bh ? 1 : .05;
+      case "vuur": { // KSA: een kampvuur met drie vlammen en vonken
+        const base = cy + R * .62;
+        if (lijnD(p.x, p.y, cx - R * .9, base + R * .3, cx + R * .75, base - R * .02) < R * .11 || lijnD(p.x, p.y, cx + R * .9, base + R * .3, cx - R * .75, base - R * .02) < R * .11) return .62;
+        let best = 0;
+        for (const [ox, h, w, f] of [[0, 1.65, .46, 0], [-.36, 1.05, .32, 1.7], [.34, 1.2, .32, 3.1]]) {
+          const n = (base - p.y) / (R * h); if (n <= 0 || n >= 1) continue;
+          const zw = R * (ox + .16 * n * Math.sin(lt * 7 + f + n * 2.5));
+          const hw = R * w * Math.pow(1 - n, .85) * Math.min(1, (n + .1) * 3.2) * (1 + .1 * Math.sin(p.y * .09 + lt * 14 + f));
+          const q = Math.abs(dx - zw) / hw;
+          if (q < 1) best = Math.max(best, .32 + .68 * Math.min(1, (1 - q) * 1.5) * (1 - n * .35));
+        }
+        if (best) return best;
+        if (p.y < base - R * .7 && Math.abs(dx) < R * .9) { const s = hash(p.ix, Math.floor(p.iy + lt * 24)); if (s < .04 * (1 - Math.abs(dx) / (R * .9))) return 1; }
+        return Math.max(.05, Math.exp(-Math.hypot(dx, (p.y - base) * 1.6) / (R * .7)) * .32);
       }
       case "avond": { // Contact: de zon boven het kampeerveld
         const hy = cy + R * .3, zy = hy - R * .15 + lt * R * .05, zr = R * .78;

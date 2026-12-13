@@ -88,6 +88,16 @@ het ontwerp en over de stappen bij een wijziging.
   Misleiding, Fotografie, KSA) en het slot "Laten we samenwerken" met de knoppen.
   Speelt enkel als je hem opent, via een tweede stille tekstlink naast "Weinig
   tijd?" (geen derde knop). Altijd donker, zoals de hero.
+- **Showreel: afstudeerhoed en kampvuur** (dec 2026, Victors vraag: "de graphics
+  voor de drie diploma's (drie random staafjes) en een grafiek voor KSA passen niet
+  super"). Bij opleiding stonden drie vensterbogen van Antwerpen-Centraal, die in een
+  halve seconde als drie staafjes lazen; bij KSA groeiende kolommen, die als een
+  grafiek lazen. Uit telkens drie voorstellen in de proefbank koos Victor de
+  afstudeerhoed (met een kwastje dat nazwaait) en het kampvuur (drie flakkerende
+  vlammen op gekruiste blokken, met vonken). Niet gekozen: de koepel van Centraal
+  (in 0,55 s te veel details) en een diplomarol (las als een buis), een tent met vlag
+  en een kompas. Een kring van mensen rond het vuur werd op dit raster een rij flesjes.
+  Een vorm in de showreel moet in een halve seconde te lezen zijn, ook op de gsm.
 - **Glas ook voor het uitklapmenu en het instellingenpaneel** (Victors vraag,
   nov 2026), zoals de menubalk: de kleuren van de site schijnen erdoor.
 - **Vel: "portfolio/cv" onder de naam** in plaats van "- CV" erachter, kleiner

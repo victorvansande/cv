@@ -385,9 +385,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   "Weinig tijd?" in de hero en opent `<dialog id="showreel">` over het hele scherm.
   Een raster van punten op een canvas neemt op elke slag (zo'n 0,55 s) een vorm aan
   in de donkere kleuren van een hoofdstuk: zonsverduistering, drie cirkels voor
-  schrijven, ontwerpen en organiseren, volgspot (Gekkoo), vensterbogen (opleiding),
+  schrijven, ontwerpen en organiseren, volgspot (Gekkoo), afstudeerhoed (opleiding),
   puntenwolk rond een dalende lijn (masterproef), de grachtenpanden als raster
-  (fotografie), groeiende kolommen (KSA) en de zon boven het kampeerveld (Contact).
+  (fotografie), kampvuur (KSA) en de zon boven het kampeerveld (Contact).
   Harde snedes met een flard van 80 ms (minder dan twee wissels per seconde, ruim
   onder de grens voor flitsen), woorden die inslaan, een camerastoot van 3,5 % per
   slag. De maat staat in `S` bovenaan `reel.js`, de paletten in `P` (gelijk houden
