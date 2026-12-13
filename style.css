@@ -2059,7 +2059,22 @@ dialog.reel {
 }
 dialog.reel::backdrop { background: #0c0a0a; }
 dialog.reel[open] { animation: reel-in .22s cubic-bezier(.2, 0, 0, 1); }
-dialog.reel.sluit { opacity: 0; transition: opacity .2s cubic-bezier(.2, 0, 0, 1); }
+/* De overgang naar de site (reel.js, sluit): de showreel krijgt een masker met een
+   gat dat vanuit de zon in de hero groeit, met een zachte rand. Het donker achter de
+   dialog valt dan weg, en tekst en knoppen van de showreel vagen meteen uit, zodat
+   enkel het raster van punten openbreekt. */
+dialog.reel.onthul::backdrop { background: transparent; }
+dialog.reel.onthul :is(.reel-sc, .reel-kop, .reel-lijn, .reel-eind) { opacity: 0; transition: opacity .3s cubic-bezier(.2, 0, 0, 1); }
+dialog.reel.onthul { pointer-events: none; }
+/* ondertussen zakt de hero op zijn plaats, in de volgorde van de blik */
+@keyframes nr-beeld { from { scale: 1.07; opacity: .4; } }
+@keyframes nr-op { from { opacity: 0; translate: 0 16px; } }
+@keyframes nr-in { from { opacity: 0; } }
+:root.na-reel .hb .hb-beeld img { animation: nr-beeld 1.7s cubic-bezier(.2, .7, 0, 1) both; }
+:root.na-reel .hero-name { animation: nr-op 1s cubic-bezier(.2, .7, 0, 1) .22s both; }
+:root.na-reel .hero > .hero-onder { animation: nr-op 1s cubic-bezier(.2, .7, 0, 1) .36s both; }
+:root.na-reel .hero-side { animation: nr-op 1s cubic-bezier(.2, .7, 0, 1) .48s both; }
+:root.na-reel :is(.hb figcaption, .nav) { animation: nr-in .8s cubic-bezier(.2, 0, 0, 1) .6s both; }
 @keyframes reel-in { from { opacity: 0; } }
 :root.reel-open { overflow: hidden; }
 /* de strook voor de scrollbalk (scrollbar-gutter) toont de grond van <html>:

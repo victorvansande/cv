@@ -185,6 +185,14 @@ het ontwerp en over de stappen bij een wijziging.
   Eenmaal per sessie, zoals de Drukproef: bij elke herlaadbeurt 8 s wachten zou
   storen. Met "Overslaan" naast het kruisje, want wie dit niet kent, moet zien dat
   het mag.
+- **Overgang van de intro naar de site: "Eclips"** (dec 2026, Victors vraag: "mooier,
+  stijlvoller en soepeler"): eerst bleef het slot met knoppen 1,4 s staan en vaagde
+  de showreel in 0,2 s weg, waarna de lichte site plots in beeld sprong. Nu opent de
+  site als een zonsverduistering die openbreekt: een cirkel met een zachte rand
+  groeit vanuit de zon in de foto van de hero (1,6 s, zacht in en uit), dezelfde
+  beweging als de wissel tussen licht en donker. Het raster van punten vervaagt mee
+  en de hero zakt in de volgorde van de blik op zijn plaats. Als intro geen slot met
+  knoppen meer: "Laten we samenwerken" staat er nog even, en dan opent de site.
 - **Mailkeuze** (nov 2026, Victors vraag): mailto opende op zijn pc Edge. Elke
   mailto-link opent nu een klein menu (Gmail, Outlook, eigen mailprogramma,
   adres kopiëren) in de kleuren van zijn hoofdstuk.
@@ -390,7 +398,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
-| Intro bij het eerste bezoek | De showreel speelt vanzelf (8 s) en gaat na het slotbeeld over in de site; "Overslaan", elke klik, scroll, veeg of toets slaat over. Eenmaal per sessie, niet bij minder beweging, in de compacte weergave of bij een link naar een sectie (dec 2026, Victors vraag; eerst de "Drukproef") | Bam bam bam: een snelle inleiding die niemand ophoudt |
+| Intro bij het eerste bezoek | De showreel speelt vanzelf (zo'n 7 s) en gaat over in de site: een cirkel met een zachte rand opent vanuit de zon in de hero (1,6 s), de hero zakt op zijn plaats; "Overslaan", elke klik, scroll, veeg of toets slaat over. Eenmaal per sessie, niet bij minder beweging, in de compacte weergave of bij een link naar een sectie (dec 2026, Victors vraag; eerst de "Drukproef") | Bam bam bam: een snelle inleiding die niemand ophoudt |
 | Showreel (link in de hero) | Enkel als je hem opent: 8 s, een raster van punten neemt op elke slag een vorm aan in de kleur van een hoofdstuk, woorden slaan in, harde snedes. Speelt ook bij minder beweging, zonder camerastoot (eerst stil op het slotbeeld, wat leek alsof hij niet werkte) | Een korte, speelse inleiding voor wie wil; de beweging belooft hier niets, ze is wat je vroeg |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf loopt |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |

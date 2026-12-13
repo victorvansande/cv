@@ -156,9 +156,19 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   dan nog niet geladen is (`window.__reelAuto`). Zolang `reel-auto` staat, is de
   site verborgen en enkel het donker te zien (css bij de showreel). `reel.js` opent
   de showreel zodra de lettertypes binnen zijn (dop 1,2 s), met "Overslaan" naast
-  het kruisje (`.reel-over`, `reel_over`), en gaat 1,4 s na het slotbeeld zelf over
-  in de site, tenzij de muis of de focus op de knoppen van het slot staat of iemand
-  zelf pauzeerde. Elke klik (niet op een knop), scroll, veeg of toets slaat over.
+  het kruisje (`.reel-over`, `reel_over`). Als intro toont hij geen slot met
+  knoppen: 1,15 s na het begin van de laatste scène (`UIT`) gaat hij zelf over in de
+  site, tenzij iemand zelf pauzeerde. Elke klik (niet op een knop), scroll, veeg of
+  toets slaat over. De overgang ("Eclips", dec 2026, Victors vraag om een mooiere,
+  soepelere overgang; eerst vaagde de showreel in 0,2 s weg en sprong de site in
+  beeld): de site opent als een zonsverduistering die openbreekt. Een masker met
+  een gat en een zachte rand groeit vanuit de zon in de foto van de hero (`zon()`,
+  op 48 % en 59 % van de foto, met object-fit: cover meegerekend), 1,6 s aan het
+  einde van de intro, 0,8 s bij overslaan of sluiten, met een sinusuitloop; tekst en
+  knoppen van de showreel vagen meteen uit, het raster van punten vervaagt mee.
+  Ondertussen zakt de hero op zijn plaats (klasse `na-reel`: foto, naam, regel
+  eronder, tekst rechts, bijschrift en menubalk, 0,22 tot 0,6 s na elkaar, met de
+  losse eigenschappen `scale` en `translate`). Ook sluiten via de link gebeurt zo.
   De tellers van "In één oogopslag" starten pas daarna (`naIntro` in main.js). Wie de intro ooit
   terug wil, vindt hem in de geschiedenis van git, voor de commit "Intro en
   typemachineletters weg"; het vel papier (`vel.js`) staat voor de commit "Intro
