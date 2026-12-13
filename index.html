@@ -38,13 +38,33 @@
   <!-- Oude adressen van secties (#werk heet sinds nov 2026 #portfolio, #over heet
        #over-mij): een gedeelde link met het oude adres komt zo nog op de juiste plek -->
   <script>(function(){var m={"#werk":"#portfolio","#over":"#over-mij"};if(m[location.hash])history.replaceState(null,"",m[location.hash]);addEventListener("hashchange",function(){if(m[location.hash])location.replace(m[location.hash]);});})();</script>
-  <link rel="stylesheet" href="style.css?v=423" />
-  <script src="i18n.js?v=128" defer></script>
-  <script src="main.js?v=158" defer></script>
+  <!-- Intro: de showreel (reel.js) speelt bij het eerste bezoek in een sessie
+       vanzelf, zoals eerst de typemachine (Victors vraag, dec 2026). Moet vóór de
+       eerste paint vaststaan: zolang reel-auto op <html> staat, is enkel het donker
+       van de showreel te zien. Geen intro bij minder beweging, in de compacte
+       weergave of bij een link naar een sectie. Laadt reel.js niet binnen 4 s,
+       dan staat de site er gewoon. -->
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem("vvs-reel-gezien")) return;
+        var rustig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        try { rustig = rustig || localStorage.getItem("cv-motion") === "reduce" || sessionStorage.getItem("cv-weergave") === "compact"; } catch (e) {}
+        if (rustig || (location.hash && location.hash !== "#home")) return;
+        sessionStorage.setItem("vvs-reel-gezien", "1");
+        var d = document.documentElement;
+        d.classList.add("reel-auto");
+        setTimeout(function () { if (!window.__reelAuto) d.classList.remove("reel-auto"); }, 4000);
+      } catch (e) { /* private mode zonder opslag: geen intro */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=424" />
+  <script src="i18n.js?v=129" defer></script>
+  <script src="main.js?v=159" defer></script>
   <script src="galerij.js?v=6" defer></script>
   <script src="stapel.js?v=24" defer></script>
   <script src="lint.js?v=4" defer></script>
-  <script src="reel.js?v=2" defer></script>
+  <script src="reel.js?v=3" defer></script>
   <!-- Voorkeuren al in de kop toepassen, zodat de pagina niet zichtbaar
        verspringt. Kleurthema en licht/donker zijn weg: elke sectie haalt haar
        kleuren nu uit haar eigen foto, en een vrij te kiezen thema zou dat
@@ -896,7 +916,7 @@
     <div class="reel-kop">
       <span class="reel-naam" aria-hidden="true"><span translate="no">Victor Van Sande ·</span> Showreel</span>
       <button type="button" class="reel-speel" aria-label="Pauzeer"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><g class="i-pauze" fill="currentColor"><rect x="2.5" y="1.5" width="3" height="11" rx="1"/><rect x="8.5" y="1.5" width="3" height="11" rx="1"/></g><path class="i-speel" d="M3.5 1.6v10.8L12 7z" fill="currentColor"/><path class="i-opnieuw" d="M11.6 7.2A4.6 4.6 0 1 1 10.2 3.7M10.6 1.2v2.9H7.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="reel-sluit" aria-label="Sluiten"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button type="button" class="reel-sluit" aria-label="Sluiten"><span class="reel-over" aria-hidden="true" data-i18n="reel_over">Overslaan</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <div class="reel-buhne" aria-hidden="true"><canvas></canvas></div>
     <div class="reel-eind">

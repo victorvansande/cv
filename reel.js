@@ -13,8 +13,11 @@
    (fotografie), groeiende kolommen (KSA) en de zon boven het kampeerveld
    (Contact). Eigen bouw, geïnspireerd op de Pattern Waves van React Bits.
 
-   Speelt enkel als je er zelf om vraagt (de link in de hero): een beweging
-   die een actie belooft. Hij speelt ook bij minder beweging (de instelling van
+   Hij is ook de intro van de site (Victors vraag, dec 2026, in de plaats van de
+   typemachine): bij het eerste bezoek in een sessie speelt hij vanzelf (klasse
+   reel-auto, gezet door het kopscript), en na het slotbeeld gaat hij zelf over
+   in de site. Klikken, scrollen, vegen of een toets slaat hem over. Daarna
+   speelt hij opnieuw via de link in de hero. Hij speelt ook bij minder beweging (de instelling van
    Windows of de site): wie op de link klikt, vraagt er zelf om, en eerst opende
    hij dan stil op het slotbeeld, zodat het leek alsof hij niet werkte (Victor,
    dec 2026). Enkel de camerastoot valt dan weg, en pauzeren kan altijd.
@@ -286,12 +289,23 @@
     speelKnop.setAttribute("aria-label", spelen ? (en() ? "Pause" : "Pauzeer") : klaar ? (en() ? "Replay" : "Opnieuw") : (en() ? "Play" : "Speel af"));
   }
   function lus(n) {
-    if (vorig !== null && spelen) { T = Math.min(EIND, T + Math.min(.05, (n - vorig) / 1000)); if (T >= EIND) { spelen = false; zetKnop(); } }
+    if (vorig !== null && spelen) {
+      T = Math.min(EIND, T + Math.min(.05, (n - vorig) / 1000));
+      if (T >= EIND) {
+        spelen = false; zetKnop();
+        // als intro: het slotbeeld even laten staan en dan zelf naar de site,
+        // behalve als iemand met de knoppen bezig is
+        if (auto) eindKlok = setTimeout(() => { if (auto && !eind.matches(":hover, :focus-within")) sluit(); }, 1400);
+      }
+    }
     vorig = n;
     teken(T);
     raf = dlg.open ? requestAnimationFrame(lus) : 0;
   }
-  function open() {
+  let auto = false, eindKlok = 0;
+  function open(alsIntro) {
+    auto = alsIntro === true;
+    dlg.classList.toggle("auto", auto);
     if (!img.src) img.src = "assets/photos/amsterdam-grachtenpanden-film.jpg";
     // de knop voor de PDF volgt de taal, zoals die in de hero
     const pdf = document.querySelector(".hero .btn[download]");
@@ -299,24 +313,29 @@
     bouw();
     wortel.classList.add("reel-open");
     dlg.showModal();
+    // als intro de focus op de showreel zelf, niet op de pauzeknop: anders staat
+    // er meteen een focusring rond, terwijl niemand iets aanraakte
+    if (auto) { dlg.tabIndex = -1; dlg.focus({ preventScroll: true }); }
     maat();
     T = 0; spelen = true; vorig = null; zetKnop();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(lus);
   }
   function sluit() {
     if (!dlg.open || dlg.classList.contains("sluit")) return;
-    spelen = false;
+    spelen = false; auto = false; clearTimeout(eindKlok);
+    wortel.classList.remove("reel-auto");
     const weg = () => { dlg.classList.remove("sluit"); dlg.close(); wortel.classList.remove("reel-open"); };
     if (rustig()) { weg(); return; }
     dlg.classList.add("sluit");
     setTimeout(weg, 200);
   }
-  knop.addEventListener("click", open);
+  knop.addEventListener("click", () => open(false));
   dlg.querySelector(".reel-sluit").addEventListener("click", sluit);
   dlg.querySelector("[data-reel-terug]").addEventListener("click", sluit);
   dlg.addEventListener("cancel", (e) => { e.preventDefault(); sluit(); });
-  dlg.addEventListener("close", () => wortel.classList.remove("reel-open"));
+  dlg.addEventListener("close", () => wortel.classList.remove("reel-open", "reel-auto"));
   speelKnop.addEventListener("click", () => {
+    auto = false; clearTimeout(eindKlok);   // wie zelf pauzeert, beslist zelf wanneer hij sluit
     if (T >= EIND) T = 0;
     spelen = !spelen; vorig = null; zetKnop();
   });
@@ -324,10 +343,30 @@
     if (e.target.closest("a, button")) return;
     if (e.key === " ") { e.preventDefault(); speelKnop.click(); }
   });
+  // als intro: elke klik (niet op een knop of link), scroll, veeg of toets slaat over
+  const overslaan = (e) => { if (auto && !(e.target.closest && e.target.closest("a, button"))) sluit(); };
+  dlg.addEventListener("click", overslaan);
+  dlg.addEventListener("wheel", overslaan, { passive: true });
+  dlg.addEventListener("touchmove", overslaan, { passive: true });
+  dlg.addEventListener("keydown", (e) => { if (auto && !["Tab", "Shift", " ", "Enter"].includes(e.key)) sluit(); });
   addEventListener("resize", () => { if (dlg.open) { maat(); teken(T); } });
   // taalwissel terwijl hij open staat (kan enkel via de toetsen, maar toch)
   addEventListener("cv-layout", () => { if (dlg.open) { bouw(); zetKnop(); teken(T); } });
 
   // voor de proefbank en screenshots: een vast tijdstip tonen
+  // de intro: pas openen als de letters binnen zijn (met een dop), anders springen de woorden
+  if (wortel.classList.contains("reel-auto")) {
+    window.__reelAuto = true;
+    if (wortel.dataset.view === "compact") wortel.classList.remove("reel-auto");
+    else {
+      const dop = new Promise((r) => setTimeout(r, 1200));
+      Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), dop]).then(() => {
+        if (!wortel.classList.contains("reel-auto")) return;
+        // in een achtergrondtab loopt de klok traag: dan meteen de site
+        if (document.visibilityState !== "visible") { wortel.classList.remove("reel-auto"); return; }
+        open(true);
+      });
+    }
+  }
   window.__reel = { open, zet: (t) => { spelen = false; T = t; zetKnop(); teken(t); }, duur: EIND };
 })();

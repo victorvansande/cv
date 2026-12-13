@@ -48,6 +48,7 @@ window.I18N = {
     reel_slot1: `Let's`,
     reel_slot2: `work together`,
     reel_terug: `Back to the site`,
+    reel_over: `Skip`,
     stack_vol: `View the full version`,
     hero_cta_cv: `Download/print CV`,
 

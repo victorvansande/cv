@@ -176,9 +176,15 @@ het ontwerp en over de stappen bij een wijziging.
   letters intro en hover over de naam mogen weg"): de Drukproef hierboven en de
   aanslag van de typemachine bij hover over de naam zijn verwijderd. De pagina staat
   er meteen, de naam is gewone tekst in de inktkleur, Special Elite is niet meer
-  nodig. Kort daarvoor kwam de showreel (8 s, achter een link in de hero), die nu de
-  speelse inleiding is voor wie ze wil. De typemachine niet opnieuw voorstellen als
-  intro of als effect op de naam, tenzij Victor erom vraagt.
+  nodig. De typemachine niet opnieuw voorstellen als intro of als effect op de naam,
+  tenzij Victor erom vraagt.
+- **De showreel is de intro** (dec 2026, Victors vraag): eerst stond ze enkel achter
+  een link in de hero, maar Victor bedoelde ze als intro die bij het laden speelt,
+  zoals de typemachine. Nu speelt ze bij het eerste bezoek in een sessie vanzelf en
+  gaat ze na het slotbeeld over in de site; de link blijft om ze opnieuw te zien.
+  Eenmaal per sessie, zoals de Drukproef: bij elke herlaadbeurt 8 s wachten zou
+  storen. Met "Overslaan" naast het kruisje, want wie dit niet kent, moet zien dat
+  het mag.
 - **Mailkeuze** (nov 2026, Victors vraag): mailto opende op zijn pc Edge. Elke
   mailto-link opent nu een klein menu (Gmail, Outlook, eigen mailprogramma,
   adres kopiëren) in de kleuren van zijn hoofdstuk.
@@ -384,7 +390,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
-| Intro bij het eerste bezoek | Geen: de pagina staat er meteen (dec 2026, Victors vraag; eerst de "Drukproef") | De showreel en de compacte versie dienen als inleiding voor wie wil |
+| Intro bij het eerste bezoek | De showreel speelt vanzelf (8 s) en gaat na het slotbeeld over in de site; "Overslaan", elke klik, scroll, veeg of toets slaat over. Eenmaal per sessie, niet bij minder beweging, in de compacte weergave of bij een link naar een sectie (dec 2026, Victors vraag; eerst de "Drukproef") | Bam bam bam: een snelle inleiding die niemand ophoudt |
 | Showreel (link in de hero) | Enkel als je hem opent: 8 s, een raster van punten neemt op elke slag een vorm aan in de kleur van een hoofdstuk, woorden slaan in, harde snedes. Speelt ook bij minder beweging, zonder camerastoot (eerst stil op het slotbeeld, wat leek alsof hij niet werkte) | Een korte, speelse inleiding voor wie wil; de beweging belooft hier niets, ze is wat je vroeg |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf loopt |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |

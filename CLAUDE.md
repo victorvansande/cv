@@ -146,11 +146,20 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Ook kommagetallen (`data-count="4.5"` wordt 4,5 of 4.5) en een achtervoegsel
   (`data-suffix`, met `data-suffix-en` waar het Engels anders schrijft: "33 %" en
   "33%"); enkel bij gehele getallen staat het scheidingsteken gedempt.
-- **Geen intro meer** (dec 2026, Victors vraag): de intro "Drukproef" (de naam
-  getypt in Special Elite, met een wagentje, daarna de pagina in de volgorde van de
-  blik) is weg, samen met de typemachineletter bij hover over de naam. De pagina
-  staat er meteen; de tellers van "In één oogopslag" starten zodra ze in beeld
-  komen. Special Elite en de inktfilter `#vel-inkt` zijn mee weg. Wie de intro ooit
+- **Intro: de showreel** (dec 2026, Victors vraag): bij het eerste bezoek in een
+  sessie speelt de showreel (zie onder "Showreel") vanzelf, zoals eerst de
+  typemachine-intro "Drukproef". Die is weg, samen met de typemachineletter bij
+  hover over de naam, Special Elite en de inktfilter `#vel-inkt`. Het inlinescript
+  in de kop zet `reel-auto` op `<html>` voor de eerste paint (`sessionStorage`
+  `vvs-reel-gezien`), behalve bij minder beweging, in de compacte weergave of bij
+  een link naar een sectie (`#contact`), en haalt het na 4 s zelf weg als `reel.js`
+  dan nog niet geladen is (`window.__reelAuto`). Zolang `reel-auto` staat, is de
+  site verborgen en enkel het donker te zien (css bij de showreel). `reel.js` opent
+  de showreel zodra de lettertypes binnen zijn (dop 1,2 s), met "Overslaan" naast
+  het kruisje (`.reel-over`, `reel_over`), en gaat 1,4 s na het slotbeeld zelf over
+  in de site, tenzij de muis of de focus op de knoppen van het slot staat of iemand
+  zelf pauzeerde. Elke klik (niet op een knop), scroll, veeg of toets slaat over.
+  De tellers van "In één oogopslag" starten pas daarna (`naIntro` in main.js). Wie de intro ooit
   terug wil, vindt hem in de geschiedenis van git, voor de commit "Intro en
   typemachineletters weg"; het vel papier (`vel.js`) staat voor de commit "Intro
   Drukproef".

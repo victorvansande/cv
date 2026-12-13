@@ -28,6 +28,15 @@
   }
 
   const wortel = document.documentElement;
+  /* iets pas doen als de intro (de showreel bij het eerste bezoek, reel.js) weg is */
+  const naIntro = (fn) => {
+    if (!wortel.classList.contains("reel-auto")) { fn(); return; }
+    const mo = new MutationObserver(() => {
+      if (wortel.classList.contains("reel-auto")) return;
+      mo.disconnect(); fn();
+    });
+    mo.observe(wortel, { attributes: true, attributeFilter: ["class"] });
+  };
   const geenBeweging = () => matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
 
   /* ---- Sectietitels die in hun kolom passen ----
@@ -581,7 +590,8 @@
       el.classList.add("wacht");
       telVakjes(el, telTekst(el)).forEach((sp) => { if (sp.className === "tel-d") sp.textContent = willekeurig(); });
     });
-    tellers.forEach((el) => io.observe(el));
+    // achter de intro zou niemand het zien tellen: pas daarna
+    naIntro(() => tellers.forEach((el) => io.observe(el)));
   })();
 
   /* ---- Language switch (NL / EN) ---- */
