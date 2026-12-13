@@ -11,8 +11,8 @@ Live: <https://victorvansande.be/> (eigen domein via `CNAME`; het oude adres vic
 | Bestand | Rol |
 |---|---|
 | `index.html` | De volledige one-page site (secties: home, werk, ervaring, opleiding met masterproef, over mij, KSA, contact) |
-| `style.css` | Paletten per sectie (`.g-*`), layout, responsive, en onderaan de intro-animatie |
-| `main.js` | Interacties: intro, taal, toegankelijkheid, menu, lightbox, voorproefvenster |
+| `style.css` | Paletten per sectie (`.g-*`), layout, responsive |
+| `main.js` | Interacties: taal, toegankelijkheid, menu, lightbox, voorproefvenster |
 | `v1/` | De vorige versie van de site, ongewijzigd bewaard in de repo (sinds nov 2026 niet meer op de site, zie `_config.yml`) |
 | `reel.js` | De showreel: een inleiding van 8 s achter de link "Bekijk de showreel" in de hero |
 | `i18n.js` | Engelse vertalingen (NL staat inline in `index.html` via `data-i18n`) |
@@ -65,7 +65,7 @@ powershell -ExecutionPolicy Bypass -File assets/og-gen.ps1
 
 ## Naamsvermelding
 
-De lettertypes (Big Shoulders Display, Familjen Grotesk, Special Elite) staan onder de SIL Open Font License 1.1; de licentieteksten staan in `fonts/`.
+De lettertypes (Big Shoulders Display, Familjen Grotesk) staan onder de SIL Open Font License 1.1; de licentieteksten staan in `fonts/`.
 
 De iconen bij de contactgegevens komen uit Streamline Flex (lijnversie) van
 Streamline (streamlinehq.com), onder de licentie CC BY 4.0

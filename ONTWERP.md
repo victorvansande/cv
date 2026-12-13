@@ -172,6 +172,13 @@ het ontwerp en over de stappen bij een wijziging.
   een volgorde die de blik volgt: foto, pil, tekst van boven naar onder, menubalk
   en rest. Eén zachte uitloop voor alles. Zo'n 3,5 s; alles wat telt, staat er na
   2,6 s, en overslaan kan altijd.
+- **Intro en typemachineletters weg** (dec 2026, Victors vraag: "De typewriter
+  letters intro en hover over de naam mogen weg"): de Drukproef hierboven en de
+  aanslag van de typemachine bij hover over de naam zijn verwijderd. De pagina staat
+  er meteen, de naam is gewone tekst in de inktkleur, Special Elite is niet meer
+  nodig. Kort daarvoor kwam de showreel (8 s, achter een link in de hero), die nu de
+  speelse inleiding is voor wie ze wil. De typemachine niet opnieuw voorstellen als
+  intro of als effect op de naam, tenzij Victor erom vraagt.
 - **Mailkeuze** (nov 2026, Victors vraag): mailto opende op zijn pc Edge. Elke
   mailto-link opent nu een klein menu (Gmail, Outlook, eigen mailprogramma,
   adres kopiëren) in de kleuren van zijn hoofdstuk.
@@ -377,7 +384,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
-| Intro bij het eerste bezoek | "Drukproef": de naam wordt getypt in de typemachineletter en zet zich om naar de letter van de site, dan komt de pagina scherp (zo'n 2,6 s); elke klik, tik, toets of scroll slaat over | Snel genoeg om niemand op te houden, en de typemachine blijft het eerste beeld |
+| Intro bij het eerste bezoek | Geen: de pagina staat er meteen (dec 2026, Victors vraag; eerst de "Drukproef") | De showreel en de compacte versie dienen als inleiding voor wie wil |
 | Showreel (link in de hero) | Enkel als je hem opent: 8 s, een raster van punten neemt op elke slag een vorm aan in de kleur van een hoofdstuk, woorden slaan in, harde snedes. Bij minder beweging stil op het slotbeeld | Een korte, speelse inleiding voor wie wil; de beweging belooft hier niets, ze is wat je vroeg |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf loopt |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
@@ -389,8 +396,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Instellingen en uitklapmenu (gsm) | Vagen in 0,2 s open en dicht en zakken 4 tot 6 px mee | Verschenen eerst plots |
 | Lichtbak (diploma's) | Vaagt in 0,22 s in en uit, zonder te groeien uit het kleine beeld | Rustig; een groeiend beeld zou te veel aandacht trekken |
 | Foto's die nog laden | Vagen in 0,45 s in beeld zodra ze binnen zijn; wat al geladen is, staat er meteen | Geen beeld dat plots in een leeg vak springt |
-| Naam na de intro | Geen lichtglans meer; na het omzetten staan de letters stil | De korte witte gloed op het einde was overbodig |
-| Naam bij hover | "Aanslag van de typemachine": de letter onder de muis (of een aangeklikte letter) staat 0,65 s in Special Elite met wat uitgelopen inkt; over de naam bewegen lijkt hem opnieuw te typen | Een knipoog naar het vel bij de start. Victors keuze E uit vijf voorstellen in een proefbank (dec 2026), eerst enkel bij een klik, op zijn vraag ook bij hover. Niet gekozen: inkt die opstijgt, een venster op de verduistering, een golf onder de cursor, een vertrekbord. Vervangt de Tech Text (kader met label, letters die opsprongen), die gedateerd oogde |
+| Naam bij hover | Geen effect: gewone tekst in de inktkleur (dec 2026, Victors vraag) | Eerst de "aanslag van de typemachine" (Victors keuze E uit vijf), daarvoor de Tech Text. Beide weg |
 | Knoppen naar de referenties | Gewone `.doc-btn` met een sterretje in lijn voor het woord "Referentie(s)": wit op donker, het accent op licht, verticaal op het midden van de kleine letters (2 px lager dan het tekstvak) | Subtiel, maar te herkennen als iets bijzonders |
 | Venster met referenties | Lijst met initialen, naam, functie en contact; bij wie een citaat heeft een knop "Toon citaat" (rand en tekst in het accent, zoals de referentieknoppen) die omklapt naar "Verberg citaat" | Alles te raadplegen zonder extra lengte op de pagina |
 | Compacte kaarten | Klikken vast in focus; klik naast de kaart draait haar om (naar die kant); eigen scrollbalk op de achterkant | Makkelijk scherp krijgen, minder knoppen nodig |

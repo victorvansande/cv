@@ -146,45 +146,19 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Ook kommagetallen (`data-count="4.5"` wordt 4,5 of 4.5) en een achtervoegsel
   (`data-suffix`, met `data-suffix-en` waar het Engels anders schrijft: "33 %" en
   "33%"); enkel bij gehele getallen staat het scheidingsteken gedempt.
-- **Intro "Drukproef"** (sinds dec 2026, Victors keuze B uit vier voorstellen;
-  vervangt het vel papier en de intro "Venster", die veel bezoekers te traag
-  vonden): eenmaal per sessie (`sessionStorage` `vvs-intro-seen`). Het
-  inlinescript in de kop zet `intro` en `intro-wacht` op `<html>` voor de eerste
-  paint, behalve bij minder beweging, in de compacte weergave of bij een link naar
-  een sectie (`#contact`), en haalt ze na 5 s zelf weg als `main.js` dan nog niet
-  geladen is (`window.__drukproef`). Zolang `intro-wacht` staat, is enkel de naam
-  er. De naam wordt op zijn eigen plaats getypt in Special Elite (`.tch.dp-tm`,
-  een laag `::after` met de inktfilter `#vel-inkt`, zoals de aanslag bij hover),
-  met een wagentje eronder (`.dp-wagen`), 55 tot 85 ms per letter en 120 ms extra
-  bij een nieuw woord. Dan 320 ms rust, zodat je de naam leest. Daarna zet elke
-  letter zich om naar de letter van de site (`.dp-zet`, 38 ms na elkaar, 0,56 s),
-  en komt de rest in de volgorde van de blik: de foto (vanaf 0,2 s, 1,5 s, filter op
-  haar eigen gradering, anders springt ze), de pil zodra "Victor" omgezet is
-  (0,52 s), de tekst van boven naar onder (0,7 / 0,84 / 1 s, scherp en 10 px
-  omhoog), het bijschrift, en als laatste de menubalk en de secties eronder
-  (1,1 s). Zo'n 3,5 s vanaf de eerste letter. De eerste versie (2,6 s, alles binnen
-  0,3 s na elkaar) voelde gejaagd (Victors feedback, dec 2026); alle tijden staan
-  samen in `T` in main.js. Elke klik, tik, toets of
-  scroll slaat de rest over (`opruimen()`). Alles in `main.js` onder "Intro
-  Drukproef", met de Web Animations API (`fill: both`); de css in `style.css` onder
-  dezelfde naam. Start pas als de lettertypes en de foto binnen zijn, met een dop
-  van 1,2 s. De tellers van "In één oogopslag" starten pas na de intro (`naIntro`).
-  Niet gekozen: A "Aanslag", C "Landen", D "Ontwikkelen" (zie ONTWERP.md). Er
-  ligt geen vel meer over de site en er is geen veeg nodig; licht en donker kies
-  je in de menubalk. Wie het vel ooit terug wil, vindt `vel.js` in de geschiedenis
-  van git, voor de commit "Intro Drukproef".
-- **De naam in de hero**: de naam staat zonder kerning (`font-kerning: none`),
-  anders verspringt hij bij het opsplitsen. main.js splitst de letters meteen bij
-  het laden (de intro typt ze één voor één), en daarna is de naam gewone tekst in de
-  inktkleur (`.gesplitst`): WebKit (iPhone) tekent background-clip: text niet
-  door in inline-block letters, en dan was de naam onzichtbaar. Schermlezers lezen de naam uit een verborgen `.sr-tekst` in de h1 (de letters staan op aria-hidden; een aria-label op een gewone span werd genegeerd); de meting van de pil slaat die over. Daarna
-  verschijnt elke letter waar de muis overkomt (of waarop je klikt of tikt) 0,65 s
-  in Special Elite, het lettertype van de intro, met wat uitgelopen inkt: de
-  "aanslag van de typemachine" (`.tch.tik`, sinds dec 2026, Victors keuze E uit
-  vijf voorstellen in een proefbank). De typemachineletter is een laag
-  (`::after`, `data-c`) over de echte letter, die doorzichtig wordt, zodat niets
-  verschuift. Dit verving de Tech Text (een gevulde letter met een glijdend kader
-  en label, letters die opsprongen bij een klik), die gedateerd oogde. Elke klikbare knop in een sectie (`.btn`,
+- **Geen intro meer** (dec 2026, Victors vraag): de intro "Drukproef" (de naam
+  getypt in Special Elite, met een wagentje, daarna de pagina in de volgorde van de
+  blik) is weg, samen met de typemachineletter bij hover over de naam. De pagina
+  staat er meteen; de tellers van "In één oogopslag" starten zodra ze in beeld
+  komen. Special Elite en de inktfilter `#vel-inkt` zijn mee weg. Wie de intro ooit
+  terug wil, vindt hem in de geschiedenis van git, voor de commit "Intro en
+  typemachineletters weg"; het vel papier (`vel.js`) staat voor de commit "Intro
+  Drukproef".
+- **De naam in de hero** is gewone tekst in de inktkleur (`.hero-name .grad-text`,
+  zonder verloop) en staat zonder kerning (`font-kerning: none`), zoals toen hij nog
+  in letters opgesplitst werd: zo staat de pil op dezelfde plaats. Geen effect bij
+  hover: de "aanslag van de typemachine" en eerder de Tech Text zijn weg (zie
+  ONTWERP.md). Elke klikbare knop in een sectie (`.btn`,
   `.doc-btn` "Bekijk diploma/brevet" en de referentieknoppen, `.gal-btn` de galerijpijltjes, `.stack-hoek a`, `.ref-citeer` in de referentievensters)
   krijgt bij hover een korrelig verloop ("Grainient", css onder die naam; de vaste
   regel sinds dec 2026: in rust zie je wat voor knop het is, bij hover golft hij; sinds nov 2026 een
@@ -235,7 +209,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   verste hoek (1,2 s), de css onder "Wissel licht en donker" maskeert
   `::view-transition-new(root)` met een cirkel met zachte rand, enkel zolang de
   klasse `.eclips` op `<html>` staat. Een tweede klik tijdens de wissel telt niet.
-  Zonder `startViewTransition` of bij minder beweging wisselt het meteen. Weinig beweging: enkel de intro, hovers en het lint onder Contact (zie daar). Alles staat open,
+  Zonder `startViewTransition` of bij minder beweging wisselt het meteen. Weinig beweging: enkel hovers, de showreel (als je hem opent) en het lint onder Contact (zie daar). Alles staat open,
   behalve de twee galerijen (werk en fotografie): die zijn op Victors vraag een
   `<details class="fold">` met als voorproef een waaier van zes overlappende,
   licht gedraaide kaartjes (`.peek-kaart`, `--i`), die bij hover verder openwaaiert.
@@ -286,7 +260,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   bij elke wissel van `data-view`. Elke nieuwe meting volgt die regel. Ook de
   hero lijnt zo uit: de bovenkant van de hoofdletters van de eerste regel van de inleiding ("Ik schrijf, ontwerp en organiseer.")
   op die van "VICTOR" (`heroLijn`, gemeten met offsetTop, dat transformaties
-  negeert, zodat het ook tijdens de intro klopt), en ook het slot van Contact: de eerste regel rechts op "STUUR" (`contactLijn`, enkel als ze naast elkaar staan, boven 1180 px). Naast een titel mag de tekst 70 tekens breed zijn. De grote foto's
+  negeert), en ook het slot van Contact: de eerste regel rechts op "STUUR" (`contactLijn`, enkel als ze naast elkaar staan, boven 1180 px). Naast een titel mag de tekst 70 tekens breed zijn. De grote foto's
   hebben hoeken van 12 px; op gsm onder 700 px lopen ze van rand tot rand,
   zonder hoeken. De gekleurde lagen die er vroeger rechts onder uitschoven
   (naar de Staggered Menu) zijn op Victors vraag weg. Een kop binnen een sectie (`.sub-head >
@@ -325,7 +299,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   in `.stack-naam`: op de pc `display: contents` en bovenaan het tekstvlak, op gsm
   klein naast de naam). Aan via de instellingen (`data-view="compact"` op
   `<html>`, onthouden onder `cv-weergave` in sessionStorage, dus enkel voor dat
-  bezoek: een nieuw bezoek start altijd met de intro en de volledige site, Victors
+  bezoek: een nieuw bezoek start altijd met de volledige site, Victors
   vraag nov 2026; de kop wist een oude keuze in localStorage), of via de tekstlink "Weinig tijd? Lees
   de compacte versie" onder de knoppen in de hero (`.kort-knop`, `data-naar-compact`,
   `hero_kort`; zonder script verborgen). De kaarten staan als gewone html in
@@ -335,8 +309,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   icoon rechtsboven in het accent van de kaart (`.stack-hoek`), met een label
   dat openschuift bij hover. Elke kaart is om te draaien
   ("Draai om"); de achterkant is een kopie van de echte inhoud van dat
-  onderdeel (`ACHTER` in `stapel.js`), opnieuw gekopieerd na een taalwissel. De kopie verliest haar `id`'s en `data-i18n`-attributen: hang dus nooit opmaak aan `[data-i18n=...]` of een id binnen wat gekopieerd wordt, maar aan een klasse (zo stonden de pictogrammen van de bevindingen van de masterproef er eerst als effen vierkantjes; nu `.ic-find1` enz.). Geen intro in compacte weergave.
-  De kaart staat op de pc op 12vh van de bovenrand (op gsm 7vh), zodat de ruimte
+  onderdeel (`ACHTER` in `stapel.js`), opnieuw gekopieerd na een taalwissel. De kopie verliest haar `id`'s en `data-i18n`-attributen: hang dus nooit opmaak aan `[data-i18n=...]` of een id binnen wat gekopieerd wordt, maar aan een klasse (zo stonden de pictogrammen van de bevindingen van de masterproef er eerst als effen vierkantjes; nu `.ic-find1` enz.).   De kaart staat op de pc op 12vh van de bovenrand (op gsm 7vh), zodat de ruimte
   erboven en eronder in evenwicht is en de vervaagde vorige kaarten bovenaan
   plaats krijgen; hoeveel elke vorige kaart uitsteekt staat in `--peek` op
   `.stack-stage` (38 px op de pc, 28 op gsm), gelezen door `stapel.js`. De
@@ -492,7 +465,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Een nieuw gewicht of lettertype: het bestand uit het Fontsource-pakket in
   `fonts/` zetten en een `@font-face` in `fonts.css` toevoegen (de unicode-range
   staat in de css van het pakket per gewicht). IBM Plex Mono is sinds dec 2026
-  weg: het diende enkel nog voor het label van de Tech Text op de naam.
+  weg: het diende enkel nog voor het label van de Tech Text op de naam. Special
+  Elite (de typemachineletter) is weg sinds de intro weg is (dec 2026).
 - **Diplomascans** (sinds nov 2026, review A2): de site toont afgeschermde versies
   als PNG (`assets/diploma-*.png`): geboortedatum, geboorteplaats en handtekeningen
   zijn vervaagd, verder is geen pixel veranderd. PNG omdat Victor nooit
@@ -526,13 +500,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   tekst links naast de foto ("Sikkel rechts"); Victor wou het zoals Contact. Opbouw: `.hb` is een raster
   met `figure.frame-hero` op `display: contents` (bijschrift in rij 1, `.hb-beeld`
   met de foto in rij 2) en `.hero` in dezelfde cel als het beeld. De naam staat
-  bewust niet in de figure: de intro laat de foto infaden (nu `.hb-beeld` en het
-  bijschrift zelf, want een figure op `display: contents` heeft geen vak) terwijl de
-  naam al groot in beeld staat. Onder 1181 px staat de foto bovenaan en de tekst
+  niet in de figure (een figure op `display: contents` heeft geen vak). Onder 1181 px staat de foto bovenaan en de tekst
   eronder. Onder 700 px, waar de foto van rand tot rand loopt, staat het bijschrift
   niet boven de foto maar verticaal langs de rechterrand erin, van onder naar boven
   (Victors keuze B uit drie, nov 2026), zodat de foto meteen op de menubalk aansluit.
-  Gedraaid met de losse eigenschap `rotate`, want de intro animeert `transform`. In het beeld en de tekst gelden altijd de donkere `--g-*` van eclipse,
+  Gedraaid met de losse eigenschap `rotate`. In het beeld en de tekst gelden altijd de donkere `--g-*` van eclipse,
   ook `--grad-ink` en `--g-acc2`, zodat de naam ook in licht licht blijft. Enkel de
   opening en het einde staan in hun foto; elke sectie zo is geprobeerd en afgewezen
   (zie ONTWERP.md).
@@ -610,7 +582,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `.hero-side`, direct na de h1. Op de pc staat ze in rij 2 van het raster (de naam
   in rij 1, `.hero-side` over beide rijen, `grid-template-rows: auto 1fr`, anders
   verdeelde het raster de extra hoogte van de tekst rechts ook over de rij van de
-  naam). De regel komt in de intro als eerste van de tekst in beeld (`T.onder`, 0,7 s). De selector
+  naam). De selector
   is `.hero > .hero-onder`: de algemene `.hero-meta` staat verderop en won anders.
 - De openingszin van de hero (`hero_role` in `.hero-lead`) loopt van karmijn naar
   goud zoals de heroknoppen (Victors keuze, nov 2026), een gewone inline span met
@@ -654,8 +626,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `playwright install` draaien). `tools/shot.js` maakt screenshots op 1280 en
   375 pixels en meldt consolefouten:
   `NODE_PATH=$(npm root -g) node tools/shot.js <uitmap> [tijdstippen in s]`.
-  Met tijdstippen zet het alle animaties stil op die momenten, zodat je de
-  intro beeld per beeld kunt bekijken; zonder tijdstippen neemt het de pagina
+  Met tijdstippen zet het alle animaties stil op die momenten, zodat je een
+  animatie beeld per beeld kunt bekijken; zonder tijdstippen neemt het de pagina
   na het laden. Zet de server eerst aan met `python3 -m http.server 4322`.
   Screenshots horen in de scratchpad, niet in de repo.
 - **Fotografeer na het inbouwen het echte resultaat**, niet enkel het voorstel

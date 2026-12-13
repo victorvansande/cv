@@ -3,9 +3,8 @@
 // draait op dezelfde motor als Chromium, dus die profielen zijn hier vrij
 // betrouwbaar; de iPhone-profielen niet (geen WebKit, zie CLAUDE.md).
 // Gebruik: NODE_PATH=$(npm root -g) node tools/shot.js <uitmap> [tijdstippen in s]
-// Met tijdstippen worden alle animaties op die momenten stilgezet, zodat de
-// intro beeld per beeld te bekijken is. De intro speelt maar eenmaal per
-// sessie, en elke nieuwe pagina hier is een nieuwe sessie: hij speelt dus altijd.
+// Met tijdstippen worden alle animaties op die momenten stilgezet, zodat een
+// animatie beeld per beeld te bekijken is.
 const { chromium, devices } = require("playwright");
 const fs = require("fs");
 

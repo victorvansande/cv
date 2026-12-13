@@ -8,8 +8,7 @@
    heldere tint. Zo loopt de pagina van warm goud naar staalblauw,
    rood, amber, groen en weer goud, zonder dat er iets beweegt.
 
-   Er beweegt bewust bijna niets: enkel de intro bij het eerste
-   bezoek en een paar hovers. Alles staat open; er zijn geen
+   Er beweegt bewust bijna niets: enkel een paar hovers. Alles staat open; er zijn geen
    luiken en geen secties die pas bij het scrollen verschijnen.
    ============================================================ */
 
@@ -273,7 +272,7 @@ ul { padding: 0; list-style: none; }
 .frame { position: relative; }
 .frame img { --fr: var(--r-l); display: block; width: 100%; height: auto; aspect-ratio: 2.39 / 1; object-fit: cover; border-radius: var(--fr); }
 /* De hero-foto is lager dan de andere: de naam eronder moet bij het laden
-   volledig in beeld staan, want daar speelt de intro zich af. Op een scherm
+   volledig in beeld staan. Op een scherm
    van 800 pixels hoog viel ze anders half onder de rand. */
 .frame-hero img { aspect-ratio: auto; height: clamp(180px, 34vh, 400px);
   /* de sikkel zit onder het midden van de foto (rijen 429 tot 986 van 1200):
@@ -347,9 +346,7 @@ ul { padding: 0; list-style: none; }
   align-items: end; padding-top: 24px;
 }
 .hero-name {
-  /* zonder kerning: main.js maakt van de letters losse vakjes voor de intro en het
-     hovereffect, en dan valt kerning sowieso weg. Zo staat de naam van in het
-     begin op zijn uiteindelijke breedte en verspringt er niets. */
+  /* zonder kerning, zoals de naam er al stond: zo blijft de pil op dezelfde plaats */
   font-kerning: none; font-feature-settings: "kern" 0;
   grid-column: 1 / span 7;
   font-family: var(--font-head); font-weight: 800;
@@ -1460,88 +1457,11 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .frame { display: none; }
 }
 
-/* ================================================================
-   Intro "Drukproef" (eenmalig per sessie, sinds dec 2026)
-   ----------------------------------------------------------------
-   Victors keuze B uit vier voorstellen. Het vel papier en de intro
-   "Venster" waren te traag: eerst typen, dan wachten op een veeg, dan nog
-   1,45 s animatie. Nu wordt de naam meteen op zijn eigen plaats getypt, in
-   Special Elite, de letter van de typemachine, met een wagentje eronder.
-   Daarna zet elke letter zich van links naar rechts om naar de letter van de
-   site, en komt de rest van de pagina scherp. Zo'n 3,5 s vanaf de eerste
-   letter, en elke klik, tik, toets of scroll slaat de rest over.
-   De animaties zelf lopen in main.js ("Intro Drukproef", Web Animations API);
-   hier enkel de beginstand en de twee lettertypes. Zolang .intro-wacht op
-   <html> staat, is enkel de (nog lege) naam er. Het inlinescript in de kop
-   zet beide klassen voor de eerste paint, en haalt ze na 5 s zelf weg als
-   main.js dan nog niet geladen is.
-   ================================================================ */
-:root.intro body { overflow-x: hidden; overflow-x: clip; }
-:root.intro-wacht .nav,
-:root.intro-wacht #home .hb-beeld img,
-:root.intro-wacht #home .hb figcaption,
-:root.intro-wacht #home .hero-onder,
-:root.intro-wacht #home .hero-side,
-:root.intro-wacht #home .essentie,
-:root.intro-wacht .hero-pil,
-:root.intro-wacht .sec:not(#home),
-:root.intro-wacht footer { opacity: 0; }
-/* de pil opent in main.js; haar eigen overgang zou daar tegenin werken */
-:root.intro .hero-pil { transition: none; }
-:root.intro-wacht .hero-name .grad-text { visibility: hidden; }
-:root.intro-wacht .hero-name .tch.dp-aan { visibility: visible; }
-
-/* het wagentje van de typemachine, zoals op het vel vroeger: een streepje
-   onder de regel, achter de laatst getypte letter */
-.dp-wagen {
-  position: absolute; z-index: 2; left: 0; top: 0; width: .42em; height: .055em;
-  background: var(--g-acc2, var(--g-acc)); border-radius: 1px; pointer-events: none;
-  transition: transform 70ms cubic-bezier(.2, .7, .2, 1);
-}
-.dp-wagen.knip { animation: dp-knip .9s steps(1) infinite; }
-@keyframes dp-knip { 50% { opacity: 0; } }
-
-/* eerst in Special Elite, als laag over de echte letter (zoals de aanslag bij
-   hover hieronder), daarna zet elke letter zich om: de laag vervaagt en de
-   echte letter komt scherp. De inktfilter (#vel-inkt in index.html) laat de
-   randen rafelen. */
-.hero-name .tch.dp-tm { color: transparent; -webkit-text-fill-color: transparent; }
-.hero-name .tch.dp-tm::after {
-  content: attr(data-c); position: absolute; left: -.3em; right: -.3em; top: 50%; transform: translateY(-44%);
-  text-align: center; font: 400 .74em/1 "Special Elite", "Courier New", monospace;
-  color: color-mix(in oklab, var(--g-ink) 92%, var(--g-bg)); -webkit-text-fill-color: currentColor;
-  text-shadow: .012em .008em .02em color-mix(in oklab, var(--g-ink) 50%, transparent);
-  filter: url(#vel-inkt); pointer-events: none;
-}
-.hero-name .tch.dp-zet { animation: dp-inkt .56s cubic-bezier(.3, .6, .25, 1) both; }
-.hero-name .tch.dp-zet::after { animation: dp-uit .36s ease-out both; }
-@keyframes dp-inkt {
-  from { color: transparent; -webkit-text-fill-color: transparent; filter: blur(4px); }
-  35% { color: transparent; -webkit-text-fill-color: transparent; }
-  to { color: var(--g-ink); -webkit-text-fill-color: var(--g-ink); filter: none; }
-}
-@keyframes dp-uit { to { opacity: 0; filter: blur(3px); } }
-
-/* ---------- De naam: aanslag van de typemachine ----------
-   main.js splitst de naam meteen in letters. Komt de muis over een letter
-   (of klik je erop), dan krijgt ze 0,65 s de klasse .tik: de letter zelf wordt
-   doorzichtig en een laag erover toont dezelfde letter in Special Elite, het
-   lettertype van de intro, met wat uitgelopen inkt (Victors keuze E, dec 2026;
-   vervangt de Tech Text). Als laag, zodat de letter haar maat houdt. */
+/* ---------- De naam in de hero ----------
+   Gewone tekst in de inktkleur, zonder verloop. De intro "Drukproef" en de
+   typemachineletter bij hover zijn weg (Victors vraag, dec 2026). */
 .hero-name { position: relative; }
-.tch-w { white-space: nowrap; }
-.tch { display: inline-block; position: relative; }
-/* na het opsplitsen gewone tekst: WebKit (iPhone) tekent background-clip: text
-   niet door in inline-block letters, en dan was de naam onzichtbaar */
-.hero-name .grad-text.gesplitst { background: none; color: var(--g-ink); -webkit-text-fill-color: currentColor; }
-.hero-name .tch.tik { color: transparent; -webkit-text-fill-color: transparent; }
-.hero-name .tch.tik::after {
-  content: attr(data-c); position: absolute; left: -.2em; right: -.2em; top: 50%; transform: translateY(-44%);
-  text-align: center; font: 400 .95em/1 "Special Elite", "Courier New", monospace;
-  color: color-mix(in oklab, var(--g-ink) 90%, var(--g-bg)); -webkit-text-fill-color: currentColor;
-  text-shadow: .012em .008em .02em color-mix(in oklab, var(--g-ink) 50%, transparent);
-  pointer-events: none;
-}
+.hero-name .grad-text { background: none; color: var(--g-ink); -webkit-text-fill-color: currentColor; }
 
 /* ---------- Mailkeuze (main.js) ----------
    Klein menu bij elke mailto-link: Gmail, Outlook, eigen mailprogramma of
@@ -1926,7 +1846,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
    (dat herhaalde zich te veel en maakte de lichte versie donker).
    De figure staat op display: contents: het bijschrift, het beeld (.hb-beeld)
    en de tekst (.hero) liggen zo in één raster. De naam staat niet in de figure
-   zelf, want de intro laat de foto pas infaden als de naam getypt is. Zoals bij Contact blijft de foto in licht donker: in het beeld en de
+   zelf. Zoals bij Contact blijft de foto in licht donker: in het beeld en de
    tekst gelden altijd de donkere kleuren van het palet eclipse. */
 .hb { display: grid; grid-template-columns: minmax(0, 1fr); }
 .hb > .frame-hero { display: contents; }

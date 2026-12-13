@@ -14,7 +14,6 @@ const url = process.env.URL || "http://localhost:4322/";
   const browser = await chromium.launch();
   for (const [w, h] of [[1280, 800], [390, 844]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h } });
-    await ctx.addInitScript(() => { try { sessionStorage.setItem("vvs-intro-seen", "1"); } catch (e) {} });
     const page = await ctx.newPage();
     await page.goto(url);
     await page.waitForTimeout(2200);
