@@ -36,8 +36,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   twee spans in `index.html` en de Engelse in `i18n.js`, notatie "Dec 2026"):
   die tonen bezoekers zonder script en de lokale server, waar Jekyll niet draait.
   `bijgewerkt.json` mag nooit in `exclude:` van `_config.yml` komen.
-- **Cache-versie ophogen** bij elke wijziging aan `style.css`, `main.js` of
-  `i18n.js`: de `?v=N` in de kop van `index.html` (bij de stylesheet en de
+- **Cache-versie ophogen** bij elke wijziging aan `style.css`, `main.js`,
+  `i18n.js` of een ander script (`reel.js`, `galerij.js`, `stapel.js`, `lint.js`): de `?v=N` in de kop van `index.html` (bij de stylesheet en de
   scripts). Anders zien
   bezoekers de oude versie.
 - **Alle tekst in Victors eigen schrijfstijl**: de site, beide cv's en de
@@ -386,6 +386,27 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   enkel bij de voorkant: zodra de kaart gedraaid is, vervagen ze (`.gedraaid
   .stack-hoek`). Door hun glas krijgen ze een eigen laag, en WebKit verborg die
   niet mee met de voorkant: op de iPhone stonden ze gespiegeld op de achterkant.
+- **Showreel** (`reel.js`, sinds dec 2026, Victors keuze A "Ritme" uit drie
+  voorstellen, met zijn vraag om "meer tempo, pit en ritme": geen samenvatting,
+  daar is de compacte versie voor, maar een inleiding van 8 s). De tekstlink
+  "Bekijk de showreel (8 s)" (`.reel-knop`, `data-reel`, `reel_link`) staat naast
+  "Weinig tijd?" in de hero en opent `<dialog id="showreel">` over het hele scherm.
+  Een raster van punten op een canvas neemt op elke slag (zo'n 0,55 s) een vorm aan
+  in de donkere kleuren van een hoofdstuk: zonsverduistering, drie cirkels voor
+  schrijven, ontwerpen en organiseren, volgspot (Gekkoo), vensterbogen (opleiding),
+  puntenwolk rond een dalende lijn (masterproef), de grachtenpanden als raster
+  (fotografie), groeiende kolommen (KSA) en de zon boven het kampeerveld (Contact).
+  Harde snedes met een flard van 80 ms (minder dan twee wissels per seconde, ruim
+  onder de grens voor flitsen), woorden die inslaan, een camerastoot van 3,5 % per
+  slag. De maat staat in `S` bovenaan `reel.js`, de paletten in `P` (gelijk houden
+  met `style.css`). De teksten staan in `.reel-bron` in de dialog, met
+  vertaalsleutels (`reel_*` en bestaande zoals `nav_ervaring`); reel.js leest ze
+  bij elke opening. Het slot (`.reel-eind`) zijn echte knoppen: cv (volgt de taal
+  van de knop in de hero), mail (de mailkeuze opent in de dialog) en "Terug naar de
+  site" (op gsm weg, het kruisje volstaat). Altijd donker, ook in de lichte
+  versie, zoals de hero. Bij minder beweging opent hij stil op het slot; de knop
+  speelt hem dan toch af. Voor screenshots: `window.__reel.open()` en
+  `window.__reel.zet(t)`. Op gsm stopt het veld van Contact boven de tekst (`G.tt`).
 - **Lint onder Contact** (`lint.js`, sinds nov 2026, eigen bouw naar de TextLoop
   van React Bits): "Laten we samenwerken" op een golvende band in het accent
   van Contact, met de tekst in de grondkleur, over de volle breedte onderaan

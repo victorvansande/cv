@@ -56,12 +56,13 @@
       } catch (e) { /* private mode: intro wordt gewoon overgeslagen */ }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=421" />
-  <script src="i18n.js?v=127" defer></script>
+  <link rel="stylesheet" href="style.css?v=422" />
+  <script src="i18n.js?v=128" defer></script>
   <script src="main.js?v=157" defer></script>
   <script src="galerij.js?v=6" defer></script>
   <script src="stapel.js?v=24" defer></script>
   <script src="lint.js?v=4" defer></script>
+  <script src="reel.js?v=1" defer></script>
   <!-- Voorkeuren al in de kop toepassen, zodat de pagina niet zichtbaar
        verspringt. Kleurthema en licht/donker zijn weg: elke sectie haalt haar
        kleuren nu uit haar eigen foto, en een vrij te kiezen thema zou dat
@@ -293,6 +294,10 @@
             <!-- Naar de compacte weergave (stapel.js); zonder script verborgen,
                  want dan is er geen stapel. -->
             <button type="button" class="kort-knop" data-naar-compact hidden><span data-i18n="hero_kort">Weinig tijd? Lees de compacte versie</span><span class="kort-pijl" aria-hidden="true">&rarr;</span></button>
+            <!-- De showreel (reel.js, dec 2026, Victors keuze A "Ritme"): een snelle
+                 inleiding van 8 s in een venster over het hele scherm. Zonder script
+                 verborgen. -->
+            <button type="button" class="kort-knop reel-knop" data-reel hidden><span data-i18n="reel_link">Bekijk de showreel (8 s)</span><svg class="kort-pijl" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6L8.6 5z" fill="currentColor"/></svg></button>
           </div>
         </div>
 
@@ -892,6 +897,51 @@
        Buiten <main>, zodat ze ook vanuit de compacte weergave openen; het
        palet staat op het venster zelf. Wie een citaat heeft, krijgt een knop
        "Toon citaat". Citaten staan er woordelijk; inkorten enkel met hele zinnen. -->
+  <!-- Showreel (reel.js): een raster van punten dat op elke slag een vorm aanneemt
+       in de kleur van een hoofdstuk, met een woord dat inslaat. De teksten staan
+       hieronder in .reel-bron (met vertaalsleutels); reel.js zet ze in de scènes.
+       Het slot (.reel-eind) zijn echte links voor wie niet kijkt maar leest. -->
+  <dialog class="reel" id="showreel" aria-label="Showreel">
+    <p class="sr-tekst" data-i18n="reel_sr">Korte showreel. Victor Van Sande: ik schrijf, ontwerp en organiseer. Gekkoo, UAntwerpen, de masterproef over misleiding, fotografie en KSA Herentals. Laten we samenwerken.</p>
+    <div class="reel-bron" hidden>
+      <span data-r="lbl">Showreel</span>
+      <span data-r="naam1" translate="no">Victor</span>
+      <span data-r="naam2" translate="no">Van Sande</span>
+      <span data-r="lbl1" data-i18n="nav_werk">Portfolio</span>
+      <span data-r="w1" data-i18n="reel_w1">Schrijven.</span>
+      <span data-r="w2" data-i18n="reel_w2">Ontwerpen.</span>
+      <span data-r="w3" data-i18n="reel_w3">Organiseren.</span>
+      <span data-r="m1l" data-i18n="nav_ervaring">Ervaring</span>
+      <span data-r="m1" translate="no">Gekkoo</span>
+      <span data-r="m2l" data-i18n="nav_opleiding">Opleiding</span>
+      <span data-r="m2" data-i18n="reel_m2">UAntwerpen</span>
+      <span data-r="m3l" data-i18n="tldr_thesis_lbl">Masterproef</span>
+      <span data-r="m3" data-i18n="reel_m3">Misleiding</span>
+      <span data-r="m4l" data-i18n="nav_over">Over mij</span>
+      <span data-r="m4" data-i18n="reel_m4">Fotografie</span>
+      <span data-r="m5l" data-i18n="ksa_eyebrow">10+ jaar engagement</span>
+      <span data-r="m5" translate="no">KSA</span>
+      <span data-r="slotl" data-i18n="nav_contact">Contact</span>
+      <span data-r="slot1" data-i18n="reel_slot1">Laten we</span>
+      <span data-r="slot2" data-i18n="reel_slot2">samenwerken</span>
+    </div>
+    <div class="reel-kop">
+      <span class="reel-naam" aria-hidden="true"><span translate="no">Victor Van Sande ·</span> Showreel</span>
+      <button type="button" class="reel-speel" aria-label="Pauzeer"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><g class="i-pauze" fill="currentColor"><rect x="2.5" y="1.5" width="3" height="11" rx="1"/><rect x="8.5" y="1.5" width="3" height="11" rx="1"/></g><path class="i-speel" d="M3.5 1.6v10.8L12 7z" fill="currentColor"/><path class="i-opnieuw" d="M11.6 7.2A4.6 4.6 0 1 1 10.2 3.7M10.6 1.2v2.9H7.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="reel-sluit" aria-label="Sluiten"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="reel-buhne" aria-hidden="true"><canvas></canvas></div>
+    <div class="reel-eind">
+      <p class="reel-sub"><span data-i18n="hero_eyebrow">Voltijds beschikbaar vanaf januari 2027</span> · <span data-i18n="tldr_avail_sub">Regio Herentals en Antwerpen</span></p>
+      <div class="btn-row">
+        <a href="assets/cv-victor-van-sande.pdf" download class="btn"><span data-i18n="hero_cta_cv">Download/print CV</span></a>
+        <a href="mailto:victorvansande@gmail.com" class="btn btn-line"><span data-i18n="contact_btn_mail">Stuur me een mail</span></a>
+        <button type="button" class="btn btn-line" data-reel-terug><span data-i18n="reel_terug">Terug naar de site</span></button>
+      </div>
+    </div>
+    <div class="reel-lijn" aria-hidden="true"><i></i></div>
+  </dialog>
+
   <dialog class="refbox grade g-theater" id="ref-gekkoo" aria-labelledby="ref-gekkoo-t">
     <div class="refbox-in">
       <p class="refbox-lbl" data-i18n="ref_lbl1">Referentie</p>

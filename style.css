@@ -2122,3 +2122,59 @@ img.foto-weg { visibility: hidden; }
 :root[data-motion="reduce"] :is(.settings-pop, .nav-links, .lightbox) { transition: none !important; transform: none !important; }
 :root[data-motion="reduce"] :is(.frame, .org-foto) img.laadt { opacity: 1; }
 :root[data-motion="reduce"] :is(.frame, .org-foto) img.foto-in { animation: none; }
+
+/* ---------- Showreel (reel.js) ----------
+   Dec 2026, Victors keuze A "Ritme" uit drie voorstellen, met meer tempo: een
+   inleiding van 8 s, geen samenvatting. Een venster over het hele scherm, altijd
+   in de donkere paletten (zoals de hero), ook in de lichte versie. De link staat
+   naast "Weinig tijd?" in de hero, als tweede stille tekstlink. */
+.kort-knop:has(+ .reel-knop:not([hidden])) { margin-right: 26px; }
+.reel-knop .kort-pijl { width: 9px; height: 9px; }
+dialog.reel {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden;
+  background: var(--bg, #0c0a0a); color: var(--ink, #efe9e2); font-family: var(--font);
+  /* het slot staat in het palet van Contact, donker; de knoppen lezen deze waarden */
+  --g-bg: #0d1c10; --g-ink: #eef1e9; --g-soft: #c9d2c4; --g-dim: #97a493; --g-line: #243a29; --g-acc: #f0d4ac;
+}
+dialog.reel::backdrop { background: #0c0a0a; }
+dialog.reel[open] { animation: reel-in .22s cubic-bezier(.2, 0, 0, 1); }
+dialog.reel.sluit { opacity: 0; transition: opacity .2s cubic-bezier(.2, 0, 0, 1); }
+@keyframes reel-in { from { opacity: 0; } }
+:root.reel-open { overflow: hidden; }
+.reel-buhne { position: absolute; inset: 0; transform-origin: 71% 48%; user-select: none; -webkit-user-select: none; }
+.reel-buhne canvas { display: block; width: 100%; height: 100%; }
+.reel-sc { position: absolute; left: 7vw; top: 0; bottom: 0; width: 46vw; display: flex; flex-direction: column; justify-content: center; color: var(--ink); visibility: hidden; transform-origin: 0 50%; }
+.reel-lbl { margin-bottom: 14px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); user-select: none; -webkit-user-select: none; }
+.reel-ttl { font-family: var(--font-head); font-weight: 800; text-transform: uppercase; line-height: .92; font-size: clamp(48px, 7vw, 120px); user-select: none; -webkit-user-select: none; }
+.reel-r { display: block; }
+.reel-r > i { display: inline-block; font-style: normal; transform-origin: 0 85%; opacity: 0; }
+.reel-r.em > i { color: var(--acc); }
+.reel-eind { margin-top: 22px; visibility: hidden; }
+.reel-sub { max-width: 40ch; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.45; color: var(--g-soft); }
+.reel-eind .btn-row { margin-top: 22px; }
+.reel-kop { position: absolute; z-index: 2; top: 22px; left: 6vw; right: 6vw; display: flex; align-items: center; gap: 10px;
+  font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); user-select: none; -webkit-user-select: none; }
+.reel-naam { flex: 1; }
+.reel-kop button { width: 40px; height: 40px; border: 0; border-radius: var(--r-m); display: grid; place-items: center; cursor: pointer; color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 12%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .3s cubic-bezier(.2, 0, 0, 1); }
+@media (hover: hover) { .reel-kop button:hover { background: color-mix(in srgb, var(--ink) 22%, transparent); transition-duration: .14s; } }
+.reel-kop button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.reel-speel :is(.i-speel, .i-opnieuw) { display: none; }
+.reel-speel[data-staat="speel"] .i-pauze, .reel-speel[data-staat="opnieuw"] .i-pauze { display: none; }
+.reel-speel[data-staat="speel"] .i-speel, .reel-speel[data-staat="opnieuw"] .i-opnieuw { display: inline; }
+.reel-lijn { position: absolute; left: 6vw; right: 6vw; bottom: 26px; height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--ink) 16%, transparent); overflow: hidden; }
+.reel-lijn i { position: absolute; inset: 0; background: var(--acc); transform-origin: left; transform: scaleX(0); }
+:is(.reel-speel, .reel-sluit):active { scale: .97; }
+@media (max-width: 700px), (max-aspect-ratio: 9/10) {
+  .reel-buhne { transform-origin: 50% 30%; }
+  .reel-sc { left: 22px; right: 22px; width: auto; top: auto; bottom: 58px; transform-origin: 0 100%; }
+  .reel-ttl { font-size: clamp(42px, 12vw, 64px); }
+  .reel-kop { left: 20px; right: 20px; top: 16px; }
+  .reel-naam > span { display: none; }
+  .reel-lijn { left: 20px; right: 20px; bottom: 22px; }
+  /* op gsm sluit het kruisje bovenaan al; twee knoppen passen naast elkaar */
+  .reel-eind [data-reel-terug] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { dialog.reel[open] { animation: none; } }
+:root[data-motion="reduce"] dialog.reel[open] { animation: none; }

@@ -74,6 +74,20 @@ het ontwerp en over de stappen bij een wijziging.
   animatie die vanzelf blijft lopen. Daarom traag (38 px/s), stil bij hover en
   bij minder beweging, en enkel actief in beeld.
 
+- **Showreel, "Ritme"** (dec 2026, Victors vraag naar aanleiding van een reel
+  waarin twee AI-modellen een showreel in code maakten: "zoveel websites hebben zo'n
+  leuke animatie"). Uit drie voorstellen in een proefbank (video's op pc en gsm)
+  koos Victor A: een raster van punten dat per hoofdstuk een vorm aanneemt die iets
+  betekent, met de tekst links. Niet gekozen: B "Filmrol" (een strook kleinbeeldfilm
+  met de foto van elk hoofdstuk, korrel en een lichtlek) en C "Drukproef" (het cv
+  regel per regel getypt, met een stempel per hoofdstuk, op het einde het hele vel).
+  De eerste versie duurde 26 s en overliep elk hoofdstuk met titel en zin; Victor
+  wou "meer tempo, pit en ritme" en "geen hele recap, daar is de compacte versie
+  voor, gewoon bam bam bam even inleiden". Nu 8 s: de naam, drie werkwoorden op
+  drie slagen (elk een cirkel erbij), vijf snedes met één woord (Gekkoo, UAntwerpen,
+  Misleiding, Fotografie, KSA) en het slot "Laten we samenwerken" met de knoppen.
+  Speelt enkel als je hem opent, via een tweede stille tekstlink naast "Weinig
+  tijd?" (geen derde knop). Altijd donker, zoals de hero.
 - **Glas ook voor het uitklapmenu en het instellingenpaneel** (Victors vraag,
   nov 2026), zoals de menubalk: de kleuren van de site schijnen erdoor.
 - **Vel: "portfolio/cv" onder de naam** in plaats van "- CV" erachter, kleiner
@@ -364,6 +378,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
 | Intro bij het eerste bezoek | "Drukproef": de naam wordt getypt in de typemachineletter en zet zich om naar de letter van de site, dan komt de pagina scherp (zo'n 2,6 s); elke klik, tik, toets of scroll slaat over | Snel genoeg om niemand op te houden, en de typemachine blijft het eerste beeld |
+| Showreel (link in de hero) | Enkel als je hem opent: 8 s, een raster van punten neemt op elke slag een vorm aan in de kleur van een hoofdstuk, woorden slaan in, harde snedes. Bij minder beweging stil op het slotbeeld | Een korte, speelse inleiding voor wie wil; de beweging belooft hier niets, ze is wat je vroeg |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf loopt |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
 | Lijntje onder het menu (pc) | Glijdt in 0,32 s naar het hoofdstuk in beeld | Toont rustig waar je bent |
