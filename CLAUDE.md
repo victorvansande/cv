@@ -377,8 +377,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   bij elke opening. Het slot (`.reel-eind`) zijn echte knoppen: cv (volgt de taal
   van de knop in de hero), mail (de mailkeuze opent in de dialog) en "Terug naar de
   site" (op gsm weg, het kruisje volstaat). Altijd donker, ook in de lichte
-  versie, zoals de hero. Bij minder beweging opent hij stil op het slot; de knop
-  speelt hem dan toch af. Voor screenshots: `window.__reel.open()` en
+  versie, zoals de hero. Hij speelt ook bij minder beweging (enkel de
+  camerastoot valt weg): wie klikt, vraagt erom. Eerst opende hij dan stil op het
+  slot, en op Victors pc (Windows met animaties uit) leek hij zo niet te werken. Voor screenshots: `window.__reel.open()` en
   `window.__reel.zet(t)`. Op gsm stopt het veld van Contact boven de tekst (`G.tt`).
 - **Lint onder Contact** (`lint.js`, sinds nov 2026, eigen bouw naar de TextLoop
   van React Bits): "Laten we samenwerken" op een golvende band in het accent

@@ -14,7 +14,10 @@
    (Contact). Eigen bouw, geïnspireerd op de Pattern Waves van React Bits.
 
    Speelt enkel als je er zelf om vraagt (de link in de hero): een beweging
-   die een actie belooft. Bij minder beweging opent hij op het slotbeeld, stil.
+   die een actie belooft. Hij speelt ook bij minder beweging (de instelling van
+   Windows of de site): wie op de link klikt, vraagt er zelf om, en eerst opende
+   hij dan stil op het slotbeeld, zodat het leek alsof hij niet werkte (Victor,
+   dec 2026). Enkel de camerastoot valt dan weg, en pauzeren kan altijd.
    De teksten staan in de html (`.reel-bron`, data-i18n), dus de taalwissel
    werkt vanzelf. De kleuren zijn de donkere paletten van style.css: de reel
    blijft ook in de lichte versie donker, zoals de hero.
@@ -297,7 +300,7 @@
     wortel.classList.add("reel-open");
     dlg.showModal();
     maat();
-    T = rustig() ? EIND : 0; spelen = !rustig(); vorig = null; zetKnop();
+    T = 0; spelen = true; vorig = null; zetKnop();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(lus);
   }
   function sluit() {
