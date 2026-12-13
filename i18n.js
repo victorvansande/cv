@@ -43,7 +43,7 @@ window.I18N = {
     reel_w2: `Design.`,
     reel_w3: `Organise.`,
     reel_m2: `UAntwerp`,
-    reel_m3: `Deception`,
+    reel_m3: `Research`,
     reel_m4: `Photography`,
     reel_slot1: `Let's`,
     reel_slot2: `work together`,

@@ -85,7 +85,10 @@ het ontwerp en over de stappen bij een wijziging.
   wou "meer tempo, pit en ritme" en "geen hele recap, daar is de compacte versie
   voor, gewoon bam bam bam even inleiden". Nu 8 s: de naam, drie werkwoorden op
   drie slagen (elk een cirkel erbij), vijf snedes met één woord (Gekkoo, UAntwerpen,
-  Misleiding, Fotografie, KSA) en het slot "Laten we samenwerken" met de knoppen.
+  Onderzoek, Fotografie, KSA) en het slot "Laten we samenwerken" met de knoppen.
+  Bij de masterproef stond eerst "Misleiding" (naar de titel), maar los klonk dat
+  alsof Victor goed is in misleiden; nu "Onderzoek", in het Engels "Research"
+  (Victors vraag, dec 2026).
   Speelt enkel als je hem opent, via een tweede stille tekstlink naast "Weinig
   tijd?" (geen derde knop). Altijd donker, zoals de hero.
 - **Showreel: afstudeerhoed en kampvuur** (dec 2026, Victors vraag: "de graphics
