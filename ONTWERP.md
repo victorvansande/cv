@@ -194,7 +194,8 @@ het ontwerp en over de stappen bij een wijziging.
 - **De showreel is de intro** (dec 2026, Victors vraag): eerst stond ze enkel achter
   een link in de hero, maar Victor bedoelde ze als intro die bij het laden speelt,
   zoals de typemachine. Nu speelt ze bij het eerste bezoek in een sessie vanzelf en
-  gaat ze na het slotbeeld over in de site; de link blijft om ze opnieuw te zien.
+  gaat ze na het slotbeeld over in de site. De link om ze opnieuw te zien is sinds
+  dec 2026 weg (Victors vraag).
   Eenmaal per sessie, zoals de Drukproef: bij elke herlaadbeurt 8 s wachten zou
   storen. Met "Overslaan" naast het kruisje, want wie dit niet kent, moet zien dat
   het mag.
@@ -317,6 +318,8 @@ het ontwerp en over de stappen bij een wijziging.
   screenshots van de hub). Een link naar een andere site, dus een pijltje ↗ in
   plaats van de chevron, en een nieuw tabblad. Geen eigen sectie of grote kaart:
   dat zou meer plaats vragen dan Portfolio zelf.
+  In de compacte weergave staat ze als rondje rechtsboven op de kaart Portfolio
+  ("Al mijn sites en apps", een raster van vier vakjes), zoals de cv en de mail.
 - **Instellingen: een tandwiel** (dec 2026, Victors opmerking): het icoon met
   drie schuifjes leek op gsm te hard op het hamburgermenu ernaast (beide
   horizontale lijntjes), zodat hij soms het verkeerde aantikte. Een tandwiel
@@ -426,12 +429,13 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
 | Intro bij het eerste bezoek | De showreel speelt vanzelf (zo'n 7 s) en gaat over in de site: een cirkel met een zachte rand opent vanuit de zon in de hero (1,6 s), de hero zakt op zijn plaats; "Overslaan", elke klik, scroll, veeg of toets slaat over. Eenmaal per sessie, niet bij minder beweging, in de compacte weergave of bij een link naar een sectie (dec 2026, Victors vraag; eerst de "Drukproef") | Bam bam bam: een snelle inleiding die niemand ophoudt |
-| Showreel (link in de hero) | Enkel als je hem opent: 8 s, een raster van punten neemt op elke slag een vorm aan in de kleur van een hoofdstuk, woorden slaan in, harde snedes. Speelt ook bij minder beweging, zonder camerastoot (eerst stil op het slotbeeld, wat leek alsof hij niet werkte) | Een korte, speelse inleiding voor wie wil; de beweging belooft hier niets, ze is wat je vroeg |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf loopt |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
 | Lijntje onder het menu (pc) | Glijdt in 0,32 s naar het hoofdstuk in beeld | Toont rustig waar je bent |
 | Knoppen bij indrukken | Heel even 3 % kleiner (`scale`) | Je voelt dat je klikte, ook op gsm zonder hover |
 | Icoon licht/donker | Een gouden zon; in donker schuift er een maan voor (er blijft een sikkel over), in licht schuift ze ernaast. Tegelijk met de eclips, 0,55 s. Dezelfde als op de hub (dec 2026, Victors vraag; eerst een zon met stralen en een maansikkel die van plaats wisselden) | Een kleine eclips in het knopje zelf |
+| Menuknop (gsm) | De twee lijnen trekken zich terug als de bladen van een schaar (de bovenste naar rechts, de onderste naar links), daarna tekent het kruisje zich als twee pennenstreken, 60 ms na elkaar (0,45 s in het geheel). Dicht gaat het omgekeerd. Bij hover schuiven de lijnen 1,5 px uit elkaar (dec 2026, Victors vraag om iets "afgewerkt, vlot en smaakvol", niet het gewone draaien van drie streepjes) | De lijnen worden geen kruisje door te kantelen: ze maken plaats en het kruisje wordt getekend, zoals met een pen op papier |
+| Instellingen (tandwiel) | Een palrad: openen draait het tandwiel precies één tand verder (60°, het heeft er zes) met een kleine nawip, dichtdoen draait het terug; de as in het midden vult zich zolang het paneel openstaat. Bij hover een tikje van 12° (dec 2026, zelfde vraag) | Na het openen staat het tandwiel er weer net zo, enkel de gevulde as toont dat het paneel open is |
 | Taalwissel | De tekst vloeit in 0,22 s over (view transition) | Geen harde sprong |
 | Referentievensters sluiten | Zelfde kleine beweging als het openen, omgekeerd (0,2 s) | Openen en sluiten voelen gelijk |
 | Instellingen en uitklapmenu (gsm) | Vagen in 0,2 s open en dicht en zakken 4 tot 6 px mee | Verschenen eerst plots |

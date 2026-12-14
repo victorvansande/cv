@@ -14,7 +14,7 @@ Live: <https://victorvansande.be/> (eigen domein via `CNAME`; het oude adres vic
 | `style.css` | Paletten per sectie (`.g-*`), layout, responsive |
 | `main.js` | Interacties: taal, toegankelijkheid, menu, lightbox, voorproefvenster |
 | `v1/` | De vorige versie van de site, ongewijzigd bewaard in de repo (sinds nov 2026 niet meer op de site, zie `_config.yml`) |
-| `reel.js` | De showreel: een inleiding van 8 s achter de link "Bekijk de showreel" in de hero |
+| `reel.js` | De showreel: een inleiding van 8 s die bij het eerste bezoek als intro speelt |
 | `i18n.js` | Engelse vertalingen (NL staat inline in `index.html` via `data-i18n`) |
 | `404.html` | Custom 404-pagina in dezelfde stijl |
 | `over.html`, `opleiding.html`, `ervaring.html`, `contact.html` | Redirect-stubs die oude multi-page URL's doorsturen naar de juiste sectie van `index.html` |
@@ -71,3 +71,6 @@ De iconen bij de contactgegevens komen uit Streamline Flex (lijnversie) van
 Streamline (streamlinehq.com), onder de licentie CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/). Ze staan ongewijzigd als
 inline svg in `index.html`.
+
+Het tandwiel van de instellingen komt uit Lucide (lucide.dev, licentie ISC,
+Copyright (c) Lucide Contributors), als inline svg in `index.html`.

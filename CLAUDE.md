@@ -239,7 +239,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   verste hoek (1,2 s), de css onder "Wissel licht en donker" maskeert
   `::view-transition-new(root)` met een cirkel met zachte rand, enkel zolang de
   klasse `.eclips` op `<html>` staat. Een tweede klik tijdens de wissel telt niet.
-  Zonder `startViewTransition` of bij minder beweging wisselt het meteen. Weinig beweging: enkel hovers, de showreel (als je hem opent) en het lint onder Contact (zie daar). Alles staat open,
+  Zonder `startViewTransition` of bij minder beweging wisselt het meteen. Weinig beweging: enkel hovers, de showreel (als intro) en het lint onder Contact (zie daar). Alles staat open,
   behalve de twee galerijen (werk en fotografie): die zijn op Victors vraag een
   `<details class="fold">` met als voorproef een waaier van zes overlappende,
   licht gedraaide kaartjes (`.peek-kaart`, `--i`), die bij hover verder openwaaiert.
@@ -391,9 +391,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   niet mee met de voorkant: op de iPhone stonden ze gespiegeld op de achterkant.
 - **Showreel** (`reel.js`, sinds dec 2026, Victors keuze A "Ritme" uit drie
   voorstellen, met zijn vraag om "meer tempo, pit en ritme": geen samenvatting,
-  daar is de compacte versie voor, maar een inleiding van 8 s). De tekstlink
-  "Bekijk de showreel (8 s)" (`.reel-knop`, `data-reel`, `reel_link`) staat naast
-  "Weinig tijd?" in de hero en opent `<dialog id="showreel">` over het hele scherm.
+  daar is de compacte versie voor, maar een inleiding van 8 s), in
+  `<dialog id="showreel">` over het hele scherm. Hij speelt enkel nog als intro: de
+  tekstlink "Bekijk de showreel (8 s)" naast "Weinig tijd?" in de hero is weg
+  (dec 2026, Victors vraag).
   Een raster van punten op een canvas neemt op elke slag (zo'n 0,55 s) een vorm aan
   in de donkere kleuren van een hoofdstuk: zonsverduistering, drie cirkels voor
   schrijven, ontwerpen en organiseren, volgspot (Gekkoo), afstudeerhoed (opleiding),
@@ -407,14 +408,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   bij elke opening. Het slot (`.reel-eind`) zijn echte knoppen: cv (volgt de taal
   van de knop in de hero), mail (de mailkeuze opent in de dialog) en "Terug naar de
   site" (op gsm weg, het kruisje volstaat). Altijd donker, ook in de lichte
-  versie, zoals de hero. Hij speelt ook bij minder beweging (enkel de
-  camerastoot valt weg): wie klikt, vraagt erom. Eerst opende hij dan stil op het
-  slot, en op Victors pc (Windows met animaties uit) leek hij zo niet te werken. Voor screenshots: `window.__reel.open()` en
+  versie, zoals de hero. Voor screenshots: `window.__reel.open()` en
   `window.__reel.zet(t)`. Op gsm stopt het veld van Contact boven de tekst (`G.tt`).
 - **De hub** (dec 2026, Victors vraag): `victorvansande.github.io/hub/` (repo
   `victorvansande/hub`) bundelt al zijn sites en apps. Op het cv staat ze als regel
   onderaan Portfolio, in de vorm van de uitklapbare galerij (`a.fold.fold-hub`, sleutels
-  `hub_titel` en `hub_sub`, waaier uit `assets/peek/hub-*.webp`). Komt er een project
+  `hub_titel` en `hub_sub`, waaier uit `assets/peek/hub-*.webp`), en in de compacte
+  weergave als rondje `.stack-hoek` op de kaart Portfolio (`stack_hub`). Komt er een project
   bij op de hub, dan klopt het getal in `hub_sub` (nu 12) niet meer: mee aanpassen,
   in `index.html` en `i18n.js`. Het instellingenicoon is sinds dec 2026 een tandwiel
   (de schuifjes leken op het hamburgermenu).
@@ -601,7 +601,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   bestaande `transform`; een nieuwe knop komt in die lijst), een mini-eclips in het
   icoon licht/donker (sinds dec 2026 dezelfde als op de hub: een gouden zon, in
   donker schuift een maan ervoor, als gat in een svg-masker `#eclips-masker`, want
-  de menubalk is glas; geen `overflow: hidden` op de knop, dat knipte het raakvlak af), een zachte taalwissel (view
+  de menubalk is glas; geen `overflow: hidden` op de knop, dat knipte het raakvlak af),
+  een menuknop op gsm als svg (`.burger`, vier paden met `pathLength="1"`: de lijnen
+  trekken zich terug als een schaar en het kruisje tekent zich via
+  `stroke-dashoffset`), een tandwiel dat als palrad één tand (60°) draait en een as
+  die zich vult zolang het paneel open is (`.tandwiel`, `.tw-as`, op `aria-expanded`;
+  dec 2026, zie ONTWERP.md), een zachte taalwissel (view
   transition met `.taalwissel`, 0,22 s) en referentievensters die zacht sluiten
   (`sluitZacht` in main.js, klasse `.sluit`, ook bij Escape via het cancel-event).
   Ook het instellingenpaneel, het uitklapmenu op gsm en de lichtbak vagen open en

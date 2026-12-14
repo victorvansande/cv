@@ -260,10 +260,47 @@ ul { padding: 0; list-style: none; }
 
 /* knop voor de lichte versie: in de donkere versie staat er een zon, in de
    lichte een maan, dus het icoon toont waar je naartoe gaat */
-.burger { display: none; flex-direction: column; gap: 5px; }
-.burger span { display: block; width: 16px; height: 1.5px; background: currentColor; transition: transform .2s; }
-.burger.on span:first-child { transform: translateY(3.25px) rotate(45deg); }
-.burger.on span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+.burger { display: none; }
+
+/* ---------- Menu en instellingen: de knopjes (dec 2026, Victors vraag: "afgewerkt,
+   vlot en smaakvol", niet het standaardkruisje) ----------
+   Menu: de twee lijnen worden niet gedraaid; ze trekken zich terug als een
+   schaar, de bovenste naar rechts en de onderste naar links, en daarna tekent
+   het kruis zich in, als met een pen, de tweede streep 60 ms na de eerste.
+   Dicht gaat het omgekeerd. Elk pad heeft pathLength 1, dus dasharray 1 1 en
+   een offset van 0 (zichtbaar) tot 1 of -1 (weg, aan de ene of de andere kant).
+   Bij hover schuiven de lijnen 1,5 px uit elkaar, de kant op waar ze straks
+   verdwijnen. */
+.burger svg { display: block; overflow: visible; }
+.burger path { stroke-dasharray: 1 1; transition: stroke-dashoffset .2s cubic-bezier(.55, 0, .75, .4), translate .3s var(--ease); }
+.burger .b-boven { stroke-dashoffset: 0; transition-delay: .16s, 0s; }
+.burger .b-onder { stroke-dashoffset: 0; transition-delay: .2s, 0s; }
+.burger .b-kruis { stroke-dashoffset: 1; }
+.burger .b-k2 { transition-delay: .05s; }
+.burger.on .b-boven { stroke-dashoffset: -1; transition-delay: 0s; }
+.burger.on .b-onder { stroke-dashoffset: 1; transition-delay: .03s; }
+.burger.on .b-kruis { stroke-dashoffset: 0; transition: stroke-dashoffset .26s cubic-bezier(.2, .7, .2, 1) .15s; }
+.burger.on .b-k2 { transition-delay: .21s; }
+@media (hover: hover) {
+  .burger:not(.on):hover .b-boven { translate: 1.5px 0; }
+  .burger:not(.on):hover .b-onder { translate: -1.5px 0; }
+}
+/* Instellingen: een palrad. Openen draait het tandwiel precies één tand verder
+   (60 graden, het heeft er zes) en het valt met een kleine nawip in zijn pal;
+   dichtdoen draait het terug. Bij hover geeft het een tikje mee, zoals een
+   wieltje dat je even aanraakt. De as in het midden vult zich zolang het paneel
+   openstaat. */
+.settings-toggle .tandwiel {
+  display: block; overflow: visible;
+  transition: transform .6s cubic-bezier(.3, 1.5, .5, 1), rotate .45s cubic-bezier(.3, 1.5, .5, 1);
+}
+.settings-toggle[aria-expanded="true"] .tandwiel { transform: rotate(60deg); }
+@media (hover: hover) { .settings-toggle:hover .tandwiel { rotate: 12deg; } }
+.settings-toggle .tw-as {
+  fill: currentColor; fill-opacity: 0; transform-box: fill-box; transform-origin: center;
+  transition: fill-opacity .25s ease, transform .35s var(--ease);
+}
+.settings-toggle[aria-expanded="true"] .tw-as { fill-opacity: 1; transform: scale(.72); }
 
 /* ---------- Het breedbeeld ---------- */
 .frame { position: relative; }
@@ -730,7 +767,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   color: var(--g-acc); font-size: 1.05rem; line-height: 1;
   transition: transform .35s var(--ease);
 }
-.fold-hub:focus-visible { outline-offset: 4px; }
+.fold-hub:focus-visible { outline-offset: 4px; border-radius: var(--r-s); }
+/* geen los woord op de laatste regel ("Herentals") */
+.fold-hub .fold-txt span { text-wrap: pretty; }
 @media (hover: hover) {
   .fold-hub:hover .fold-txt strong { color: var(--g-acc); }
   .fold-hub:hover .fold-pijl { transform: translate(2px, -2px); }
@@ -2021,10 +2060,10 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 @keyframes refbox-bd-uit { to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-lijn, .mode-toggle .maan { transition: none; }
+  .nav-lijn, .mode-toggle .maan, .burger path, .settings-toggle .tandwiel, .settings-toggle .tw-as { transition: none !important; }
   :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active { scale: none; }
 }
-:root[data-motion="reduce"] :is(.nav-lijn, .mode-toggle .maan) { transition: none; }
+:root[data-motion="reduce"] :is(.nav-lijn, .mode-toggle .maan, .burger path, .settings-toggle .tandwiel, .settings-toggle .tw-as) { transition: none !important; }
 :root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active { scale: none; }
 
 /* ---------- Hero: de openingszin in het verloop van de knoppen ----------
@@ -2063,10 +2102,8 @@ img.foto-weg { visibility: hidden; }
 /* ---------- Showreel (reel.js) ----------
    Dec 2026, Victors keuze A "Ritme" uit drie voorstellen, met meer tempo: een
    inleiding van 8 s, geen samenvatting. Een venster over het hele scherm, altijd
-   in de donkere paletten (zoals de hero), ook in de lichte versie. De link staat
-   naast "Weinig tijd?" in de hero, als tweede stille tekstlink. */
-.kort-knop:has(+ .reel-knop:not([hidden])) { margin-right: 26px; }
-.reel-knop .kort-pijl { width: 9px; height: 9px; }
+   in de donkere paletten (zoals de hero), ook in de lichte versie. Sinds dec 2026
+   enkel nog als intro: de link in de hero is op Victors vraag weg. */
 dialog.reel {
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0; overflow: hidden;
