@@ -13,7 +13,7 @@ informatie. Laat een sectie weg als ze leeg is, en zeg dat in één regel.
 Drie tot vijf zinnen: in welke staat het project was, wat de grootste problemen
 waren, wat er nu verbeterd is en welke beslissing het dringendst is.
 
-| ernst | gevonden | opgelost | voorgelegd |
+| ernst | gevonden | uitgevoerd (spoor 1) | voorgelegd (spoor 2) |
 |---|---:|---:|---:|
 | kritiek | | | |
 | hoog | | | |
@@ -32,20 +32,39 @@ waren, wat er nu verbeterd is en welke beslissing het dringendst is.
 - Wat **niet** kon en waarom (geen WebKit, geen netwerk naar een host, geen
   toegang tot productie, geen echt toestel).
 
-## Beslissingen voor jou
+## Voorstellen om uit te voeren (spoor 2)
 
-Genummerd, belangrijkste eerst. Per punt: wat, waarom het ertoe doet (met
-bewijs), de opties en je aanbeveling. Zo kan de gebruiker antwoorden met
-"1 ja, 2 nee, 3 later".
+Genummerd over de groepen heen, zodat de gebruiker kan antwoorden met "1, 3, 5
+tot 8" of "alles wat je aanbeveelt". Groepen in deze volgorde: kritiek, groot,
+inhoud en stem, ontwerp en smaak. Wees niet terughoudend: is een groot ingrijpen
+nodig, stel het voor.
 
-1. **<titel>** (ernst). <bevinding met bewijs>. Opties: a) ..., b) .... Aanbeveling: ...
+### Kritiek
+
+1. **<titel>** (ernst, dimensie). <bevinding met bewijs>.
+   Wat ik zou doen: <bestanden, aanpak>. Werk: <klein, middel, groot>. Risico: <...>.
+   Aanbeveling: doen / niet doen / later, omdat <...>.
+
+### Groot
+
+### Inhoud en stem
+
+### Ontwerp en smaak
+
+Afsluiten met de vraag: welke nummers moet ik uitvoeren?
+
+## AI-tells
+
+Hoe sterk het project als AI-werk leest (geen, enkele losse tells, duidelijk
+patroon), met de drie sterkste aanwijzingen en de dichtheid uit `ai-tells.py`.
+Wat in spoor 1 al weg is, en welke nummers hierboven erover gaan.
 
 ## Wat je zelf moet doen
 
 Wat enkel de eigenaar kan: een geheim intrekken, nakijken op een echt toestel,
 een account of domein verlengen, inhoud aanleveren.
 
-## Opgelost
+## Uitgevoerd (spoor 1)
 
 Per dimensie, met commit. Kort: wat was er mis, wat is er nu, hoe nagekeken.
 
