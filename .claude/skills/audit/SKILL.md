@@ -1,7 +1,6 @@
 ---
 name: audit
 description: Volledige, diepgaande audit van het project waarin je werkt, wat het ook is (website, webapp, backend, script, app, document, data). Kijkt alles na op wat kapot is, code, layout, toegankelijkheid, prestaties, veiligheid, inhoud, documentatie, de eigen regels van het project en de typische sporen van AI (AI-tells). Voert veilige, nodige verbeteringen meteen door en eindigt met een lijst van grotere en kritieke voorstellen om na akkoord uit te voeren. Gebruik dit als de gebruiker /audit typt of uitdrukkelijk vraagt om een volledige audit, een grote controle, opschoonronde of polish van het hele project.
-argument-hint: "[rapport|snel] [onderdeel of map]"
 ---
 
 # Audit
@@ -28,6 +27,16 @@ Argumenten: `$ARGUMENTS`
 
 Communiceer in de taal van de gebruiker (bij Victor: Nederlands), tenzij de
 afspraken van het project iets anders zeggen.
+
+**In een gewone chat** (claude.ai of de app, zonder repo of terminal) is het
+project wat de gebruiker meegeeft: geüploade bestanden of een zip, geplakte
+tekst of code, een link, screenshots. Pak een zip uit in de werkmap van de
+sandbox en draai de scripts daarop als er code-uitvoering is; anders werk je de
+checklists met de hand af. Er is dan geen git: spoor 1 levert verbeterde
+bestanden als download op, met per bestand wat er veranderde, en spoor 2 blijft
+de lijst met de vraag welke nummers je moet uitvoeren. Kun je een deel niet
+nakijken (een live site zonder netwerk, een backend die niet draait), zeg dat en
+vraag wat je nodig hebt.
 
 `<skillmap>` hieronder is de map van dit bestand, met `scripts/`,
 `checklists.md` en `rapport-sjabloon.md` erin: doorgaans
