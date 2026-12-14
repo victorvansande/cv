@@ -72,6 +72,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   te versturen, met een sjabloon voor de brief in de stijl
   van `cv-print.html` en een script dat maakt en controleert (`maak.js`). De map
   begint met een punt, dus Jekyll zet ze niet op de site.
+- **Audit** (sinds dec 2026, Victors vraag): typt Victor `/audit`, volg dan de
+  skill in `.claude/skills/audit/` (`SKILL.md`, met `checklists.md`, een
+  sjabloon voor het rapport en twee scripts: `inventaris.py` en `scan-web.js`).
+  De skill is algemeen, voor elk project; deze afspraken gaan erin voor. Het
+  rapport gaat naar de scratchpad, niet in deze publieke repo.
 - **Domein** (sinds nov 2026): de site draait op `victorvansande.be` (bestand
   `CNAME` in de root, door Victor op GitHub aangemaakt); het oude adres
   `victorvansande.github.io/cv` stuurt door. Gebruik relatieve paden, behalve in
