@@ -21,11 +21,10 @@
    reel-auto, gezet door het kopscript), en na het slotbeeld gaat hij zelf over
    in de site: die opent als een zonsverduistering die openbreekt, een cirkel met
    een zachte rand vanuit de zon in de foto van de hero, zoals de wissel tussen
-   licht en donker, en de hero zakt ondertussen op zijn plaats. Klikken, scrollen, vegen of een toets slaat hem over. Daarna
-   speelt hij opnieuw via de link in de hero. Hij speelt ook bij minder beweging (de instelling van
-   Windows of de site): wie op de link klikt, vraagt er zelf om, en eerst opende
-   hij dan stil op het slotbeeld, zodat het leek alsof hij niet werkte (Victor,
-   dec 2026). Enkel de camerastoot valt dan weg, en pauzeren kan altijd.
+   licht en donker, en de hero zakt ondertussen op zijn plaats. Klikken, scrollen, vegen of een toets slaat hem over. De
+   link "Bekijk de showreel (8 s)" in de hero is sinds dec 2026 weg (Victors vraag),
+   dus hij speelt enkel nog als intro. Bij minder beweging valt enkel de
+   camerastoot weg, en pauzeren kan altijd.
    De teksten staan in de html (`.reel-bron`, data-i18n), dus de taalwissel
    werkt vanzelf. De kleuren zijn de donkere paletten van style.css: de reel
    blijft ook in de lichte versie donker, zoals de hero.
@@ -33,9 +32,9 @@
 (() => {
   "use strict";
   const dlg = document.getElementById("showreel");
-  const knop = document.querySelector("[data-reel]");
-  if (!dlg || !knop || typeof dlg.showModal !== "function") return;
-  knop.hidden = false;
+  // De link "Bekijk de showreel (8 s)" in de hero is weg (dec 2026, Victors vraag):
+  // de showreel speelt enkel nog als intro bij het eerste bezoek.
+  if (!dlg || typeof dlg.showModal !== "function") return;
 
   const wortel = document.documentElement;
   const rustig = () => matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
@@ -390,7 +389,6 @@
     dlg.classList.add("onthul");
     requestAnimationFrame(irisLus);
   }
-  knop.addEventListener("click", () => open(false));
   dlg.querySelector(".reel-sluit").addEventListener("click", () => sluit());
   dlg.querySelector("[data-reel-terug]").addEventListener("click", () => sluit());
   dlg.addEventListener("cancel", (e) => { e.preventDefault(); sluit(); });

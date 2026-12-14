@@ -14,6 +14,9 @@ const url = process.env.URL || "http://localhost:4322/";
   const browser = await chromium.launch();
   for (const [w, h] of [[1280, 800], [390, 844]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    // de showreel speelt bij het eerste bezoek en verbergt de site zolang (dec 2026):
+    // zonder dit vond het script geen enkele zichtbare tekst
+    await ctx.addInitScript(() => sessionStorage.setItem("vvs-reel-gezien", "1"));
     const page = await ctx.newPage();
     await page.goto(url);
     await page.waitForTimeout(2200);
