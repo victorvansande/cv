@@ -400,6 +400,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   camerastoot valt weg): wie klikt, vraagt erom. Eerst opende hij dan stil op het
   slot, en op Victors pc (Windows met animaties uit) leek hij zo niet te werken. Voor screenshots: `window.__reel.open()` en
   `window.__reel.zet(t)`. Op gsm stopt het veld van Contact boven de tekst (`G.tt`).
+- **De hub** (dec 2026, Victors vraag): `victorvansande.github.io/hub/` (repo
+  `victorvansande/hub`) bundelt al zijn sites en apps. Op het cv staat ze als regel
+  onderaan Portfolio, in de vorm van de uitklapbare galerij (`a.fold.fold-hub`, sleutels
+  `hub_titel` en `hub_sub`, waaier uit `assets/peek/hub-*.webp`). Komt er een project
+  bij op de hub, dan klopt het getal in `hub_sub` (nu 12) niet meer: mee aanpassen,
+  in `index.html` en `i18n.js`. Het instellingenicoon is sinds dec 2026 een tandwiel
+  (de schuifjes leken op het hamburgermenu).
 - **Lint onder Contact** (`lint.js`, sinds nov 2026, eigen bouw naar de TextLoop
   van React Bits): "Laten we samenwerken" op een golvende band in het accent
   van Contact, met de tekst in de grondkleur, over de volle breedte onderaan
@@ -581,8 +588,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Over mij aan, in het accent van KSA, dec 2026), knoppen die bij indrukken 3 %
   kleiner worden (de losse eigenschap `scale`, zodat het niet botst met een
   bestaande `transform`; een nieuwe knop komt in die lijst), een mini-eclips in het
-  icoon licht/donker (de zon en maan liggen op elkaar en schuiven; geen `overflow:
-  hidden` op de knop, dat knipte het raakvlak af), een zachte taalwissel (view
+  icoon licht/donker (sinds dec 2026 dezelfde als op de hub: een gouden zon, in
+  donker schuift een maan ervoor, als gat in een svg-masker `#eclips-masker`, want
+  de menubalk is glas; geen `overflow: hidden` op de knop, dat knipte het raakvlak af), een zachte taalwissel (view
   transition met `.taalwissel`, 0,22 s) en referentievensters die zacht sluiten
   (`sluitZacht` in main.js, klasse `.sluit`, ook bij Escape via het cancel-event).
   Ook het instellingenpaneel, het uitklapmenu op gsm en de lichtbak vagen open en

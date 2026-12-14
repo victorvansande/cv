@@ -64,6 +64,8 @@ window.I18N = {
     card_lead_p: `I spent over ten years in a leadership role in a youth movement, seven of them as head leader of a team of around twenty leaders. Along the way I also organised dozens of events.`,
     designs_toggle_open: `See examples of my design and project work`,
     designs_toggle_sub: `13 pieces: infographics, brochures, presentations & papers`,
+    hub_titel: `See the sites and apps I build alongside my work`,
+    hub_sub: `12 projects, each with a short explanation: a weather app, a colour study, a sleep dashboard, a bonsai almanac and the KSA Herentals website`,
     design_kokerjuffer_t: `Infographic · The Caddisfly`,
     design_kokerjuffer_s: `Science communication, Karel de Grote University of Applied Sciences`,
     design_ph_t: `Infographic · pH measurement`,

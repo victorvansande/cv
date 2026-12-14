@@ -308,6 +308,20 @@ het ontwerp en over de stappen bij een wijziging.
   gehaald: de site eindigt met Contact. Na de review (E2) is ook de code weg;
   terughalen kan enkel nog uit de geschiedenis van git.
 
+- **De hub in Portfolio** (dec 2026, Victors vraag: "ergens waar het past zonder
+  veel plek in te nemen, maar in zijn kracht", en iets dat zijn digitale en
+  creatieve vaardigheden en uiteenlopende interesses toont): een regel onder de
+  galerij met ontwerpwerk, in dezelfde vorm (`.fold-hub`): titel, een zin met vijf
+  projecten die elk een ander domein tonen (weer, kleur, slaap, bonsai, jeugdwerk)
+  en een waaier van zes apps (`assets/peek/hub-*.webp`, 300 × 424 uit de
+  screenshots van de hub). Een link naar een andere site, dus een pijltje ↗ in
+  plaats van de chevron, en een nieuw tabblad. Geen eigen sectie of grote kaart:
+  dat zou meer plaats vragen dan Portfolio zelf.
+- **Instellingen: een tandwiel** (dec 2026, Victors opmerking): het icoon met
+  drie schuifjes leek op gsm te hard op het hamburgermenu ernaast (beide
+  horizontale lijntjes), zodat hij soms het verkeerde aantikte. Een tandwiel
+  (Lucide, ISC) leest meteen als instellingen.
+
 - **Referenties** (nov 2026): geen eigen sectie, want die nam plaats in. In de
   plaats een knop bij de rol waar ze bij horen, die een venster opent in het
   palet van dat hoofdstuk (zie hoofdstuk 4). Eerst stond er een uitgecommentarieerd
@@ -417,7 +431,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
 | Lijntje onder het menu (pc) | Glijdt in 0,32 s naar het hoofdstuk in beeld | Toont rustig waar je bent |
 | Knoppen bij indrukken | Heel even 3 % kleiner (`scale`) | Je voelt dat je klikte, ook op gsm zonder hover |
-| Icoon licht/donker | De zon schuift weg en de maan in (en omgekeerd), tegelijk met de eclips | Een kleine eclips in het knopje zelf |
+| Icoon licht/donker | Een gouden zon; in donker schuift er een maan voor (er blijft een sikkel over), in licht schuift ze ernaast. Tegelijk met de eclips, 0,55 s. Dezelfde als op de hub (dec 2026, Victors vraag; eerst een zon met stralen en een maansikkel die van plaats wisselden) | Een kleine eclips in het knopje zelf |
 | Taalwissel | De tekst vloeit in 0,22 s over (view transition) | Geen harde sprong |
 | Referentievensters sluiten | Zelfde kleine beweging als het openen, omgekeerd (0,2 s) | Openen en sluiten voelen gelijk |
 | Instellingen en uitklapmenu (gsm) | Vagen in 0,2 s open en dicht en zakken 4 tot 6 px mee | Verschenen eerst plots |
