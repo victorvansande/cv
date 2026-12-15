@@ -216,7 +216,7 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
     <div class="frow"><span class="i">1</span><span class="v">241</span><span class="t">Vlaamse respondenten van 18 tot 65 jaar, na uitsluiting van 73 onvolledige of niet-geldige antwoorden.</span><div class="mini" id="mini-n" aria-hidden="true"></div></div>
     <div class="frow"><span class="i">2</span><span class="v neg">r = −.54</span><span class="t">Mediavertrouwen en complotdenken: het sterkste verband in de studie.</span><div class="mini" id="mini-r" aria-hidden="true"></div></div>
     <div class="frow"><span class="i">3</span><span class="v">33 %</span><span class="t">van de variantie in complotdenken verklaard door vier vertrouwensmaten (adj. R² = .327).</span><div class="mini" id="mini-r2" aria-hidden="true"></div></div>
-    <div class="frow"><span class="i">4</span><span class="v">r = −.08</span><span class="t">Vertrouwen en wantrouwen hangen niet samen. Het zijn geen tegenpolen.</span><div class="mini" id="mini-tm" aria-hidden="true"></div></div>
+    <div class="frow"><span class="i">4</span><span class="v">r = −.08</span><span class="t">Trust en mistrust hangen niet significant samen (p = .230).</span><div class="mini" id="mini-tm" aria-hidden="true"></div></div>
   </div>
 </div>
 </header>
@@ -225,23 +225,36 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
 <section class="chap" id="context">
   <div class="sh"><span class="code">§ 1</span><span class="name">Context</span><span class="src">Thesis p. 6–10, 39 · Tabel 11</span></div>
   <div class="col">
-    <h2>Een samenleving die zelf zegt <span class="rd">de weg kwijt te raken</span></h2>
-    <p>Misleidende informatie is eeuwenoud, maar de schaal is nieuw. Sinds Web 2.0 is iedereen een <i>prosumer</i>: wie wil, publiceert. Het resultaat is een <i>information overload</i> waarin misinformatie (onbedoeld fout) en desinformatie (bewust misleidend) moeilijk van betrouwbare informatie te scheiden zijn. Het World Economic Forum rangschikte mis- en desinformatie in 2024 als grootste mondiale risico op korte termijn.</p>
+    <h2>Respondenten ervaren <span class="rd">meer misinformatie dan vroeger</span></h2>
+    <p>Misleidende informatie bestaat al eeuwen. Sinds Web 2.0 kan iedereen als <i>prosumer</i> zelf publiceren, waardoor ze zich op veel grotere schaal verspreidt. Zo ontstaat een <i>information overload</i> waarin misinformatie (onbedoeld fout) en desinformatie (bewust misleidend) moeilijk van betrouwbare informatie te scheiden zijn. Het World Economic Forum rangschikte mis- en desinformatie in 2024 als grootste mondiale risico op korte termijn.</p>
     <blockquote>“An obvious hallmark of a post-truth world is that it empowers people to choose their own reality, where facts and objective evidence are trumped by existing beliefs and prejudices.”<cite>Lewandowsky, Ecker &amp; Cook (2017, p. 361)</cite></blockquote>
     <p>Internationaal is de link tussen wantrouwen en complotdenken goed gedocumenteerd. Voor Vlaanderen ontbrak empirisch onderzoek. De respondenten zelf ervaren het probleem duidelijk: <span class="mk">alle vijf de stellingen scoren boven het neutrale midden</span>.</p>
   </div>
   <figure class="fig">
     <p class="fig-title"><b>Fig. 1</b>Hoe respondenten het informatielandschap ervaren</p>
     <div class="legend"><span><i style="background:var(--ink)"></i>gemiddelde</span><span><i style="background:var(--band);width:18px;height:8px"></i>± 1 standaardafwijking</span><span><i style="background:var(--ink);width:1.5px;height:12px"></i>neutraal midden (3)</span></div>
-    <div class="rows" id="perc"></div>
+    <div class="rows" id="perc" role="img" aria-label="Gemiddelde instemming met vijf stellingen over misinformatie op een schaal van 1 tot 5: rol van sociale media 4.54, vaker misinformatie dan vroeger 4.21, nood aan tools 4.02, moeilijker om te bepalen wat waar is 3.69, vertrouwen in factchecks 3.43. Alle vijf liggen boven het neutrale midden 3."></div>
     <figcaption>Vijfpunts-Likertschaal, 1 = volledig oneens, 5 = volledig eens. N = 241.</figcaption>
   </figure>
+  <details class="tech">
+    <summary>Tabel bij Fig. 1</summary>
+    <div class="body"><div class="tbl-wrap"><table>
+      <thead><tr><th>Stelling</th><th class="n">M</th><th class="n">Mdn</th><th class="n">SD</th></tr></thead>
+      <tbody>
+        <tr><td>Sociale media spelen een belangrijke rol in de verspreiding van misinformatie</td><td class="n">4.54</td><td class="n">5</td><td class="n">0.67</td></tr>
+        <tr><td>Ik kom tegenwoordig vaker misinformatie tegen dan vroeger</td><td class="n">4.21</td><td class="n">4</td><td class="n">0.82</td></tr>
+        <tr><td>Meer tools of tips om misinformatie te herkennen zou ik nuttig vinden</td><td class="n">4.02</td><td class="n">4</td><td class="n">0.94</td></tr>
+        <tr><td>Het is steeds moeilijker om te bepalen wat waar is in de media</td><td class="n">3.69</td><td class="n">4</td><td class="n">0.98</td></tr>
+        <tr><td>Ik vertrouw op factchecks die context toevoegen op sociale media</td><td class="n">3.43</td><td class="n">4</td><td class="n">0.96</td></tr>
+      </tbody>
+    </table></div></div>
+  </details>
 </section>
 
 <section class="chap" id="model">
   <div class="sh"><span class="code">§ 2</span><span class="name">Theoretisch kader</span><span class="src">Thesis p. 22–24 · Figuur 12</span></div>
   <div class="col">
-    <h2>Wantrouwen als kern, <span class="rd">misinformatie als brandstof</span></h2>
+    <h2>Epistemisch wantrouwen <span class="rd">staat centraal</span> in het model van Pierre</h2>
     <p>De studie steunt op het socio-epistemisch tweecomponentenmodel van Pierre (2020). <b>Epistemisch wantrouwen</b> is daarin “een fundamenteel gebrek aan vertrouwen in de geloofwaardigheid, betrouwbaarheid en intenties van informatiebronnen”. Wie autoriteiten zoals media en overheid afwijst, belandt in een epistemisch vacuüm en zoekt elders naar antwoorden, waar <b>misinformatieverwerking</b> het overneemt.</p>
   </div>
   <figure class="diagram fig" tabindex="0" aria-label="Socio-epistemisch model van Pierre (2020), horizontaal scrollbaar op smalle schermen">
@@ -271,7 +284,7 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
       <div class="step" data-step="1"><span class="lbl-m">Stap 2 · Uitsluiting</span><h3>73 respondenten vallen af</h3><p>26 woonden niet in Vlaanderen, 12 vielen buiten de leeftijdsgrens 18–65, 8 gingen niet akkoord met de voorwaarden en 27 maakten de vragenlijst niet af. Er blijven <b>241</b> respondenten over (foutenmarge ≈ 6,3 % bij 95 % betrouwbaarheid).</p></div>
       <div class="step" data-step="2"><span class="lbl-m">Stap 3 · Geslacht</span><h3>Overwegend vrouwen</h3><p><b>178</b> respondenten (73,9 %) identificeerden zich als vrouw, 60 (24,9 %) als man, 2 als ‘anders’ en 1 zei het liever niet.</p></div>
       <div class="step" data-step="3"><span class="lbl-m">Stap 4 · Opleiding</span><h3>Sterk hoogopgeleid</h3><p>Bachelor (<b>111</b>, 46,1 %) en master (<b>103</b>, 42,7 %) domineren. Slechts 24 respondenten hebben een secundair diploma als hoogste diploma; 3 een doctoraat. Daarom werd opleidingsniveau niet verder geanalyseerd.</p></div>
-      <div class="step" data-step="4"><span class="lbl-m">Stap 5 · Sociale media</span><h3>Jong, en dagelijks online</h3><p>Leeftijd 18–64 (<span class="stat">M = 34,4</span>, <span class="stat">Mdn = 30</span>, <span class="stat">SD = 14,0</span>); meer dan 60 % is jonger dan 30. De meest gekozen categorie voor dagelijks sociaal mediagebruik is <b>1 tot 2 uur</b> (66 respondenten); 13 gebruiken geen sociale media.</p></div>
+      <div class="step" data-step="4"><span class="lbl-m">Stap 5 · Sociale media</span><h3>Jong, en dagelijks online</h3><p>Leeftijd 18–64 (<span class="stat">M = 34.4</span>, <span class="stat">Mdn = 30</span>, <span class="stat">SD = 14.0</span>); meer dan 60 % is jonger dan 30. De meest gekozen categorie voor dagelijks sociaal mediagebruik is <b>1 tot 2 uur</b> (66 respondenten); 13 gebruiken geen sociale media.</p></div>
     </div>
   </div>
 </section>
@@ -279,37 +292,47 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
 <section class="chap" id="meting">
   <div class="sh"><span class="code">§ 4</span><span class="name">Meting</span><span class="src">Thesis p. 28–30, 34 · Tabel 3–6</span></div>
   <div class="col">
-    <h2>Drie schalen, <span class="rd">vijf scores</span></h2>
+    <h2>Drie schalen meten <span class="rd">vertrouwen en complotdenken</span></h2>
     <p><b>Mediavertrouwen</b>: vijf items uit de SV-bevraging van Statistiek Vlaanderen (tv, radio, kranten, nieuwssites, sociale media), aangevuld met een item over de overheid. <b>Epistemisch vertrouwen</b>: de <i>Epistemic Trust, Mistrust and Credulity Questionnaire</i> (ETMCQ; Campbell et al., 2021), terugvertaald naar het Nederlands, met 12 van de 15 items. <b>Complotdenken</b>: de <i>Generic Conspiracist Beliefs Scale-5</i> (GCB-5; Kay &amp; Slovic, 2023). Alle items op een vijfpuntsschaal.</p>
   </div>
   <div class="two">
     <figure class="fig">
       <p class="fig-title"><b>Fig. 3</b>Betrouwbaarheid (Cronbachs α)</p>
       <div class="legend"><span><i style="background:var(--ink);width:18px;height:8px"></i>α ≥ .70</span><span><svg width="18" height="8"><defs><pattern id="lh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--sheet)"/><line x1="0" y1="0" x2="0" y2="4" stroke="var(--neg)" stroke-width="2"/></pattern></defs><rect x=".5" y=".5" width="17" height="7" fill="url(#lh)" stroke="var(--neg)"/></svg>α &lt; .70, voorzichtig interpreteren</span></div>
-      <div class="rows" id="alpha"></div>
+      <div class="rows" id="alpha" role="img" aria-label="Cronbachs alfa per schaal: mediavertrouwen .88, complotdenken .87, credulity .72, mistrust .53, trust .45. Mistrust en trust liggen onder de grens van .70."></div>
       <figcaption>De verticale lijn markeert de gangbare ondergrens van .70. Twee ETMCQ-subschalen scoren laag; vertaling, beperkte itemvariantie en slechts vier items per subschaal zijn mogelijke verklaringen.</figcaption>
     </figure>
     <figure class="fig">
       <p class="fig-title"><b>Fig. 4</b>Gemiddelde scores op de schalen</p>
       <div class="legend"><span><i style="background:var(--ink)"></i>gemiddelde</span><span><i style="background:var(--band);width:18px;height:8px"></i>± 1 SD</span></div>
-      <div class="rows" id="means"></div>
-      <figcaption>1 = laagste, 5 = hoogste aanwezigheid van het kenmerk. Complotdenken ligt gemiddeld laag (M = 2,26), maar met de grootste spreiding (SD = 0,91).</figcaption>
+      <div class="rows" id="means" role="img" aria-label="Gemiddelden op een schaal van 1 tot 5: trust 3.89, mediavertrouwen 3.25, mistrust 2.71, complotdenken 2.26, credulity 2.22."></div>
+      <figcaption>1 = laagste, 5 = hoogste aanwezigheid van het kenmerk. Complotdenken ligt gemiddeld laag (M = 2.26), maar met de grootste spreiding (SD = 0.91).</figcaption>
     </figure>
   </div>
   <details class="tech">
     <summary>Technische details: items en verdelingen</summary>
     <div class="body">
       <p><b>GCB-5</b> (α = .87): (1) de overheid staat terreurdaden toe of pleegt ze zelf; (2) bewijs van contact met buitenaardse wezens wordt verborgen; (3) nieuwe technologieën worden onderdrukt; (4) een kleine geheime groep manipuleert wereldgebeurtenissen; (5) experimenten met drugs of technologie worden zonder medeweten uitgevoerd op het publiek.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Schaal</th><th class="n">Items</th><th class="n">α steekproef</th><th class="n">α origineel</th></tr></thead>
+        <tbody>
+          <tr><td>Mediavertrouwen</td><td class="n">6</td><td class="n">.88</td><td class="n">–</td></tr>
+          <tr><td>Complotdenken (GCB-5)</td><td class="n">5</td><td class="n">.87</td><td class="n">.71–.80</td></tr>
+          <tr><td>ETMCQ: trust</td><td class="n">4</td><td class="n">.45</td><td class="n" rowspan="3">.70</td></tr>
+          <tr><td>ETMCQ: mistrust</td><td class="n">4</td><td class="n">.53</td></tr>
+          <tr><td>ETMCQ: credulity</td><td class="n">4</td><td class="n">.72</td></tr>
+        </tbody>
+      </table></div>
       <p><b>ETMCQ</b>: originele items 1, 3 en 6 werden verwijderd omdat ze zwak met hun subschaal correleerden (LIRA Lab, 2024). Origineel α = .70. Mediavertrouwen (6 items) haalt α = .88; het overheidsitem verhoogde de interne consistentie.</p>
       <div class="tbl-wrap"><table>
         <thead><tr><th>Variabele</th><th class="n">M</th><th class="n">SD</th><th class="n">Scheefheid</th><th class="n">Kurtosis</th></tr></thead>
         <tbody>
-          <tr><td>Trust</td><td class="n">3,89</td><td class="n">0,45</td><td class="n">−.55</td><td class="n">1.02</td></tr>
-          <tr><td>Mistrust</td><td class="n">2,71</td><td class="n">0,59</td><td class="n">.44</td><td class="n">−.05</td></tr>
-          <tr><td>Credulity</td><td class="n">2,22</td><td class="n">0,73</td><td class="n">.65</td><td class="n">.41</td></tr>
-          <tr><td>Complotdenken</td><td class="n">2,26</td><td class="n">0,91</td><td class="n">.48</td><td class="n">−.57</td></tr>
-          <tr><td>Mediavertrouwen</td><td class="n">3,25</td><td class="n">0,77</td><td class="n">−.79</td><td class="n">.65</td></tr>
-          <tr><td>Leeftijd</td><td class="n">34,44</td><td class="n">13,97</td><td class="n">.63</td><td class="n">−1.07</td></tr>
+          <tr><td>Trust</td><td class="n">3.89</td><td class="n">0.45</td><td class="n">−.55</td><td class="n">1.02</td></tr>
+          <tr><td>Mistrust</td><td class="n">2.71</td><td class="n">0.59</td><td class="n">.44</td><td class="n">−.05</td></tr>
+          <tr><td>Credulity</td><td class="n">2.22</td><td class="n">0.73</td><td class="n">.65</td><td class="n">.41</td></tr>
+          <tr><td>Complotdenken</td><td class="n">2.26</td><td class="n">0.91</td><td class="n">.48</td><td class="n">−.57</td></tr>
+          <tr><td>Mediavertrouwen</td><td class="n">3.25</td><td class="n">0.77</td><td class="n">−.79</td><td class="n">.65</td></tr>
+          <tr><td>Leeftijd</td><td class="n">34.44</td><td class="n">13.97</td><td class="n">.63</td><td class="n">−1.07</td></tr>
           <tr><td>Sociaal mediagebruik</td><td class="n">–</td><td class="n">–</td><td class="n">.77</td><td class="n">−.04</td></tr>
         </tbody>
       </table></div>
@@ -321,18 +344,18 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
 <section class="chap" id="verbanden">
   <div class="sh"><span class="code">§ 5</span><span class="name">Samenhang</span><span class="src">Thesis p. 35 · Tabel 7</span></div>
   <div class="col">
-    <h2>Wie media en overheid wantrouwt, <span class="rd">gelooft vaker in complotten</span></h2>
+    <h2>Laag mediavertrouwen hangt <span class="rd">het sterkst</span> samen met complotdenken</h2>
     <p>Van alle verbanden is dat tussen mediavertrouwen en complotdenken veruit het sterkst: <span class="mk stat">r(239) = −.54, p &lt; .001</span>. Samen delen ze ongeveer 29 % van hun variantie. Ook <i>mistrust</i> (<span class="stat">r = .29</span>) en <i>credulity</i> (<span class="stat">r = .25</span>) hangen positief samen met complotdenken. Algemeen vertrouwen in anderen (<i>trust</i>) hangt er niet mee samen.</p>
   </div>
   <figure class="chart fig">
     <p class="fig-title"><b>Fig. 5</b>Correlatie met complotdenken, met 95 %-betrouwbaarheidsinterval</p>
     <div class="legend"><span><i style="background:var(--neg)"></i>negatief verband</span><span><i style="background:var(--pos)"></i>positief verband</span><span><i style="border:1.5px solid var(--muted)"></i>niet significant</span></div>
-    <div id="forest"></div>
-    <figcaption>Pearson r, N = 241. De grijze zones volgen Cohens vuistregels voor de sterkte van r (.10 zwak, .30 matig, .50 sterk). Een interval dat de nullijn kruist, betekent dat het verband niet van nul te onderscheiden is.</figcaption>
+    <div id="forest" role="img" aria-label="Correlaties met complotdenken: mediavertrouwen −.54, mistrust .29 en credulity .25 zijn significant; sociaal mediagebruik .07 en trust .01 niet."></div>
+    <figcaption>Pearson r, N = 241. De grijze zones volgen Cohens vuistregels voor de sterkte van r (.10 zwak, .30 matig, .50 sterk; op smalle schermen afgekort tot Z, M en S). Een interval dat de nullijn kruist, betekent dat het verband niet van nul te onderscheiden is.</figcaption>
   </figure>
   <figure class="chart fig">
     <p class="fig-title"><b>Fig. 6</b>Correlatiematrix</p>
-    <div id="matrix" style="max-width:640px"></div>
+    <div id="matrix" style="max-width:640px" role="img" aria-label="Correlatiematrix van zes variabelen. Alle waarden staan in de correlatietabel onder Technische details."></div>
     <div id="matrix-legend" style="max-width:260px"></div>
     <figcaption>Kleurintensiteit = sterkte van r; grijze tekst = niet significant. Beweeg over een cel voor de details. ‘n.g.’ = niet gerapporteerd in de thesis (wel niet significant).</figcaption>
   </figure>
@@ -348,27 +371,27 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
 <section class="chap" id="regressie">
   <div class="sh"><span class="code">§ 6</span><span class="name">Regressieanalyse</span><span class="src">Thesis p. 35–36 · Tabel 8</span></div>
   <div class="col">
-    <h2>Twee predictoren <span class="rd">dragen het model</span></h2>
-    <p>Een meervoudige regressie met de vier vertrouwensmaten verklaart een derde van de variantie in complotdenken (<span class="stat">F(4, 236) = 30,18, p &lt; .001</span>; <span class="mk stat">adj. R² = .327</span>). Wanneer de predictoren elkaar controleren, blijven er twee over: <b>mediavertrouwen</b> (<span class="stat">β = −.50</span>) en <b>mistrust</b> (<span class="stat">β = .18</span>). <i>Credulity</i> verliest zijn significantie: het verband met complotdenken loopt grotendeels via zijn overlap met wantrouwen.</p>
+    <h2>Mediavertrouwen en mistrust blijven <span class="rd">als enige significant</span></h2>
+    <p>Een meervoudige regressie met de vier vertrouwensmaten verklaart een derde van de variantie in complotdenken (<span class="stat">F(4, 236) = 30.18, p &lt; .001</span>; <span class="mk stat">adj. R² = .327</span>). Wanneer de predictoren elkaar controleren, blijven er twee over: <b>mediavertrouwen</b> (<span class="stat">β = −.50</span>) en <b>mistrust</b> (<span class="stat">β = .18</span>). <i>Credulity</i> en <i>trust</i> dragen niet significant bij zodra de andere predictoren in het model zitten. Credulity hangt zelf samen met mistrust (<span class="stat">r = .35</span>).</p>
   </div>
   <div class="two">
     <figure class="chart fig">
       <p class="fig-title"><b>Fig. 7</b>Gestandaardiseerde coëfficiënten (β), 95 %-BI</p>
-      <div id="beta"></div>
-      <figcaption>Afhankelijke variabele: complotdenken. Alle VIF-waarden ≤ 1,25: geen multicollineariteit.</figcaption>
+      <div id="beta" role="img" aria-label="Gestandaardiseerde regressiecoëfficiënten: mediavertrouwen −.50 en mistrust .18 zijn significant; trust .07 en credulity .06 niet."></div>
+      <figcaption>Afhankelijke variabele: complotdenken. Alle VIF-waarden ≤ 1.25: geen multicollineariteit.</figcaption>
     </figure>
     <figure class="chart fig">
       <p class="fig-title"><b>Fig. 8</b>Verklaarde variantie</p>
-      <div id="waffle" style="max-width:300px"></div>
+      <div id="waffle" style="max-width:300px" role="img" aria-label="32,7 % van de variantie in complotdenken is verklaard door het model."></div>
       <figcaption>Elk vakje = 1 % van de variantie in complotdenken. Twee derde blijft onverklaard en ligt bij factoren buiten dit model.</figcaption>
     </figure>
   </div>
   <div class="sim" id="sim">
-    <div class="simhead"><span class="lbl-m" style="color:var(--ink)">Rekenblad · regressiemodel</span><span class="lbl-m">ŷ = 2,724 + 0,144·T + 0,276·M + 0,069·C − 0,594·MV</span></div>
+    <div class="simhead"><span class="lbl-m" style="color:var(--ink)">Rekenblad · regressiemodel</span><span class="lbl-m">ŷ = 2.724 + 0.144·T + 0.276·M + 0.069·C − 0.594·MV</span></div>
     <div class="ctl" id="simctl"></div>
     <div class="out">
       <span class="lbl-m">Voorspelde score complotdenken (1–5)</span>
-      <span class="pred" id="predv">2,25</span>
+      <span class="pred" id="predv" aria-live="polite">2.25</span>
       <div class="chart" id="predbar"></div>
       <span class="lbl-m" style="margin-top:6px">Bijdrage per predictor t.o.v. steekproefgemiddelde</span>
       <div class="chart" id="contrib"></div>
@@ -382,14 +405,14 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
       <div class="tbl-wrap"><table>
         <thead><tr><th>Predictor</th><th class="n">B</th><th class="n">SE B</th><th class="n">β</th><th class="n">t</th><th class="n">p</th><th class="n">VIF</th></tr></thead>
         <tbody>
-          <tr><td>(constante)</td><td class="n">2,724</td><td class="n">0,535</td><td class="n">–</td><td class="n">5,091</td><td class="n">&lt; .001</td><td class="n">–</td></tr>
-          <tr><td>Trust</td><td class="n">0,144</td><td class="n">0,111</td><td class="n">.071</td><td class="n">1,302</td><td class="n">.194</td><td class="n">1,074</td></tr>
-          <tr><td>Mistrust</td><td class="n">0,276</td><td class="n">0,089</td><td class="n">.178</td><td class="n">3,099</td><td class="n">.002</td><td class="n">1,178</td></tr>
-          <tr><td>Credulity</td><td class="n">0,069</td><td class="n">0,073</td><td class="n">.056</td><td class="n">0,943</td><td class="n">.347</td><td class="n">1,248</td></tr>
-          <tr><td>Mediavertrouwen</td><td class="n">−0,594</td><td class="n">0,066</td><td class="n">−.501</td><td class="n">−9,008</td><td class="n">&lt; .001</td><td class="n">1,103</td></tr>
+          <tr><td>(constante)</td><td class="n">2.724</td><td class="n">0.535</td><td class="n">–</td><td class="n">5.091</td><td class="n">&lt; .001</td><td class="n">–</td></tr>
+          <tr><td>Trust</td><td class="n">0.144</td><td class="n">0.111</td><td class="n">.071</td><td class="n">1.302</td><td class="n">.194</td><td class="n">1.074</td></tr>
+          <tr><td>Mistrust</td><td class="n">0.276</td><td class="n">0.089</td><td class="n">.178</td><td class="n">3.099</td><td class="n">.002</td><td class="n">1.178</td></tr>
+          <tr><td>Credulity</td><td class="n">0.069</td><td class="n">0.073</td><td class="n">.056</td><td class="n">0.943</td><td class="n">.347</td><td class="n">1.248</td></tr>
+          <tr><td>Mediavertrouwen</td><td class="n">−0.594</td><td class="n">0.066</td><td class="n">−.501</td><td class="n">−9.008</td><td class="n">&lt; .001</td><td class="n">1.103</td></tr>
         </tbody>
       </table></div>
-      <p>Tolerantie &gt; .80; collineaire eigenwaarden en variantieproporties zonder problemen. Cook’s distance overal &lt; 1. Residuen benaderen de normaalverdeling; de spreidingsplot van gestandaardiseerde residuen toont geen trechterpatroon (homoscedasticiteit). De 95 %-intervallen voor β zijn afgeleid als β ± t<sub>.975; 236</sub> · SE<sub>B</sub> · (β / B). Bij de (afgeronde) steekproefgemiddelden geeft het model 2,25, nagenoeg gelijk aan het geobserveerde gemiddelde van 2,26.</p>
+      <p>Tolerantie &gt; .80; collineaire eigenwaarden en variantieproporties zonder problemen. Cook’s distance overal &lt; 1. Residuen benaderen de normaalverdeling; de spreidingsplot van gestandaardiseerde residuen toont geen trechterpatroon (homoscedasticiteit). De 95 %-intervallen voor β zijn afgeleid als β ± t<sub>.975; 236</sub> · SE<sub>B</sub> · (β / B). Bij de (afgeronde) steekproefgemiddelden geeft het model 2.25, nagenoeg gelijk aan het geobserveerde gemiddelde van 2.26.</p>
     </div>
   </details>
 </section>
@@ -397,29 +420,41 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
 <section class="chap" id="sociale-media">
   <div class="sh"><span class="code">§ 7</span><span class="name">Sociale media</span><span class="src">Thesis p. 37–38 · Fig. 18, Tabel 10</span></div>
   <div class="col">
-    <h2>Vertrouwen is niet <span class="rd">het omgekeerde van wantrouwen</span></h2>
-    <p>De opvallendste bevinding: <i>trust</i> en <i>mistrust</i> correleren niet (<span class="mk stat">r = −.08, p = .230</span>). Het zijn geen twee uiteinden van één as, maar twee afzonderlijke dimensies. Dat verklaart waarom ze allebei positief samenhangen met sociaal mediagebruik. Wie meer tijd op sociale media doorbrengt, scoort iets hoger op vertrouwen, op wantrouwen én op goedgelovigheid.</p>
+    <h2>Trust en mistrust hangen <span class="rd">niet met elkaar samen</span></h2>
+    <p>De opvallendste bevinding: <i>trust</i> en <i>mistrust</i> correleren niet (<span class="mk stat">r = −.08, p = .230</span>). In deze steekproef gedragen ze zich als twee afzonderlijke dimensies, wat kan verklaren waarom ze allebei positief samenhangen met sociaal mediagebruik. Meer tijd op sociale media gaat samen met iets hogere scores op trust, mistrust en credulity.</p>
   </div>
   <div class="two">
     <figure class="chart fig">
       <p class="fig-title"><b>Fig. 9</b>Verbanden rond sociaal mediagebruik</p>
-      <div id="tri"></div>
+      <div id="tri" role="img" aria-label="Verbanden rond sociaal mediagebruik: met trust .13, met mistrust .14 en met credulity .19. Credulity hangt samen met mistrust .35 en met trust .17. Trust en mistrust hangen niet samen, −.08."></div>
       <figcaption>Lijndikte volgt de sterkte van r. ** p &lt; .01, * p &lt; .05. De dunne grijze lijn tussen trust en mistrust is het verband dat er níet is.</figcaption>
     </figure>
     <figure class="chart fig">
       <p class="fig-title"><b>Fig. 10</b>Dagelijks sociaal mediagebruik</p>
-      <div id="smbars"></div>
+      <div id="smbars" role="img" aria-label="Dagelijks sociaal mediagebruik: geen 13, minder dan 30 minuten 24, 30 tot 60 minuten 55, 1 tot 2 uur 66, 2 tot 3 uur 50, 3 tot 4 uur 24, meer dan 4 uur 9 respondenten."></div>
       <figcaption>Aantal respondenten per antwoordcategorie (N = 241). Voor de analyses werd elke categorie omgezet naar haar middelpunt in minuten.</figcaption>
     </figure>
   </div>
   <div class="col">
     <h3>Perceptie versus data</h3>
-    <p>Respondenten zijn er bijna unaniem van overtuigd dat sociale media een belangrijke rol spelen in de verspreiding van misinformatie (<span class="stat">M = 4,54</span> op 5). Toch hangt hun eigen gebruiksduur <span class="mk">niet samen met complotdenken</span> (<span class="stat">r = .07</span>, n.s.) of met mediavertrouwen. Tijd op sociale media zegt weinig; wat en waar men leest, werd niet gemeten.</p>
+    <p>Respondenten zijn er bijna unaniem van overtuigd dat sociale media een belangrijke rol spelen in de verspreiding van misinformatie (<span class="stat">M = 4.54</span> op 5). Toch hangt hun eigen gebruiksduur <span class="mk">niet samen met complotdenken</span> (<span class="stat">r = .07</span>, n.s.) of met mediavertrouwen. De studie mat enkel de tijd op sociale media, niet welke platformen of inhoud men gebruikt.</p>
     <p>Sociaal mediagebruik daalt wel met de leeftijd (<span class="stat">r = −.48, p &lt; .001</span>) en ligt iets hoger bij vrouwen (<span class="stat">r = .15, p = .026</span>).</p>
   </div>
   <details class="tech">
-    <summary>Technische details: hercodering</summary>
+    <summary>Technische details: hercodering en tabel bij Fig. 10</summary>
     <div class="body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Dagelijks gebruik</th><th class="n">n</th><th class="n">%</th><th class="n">Hercodering (min)</th></tr></thead>
+        <tbody>
+          <tr><td>Geen sociale media</td><td class="n">13</td><td class="n">5,4</td><td class="n">0</td></tr>
+          <tr><td>Minder dan 30 minuten</td><td class="n">24</td><td class="n">10,0</td><td class="n">30</td></tr>
+          <tr><td>30 tot 60 minuten</td><td class="n">55</td><td class="n">22,8</td><td class="n">30</td></tr>
+          <tr><td>1 tot 2 uur</td><td class="n">66</td><td class="n">27,4</td><td class="n">90</td></tr>
+          <tr><td>2 tot 3 uur</td><td class="n">50</td><td class="n">20,7</td><td class="n">150</td></tr>
+          <tr><td>3 tot 4 uur</td><td class="n">24</td><td class="n">10,0</td><td class="n">210</td></tr>
+          <tr><td>Meer dan 4 uur</td><td class="n">9</td><td class="n">3,7</td><td class="n">300</td></tr>
+        </tbody>
+      </table></div>
       <p>Zeven categorieën met ongelijke intervallen werden herschaald naar een quasi-continue variabele: geen = 0, minder dan 30 minuten en 30–60 minuten samengevoegd tot 30, 1–2 uur = 90, 2–3 uur = 150, 3–4 uur = 210 en meer dan 4 uur = 300 minuten. Correlaties met sociaal mediagebruik: trust <span class="stat">r = .128, p = .047</span>; mistrust <span class="stat">r = .137, p = .033</span>; credulity <span class="stat">r = .194, p = .003</span>. Geslacht is gecodeerd als 1 = man, 2 = vrouw; de drie respondenten in de categorieën ‘anders’ en ‘zeg ik liever niet’ werden voor deze analyse uitgesloten.</p>
     </div>
   </details>
@@ -428,23 +463,34 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
 <section class="chap" id="geslacht">
   <div class="sh"><span class="code">§ 8</span><span class="name">Geslacht</span><span class="src">Thesis p. 36–37 · Tabel 9</span></div>
   <div class="col">
-    <h2>Vrouwen vertrouwen meer, wantrouwen minder, <span class="rd">en geloven toch vaker</span></h2>
-    <p>Onafhankelijke t-toetsen tonen drie significante verschillen. Vrouwen scoren hoger op <i>trust</i> en lager op <i>mistrust</i>, maar hoger op complotdenken. De effecten zijn klein tot matig (Cohens d tussen 0,30 en 0,39). Voor mediavertrouwen en credulity was er geen verschil.</p>
+    <h2>Vrouwen scoren hoger op trust <span class="rd">en op complotdenken</span></h2>
+    <p>Onafhankelijke t-toetsen tonen drie significante verschillen. Vrouwen scoren hoger op <i>trust</i> en lager op <i>mistrust</i>, maar hoger op complotdenken. De effecten zijn klein tot matig (Cohens d tussen 0.30 en 0.39). Voor mediavertrouwen en credulity was er geen verschil.</p>
   </div>
   <figure class="chart fig">
     <p class="fig-title"><b>Fig. 11</b>Gemiddelde score per geslacht</p>
     <div class="legend"><span><i style="border:1.5px solid var(--ink-2)"></i>man (n = 60)</span><span><i style="background:var(--ink)"></i>vrouw (n = 178)</span></div>
-    <div id="gender" style="max-width:860px"></div>
-    <figcaption>As ingekort tot het bereik 1,75–4,1 om de verschillen leesbaar te maken. Levene’s test: gelijke varianties aangenomen voor alle variabelen.</figcaption>
+    <div id="gender" style="max-width:860px" role="img" aria-label="Gemiddelden van mannen tegenover vrouwen: trust 3.76 tegenover 3.93, mistrust 2.86 tegenover 2.65, complotdenken 2.06 tegenover 2.33."></div>
+    <figcaption>As ingekort tot het bereik 1.75–4.1 om de verschillen leesbaar te maken. Levene’s test: gelijke varianties aangenomen voor alle variabelen.</figcaption>
   </figure>
+  <details class="tech">
+    <summary>Tabel bij Fig. 11</summary>
+    <div class="body"><div class="tbl-wrap"><table>
+      <thead><tr><th>Variabele</th><th class="n">M man</th><th class="n">M vrouw</th><th class="n">Cohens d</th></tr></thead>
+      <tbody>
+        <tr><td>Trust</td><td class="n">3.76</td><td class="n">3.93</td><td class="n">0.39</td></tr>
+        <tr><td>Mistrust</td><td class="n">2.86</td><td class="n">2.65</td><td class="n">0.37</td></tr>
+        <tr><td>Complotdenken</td><td class="n">2.06</td><td class="n">2.33</td><td class="n">0.30</td></tr>
+      </tbody>
+    </table></div><p>Alle drie significant bij p &lt; .05 (onafhankelijke t-toets). Geen verschil voor mediavertrouwen en credulity.</p></div>
+  </details>
 </section>
 
 <section class="chap" id="beperkingen">
   <div class="sh"><span class="code">§ 9</span><span class="name">Voorbehouden</span><span class="src">Thesis p. 44–45</span></div>
-  <div class="col"><h2>Wat deze data <span class="rd">niet kunnen zeggen</span></h2></div>
+  <div class="col"><h2><span class="rd">Zes beperkingen</span> van deze studie</h2></div>
   <div class="res">
     <div class="r"><span class="lbl-m">Design</span><h3>Geen causaliteit</h3><p>Cross-sectionele surveydata tonen samenhang. Of wantrouwen tot complotdenken leidt, of omgekeerd, vereist longitudinaal of experimenteel onderzoek.</p></div>
-    <div class="r"><span class="lbl-m">Steekproef</span><h3>Gemakssteekproef</h3><p>74 % vrouw, 89 % hoger opgeleid, meer dan 60 % jonger dan 30. De resultaten zijn niet representatief voor de Vlaamse bevolking.</p></div>
+    <div class="r"><span class="lbl-m">Steekproef</span><h3>Gemakssteekproef</h3><p>74 % vrouw, 90 % hoger opgeleid, meer dan 60 % jonger dan 30. De resultaten zijn niet representatief voor de Vlaamse bevolking.</p></div>
     <div class="r"><span class="lbl-m">Meting</span><h3>Lage betrouwbaarheid van twee subschalen</h3><p>Trust (α = .45) en mistrust (α = .53) zijn onbetrouwbaar gemeten na vertaling. Dat verzwakt hun correlaties en vraagt voorzichtigheid.</p></div>
     <div class="r"><span class="lbl-m">Meting</span><h3>Grove antwoordcategorieën</h3><p>Eén mediakanaal ‘kranten’ maakt geen onderscheid tussen titels. GCB-item 5 kan ook gelezen worden als terechte bezorgdheid over surveillance.</p></div>
     <div class="r"><span class="lbl-m">Datakwaliteit</span><h3>Controlevraag misbegrepen</h3><p>33 respondenten faalden op de aandachtscontrole, mogelijk omdat ze die als misleidend zagen. Ze bleven in de data; correlaties met en zonder hen verschilden niet in significantie of richting.</p></div>
@@ -454,10 +500,10 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
 
 <section class="chap" id="conclusie">
   <div class="sh"><span class="code">§ 10</span><span class="name">Conclusie</span><span class="src">Thesis p. 40–47</span></div>
-  <div class="col"><h2>Vertrouwen herstellen <span class="rd">is de hefboom</span></h2></div>
+  <div class="col"><h2>Vertrouwen in media en overheid <span class="rd">verdient beleidsaandacht</span></h2></div>
   <div class="synth">
-    <p>Bij deze Vlaamse respondenten is <span class="mk">laag vertrouwen in media en overheid de sterkste correlaat van complotdenken</span>, en epistemisch wantrouwen draagt daar onafhankelijk aan bij. Vertrouwen en wantrouwen blijken aparte dimensies: meer vertrouwen betekent niet automatisch minder wantrouwen.</p>
-    <p class="small">Dat sluit aan bij Pierre (2020): wanneer gezaghebbende stemmen wegvallen, ontstaat een epistemisch vacuüm. Implicaties: investeren in mediawijsheid vanaf jonge leeftijd, transparante en inclusieve communicatie door media en overheid, en platformverantwoordelijkheid. Wantrouwen is daarbij niet enkel de schuld van het individu. Replicatie met een representatieve, grotere steekproef, bijvoorbeeld via de SV-bevraging van Statistiek Vlaanderen (± 6 000 Vlamingen), is de logische volgende stap.</p>
+    <p>Bij deze Vlaamse respondenten is <span class="mk">laag vertrouwen in media en overheid de sterkste correlaat van complotdenken</span>, en epistemisch wantrouwen draagt daar onafhankelijk aan bij. Trust en mistrust correleren niet en gedragen zich in deze steekproef als aparte dimensies.</p>
+    <p class="small">Dat sluit aan bij Pierre (2020): wanneer gezaghebbende stemmen wegvallen, ontstaat een epistemisch vacuüm. Implicaties: investeren in mediawijsheid vanaf jonge leeftijd, transparante en inclusieve communicatie door media en overheid, en platformverantwoordelijkheid. De thesis benadrukt dat de verantwoordelijkheid voor dat wantrouwen ook bij media, overheid en platformen ligt. Replicatie met een representatieve, grotere steekproef, bijvoorbeeld via de SV-bevraging van Statistiek Vlaanderen (± 6 000 Vlamingen), is een mogelijke volgende stap.</p>
   </div>
 </section>
 </main>
@@ -483,6 +529,8 @@ const NS="http://www.w3.org/2000/svg";
 const N=241;
 const fmt=(x,d=2)=>{const s=Math.abs(x).toFixed(d).replace(/^0(?=\.)/,"");return (x<0?"−":"")+s;};
 const nl=(x,d=2)=>x.toFixed(d).replace(".",",").replace("-","−");
+/* APA-notatie voor statistieken: punt als decimaalteken; nl() blijft voor percentages in lopende tekst */
+const nd=(x,d=2)=>x.toFixed(d).replace("-","−");
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs){if(k==="text")e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
 function svgIn(container,w,h){container.innerHTML="";const s=el("svg",{viewBox:`0 0 ${w} ${h}`,width:w,height:h});s.style.width="100%";s.style.height="auto";container.appendChild(s);return s;}
 function fisherCI(r,n=N){const z=Math.atanh(r),se=1/Math.sqrt(n-3),c=1.959964;return [Math.tanh(z-c*se),Math.tanh(z+c*se)];}
@@ -567,7 +615,7 @@ const percItems=[
   ["Ik zou het nuttig vinden om over meer tools of tips te beschikken om misinformatie sneller te herkennen.",4.02,.94,4],
   ["Ik vind het steeds moeilijker om te bepalen wat waar is in de media.",3.69,.98,4],
   ["Ik vertrouw op factchecks wanneer ze extra context toevoegen aan berichten op sociale media.",3.43,.96,4]
-].map(([l,m,sd,md])=>({label:l,m,sd,valText:nl(m),tip:`<b>${l}</b><br><span class="mono">M = ${nl(m)} · Mdn = ${md} · SD = ${nl(sd)}</span>`}));
+].map(([l,m,sd,md])=>({label:l,m,sd,valText:nd(m),tip:`<b>${l}</b><br><span class="mono">M = ${nd(m)} · Mdn = ${md} · SD = ${nd(sd)}</span>`}));
 const drawPerc=scaleRows("perc",percItems,{lo:1,hi:5,ticks:[1,2,3,4,5],ref:3,axisL:"volledig oneens",axisR:"volledig eens"});
 const alphaItems=[
   {label:"Mediavertrouwen",sub:"6 items · eigen samenstelling",m:.88},
@@ -583,7 +631,7 @@ const meanItems=[
   {label:"Mistrust",sub:"wantrouwen",m:2.71,sd:.59},
   {label:"Complotdenken",sub:"GCB-5",m:2.26,sd:.91},
   {label:"Credulity",sub:"goedgelovigheid",m:2.22,sd:.73}
-].map(d=>({...d,valText:nl(d.m),tip:`<b>${d.label}</b><br><span class="mono">M = ${nl(d.m)} · SD = ${nl(d.sd)}</span>`}));
+].map(d=>({...d,valText:nd(d.m),tip:`<b>${d.label}</b><br><span class="mono">M = ${nd(d.m)} · SD = ${nd(d.sd)}</span>`}));
 const drawMeans=scaleRows("means",meanItems,{lo:1,hi:5,ticks:[1,2,3,4,5],ref:3,axisL:"laag",axisR:"hoog"});
 
 /* diagram van Pierre */
@@ -650,6 +698,7 @@ function renderDots(force){
     if(p.ex){d.style.fill="var(--bg)";d.style.stroke="var(--muted)";d.style.strokeWidth="1";}
     else{d.style.stroke="none";d.style.fill=st.hl.includes(p.g)?"var(--ink)":"var(--rule-2)";}
   });
+  dotsSvg.setAttribute("aria-label","Eenheidsgrafiek, elk vakje is één respondent: "+st.groups.map(g=>g.label+" "+g.n).join(", "));
   const gb=dotsSvg.querySelector("#gbase");gb.innerHTML="";
   const g=dotsSvg.querySelector("#glabels");g.innerHTML="";
   const small=W<480;
@@ -693,7 +742,7 @@ function intervalPlot(box,rows,o){
   if(o.zones){
     const Z=[[-.8,-.5,"sterk",1],[-.5,-.3,"matig",.65],[-.3,-.1,"zwak",.35],[.1,.3,"zwak",.35],[.3,.5,"matig",.65],[.5,.6,"sterk",1]];
     Z.forEach(([a,b,l,op])=>{const A=Math.max(a,o.lo),B=Math.min(b,o.hi);if(B<=A)return;el("rect",{x:x(A),y:topPad-4,width:x(B)-x(A),height:yb-topPad+8,fill:"var(--cell0)",opacity:op},s);
-      if(x(B)-x(A)>34)el("text",{x:(x(A)+x(B))/2,y:topPad-11,"text-anchor":"middle","font-family":MONO,"font-size":9.5,"letter-spacing":".06em",fill:"var(--muted)",text:l.toUpperCase()},s);});
+      const zw=x(B)-x(A);if(zw>12)el("text",{x:(x(A)+x(B))/2,y:topPad-11,"text-anchor":"middle","font-family":MONO,"font-size":9.5,"letter-spacing":".06em",fill:"var(--muted)",text:zw>46?l.toUpperCase():l[0].toUpperCase()},s);});
   }
   el("line",{x1:x(o.lo),x2:x(o.hi),y1:yb+4,y2:yb+4,stroke:"var(--ink)","stroke-width":1},s);
   o.ticks.forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:t===0?topPad-4:yb+4,y2:yb+9,stroke:"var(--ink)","stroke-width":t===0?1.4:1},s);el("text",{x:x(t),y:H-6,"text-anchor":"middle","font-family":MONO,"font-size":10.5,fill:"var(--ink-2)",text:t===0?"0":fmt(t,1)},s);});
@@ -751,7 +800,7 @@ const REG=[
 const TCRIT=1.9701;
 function drawBeta(){
   const rows=REG.map(d=>{const seb=d.SE*d.b/d.B,l=d.b-TCRIT*seb,h=d.b+TCRIT*seb;return{v:d.b,l,h,S:sig(d.p),name:VN[d.k],short:VS[d.k],lab:`β = ${fmt(d.b)}${stars(d.p)}`,
-    tip:`<b>${VN[d.k]}</b><br><span class="mono">B = ${nl(d.B,3)} (SE ${nl(d.SE,3)})<br>β = ${fmt(d.b,3)} · t = ${nl(d.t,3)} · p ${d.p.startsWith("<")?d.p:"= "+d.p}<br>95 %-BI β [${fmt(l)}, ${fmt(h)}]</span>`};});
+    tip:`<b>${VN[d.k]}</b><br><span class="mono">B = ${nd(d.B,3)} (SE ${nd(d.SE,3)})<br>β = ${fmt(d.b,3)} · t = ${nd(d.t,3)} · p ${d.p.startsWith("<")?d.p:"= "+d.p}<br>95 %-BI β [${fmt(l)}, ${fmt(h)}]</span>`};});
   intervalPlot(document.getElementById("beta"),rows,{lo:-.7,hi:.4,ticks:[-.6,-.4,-.2,0,.2,.4],lw:128,lwN:84,rw:96,maxW:600});
 }
 function drawWaffle(){
@@ -771,7 +820,7 @@ function buildSim(){
   const ctl=document.getElementById("simctl");ctl.innerHTML="";
   SIMDEF.forEach(d=>{const r=regBy(d.k);simVals[d.k]=r.mean;
     const wrap=document.createElement("div");
-    wrap.innerHTML=`<label for="sim-${d.k}"><span>${d.lab}${sig(r.p)?"":' <small class="ns">n.s.</small>'}</span><span class="mono" id="sv-${d.k}">${nl(r.mean)}</span></label><input type="range" id="sim-${d.k}" min="1" max="5" step="0.05" value="${r.mean}" aria-describedby="sf-${d.k}"><div class="flag" id="sf-${d.k}"></div>`;
+    wrap.innerHTML=`<label for="sim-${d.k}"><span>${d.lab}${sig(r.p)?"":' <small class="ns">n.s.</small>'}</span><span class="mono" id="sv-${d.k}">${nd(r.mean)}</span></label><input type="range" id="sim-${d.k}" min="1" max="5" step="0.05" value="${r.mean}" aria-describedby="sf-${d.k}"><div class="flag" id="sf-${d.k}"></div>`;
     ctl.appendChild(wrap);
     wrap.querySelector("input").addEventListener("input",e=>{simVals[d.k]=+e.target.value;updSim();});
   });
@@ -780,11 +829,11 @@ function buildSim(){
 }
 function updSim(){
   let y=CONST;SIMDEF.forEach(d=>{y+=regBy(d.k).B*simVals[d.k];});
-  SIMDEF.forEach(d=>{const r=regBy(d.k),v=simVals[d.k],inp=document.getElementById("sim-"+d.k);document.getElementById("sv-"+d.k).textContent=nl(v);
+  SIMDEF.forEach(d=>{const r=regBy(d.k),v=simVals[d.k],inp=document.getElementById("sim-"+d.k);document.getElementById("sv-"+d.k).textContent=nd(v);
     inp.style.setProperty("--fill",((v-1)/4*100)+"%");
     document.getElementById("sf-"+d.k).textContent=Math.abs(v-r.mean)>2*r.sd?"Buiten ±2 SD: extrapolatie":"";});
   const yc=Math.max(1,Math.min(5,y));
-  document.getElementById("predv").textContent=nl(yc)+(y<1||y>5?" (afgekapt)":"");
+  document.getElementById("predv").textContent=nd(yc)+(y<1||y>5?" (afgekapt)":"");
   drawPredBar(yc);drawContrib();
 }
 function drawPredBar(y){
@@ -795,7 +844,7 @@ function drawPredBar(y){
   [1,2,3,4,5].forEach(t=>el("text",{x:x(t),y:52,"text-anchor":"middle","font-family":MONO,"font-size":10.5,fill:"var(--ink-2)",text:t},s));
   el("path",{d:`M${x(2.26)-5},10 L${x(2.26)+5},10 L${x(2.26)},17 Z`,fill:"var(--muted)"},s);
   const right=x(2.26)>W-120;
-  el("text",{x:x(2.26)+(right?-9:9),y:15,"text-anchor":right?"end":"start","font-family":MONO,"font-size":10,fill:"var(--muted)",text:"steekproef M = 2,26"},s);
+  el("text",{x:x(2.26)+(right?-9:9),y:15,"text-anchor":right?"end":"start","font-family":MONO,"font-size":10,fill:"var(--muted)",text:"steekproef M = 2.26"},s);
   el("rect",{x:x(y)-7,y:23,width:14,height:14,fill:"var(--ink)",stroke:"var(--sheet)","stroke-width":2},s);
 }
 function drawContrib(){
@@ -806,7 +855,7 @@ function drawContrib(){
     el("text",{x:lw-12,y:y+4,"text-anchor":"end","font-size":12,fill:"var(--ink)",text:d.lab},s);
     const a=Math.min(x(0),x(c)),w=Math.abs(x(c)-x(0));
     if(w>.5)el("rect",{x:a,y:y-6,width:w,height:12,fill:sig(r.p)?"var(--ink)":"var(--rule-2)"},s);
-    el("text",{x:c<0?a-6:a+w+6,y:y+4,"text-anchor":c<0?"end":"start","font-family":MONO,"font-size":10.5,fill:"var(--ink-2)",text:(c>=0?"+":"")+nl(c)},s);
+    el("text",{x:c<0?a-6:a+w+6,y:y+4,"text-anchor":c<0?"end":"start","font-family":MONO,"font-size":10.5,fill:"var(--ink-2)",text:(c>=0?"+":"")+nd(c)},s);
   });
   el("line",{x1:cx,x2:cx,y1:0,y2:H,stroke:"var(--ink)","stroke-width":1.2},s);
 }
@@ -856,18 +905,18 @@ function drawGender(){
   const narrow=W<480,lw=narrow?100:140,rw=narrow?0:96,rh=52,H=D.length*rh+32;const s=svgIn(box,W,H);
   const lo=1.75,hi=4.1,x=v=>lw+(v-lo)/(hi-lo)*(W-lw-rw-14),yb=D.length*rh+4;
   el("line",{x1:x(lo),x2:x(hi),y1:yb,y2:yb,stroke:"var(--ink)"},s);
-  [2,2.5,3,3.5,4].forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:4,y2:yb,stroke:"var(--rule)"},s);el("line",{x1:x(t),x2:x(t),y1:yb,y2:yb+5,stroke:"var(--ink)"},s);el("text",{x:x(t),y:H-6,"text-anchor":"middle","font-family":MONO,"font-size":10.5,fill:"var(--ink-2)",text:nl(t,1).replace(",0","")},s);});
+  [2,2.5,3,3.5,4].forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:4,y2:yb,stroke:"var(--rule)"},s);el("line",{x1:x(t),x2:x(t),y1:yb,y2:yb+5,stroke:"var(--ink)"},s);el("text",{x:x(t),y:H-6,"text-anchor":"middle","font-family":MONO,"font-size":10.5,fill:"var(--ink-2)",text:nd(t,1).replace(".0","")},s);});
   D.forEach(([l,m,v,d],i)=>{const y=i*rh+rh/2+4;
-    const g=el("g",{class:"hrow","data-tip":`<b>${l}</b><br><span class="mono">man M = ${nl(m)} · vrouw M = ${nl(v)}<br>Cohens d = ${nl(d)} · p &lt; .05</span>`},s);
+    const g=el("g",{class:"hrow","data-tip":`<b>${l}</b><br><span class="mono">man M = ${nd(m)} · vrouw M = ${nd(v)}<br>Cohens d = ${nd(d)} · p &lt; .05</span>`},s);
     el("rect",{class:"band",x:0,y:y-rh/2+3,width:W,height:rh-6,fill:"transparent"},g);
     el("text",{x:lw-14,y:y+4.5,"text-anchor":"end","font-size":13.5,"font-weight":700,fill:"var(--ink)",text:l},g);
     el("line",{x1:x(m),x2:x(v),y1:y,y2:y,stroke:"var(--ink-2)","stroke-width":2,class:"a-gx",style:dl(i*120)},g);
     sq(g,x(m),y,12,{fill:"var(--sheet)",stroke:"var(--ink-2)","stroke-width":1.8,class:"a-pop",style:dl(200+i*120)});
     sq(g,x(v),y,12,{fill:"var(--ink)",class:"a-pop",style:dl(260+i*120)});
     const left=m<v;
-    el("text",{x:x(m)+(left?-13:13),y:y+4,"text-anchor":left?"end":"start","font-family":MONO,"font-size":11,fill:"var(--ink-2)",text:nl(m)},g);
-    el("text",{x:x(v)+(left?13:-13),y:y+4,"text-anchor":left?"start":"end","font-family":MONO,"font-size":11,"font-weight":600,fill:"var(--ink)",text:nl(v)},g);
-    if(!narrow)el("text",{x:W-rw+12,y:y+4,"font-family":MONO,"font-size":11.5,fill:"var(--ink)",class:"a-fade",style:dl(500+i*120),text:`d = ${nl(d)}`},g);
+    el("text",{x:x(m)+(left?-13:13),y:y+4,"text-anchor":left?"end":"start","font-family":MONO,"font-size":11,fill:"var(--ink-2)",text:nd(m)},g);
+    el("text",{x:x(v)+(left?13:-13),y:y+4,"text-anchor":left?"start":"end","font-family":MONO,"font-size":11,"font-weight":600,fill:"var(--ink)",text:nd(v)},g);
+    if(!narrow)el("text",{x:W-rw+12,y:y+4,"font-family":MONO,"font-size":11.5,fill:"var(--ink)",class:"a-fade",style:dl(500+i*120),text:`d = ${nd(d)}`},g);
   });
 }
 
