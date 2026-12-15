@@ -7,7 +7,7 @@
 /* Layout: formeel onderzoeksdossier. Lopende kop, paragraafkoppen met bronverwijzing naar de thesis, één leeskolom met brede figuren.
    Signatuur: gelakte tekst die vrijkomt bij het lezen, markeerstift op kerncijfers. Verder sober: inkt, papier, hairlines. */
 :root{
-  --bg:#f8f9fa; --sheet:#ffffff; --ink:#14161a; --ink-2:#474c55; --muted:#7d828c;
+  --bg:#f8f9fa; --sheet:#ffffff; --ink:#14161a; --ink-2:#474c55; --muted:#646a74;
   --rule:#dcdfe3; --rule-2:#b4b9c1; --cell0:#eef0f2; --band:#e2e5e9;
   --neg:#b3302a; --pos:#2d4f78; --mark:#9e1b16; --mark-ink:#ffffff; --on-strong:#ffffff;
   --f-disp:"Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -45,9 +45,9 @@ h3{font-stretch:85%;font-weight:700;font-size:1.15rem;line-height:1.25}
 .lbl-m{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .small{font-size:.88rem;color:var(--ink-2)}
 
-/* signature: redaction + marker */
-.rd{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(var(--ink),var(--ink)) no-repeat right center/100% 86%;transition:background-size 1.05s cubic-bezier(.75,0,.2,1)}
-.rd.open{background-size:0% 86%}
+/* signatuur: lakbalk en markering */
+.rd{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(var(--ink),var(--ink)) no-repeat right center/0% 86%;transition:background-size 1.05s cubic-bezier(.75,0,.2,1)}
+:root.rdjs .rd:not(.open){background-size:100% 86%}
 .mk{background:linear-gradient(var(--mark),var(--mark)) no-repeat left 58%/0% 72%;transition:background-size .8s cubic-bezier(.6,0,.2,1),color .3s;padding:0 .12em;margin:0 -.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .mk.on{background-size:100% 72%;color:var(--mark-ink)}
 
@@ -55,7 +55,7 @@ h3{font-stretch:85%;font-weight:700;font-size:1.15rem;line-height:1.25}
 .progress{position:fixed;inset:0 0 auto;height:calc(2px + env(safe-area-inset-top, 0px));z-index:30;pointer-events:none}
 .progress i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ink)}
 
-header.hero{padding-block:clamp(40px,8vw,88px) 0;display:grid;gap:26px}
+.hero{padding-block:clamp(40px,8vw,88px) 0;display:grid;gap:26px}
 .hero h1{font-stretch:62%;font-weight:850;font-size:clamp(3.2rem,11.5vw,8.4rem);line-height:.88;letter-spacing:-.015em;text-transform:uppercase}
 .hero .sub{font-size:clamp(1.1rem,2.3vw,1.4rem);line-height:1.38;color:var(--ink-2);max-width:44ch}
 .front{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:2px solid var(--ink);margin:0}
@@ -144,7 +144,7 @@ td.n,th.n{text-align:right;font-family:var(--f-mono)}
 .ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.92rem}
 .ctl label .mono{color:var(--ink-2)}
 .ctl small.ns{font-family:var(--f-mono);font-size:.68rem;color:var(--muted)}
-.ctl input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:22px;background:transparent;--fill:50%}
+.ctl input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:28px;background:transparent;--fill:50%}
 .ctl input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--ink) var(--fill),var(--band) var(--fill))}
 .ctl input[type=range]::-moz-range-track{height:4px;background:var(--band)}
 .ctl input[type=range]::-moz-range-progress{height:4px;background:var(--ink)}
@@ -187,18 +187,20 @@ footer{margin-top:64px;padding-block:14px 72px;border-top:2px solid var(--ink);d
 text.mlab.hl{font-weight:700;text-decoration:underline}
 @media (prefers-reduced-motion: reduce){.dot,.step,.rd,.mk{transition:none}.fig.play *{animation:none!important}}
 </style>
+<script>document.documentElement.lang="nl";if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("rdjs");</script>
 
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
-<div id="tip" role="tooltip"></div>
+<div id="tip" aria-hidden="true"></div>
 
 <div class="wrap">
 
+<header>
 <div class="runhead">
   <span class="lbl-m">Masterproef communicatiewetenschappen · Universiteit Antwerpen</span>
   <span class="lbl-m">Academiejaar 2024–2025 · N = 241</span>
 </div>
 
-<header class="hero">
+<div class="hero">
   <h1>De macht van <span class="rd" id="hero-rd">misleiding</span></h1>
   <p class="sub">Een kwantitatieve analyse van epistemisch vertrouwen, mediavertrouwen en complotdenken bij Vlamingen</p>
   <dl class="front">
@@ -216,8 +218,10 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
     <div class="frow"><span class="i">3</span><span class="v">33 %</span><span class="t">van de variantie in complotdenken verklaard door vier vertrouwensmaten (adj. R² = .327).</span><div class="mini" id="mini-r2" aria-hidden="true"></div></div>
     <div class="frow"><span class="i">4</span><span class="v">r = −.08</span><span class="t">Vertrouwen en wantrouwen hangen niet samen. Het zijn geen tegenpolen.</span><div class="mini" id="mini-tm" aria-hidden="true"></div></div>
   </div>
+</div>
 </header>
 
+<main>
 <section class="chap" id="context">
   <div class="sh"><span class="code">§ 1</span><span class="name">Context</span><span class="src">Thesis p. 6–10, 39 · Tabel 11</span></div>
   <div class="col">
@@ -240,9 +244,9 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
     <h2>Wantrouwen als kern, <span class="rd">misinformatie als brandstof</span></h2>
     <p>De studie steunt op het socio-epistemisch tweecomponentenmodel van Pierre (2020). <b>Epistemisch wantrouwen</b> is daarin “een fundamenteel gebrek aan vertrouwen in de geloofwaardigheid, betrouwbaarheid en intenties van informatiebronnen”. Wie autoriteiten zoals media en overheid afwijst, belandt in een epistemisch vacuüm en zoekt elders naar antwoorden, waar <b>misinformatieverwerking</b> het overneemt.</p>
   </div>
-  <figure class="diagram fig" aria-label="Socio-epistemisch model van Pierre (2020)">
+  <figure class="diagram fig" tabindex="0" aria-label="Socio-epistemisch model van Pierre (2020), horizontaal scrollbaar op smalle schermen">
     <p class="fig-title"><b>Fig. 2</b>Socio-epistemisch model</p>
-    <svg id="pierre" viewBox="0 0 900 410" role="img"></svg>
+    <svg id="pierre" viewBox="0 0 900 410" role="img" aria-label="Model van Pierre (2020). Vier antecedenten (schending van vertrouwen; dreiging, trauma en onzekerheid; racisme en xenofobie; achterdocht en paranoia) voeden epistemisch wantrouwen. Epistemisch wantrouwen en misinformatieverwerking versterken elkaar. Vier predisposities (need for closure; need for uniqueness; confirmation- en attributiebias; weinig analytisch denken) beïnvloeden de misinformatieverwerking. Gemeten in deze studie: mistrust, trust en mediavertrouwen, en credulity en complotdenken."></svg>
     <figcaption>Herwerkt naar Pierre (2020). De omkaderde componenten zijn in deze studie gemeten; antecedenten en predisposities vallen buiten de reikwijdte.</figcaption>
   </figure>
   <div class="col">
@@ -456,6 +460,7 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
     <p class="small">Dat sluit aan bij Pierre (2020): wanneer gezaghebbende stemmen wegvallen, ontstaat een epistemisch vacuüm. Implicaties: investeren in mediawijsheid vanaf jonge leeftijd, transparante en inclusieve communicatie door media en overheid, en platformverantwoordelijkheid. Wantrouwen is daarbij niet enkel de schuld van het individu. Replicatie met een representatieve, grotere steekproef, bijvoorbeeld via de SV-bevraging van Statistiek Vlaanderen (± 6 000 Vlamingen), is de logische volgende stap.</p>
   </div>
 </section>
+</main>
 
 <footer>
   <span class="lbl-m" style="color:var(--ink)">Referenties (selectie, APA 7)</span>
@@ -495,7 +500,7 @@ addEventListener("scroll",()=>{tip.style.opacity=0;},{passive:true});
 const prog=document.getElementById("prog");
 addEventListener("scroll",()=>{const h=document.documentElement;prog.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+"%";},{passive:true});
 
-/* hero mini charts */
+/* minigrafieken bij de kernbevindingen */
 function miniScale(id,r,ci,col,filled){
   const box=document.getElementById(id);const W=Math.max(150,Math.min(220,widthOf(box)));const s=svgIn(box,W,28);
   const x=v=>6+(v+1)/2*(W-12);
@@ -515,7 +520,7 @@ function drawMinis(){
   miniScale("mini-tm",-.078,fisherCI(-.078),"var(--muted)",false);
 }
 
-/* Likert / alpha rows */
+/* rijen voor Likert-schalen en α */
 function scaleRows(id,items,opt){
   const box=document.getElementById(id);box.innerHTML="";
   const lo=opt.lo,hi=opt.hi;
@@ -581,7 +586,7 @@ const meanItems=[
 ].map(d=>({...d,valText:nl(d.m),tip:`<b>${d.label}</b><br><span class="mono">M = ${nl(d.m)} · SD = ${nl(d.sd)}</span>`}));
 const drawMeans=scaleRows("means",meanItems,{lo:1,hi:5,ticks:[1,2,3,4,5],ref:3,axisL:"laag",axisR:"hoog"});
 
-/* Pierre diagram */
+/* diagram van Pierre */
 function drawPierre(){
   const s=document.getElementById("pierre");s.innerHTML="";
   const defs=el("defs",{},s);
@@ -604,7 +609,7 @@ function drawPierre(){
   el("text",{x:660,y:211,"font-family":MONO,"font-size":10.5,fill:"var(--ink-2)",text:"wederzijdse versterking"},s);
 }
 
-/* Scrolly unit chart (squares) */
+/* eenheidsgrafiek van de steekproef (vakjes) */
 const dotsSvg=document.getElementById("dots");
 const TOTAL=314;
 const STEPS=[
@@ -663,7 +668,7 @@ if("IntersectionObserver" in window){
   document.querySelectorAll(".step").forEach(s=>io.observe(s));
 }
 
-/* correlations */
+/* correlaties */
 const V=["MV","T","M","C","GCB","SM"];
 const VN={MV:"Mediavertrouwen",T:"Trust",M:"Mistrust",C:"Credulity",GCB:"Complotdenken",SM:"Sociaal mediagebruik"};
 const VS={MV:"Mediavertr.",T:"Trust",M:"Mistrust",C:"Credulity",GCB:"Complotd.",SM:"Soc. media"};
@@ -736,7 +741,7 @@ function drawMatrix(){
   [["−.6",6,"start"],["0",LW/2,"middle"],["+.6",LW-6,"end"]].forEach(([t,x,a])=>el("text",{x,y:30,"text-anchor":a,"font-family":MONO,"font-size":10.5,fill:"var(--muted)",text:t},ls));
 }
 
-/* regression */
+/* regressie */
 const REG=[
   {k:"MV",B:-.594,SE:.066,b:-.501,t:-9.008,p:"< .001",mean:3.25,sd:.77},
   {k:"M",B:.276,SE:.089,b:.178,t:3.099,p:".002",mean:2.71,sd:.59},
@@ -758,7 +763,7 @@ function drawWaffle(){
   el("text",{x:104,y:cell*10+31,"font-family":MONO,"font-size":11,fill:"var(--muted)",text:"adj. R² = .327"},s);
 }
 
-/* simulator */
+/* rekenblad */
 const CONST=2.724;const simVals={};
 const SIMDEF=[{k:"MV",lab:"Mediavertrouwen"},{k:"M",lab:"Mistrust"},{k:"T",lab:"Trust"},{k:"C",lab:"Credulity"}];
 const regBy=k=>REG.find(r=>r.k===k);
@@ -806,7 +811,7 @@ function drawContrib(){
   el("line",{x1:cx,x2:cx,y1:0,y2:H,stroke:"var(--ink)","stroke-width":1.2},s);
 }
 
-/* network around social media */
+/* netwerk rond sociaal mediagebruik */
 function drawNet(){
   const box=document.getElementById("tri");const W=Math.max(300,Math.min(520,widthOf(box)));const H=Math.round(W*.86);const s=svgIn(box,W,H);
   const P={T:[W*.16,H*.15],M:[W*.84,H*.15],SM:[W*.5,H*.5],C:[W*.5,H*.88]};
@@ -844,7 +849,7 @@ function drawSM(){
   el("line",{x1:28,x2:W,y1:bot,y2:bot,stroke:"var(--ink)","stroke-width":1.2},s);
 }
 
-/* gender */
+/* geslacht */
 function drawGender(){
   const box=document.getElementById("gender");const W=Math.max(300,Math.min(860,widthOf(box)));
   const D=[["Trust",3.76,3.93,.39],["Mistrust",2.86,2.65,.37],["Complotdenken",2.06,2.33,.30]];
@@ -866,7 +871,7 @@ function drawGender(){
   });
 }
 
-/* reveal: charts, redactions, markers */
+/* onthullen: grafieken, lakbalken, markeringen */
 function armReveal(){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const figs=document.querySelectorAll(".fig"),rds=document.querySelectorAll(".rd:not(#hero-rd)"),mks=document.querySelectorAll(".mk");
