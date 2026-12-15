@@ -311,15 +311,29 @@ het ontwerp en over de stappen bij een wijziging.
 
 - **De hub in Portfolio** (dec 2026, Victors vraag: "ergens waar het past zonder
   veel plek in te nemen, maar in zijn kracht", en iets dat zijn digitale en
-  creatieve vaardigheden en uiteenlopende interesses toont): een regel onder de
-  galerij met ontwerpwerk, in dezelfde vorm (`.fold-hub`): titel, een zin met vijf
-  projecten die elk een ander domein tonen (weer, kleur, slaap, bonsai, jeugdwerk)
-  en een waaier van zes apps (`assets/peek/hub-*.webp`, 300 × 424 uit de
-  screenshots van de hub). Een link naar een andere site, dus een pijltje ↗ in
-  plaats van de chevron, en een nieuw tabblad. Geen eigen sectie of grote kaart:
-  dat zou meer plaats vragen dan Portfolio zelf.
+  creatieve vaardigheden en uiteenlopende interesses toont): eerst een regel onder
+  de galerij met ontwerpwerk, in dezelfde vorm (titel, een zin met vijf projecten
+  uit verschillende domeinen en een waaier van zes apps). Een link naar een andere
+  site, dus een pijltje ↗ in plaats van de chevron, en een nieuw tabblad. Geen eigen
+  sectie: dat zou meer plaats vragen dan Portfolio zelf.
   In de compacte weergave staat ze als rondje rechtsboven op de kaart Portfolio
   ("Al mijn sites en apps", een raster van vier vakjes), zoals de cv en de mail.
+- **Portfolio in twee luiken** (dec 2026, Victors keuze A uit drie, "iets kleiner
+  en minder ruimte innemend"): de twee regels met een kleine waaier waren
+  uitgegroeid. Het patroon was bedoeld voor één verborgen extraatje en droeg nu al
+  het werk (13 stukken en 12 apps) achter kaartjes van 64 px. Nu twee kaarten naast
+  elkaar (`.luiken`, `.luik`): bovenaan een waaier van vijf stukken op een vlak in
+  het accent, eronder het aantal in de titelletter, een korte titel en een zin.
+  Links klapt de galerij open (ze blijft ingeklapt, zoals in D4 beslist), rechts de
+  hub (↗). De `<details>` loopt over beide kolommen, zodat de galerij de volle
+  breedte houdt; de hubkaart ligt in kolom 2 ernaast, en main.js houdt beide even
+  hoog (anders viel een hogere hubkaart over de geopende galerij). Onder 900 px
+  staan ze onder elkaar, op halve vensters overlappen de stukken meer. Het aantal
+  staat in `.luik-n` in `index.html`, niet meer in de zin: wie een stuk of een app
+  toevoegt, past dat getal aan. Niet gekozen: "Drie stapels" (Beeld, Woord, Code,
+  elk met een raster met titels, wat ook D7 had afgehandeld) en een "Inhoudstafel"
+  (drie kolommen met alle titels en een voorbeeld bij hover; staat open, botst
+  met D4). De fotogalerij bij Over mij houdt de oude regel.
 - **Instellingen: een tandwiel** (dec 2026, Victors opmerking): het icoon met
   drie schuifjes leek op gsm te hard op het hamburgermenu ernaast (beide
   horizontale lijntjes), zodat hij soms het verkeerde aantikte. Een tandwiel

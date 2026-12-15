@@ -411,12 +411,15 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   versie, zoals de hero. Voor screenshots: `window.__reel.open()` en
   `window.__reel.zet(t)`. Op gsm stopt het veld van Contact boven de tekst (`G.tt`).
 - **De hub** (dec 2026, Victors vraag): `victorvansande.github.io/hub/` (repo
-  `victorvansande/hub`) bundelt al zijn sites en apps. Op het cv staat ze als regel
-  onderaan Portfolio, in de vorm van de uitklapbare galerij (`a.fold.fold-hub`, sleutels
-  `hub_titel` en `hub_sub`, waaier uit `assets/peek/hub-*.webp`), en in de compacte
-  weergave als rondje `.stack-hoek` op de kaart Portfolio (`stack_hub`). Komt er een project
-  bij op de hub, dan klopt het getal in `hub_sub` (nu 12) niet meer: mee aanpassen,
-  in `index.html` en `i18n.js`. Het instellingenicoon is sinds dec 2026 een tandwiel
+  `victorvansande/hub`) bundelt al zijn sites en apps. Op het cv staat ze sinds dec 2026
+  als rechtse kaart van de twee luiken onderaan Portfolio (`.luiken`, Victors keuze A:
+  links `details.fold.fold-luik` met de galerij, rechts `a.luik.luik-hub`; sleutels
+  `designs_toggle_open`, `designs_toggle_sub`, `hub_titel` en `hub_sub`, waaiers uit
+  `assets/peek/`, zie ONTWERP.md), en in de compacte weergave als rondje `.stack-hoek`
+  op de kaart Portfolio (`stack_hub`). Het aantal staat groot in `.luik-n` (13 stukken,
+  12 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen.
+  main.js ("Luiken even hoog") houdt beide kaarten even hoog, want de hubkaart ligt
+  naast de `<details>`, die over beide kolommen loopt. Het instellingenicoon is sinds dec 2026 een tandwiel
   (de schuifjes leken op het hamburgermenu).
 - **Lint onder Contact** (`lint.js`, sinds nov 2026, eigen bouw naar de TextLoop
   van React Bits): "Laten we samenwerken" op een golvende band in het accent

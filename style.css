@@ -758,29 +758,83 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .fold-photos .peek-kaart:first-child { margin-left: 0; }
 }
 @media print { .fold > summary .fold-peek, .fold-chev { display: none; } }
-/* De hub (dec 2026): dezelfde regel als een uitklapbare galerij, maar een link
-   naar een andere site. Het pijltje schuift schuin mee zoals bij .web-pijl. */
-.fold-hub { display: block; margin-top: 0; color: inherit; text-decoration: none; }
-.fold-hub > .fold-rij { display: flex; align-items: center; gap: 24px; padding: 16px 0; }
+/* ---------- Twee luiken: ontwerpwerk en de hub ----------
+   (dec 2026, Victors keuze A uit drie, "iets kleiner"): twee kaarten naast
+   elkaar, elk met een waaier, het aantal in de titelletter en een korte zin.
+   De <details> loopt over beide kolommen (de galerij krijgt de volle breedte),
+   de summary is een halve breedte en de link naar de hub ligt in kolom 2 erop.
+   main.js zet --luik-h, zodat beide even hoog zijn: anders zou een hogere
+   hubkaart over de opengeklapte galerij vallen. */
+.luiken { --luik-gap: 18px; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--luik-gap); margin-top: 36px; }
+.luiken > .fold-luik { grid-column: 1 / -1; grid-row: 1; margin-top: 0; border-top: 0; }
+.luiken > .luik-hub { grid-column: 2; grid-row: 1; align-self: start; z-index: 1; }
+.luiken .luik {
+  display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; padding: 0;
+  width: calc(50% - var(--luik-gap) / 2); min-height: var(--luik-h, 0);
+  color: inherit; text-decoration: none; cursor: pointer;
+  border: 1px solid var(--g-line); border-radius: var(--r-l); overflow: hidden;
+  background: color-mix(in oklab, var(--g-bg), var(--g-ink) 4%);
+}
+.luiken > .luik-hub { width: auto; }
+:root[data-mode="light"] .luiken .luik { background: color-mix(in oklab, var(--g-bg), white 38%); }
+.luik-beeld {
+  height: 184px; flex: none; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in oklab, var(--g-bg), var(--g-acc) 10%);
+}
+/* de waaier: vijf stukken, het middelste rechtop, de buitenste iets lager */
+.luik-k {
+  flex: none; margin-left: -38px;
+  transform: rotate(calc((var(--i) - 2) * 7deg)) translateY(calc(abs(var(--i) - 2) * 7px));
+  transform-origin: 50% 110%;
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1), margin .45s cubic-bezier(.2, .7, .2, 1);
+}
+.luik-k:first-child { margin-left: 0; }
+.luik-k img {
+  display: block; width: 98px; height: 138px; object-fit: cover; object-position: top;
+  border-radius: var(--r-m); background: #fff;
+  outline: 1px solid color-mix(in srgb, var(--g-ink) 12%, transparent); outline-offset: -1px;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .45);
+}
+.luik-txt {
+  flex: 1 1 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: end; align-content: start;
+  gap: 3px 16px; padding: 16px 20px 18px;
+}
+.luik-n { grid-row: 1 / span 2; font: 800 2.9rem/.8 var(--font-head); color: var(--g-acc); }
+.luik-txt strong { font-weight: 600; font-size: 1.02rem; line-height: 1.3; }
+.luik-s { grid-column: 2; font-size: .89rem; line-height: 1.4; color: var(--g-dim); text-wrap: pretty; }
+.luik-txt .fold-chev, .luik-txt .fold-pijl { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+/* het pijltje van de hub: een link naar een andere site, het schuift schuin mee zoals .web-pijl */
 .fold-pijl {
   flex: none; width: 22px; text-align: center; margin-right: 2px;
   color: var(--g-acc); font-size: 1.05rem; line-height: 1;
   transition: transform .35s var(--ease);
 }
-.fold-hub:focus-visible { outline-offset: 4px; border-radius: var(--r-s); }
-/* geen los woord op de laatste regel ("Herentals") */
-.fold-hub .fold-txt span { text-wrap: pretty; }
+.luik:focus-visible { outline-offset: 4px; }
 @media (hover: hover) {
-  .fold-hub:hover .fold-txt strong { color: var(--g-acc); }
-  .fold-hub:hover .fold-pijl { transform: translate(2px, -2px); }
-  .fold-hub:hover .peek-kaart { margin-left: -14px; transform: rotate(calc((var(--i) - 2.5) * 4.5deg)) translateY(-3px); }
-  .fold-hub:hover .peek-kaart:first-child { margin-left: 0; }
+  .luiken .luik:hover strong { color: var(--g-acc); }
+  .luiken .luik:hover .luik-k { margin-left: -16px; transform: rotate(calc((var(--i) - 2) * 9deg)) translateY(calc(abs(var(--i) - 2) * 9px - 5px)); }
+  .luiken .luik:hover .luik-k:first-child { margin-left: 0; }
+  .luik-hub:hover .fold-pijl { transform: translate(2px, -2px); }
 }
-@media (max-width: 560px) {
-  .fold-hub > .fold-rij { flex-wrap: wrap; gap: 12px; }
-  .fold-hub .fold-peek { order: 3; }
+@media (prefers-reduced-motion: reduce) { .luik-k, .fold-pijl { transition: none; } }
+.fold-luik > .gallery { margin-top: 20px; }
+/* op halve vensters overlappen de stukken meer, anders valt de waaier buiten de kaart */
+@media (max-width: 1180px) {
+  .luik-k { margin-left: -52px; }
+  .luiken .luik:hover .luik-k { margin-left: -40px; }
 }
-@media print { .fold-hub .fold-peek, .fold-pijl { display: none; } }
+/* onder elkaar zodra twee kaarten te smal worden */
+@media (max-width: 900px) {
+  .luiken { grid-template-columns: 1fr; row-gap: 14px; }
+  .luiken > .luik-hub { grid-column: 1; grid-row: 2; }
+  .luiken .luik { width: auto; min-height: 0; }
+  .luik-beeld { height: 158px; }
+  .luik-k { margin-left: -40px; }
+  .luik-k img { width: 82px; height: 116px; }
+  .luik-n { font-size: 2.5rem; }
+  .luik-txt { gap: 3px 14px; padding: 14px 16px 16px; }
+}
+@media print { .luik-beeld, .luik .fold-chev, .fold-pijl { display: none; } }
 
 /* ---------- Galerij (werk en foto's) ---------- */
 /* zeven kolommen: dertien stukken vallen dan uit op 7 + 6, zonder een eenzame laatste rij */
@@ -1793,7 +1847,7 @@ a, button, summary, label { touch-action: manipulation; }
    telefoonnummer blijven wel te selecteren. Wie een nieuwe knop of bedieningselement
    toevoegt, zet het in deze lijst (ONTWERP.md, "Niet te selecteren"). */
 button, .btn, summary, label, [role="button"], [role="tab"],
-.nav, .settings-pop, .stack-hoek, .stack-ui, .doc-chip, .fold-peek, .fold-chev,
+.nav, .settings-pop, .stack-hoek, .stack-ui, .doc-chip, .fold-peek, .fold-chev, .luik,
 .gallery, .gal-ui, .lightbox, .docbox-kop, .docbox-voet, .mailkeuze button, .mailkeuze a,
 .taal-groet, .taal-lat, .lint {
   -webkit-user-select: none; user-select: none;
