@@ -74,9 +74,15 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   begint met een punt, dus Jekyll zet ze niet op de site.
 - **Audit** (sinds dec 2026, Victors vraag): typt Victor `/audit`, volg dan de
   skill in `.claude/skills/audit/` (`SKILL.md`, met `checklists.md`, een
-  sjabloon voor het rapport en twee scripts: `inventaris.py` en `scan-web.js`).
-  De skill is algemeen, voor elk project; deze afspraken gaan erin voor. Het
-  rapport gaat naar de scratchpad, niet in deze publieke repo.
+  sjabloon voor het rapport en drie scripts: `inventaris.py`, `ai-tells.py` en
+  `scan-web.js`). Twee sporen (Victors vraag): wat veilig en nodig is, voert de
+  audit meteen uit; al de rest (kritiek, groot, inhoud, smaak) komt als genummerde
+  lijst, die hij na de audit uitvoert voor de nummers die Victor kiest. Grote
+  ingrepen voorstellen mag en moet, ook AI-tells in tekst, ontwerp en code. Draai
+  `ai-tells.py` hier met `--sluit-uit v1,SCHRIJFSTIJL.md` (archief, en een
+  stijlgids die de verboden patronen citeert). De skill is algemeen, voor elk
+  project; deze afspraken gaan erin voor. Het rapport gaat naar de scratchpad,
+  niet in deze publieke repo.
 - **Domein** (sinds nov 2026): de site draait op `victorvansande.be` (bestand
   `CNAME` in de root, door Victor op GitHub aangemaakt); het oude adres
   `victorvansande.github.io/cv` stuurt door. Gebruik relatieve paden, behalve in
@@ -405,12 +411,15 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   versie, zoals de hero. Voor screenshots: `window.__reel.open()` en
   `window.__reel.zet(t)`. Op gsm stopt het veld van Contact boven de tekst (`G.tt`).
 - **De hub** (dec 2026, Victors vraag): `victorvansande.github.io/hub/` (repo
-  `victorvansande/hub`) bundelt al zijn sites en apps. Op het cv staat ze als regel
-  onderaan Portfolio, in de vorm van de uitklapbare galerij (`a.fold.fold-hub`, sleutels
-  `hub_titel` en `hub_sub`, waaier uit `assets/peek/hub-*.webp`), en in de compacte
-  weergave als rondje `.stack-hoek` op de kaart Portfolio (`stack_hub`). Komt er een project
-  bij op de hub, dan klopt het getal in `hub_sub` (nu 12) niet meer: mee aanpassen,
-  in `index.html` en `i18n.js`. Het instellingenicoon is sinds dec 2026 een tandwiel
+  `victorvansande/hub`) bundelt al zijn sites en apps. Op het cv staat ze sinds dec 2026
+  als rechtse kaart van de twee luiken onderaan Portfolio (`.luiken`, Victors keuze A:
+  links `details.fold.fold-luik` met de galerij, rechts `a.luik.luik-hub`; sleutels
+  `designs_toggle_open`, `designs_toggle_sub`, `hub_titel` en `hub_sub`, waaiers uit
+  `assets/peek/`, zie ONTWERP.md), en in de compacte weergave als rondje `.stack-hoek`
+  op de kaart Portfolio (`stack_hub`). Het aantal staat groot in `.luik-n` (13 stukken,
+  12 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen.
+  main.js ("Luiken even hoog") houdt beide kaarten even hoog, want de hubkaart ligt
+  naast de `<details>`, die over beide kolommen loopt. Het instellingenicoon is sinds dec 2026 een tandwiel
   (de schuifjes leken op het hamburgermenu).
 - **Lint onder Contact** (`lint.js`, sinds nov 2026, eigen bouw naar de TextLoop
   van React Bits): "Laten we samenwerken" op een golvende band in het accent

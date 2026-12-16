@@ -1218,6 +1218,30 @@
     });
   });
 
+  /* ---- Luiken even hoog ----
+     De twee kaarten van Portfolio (het ontwerpwerk en de hub) staan naast
+     elkaar, maar de hub ligt in kolom 2 bovenop de <details>, die over beide
+     kolommen loopt. Is de hubkaart hoger dan de summary (een langere zin, of
+     het Engels), dan valt ze over de opengeklapte galerij. Daarom krijgen beide
+     de hoogte van de hoogste. Gemeten met offsetHeight, en nooit als de sectie
+     verborgen is (compacte weergave: dan is alles 0). */
+  (() => {
+    const rij = document.querySelector(".luiken");
+    const kaarten = rij && rij.querySelectorAll(".luik");
+    if (!rij || !kaarten || kaarten.length < 2) return;
+    const meet = () => {
+      rij.style.removeProperty("--luik-h");
+      const [a, b] = kaarten;
+      if (!a.offsetHeight || !b.offsetHeight || a.offsetTop !== b.offsetTop) return; // verborgen, of onder elkaar
+      rij.style.setProperty("--luik-h", Math.max(a.offsetHeight, b.offsetHeight) + "px");
+    };
+    meet();
+    addEventListener("resize", meet);
+    addEventListener("cv-layout", meet);
+    if (document.fonts) document.fonts.ready.then(meet);
+    new MutationObserver(meet).observe(wortel, { attributes: true, attributeFilter: ["data-view"] });
+  })();
+
   /* ---- Masterproef uitklappen ("Spiegeling") ----
      De masterproef staat eerst ingeklapt (Victors keuze, nov 2026): een strook
      van de foto met de titel en de kerncijfers. De knop laat de foto

@@ -21,7 +21,8 @@ Inhoud:
 - M. Afhankelijkheden en gereedschap
 - N. Documentatie en afspraken
 - O. Afgeleide bestanden en publicatie
-- P. Frisse blik: persona's en premortem
+- Q. AI-tells: tekst, ontwerp, code en proces
+- P. Frisse blik: persona's en premortem (altijd als laatste)
 
 ---
 
@@ -327,6 +328,117 @@ Enkel waar het past bij wat de eigenaar wil (een bewuste `noindex` blijft).
 - CI en deploy: laatste runs groen? Waarschuwingen in de bouwlog?
 - Branches en tags: verweesde branches, open pull requests die vergeten zijn
   (melden, niet opruimen).
+
+## Q. AI-tells: tekst, ontwerp, code en proces
+
+Sporen die verraden dat een project door AI gemaakt of geschreven is. Begin met
+`ai-tells.py` (fase 2) en lees daarna zelf: de beste tells vindt geen regex. Eén
+tell is toeval; een patroon of een combinatie is het probleem. Wat de stijlgids
+of de afspraken van het project uitdrukkelijk zo willen, blijft (grondregel 1).
+
+Spoor 1 (meteen): tells in tekst die niet van de eigenaar komt (codecommentaar,
+README, foutmeldingen, alt-teksten die je zelf schreef), generatorresten,
+placeholders, chatresten. Spoor 2 (voorleggen, met een concrete herschrijving):
+tells in teksten van de eigenaar, in het ontwerp en in de structuur van het
+project.
+
+### Tekst
+
+- **Tekens**: em-dashes (`—`, `&mdash;`) en gedachtestreepjes met spaties als
+  zinsbouw; emoji als opsommingsteken of in koppen; pijlen (`→`) in lopende
+  tekst; overal vetgedrukte woorden midden in zinnen.
+- **Woorden** (Engels): delve, tapestry, testament, seamless, leverage, robust,
+  elevate, unlock, unleash, empower, streamline, realm, landscape, journey,
+  harness, foster, holistic, pivotal, crucial, vibrant, meticulous, intricate,
+  comprehensive, transformative, showcase, cutting-edge, game-changer,
+  world-class, effortless, stunning, curated, crafted, passionate about.
+- **Woorden** (Nederlands): naadloos, cruciaal, essentieel, van cruciaal belang,
+  ontdek, ontgrendel, duik in, naar een hoger niveau, kortom, bovendien (in
+  reeksen), gepassioneerd, passie voor, resultaatgericht, innovatief, holistisch,
+  synergie, baanbrekend, moeiteloos, uniek, impactvol, op maat, waardevolle
+  inzichten, een reis (als beeld), het landschap van, speelt een cruciale rol.
+- **Wendingen**: "in de huidige snelle/digitale wereld", "het is belangrijk om",
+  "of je nu ... of ...", "niet alleen ... maar ook", "niet X, maar Y", "meer dan
+  alleen", "van X tot Y", "laten we", "in een notendop", "tot slot", "the best
+  part?", "here's the thing", "look no further", "whether you're".
+- **Ritme en bouw**: alles in drieën (drie bijvoeglijke naamwoorden, drie
+  voorbeelden, drie kaarten); alinea's van gelijke lengte; elke alinea sluit met
+  een samenvattende of verheffende zin; retorische vragen als overgang; een
+  aforisme of slagzin als slot; antithesen ("Geen X. Wel Y."); koppen als "X: Y";
+  elke opsomming opent met een vetgedrukte aanloop; Title Case in Engelse koppen;
+  een samenvatting die herhaalt wat er net stond.
+- **Inhoud**: vage claims zonder bewijs ("innovatieve oplossingen", "hoogwaardige
+  kwaliteit"), superlatieven, overal "passie"; cijfers met een plus die nergens
+  onderbouwd zijn ("10K+ gebruikers"); verzonnen getuigenissen, klantlogo's of
+  statistieken; teksten die over alles gaan en dus over niets; geen enkele
+  concrete naam, datum, plaats of anekdote; overal dezelfde toon, ook waar het
+  persoonlijk zou moeten zijn.
+- **Vertalingen**: letterlijk vertaalde Engelse wendingen in het Nederlands
+  ("maak een verschil", "op het einde van de dag", "dat gezegd zijnde"),
+  Engelse hoofdletters en aanhalingstekens in Nederlandse tekst.
+- **Microcopy**: "Oeps! Er ging iets mis", "Get started", "Learn more",
+  "Aan de slag", "Ontdek meer" als enige knoptekst; uitroeptekens in meldingen.
+
+### Ontwerp
+
+- Het standaardsjabloon van een landingspagina: gecentreerde hero met een grote
+  slagzin en twee knoppen, drie kaarten met een icoon, een raster met
+  getuigenissen, een cijferbalk, een CTA-blok, een footer in vier kolommen.
+- Het standaardpalet: indigo en violet (`#6366f1`, `#8b5cf6`, `#a855f7`), een
+  verloop van paars naar blauw of roze, verloop in de koptekst, neon op zwart.
+- Standaardletters zonder keuze: Inter, Poppins, Geist of de systeemletter overal,
+  zonder een tweede letter met karakter.
+- Overal glas (`backdrop-filter`), overal grote ronde hoeken met zachte schaduw
+  (`rounded-2xl shadow-lg`), bento-rasters, vage gekleurde vlekken (blobs) en
+  glitter of sparkles op de achtergrond.
+- Iconen uit één standaardset (Lucide, Heroicons) in een gekleurd rondje boven
+  elke kaart; emoji als iconen.
+- Componenten van shadcn/ui of een UI-kit zonder aanpassing (de standaardgrijzen,
+  de standaardradius, de standaardanimaties).
+- Beelden: stockfoto's, AI-beelden met de typische fouten (handen, onleesbare
+  tekst, te gladde huid, alles in hetzelfde gouden licht), avatars van
+  placeholderdiensten, dezelfde illustratiestijl als duizend andere sites.
+- Animaties die alles bij het scrollen laten invaden of opschuiven, zonder reden.
+- Elke sectie even hoog en even opgebouwd; geen enkel element dat enkel bij dit
+  project hoort.
+
+Ontwerp-tells zijn bijna altijd spoor 2. Stel per tell een alternatief voor dat
+uit het project zelf komt (zijn eigen beelden, kleuren uit zijn eigen materiaal,
+zijn eigen woorden), niet een ander cliché.
+
+### Code
+
+- Commentaar dat de code naverteld ("// Loop through the items", "# Initialize
+  the variables") of de lezer aanspreekt ("Note:", "Here we ..."); docstrings op
+  elke triviale functie; commentaar in een andere taal dan de rest van het project.
+- Chatresten: "Here's the updated code", "I've added", "Let me know if", "As an AI",
+  "// ... rest of the code", "// existing code here".
+- Placeholders: `YOUR_API_KEY`, `example.com`, John Doe, Acme, lorem ipsum,
+  `TODO: implement`, lege functies die "later" komen.
+- Generatorresten: `lovable-tagger`, `data-lov-id`, `gptengineer`, `.bolt/`,
+  "Welcome to your Lovable project", "Generated by v0", ongebruikte
+  standaardcomponenten (`components/ui/*` die niemand importeert), het
+  standaard-README van een sjabloon.
+- Overdreven verdedigend: `try/catch` rond alles met `console.error` en verder
+  niets, controles op dingen die niet kunnen gebeuren, opties en parameters die
+  nergens gebruikt worden, abstracties voor één geval.
+- Inconsistentie die op losse prompts wijst: drie manieren om hetzelfde te doen,
+  naamgeving die per bestand verandert, dubbele hulpfuncties, `utils.js` en
+  `helpers.js` naast elkaar.
+- Achtergebleven `console.log`, debugcode, uitgecommentarieerde blokken.
+
+### Proces en metadata
+
+- Commitberichten als "Update index.html", "Fix bug", "Initial commit" voor een
+  heel project, of net overdreven lange berichten met opsommingen en emoji.
+- README met emoji in elke kop, badges zonder betekenis, secties "✨ Features" en
+  "🚀 Getting Started" die het standaardsjabloon volgen.
+- `<meta name="generator">`, "Made with ..."-badges, verwijzingen naar de bouwer
+  in de footer of de bron.
+- Metadata in documenten: auteur "ChatGPT" of de naam van een tool, sporen van
+  het sjabloon in PDF- of Office-eigenschappen.
+
+---
 
 ## P. Frisse blik: persona's en premortem
 
