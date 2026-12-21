@@ -136,10 +136,16 @@ button { font: inherit; color: inherit; }
 .modus::after { content: ""; position: absolute; inset: -5px -3px; }
 .modus:hover { border-color: var(--dim); }
 .modus svg { width: 18px; height: 18px; overflow: visible; }
-/* Een kleine eclips: de maan schuift over de zon in donker, ernaast in licht. */
+/* Een kleine eclips: in donker schuift een echte maan voor de zon, in licht schuift ze
+   weg en vervaagt ze. In een donkere tint van de zon, niet in de kleur van de pagina:
+   dan zag je ze enkel als er iets onder het glas zat (21 dec 2026, Victors keuze A).
+   Dezelfde regels als .mode-toggle in style.css van het cv: samen aanpassen. */
 .modus .zon { fill: var(--goud); }
-.modus .maan { fill: var(--bg); transition: transform .5s var(--ease), fill .35s ease; }
-:root[data-mode="light"] .modus .maan { transform: translate(9px, -9px); }
+.modus .maan {
+  fill: color-mix(in oklab, var(--goud) 30%, #0c0a0a);
+  transition: transform .55s cubic-bezier(.65, 0, .35, 1), opacity .55s cubic-bezier(.65, 0, .35, 1);
+}
+:root[data-mode="light"] .modus .maan { transform: translate(9px, -9px); opacity: 0; }
 
 /* ---------- Intro ---------- */
 main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; }

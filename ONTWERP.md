@@ -421,6 +421,11 @@ het ontwerp en over de stappen bij een wijziging.
   gekozen: "Adem" (enkel meer witruimte tussen de rijen; te weinig verschil) en
   "Tijdlijn" (een verticale lijn met punten langs de rollen; voegde net meer
   lijnen toe).
+- **Het cv als laatste op de hub** (21 dec 2026, Victors vraag: "mega irrelevant om eerst
+  te zetten"): wie op de hub komt, kent het cv al, dus de hub opent nu met Orbit en Kwick
+  Weather. De kaart van het cv sluit de lijst af als nummer 12, in de brede vorm (zo blijft
+  het raster van twee kolommen vol), en begint met "Ook deze site maakte ik zelf." (zijn
+  vraag: dat er duidelijk bij zetten).
 - **De hub op dit domein** (dec 2026, Victors vraag: "geen twee aparte sites"). Uit
   drie voorstellen (uitklappen in Portfolio, een venster over de site, een eigen
   pagina op het domein) koos Victor de eigen pagina: `victorvansande.be/hub/`, met
@@ -582,7 +587,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Van het cv naar de hub of de portfolio en terug | De nieuwe pagina opent als een eclips (0,85 s) vanuit het getal op de kaart ("14" of "12"); bij de hub: vanuit de "12" op de hubkaart, en die "12" groeit uit tot de "12" in de titel van de hub. Met de knop Terug krimpt ze weer op de kaart. Niets bij minder beweging; zonder ondersteuning (Firefox) opent gewoon de pagina (dec 2026, Victors akkoord) | Dezelfde eclips als de wissel licht/donker: het voelt als één site |
 | Lijntje onder het menu (pc) | Glijdt in 0,32 s naar het hoofdstuk in beeld | Toont rustig waar je bent |
 | Knoppen bij indrukken | Heel even 3 % kleiner (`scale`) | Je voelt dat je klikte, ook op gsm zonder hover |
-| Icoon licht/donker | Een zon in het accent van het hoofdstuk in beeld (sinds 21 dec 2026, Victors vraag: ze kleurt mee zoals de achtergrond en het lijntje onder het menu, 0,9 s; in de hero goud); in donker schuift er een maan voor (er blijft een sikkel over), in licht schuift ze ernaast. Tegelijk met de eclips, 0,55 s. Dezelfde als op de hub (dec 2026, Victors vraag; eerst een zon met stralen en een maansikkel die van plaats wisselden) | Een kleine eclips in het knopje zelf |
+| Icoon licht/donker | Een zon in het accent van het hoofdstuk in beeld (sinds 21 dec 2026, Victors vraag: ze kleurt mee zoals de achtergrond en het lijntje onder het menu, 0,9 s; in de hero goud); in donker schuift er een echte maan voor, in licht schuift ze weg en vervaagt ze. De maan is een schijfje in een donkere tint van de zon (30 % op bijna zwart), dus altijd te zien en per hoofdstuk van kleur (21 dec 2026, Victors keuze A "echte maan"). Tegelijk met de eclips, 0,55 s. Gelijk op het cv, de hub en de portfolio. Eerst: op het cv een gat in de zon (enkel een sikkel), op de hub een maan in de kleur van de pagina, die op het glas nu eens wegviel en dan weer als los bolletje naast de zon stond. Niet gekozen: B, overal enkel de sikkel. Nog eerder een zon met stralen en een maansikkel die van plaats wisselden | Een kleine eclips in het knopje zelf |
 | Menuknop (gsm) | De twee lijnen trekken zich terug als de bladen van een schaar (de bovenste naar rechts, de onderste naar links), daarna tekent het kruisje zich als twee pennenstreken, 60 ms na elkaar (0,45 s in het geheel). Dicht gaat het omgekeerd. Bij hover schuiven de lijnen 1,5 px uit elkaar (dec 2026, Victors vraag om iets "afgewerkt, vlot en smaakvol", niet het gewone draaien van drie streepjes) | De lijnen worden geen kruisje door te kantelen: ze maken plaats en het kruisje wordt getekend, zoals met een pen op papier |
 | Instellingen (tandwiel) | Een palrad: openen draait het tandwiel precies één tand verder (60°, het heeft er zes) met een kleine nawip, dichtdoen draait het terug; de as in het midden vult zich zolang het paneel openstaat. Bij hover een tikje van 12° (dec 2026, zelfde vraag) | Na het openen staat het tandwiel er weer net zo, enkel de gevulde as toont dat het paneel open is |
 | Taalwissel | De tekst vloeit in 0,22 s over (view transition) | Geen harde sprong |

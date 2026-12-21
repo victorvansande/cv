@@ -35,18 +35,23 @@ in `data-en`), `style.css` en `main.js` (taal, licht en donker, filters).
 
 | Nr | Project | Adres | Repo |
 |----|---------|-------|------|
-| 01 | Cv en portfolio | victorvansande.be (`../`) | cv |
-| 02 | Orbit | victorvansande.github.io/orbit | orbit |
-| 03 | Kwick Weather | victorvansande.github.io/kwick | kwick |
-| 04 | My True Colors | victorvansande.github.io/color | color |
-| 05 | Aligno (gsm) | victorvansande.github.io/aligno | aligno |
-| 06 | De Macht van Misleiding | `thesis/` op deze site | Thesis |
-| 07 | Bonsai-almanak (gsm) | victorvansande.github.io/bonsai | bonsai |
-| 08 | Slaaptracker (gsm, demo) | `sleeper/` op deze site | sleeper |
-| 09 | GekkooPedia | gekkoo.victorvansande.workers.dev | gekkoopedia |
-| 10 | KSA Herentals | www.ksaherentals.be | (geen repo) |
-| 11 | Gekkoo for Color | victorvansande.github.io/splash | splash |
-| 12 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
+| 01 | Orbit | victorvansande.github.io/orbit | orbit |
+| 02 | Kwick Weather | victorvansande.github.io/kwick | kwick |
+| 03 | My True Colors | victorvansande.github.io/color | color |
+| 04 | Aligno (gsm) | victorvansande.github.io/aligno | aligno |
+| 05 | De Macht van Misleiding | `thesis/` op deze site | Thesis |
+| 06 | Bonsai-almanak (gsm) | victorvansande.github.io/bonsai | bonsai |
+| 07 | Slaaptracker (gsm, demo) | `sleeper/` op deze site | sleeper |
+| 08 | GekkooPedia | gekkoo.victorvansande.workers.dev | gekkoopedia |
+| 09 | KSA Herentals | www.ksaherentals.be | (geen repo) |
+| 10 | Gekkoo for Color | victorvansande.github.io/splash | splash |
+| 11 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
+| 12 | Cv en portfolio | victorvansande.be (`../`) | cv |
+
+Het cv staat als laatste (Victors vraag, 21 dec 2026: "mega irrelevant om eerst te zetten"), met erbij
+dat hij ook die site zelf maakte. Als brede kaart sluit het het raster van twee kolommen af: de
+andere elf zijn tien halve kaarten en één brede (de masterproef). Een nieuw project komt dus voor
+het cv; hou de halve kaarten per twee, anders blijft er een gat.
 
 `thesis/index.html` is een kopie van `visualisatie/macht-van-misleiding.html` uit
 de repo Thesis, die zelf geen GitHub Pages heeft. Enkel de kop is aangepast

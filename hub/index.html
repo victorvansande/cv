@@ -29,7 +29,7 @@
   <link rel="preload" href="fonts/big-shoulders-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=17" />
 
   <!-- De overgang van en naar het cv (overgang.js, gedeeld): geen defer, want ze moet
        luisteren voor het eerste beeld. De titel hoort dan al in de pagina te staan. -->
@@ -100,18 +100,18 @@
       <nav class="inhoud" aria-labelledby="inhoud-kop">
         <p class="inhoud-kop" id="inhoud-kop" data-en="Contents">Inhoud</p>
         <ol>
-        <li style="--a:#e0a870; --a-l:#975d22"><a href="#p-cv"><span class="i-nr">01</span><span class="i-naam" data-en="CV and portfolio">Cv en portfolio</span></a></li>
-        <li style="--a:#f0566e; --a-l:#b3283c"><a href="#p-orbit"><span class="i-nr">02</span><span class="i-naam">Orbit</span></a></li>
-        <li style="--a:#9a8cff; --a-l:#4f3fd1"><a href="#p-kwick"><span class="i-nr">03</span><span class="i-naam">Kwick Weather</span></a></li>
-        <li style="--a:#f07fb0; --a-l:#a8306a"><a href="#p-color"><span class="i-nr">04</span><span class="i-naam">My True Colors</span></a></li>
-        <li style="--a:#6cc3b5; --a-l:#1f7a6d"><a href="#p-aligno"><span class="i-nr">05</span><span class="i-naam">Aligno</span></a></li>
-        <li style="--a:#e0574c; --a-l:#b3302a"><a href="#p-thesis"><span class="i-nr">06</span><span class="i-naam">De Macht van Misleiding</span></a></li>
-        <li style="--a:#d9534a; --a-l:#a3302a"><a href="#p-bonsai"><span class="i-nr">07</span><span class="i-naam" data-en="Bonsai almanac">Bonsai-almanak</span></a></li>
-        <li style="--a:#b48ad8; --a-l:#7a4aa3"><a href="#p-slaap"><span class="i-nr">08</span><span class="i-naam" data-en="Sleep tracker">Slaaptracker</span></a></li>
-        <li style="--a:#7f98ff; --a-l:#2846b8"><a href="#p-gekkoopedia"><span class="i-nr">09</span><span class="i-naam">GekkooPedia</span></a></li>
-        <li style="--a:#6fb2ec; --a-l:#1f5f9e"><a href="#p-ksa"><span class="i-nr">10</span><span class="i-naam">KSA Herentals</span></a></li>
-        <li style="--a:#ffc94a; --a-l:#8a6400"><a href="#p-splash"><span class="i-nr">11</span><span class="i-naam">Gekkoo for Color</span></a></li>
-        <li style="--a:#f2d23b; --a-l:#806500"><a href="#p-bierfeesten"><span class="i-nr">12</span><span class="i-naam">Herentalse Bierfeesten</span></a></li>
+        <li style="--a:#f0566e; --a-l:#b3283c"><a href="#p-orbit"><span class="i-nr">01</span><span class="i-naam">Orbit</span></a></li>
+        <li style="--a:#9a8cff; --a-l:#4f3fd1"><a href="#p-kwick"><span class="i-nr">02</span><span class="i-naam">Kwick Weather</span></a></li>
+        <li style="--a:#f07fb0; --a-l:#a8306a"><a href="#p-color"><span class="i-nr">03</span><span class="i-naam">My True Colors</span></a></li>
+        <li style="--a:#6cc3b5; --a-l:#1f7a6d"><a href="#p-aligno"><span class="i-nr">04</span><span class="i-naam">Aligno</span></a></li>
+        <li style="--a:#e0574c; --a-l:#b3302a"><a href="#p-thesis"><span class="i-nr">05</span><span class="i-naam">De Macht van Misleiding</span></a></li>
+        <li style="--a:#d9534a; --a-l:#a3302a"><a href="#p-bonsai"><span class="i-nr">06</span><span class="i-naam" data-en="Bonsai almanac">Bonsai-almanak</span></a></li>
+        <li style="--a:#b48ad8; --a-l:#7a4aa3"><a href="#p-slaap"><span class="i-nr">07</span><span class="i-naam" data-en="Sleep tracker">Slaaptracker</span></a></li>
+        <li style="--a:#7f98ff; --a-l:#2846b8"><a href="#p-gekkoopedia"><span class="i-nr">08</span><span class="i-naam">GekkooPedia</span></a></li>
+        <li style="--a:#6fb2ec; --a-l:#1f5f9e"><a href="#p-ksa"><span class="i-nr">09</span><span class="i-naam">KSA Herentals</span></a></li>
+        <li style="--a:#ffc94a; --a-l:#8a6400"><a href="#p-splash"><span class="i-nr">10</span><span class="i-naam">Gekkoo for Color</span></a></li>
+        <li style="--a:#f2d23b; --a-l:#806500"><a href="#p-bierfeesten"><span class="i-nr">11</span><span class="i-naam">Herentalse Bierfeesten</span></a></li>
+        <li style="--a:#e0a870; --a-l:#975d22"><a href="#p-cv"><span class="i-nr">12</span><span class="i-naam" data-en="CV and portfolio">Cv en portfolio</span></a></li>
         </ol>
       </nav>
       <!-- De filters staan in de intro: op brede schermen vullen ze het vlak onder de
@@ -133,24 +133,12 @@
       <!-- Elke kaart: één link over de hele kaart (::after van .k-link). Geen link naar de
            broncode (Victors vraag, dec 2026). Het accent per kaart komt uit het project zelf. -->
 
-      <article id="p-cv" class="kaart breed" data-cat="werk" style="--a:#e0a870; --a-l:#975d22">
-        <figure class="k-beeld">
-          <picture><source type="image/webp" srcset="assets/shots/cv-600.webp 600w, assets/shots/cv-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 60vw" /><img src="assets/shots/cv-1200.jpg" srcset="assets/shots/cv-600.jpg 600w, assets/shots/cv-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="750" alt="De openingspagina van het cv: de naam met het portret bij een zonsverduistering." data-en-alt="The opening page of the CV: the name with the portrait beside a solar eclipse." /></picture>
-        </figure>
-        <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">01</span><span data-en="Website · NL and EN">Site · NL en EN</span></p>
-          <h2 class="k-titel"><a class="k-link" href="../" data-en="CV and portfolio">Cv en portfolio</a></h2>
-          <p class="k-uitleg" data-en="My CV as a website, with portfolio, photography and references. Short on time? Read the compact version. The CV itself is there as a PDF too, in Dutch and English.">Mijn cv als website, met portfolio, fotografie en referenties. Wie weinig tijd heeft, leest de compacte versie. Het cv zelf staat er ook als PDF, in het Nederlands en het Engels.</p>
-          <p class="k-voet"><span class="k-adres" data-en="Visit the site">Bezoek de site<span class="k-pijl" aria-hidden="true">↗</span></span></p>
-        </div>
-      </article>
-
       <article id="p-orbit" class="kaart" data-cat="app" style="--a:#f0566e; --a-l:#b3283c">
         <figure class="k-beeld">
-          <picture><source type="image/webp" srcset="assets/shots/orbit-600.webp 600w, assets/shots/orbit-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="assets/shots/orbit-1200.jpg" srcset="assets/shots/orbit-600.jpg 600w, assets/shots/orbit-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="Orbit: taken als kometen rond een rode kern, met de lijst van taken links." data-en-alt="Orbit: tasks as comets around a red core, with the task list on the left." /></picture>
+          <picture><source type="image/webp" srcset="assets/shots/orbit-600.webp 600w, assets/shots/orbit-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="assets/shots/orbit-1200.jpg" srcset="assets/shots/orbit-600.jpg 600w, assets/shots/orbit-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" alt="Orbit: taken als kometen rond een rode kern, met de lijst van taken links." data-en-alt="Orbit: tasks as comets around a red core, with the task list on the left." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">02</span><span data-en="App · Tasks">App · Taken</span></p>
+          <p class="k-meta"><span class="k-nr">01</span><span data-en="App · Tasks">App · Taken</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://victorvansande.github.io/orbit/">Orbit</a></h2>
           <p class="k-uitleg" data-en="A to-do list in which every task orbits a core like a comet, on one of five rings: Now, Today, Week, Month and Someday. The more urgent a task, the closer to the core and the faster it moves.">Een takenlijst waarin elke taak als een komeet rond een kern draait, op een van vijf ringen: Nu, Vandaag, Week, Maand en Ooit. Hoe dringender een taak, hoe dichter bij de kern en hoe sneller ze draait.</p>
           <p class="k-voet"><span class="k-adres" data-en="Open the app">Open de app<span class="k-pijl" aria-hidden="true">↗</span></span></p>
@@ -159,10 +147,10 @@
 
       <article id="p-kwick" class="kaart" data-cat="app" style="--a:#9a8cff; --a-l:#4f3fd1">
         <figure class="k-beeld">
-          <picture><source type="image/webp" srcset="assets/shots/kwick-600.webp 600w, assets/shots/kwick-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="assets/shots/kwick-1200.jpg" srcset="assets/shots/kwick-600.jpg 600w, assets/shots/kwick-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="Kwick Weather: het weer in Antwerpen, met kaarten voor nu, neerslag, wind en gevoelstemperatuur." data-en-alt="Kwick Weather: the weather in Antwerp, with cards for now, precipitation, wind and feels-like temperature." /></picture>
+          <picture><source type="image/webp" srcset="assets/shots/kwick-600.webp 600w, assets/shots/kwick-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="assets/shots/kwick-1200.jpg" srcset="assets/shots/kwick-600.jpg 600w, assets/shots/kwick-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" alt="Kwick Weather: het weer in Antwerpen, met kaarten voor nu, neerslag, wind en gevoelstemperatuur." data-en-alt="Kwick Weather: the weather in Antwerp, with cards for now, precipitation, wind and feels-like temperature." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">03</span><span data-en="App · Weather">App · Weer</span></p>
+          <p class="k-meta"><span class="k-nr">02</span><span data-en="App · Weather">App · Weer</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://victorvansande.github.io/kwick/">Kwick Weather</a></h2>
           <p class="k-uitleg" data-en="A weather app on a single page, with animations that follow the weather itself: frost, heat haze, rain, snow, fog and lightning. It also has a rain radar and the official warnings of 38 European weather services.">Een weerapp op één pagina, met animaties die het weer zelf volgen: vorst, hitte, regen, sneeuw, mist en onweer. Daarbij komen een regenradar en de officiële waarschuwingen van 38 Europese weerdiensten.</p>
           <p class="k-voet"><span class="k-adres" data-en="Open the app">Open de app<span class="k-pijl" aria-hidden="true">↗</span></span></p>
@@ -174,7 +162,7 @@
           <picture><source type="image/webp" srcset="assets/shots/color-600.webp 600w, assets/shots/color-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="assets/shots/color-1200.jpg" srcset="assets/shots/color-600.jpg 600w, assets/shots/color-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="My True Colors: de eerste stap, een raster van kleurfamilies zoals rood, bordeaux, roze en oranje." data-en-alt="My True Colors: the first step, a grid of colour families such as red, burgundy, pink and orange." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">04</span><span data-en="App · Colour">App · Kleur</span></p>
+          <p class="k-meta"><span class="k-nr">03</span><span data-en="App · Colour">App · Kleur</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://victorvansande.github.io/color/">My True Colors</a></h2>
           <p class="k-uitleg" data-en="Finds the exact shade and the official name of your favourite colour, out of 31,993 named colours. Each round you pick the shade closest to yours until one remains. HEX, RGB, CMYK, OKLCH and other notations are then ready to copy.">Zoekt de exacte tint en de officiële naam van je lievelingskleur, uit 31.993 benoemde kleuren. Je kiest telkens de tint die het dichtst bij je kleur ligt, tot er één overblijft. Daarna staan HEX, RGB, CMYK, OKLCH en andere notaties klaar om te kopiëren.</p>
           <p class="k-voet"><span class="k-adres" data-en="Open the app">Open de app<span class="k-pijl" aria-hidden="true">↗</span></span></p>
@@ -192,7 +180,7 @@
           </div>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">05</span><span data-en="App · Photo · For phones">App · Foto · Voor de gsm</span></p>
+          <p class="k-meta"><span class="k-nr">04</span><span data-en="App · Photo · For phones">App · Foto · Voor de gsm</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://victorvansande.github.io/aligno/">Aligno</a></h2>
           <p class="k-uitleg" data-en="A camera for taking the same photo over time, each one lined up with a see-through version of the previous one. That way you see a house being built or a garden through the seasons, and you export the series as a GIF or video.">Een camera om dezelfde foto over tijd te maken, telkens uitgelijnd op een doorschijnende versie van de vorige. Zo zie je een huis groeien of een tuin door de seizoenen gaan, en exporteer je de reeks als GIF of video.</p>
           <p class="k-voet"><span class="k-adres" data-en="Try the app">Probeer de app<span class="k-pijl" aria-hidden="true">↗</span></span></p>
@@ -204,7 +192,7 @@
           <picture><source type="image/webp" srcset="assets/shots/thesis-600.webp 600w, assets/shots/thesis-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 60vw" /><img src="assets/shots/thesis-1200.jpg" srcset="assets/shots/thesis-600.jpg 600w, assets/shots/thesis-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="750" loading="lazy" alt="De visualisatie van de masterproef: de titel De Macht van Misleiding met de kernbevindingen eronder." data-en-alt="The visualisation of the master’s thesis: the title De Macht van Misleiding with the key findings below." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">06</span><span data-en="Master’s thesis · Data">Masterproef · Data</span></p>
+          <p class="k-meta"><span class="k-nr">05</span><span data-en="Master’s thesis · Data">Masterproef · Data</span></p>
           <h2 class="k-titel"><a class="k-link" href="thesis/">De Macht van Misleiding</a></h2>
           <p class="k-uitleg" data-en="My master’s thesis as a visualisation: a quantitative analysis of epistemic trust, media trust and conspiracy thinking among 241 Flemish respondents. The strongest relation in the study is the one between media trust and conspiracy thinking (r = −.54).">Mijn masterproef als visualisatie: een kwantitatieve analyse van epistemisch vertrouwen, mediavertrouwen en complotdenken bij 241 Vlamingen. Het sterkste verband in de studie is dat tussen mediavertrouwen en complotdenken (r = −.54).</p>
           <p class="k-voet"><span class="k-adres" data-en="View the visualisation">Bekijk de visualisatie<span class="k-pijl" aria-hidden="true">→</span></span></p>
@@ -222,7 +210,7 @@
           </div>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">07</span><span data-en="App · Plants · For phones">App · Planten · Voor de gsm</span></p>
+          <p class="k-meta"><span class="k-nr">06</span><span data-en="App · Plants · For phones">App · Planten · Voor de gsm</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://victorvansande.github.io/bonsai/" data-en="Bonsai almanac">Bonsai-almanak</a></h2>
           <p class="k-uitleg" data-en="A small app given as a housewarming present. It keeps track of when a ficus bonsai needs attention (feeling the soil, checking the leaves, turning, feeding, pruning and dusting), with a rhythm that shifts from month to month. Everything stays on the phone itself, with a photo diary and a backup code to move to another device.">Een kleine app als cadeau bij een housewarming. Ze houdt bij wanneer een ficus bonsai aandacht vraagt (grond voelen, blad nakijken, draaien, mesten, knippen en afstoffen), met een ritme dat per maand verschuift. Alles staat op de gsm zelf, met een fotodagboek en een reservecode om naar een ander toestel te verhuizen.</p>
           <p class="k-voet"><span class="k-adres" data-en="Try the app">Probeer de app<span class="k-pijl" aria-hidden="true">↗</span></span></p>
@@ -240,7 +228,7 @@
           </div>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">08</span><span data-en="App · Demo · For phones">App · Demo · Voor de gsm</span></p>
+          <p class="k-meta"><span class="k-nr">07</span><span data-en="App · Demo · For phones">App · Demo · Voor de gsm</span></p>
           <h2 class="k-titel"><a class="k-link" href="sleeper/" data-en="Sleep tracker">Slaaptracker</a></h2>
           <p class="k-uitleg" data-en="An overview of my sleep on a single page, built from the export of my tracker: duration, regularity, sleep stages, recovery and a plan to sleep better. My own data stays private, so this demo shows 30 nights of made-up data.">Een overzicht van mijn slaap op één pagina, opgebouwd uit de export van mijn tracker: duur, regelmaat, slaapfasen, herstel en een plan om beter te slapen. Mijn eigen gegevens blijven privé, dus deze demo toont 30 nachten verzonnen gegevens.</p>
           <p class="k-voet"><span class="k-adres" data-en="Try the demo">Probeer de demo<span class="k-pijl" aria-hidden="true">→</span></span></p>
@@ -252,7 +240,7 @@
           <picture><source type="image/webp" srcset="assets/shots/gekkoopedia-600.webp 600w, assets/shots/gekkoopedia-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="assets/shots/gekkoopedia-1200.jpg" srcset="assets/shots/gekkoopedia-600.jpg 600w, assets/shots/gekkoopedia-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="GekkooPedia: de openingspagina met een zoekbalk en de basisprincipes van Gekkoo." data-en-alt="GekkooPedia: the opening page with a search bar and the core principles of Gekkoo." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">09</span><span data-en="Guide · Gekkoo">Gids · Gekkoo</span></p>
+          <p class="k-meta"><span class="k-nr">08</span><span data-en="Guide · Gekkoo">Gids · Gekkoo</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://gekkoo.victorvansande.workers.dev/">GekkooPedia</a></h2>
           <p class="k-uitleg" data-en="The volunteer guide of Gekkoo, a youth work organisation in Antwerp: everything a volunteer needs to know, with practice scenarios, the house rules and who can help.">De vrijwilligersgids van Gekkoo, een jeugdwerkorganisatie in Antwerpen: alles wat je als vrijwilliger moet weten, met oefensituaties, het huisreglement en wie je kan helpen.</p>
           <p class="k-voet"><span class="k-adres" data-en="Open the guide">Open de gids<span class="k-pijl" aria-hidden="true">↗</span></span></p>
@@ -264,7 +252,7 @@
           <picture><source type="image/webp" srcset="assets/shots/ksa-600.webp 600w, assets/shots/ksa-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="assets/shots/ksa-1200.jpg" srcset="assets/shots/ksa-600.jpg 600w, assets/shots/ksa-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="De startpagina van ksaherentals.be: het logo, het menu en een welkomsttekst." data-en-alt="The home page of ksaherentals.be: the logo, the menu and a welcome text." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">10</span><span data-en="Website · KSA">Site · KSA</span></p>
+          <p class="k-meta"><span class="k-nr">09</span><span data-en="Website · KSA">Site · KSA</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://www.ksaherentals.be/">KSA Herentals</a></h2>
           <p class="k-uitleg" data-en="The website of KSA Herentals, which I built myself and still manage. It is the central platform for the entire operation: member planning, activities and a monthly blog I write and publish myself.">De website van KSA Herentals, die ik zelf bouwde en nog altijd beheer. Ze is het hoofdplatform voor de volledige werking: ledenplanning, activiteiten en een maandelijkse blog die ik zelf schrijf en publiceer.</p>
           <p class="k-voet"><span class="k-adres" data-en="Visit the site">Bezoek de site<span class="k-pijl" aria-hidden="true">↗</span></span></p>
@@ -276,7 +264,7 @@
           <picture><source type="image/webp" srcset="assets/shots/splash-600.webp 600w, assets/shots/splash-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="assets/shots/splash-1200.jpg" srcset="assets/shots/splash-600.jpg 600w, assets/shots/splash-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="Gekkoo for Color: de opening van het spel, een dossier op een grijze werktafel met de tekst dat alle kleur gestolen is en een timer van 25 minuten." data-en-alt="Gekkoo for Color: the opening of the game, a file on a grey worktable saying all colour has been stolen, with a 25-minute timer." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">11</span><span data-en="Game · Team building">Spel · Teambuilding</span></p>
+          <p class="k-meta"><span class="k-nr">10</span><span data-en="Game · Team building">Spel · Teambuilding</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://victorvansande.github.io/splash/">Gekkoo for Color</a></h2>
           <p class="k-uitleg" data-en="A game for the team building at Gekkoo: pairs look for a secret colour code in every room. Each correct code colours that room on the floor plan and gives one digit of the safe’s code.">Een spel voor de teambuilding bij Gekkoo: duo’s zoeken per kamer een geheime kleurcode. Elke juiste code kleurt die kamer in op de plattegrond en levert een cijfer van de kluiscode op.</p>
           <p class="k-voet"><span class="k-adres" data-en="View the game">Bekijk het spel<span class="k-pijl" aria-hidden="true">↗</span></span></p>
@@ -288,10 +276,24 @@
           <picture><source type="image/webp" srcset="assets/shots/bierfeesten-600.webp 600w, assets/shots/bierfeesten-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="assets/shots/bierfeesten-1200.jpg" srcset="assets/shots/bierfeesten-600.jpg 600w, assets/shots/bierfeesten-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="De Herentalse Bierfeesten in hun demo: het tafelplan van de zalen, het totaal in liter in het midden en rechts de dorstigste tafels en populairste bieren." data-en-alt="The Herentalse Bierfeesten in their demo: the floor plan of the halls, the total in litres in the middle and on the right the thirstiest tables and most popular beers." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">12</span><span data-en="Live · Event">Live · Evenement</span></p>
+          <p class="k-meta"><span class="k-nr">11</span><span data-en="Live · Event">Live · Evenement</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://bierfeesten.victorvansande.workers.dev/">Herentalse Bierfeesten</a></h2>
           <p class="k-uitleg" data-en="A live beer counter for the projector in the hall and for everyone’s phone: how many litres have been drunk so far, per table and in total. The figures come straight from the till system.">Een live bierteller voor de beamer in de zaal en voor iedereen op gsm: hoeveel liter er al gedronken is, per tafel en in totaal. De cijfers komen rechtstreeks uit het kassasysteem.</p>
           <p class="k-voet"><span class="k-adres" data-en="View the dashboard">Bekijk het dashboard<span class="k-pijl" aria-hidden="true">↗</span></span></p>
+        </div>
+      </article>
+
+      <!-- Het cv staat als laatste (Victors vraag, 21 dec 2026): wie hier komt, kent het al.
+           Als brede kaart sluit het ook het raster van twee kolommen af. -->
+      <article id="p-cv" class="kaart breed" data-cat="werk" style="--a:#e0a870; --a-l:#975d22">
+        <figure class="k-beeld">
+          <picture><source type="image/webp" srcset="assets/shots/cv-600.webp 600w, assets/shots/cv-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 60vw" /><img src="assets/shots/cv-1200.jpg" srcset="assets/shots/cv-600.jpg 600w, assets/shots/cv-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="750" loading="lazy" alt="De openingspagina van het cv: de naam met het portret bij een zonsverduistering." data-en-alt="The opening page of the CV: the name with the portrait beside a solar eclipse." /></picture>
+        </figure>
+        <div class="k-tekst">
+          <p class="k-meta"><span class="k-nr">12</span><span data-en="Website · NL and EN">Site · NL en EN</span></p>
+          <h2 class="k-titel"><a class="k-link" href="../" data-en="CV and portfolio">Cv en portfolio</a></h2>
+          <p class="k-uitleg" data-en="I made this site myself too. It brings together my CV, portfolio, photography and references. Short on time? Read the compact version. The CV itself is also available as a PDF, in Dutch and English.">Ook deze site maakte ik zelf. Ze bundelt mijn cv, portfolio, fotografie en referenties. Wie weinig tijd heeft, leest de compacte versie. Het cv zelf staat er ook als PDF, in het Nederlands en het Engels.</p>
+          <p class="k-voet"><span class="k-adres" data-en="Visit the site">Bezoek de site<span class="k-pijl" aria-hidden="true">→</span></span></p>
         </div>
       </article>
     </section>

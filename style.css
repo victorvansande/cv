@@ -2194,17 +2194,21 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
    eigenschap scale, zodat het niet botst met een transform die een knop al heeft. */
 :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl, .stack-pijl):active:not(:disabled):not([aria-disabled="true"]) { scale: .97; }
 
-/* Mini-eclips in het knopje licht/donker (dec 2026, Victors vraag: dezelfde als op
-   de hub): een gouden zon en een maan die er in donker voor schuift, zodat er een
-   sikkel overblijft, en in licht ernaast. De maan is een gat in een masker, geen
-   vlak in de kleur van de balk: de menubalk is glas en verkleurt per hoofdstuk.
-   Tegelijk met de grote eclips. Geen overflow: hidden op de knop, want dat knipte
-   zijn onzichtbare raakvlak van 44 px af. */
+/* Mini-eclips in het knopje licht/donker: een zon en een echte maan (21 dec 2026,
+   Victors keuze A "echte maan") die er in donker voor schuift en in licht wegschuift
+   en vervaagt. De maan heeft een eigen tint, een donkere van de zon: in de kleur van
+   de pagina was ze op het glas nu eens onzichtbaar en dan weer een los bolletje, en
+   als gat in een masker zag je enkel een sikkel. Dezelfde regels staan in
+   hub/style.css (.modus): samen aanpassen. Tegelijk met de grote eclips. Geen
+   overflow: hidden op de knop, want dat knipte zijn onzichtbare raakvlak van 44 px af. */
 .mode-toggle .eclips-ico { display: block; overflow: visible; }
 .mode-toggle .zon { fill: var(--c-zon, #e0a870); transition: fill .9s var(--ease-kleur); }
 :root[data-mode="light"] .mode-toggle { --c-zon: #975d22; }
-.mode-toggle .maan { transition: transform .55s cubic-bezier(.65, 0, .35, 1); }
-:root[data-mode="light"] .mode-toggle .maan { transform: translate(9px, -9px); }
+.mode-toggle .maan {
+  fill: color-mix(in oklab, var(--c-zon, #e0a870) 30%, #0c0a0a);
+  transition: transform .55s cubic-bezier(.65, 0, .35, 1), opacity .55s cubic-bezier(.65, 0, .35, 1), fill .9s var(--ease-kleur);
+}
+:root[data-mode="light"] .mode-toggle .maan { transform: translate(9px, -9px); opacity: 0; }
 
 /* Zachte taalwissel: de tekst vloeit kort over (main.js, klasse .taalwissel) */
 :root.taalwissel::view-transition-old(root),

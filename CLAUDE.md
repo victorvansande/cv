@@ -687,8 +687,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   bestaande `transform`; een nieuwe knop komt in die lijst), een mini-eclips in het
   icoon licht/donker (sinds dec 2026 dezelfde als op de hub: een zon, in
   donker schuift een maan ervoor; de zon kleurt mee met het accent van het hoofdstuk
-  in beeld, `--c-zon`, gezet door main.js waar ook `--nav-acc` verandert, in de hero goud; als gat in een svg-masker `#eclips-masker`, want
-  de menubalk is glas; geen `overflow: hidden` op de knop, dat knipte het raakvlak af),
+  in beeld, `--c-zon`, gezet door main.js waar ook `--nav-acc` verandert, in de hero goud; de maan is sinds
+  21 dec 2026 een echt schijfje in een donkere tint van de zon, Victors keuze A, op het cv, de
+  hub en de portfolio gelijk: `.mode-toggle` in `style.css` en `.modus` in `hub/style.css`
+  samen aanpassen; geen `overflow: hidden` op de knop, dat knipte het raakvlak af),
   een menuknop op gsm als svg (`.burger`, vier paden met `pathLength="1"`: de lijnen
   trekken zich terug als een schaar en het kruisje tekent zich via
   `stroke-dashoffset`), een tandwiel dat als palrad één tand (60°) draait en een as
