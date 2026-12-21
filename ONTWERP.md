@@ -226,7 +226,9 @@ het ontwerp en over de stappen bij een wijziging.
   een label met twee figuurtjes en "Groepswerk", naast de soort van het stuk en in het
   venster. In de vorm van een trefwoord (hoeken `--r-xs`, rand in het accent), geen volle
   pil, zonder hover: het is een label en geen knop. Bij De Kokerjuffer, de twee stukken van
-  Struddy, De communicatiestrateeg en VR in fashion. De namen van de medestudenten staan
+  Struddy, De communicatiestrateeg en VR in fashion. De andere stukken zijn geen
+  groepswerk (Victor bevestigde dat voor de pH-infographic, de brochure, Persona van een
+  mediagebruiker en Permanently Online). De namen van de medestudenten staan
   bewust niet op de pagina.
 - **De showreel is een stuk in de portfolio** (21 dec 2026, Victors akkoord): schrappen
   vond hij jammer, en een losse knop zou niemand aanklikken. In de portfolio klikken

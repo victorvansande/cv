@@ -869,7 +869,10 @@ In de kop van de twee gestileerde PDF's staat de einddatum niet: met de datum er
 brak die regel in twee en schoof de kop open. Ze staat er wel bij Ervaring.
 
 Bekend bij Victor, nog niet beslist. Uit de review van nov 2026 vroeg Victor
-om hem hier later aan te herinneren (de nummers verwijzen naar die review):
+om hem hier later aan te herinneren (de nummers verwijzen naar die review). Op
+21 dec 2026 zei hij dat B2, B3, C3 en C11 en de teksten van januari hierboven
+genegeerd mogen worden: begin er niet meer uit jezelf over, maar gebruik deze lijst
+als hij er zelf op terugkomt.
 
 - **B2** Echt werk toevoegen als cases (doel, aanpak, resultaat met een cijfer):
   Victor levert documenten aan die hij voor zijn werk maakte (Gekkoo, KSA).
