@@ -279,7 +279,9 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
   opacity: 0; transition: opacity .6s ease;
 }
 
-.k-tekst { display: flex; flex-direction: column; min-width: 0; }
+/* De tekst vult de kaart tot onderaan, zodat de streep met "Open de app" bij twee
+   kaarten naast elkaar op dezelfde hoogte staat, ook als de ene uitleg langer is. */
+.k-tekst { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
 .k-meta {
   display: flex; align-items: baseline; gap: 12px; margin: 0 0 10px;
   font-size: 13px; letter-spacing: .04em; color: var(--dim);
