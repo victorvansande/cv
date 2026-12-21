@@ -803,7 +803,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .luik-txt strong { font-weight: 600; font-size: 1.02rem; line-height: 1.3; }
 .luik-s { grid-column: 2; font-size: .89rem; line-height: 1.4; color: var(--g-dim); text-wrap: pretty; }
 .luik-txt .fold-chev, .luik-txt .fold-pijl { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
-/* het pijltje van de hub: een link naar een andere site, het schuift schuin mee zoals .web-pijl */
+/* het pijltje van de hub (een pagina van deze site, hub/): het schuift mee naar rechts */
 .fold-pijl {
   flex: none; width: 22px; text-align: center; margin-right: 2px;
   color: var(--g-acc); font-size: 1.05rem; line-height: 1;
@@ -814,7 +814,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .luiken .luik:hover strong { color: var(--g-acc); }
   .luiken .luik:hover .luik-k { margin-left: -16px; transform: rotate(calc((var(--i) - 2) * 9deg)) translateY(calc(abs(var(--i) - 2) * 9px - 5px)); }
   .luiken .luik:hover .luik-k:first-child { margin-left: 0; }
-  .luik-hub:hover .fold-pijl { transform: translate(2px, -2px); }
+  .luik-hub:hover .fold-pijl { transform: translateX(3px); }
 }
 @media (prefers-reduced-motion: reduce) { .luik-k, .fold-pijl { transition: none; } }
 .fold-luik > .gallery { margin-top: 20px; }

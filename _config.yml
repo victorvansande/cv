@@ -25,3 +25,7 @@ exclude:
   # de onbewerkte diplomascans (met geboortedatum, -plaats en handtekeningen):
   # op de site staan enkel de afgeschermde versies (review A2, nov 2026)
   - assets/originelen
+  # de hub (hub/, sinds dec 2026 een pagina van deze site): de uitleg en de bron
+  # van haar linkafbeelding
+  - hub/README.md
+  - hub/assets/og-source.html

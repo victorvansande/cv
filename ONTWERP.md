@@ -342,6 +342,16 @@ het ontwerp en over de stappen bij een wijziging.
   elk met een raster met titels, wat ook D7 had afgehandeld) en een "Inhoudstafel"
   (drie kolommen met alle titels en een voorbeeld bij hover; staat open, botst
   met D4). De fotogalerij bij Over mij houdt de oude regel.
+- **De hub op dit domein** (dec 2026, Victors vraag: "geen twee aparte sites"). Uit
+  drie voorstellen (uitklappen in Portfolio, een venster over de site, een eigen
+  pagina op het domein) koos Victor de eigen pagina: `victorvansande.be/hub/`, met
+  het merk linksboven als weg terug naar het cv. Taal en licht of donker lopen nu
+  door tussen cv en hub. Het pijltje op de hubkaart werd daarom → in plaats van ↗
+  (↗ staat voor een andere website), en de link opent niet meer in een nieuw tabblad.
+  Op de hub zelf schoven de filters op brede schermen in het lege vlak links onder de
+  inleiding, onderaan gelijk met de inhoudstafel (Victors opmerking: veel wit links
+  onder); de streep onder de intro scheidt de kaarten. En "Open de app" staat bij twee
+  kaarten naast elkaar op dezelfde hoogte.
 - **Instellingen: een tandwiel** (dec 2026, Victors opmerking): het icoon met
   drie schuifjes leek op gsm te hard op het hamburgermenu ernaast (beide
   horizontale lijntjes), zodat hij soms het verkeerde aantikte. Een tandwiel

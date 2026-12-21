@@ -410,14 +410,24 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   site" (op gsm weg, het kruisje volstaat). Altijd donker, ook in de lichte
   versie, zoals de hero. Voor screenshots: `window.__reel.open()` en
   `window.__reel.zet(t)`. Op gsm stopt het veld van Contact boven de tekst (`G.tt`).
-- **De hub** (dec 2026, Victors vraag): `victorvansande.github.io/hub/` (repo
-  `victorvansande/hub`) bundelt al zijn sites en apps. Op het cv staat ze sinds dec 2026
-  als rechtse kaart van de twee luiken onderaan Portfolio (`.luiken`, Victors keuze A:
-  links `details.fold.fold-luik` met de galerij, rechts `a.luik.luik-hub`; sleutels
+- **De hub** (dec 2026, Victors vraag): de pagina met al zijn sites en apps staat
+  sinds dec 2026 in deze repo, in de map `hub/`, live op `victorvansande.be/hub/`
+  (Victors keuze: één site in plaats van twee). De uitleg, de lijst van projecten en
+  de stappen om er een toe te voegen staan in `hub/README.md` (niet op de site). De
+  hub heeft haar eigen `index.html`, `style.css`, `main.js` en lettertypes, en haar
+  eigen manier van vertalen (`data-en`, niet `i18n.js`); de cache-versies staan in
+  `hub/index.html`. Taal en licht of donker delen de keuze met het cv (`cv-lang`,
+  `cv-modus`), en zoals het cv start ze licht en in het Nederlands. Paden zijn
+  relatief (het cv is `../`). De oude repo `victorvansande/hub` stuurt
+  `victorvansande.github.io/hub/` (ook `sleeper/` en `thesis/`) hierheen door: pas
+  de hub hier aan, niet daar. Op het cv staat ze als rechtse kaart van de twee luiken onderaan Portfolio (`.luiken`, Victors keuze A:
+  links `details.fold.fold-luik` met de galerij, rechts `a.luik.luik-hub` naar `hub/`, met een pijltje → en
+  zonder nieuw tabblad; sleutels
   `designs_toggle_open`, `designs_toggle_sub`, `hub_titel` en `hub_sub`, waaiers uit
   `assets/peek/`, zie ONTWERP.md), en in de compacte weergave als rondje `.stack-hoek`
   op de kaart Portfolio (`stack_hub`). Het aantal staat groot in `.luik-n` (13 stukken,
-  12 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen.
+  12 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen
+  (bij een project ook op de hub zelf, zie `hub/README.md`).
   main.js ("Luiken even hoog") houdt beide kaarten even hoog, want de hubkaart ligt
   naast de `<details>`, die over beide kolommen loopt. Het instellingenicoon is sinds dec 2026 een tandwiel
   (de schuifjes leken op het hamburgermenu).

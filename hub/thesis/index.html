@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="description" content="De masterproef van Victor Van Sande als visualisatie: een kwantitatieve analyse van epistemisch vertrouwen, mediavertrouwen en complotdenken bij 241 Vlamingen.">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<!-- Kopie van visualisatie/macht-van-misleiding.html uit de repo victorvansande/Thesis.
+     Enkel deze kop is toegevoegd (tekenset, viewport, noindex, beschrijving) en de lettertypes staan zelf gehost; de inhoud is ongewijzigd. -->
+<title>De Macht van Misleiding</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout: formeel onderzoeksdossier. Lopende kop, paragraafkoppen met bronverwijzing naar de thesis, één leeskolom met brede figuren.
+   Signatuur: gelakte tekst die vrijkomt bij het lezen, markeerstift op kerncijfers. Verder sober: inkt, papier, hairlines. */
+:root{
+  --bg:#f8f9fa; --sheet:#ffffff; --ink:#14161a; --ink-2:#474c55; --muted:#646a74;
+  --rule:#dcdfe3; --rule-2:#b4b9c1; --cell0:#eef0f2; --band:#e2e5e9;
+  --neg:#b3302a; --pos:#2d4f78; --mark:#9e1b16; --mark-ink:#ffffff; --on-strong:#ffffff;
+  --f-disp:"Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --f-body:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --measure:68ch;
+  --hover:color-mix(in oklab, var(--ink) 4%, transparent);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121417; --sheet:#181b1f; --ink:#e8e9eb; --ink-2:#b3b8c1; --muted:#868c96;
+    --rule:#2a2e34; --rule-2:#454a52; --cell0:#20242a; --band:#2b3037;
+    --neg:#e2625a; --pos:#83a6d3; --mark:#a8221c; --mark-ink:#ffffff; --on-strong:#121417;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121417; --sheet:#181b1f; --ink:#e8e9eb; --ink-2:#b3b8c1; --muted:#868c96;
+  --rule:#2a2e34; --rule-2:#454a52; --cell0:#20242a; --band:#2b3037;
+  --neg:#e2625a; --pos:#83a6d3; --mark:#a8221c; --mark-ink:#ffffff; --on-strong:#121417;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-stretch:100%;font-size:17px;line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));}
+.wrap{max-width:1120px;margin:0 auto}
+.col{max-width:var(--measure)}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--f-disp);text-wrap:balance}
+h2{font-stretch:75%;font-weight:800;font-size:clamp(1.9rem,4.2vw,2.8rem);line-height:1.04;letter-spacing:-.01em}
+h3{font-stretch:85%;font-weight:700;font-size:1.15rem;line-height:1.25}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mono,.stat{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.stat{font-size:.86em;white-space:nowrap}
+.lbl-m{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.small{font-size:.88rem;color:var(--ink-2)}
+
+/* signatuur: lakbalk en markering */
+.rd{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(var(--ink),var(--ink)) no-repeat right center/0% 86%;transition:background-size 1.05s cubic-bezier(.75,0,.2,1)}
+:root.rdjs .rd:not(.open){background-size:100% 86%}
+.mk{background:linear-gradient(var(--mark),var(--mark)) no-repeat left 58%/0% 72%;transition:background-size .8s cubic-bezier(.6,0,.2,1),color .3s;padding:0 .12em;margin:0 -.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mk.on{background-size:100% 72%;color:var(--mark-ink)}
+
+.runhead{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-block:18px 10px;border-bottom:1px solid var(--rule-2)}
+.progress{position:fixed;inset:0 0 auto;height:calc(2px + env(safe-area-inset-top, 0px));z-index:30;pointer-events:none}
+.progress i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ink)}
+
+.hero{padding-block:clamp(40px,8vw,88px) 0;display:grid;gap:26px}
+.hero h1{font-stretch:62%;font-weight:850;font-size:clamp(3.2rem,11.5vw,8.4rem);line-height:.88;letter-spacing:-.015em;text-transform:uppercase}
+.hero .sub{font-size:clamp(1.1rem,2.3vw,1.4rem);line-height:1.38;color:var(--ink-2);max-width:44ch}
+.front{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:2px solid var(--ink);margin:0}
+.front div{padding:12px 16px 12px 0;display:grid;gap:2px;border-bottom:1px solid var(--rule)}
+.front dd{margin:0;font-size:.95rem}
+.front dt{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.findings{display:grid;border-top:2px solid var(--ink);margin-top:10px}
+.findings .fh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px;border-bottom:1px solid var(--rule-2)}
+.frow{display:grid;grid-template-columns:2.4rem minmax(7.5rem,10rem) minmax(0,1fr) minmax(0,220px);gap:8px 22px;align-items:center;padding-block:16px;border-bottom:1px solid var(--rule)}
+.frow .i{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.frow .v{font-family:var(--f-mono);font-size:1.7rem;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.frow .v.neg{color:var(--neg)}
+.frow .t{font-size:.98rem;line-height:1.45}
+.frow .mini svg{display:block;width:100%;height:auto}
+@media (max-width:760px){.frow{grid-template-columns:2rem minmax(0,1fr)}.frow .t,.frow .mini{grid-column:2}.frow .mini{max-width:240px}}
+
+section.chap{padding-block:64px 8px;display:grid;gap:22px}
+.sh{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:baseline;border-top:2px solid var(--ink);padding-top:10px}
+.sh .code{font-family:var(--f-mono);font-size:.78rem;font-weight:600}
+.sh .name{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase}
+.sh .src{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-align:right}
+@media (max-width:560px){.sh{grid-template-columns:auto 1fr}.sh .src{grid-column:1/-1;text-align:left}}
+.chap > .col{display:grid;gap:16px}
+figure{margin:6px 0 0;display:grid;gap:10px;min-width:0}
+.fig-title{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;font-weight:500;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0}
+.fig-title b{font-weight:600;color:var(--muted)}
+figcaption{font-size:.82rem;color:var(--muted);max-width:var(--measure);line-height:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8rem;color:var(--ink-2);align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.legend svg{display:inline-block;vertical-align:-1px;margin-right:6px}
+blockquote{margin:0;padding:2px 0 2px 18px;border-left:2px solid var(--ink);font-size:1.12rem;line-height:1.5;max-width:var(--measure);font-style:italic}
+blockquote cite{display:block;font-style:normal;font-family:var(--f-mono);font-size:.72rem;color:var(--muted);margin-top:8px;letter-spacing:.03em}
+
+details.tech{border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);max-width:var(--measure)}
+details.tech summary{cursor:pointer;list-style:none;padding:11px 0;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);display:flex;gap:10px;align-items:center}
+details.tech summary::-webkit-details-marker{display:none}
+details.tech summary::before{content:"+";font-weight:600;width:1em;color:var(--ink)}
+details.tech[open] summary::before{content:"–"}
+details.tech .body{padding:0 0 18px;display:grid;gap:12px;font-size:.92rem;color:var(--ink-2)}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+thead th{border-bottom:1.5px solid var(--ink);font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--ink)}
+td.n,th.n{text-align:right;font-family:var(--f-mono)}
+
+.rows{display:grid;max-width:860px;border-top:1px solid var(--rule-2)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4px 22px;align-items:center;padding:8px;margin-inline:-8px;border-bottom:1px solid var(--rule);transition:background .15s}
+.row:hover{background:var(--hover)}
+.row .lbl{font-size:.93rem;line-height:1.4;min-width:0}
+.row .lbl small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.7rem;letter-spacing:.03em}
+.row svg{width:100%;height:44px;display:block;overflow:visible}
+.axis-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
+.axis-row svg{width:100%;height:30px;display:block;overflow:visible}
+@media (max-width:640px){.row,.axis-row{grid-template-columns:1fr}.axis-row > div:first-child{display:none}}
+
+.diagram{overflow-x:auto}
+.diagram svg{display:block;min-width:620px;width:100%;height:auto}
+
+.scrolly{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;position:relative}
+.scrolly .stage{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 24px);align-self:start;min-width:0}
+.scrolly .stage svg{display:block;width:100%;height:auto;overflow:visible}
+.steps{display:grid;gap:52vh;padding-block:6vh 30vh}
+.step{max-width:44ch;padding:4px 0 4px 18px;border-left:2px solid var(--rule);transition:border-color .3s}
+.step.on{border-left-color:var(--ink)}
+.step .lbl-m{display:block;margin-bottom:4px}
+.step h3{margin-bottom:6px}
+.step p{font-size:.95rem;color:var(--ink-2)}
+.dotnote{font-size:.74rem;color:var(--muted);margin:10px 0 0;font-family:var(--f-mono);letter-spacing:.02em}
+@media (max-width:820px){
+  .scrolly{grid-template-columns:1fr;gap:0}
+  .scrolly .stage{top:env(safe-area-inset-top, 0px);background:var(--bg);z-index:2;padding-block:8px;border-bottom:1px solid var(--rule-2)}
+  .steps{gap:42vh;padding-block:22px 30vh}
+  .step{background:var(--bg)}
+}
+.dot{transition:transform .9s cubic-bezier(.6,.05,.25,1), fill .6s, opacity .6s, stroke .6s}
+
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:44px;align-items:start}
+.two > *{min-width:0}
+
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:1.5px solid var(--ink);background:var(--sheet)}
+.sim > div{padding:22px;min-width:0}
+.sim .ctl{display:grid;gap:16px;align-content:start;border-right:1px solid var(--rule-2)}
+.simhead{grid-column:1/-1;display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding:10px 22px!important;border-bottom:1px solid var(--rule-2);background:var(--bg)}
+@media (max-width:760px){.sim{grid-template-columns:1fr}.sim .ctl{border-right:0;border-bottom:1px solid var(--rule-2)}.sim > div{padding:18px}}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.92rem}
+.ctl label .mono{color:var(--ink-2)}
+.ctl small.ns{font-family:var(--f-mono);font-size:.68rem;color:var(--muted)}
+.ctl input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:28px;background:transparent;--fill:50%}
+.ctl input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--ink) var(--fill),var(--band) var(--fill))}
+.ctl input[type=range]::-moz-range-track{height:4px;background:var(--band)}
+.ctl input[type=range]::-moz-range-progress{height:4px;background:var(--ink)}
+.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;background:var(--ink);border:2px solid var(--sheet);outline:1px solid var(--ink)}
+.ctl input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:0;background:var(--ink);border:2px solid var(--sheet)}
+.ctl .flag{font-family:var(--f-mono);font-size:.7rem;color:var(--neg);min-height:1em}
+.sim .out{display:grid;gap:14px;align-content:start}
+.pred{font-family:var(--f-mono);font-size:2.8rem;line-height:1;font-variant-numeric:tabular-nums;font-weight:500}
+.btn{font:inherit;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;justify-self:start}
+.btn:hover{background:var(--ink);color:var(--sheet)}
+
+.res{border-top:2px solid var(--ink)}
+.res .r{display:grid;grid-template-columns:9rem minmax(0,15rem) minmax(0,1fr);gap:6px 24px;padding-block:16px;border-bottom:1px solid var(--rule)}
+.res .r h3{font-size:1.02rem}
+.res .r p{font-size:.92rem;color:var(--ink-2)}
+@media (max-width:760px){.res .r{grid-template-columns:1fr}}
+
+.synth{border-left:3px solid var(--ink);padding:4px 0 4px 22px;display:grid;gap:12px;max-width:var(--measure)}
+.synth p{font-size:1.12rem}
+.synth p.small{font-size:.92rem}
+ol.refs{padding-left:0;margin:0;list-style:none;display:grid;gap:10px;font-size:.84rem;color:var(--ink-2);max-width:var(--measure)}
+ol.refs li{padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}
+footer{margin-top:64px;padding-block:14px 72px;border-top:2px solid var(--ink);display:grid;gap:18px}
+
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--sheet);color:var(--ink);border:1.5px solid var(--ink);padding:8px 10px;font-size:.8rem;line-height:1.45;max-width:260px;opacity:0;transition:opacity .12s}
+#tip b{font-weight:700}
+#tip .mono{font-size:.76rem}
+
+.a-gx,.a-gxl,.a-gy,.a-pop{transform-box:fill-box}
+.a-gx{transform-origin:center}.a-gxl{transform-origin:left center}.a-gy{transform-origin:center bottom}.a-pop{transform-origin:center}
+.fig.play .a-gx,.fig.play .a-gxl{animation:gx .85s cubic-bezier(.3,.7,.2,1) both}
+.fig.play .a-gy{animation:gy .8s cubic-bezier(.3,.7,.2,1) both}
+.fig.play .a-pop{animation:pop .45s cubic-bezier(.3,1.3,.5,1) both}
+.fig.play .a-fade{animation:fade .5s ease-out both}
+.fig.play .a-draw{stroke-dasharray:1;animation:draw 1s cubic-bezier(.4,0,.2,1) both}
+.fig.done .a-gx,.fig.done .a-gxl,.fig.done .a-gy,.fig.done .a-pop,.fig.done .a-fade,.fig.done .a-draw{animation:none}
+@keyframes gx{from{transform:scaleX(0)}}@keyframes gy{from{transform:scaleY(0)}}@keyframes pop{from{transform:scale(0)}}@keyframes fade{from{opacity:0}}@keyframes draw{from{stroke-dashoffset:1}}
+.hrow .band{transition:fill .15s}.hrow:hover .band{fill:var(--hover)}
+.mcell rect{transition:stroke .12s}.mcell:hover rect{stroke:var(--ink);stroke-width:1.5}
+text.mlab.hl{font-weight:700;text-decoration:underline}
+@media (prefers-reduced-motion: reduce){.dot,.step,.rd,.mk{transition:none}.fig.play *{animation:none!important}}
+</style>
+<script>document.documentElement.lang="nl";if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("rdjs");</script>
+
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+<div id="tip" aria-hidden="true"></div>
+
+<div class="wrap">
+
+<header>
+<div class="runhead">
+  <span class="lbl-m">Masterproef communicatiewetenschappen · Universiteit Antwerpen</span>
+  <span class="lbl-m">Academiejaar 2024–2025 · N = 241</span>
+</div>
+
+<div class="hero">
+  <h1>De macht van <span class="rd" id="hero-rd">misleiding</span></h1>
+  <p class="sub">Een kwantitatieve analyse van epistemisch vertrouwen, mediavertrouwen en complotdenken bij Vlamingen</p>
+  <dl class="front">
+    <div><dt>Auteur</dt><dd>Victor Van Sande</dd></div>
+    <div><dt>Promotor</dt><dd>Prof. dr. Philippe De Vries</dd></div>
+    <div><dt>Medebeoordelaar</dt><dd>Prof. dr. Karolien Poels</dd></div>
+    <div><dt>Dataverzameling</dt><dd>Online survey, 5–22 mei 2025</dd></div>
+    <div><dt>Steekproef</dt><dd>241 Vlamingen, 18–65 jaar</dd></div>
+    <div><dt>Analyse</dt><dd>Correlatie en meervoudige regressie</dd></div>
+  </dl>
+  <div class="findings fig">
+    <div class="fh"><span class="lbl-m" style="color:var(--ink)">Kernbevindingen</span><span class="lbl-m">Bron: thesis, p. 26–38</span></div>
+    <div class="frow"><span class="i">1</span><span class="v">241</span><span class="t">Vlaamse respondenten van 18 tot 65 jaar, na uitsluiting van 73 onvolledige of niet-geldige antwoorden.</span><div class="mini" id="mini-n" aria-hidden="true"></div></div>
+    <div class="frow"><span class="i">2</span><span class="v neg">r = −.54</span><span class="t">Mediavertrouwen en complotdenken: het sterkste verband in de studie.</span><div class="mini" id="mini-r" aria-hidden="true"></div></div>
+    <div class="frow"><span class="i">3</span><span class="v">33 %</span><span class="t">van de variantie in complotdenken verklaard door vier vertrouwensmaten (adj. R² = .327).</span><div class="mini" id="mini-r2" aria-hidden="true"></div></div>
+    <div class="frow"><span class="i">4</span><span class="v">r = −.08</span><span class="t">Trust en mistrust hangen niet significant samen (p = .230).</span><div class="mini" id="mini-tm" aria-hidden="true"></div></div>
+  </div>
+</div>
+</header>
+
+<main>
+<section class="chap" id="context">
+  <div class="sh"><span class="code">§ 1</span><span class="name">Context</span><span class="src">Thesis p. 6–10, 39 · Tabel 11</span></div>
+  <div class="col">
+    <h2>Respondenten ervaren <span class="rd">meer misinformatie dan vroeger</span></h2>
+    <p>Misleidende informatie bestaat al eeuwen. Sinds Web 2.0 kan iedereen als <i>prosumer</i> zelf publiceren, waardoor ze zich op veel grotere schaal verspreidt. Zo ontstaat een <i>information overload</i> waarin misinformatie (onbedoeld fout) en desinformatie (bewust misleidend) moeilijk van betrouwbare informatie te scheiden zijn. Het World Economic Forum rangschikte mis- en desinformatie in 2024 als grootste mondiale risico op korte termijn.</p>
+    <blockquote>“An obvious hallmark of a post-truth world is that it empowers people to choose their own reality, where facts and objective evidence are trumped by existing beliefs and prejudices.”<cite>Lewandowsky, Ecker &amp; Cook (2017, p. 361)</cite></blockquote>
+    <p>Internationaal is de link tussen wantrouwen en complotdenken goed gedocumenteerd. Voor Vlaanderen ontbrak empirisch onderzoek. De respondenten zelf ervaren het probleem duidelijk: <span class="mk">alle vijf de stellingen scoren boven het neutrale midden</span>.</p>
+  </div>
+  <figure class="fig">
+    <p class="fig-title"><b>Fig. 1</b>Hoe respondenten het informatielandschap ervaren</p>
+    <div class="legend"><span><i style="background:var(--ink)"></i>gemiddelde</span><span><i style="background:var(--band);width:18px;height:8px"></i>± 1 standaardafwijking</span><span><i style="background:var(--ink);width:1.5px;height:12px"></i>neutraal midden (3)</span></div>
+    <div class="rows" id="perc" role="img" aria-label="Gemiddelde instemming met vijf stellingen over misinformatie op een schaal van 1 tot 5: rol van sociale media 4.54, vaker misinformatie dan vroeger 4.21, nood aan tools 4.02, moeilijker om te bepalen wat waar is 3.69, vertrouwen in factchecks 3.43. Alle vijf liggen boven het neutrale midden 3."></div>
+    <figcaption>Vijfpunts-Likertschaal, 1 = volledig oneens, 5 = volledig eens. N = 241.</figcaption>
+  </figure>
+  <details class="tech">
+    <summary>Tabel bij Fig. 1</summary>
+    <div class="body"><div class="tbl-wrap"><table>
+      <thead><tr><th>Stelling</th><th class="n">M</th><th class="n">Mdn</th><th class="n">SD</th></tr></thead>
+      <tbody>
+        <tr><td>Sociale media spelen een belangrijke rol in de verspreiding van misinformatie</td><td class="n">4.54</td><td class="n">5</td><td class="n">0.67</td></tr>
+        <tr><td>Ik kom tegenwoordig vaker misinformatie tegen dan vroeger</td><td class="n">4.21</td><td class="n">4</td><td class="n">0.82</td></tr>
+        <tr><td>Meer tools of tips om misinformatie te herkennen zou ik nuttig vinden</td><td class="n">4.02</td><td class="n">4</td><td class="n">0.94</td></tr>
+        <tr><td>Het is steeds moeilijker om te bepalen wat waar is in de media</td><td class="n">3.69</td><td class="n">4</td><td class="n">0.98</td></tr>
+        <tr><td>Ik vertrouw op factchecks die context toevoegen op sociale media</td><td class="n">3.43</td><td class="n">4</td><td class="n">0.96</td></tr>
+      </tbody>
+    </table></div></div>
+  </details>
+</section>
+
+<section class="chap" id="model">
+  <div class="sh"><span class="code">§ 2</span><span class="name">Theoretisch kader</span><span class="src">Thesis p. 22–24 · Figuur 12</span></div>
+  <div class="col">
+    <h2>Epistemisch wantrouwen <span class="rd">staat centraal</span> in het model van Pierre</h2>
+    <p>De studie steunt op het socio-epistemisch tweecomponentenmodel van Pierre (2020). <b>Epistemisch wantrouwen</b> is daarin “een fundamenteel gebrek aan vertrouwen in de geloofwaardigheid, betrouwbaarheid en intenties van informatiebronnen”. Wie autoriteiten zoals media en overheid afwijst, belandt in een epistemisch vacuüm en zoekt elders naar antwoorden, waar <b>misinformatieverwerking</b> het overneemt.</p>
+  </div>
+  <figure class="diagram fig" tabindex="0" aria-label="Socio-epistemisch model van Pierre (2020), horizontaal scrollbaar op smalle schermen">
+    <p class="fig-title"><b>Fig. 2</b>Socio-epistemisch model</p>
+    <svg id="pierre" viewBox="0 0 900 410" role="img" aria-label="Model van Pierre (2020). Vier antecedenten (schending van vertrouwen; dreiging, trauma en onzekerheid; racisme en xenofobie; achterdocht en paranoia) voeden epistemisch wantrouwen. Epistemisch wantrouwen en misinformatieverwerking versterken elkaar. Vier predisposities (need for closure; need for uniqueness; confirmation- en attributiebias; weinig analytisch denken) beïnvloeden de misinformatieverwerking. Gemeten in deze studie: mistrust, trust en mediavertrouwen, en credulity en complotdenken."></svg>
+    <figcaption>Herwerkt naar Pierre (2020). De omkaderde componenten zijn in deze studie gemeten; antecedenten en predisposities vallen buiten de reikwijdte.</figcaption>
+  </figure>
+  <div class="col">
+    <p><b>Onderzoeksvraag.</b> <i>In welke mate hangt een gebrek aan vertrouwen in instellingen samen met de neiging tot complotdenken bij Vlamingen tussen 18 en 65 jaar?</i></p>
+    <p>Afhankelijke variabele is complotdenken. Als predictoren dienen de drie subschalen van epistemisch vertrouwen (<i>trust</i>, <i>mistrust</i>, <i>credulity</i>) en mediavertrouwen. Sociaal mediagebruik, geslacht en leeftijd komen aan bod in verkennende analyses.</p>
+  </div>
+</section>
+
+<section class="chap" id="steekproef">
+  <div class="sh"><span class="code">§ 3</span><span class="name">Steekproef</span><span class="src">Thesis p. 26–27, 32, 37 · Tabel 2, Fig. 13–15, 18</span></div>
+  <div class="col">
+    <h2>Wie vulde <span class="rd">de vragenlijst</span> in?</h2>
+    <p>Een online survey (Qualtrics), verspreid via sociale media, het netwerk van de Universiteit Antwerpen, scholen en Facebookgroepen. Scroll verder: elk vakje is één respondent.</p>
+  </div>
+  <div class="scrolly">
+    <div class="stage">
+      <svg id="dots" role="img" aria-label="Eenheidsgrafiek van de respondenten"></svg>
+      <p class="dotnote">Vakjes tonen aantallen. Tussen de stappen is een vakje niet telkens dezelfde persoon: de studie rapporteert geen kruistabellen.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="0"><span class="lbl-m">Stap 1 · Bruto respons</span><h3>314 ingevulde vragenlijsten</h3><p>De volledige respons, voor enige selectie.</p></div>
+      <div class="step" data-step="1"><span class="lbl-m">Stap 2 · Uitsluiting</span><h3>73 respondenten vallen af</h3><p>26 woonden niet in Vlaanderen, 12 vielen buiten de leeftijdsgrens 18–65, 8 gingen niet akkoord met de voorwaarden en 27 maakten de vragenlijst niet af. Er blijven <b>241</b> respondenten over (foutenmarge ≈ 6,3 % bij 95 % betrouwbaarheid).</p></div>
+      <div class="step" data-step="2"><span class="lbl-m">Stap 3 · Geslacht</span><h3>Overwegend vrouwen</h3><p><b>178</b> respondenten (73,9 %) identificeerden zich als vrouw, 60 (24,9 %) als man, 2 als ‘anders’ en 1 zei het liever niet.</p></div>
+      <div class="step" data-step="3"><span class="lbl-m">Stap 4 · Opleiding</span><h3>Sterk hoogopgeleid</h3><p>Bachelor (<b>111</b>, 46,1 %) en master (<b>103</b>, 42,7 %) domineren. Slechts 24 respondenten hebben een secundair diploma als hoogste diploma; 3 een doctoraat. Daarom werd opleidingsniveau niet verder geanalyseerd.</p></div>
+      <div class="step" data-step="4"><span class="lbl-m">Stap 5 · Sociale media</span><h3>Jong, en dagelijks online</h3><p>Leeftijd 18–64 (<span class="stat">M = 34.4</span>, <span class="stat">Mdn = 30</span>, <span class="stat">SD = 14.0</span>); meer dan 60 % is jonger dan 30. De meest gekozen categorie voor dagelijks sociaal mediagebruik is <b>1 tot 2 uur</b> (66 respondenten); 13 gebruiken geen sociale media.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="meting">
+  <div class="sh"><span class="code">§ 4</span><span class="name">Meting</span><span class="src">Thesis p. 28–30, 34 · Tabel 3–6</span></div>
+  <div class="col">
+    <h2>Drie schalen meten <span class="rd">vertrouwen en complotdenken</span></h2>
+    <p><b>Mediavertrouwen</b>: vijf items uit de SV-bevraging van Statistiek Vlaanderen (tv, radio, kranten, nieuwssites, sociale media), aangevuld met een item over de overheid. <b>Epistemisch vertrouwen</b>: de <i>Epistemic Trust, Mistrust and Credulity Questionnaire</i> (ETMCQ; Campbell et al., 2021), terugvertaald naar het Nederlands, met 12 van de 15 items. <b>Complotdenken</b>: de <i>Generic Conspiracist Beliefs Scale-5</i> (GCB-5; Kay &amp; Slovic, 2023). Alle items op een vijfpuntsschaal.</p>
+  </div>
+  <div class="two">
+    <figure class="fig">
+      <p class="fig-title"><b>Fig. 3</b>Betrouwbaarheid (Cronbachs α)</p>
+      <div class="legend"><span><i style="background:var(--ink);width:18px;height:8px"></i>α ≥ .70</span><span><svg width="18" height="8"><defs><pattern id="lh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--sheet)"/><line x1="0" y1="0" x2="0" y2="4" stroke="var(--neg)" stroke-width="2"/></pattern></defs><rect x=".5" y=".5" width="17" height="7" fill="url(#lh)" stroke="var(--neg)"/></svg>α &lt; .70, voorzichtig interpreteren</span></div>
+      <div class="rows" id="alpha" role="img" aria-label="Cronbachs alfa per schaal: mediavertrouwen .88, complotdenken .87, credulity .72, mistrust .53, trust .45. Mistrust en trust liggen onder de grens van .70."></div>
+      <figcaption>De verticale lijn markeert de gangbare ondergrens van .70. Twee ETMCQ-subschalen scoren laag; vertaling, beperkte itemvariantie en slechts vier items per subschaal zijn mogelijke verklaringen.</figcaption>
+    </figure>
+    <figure class="fig">
+      <p class="fig-title"><b>Fig. 4</b>Gemiddelde scores op de schalen</p>
+      <div class="legend"><span><i style="background:var(--ink)"></i>gemiddelde</span><span><i style="background:var(--band);width:18px;height:8px"></i>± 1 SD</span></div>
+      <div class="rows" id="means" role="img" aria-label="Gemiddelden op een schaal van 1 tot 5: trust 3.89, mediavertrouwen 3.25, mistrust 2.71, complotdenken 2.26, credulity 2.22."></div>
+      <figcaption>1 = laagste, 5 = hoogste aanwezigheid van het kenmerk. Complotdenken ligt gemiddeld laag (M = 2.26), maar met de grootste spreiding (SD = 0.91).</figcaption>
+    </figure>
+  </div>
+  <details class="tech">
+    <summary>Technische details: items en verdelingen</summary>
+    <div class="body">
+      <p><b>GCB-5</b> (α = .87): (1) de overheid staat terreurdaden toe of pleegt ze zelf; (2) bewijs van contact met buitenaardse wezens wordt verborgen; (3) nieuwe technologieën worden onderdrukt; (4) een kleine geheime groep manipuleert wereldgebeurtenissen; (5) experimenten met drugs of technologie worden zonder medeweten uitgevoerd op het publiek.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Schaal</th><th class="n">Items</th><th class="n">α steekproef</th><th class="n">α origineel</th></tr></thead>
+        <tbody>
+          <tr><td>Mediavertrouwen</td><td class="n">6</td><td class="n">.88</td><td class="n">–</td></tr>
+          <tr><td>Complotdenken (GCB-5)</td><td class="n">5</td><td class="n">.87</td><td class="n">.71–.80</td></tr>
+          <tr><td>ETMCQ: trust</td><td class="n">4</td><td class="n">.45</td><td class="n" rowspan="3">.70</td></tr>
+          <tr><td>ETMCQ: mistrust</td><td class="n">4</td><td class="n">.53</td></tr>
+          <tr><td>ETMCQ: credulity</td><td class="n">4</td><td class="n">.72</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>ETMCQ</b>: originele items 1, 3 en 6 werden verwijderd omdat ze zwak met hun subschaal correleerden (LIRA Lab, 2024). Origineel α = .70. Mediavertrouwen (6 items) haalt α = .88; het overheidsitem verhoogde de interne consistentie.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Variabele</th><th class="n">M</th><th class="n">SD</th><th class="n">Scheefheid</th><th class="n">Kurtosis</th></tr></thead>
+        <tbody>
+          <tr><td>Trust</td><td class="n">3.89</td><td class="n">0.45</td><td class="n">−.55</td><td class="n">1.02</td></tr>
+          <tr><td>Mistrust</td><td class="n">2.71</td><td class="n">0.59</td><td class="n">.44</td><td class="n">−.05</td></tr>
+          <tr><td>Credulity</td><td class="n">2.22</td><td class="n">0.73</td><td class="n">.65</td><td class="n">.41</td></tr>
+          <tr><td>Complotdenken</td><td class="n">2.26</td><td class="n">0.91</td><td class="n">.48</td><td class="n">−.57</td></tr>
+          <tr><td>Mediavertrouwen</td><td class="n">3.25</td><td class="n">0.77</td><td class="n">−.79</td><td class="n">.65</td></tr>
+          <tr><td>Leeftijd</td><td class="n">34.44</td><td class="n">13.97</td><td class="n">.63</td><td class="n">−1.07</td></tr>
+          <tr><td>Sociaal mediagebruik</td><td class="n">–</td><td class="n">–</td><td class="n">.77</td><td class="n">−.04</td></tr>
+        </tbody>
+      </table></div>
+      <p>Normaliteitstesten (Kolmogorov-Smirnov, Shapiro-Wilk) waren significant, maar scheefheid en kurtosis liggen binnen ±1 (behalve kurtosis van trust en leeftijd, net erbuiten) en de regressieresiduen benaderen de normaalverdeling.</p>
+    </div>
+  </details>
+</section>
+
+<section class="chap" id="verbanden">
+  <div class="sh"><span class="code">§ 5</span><span class="name">Samenhang</span><span class="src">Thesis p. 35 · Tabel 7</span></div>
+  <div class="col">
+    <h2>Laag mediavertrouwen hangt <span class="rd">het sterkst</span> samen met complotdenken</h2>
+    <p>Van alle verbanden is dat tussen mediavertrouwen en complotdenken veruit het sterkst: <span class="mk stat">r(239) = −.54, p &lt; .001</span>. Samen delen ze ongeveer 29 % van hun variantie. Ook <i>mistrust</i> (<span class="stat">r = .29</span>) en <i>credulity</i> (<span class="stat">r = .25</span>) hangen positief samen met complotdenken. Algemeen vertrouwen in anderen (<i>trust</i>) hangt er niet mee samen.</p>
+  </div>
+  <figure class="chart fig">
+    <p class="fig-title"><b>Fig. 5</b>Correlatie met complotdenken, met 95 %-betrouwbaarheidsinterval</p>
+    <div class="legend"><span><i style="background:var(--neg)"></i>negatief verband</span><span><i style="background:var(--pos)"></i>positief verband</span><span><i style="border:1.5px solid var(--muted)"></i>niet significant</span></div>
+    <div id="forest" role="img" aria-label="Correlaties met complotdenken: mediavertrouwen −.54, mistrust .29 en credulity .25 zijn significant; sociaal mediagebruik .07 en trust .01 niet."></div>
+    <figcaption>Pearson r, N = 241. De grijze zones volgen Cohens vuistregels voor de sterkte van r (.10 zwak, .30 matig, .50 sterk; op smalle schermen afgekort tot Z, M en S). Een interval dat de nullijn kruist, betekent dat het verband niet van nul te onderscheiden is.</figcaption>
+  </figure>
+  <figure class="chart fig">
+    <p class="fig-title"><b>Fig. 6</b>Correlatiematrix</p>
+    <div id="matrix" style="max-width:640px" role="img" aria-label="Correlatiematrix van zes variabelen. Alle waarden staan in de correlatietabel onder Technische details."></div>
+    <div id="matrix-legend" style="max-width:260px"></div>
+    <figcaption>Kleurintensiteit = sterkte van r; grijze tekst = niet significant. Beweeg over een cel voor de details. ‘n.g.’ = niet gerapporteerd in de thesis (wel niet significant).</figcaption>
+  </figure>
+  <details class="tech">
+    <summary>Technische details: correlatietabel</summary>
+    <div class="body">
+      <p>Pearson-correlaties, tweezijdig getoetst. Omdat de normaliteitsassumptie geschonden was, werd ook Spearmans ρ berekend; elk verband behield dezelfde significantie. De 95 %-intervallen zijn berekend via de Fisher z-transformatie op basis van de gerapporteerde r en N = 241.</p>
+      <div class="tbl-wrap"><table id="corrtable"><thead><tr><th>Verband</th><th class="n">r</th><th class="n">p</th><th class="n">95 %-BI</th><th class="n">r²</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </details>
+</section>
+
+<section class="chap" id="regressie">
+  <div class="sh"><span class="code">§ 6</span><span class="name">Regressieanalyse</span><span class="src">Thesis p. 35–36 · Tabel 8</span></div>
+  <div class="col">
+    <h2>Mediavertrouwen en mistrust blijven <span class="rd">als enige significant</span></h2>
+    <p>Een meervoudige regressie met de vier vertrouwensmaten verklaart een derde van de variantie in complotdenken (<span class="stat">F(4, 236) = 30.18, p &lt; .001</span>; <span class="mk stat">adj. R² = .327</span>). Wanneer de predictoren elkaar controleren, blijven er twee over: <b>mediavertrouwen</b> (<span class="stat">β = −.50</span>) en <b>mistrust</b> (<span class="stat">β = .18</span>). <i>Credulity</i> en <i>trust</i> dragen niet significant bij zodra de andere predictoren in het model zitten. Credulity hangt zelf samen met mistrust (<span class="stat">r = .35</span>).</p>
+  </div>
+  <div class="two">
+    <figure class="chart fig">
+      <p class="fig-title"><b>Fig. 7</b>Gestandaardiseerde coëfficiënten (β), 95 %-BI</p>
+      <div id="beta" role="img" aria-label="Gestandaardiseerde regressiecoëfficiënten: mediavertrouwen −.50 en mistrust .18 zijn significant; trust .07 en credulity .06 niet."></div>
+      <figcaption>Afhankelijke variabele: complotdenken. Alle VIF-waarden ≤ 1.25: geen multicollineariteit.</figcaption>
+    </figure>
+    <figure class="chart fig">
+      <p class="fig-title"><b>Fig. 8</b>Verklaarde variantie</p>
+      <div id="waffle" style="max-width:300px" role="img" aria-label="32,7 % van de variantie in complotdenken is verklaard door het model."></div>
+      <figcaption>Elk vakje = 1 % van de variantie in complotdenken. Twee derde blijft onverklaard en ligt bij factoren buiten dit model.</figcaption>
+    </figure>
+  </div>
+  <div class="sim" id="sim">
+    <div class="simhead"><span class="lbl-m" style="color:var(--ink)">Rekenblad · regressiemodel</span><span class="lbl-m">ŷ = 2.724 + 0.144·T + 0.276·M + 0.069·C − 0.594·MV</span></div>
+    <div class="ctl" id="simctl"></div>
+    <div class="out">
+      <span class="lbl-m">Voorspelde score complotdenken (1–5)</span>
+      <span class="pred" id="predv" aria-live="polite">2.25</span>
+      <div class="chart" id="predbar"></div>
+      <span class="lbl-m" style="margin-top:6px">Bijdrage per predictor t.o.v. steekproefgemiddelde</span>
+      <div class="chart" id="contrib"></div>
+      <button class="btn" id="simreset" type="button">Terug naar gemiddelden</button>
+    </div>
+  </div>
+  <p class="small col">Het rekenblad toont welke gemiddelde score het model voorspelt bij de ingestelde waarden. Het beschrijft samenhang in deze steekproef; het is geen causaal mechanisme en geen voorspelling voor één individu.</p>
+  <details class="tech">
+    <summary>Technische details: regressietabel en assumpties</summary>
+    <div class="body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Predictor</th><th class="n">B</th><th class="n">SE B</th><th class="n">β</th><th class="n">t</th><th class="n">p</th><th class="n">VIF</th></tr></thead>
+        <tbody>
+          <tr><td>(constante)</td><td class="n">2.724</td><td class="n">0.535</td><td class="n">–</td><td class="n">5.091</td><td class="n">&lt; .001</td><td class="n">–</td></tr>
+          <tr><td>Trust</td><td class="n">0.144</td><td class="n">0.111</td><td class="n">.071</td><td class="n">1.302</td><td class="n">.194</td><td class="n">1.074</td></tr>
+          <tr><td>Mistrust</td><td class="n">0.276</td><td class="n">0.089</td><td class="n">.178</td><td class="n">3.099</td><td class="n">.002</td><td class="n">1.178</td></tr>
+          <tr><td>Credulity</td><td class="n">0.069</td><td class="n">0.073</td><td class="n">.056</td><td class="n">0.943</td><td class="n">.347</td><td class="n">1.248</td></tr>
+          <tr><td>Mediavertrouwen</td><td class="n">−0.594</td><td class="n">0.066</td><td class="n">−.501</td><td class="n">−9.008</td><td class="n">&lt; .001</td><td class="n">1.103</td></tr>
+        </tbody>
+      </table></div>
+      <p>Tolerantie &gt; .80; collineaire eigenwaarden en variantieproporties zonder problemen. Cook’s distance overal &lt; 1. Residuen benaderen de normaalverdeling; de spreidingsplot van gestandaardiseerde residuen toont geen trechterpatroon (homoscedasticiteit). De 95 %-intervallen voor β zijn afgeleid als β ± t<sub>.975; 236</sub> · SE<sub>B</sub> · (β / B). Bij de (afgeronde) steekproefgemiddelden geeft het model 2.25, nagenoeg gelijk aan het geobserveerde gemiddelde van 2.26.</p>
+    </div>
+  </details>
+</section>
+
+<section class="chap" id="sociale-media">
+  <div class="sh"><span class="code">§ 7</span><span class="name">Sociale media</span><span class="src">Thesis p. 37–38 · Fig. 18, Tabel 10</span></div>
+  <div class="col">
+    <h2>Trust en mistrust hangen <span class="rd">niet met elkaar samen</span></h2>
+    <p>De opvallendste bevinding: <i>trust</i> en <i>mistrust</i> correleren niet (<span class="mk stat">r = −.08, p = .230</span>). In deze steekproef gedragen ze zich als twee afzonderlijke dimensies, wat kan verklaren waarom ze allebei positief samenhangen met sociaal mediagebruik. Meer tijd op sociale media gaat samen met iets hogere scores op trust, mistrust en credulity.</p>
+  </div>
+  <div class="two">
+    <figure class="chart fig">
+      <p class="fig-title"><b>Fig. 9</b>Verbanden rond sociaal mediagebruik</p>
+      <div id="tri" role="img" aria-label="Verbanden rond sociaal mediagebruik: met trust .13, met mistrust .14 en met credulity .19. Credulity hangt samen met mistrust .35 en met trust .17. Trust en mistrust hangen niet samen, −.08."></div>
+      <figcaption>Lijndikte volgt de sterkte van r. ** p &lt; .01, * p &lt; .05. De dunne grijze lijn tussen trust en mistrust is het verband dat er níet is.</figcaption>
+    </figure>
+    <figure class="chart fig">
+      <p class="fig-title"><b>Fig. 10</b>Dagelijks sociaal mediagebruik</p>
+      <div id="smbars" role="img" aria-label="Dagelijks sociaal mediagebruik: geen 13, minder dan 30 minuten 24, 30 tot 60 minuten 55, 1 tot 2 uur 66, 2 tot 3 uur 50, 3 tot 4 uur 24, meer dan 4 uur 9 respondenten."></div>
+      <figcaption>Aantal respondenten per antwoordcategorie (N = 241). Voor de analyses werd elke categorie omgezet naar haar middelpunt in minuten.</figcaption>
+    </figure>
+  </div>
+  <div class="col">
+    <h3>Perceptie versus data</h3>
+    <p>Respondenten zijn er bijna unaniem van overtuigd dat sociale media een belangrijke rol spelen in de verspreiding van misinformatie (<span class="stat">M = 4.54</span> op 5). Toch hangt hun eigen gebruiksduur <span class="mk">niet samen met complotdenken</span> (<span class="stat">r = .07</span>, n.s.) of met mediavertrouwen. De studie mat enkel de tijd op sociale media, niet welke platformen of inhoud men gebruikt.</p>
+    <p>Sociaal mediagebruik daalt wel met de leeftijd (<span class="stat">r = −.48, p &lt; .001</span>) en ligt iets hoger bij vrouwen (<span class="stat">r = .15, p = .026</span>).</p>
+  </div>
+  <details class="tech">
+    <summary>Technische details: hercodering en tabel bij Fig. 10</summary>
+    <div class="body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Dagelijks gebruik</th><th class="n">n</th><th class="n">%</th><th class="n">Hercodering (min)</th></tr></thead>
+        <tbody>
+          <tr><td>Geen sociale media</td><td class="n">13</td><td class="n">5,4</td><td class="n">0</td></tr>
+          <tr><td>Minder dan 30 minuten</td><td class="n">24</td><td class="n">10,0</td><td class="n">30</td></tr>
+          <tr><td>30 tot 60 minuten</td><td class="n">55</td><td class="n">22,8</td><td class="n">30</td></tr>
+          <tr><td>1 tot 2 uur</td><td class="n">66</td><td class="n">27,4</td><td class="n">90</td></tr>
+          <tr><td>2 tot 3 uur</td><td class="n">50</td><td class="n">20,7</td><td class="n">150</td></tr>
+          <tr><td>3 tot 4 uur</td><td class="n">24</td><td class="n">10,0</td><td class="n">210</td></tr>
+          <tr><td>Meer dan 4 uur</td><td class="n">9</td><td class="n">3,7</td><td class="n">300</td></tr>
+        </tbody>
+      </table></div>
+      <p>Zeven categorieën met ongelijke intervallen werden herschaald naar een quasi-continue variabele: geen = 0, minder dan 30 minuten en 30–60 minuten samengevoegd tot 30, 1–2 uur = 90, 2–3 uur = 150, 3–4 uur = 210 en meer dan 4 uur = 300 minuten. Correlaties met sociaal mediagebruik: trust <span class="stat">r = .128, p = .047</span>; mistrust <span class="stat">r = .137, p = .033</span>; credulity <span class="stat">r = .194, p = .003</span>. Geslacht is gecodeerd als 1 = man, 2 = vrouw; de drie respondenten in de categorieën ‘anders’ en ‘zeg ik liever niet’ werden voor deze analyse uitgesloten.</p>
+    </div>
+  </details>
+</section>
+
+<section class="chap" id="geslacht">
+  <div class="sh"><span class="code">§ 8</span><span class="name">Geslacht</span><span class="src">Thesis p. 36–37 · Tabel 9</span></div>
+  <div class="col">
+    <h2>Vrouwen scoren hoger op trust <span class="rd">en op complotdenken</span></h2>
+    <p>Onafhankelijke t-toetsen tonen drie significante verschillen. Vrouwen scoren hoger op <i>trust</i> en lager op <i>mistrust</i>, maar hoger op complotdenken. De effecten zijn klein tot matig (Cohens d tussen 0.30 en 0.39). Voor mediavertrouwen en credulity was er geen verschil.</p>
+  </div>
+  <figure class="chart fig">
+    <p class="fig-title"><b>Fig. 11</b>Gemiddelde score per geslacht</p>
+    <div class="legend"><span><i style="border:1.5px solid var(--ink-2)"></i>man (n = 60)</span><span><i style="background:var(--ink)"></i>vrouw (n = 178)</span></div>
+    <div id="gender" style="max-width:860px" role="img" aria-label="Gemiddelden van mannen tegenover vrouwen: trust 3.76 tegenover 3.93, mistrust 2.86 tegenover 2.65, complotdenken 2.06 tegenover 2.33."></div>
+    <figcaption>As ingekort tot het bereik 1.75–4.1 om de verschillen leesbaar te maken. Levene’s test: gelijke varianties aangenomen voor alle variabelen.</figcaption>
+  </figure>
+  <details class="tech">
+    <summary>Tabel bij Fig. 11</summary>
+    <div class="body"><div class="tbl-wrap"><table>
+      <thead><tr><th>Variabele</th><th class="n">M man</th><th class="n">M vrouw</th><th class="n">Cohens d</th></tr></thead>
+      <tbody>
+        <tr><td>Trust</td><td class="n">3.76</td><td class="n">3.93</td><td class="n">0.39</td></tr>
+        <tr><td>Mistrust</td><td class="n">2.86</td><td class="n">2.65</td><td class="n">0.37</td></tr>
+        <tr><td>Complotdenken</td><td class="n">2.06</td><td class="n">2.33</td><td class="n">0.30</td></tr>
+      </tbody>
+    </table></div><p>Alle drie significant bij p &lt; .05 (onafhankelijke t-toets). Geen verschil voor mediavertrouwen en credulity.</p></div>
+  </details>
+</section>
+
+<section class="chap" id="beperkingen">
+  <div class="sh"><span class="code">§ 9</span><span class="name">Voorbehouden</span><span class="src">Thesis p. 44–45</span></div>
+  <div class="col"><h2><span class="rd">Zes beperkingen</span> van deze studie</h2></div>
+  <div class="res">
+    <div class="r"><span class="lbl-m">Design</span><h3>Geen causaliteit</h3><p>Cross-sectionele surveydata tonen samenhang. Of wantrouwen tot complotdenken leidt, of omgekeerd, vereist longitudinaal of experimenteel onderzoek.</p></div>
+    <div class="r"><span class="lbl-m">Steekproef</span><h3>Gemakssteekproef</h3><p>74 % vrouw, 90 % hoger opgeleid, meer dan 60 % jonger dan 30. De resultaten zijn niet representatief voor de Vlaamse bevolking.</p></div>
+    <div class="r"><span class="lbl-m">Meting</span><h3>Lage betrouwbaarheid van twee subschalen</h3><p>Trust (α = .45) en mistrust (α = .53) zijn onbetrouwbaar gemeten na vertaling. Dat verzwakt hun correlaties en vraagt voorzichtigheid.</p></div>
+    <div class="r"><span class="lbl-m">Meting</span><h3>Grove antwoordcategorieën</h3><p>Eén mediakanaal ‘kranten’ maakt geen onderscheid tussen titels. GCB-item 5 kan ook gelezen worden als terechte bezorgdheid over surveillance.</p></div>
+    <div class="r"><span class="lbl-m">Datakwaliteit</span><h3>Controlevraag misbegrepen</h3><p>33 respondenten faalden op de aandachtscontrole, mogelijk omdat ze die als misleidend zagen. Ze bleven in de data; correlaties met en zonder hen verschilden niet in significantie of richting.</p></div>
+    <div class="r"><span class="lbl-m">Zelfrapportage</span><h3>Sociale wenselijkheid</h3><p>Vrijwillige deelname en een gevoelig onderwerp kunnen meer betrokken en kritische respondenten aantrekken en antwoorden kleuren.</p></div>
+  </div>
+</section>
+
+<section class="chap" id="conclusie">
+  <div class="sh"><span class="code">§ 10</span><span class="name">Conclusie</span><span class="src">Thesis p. 40–47</span></div>
+  <div class="col"><h2>Vertrouwen in media en overheid <span class="rd">verdient beleidsaandacht</span></h2></div>
+  <div class="synth">
+    <p>Bij deze Vlaamse respondenten is <span class="mk">laag vertrouwen in media en overheid de sterkste correlaat van complotdenken</span>, en epistemisch wantrouwen draagt daar onafhankelijk aan bij. Trust en mistrust correleren niet en gedragen zich in deze steekproef als aparte dimensies.</p>
+    <p class="small">Dat sluit aan bij Pierre (2020): wanneer gezaghebbende stemmen wegvallen, ontstaat een epistemisch vacuüm. Implicaties: investeren in mediawijsheid vanaf jonge leeftijd, transparante en inclusieve communicatie door media en overheid, en platformverantwoordelijkheid. De thesis benadrukt dat de verantwoordelijkheid voor dat wantrouwen ook bij media, overheid en platformen ligt. Replicatie met een representatieve, grotere steekproef, bijvoorbeeld via de SV-bevraging van Statistiek Vlaanderen (± 6 000 Vlamingen), is een mogelijke volgende stap.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="lbl-m" style="color:var(--ink)">Referenties (selectie, APA 7)</span>
+  <ol class="refs">
+    <li>Campbell, C., Tanzer, M., Saunders, R., Booker, T., Allison, E., Li, E., O’Dowda, C., Luyten, P., &amp; Fonagy, P. (2021). Development and validation of a self-report measure of epistemic trust. <i>PLoS ONE, 16</i>(4), e0250264. https://doi.org/10.1371/journal.pone.0250264</li>
+    <li>Kay, C. S., &amp; Slovic, P. (2023). The generic conspiracist beliefs scale – 5: A short-form measure of conspiracist ideation. <i>Journal of Research in Personality, 102</i>, 104315. https://doi.org/10.1016/j.jrp.2022.104315</li>
+    <li>Lewandowsky, S., Ecker, U. K. H., &amp; Cook, J. (2017). Beyond misinformation: Understanding and coping with the “post-truth” era. <i>Journal of Applied Research in Memory and Cognition, 6</i>(4), 353–369. https://doi.org/10.1016/j.jarmac.2017.07.008</li>
+    <li>Pierre, J. M. (2020). Mistrust and misinformation: A two-component, socio-epistemic model of belief in conspiracy theories. <i>Journal of Social and Political Psychology, 8</i>(2), 617–641. https://doi.org/10.5964/jspp.v8i2.1362</li>
+    <li>Statistiek Vlaanderen. (2024). <i>Statistiek Vlaanderen-bevraging (SV-bevraging)</i>. https://www.vlaanderen.be/statistiek-vlaanderen/bevragingen/sv-bevraging</li>
+    <li>Van Sande, V. (2025). <i>De macht van misleiding: Een kwantitatieve analyse van epistemisch vertrouwen, mediavertrouwen en complotdenken bij Vlamingen</i> [Masterproef]. Universiteit Antwerpen.</li>
+    <li>World Economic Forum. (2024). <i>Global risks report 2024</i>. https://www.weforum.org/publications/global-risks-report-2024</li>
+  </ol>
+  <p class="small">Alle cijfers komen uit de masterproef. Betrouwbaarheidsintervallen voor r en β zijn hier bijkomend berekend uit de gerapporteerde waarden.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const N=241;
+const fmt=(x,d=2)=>{const s=Math.abs(x).toFixed(d).replace(/^0(?=\.)/,"");return (x<0?"−":"")+s;};
+const nl=(x,d=2)=>x.toFixed(d).replace(".",",").replace("-","−");
+/* APA-notatie voor statistieken: punt als decimaalteken; nl() blijft voor percentages in lopende tekst */
+const nd=(x,d=2)=>x.toFixed(d).replace("-","−");
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs){if(k==="text")e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
+function svgIn(container,w,h){container.innerHTML="";const s=el("svg",{viewBox:`0 0 ${w} ${h}`,width:w,height:h});s.style.width="100%";s.style.height="auto";container.appendChild(s);return s;}
+function fisherCI(r,n=N){const z=Math.atanh(r),se=1/Math.sqrt(n-3),c=1.959964;return [Math.tanh(z-c*se),Math.tanh(z+c*se)];}
+const dl=ms=>`animation-delay:${ms}ms`;
+const widthOf=c=>Math.round(c.getBoundingClientRect().width||c.parentElement.getBoundingClientRect().width||600);
+const MONO="var(--f-mono)";
+function hatch(svg,id,col){const d=el("defs",{},svg),p=el("pattern",{id,width:5,height:5,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},d);el("rect",{width:5,height:5,fill:"var(--sheet)"},p);el("line",{x1:0,y1:0,x2:0,y2:5,stroke:col,"stroke-width":2.2},p);}
+function sq(s,x,y,size,o){return el("rect",Object.assign({x:x-size/2,y:y-size/2,width:size,height:size},o),s);}
+
+const tip=document.getElementById("tip");
+function showTip(html,x,y){tip.innerHTML=html;tip.style.opacity=1;const r=tip.getBoundingClientRect();let L=x+14,T=y+14;if(L+r.width>innerWidth-8)L=x-r.width-14;if(T+r.height>innerHeight-8)T=y-r.height-14;tip.style.left=Math.max(8,L)+"px";tip.style.top=Math.max(8,T)+"px";}
+const tipAt=e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(t)showTip(t.getAttribute("data-tip"),e.clientX,e.clientY);else tip.style.opacity=0;};
+document.addEventListener("pointermove",tipAt);document.addEventListener("pointerdown",tipAt);
+addEventListener("scroll",()=>{tip.style.opacity=0;},{passive:true});
+const prog=document.getElementById("prog");
+addEventListener("scroll",()=>{const h=document.documentElement;prog.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+"%";},{passive:true});
+
+/* minigrafieken bij de kernbevindingen */
+function miniScale(id,r,ci,col,filled){
+  const box=document.getElementById(id);const W=Math.max(150,Math.min(220,widthOf(box)));const s=svgIn(box,W,28);
+  const x=v=>6+(v+1)/2*(W-12);
+  el("line",{x1:x(-1),x2:x(1),y1:14,y2:14,stroke:"var(--rule-2)"},s);
+  [-1,-.5,0,.5,1].forEach(t=>el("line",{x1:x(t),x2:x(t),y1:t===0?4:10,y2:t===0?24:18,stroke:t===0?"var(--ink)":"var(--rule-2)","stroke-width":t===0?1.5:1},s));
+  el("line",{x1:x(ci[0]),x2:x(ci[1]),y1:14,y2:14,stroke:col,"stroke-width":2,class:"a-gx"},s);
+  [ci[0],ci[1]].forEach(v=>el("line",{x1:x(v),x2:x(v),y1:10,y2:18,stroke:col,"stroke-width":1.5},s));
+  sq(s,x(r),14,9,{fill:filled?col:"var(--sheet)",stroke:col,"stroke-width":1.5,class:"a-pop",style:dl(300)});
+}
+function drawMinis(){
+  const b=document.getElementById("mini-n");const W=Math.max(160,Math.min(220,widthOf(b)));const cols=41,sp=(W-2)/cols,s=svgIn(b,W,Math.ceil(241/cols)*sp+2);
+  for(let i=0;i<241;i++)el("rect",{x:1+(i%cols)*sp+sp*.12,y:1+Math.floor(i/cols)*sp+sp*.12,width:sp*.76,height:sp*.76,fill:"var(--ink)",class:"a-pop",style:dl(i*3)},s);
+  miniScale("mini-r",-.542,fisherCI(-.542),"var(--neg)",true);
+  const c=document.getElementById("mini-r2");const W2=Math.max(150,Math.min(220,widthOf(c)));const s2=svgIn(c,W2,28);
+  el("rect",{x:.5,y:9.5,width:W2-1,height:9,fill:"none",stroke:"var(--rule-2)"},s2);
+  el("rect",{x:.5,y:9.5,width:(W2-1)*.327,height:9,fill:"var(--ink)",class:"a-gxl"},s2);
+  miniScale("mini-tm",-.078,fisherCI(-.078),"var(--muted)",false);
+}
+
+/* rijen voor Likert-schalen en α */
+function scaleRows(id,items,opt){
+  const box=document.getElementById(id);box.innerHTML="";
+  const lo=opt.lo,hi=opt.hi;
+  items.forEach(it=>{
+    const row=document.createElement("div");row.className="row";row.setAttribute("data-tip",it.tip);
+    const l=document.createElement("div");l.className="lbl";l.innerHTML=it.label+(it.sub?`<small>${it.sub}</small>`:"");row.appendChild(l);
+    row.appendChild(el("svg",{viewBox:"0 0 400 44",preserveAspectRatio:"none"}));
+    box.appendChild(row);
+  });
+  const axis=document.createElement("div");axis.className="axis-row";axis.innerHTML="<div></div>";
+  const as=el("svg",{viewBox:"0 0 400 30",preserveAspectRatio:"none"});axis.appendChild(as);box.appendChild(axis);
+  return function draw(){
+    const svgs=box.querySelectorAll(".row svg");
+    const W=Math.max(200,Math.round((svgs[0]&&svgs[0].getBoundingClientRect().width)||400));
+    const pad=12,x=v=>pad+(v-lo)/(hi-lo)*(W-2*pad),Y=29;
+    svgs.forEach((s,i)=>{
+      const it=items[i];s.setAttribute("viewBox",`0 0 ${W} 44`);s.innerHTML="";
+      if(opt.kind==="bar"){
+        const hid=id+"-h"+i;hatch(s,hid,"var(--neg)");
+        el("rect",{x:x(lo),y:Y-5,width:x(hi)-x(lo),height:10,fill:"var(--cell0)"},s);
+        const below=it.m<opt.ref;
+        el("rect",{x:x(lo),y:Y-5,width:x(it.m)-x(lo),height:10,fill:below?`url(#${hid})`:"var(--ink)",stroke:below?"var(--neg)":"none","stroke-width":1,class:"a-gxl",style:dl(i*90)},s);
+        el("line",{x1:x(opt.ref),x2:x(opt.ref),y1:Y-11,y2:Y+11,stroke:"var(--ink)","stroke-width":1.5},s);
+        el("text",{x:Math.min(x(it.m),W-34),y:12,"text-anchor":"middle","font-family":MONO,"font-size":11,"font-weight":500,fill:below?"var(--neg)":"var(--ink)",class:"a-fade",style:dl(400+i*90),text:it.valText},s);
+      }else{
+        el("line",{x1:x(lo),x2:x(hi),y1:Y,y2:Y,stroke:"var(--rule-2)"},s);
+        opt.ticks.forEach(t=>el("line",{x1:x(t),x2:x(t),y1:Y-3,y2:Y+3,stroke:"var(--rule-2)"},s));
+        if(opt.ref!=null)el("line",{x1:x(opt.ref),x2:x(opt.ref),y1:Y-10,y2:Y+10,stroke:"var(--ink)","stroke-width":1.5},s);
+        const a=Math.max(lo,it.m-it.sd),b=Math.min(hi,it.m+it.sd);
+        el("rect",{x:x(a),y:Y-4,width:x(b)-x(a),height:8,fill:"var(--band)",class:"a-gx",style:dl(i*90)},s);
+        sq(s,x(it.m),Y,11,{fill:"var(--ink)",stroke:"var(--sheet)","stroke-width":1.5,class:"a-pop",style:dl(250+i*90)});
+        el("text",{x:Math.min(Math.max(x(it.m),18),W-18),y:12,"text-anchor":"middle","font-family":MONO,"font-size":11,"font-weight":500,fill:"var(--ink)",class:"a-fade",style:dl(400+i*90),text:it.valText},s);
+      }
+    });
+    as.setAttribute("viewBox",`0 0 ${W} 30`);as.innerHTML="";
+    opt.ticks.forEach(t=>el("text",{x:x(t),y:12,"text-anchor":"middle","font-family":MONO,"font-size":10.5,fill:"var(--muted)",text:opt.tickFmt?opt.tickFmt(t):String(t)},as));
+    if(opt.axisL)el("text",{x:x(lo),y:27,"text-anchor":"start","font-size":10.5,fill:"var(--muted)",text:opt.axisL},as);
+    if(opt.axisR)el("text",{x:x(hi),y:27,"text-anchor":"end","font-size":10.5,fill:"var(--muted)",text:opt.axisR},as);
+  };
+}
+const percItems=[
+  ["Ik geloof dat sociale media een belangrijke rol spelen in de verspreiding van foutieve of misleidende informatie.",4.54,.67,5],
+  ["Ik heb het gevoel dat ik tegenwoordig vaker misinformatie tegenkom dan vroeger.",4.21,.82,4],
+  ["Ik zou het nuttig vinden om over meer tools of tips te beschikken om misinformatie sneller te herkennen.",4.02,.94,4],
+  ["Ik vind het steeds moeilijker om te bepalen wat waar is in de media.",3.69,.98,4],
+  ["Ik vertrouw op factchecks wanneer ze extra context toevoegen aan berichten op sociale media.",3.43,.96,4]
+].map(([l,m,sd,md])=>({label:l,m,sd,valText:nd(m),tip:`<b>${l}</b><br><span class="mono">M = ${nd(m)} · Mdn = ${md} · SD = ${nd(sd)}</span>`}));
+const drawPerc=scaleRows("perc",percItems,{lo:1,hi:5,ticks:[1,2,3,4,5],ref:3,axisL:"volledig oneens",axisR:"volledig eens"});
+const alphaItems=[
+  {label:"Mediavertrouwen",sub:"6 items · eigen samenstelling",m:.88},
+  {label:"Complotdenken",sub:"GCB-5 · 5 items · origineel .71–.80",m:.87},
+  {label:"Credulity",sub:"ETMCQ · 4 items",m:.72},
+  {label:"Mistrust",sub:"ETMCQ · 4 items",m:.53},
+  {label:"Trust",sub:"ETMCQ · 4 items",m:.45}
+].map(d=>({...d,valText:"α = "+fmt(d.m),tip:`<b>${d.label}</b><br><span class="mono">α = ${fmt(d.m)}</span>${d.m<.7?"<br>Onder de grens van .70":""}`}));
+const drawAlpha=scaleRows("alpha",alphaItems,{kind:"bar",lo:0,hi:1,ticks:[0,.25,.5,.7,1],ref:.7,tickFmt:t=>t===0?"0":t===1?"1":fmt(t)});
+const meanItems=[
+  {label:"Trust",sub:"vertrouwen in anderen",m:3.89,sd:.45},
+  {label:"Mediavertrouwen",sub:"media en overheid",m:3.25,sd:.77},
+  {label:"Mistrust",sub:"wantrouwen",m:2.71,sd:.59},
+  {label:"Complotdenken",sub:"GCB-5",m:2.26,sd:.91},
+  {label:"Credulity",sub:"goedgelovigheid",m:2.22,sd:.73}
+].map(d=>({...d,valText:nd(d.m),tip:`<b>${d.label}</b><br><span class="mono">M = ${nd(d.m)} · SD = ${nd(d.sd)}</span>`}));
+const drawMeans=scaleRows("means",meanItems,{lo:1,hi:5,ticks:[1,2,3,4,5],ref:3,axisL:"laag",axisR:"hoog"});
+
+/* diagram van Pierre */
+function drawPierre(){
+  const s=document.getElementById("pierre");s.innerHTML="";
+  const defs=el("defs",{},s);
+  [["ink","var(--ink)"],["mut","var(--muted)"]].forEach(([k,c])=>{const m=el("marker",{id:"ar-"+k,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"},defs);el("path",{d:"M0,1 L9,5 L0,9 z",fill:c},m);});
+  el("text",{x:20,y:16,"font-family":MONO,"font-size":10.5,"letter-spacing":".09em",fill:"var(--muted)",text:"ANTECEDENTEN"},s);
+  el("text",{x:20,y:404,"font-family":MONO,"font-size":10.5,"letter-spacing":".09em",fill:"var(--muted)",text:"PREDISPOSITIES"},s);
+  const lab=(x,y,t)=>{const w=t.length*6.7+24;el("rect",{x:x-w/2,y:y-14,width:w,height:28,fill:"var(--sheet)",stroke:"var(--rule-2)"},s);el("text",{x,y:y+4.5,"text-anchor":"middle","font-size":12.5,fill:"var(--ink-2)",text:t},s);};
+  const top=[["Schending van vertrouwen",120],["Dreiging, trauma, onzekerheid",345],["Racisme, xenofobie",565],["Achterdocht, paranoia",785]];
+  const bot=[["Need for closure, controle",120],["Need for uniqueness",345],["Confirmation & attributiebias",565],["Weinig analytisch denken",785]];
+  top.forEach(([t,x])=>{const tx=450+(x-450)*.3;el("path",{d:`M${x},62 C${x},100 ${tx},92 ${tx},126`,fill:"none",stroke:"var(--muted)","stroke-width":1,"marker-end":"url(#ar-mut)"},s);lab(x,46,t);});
+  bot.forEach(([t,x])=>{const tx=450+(x-450)*.3;el("path",{d:`M${x},350 C${x},312 ${tx},320 ${tx},288`,fill:"none",stroke:"var(--muted)","stroke-width":1,"marker-end":"url(#ar-mut)"},s);lab(x,366,t);});
+  const box=(y,label,sub)=>{el("rect",{x:255,y,width:390,height:62,fill:"var(--sheet)",stroke:"var(--ink)","stroke-width":2},s);
+    el("rect",{x:255,y:y-1,width:70,height:15,fill:"var(--ink)"},s);el("text",{x:262,y:y+10,"font-family":MONO,"font-size":9,"letter-spacing":".1em",fill:"var(--sheet)",text:"GEMETEN"},s);
+    el("text",{x:450,y:y+33,"text-anchor":"middle","font-family":"var(--f-disp)","font-weight":800,"font-size":19,style:"font-stretch:80%",fill:"var(--ink)",text:label},s);
+    el("text",{x:450,y:y+51,"text-anchor":"middle","font-family":MONO,"font-size":10.5,fill:"var(--ink-2)",text:sub},s);};
+  box(132,"Epistemisch wantrouwen","mistrust · trust · mediavertrouwen");
+  box(222,"Misinformatieverwerking","credulity · complotdenken (GCB-5)");
+  el("path",{d:"M432,196 L432,218",stroke:"var(--ink)","stroke-width":2.2,"marker-end":"url(#ar-ink)"},s);
+  el("path",{d:"M468,218 L468,198",stroke:"var(--ink)","stroke-width":1.1,"marker-end":"url(#ar-ink)"},s);
+  el("text",{x:660,y:211,"font-family":MONO,"font-size":10.5,fill:"var(--ink-2)",text:"wederzijdse versterking"},s);
+}
+
+/* eenheidsgrafiek van de steekproef (vakjes) */
+const dotsSvg=document.getElementById("dots");
+const TOTAL=314;
+const STEPS=[
+  {groups:[{label:"Bruto respons",n:314}],hl:[0]},
+  {groups:[{label:"Behouden",n:241},{label:"Niet in Vlaanderen",short:"Buiten VL",n:26,x:1},{label:"Buiten 18–65",short:"Leeftijd",n:12,x:1},{label:"Geen akkoord",short:"Akkoord",n:8,x:1},{label:"Onvolledig",n:27,x:1}],hl:[0]},
+  {groups:[{label:"Vrouw",n:178},{label:"Man",n:60},{label:"Anders",n:2},{label:"Liever niet",short:"n.v.t.",n:1}],hl:[0]},
+  {groups:[{label:"Secundair",n:24},{label:"Bachelor",n:111},{label:"Master",n:103},{label:"Doctoraat",n:3}],hl:[1,2]},
+  {groups:[{label:"Geen",n:13},{label:"<30 min",n:24},{label:"30–60 min",n:55},{label:"1–2 u",n:66},{label:"2–3 u",n:50},{label:"3–4 u",n:24},{label:">4 u",n:9}],hl:[3]}
+];
+let curStep=0,dotEls=[],dotW=0;
+function layoutStep(si,W){
+  const st=STEPS[si],G=st.groups.length,gap=G>4?10:20,H=W<520?320:380,labelH=42,topH=34;
+  let best=null;
+  for(let s=18;s>=5;s-=.5){for(let c=1;c<=40;c++){const gw=c*s,tw=G*gw+(G-1)*gap;if(tw>W)break;const maxN=Math.max(...st.groups.map(g=>g.n));const h=Math.ceil(maxN/c)*s;if(h<=H-labelH-topH){const minLabel=G>4?(W<480?40:54):64;if(gw<minLabel&&G>1)continue;best={s,c};break;}}if(best)break;}
+  if(!best)best={s:5,c:Math.ceil(TOTAL/40)};
+  const {s,c}=best,gw=c*s,tw=G*gw+(G-1)*gap,x0=(W-tw)/2,base=H-labelH;
+  const pos=[],labels=[];
+  st.groups.forEach((g,gi)=>{const gx=x0+gi*(gw+gap);for(let i=0;i<g.n;i++){const col=i%c,row=Math.floor(i/c);pos.push({x:gx+col*s+s/2,y:base-row*s-s/2,sz:Math.max(3,s*.72),g:gi,ex:!!g.x});}
+    labels.push({x:gx+gw/2,x0:gx,x1:gx+gw,y:base+18,label:(W<480&&g.short)?g.short:g.label,n:g.n,top:base-Math.ceil(g.n/c)*s-10,hl:st.hl.includes(gi),ex:!!g.x,gw});});
+  return {pos,labels,H,base};
+}
+function renderDots(force){
+  const W=Math.round(Math.max(300,Math.min(680,dotsSvg.parentElement.getBoundingClientRect().width)));
+  const L=layoutStep(curStep,W);
+  if(force||W!==dotW||!dotEls.length){
+    dotW=W;dotsSvg.innerHTML="";dotEls=[];
+    el("g",{id:"gbase"},dotsSvg);
+    for(let i=0;i<TOTAL;i++)dotEls.push(el("rect",{class:"dot",x:-2,y:-2,width:4,height:4},dotsSvg));
+    el("g",{id:"glabels"},dotsSvg);
+  }
+  dotsSvg.setAttribute("viewBox",`0 0 ${W} ${L.H}`);
+  const st=STEPS[curStep];
+  dotEls.forEach((d,i)=>{
+    const p=L.pos[i];
+    if(!p){d.style.opacity=0;return;}
+    d.setAttribute("x",-p.sz/2);d.setAttribute("y",-p.sz/2);d.setAttribute("width",p.sz);d.setAttribute("height",p.sz);
+    d.style.transform=`translate(${p.x}px,${p.y}px)`;d.style.opacity=1;
+    if(p.ex){d.style.fill="var(--bg)";d.style.stroke="var(--muted)";d.style.strokeWidth="1";}
+    else{d.style.stroke="none";d.style.fill=st.hl.includes(p.g)?"var(--ink)":"var(--rule-2)";}
+  });
+  dotsSvg.setAttribute("aria-label","Eenheidsgrafiek, elk vakje is één respondent: "+st.groups.map(g=>g.label+" "+g.n).join(", "));
+  const gb=dotsSvg.querySelector("#gbase");gb.innerHTML="";
+  const g=dotsSvg.querySelector("#glabels");g.innerHTML="";
+  const small=W<480;
+  L.labels.forEach(l=>{
+    el("line",{x1:l.x0-2,x2:l.x1+2,y1:L.base+4,y2:L.base+4,stroke:l.hl?"var(--ink)":"var(--rule-2)","stroke-width":l.hl?2:1},gb);
+    el("text",{x:l.x,y:l.y,"text-anchor":"middle","font-size":small?10.5:12,fill:l.ex?"var(--muted)":"var(--ink)","font-weight":l.hl?700:400,text:l.label},g);
+    if(curStep>=2)el("text",{x:l.x,y:l.y+15,"text-anchor":"middle","font-family":MONO,"font-size":small?9.5:10.5,fill:"var(--muted)",text:nl(100*l.n/241,1)+" %"},g);
+    const fs=Math.max(11,Math.min(curStep===0?30:22,l.gw/2.4));
+    el("text",{x:l.x,y:l.top,"text-anchor":"middle","font-family":MONO,"font-size":fs,"font-weight":500,fill:l.hl?"var(--ink)":"var(--muted)",text:l.n},g);
+  });
+}
+function setStep(i){if(i===curStep)return;curStep=i;document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",+s.dataset.step===i));renderDots(false);}
+document.querySelector('.step[data-step="0"]').classList.add("on");
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setStep(+e.target.dataset.step);});},{rootMargin:"-45% 0px -45% 0px"});
+  document.querySelectorAll(".step").forEach(s=>io.observe(s));
+}
+
+/* correlaties */
+const V=["MV","T","M","C","GCB","SM"];
+const VN={MV:"Mediavertrouwen",T:"Trust",M:"Mistrust",C:"Credulity",GCB:"Complotdenken",SM:"Sociaal mediagebruik"};
+const VS={MV:"Mediavertr.",T:"Trust",M:"Mistrust",C:"Credulity",GCB:"Complotd.",SM:"Soc. media"};
+const COR=[
+  ["MV","GCB",-.542,"< .001"],["M","GCB",.292,"< .001"],["C","M",.350,"< .001"],["C","GCB",.252,"< .001"],
+  ["C","MV",-.243,"< .001"],["M","MV",-.200,".002"],["C","T",.167,".009"],["T","GCB",.010,".878"],
+  ["T","MV",.114,".078"],["M","T",-.078,".230"],["SM","T",.128,".047"],["SM","M",.137,".033"],["SM","C",.194,".003"],
+  ["SM","GCB",.07,"n.s."],["SM","MV",null,"n.s."]
+];
+const sig=p=>p!=="n.s."&&parseFloat(p.replace("< ",""))<.05;
+const stars=p=>{if(!sig(p))return"";const v=parseFloat(p.replace("< ",""));return v<.01?"**":"*";};
+function getCor(a,b){return COR.find(c=>(c[0]===a&&c[1]===b)||(c[0]===b&&c[1]===a));}
+(function(){const tb=document.querySelector("#corrtable tbody");COR.forEach(([a,b,r,p])=>{const tr=document.createElement("tr");if(r==null){tr.innerHTML=`<td>${VN[a]} ↔ ${VN[b]}</td><td class="n">n.g.</td><td class="n">n.s.</td><td class="n">–</td><td class="n">–</td>`;}else{const [lo,hi]=fisherCI(r);tr.innerHTML=`<td>${VN[a]} ↔ ${VN[b]}</td><td class="n">${fmt(r,r===.07?2:3)}${stars(p)}</td><td class="n">${p}</td><td class="n">[${fmt(lo)}, ${fmt(hi)}]</td><td class="n">${fmt(r*r,3)}</td>`;}tb.appendChild(tr);});})();
+function strength(r){const a=Math.abs(r);return a<.1?"verwaarloosbaar":a<.3?"zwak":a<.5?"matig":"sterk";}
+function corTip(a,b,r,p){if(r==null)return`<b>${VN[a]} ↔ ${VN[b]}</b><br>Niet significant; waarde niet gerapporteerd.`;const [lo,hi]=fisherCI(r);return`<b>${VN[a]} ↔ ${VN[b]}</b><br><span class="mono">r = ${fmt(r)} · p ${p.startsWith("<")||p==="n.s."?p:"= "+p}<br>95 %-BI [${fmt(lo)}, ${fmt(hi)}]<br>gedeelde variantie ${nl(100*r*r,1)} %</span><br>${sig(p)?strength(r)+(r<0?", negatief":", positief"):"niet significant"}`;}
+const tone=(v,S)=>!S?"var(--muted)":v<0?"var(--neg)":"var(--pos)";
+
+function intervalPlot(box,rows,o){
+  const W=Math.max(320,Math.min(o.maxW||880,widthOf(box)));
+  const narrow=W<520,lw=narrow?(o.lwN||92):(o.lw||156),rw=narrow?0:(o.rw||120),rh=46,topPad=o.zones?28:8,H=topPad+rows.length*rh+30;
+  const s=svgIn(box,W,H);const x=v=>lw+(v-o.lo)/(o.hi-o.lo)*(W-lw-rw-12),yb=topPad+rows.length*rh;
+  if(o.zones){
+    const Z=[[-.8,-.5,"sterk",1],[-.5,-.3,"matig",.65],[-.3,-.1,"zwak",.35],[.1,.3,"zwak",.35],[.3,.5,"matig",.65],[.5,.6,"sterk",1]];
+    Z.forEach(([a,b,l,op])=>{const A=Math.max(a,o.lo),B=Math.min(b,o.hi);if(B<=A)return;el("rect",{x:x(A),y:topPad-4,width:x(B)-x(A),height:yb-topPad+8,fill:"var(--cell0)",opacity:op},s);
+      const zw=x(B)-x(A);if(zw>12)el("text",{x:(x(A)+x(B))/2,y:topPad-11,"text-anchor":"middle","font-family":MONO,"font-size":9.5,"letter-spacing":".06em",fill:"var(--muted)",text:zw>46?l.toUpperCase():l[0].toUpperCase()},s);});
+  }
+  el("line",{x1:x(o.lo),x2:x(o.hi),y1:yb+4,y2:yb+4,stroke:"var(--ink)","stroke-width":1},s);
+  o.ticks.forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:t===0?topPad-4:yb+4,y2:yb+9,stroke:"var(--ink)","stroke-width":t===0?1.4:1},s);el("text",{x:x(t),y:H-6,"text-anchor":"middle","font-family":MONO,"font-size":10.5,fill:"var(--ink-2)",text:t===0?"0":fmt(t,1)},s);});
+  const top=rows.reduce((m,d)=>Math.abs(d.v)>Math.abs(m.v)?d:m,rows[0]);
+  rows.forEach((d,i)=>{const y=topPad+i*rh+rh/2,col=tone(d.v,d.S),isTop=o.mark&&d===top;
+    const g=el("g",{class:"hrow","data-tip":d.tip},s);
+    el("rect",{class:"band",x:0,y:y-rh/2+2,width:W,height:rh-4,fill:"transparent"},g);
+    el("text",{x:lw-14,y:y+4.5,"text-anchor":"end","font-size":narrow?12:13.5,fill:"var(--ink)","font-weight":d.S?700:400,text:narrow?d.short:d.name},g);
+    el("line",{x1:x(d.l),x2:x(d.h),y1:y,y2:y,stroke:col,"stroke-width":2,class:"a-gx",style:dl(i*110)},g);
+    [d.l,d.h].forEach(v=>el("line",{x1:x(v),x2:x(v),y1:y-6,y2:y+6,stroke:col,"stroke-width":1.5,class:"a-fade",style:dl(300+i*110)},g));
+    sq(g,x(d.v),y,11,{fill:d.S?col:"var(--sheet)",stroke:col,"stroke-width":1.6,class:"a-pop",style:dl(250+i*110)});
+    if(!narrow){const tx=W-rw+10,tw=d.lab.length*6.9+10;
+      if(isTop)el("rect",{x:tx-5,y:y-9,width:tw,height:18,fill:"var(--mark)",class:"a-gxl",style:dl(700)},g);
+      el("text",{x:tx,y:y+4,"font-family":MONO,"font-size":11.5,"font-weight":d.S?600:400,fill:isTop?"var(--mark-ink)":(d.S?"var(--ink)":"var(--muted)"),text:d.lab},g);}
+    else el("text",{x:x(d.v),y:y-12,"text-anchor":"middle","font-family":MONO,"font-size":10,fill:d.S?"var(--ink)":"var(--muted)",text:fmt(d.v)},g);
+  });
+}
+function drawForest(){
+  const rows=["MV","M","C","SM","T"].map(k=>{const c=getCor(k,"GCB"),[l,h]=fisherCI(c[2]);return{v:c[2],l,h,S:sig(c[3]),name:VN[k],short:VS[k],lab:`r = ${fmt(c[2])}${stars(c[3])}`,tip:corTip(k,"GCB",c[2],c[3])};}).sort((a,b)=>a.v-b.v);
+  intervalPlot(document.getElementById("forest"),rows,{lo:-.8,hi:.6,ticks:[-.8,-.6,-.4,-.2,0,.2,.4,.6],zones:true,mark:true});
+}
+function drawMatrix(){
+  const box=document.getElementById("matrix");const W=Math.max(320,Math.min(640,widthOf(box)));
+  const lab=W<480?76:104,n=V.length-1,cell=Math.floor((W-lab-4)/n),H=n*cell+74;
+  const s=svgIn(box,W,H);const rowL={},colL={};
+  V.slice(1).forEach((a,ii)=>{const i=ii+1;
+    rowL[a]=el("text",{class:"mlab",x:lab-10,y:ii*cell+cell/2+4,"text-anchor":"end","font-size":W<480?10.5:12,fill:"var(--ink)",text:VS[a]},s);
+    V.forEach((b,j)=>{
+      if(j>=i)return;
+      const c=getCor(a,b);const x0=lab+j*cell,y0=ii*cell,r=c?c[2]:null,p=c?c[3]:"n.s.";
+      let fill="var(--cell0)",txtCol="var(--muted)",pct=0;
+      if(r!=null&&sig(p)){pct=Math.min(100,Math.round(Math.abs(r)/.6*100));fill=`color-mix(in oklab, ${r<0?"var(--neg)":"var(--pos)"} ${pct}%, var(--cell0))`;txtCol=pct>55?"var(--on-strong)":"var(--ink)";}
+      const g=el("g",{class:"mcell","data-tip":corTip(a,b,r,p)},s);
+      const rect=el("rect",{x:x0+1.5,y:y0+1.5,width:cell-3,height:cell-3,class:"a-pop",style:dl((ii+j)*45)},g);rect.style.fill=fill;
+      const t=el("text",{x:x0+cell/2,y:y0+cell/2+4,"text-anchor":"middle","font-family":MONO,"font-size":cell<50?10:12.5,"font-weight":pct>0?600:400,"pointer-events":"none",text:r==null?"n.g.":fmt(r)+stars(p)},g);t.style.fill=txtCol;
+      g.addEventListener("pointerenter",()=>{rowL[a].classList.add("hl");colL[b]&&colL[b].classList.add("hl");});
+      g.addEventListener("pointerleave",()=>{rowL[a].classList.remove("hl");colL[b]&&colL[b].classList.remove("hl");});
+    });
+  });
+  V.slice(0,-1).forEach((b,j)=>{const tx=lab+j*cell+cell/2+4,ty=n*cell+14;colL[b]=el("text",{class:"mlab",x:tx,y:ty,"text-anchor":"end",transform:`rotate(-40 ${tx} ${ty})`,"font-size":W<480?10.5:12,fill:"var(--ink)",text:VS[b]},s);});
+  const lg=document.getElementById("matrix-legend");const LW=Math.min(260,widthOf(lg)||260);const ls=svgIn(lg,LW,36);
+  const defs=el("defs",{},ls),gr=el("linearGradient",{id:"mgrad",x1:0,x2:1,y1:0,y2:0},defs);
+  [["0%","var(--neg)"],["50%","var(--cell0)"],["100%","var(--pos)"]].forEach(([o,c])=>el("stop",{offset:o,style:`stop-color:${c}`},gr));
+  el("rect",{x:6,y:4,width:LW-12,height:9,fill:"url(#mgrad)"},ls);
+  [["−.6",6,"start"],["0",LW/2,"middle"],["+.6",LW-6,"end"]].forEach(([t,x,a])=>el("text",{x,y:30,"text-anchor":a,"font-family":MONO,"font-size":10.5,fill:"var(--muted)",text:t},ls));
+}
+
+/* regressie */
+const REG=[
+  {k:"MV",B:-.594,SE:.066,b:-.501,t:-9.008,p:"< .001",mean:3.25,sd:.77},
+  {k:"M",B:.276,SE:.089,b:.178,t:3.099,p:".002",mean:2.71,sd:.59},
+  {k:"T",B:.144,SE:.111,b:.071,t:1.302,p:".194",mean:3.89,sd:.45},
+  {k:"C",B:.069,SE:.073,b:.056,t:.943,p:".347",mean:2.22,sd:.73}
+];
+const TCRIT=1.9701;
+function drawBeta(){
+  const rows=REG.map(d=>{const seb=d.SE*d.b/d.B,l=d.b-TCRIT*seb,h=d.b+TCRIT*seb;return{v:d.b,l,h,S:sig(d.p),name:VN[d.k],short:VS[d.k],lab:`β = ${fmt(d.b)}${stars(d.p)}`,
+    tip:`<b>${VN[d.k]}</b><br><span class="mono">B = ${nd(d.B,3)} (SE ${nd(d.SE,3)})<br>β = ${fmt(d.b,3)} · t = ${nd(d.t,3)} · p ${d.p.startsWith("<")?d.p:"= "+d.p}<br>95 %-BI β [${fmt(l)}, ${fmt(h)}]</span>`};});
+  intervalPlot(document.getElementById("beta"),rows,{lo:-.7,hi:.4,ticks:[-.6,-.4,-.2,0,.2,.4],lw:128,lwN:84,rw:96,maxW:600});
+}
+function drawWaffle(){
+  const box=document.getElementById("waffle");const W=Math.max(200,Math.min(300,widthOf(box)));
+  const cell=(W-2)/10,H=cell*10+50;const s=svgIn(box,W,H);
+  for(let i=0;i<100;i++){const col=i%10,row=9-Math.floor(i/10);const on=i<33;
+    el("rect",{x:col*cell+2.5,y:row*cell+2.5,width:cell-5,height:cell-5,fill:on?"var(--ink)":"transparent",stroke:on?"none":"var(--rule-2)","stroke-width":1,class:on?"a-pop":"",style:on?dl(i*16):"","data-tip":on?"Verklaard door het model (32,7 %)":"Onverklaard (67,3 %)"},s);}
+  el("text",{x:0,y:cell*10+32,"font-family":MONO,"font-size":24,"font-weight":500,fill:"var(--ink)",text:"32,7 %"},s);
+  el("text",{x:104,y:cell*10+31,"font-family":MONO,"font-size":11,fill:"var(--muted)",text:"adj. R² = .327"},s);
+}
+
+/* rekenblad */
+const CONST=2.724;const simVals={};
+const SIMDEF=[{k:"MV",lab:"Mediavertrouwen"},{k:"M",lab:"Mistrust"},{k:"T",lab:"Trust"},{k:"C",lab:"Credulity"}];
+const regBy=k=>REG.find(r=>r.k===k);
+function buildSim(){
+  const ctl=document.getElementById("simctl");ctl.innerHTML="";
+  SIMDEF.forEach(d=>{const r=regBy(d.k);simVals[d.k]=r.mean;
+    const wrap=document.createElement("div");
+    wrap.innerHTML=`<label for="sim-${d.k}"><span>${d.lab}${sig(r.p)?"":' <small class="ns">n.s.</small>'}</span><span class="mono" id="sv-${d.k}">${nd(r.mean)}</span></label><input type="range" id="sim-${d.k}" min="1" max="5" step="0.05" value="${r.mean}" aria-describedby="sf-${d.k}"><div class="flag" id="sf-${d.k}"></div>`;
+    ctl.appendChild(wrap);
+    wrap.querySelector("input").addEventListener("input",e=>{simVals[d.k]=+e.target.value;updSim();});
+  });
+  const note=document.createElement("p");note.className="small";note.textContent="Startwaarden = steekproefgemiddelden. Waarden verder dan 2 SD van het gemiddelde vallen buiten het gros van de data.";ctl.appendChild(note);
+  document.getElementById("simreset").addEventListener("click",()=>{SIMDEF.forEach(d=>{const r=regBy(d.k);simVals[d.k]=r.mean;document.getElementById("sim-"+d.k).value=r.mean;});updSim();});
+}
+function updSim(){
+  let y=CONST;SIMDEF.forEach(d=>{y+=regBy(d.k).B*simVals[d.k];});
+  SIMDEF.forEach(d=>{const r=regBy(d.k),v=simVals[d.k],inp=document.getElementById("sim-"+d.k);document.getElementById("sv-"+d.k).textContent=nd(v);
+    inp.style.setProperty("--fill",((v-1)/4*100)+"%");
+    document.getElementById("sf-"+d.k).textContent=Math.abs(v-r.mean)>2*r.sd?"Buiten ±2 SD: extrapolatie":"";});
+  const yc=Math.max(1,Math.min(5,y));
+  document.getElementById("predv").textContent=nd(yc)+(y<1||y>5?" (afgekapt)":"");
+  drawPredBar(yc);drawContrib();
+}
+function drawPredBar(y){
+  const box=document.getElementById("predbar");const W=Math.max(240,Math.min(520,widthOf(box)));const H=56;const s=svgIn(box,W,H);
+  const x=v=>10+(v-1)/4*(W-20);
+  el("line",{x1:x(1),x2:x(5),y1:30,y2:30,stroke:"var(--ink)","stroke-width":1},s);
+  [1,1.5,2,2.5,3,3.5,4,4.5,5].forEach(t=>{const big=Number.isInteger(t);el("line",{x1:x(t),x2:x(t),y1:big?24:27,y2:big?36:33,stroke:"var(--ink)","stroke-width":1},s);});
+  [1,2,3,4,5].forEach(t=>el("text",{x:x(t),y:52,"text-anchor":"middle","font-family":MONO,"font-size":10.5,fill:"var(--ink-2)",text:t},s));
+  el("path",{d:`M${x(2.26)-5},10 L${x(2.26)+5},10 L${x(2.26)},17 Z`,fill:"var(--muted)"},s);
+  const right=x(2.26)>W-120;
+  el("text",{x:x(2.26)+(right?-9:9),y:15,"text-anchor":right?"end":"start","font-family":MONO,"font-size":10,fill:"var(--muted)",text:"steekproef M = 2.26"},s);
+  el("rect",{x:x(y)-7,y:23,width:14,height:14,fill:"var(--ink)",stroke:"var(--sheet)","stroke-width":2},s);
+}
+function drawContrib(){
+  const box=document.getElementById("contrib");const W=Math.max(240,Math.min(520,widthOf(box)));
+  const rh=26,lw=118,H=SIMDEF.length*rh+8;const s=svgIn(box,W,H);const m=1.6,half=(W-lw-56)/2,cx=lw+half,x=v=>cx+v/m*half;
+  SIMDEF.forEach((d,i)=>{const r=regBy(d.k),c=r.B*(simVals[d.k]-r.mean),y=i*rh+rh/2+4;
+    el("line",{x1:lw,x2:lw+2*half,y1:y,y2:y,stroke:"var(--rule)"},s);
+    el("text",{x:lw-12,y:y+4,"text-anchor":"end","font-size":12,fill:"var(--ink)",text:d.lab},s);
+    const a=Math.min(x(0),x(c)),w=Math.abs(x(c)-x(0));
+    if(w>.5)el("rect",{x:a,y:y-6,width:w,height:12,fill:sig(r.p)?"var(--ink)":"var(--rule-2)"},s);
+    el("text",{x:c<0?a-6:a+w+6,y:y+4,"text-anchor":c<0?"end":"start","font-family":MONO,"font-size":10.5,fill:"var(--ink-2)",text:(c>=0?"+":"")+nd(c)},s);
+  });
+  el("line",{x1:cx,x2:cx,y1:0,y2:H,stroke:"var(--ink)","stroke-width":1.2},s);
+}
+
+/* netwerk rond sociaal mediagebruik */
+function drawNet(){
+  const box=document.getElementById("tri");const W=Math.max(300,Math.min(520,widthOf(box)));const H=Math.round(W*.86);const s=svgIn(box,W,H);
+  const P={T:[W*.16,H*.15],M:[W*.84,H*.15],SM:[W*.5,H*.5],C:[W*.5,H*.88]};
+  const E=[["T","M",-.078,".230",0],["T","C",.167,".009",1],["M","C",.350,"< .001",-1],["SM","T",.128,".047",0],["SM","M",.137,".033",0],["SM","C",.194,".003",0]];
+  const labs=[];
+  E.forEach(([a,b,r,p,bow],i)=>{const [x1,y1]=P[a],[x2,y2]=P[b],S=sig(p),col=tone(r,S);
+    const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,k=bow*W*.11,cx=mx+nx*k,cy=my+ny*k;
+    const d=bow?`M${x1},${y1} Q${cx},${cy} ${x2},${y2}`:`M${x1},${y1} L${x2},${y2}`;
+    const g=el("g",{class:"hrow","data-tip":corTip(a,b,r,p)},s);
+    el("path",{d,fill:"none",stroke:"transparent","stroke-width":22},g);
+    el("path",{d,fill:"none",stroke:col,"stroke-width":S?1.5+Math.abs(r)*16:1.2,pathLength:1,class:"a-draw",style:dl(i*140)},g);
+    labs.push([g,bow?(mx+cx)/2:mx,bow?(my+cy)/2:my,`${fmt(r)}${stars(p)}${S?"":" n.s."}`,S,i]);
+  });
+  Object.entries(P).forEach(([k,[x,y]])=>{const sm=k==="SM",w=sm?118:92,h=sm?44:30;
+    el("rect",{x:x-w/2,y:y-h/2,width:w,height:h,fill:sm?"var(--ink)":"var(--sheet)",stroke:"var(--ink)","stroke-width":1.5,class:"a-pop"},s);
+    if(sm){el("text",{x,y:y-3,"text-anchor":"middle","font-size":12,"font-weight":700,fill:"var(--sheet)",text:"Sociaal"},s);el("text",{x,y:y+12,"text-anchor":"middle","font-size":12,"font-weight":700,fill:"var(--sheet)",text:"mediagebruik"},s);}
+    else el("text",{x,y:y+4.5,"text-anchor":"middle","font-size":12.5,"font-weight":700,fill:"var(--ink)",text:VN[k]},s);
+  });
+  labs.forEach(([g,x,y,t,S,i])=>{const w=t.length*6.3+10;el("rect",{x:x-w/2,y:y-9,width:w,height:18,fill:"var(--sheet)",stroke:S?"var(--ink)":"var(--rule-2)","stroke-width":1,class:"a-fade",style:dl(600+i*140)},g);
+    el("text",{x,y:y+4,"text-anchor":"middle","font-family":MONO,"font-size":10.5,fill:S?"var(--ink)":"var(--muted)",class:"a-fade",style:dl(600+i*140),text:t},g);});
+}
+function drawSM(){
+  const box=document.getElementById("smbars");const W=Math.max(300,Math.min(560,widthOf(box)));const H=250;const s=svgIn(box,W,H);
+  const D=[["Geen",13],["<30 min",24],["30–60 min",55],["1–2 u",66],["2–3 u",50],["3–4 u",24],[">4 u",9]];
+  const top=24,bot=H-46,y=v=>bot-(v/70)*(bot-top),n=D.length,gw=(W-30)/n,bw=Math.min(40,gw-12);
+  [20,40,60].forEach(t=>{el("line",{x1:28,x2:W,y1:y(t),y2:y(t),stroke:"var(--rule)"},s);el("text",{x:22,y:y(t)+4,"text-anchor":"end","font-family":MONO,"font-size":10.5,fill:"var(--muted)",text:t},s);});
+  D.forEach(([l,v],i)=>{const cx=30+gw*i+gw/2,mode=i===3;
+    const g=el("g",{class:"hrow","data-tip":`<b>${l}</b><br><span class="mono">n = ${v} · ${nl(100*v/241,1)} %</span>`},s);
+    el("rect",{class:"band",x:cx-gw/2+2,y:top-14,width:gw-4,height:bot-top+14,fill:"transparent"},g);
+    el("rect",{x:cx-bw/2,y:y(v),width:bw,height:bot-y(v),fill:mode?"var(--ink)":"var(--rule-2)",class:"a-gy",style:dl(i*70)},g);
+    if(mode)el("rect",{x:cx-13,y:y(v)-20,width:26,height:15,fill:"var(--mark)",class:"a-gxl",style:dl(600)},g);
+    el("text",{x:cx,y:y(v)-8,"text-anchor":"middle","font-family":MONO,"font-size":mode?12:10.5,"font-weight":mode?600:400,fill:mode?"var(--mark-ink)":"var(--ink-2)",class:"a-fade",style:dl(400+i*70),text:v},g);
+    const tx=cx,ty=bot+15;el("text",{x:tx,y:ty,"text-anchor":W<420?"end":"middle",transform:W<420?`rotate(-35 ${tx} ${ty})`:"","font-size":10.5,fill:"var(--ink)","font-weight":mode?700:400,text:l},g);
+  });
+  el("line",{x1:28,x2:W,y1:bot,y2:bot,stroke:"var(--ink)","stroke-width":1.2},s);
+}
+
+/* geslacht */
+function drawGender(){
+  const box=document.getElementById("gender");const W=Math.max(300,Math.min(860,widthOf(box)));
+  const D=[["Trust",3.76,3.93,.39],["Mistrust",2.86,2.65,.37],["Complotdenken",2.06,2.33,.30]];
+  const narrow=W<480,lw=narrow?100:140,rw=narrow?0:96,rh=52,H=D.length*rh+32;const s=svgIn(box,W,H);
+  const lo=1.75,hi=4.1,x=v=>lw+(v-lo)/(hi-lo)*(W-lw-rw-14),yb=D.length*rh+4;
+  el("line",{x1:x(lo),x2:x(hi),y1:yb,y2:yb,stroke:"var(--ink)"},s);
+  [2,2.5,3,3.5,4].forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:4,y2:yb,stroke:"var(--rule)"},s);el("line",{x1:x(t),x2:x(t),y1:yb,y2:yb+5,stroke:"var(--ink)"},s);el("text",{x:x(t),y:H-6,"text-anchor":"middle","font-family":MONO,"font-size":10.5,fill:"var(--ink-2)",text:nd(t,1).replace(".0","")},s);});
+  D.forEach(([l,m,v,d],i)=>{const y=i*rh+rh/2+4;
+    const g=el("g",{class:"hrow","data-tip":`<b>${l}</b><br><span class="mono">man M = ${nd(m)} · vrouw M = ${nd(v)}<br>Cohens d = ${nd(d)} · p &lt; .05</span>`},s);
+    el("rect",{class:"band",x:0,y:y-rh/2+3,width:W,height:rh-6,fill:"transparent"},g);
+    el("text",{x:lw-14,y:y+4.5,"text-anchor":"end","font-size":13.5,"font-weight":700,fill:"var(--ink)",text:l},g);
+    el("line",{x1:x(m),x2:x(v),y1:y,y2:y,stroke:"var(--ink-2)","stroke-width":2,class:"a-gx",style:dl(i*120)},g);
+    sq(g,x(m),y,12,{fill:"var(--sheet)",stroke:"var(--ink-2)","stroke-width":1.8,class:"a-pop",style:dl(200+i*120)});
+    sq(g,x(v),y,12,{fill:"var(--ink)",class:"a-pop",style:dl(260+i*120)});
+    const left=m<v;
+    el("text",{x:x(m)+(left?-13:13),y:y+4,"text-anchor":left?"end":"start","font-family":MONO,"font-size":11,fill:"var(--ink-2)",text:nd(m)},g);
+    el("text",{x:x(v)+(left?13:-13),y:y+4,"text-anchor":left?"start":"end","font-family":MONO,"font-size":11,"font-weight":600,fill:"var(--ink)",text:nd(v)},g);
+    if(!narrow)el("text",{x:W-rw+12,y:y+4,"font-family":MONO,"font-size":11.5,fill:"var(--ink)",class:"a-fade",style:dl(500+i*120),text:`d = ${nd(d)}`},g);
+  });
+}
+
+/* onthullen: grafieken, lakbalken, markeringen */
+function armReveal(){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const figs=document.querySelectorAll(".fig"),rds=document.querySelectorAll(".rd:not(#hero-rd)"),mks=document.querySelectorAll(".mk");
+  const hero=document.getElementById("hero-rd");
+  if(!("IntersectionObserver" in window)||reduce){figs.forEach(f=>f.classList.add("play","done"));rds.forEach(r=>r.classList.add("open"));mks.forEach(m=>m.classList.add("on"));hero.classList.add("open");return;}
+  setTimeout(()=>hero.classList.add("open"),700);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;f.classList.add("play");io.unobserve(f);setTimeout(()=>f.classList.add("done"),2800);}}),{rootMargin:"0px 0px -12% 0px"});
+  figs.forEach(f=>io.observe(f));
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;setTimeout(()=>t.classList.add(t.classList.contains("rd")?"open":"on"),250);io2.unobserve(t);}}),{rootMargin:"0px 0px -22% 0px"});
+  rds.forEach(r=>io2.observe(r));mks.forEach(m=>io2.observe(m));
+}
+
+function drawAll(){drawMinis();drawPerc();drawAlpha();drawMeans();drawPierre();renderDots(true);drawForest();drawMatrix();drawBeta();drawWaffle();drawNet();drawSM();drawGender();updSim();}
+buildSim();drawAll();armReveal();
+let rt,lastW=innerWidth;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth!==lastW){lastW=innerWidth;drawAll();}},150);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawAll);
+})();
+</script>
