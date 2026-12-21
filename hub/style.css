@@ -517,7 +517,8 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 /* ---------- Voettekst ---------- */
 .voet {
   max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto;
-  padding: 28px var(--gutter) max(36px, env(safe-area-inset-bottom));
+  /* onderaan ruimte voor de knop "Terug naar mijn cv", die anders over de naam lag */
+  padding: 28px var(--gutter) calc(96px + env(safe-area-inset-bottom));
   display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 12px 32px;
   border-top: 1px solid var(--line);
   font-size: 14px; color: var(--dim);
@@ -567,6 +568,54 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
   /* zoals de grote foto's op het cv: op gsm van rand tot rand, zonder hoeken */
   .k-beeld { margin: 0 calc(-1 * var(--gutter)); border-radius: 0; box-shadow: none; }
   .k-link::after { border-radius: 0; }
+}
+
+/* ---------- Terug naar het cv ----------
+   Vaste knop linksonder (dec 2026, Victors vraag om een duidelijke maar stijlvolle
+   weg terug). Glas zoals de menubalk, hoeken zoals een zwevende knop op het cv
+   (--r-m), het pijltje in goud. Onder de menubalk en onder het venster van een app. */
+.terug {
+  position: fixed; z-index: 40;
+  left: var(--gutter); bottom: calc(20px + env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: 9px;
+  min-height: 44px; padding: 0 17px 0 14px;
+  border: 1px solid color-mix(in oklab, var(--line) 80%, var(--dim));
+  border-radius: var(--r-m);
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  font: 500 14.5px/1 var(--f-tekst); color: var(--ink); text-decoration: none;
+  transition: border-color .2s ease, background-color .35s ease;
+}
+.terug-pijl { color: var(--goud); font-size: 16px; transition: transform .25s var(--ease); }
+.terug:hover { border-color: var(--dim); }
+.terug:hover .terug-pijl { transform: translateX(-3px); }
+.terug:active { scale: .97; }
+
+/* Naar boven: rechtsonder, hetzelfde glas en dezelfde hoeken, pas zichtbaar na
+   anderhalve schermhoogte (main.js). Op gsm enkel het pijltje. */
+.naar-boven {
+  position: fixed; z-index: 40;
+  right: var(--gutter); bottom: calc(20px + env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 16px 0 13px;
+  border: 1px solid color-mix(in oklab, var(--line) 80%, var(--dim));
+  border-radius: var(--r-m);
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  font: 500 14.5px/1 var(--f-tekst); color: var(--ink); text-decoration: none;
+  opacity: 0; visibility: hidden; translate: 0 10px;
+  transition: opacity .3s ease, translate .4s var(--ease), visibility 0s linear .4s, border-color .2s ease, background-color .35s ease;
+}
+.naar-boven.zichtbaar { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+.nb-pijl { color: var(--goud); font-size: 16px; transition: transform .25s var(--ease); }
+.naar-boven:hover { border-color: var(--dim); }
+.naar-boven:hover .nb-pijl { transform: translateY(-3px); }
+.naar-boven:active { scale: .97; }
+@media (max-width: 700px) {
+  .naar-boven { padding: 0; width: 44px; justify-content: center; }
+  .nb-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {

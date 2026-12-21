@@ -201,3 +201,32 @@
     });
   });
 })();
+
+/* Naar boven (dec 2026, Victors vraag): rechtsonder, pas zichtbaar als je meer dan
+   anderhalve schermhoogte gescrold bent. Zolang hij verborgen is, krijgt hij geen
+   focus en leest een schermlezer hem niet. Na de sprong krijgt het merk de focus. */
+(function () {
+  var knop = document.querySelector('.naar-boven');
+  if (!knop) return;
+  var toon = null, raf = 0;
+  function zet() {
+    var aan = window.scrollY > window.innerHeight * 1.5;
+    if (aan === toon) return;
+    toon = aan;
+    knop.classList.toggle('zichtbaar', aan);
+    if (aan) knop.removeAttribute('aria-hidden'); else knop.setAttribute('aria-hidden', 'true');
+    knop.tabIndex = aan ? 0 : -1;
+  }
+  window.addEventListener('scroll', function () {
+    if (!raf) raf = requestAnimationFrame(function () { raf = 0; zet(); });
+  }, { passive: true });
+  window.addEventListener('resize', zet);
+  zet();
+  knop.addEventListener('click', function (e) {
+    e.preventDefault();
+    var rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: rustig ? 'auto' : 'smooth' });
+    var merk = document.querySelector('.merk');
+    if (merk) merk.focus({ preventScroll: true });
+  });
+})();

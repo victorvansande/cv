@@ -459,7 +459,7 @@
       const sleutel = a + b + t.toFixed(3);
       if (sleutel === vorig) return;
       vorig = sleutel;
-      for (const el of [laag, nav]) {
+      for (const el of [laag, nav, document.querySelector(".naar-boven")]) {
         if (!el) continue;
         el.style.setProperty("--bg-a", a);
         el.style.setProperty("--bg-b", b);
@@ -887,6 +887,36 @@
     zetLabel();
   }
 
+  /* ---- Naar boven ----
+     Een knop rechtsonder (dec 2026, Victors vraag): pas zichtbaar als je meer dan
+     anderhalve schermhoogte gescrold bent, en niet in de compacte weergave (die
+     heeft haar eigen balk onderaan). Zolang hij verborgen is, kan hij geen focus
+     krijgen en leest een schermlezer hem niet. Na de sprong krijgt de naam in de
+     menubalk de focus, zodat wie met het toetsenbord werkt ook boven staat. */
+  const naarBoven = document.querySelector(".naar-boven");
+  if (naarBoven) {
+    let toon = null;
+    const zetBoven = () => {
+      const aan = wortel.dataset.view !== "compact" && scrollY > innerHeight * 1.5;
+      if (aan === toon) return;
+      toon = aan;
+      naarBoven.classList.toggle("zichtbaar", aan);
+      naarBoven.toggleAttribute("aria-hidden", !aan);
+      naarBoven.tabIndex = aan ? 0 : -1;
+    };
+    let bovenRaf = 0;
+    addEventListener("scroll", () => { if (!bovenRaf) bovenRaf = requestAnimationFrame(() => { bovenRaf = 0; zetBoven(); }); }, { passive: true });
+    addEventListener("resize", zetBoven);
+    new MutationObserver(zetBoven).observe(wortel, { attributes: true, attributeFilter: ["data-view"] });
+    zetBoven();
+    naarBoven.addEventListener("click", (e) => {
+      e.preventDefault();
+      scrollTo({ top: 0, behavior: geenBeweging() ? "auto" : "smooth" });
+      const merk = document.querySelector(".nav a");
+      if (merk) merk.focus({ preventScroll: true });
+    });
+  }
+
   /* ---- Welke sectie is in beeld: het menu-item onderlijnen ----
      De sectie waar een leeslijn iets boven het midden van het scherm door
      loopt. Onderaan gekomen wint de laatste sectie, ook als ze korter is dan
@@ -959,6 +989,7 @@
       /* het zonnetje in de knop licht/donker kleurt mee (dec 2026, Victors vraag):
          het accent van het hoofdstuk in beeld, in de hero dus goud zoals voorheen */
       if (modeBtn) modeBtn.style.setProperty("--c-zon", k);
+      if (naarBoven) naarBoven.style.setProperty("--nb-acc", k);
       const terug = scrollY < navY; navY = scrollY;
       if (!oud || geenBeweging() || !navStreep.animate) return;
       if (navLoop) navLoop.cancel();

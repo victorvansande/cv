@@ -2235,3 +2235,38 @@ dialog.reel.auto .reel-over { display: inline; font-size: 12px; font-weight: 600
 }
 @media (prefers-reduced-motion: reduce) { dialog.reel[open] { animation: none; } }
 :root[data-motion="reduce"] dialog.reel[open] { animation: none; }
+
+/* ---------- Naar boven ----------
+   Rechtsonder, pas na anderhalve schermhoogte (main.js "Naar boven"; dec 2026,
+   Victors vraag: duidelijk, maar niet storend). Hetzelfde glas als de menubalk,
+   met de mengtint van de achtergrond (--bg-a, --bg-b, --bg-t, gezet door main.js),
+   hoeken van een zwevende knop (--r-m), het pijltje in het accent van het
+   hoofdstuk in beeld (--nb-acc). Op gsm enkel het pijltje. Onder de menubalk en
+   onder elk venster. */
+.naar-boven {
+  --nb-bg: color-mix(in oklab, var(--bg-a, var(--c-bg)), var(--bg-b, var(--c-bg)) var(--bg-t, 0%));
+  position: fixed; z-index: 95;
+  right: var(--gutter); bottom: calc(20px + env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 16px 0 13px;
+  border: 1px solid rgb(var(--c-edge) / .22); border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--nb-bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  color: var(--c-ink); font-size: .87rem; font-weight: 500; text-decoration: none;
+  opacity: 0; visibility: hidden; translate: 0 10px;
+  transition: opacity .3s ease, translate .4s cubic-bezier(.32, .72, 0, 1), visibility 0s linear .4s, border-color .2s ease;
+}
+.naar-boven.zichtbaar { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+.nb-pijl { color: var(--nb-acc, var(--c-ink)); font-size: 1rem; transition: transform .25s cubic-bezier(.32, .72, 0, 1), color .9s cubic-bezier(.45, .05, .25, 1); }
+@media (hover: hover) {
+  .naar-boven:hover { border-color: rgb(var(--c-edge) / .5); }
+  .naar-boven:hover .nb-pijl { transform: translateY(-3px); }
+}
+.naar-boven:active { scale: .97; }
+.naar-boven:focus-visible { outline: 2px solid var(--nb-acc, var(--c-ink)); outline-offset: 3px; }
+@media (max-width: 700px) {
+  .naar-boven { padding: 0; width: 44px; justify-content: center; }
+  .nb-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .naar-boven { translate: none; } }

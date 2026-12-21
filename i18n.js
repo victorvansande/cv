@@ -16,6 +16,7 @@ window.I18N = {
     nav_werk: `Portfolio`,
     nav_over: `About`,
     nav_opleiding: `Education`,
+    naar_boven: `Back to top`,
     nav_ervaring: `Experience`,
     nav_contact: `Contact`,
 

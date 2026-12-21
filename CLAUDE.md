@@ -483,6 +483,14 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   dan herrekent elk beeld de stijl van de hele pagina. Zonder script houdt elke
   sectie haar vaste achtergrond; in de compacte weergave staat de laag uit. Wie een
   sectie toevoegt, geeft ze een `.grade` met palet op die plaats, dan doet ze vanzelf mee.
+- **Naar boven** (dec 2026, Victors vraag): een knop rechtsonder (`.naar-boven`,
+  main.js "Naar boven", sleutel `naar_boven`), pas zichtbaar na anderhalve
+  schermhoogte en niet in de compacte weergave; op gsm enkel het pijltje. Glas met
+  de mengtint van de achtergrond (main.js geeft hem `--bg-a/b/t` zoals de menubalk),
+  het pijltje in het accent van het hoofdstuk in beeld (`--nb-acc`, waar ook
+  `--c-zon` gezet wordt). Verborgen is hij aria-hidden en niet te focussen. Na de
+  sprong krijgt de naam in de menubalk de focus. De hub heeft dezelfde knop, plus
+  links "Terug naar mijn cv" (zie `hub/README.md`).
 - **Scrollen zonder hover** (dec 2026, Victor vond het scrollen soms vreemd: plots
   sneller of stokkend): zolang de pagina scrolt, legt main.js een onzichtbaar schild
   over de inhoud (`.scrol-schild`, z-index 90, onder de menubalk), en 160 ms na de

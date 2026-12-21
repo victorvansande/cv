@@ -342,6 +342,14 @@ het ontwerp en over de stappen bij een wijziging.
   elk met een raster met titels, wat ook D7 had afgehandeld) en een "Inhoudstafel"
   (drie kolommen met alle titels en een voorbeeld bij hover; staat open, botst
   met D4). De fotogalerij bij Over mij houdt de oude regel.
+- **Naar boven en terug naar het cv** (21 dec 2026, Victors vraag: "duidelijk maar
+  stijlvol", "niet te hard storen"). Op het cv en de hub verschijnt rechtsonder een
+  knop "Naar boven" zodra je anderhalve schermhoogte gescrold bent; op de hub staat
+  links ook altijd "Terug naar mijn cv". Glas zoals de menubalk, hoeken van een
+  zwevende knop (`--r-m`), geen volledig ronde pil (de hoekenschaal). Op het cv
+  kleurt het pijltje mee met het hoofdstuk, zoals het zonnetje; op de hub is het
+  goud. Op gsm toont "Naar boven" enkel het pijltje, zodat beide knoppen naast
+  elkaar passen tot 320 px.
 - **"Opleidingen" in het meervoud** (21 dec 2026, Victors vraag: hij heeft er drie).
   De sectietitel, het menu, de compacte weergave, de showreel en de kop in de PDF's
   (ook de ATS-versie). Het label "Opleiding" in "In één oogopslag" blijft enkelvoud,

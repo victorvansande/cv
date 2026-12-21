@@ -29,7 +29,7 @@
   <link rel="preload" href="fonts/big-shoulders-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
 
   <!-- Taal en modus staan vast voor de eerste paint, zodat niets verspringt. -->
   <script>
@@ -68,6 +68,12 @@
       </button>
     </div>
   </header>
+
+  <!-- Terug naar het cv (dec 2026, Victors vraag): een vaste knop linksonder, zodat
+       de weg terug altijd in beeld is, ook diep in de lijst. Glas zoals de menubalk. -->
+  <a class="terug" href="../"><span class="terug-pijl" aria-hidden="true">←</span><span data-en="Back to my CV">Terug naar mijn cv</span></a>
+  <!-- Naar boven, rechtsonder, pas na anderhalve schermhoogte (zoals op het cv; main.js). -->
+  <a class="naar-boven" href="#" tabindex="-1" aria-hidden="true"><span class="nb-pijl" aria-hidden="true">↑</span><span class="nb-tekst" data-en="Back to top">Naar boven</span></a>
 
   <main id="inhoud">
     <section class="intro">
@@ -315,6 +321,6 @@
     <p class="voet-klein" data-en="Last updated Dec 2026.">Laatst bijgewerkt dec 2026.</p>
   </footer>
 
-  <script src="main.js?v=7" defer></script>
+  <script src="main.js?v=9" defer></script>
 </body>
 </html>

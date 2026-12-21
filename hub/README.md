@@ -81,6 +81,15 @@ behuizing staat op `.gsm::before`, omdat een element zijn eigen `cqw` niet kan
 gebruiken. De QR-codes zijn gemaakt met het npm-pakket `qrcode` en nagelezen met
 `jsqr`.
 
+## Terug naar het cv en naar boven
+
+Twee vaste knoppen onderaan (dec 2026, Victors vraag): links "Terug naar mijn cv"
+(`.terug`, altijd zichtbaar, naar `../`) en rechts "Naar boven" (`.naar-boven`,
+pas zichtbaar na anderhalve schermhoogte, op gsm enkel het pijltje; main.js
+onderaan). Glas zoals de menubalk, hoeken `--r-m`, het pijltje in goud. De voettekst
+heeft onderaan 96 px extra ruimte, anders lag de linkse knop over de naam. Het cv
+heeft dezelfde knop "Naar boven".
+
 ## Inhoud
 
 Onder de titel staat naast de inleiding een inhoudstafel (`nav.inhoud`) met alle
