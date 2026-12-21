@@ -38,7 +38,14 @@
     return d;
   };
 
-  let W = 0, tekst = "", tp = null, L = 1, off = 0, v = SNELHEID;
+  /* Tussen de herhalingen een pil, de vorm van het portret naast de naam in de
+     hero (afgeronde rechthoek, hoeken 14 % van de hoogte), in de grondkleur.
+     Victors keuze D (dec 2026) na zes voorstellen: eerst stond er een sterretje
+     (✦), dat hem te hard aan AI deed denken. Een vorm in svg en geen teken, zodat
+     ze overal gelijk staat; de tekst laat er een witruimte voor, en zet() legt de
+     pil op het pad, mee gedraaid met de golf. */
+  const pil = (h) => { const H = h * .62, B = H * .64, R = H * .14; return '<rect class="lint-pil" x="' + (-B / 2) + '" y="' + (-H / 2) + '" width="' + B + '" height="' + H + '" rx="' + R + '"/>'; };
+  let W = 0, tekst = "", tp = null, L = 1, off = 0, v = SNELHEID, vC = 0, padEl = null, padL = 0, vormen = [];
   const bouw = (forceer) => {
     const w = host.clientWidth, t = (txtEl.textContent || "").trim().toUpperCase();
     if (!w || (!forceer && w === W && t === tekst)) return;
@@ -58,7 +65,7 @@
     const eenheid = () => {
       const f = document.createDocumentFragment();
       const a = mk("tspan"); a.textContent = tekst; f.appendChild(a);
-      const b = mk("tspan", { class: "lint-sep" }); b.textContent = " ✦ "; f.appendChild(b);
+      const b = mk("tspan", { class: "lint-sep" }); b.textContent = "\u2002\u2002\u2002\u2002"; f.appendChild(b);
       return f;
     };
     // eerst vier eenheden om te meten, daarna genoeg om het pad te vullen
@@ -66,12 +73,26 @@
     L = tx.getComputedTextLength() / 4 || 1;
     const n = Math.ceil(pad.getTotalLength() / L) + 2;
     for (let k = 4; k < n; k++) tp.appendChild(eenheid());
+    const eerste = tp.querySelectorAll("tspan");
+    vC = eerste[0].getComputedTextLength() + eerste[1].getComputedTextLength() / 2;
+    padEl = pad; padL = pad.getTotalLength();
+    const hoog = 44 * s;
+    vormen = [];
+    for (let k = 0; k < n + 1; k++) { const g = mk("g", { class: "lint-vorm" }); g.innerHTML = pil(hoog); svg.appendChild(g); vormen.push(g); }
     zet();
   };
   const zet = () => {
     if (!tp) return;
     const o = ((off % L) + L) % L;
     tp.setAttribute("startOffset", (o - L).toFixed(2));
+    vormen.forEach((g, k) => {
+      const p = o - L + k * L + vC;
+      if (p < 0 || p > padL - 1) { g.setAttribute("visibility", "hidden"); return; }
+      const a = padEl.getPointAtLength(p), b = padEl.getPointAtLength(p + 1);
+      const r = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+      g.setAttribute("visibility", "visible");
+      g.setAttribute("transform", `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${r.toFixed(1)})`);
+    });
   };
 
   // slepen

@@ -425,11 +425,11 @@
     scrollTo({ top, behavior: rustig() ? "auto" : "smooth" });
   };
   /* ---- Pijlen naar de vorige en volgende kaart ----
-     Links en rechts van de stapel (Victors vraag, dec 2026). Een klik springt
-     één kaart verder of terug, vanaf de kaart in beeld (of waar een vorige
-     sprong naartoe gaat, zodat twee snelle klikken twee kaarten ver gaan). Het
-     pijltje kleurt in het accent van die kaart; aan het begin en het einde staat
-     het ene pijltje gedempt (aria-disabled, zodat de focus niet wegvalt). */
+     Eén paar onderaan rechts, op de lijn van de teller (Victors vraag, dec 2026).
+     Een klik springt één kaart verder of terug, vanaf de kaart in beeld (of waar
+     een vorige sprong naartoe gaat, zodat twee snelle klikken twee kaarten ver
+     gaan). De chevrons kleuren in het accent van die kaart; aan het begin en het
+     einde staat er één gedempt (aria-disabled, zodat de focus niet wegvalt). */
   let sprongDoel = -1, sprongTijd = 0;
   podium.querySelectorAll(".stack-pijl").forEach((b) => {
     b.addEventListener("click", () => {

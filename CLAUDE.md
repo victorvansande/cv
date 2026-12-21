@@ -361,11 +361,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   het laden een verkeerd doel en bleef hij daar hangen. Het menu volgt de kaart in beeld (`zetNav` in `stapel.js`: het hoofdstuk van haar "Lees verder", de masterproef onder Opleiding, de eerste kaart en KSA zonder item); `main.js` kiest in de compacte weergave niet, anders won altijd Contact (nov 2026 gezien en hersteld). De voortgang rekent
   vanaf de lijn waar het podium kleeft (`plak()`, de top van `.stack-stage`,
   60 px), niet vanaf de bovenrand van het scherm.
-  Pijlen naar de vorige en volgende kaart (dec 2026, Victors vraag): links en
-  rechts van de kaart (`.stack-pijlen`, enkel vanaf 1040 px), in het accent van de
-  kaart in beeld (`--pijl-acc`, `zetPijlen` in `stapel.js`), met `naarKaart(i)`, die
-  ook het menu gebruikt. De rechtse zijn een kopie (aria-hidden, tabindex -1). Een
-  klik op de pijlen draait de kaart niet om (`naastKaart` slaat ze over).
+  Pijlen naar de vorige en volgende kaart (dec 2026, Victors vraag): één gedeelde
+  knop (`.stack-pijlen`) onderaan op de lijn van de teller, rechts gelijk met de
+  rand van de kaart, achter de kaarten zoals de teller; niet onder 700 px. In het
+  accent van de kaart in beeld (`--pijl-acc`, `zetPijlen` in `stapel.js`), met
+  `naarKaart(i)`, die ook het menu gebruikt. Een eerste versie met een paar links
+  én rechts van de kaart vond Victor dubbel. De hoogte van die regel staat in
+  `--ui-onder` op `.stack-stage`.
   De weg terug naar de volledige site (dec 2026, Victors vraag): de tekstlink
   "Bekijk de volledige versie" (`.vol-knop`, `data-naar-volledig`, `stack_vol`)
   staat naast de teller in `.stack-ui` en nog eens als derde regel in
@@ -496,15 +498,15 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   dan herrekent elk beeld de stijl van de hele pagina. Zonder script houdt elke
   sectie haar vaste achtergrond; in de compacte weergave staat de laag uit. Wie een
   sectie toevoegt, geeft ze een `.grade` met palet op die plaats, dan doet ze vanzelf mee.
-- **CV (PDF) in de menubalk** (`.nav-cv`, dec 2026, Victors vraag): enkel boven
-  1080 px, wisselt mee met de taal zoals elke link naar de PDF; main.js geeft het
+- **CV (PDF) in de menubalk** (`.nav-cv`, dec 2026, Victors vraag): sinds zijn keuze B enkel het downloadicoon in een knop zoals het zonnetje (de tekst voor schermlezers en als tooltip), boven
+  900 px, wisselt mee met de taal zoals elke link naar de PDF; main.js geeft het
   `--nav-acc` door (bij de MutationObserver van het menu). **Afdrukken**: `.print-noot`
   bovenaan (enkel op papier, sleutel `print_noot`, de link wisselt mee met de taal)
   en een printblok onder "Afdrukken" in `style.css` dat knoppen, panelen, galerijen,
   het lint en de zwevende knoppen verbergt. Wie een nieuw interactief element
   toevoegt, zet het daar mee in de lijst.
 - **Paneel** (dec 2026, Victors keuze C, als regel voor de hele site): een blok dat
-  druk oogt, staat op een zacht vlak (`.paneel`, 6 % accent in de grondkleur, hoeken
+  druk oogt, staat op een zacht vlak (`.paneel`, een donkerdere tint van de eigen grondkleur, nooit van het accent: in licht 5 % zwart, in donker 30 %; hoeken
   `--r-l`, zonder bovenste en onderste lijn): nu Gekkoo (`.org.paneel`), de drie
   diploma's (`.rows.paneel`) en talen, vaardigheden en tools bij Over mij
   (`.cols-2.paneel`). Wordt een ander blok te druk, geef het dan ook die klasse

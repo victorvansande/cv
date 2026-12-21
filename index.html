@@ -58,12 +58,12 @@
       } catch (e) { /* private mode zonder opslag: geen intro */ }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=439" />
+  <link rel="stylesheet" href="style.css?v=441" />
   <script src="i18n.js?v=137" defer></script>
   <script src="main.js?v=164" defer></script>
   <script src="galerij.js?v=6" defer></script>
-  <script src="stapel.js?v=25" defer></script>
-  <script src="lint.js?v=4" defer></script>
+  <script src="stapel.js?v=26" defer></script>
+  <script src="lint.js?v=5" defer></script>
   <script src="reel.js?v=8" defer></script>
   <!-- Voorkeuren al in de kop toepassen, zodat de pagina niet zichtbaar
        verspringt. Kleurthema en licht/donker zijn weg: elke sectie haalt haar
@@ -89,7 +89,7 @@
         <!-- Het cv als PDF, altijd binnen handbereik (dec 2026, Victors vraag). Enkel
              op de pc; op gsm staat het in de instellingen. main.js wisselt de link
              mee met de taal, zoals elke link naar de PDF. -->
-        <a class="nav-cv" href="assets/cv-victor-van-sande.pdf" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-i18n="nav_cv">CV (PDF)</span></a>
+        <a class="nav-cv" href="assets/cv-victor-van-sande.pdf" download title="CV (PDF)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-i18n="nav_cv">CV (PDF)</span></a>
         <!-- Lichte versie: de keuze wordt bewaard onder cv-modus en niet onder
              het oude cv-mode van v1. Sinds dec 2026 is licht de standaard (Victors
              vraag): data-mode="light" staat al op <html>, de kop haalt het enkel weg
@@ -249,12 +249,10 @@
       <!-- "Bekijk de volledige versie" (Victors vraag, dec 2026): naast de teller, zodat
            het op elke kaart te vinden is; op de laatste kaart staat het in de footer -->
       <div class="stack-ui"><div class="stack-rail" aria-hidden="true"><i></i></div><span class="stack-count" aria-hidden="true">1 / 8</span><button type="button" class="kort-knop vol-knop" data-naar-volledig hidden><span data-i18n="stack_vol">Bekijk de volledige versie</span><span class="kort-pijl" aria-hidden="true">&rarr;</span></button></div>
-      <!-- Pijlen naar de vorige en volgende kaart, links en rechts van de stapel
-           (dec 2026, Victors vraag: niet enkel scrollen). Enkel waar naast de kaart
-           plaats is; de rechtse zijn een kopie voor de muis, schermlezers en het
-           toetsenbord krijgen enkel de linkse. Zonder script verborgen. -->
-      <div class="stack-pijlen" data-kant="links" hidden><button type="button" class="stack-pijl" data-stap="-1" aria-label="Vorige kaart"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 7.5l5 5"/></svg></button><button type="button" class="stack-pijl" data-stap="1" aria-label="Volgende kaart"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button></div>
-      <div class="stack-pijlen" data-kant="rechts" aria-hidden="true" hidden><button type="button" class="stack-pijl" data-stap="-1" aria-label="Vorige kaart" tabindex="-1"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 7.5l5 5"/></svg></button><button type="button" class="stack-pijl" data-stap="1" aria-label="Volgende kaart" tabindex="-1"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button></div>
+      <!-- Pijlen naar de vorige en volgende kaart (dec 2026, Victors vraag: niet
+           enkel scrollen). Eén paar, onderaan rechts op de lijn van de teller, gelijk
+           met de rand van de kaart. Niet op gsm, daar veeg je. Zonder script verborgen. -->
+      <div class="stack-pijlen" hidden><button type="button" class="stack-pijl" data-stap="-1" aria-label="Vorige kaart"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 7.5l5 5"/></svg></button><button type="button" class="stack-pijl" data-stap="1" aria-label="Volgende kaart"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button></div>
       <!-- de footer van de compacte weergave: verschijnt op de laatste kaart op de
            plek van de voortgangsbalk (stapel.js); de gewone footer is dan verborgen -->
       <div class="stack-voet">

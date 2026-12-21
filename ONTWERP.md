@@ -73,6 +73,10 @@ het ontwerp en over de stappen bij een wijziging.
   lijnen). Dit is een bewuste uitzondering op "weinig beweging": de enige
   animatie die vanzelf blijft lopen. Daarom traag (38 px/s), stil bij hover en
   bij minder beweging, en enkel actief in beeld.
+  Tussen de herhalingen staat sinds dec 2026 een pil, dezelfde vorm als het
+  portret naast de naam (Victors keuze D). Het sterretje (✦) dat er eerst stond,
+  deed hem te hard aan AI denken. Niet gekozen: A, B en C in een eerste ronde, E
+  (een sikkel) en F (een pijl).
 
 - **Showreel, "Ritme"** (dec 2026, Victors vraag naar aanleiding van een reel
   waarin twee AI-modellen een showreel in code maakten: "zoveel websites hebben zo'n
@@ -369,7 +373,9 @@ het ontwerp en over de stappen bij een wijziging.
   vraag om er een regel voor de hele site van te maken). Wordt een blok druk of
   onrustig (veel rijen met lijnen, trefwoorden en datums onder elkaar, of
   verschillende soorten inhoud naast elkaar), dan staat het op een zacht paneel:
-  6 % accent in de grondkleur van het hoofdstuk, hoeken `--r-l`, geen rand, en de
+  een donkerdere tint van de grondkleur van het hoofdstuk (in licht 5 % zwart, in
+  donker 30 %), nooit een tint van het accent (Victors regel, dec 2026: bij Over
+  mij gaf 6 % roze in het mintgroen een grijsroze vlak dat er niet bij hoorde), hoeken `--r-l`, geen rand, en de
   bovenste en onderste lijn vallen weg (css `.paneel`, onderaan `style.css`). Zo
   leest het blok als één geheel en krijgt de rest lucht. Nu bij Ervaring (het blok
   van Gekkoo), Opleidingen (de drie diploma's, niet de masterproef: die heeft haar
@@ -543,11 +549,22 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   dec 2026). Een kaart die bij het vegen inschuift, bedekt de balk, de teller en
   "Bekijk de volledige versie", in plaats van dat die tekst over haar knoppen staat.
 
-- **Compacte weergave: pijlen naast de kaart** (Victors vraag, dec 2026: niet enkel
-  scrollen). Links en rechts van de kaart, op haar halve hoogte, een pijl omhoog en
-  omlaag in het accent van de kaart in beeld; aan het begin en het einde staat er
-  één gedempt. Enkel vanaf 1040 px: smaller staat de kaart tegen de rand en zou een
-  pijl over haar heen vallen, en op gsm is vegen al vanzelfsprekend.
+- **Compacte weergave: pijlen naar de vorige en volgende kaart** (Victors vraag,
+  dec 2026: niet enkel scrollen). Eén gedeelde knop met een chevron omhoog en
+  omlaag, onderaan op de lijn van de teller en rechts gelijk met de rand van de
+  kaart, in het accent van de kaart in beeld; aan het begin en het einde is er één
+  gedempt. Afgewezen: een paar links én rechts van de kaart (dubbel, en te los van
+  de rest). Niet op gsm: daar is die regel vol, en vegen ligt voor de hand.
+
+- **CV in de menubalk: enkel het icoon** (Victors keuze B, dec 2026). De knop met
+  "CV (PDF)" was lelijk en trok te veel aandacht. Niet gekozen: A (een gewoon
+  menu-item "CV ↓") en C (weg uit de menubalk).
+
+- **Zwevende knoppen tegen de rand van de inhoud** (Victors keuze 2, dec 2026, op
+  cv en hub): op een groot scherm stonden ze tegen de rand van het scherm, ver
+  buiten het blikveld. Ze dragen ook een tint dieper dan de achtergrond, in
+  dezelfde kleur, zodat ze iets meer opvallen. Niet gekozen: "Mijn cv" in de
+  menubalk van de hub (1) en oplichten bij terug scrollen (3).
 
 - **Licht is de standaard** (Victors vraag, dec 2026; eerst donker). Wie nooit
   zelf koos, krijgt de lichte versie, ook zonder javascript (`data-mode="light"`
