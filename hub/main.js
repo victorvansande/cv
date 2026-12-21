@@ -1,7 +1,10 @@
 /* Projecten · Victor Van Sande
    De taal (NL en EN), licht en donker, de gsm-weergave, de filters en de inhoud.
-   Het Nederlands staat in de html; het Engels in data-en (tekst), data-en-alt
-   (beschrijving van een beeld) en data-en-aria (label voor schermlezers). */
+   Het Nederlands staat in de html; het Engels in data-en (tekst, ook van <title>),
+   data-en-alt (beschrijving van een beeld), data-en-aria (label voor schermlezers) en
+   data-en-href (een ander bestand, zoals de Engelse PDF).
+   Ook portfolio/index.html laadt dit bestand (dec 2026): wat enkel op de hub bestaat
+   (filters, gsm-venster), moet dus kunnen ontbreken. */
 (function () {
   'use strict';
   var d = document.documentElement;
@@ -18,13 +21,11 @@
   }
 
   /* ---------- Taal ---------- */
-  var TITEL = { nl: 'Projecten · Victor Van Sande', en: 'Projects · Victor Van Sande' };
   var taal = 'nl';
 
   function zetTaal(l) {
     taal = l;
     d.lang = l;
-    document.title = TITEL[l];
     document.querySelectorAll('[data-en]').forEach(function (el) {
       if (!el.hasAttribute('data-nl')) el.setAttribute('data-nl', el.innerHTML);
       el.innerHTML = l === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-nl');
@@ -36,6 +37,10 @@
     document.querySelectorAll('[data-en-aria]').forEach(function (el) {
       if (!el.hasAttribute('data-nl-aria')) el.setAttribute('data-nl-aria', el.getAttribute('aria-label'));
       el.setAttribute('aria-label', l === 'en' ? el.getAttribute('data-en-aria') : el.getAttribute('data-nl-aria'));
+    });
+    document.querySelectorAll('[data-en-href]').forEach(function (el) {
+      if (!el.hasAttribute('data-nl-href')) el.setAttribute('data-nl-href', el.getAttribute('href'));
+      el.setAttribute('href', l === 'en' ? el.getAttribute('data-en-href') : el.getAttribute('data-nl-href'));
     });
     document.querySelectorAll('.taal [data-lang]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === l));
@@ -65,7 +70,8 @@
   var modusKnop = document.querySelector('.modus');
   var themaKleur = document.querySelector('meta[name="theme-color"]');
   function zetThemaKleur() {
-    if (themaKleur) themaKleur.content = d.getAttribute('data-mode') === 'light' ? '#f6f1ea' : '#0c0a0a';
+    // de grond van de pagina zelf: de hub en de portfolio hebben elk hun eigen palet
+    if (themaKleur) themaKleur.content = getComputedStyle(d).getPropertyValue('--bg').trim();
   }
   zetThemaKleur();
   modusKnop.addEventListener('click', function () {
@@ -164,6 +170,7 @@
   var actief = 'alles';
 
   function meldFilter() {
+    if (!status) return;
     var n = 0;
     kaarten.forEach(function (k) { if (!k.hidden) n++; });
     status.textContent = taal === 'en'

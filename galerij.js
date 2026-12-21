@@ -1,23 +1,22 @@
 /* ============================================================
    Victor Van Sande - CV website  ·  galerijen
    ------------------------------------------------------------
-   Twee weergaven die de gewone rasters vervangen zodra javascript loopt.
-   Zonder script blijven de rasters gewoon staan, met dezelfde knoppen.
+   De fotogalerij wordt een lenticulaire carrousel zodra javascript loopt. Zonder
+   script blijft het gewone raster staan, met dezelfde knoppen. Beweeg je over een
+   kaart, dan draait die strook per strook om, zoals een lenticulaire kaart, en
+   verschijnt op de achterkant de titel en het bijschrift.
 
-   - Fotografie: een lenticulaire carrousel. Beweeg je over een kaart, dan
-     draait die strook per strook om, zoals een lenticulaire kaart, en
-     verschijnt op de achterkant de titel en het bijschrift.
-   - Werk: een draaiende ring van kaarten die bij het draaien vervaagt en op
-     het volgende stuk vastklikt.
+   Het ontwerp- en projectwerk stond hier tot dec 2026 ook, als draaiende ring. Victor
+   vond die verouderd en onlogisch voor documenten: het staat nu op portfolio/.
 
-   Eigen bouw, geïnspireerd op de Lenticular Carousel en de Momentum Ring van
-   React Bits Pro; er is geen code van overgenomen. De standaardwaarden van
-   die componenten staan hieronder als constanten.
+   Eigen bouw, geïnspireerd op de Lenticular Carousel van React Bits Pro; er is geen
+   code van overgenomen. De standaardwaarden van die component staan hieronder als
+   constanten.
 
    De knoppen in de kaarten blijven de echte knoppen: een klik op de kaart in
-   het midden opent de lichtbak of het voorproefvenster zoals voorheen. Een
-   klik op een kaart opzij brengt die eerst naar het midden. Dat wordt in de
-   capture-fase op de wikkel afgehandeld, nog voor de knop zelf de klik krijgt.
+   het midden opent de lichtbak. Een klik op een kaart opzij brengt die eerst naar
+   het midden. Dat wordt in de capture-fase op de wikkel afgehandeld, nog voor de
+   knop zelf de klik krijgt.
    ============================================================ */
 (() => {
   "use strict";
@@ -329,180 +328,5 @@
     maat();
   }
 
-  /* ---------------------------------------------------------------
-     Momentum ring
-     --------------------------------------------------------------- */
-  const R = { aspect: 1.6, size: 0.42, distance: 3, curvature: 0.6, tilt: 6, gap: 22, dim: 0.45, edgeFade: 0.5, motionBlur: 0.6, friction: 0.5 };
-  let ringTeller = 0;
-
-  function ring(gal) {
-    const items = [...gal.querySelectorAll(":scope > .design-item")];
-    if (items.length < 3) return;
-    const n = items.length;
-    const fid = "ring-blur-" + (++ringTeller);
-
-    gal.classList.add("is-reel");
-    const view = document.createElement("div");
-    view.className = "reel-view";
-    view.tabIndex = 0;
-    view.setAttribute("role", "group");
-    view.setAttribute("aria-roledescription", isEn() ? "carousel" : "carrousel");
-    const ringEl = document.createElement("div");
-    ringEl.className = "reel-ring";
-    items.forEach((it) => ringEl.appendChild(it));
-    view.appendChild(ringEl);
-    // horizontale bewegingsonscherpte: een svg-filter met enkel een x-waarde
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.setAttribute("aria-hidden", "true");
-    svg.style.position = "absolute";
-    svg.innerHTML = '<filter id="' + fid + '" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>';
-    const blurEl = svg.querySelector("feGaussianBlur");
-    view.appendChild(svg);
-    const info = document.createElement("div");
-    info.className = "reel-info";
-    info.setAttribute("aria-live", "polite");
-    const infoT = document.createElement("p"); infoT.className = "reel-t";
-    const infoS = document.createElement("p"); infoS.className = "reel-s";
-    info.append(infoT, infoS);
-    const ui = document.createElement("div");
-    ui.className = "gal-ui";
-    const vorige = knop("gal-btn", isEn() ? "Previous" : "Vorige", "M15 18l-6-6 6-6");
-    const volgende = knop("gal-btn", isEn() ? "Next" : "Volgende", "M9 18l6-6-6-6");
-    const teller = document.createElement("span");
-    teller.className = "gal-count";
-    ui.append(vorige, teller, volgende);
-    gal.append(view, info, ui);
-
-    let rot = 0, vel = 0, doel = null, kw = 400, kh = 250, straal = 1200, stapHoek = 0.3;
-    let actief = -1;
-
-    const maat = () => {
-      const b = view.clientWidth;
-      if (!b) return;
-      kw = Math.round(clamp(b * (b < 600 ? 0.7 : R.size), 200, 540));
-      kh = Math.round(kw / R.aspect);
-      straal = kw * R.distance * (1.2 - R.curvature * 0.5);
-      stapHoek = (kw + R.gap) / straal;
-      gal.style.setProperty("--rw", kw + "px");
-      gal.style.setProperty("--rh", kh + "px");
-      view.style.perspective = Math.round(kw * R.distance * 1.15) + "px";
-      teken();
-    };
-    const wrap = (d) => ((d % n) + n + n / 2) % n - n / 2;
-    const teken = () => {
-      const hoekMax = Math.min(1.15, stapHoek * 3.2);
-      const blur = rustig() ? 0 : Math.min(14, Math.abs(vel) * 90 * R.motionBlur);
-      blurEl.setAttribute("stdDeviation", blur.toFixed(2) + " 0");
-      items.forEach((it, i) => {
-        const d = wrap(i - rot);
-        const phi = d * stapHoek;
-        const zicht = Math.abs(phi) <= hoekMax;
-        it.style.visibility = zicht ? "visible" : "hidden";
-        if (!zicht) return;
-        it.style.transform = "translateZ(" + straal.toFixed(0) + "px) rotateY(" + (-phi).toFixed(4) + "rad) translateZ(" + (-straal).toFixed(0) + "px)";
-        const rand = Math.pow(Math.abs(phi) / hoekMax, 2);
-        it.style.opacity = (1 - R.edgeFade * rand).toFixed(3);
-        const licht = 1 - R.dim * Math.min(1, Math.abs(d));
-        it.style.filter = "brightness(" + licht.toFixed(3) + ")" + (blur > 0.3 ? " url(#" + fid + ")" : "");
-      });
-      const a = ((Math.round(rot) % n) + n) % n;
-      if (a !== actief) {
-        actief = a;
-        items.forEach((it, i) => {
-          it.classList.toggle("is-active", i === a);
-          const b = it.querySelector(".diploma-thumb");
-          if (b) b.tabIndex = i === a ? 0 : -1;
-        });
-        vulInfo();
-      }
-    };
-    const vulInfo = () => {
-      const it = items[actief];
-      if (!it) return;
-      infoT.textContent = tekst(it, ".design-cap-t");
-      infoS.textContent = tekst(it, ".design-cap-s");
-      teller.textContent = (actief + 1) + " / " + n;
-    };
-
-    let raf = null;
-    const loop = () => { if (raf === null) raf = requestAnimationFrame(stap); };
-    const wrijving = 0.9 + R.friction * 0.06;   // 0,93 bij de standaard 0,5
-    const stap = () => {
-      raf = null;
-      if (sleep.actief) { teken(); return; }
-      if (doel === null) {
-        rot += vel; vel *= wrijving;
-        if (Math.abs(vel) < 0.01) doel = Math.round(rot);
-      } else {
-        const v = (doel - rot) * (rustig() ? 1 : 0.14);
-        vel = v; rot += v;
-        if (Math.abs(doel - rot) < 0.001) { rot = doel; vel = 0; teken(); doel = null; normaliseer(); return; }
-      }
-      teken();
-      loop();
-    };
-    const normaliseer = () => { rot = ((rot % n) + n) % n; };
-    const naar = (r) => { doel = r; loop(); };
-    // main.js ("Een stuk uit de portfolio delen"): zet een stuk meteen in het midden
-    gal.addEventListener("toon-stuk", (e) => {
-      const i = items.indexOf(e.detail);
-      if (i < 0) return;
-      maat(); rot = i; vel = 0; doel = null; teken();
-    });
-    vorige.addEventListener("click", () => naar(Math.round(rot) - 1));
-    volgende.addEventListener("click", () => naar(Math.round(rot) + 1));
-    view.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") { e.preventDefault(); naar(Math.round(rot) - 1); }
-      if (e.key === "ArrowRight") { e.preventDefault(); naar(Math.round(rot) + 1); }
-    });
-    // horizontaal scrollen met een touchpad draait de ring; verticaal scrollt gewoon de pagina
-    // horizontaal (trackpad): vrij draaien; verticaal (muiswiel): één werk per stap
-    const wielStap = wielStappen((r) => naar(Math.round(doel != null ? doel : rot) + r));
-    view.addEventListener("wheel", (e) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) { wielStap(e); return; }
-      e.preventDefault();
-      doel = null; vel += e.deltaX / (kw + R.gap) * 0.12; loop();
-    }, { passive: false });
-
-    const sleep = { actief: false, x0: 0, r0: 0, laatst: 0, t: 0, verschoven: false };
-    view.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
-      sleep.actief = true; sleep.verschoven = false;
-      sleep.x0 = sleep.laatst = e.clientX; sleep.r0 = rot; sleep.t = performance.now();
-      doel = null; vel = 0;
-    });
-    addEventListener("pointermove", (e) => {
-      if (!sleep.actief) return;
-      const dx = e.clientX - sleep.x0;
-      if (Math.abs(dx) > 6) sleep.verschoven = true;
-      if (!sleep.verschoven) return;
-      const nu = performance.now();
-      const nieuw = sleep.r0 - dx / (kw + R.gap);
-      vel = (nieuw - rot) / Math.max(1, (nu - sleep.t) / 16.7);
-      rot = nieuw; sleep.t = nu;
-      loop();
-    });
-    addEventListener("pointerup", () => {
-      if (!sleep.actief) return;
-      sleep.actief = false;
-      if (sleep.verschoven) { vel = clamp(vel, -0.6, 0.6); loop(); }
-    });
-    view.addEventListener("click", (e) => {
-      if (sleep.verschoven) { e.stopPropagation(); e.preventDefault(); sleep.verschoven = false; return; }
-      const it = e.target.closest(".design-item");
-      if (!it) return;
-      const i = items.indexOf(it);
-      if (i !== actief) { e.stopPropagation(); e.preventDefault(); naar(Math.round(rot) + wrap(i - rot)); }
-    }, true);
-    ringEl.addEventListener("dragstart", (e) => e.preventDefault());
-
-    addEventListener("cv-layout", vulInfo);
-    addEventListener("resize", maat);
-    const fold = gal.closest("details");
-    if (fold) fold.addEventListener("toggle", () => { if (fold.open) maat(); });
-    maat();
-  }
-
   document.querySelectorAll(".gallery-photos").forEach(lenticulair);
-  document.querySelectorAll("#portfolio .gallery").forEach(ring);
 })();

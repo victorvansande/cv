@@ -130,7 +130,7 @@
 :root[data-mode="light"] .g-gracht   { --g-bg: #def5eb; --g-ink: #121a17; --g-soft: #42514b; --g-dim: #606f69; --g-line: #cee2d9; --g-acc: #b23a5a; }
 :root[data-mode="light"] .g-urbex    { --g-bg: #e2e8fa; --g-ink: #131620; --g-soft: #444b5c; --g-dim: #606778; --g-line: #d4daeb; --g-acc: #a74221; }
 :root[data-mode="light"] .g-veld     { --g-bg: #e1f5dc; --g-ink: #121a13; --g-soft: #445043; --g-dim: #626f60; --g-line: #d0e2ca; --g-acc: #506e28; }
-/* het donkere zwart onder de doc-chip en de lichtbak blijft: dat is een
+/* het donkere zwart onder de lichtbak blijft: dat is een
    overlay op beeld, geen achtergrond van de pagina */
 
 /* Hoger contrast: de zachte tinten schuiven op naar de inktkleur. */
@@ -846,19 +846,12 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 }
 @media print { .fold > summary .fold-peek, .fold-chev { display: none; } }
 /* ---------- Twee luiken: ontwerpwerk en de hub ----------
-   (dec 2026, Victors keuze A uit drie, "iets kleiner"): twee kaarten naast
-   elkaar, elk met een waaier, het aantal in de titelletter en een korte zin.
-   De <details> loopt over beide kolommen (de galerij krijgt de volle breedte),
-   de summary is een halve breedte en de link naar de hub ligt in kolom 2 erop.
-   main.js zet --luik-h, zodat beide even hoog zijn: anders zou een hogere
-   hubkaart over de opengeklapte galerij vallen. */
-.luiken { --luik-gap: var(--kolom); display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--luik-gap); margin-top: 36px; }
-.luiken > .fold-luik { grid-column: 1 / -1; grid-row: 1; margin-top: 0; border-top: 0; }
-.luiken > .luik-hub { grid-column: 2; grid-row: 1; align-self: start; z-index: 1; }
+   (dec 2026, Victors keuze A uit drie, "iets kleiner"): twee kaarten naast elkaar, elk
+   met een waaier, het aantal in de titelletter en een korte zin. Allebei een link naar
+   een eigen pagina; het raster rekt ze even hoog. */
+.luiken { display: grid; grid-template-columns: 1fr 1fr; gap: 16px var(--kolom); margin-top: 36px; }
 .luiken .luik {
-  display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; padding: 0;
-  width: calc(50% - var(--luik-gap) / 2); min-height: var(--luik-h, 0);
-  color: inherit; text-decoration: none; cursor: pointer;
+  display: flex; flex-direction: column; min-width: 0; color: inherit; text-decoration: none;
   border: 1px solid color-mix(in srgb, var(--g-ink) 14%, transparent); border-radius: var(--r-l); overflow: hidden;
   /* Doorschijnend en geen eigen kleur: zo verkleurt de kaart mee met de achtergrond
      (dec 2026, Victors vraag: ze bleef blauw terwijl de rest al rood was). Het getal,
@@ -866,7 +859,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
      beeld (--luik-acc, main.js bij --nav-acc). */
   background: color-mix(in srgb, var(--g-ink) 4%, transparent);
 }
-.luiken > .luik-hub { width: auto; }
 :root[data-mode="light"] .luiken .luik { background: rgb(255 255 255 / .38); }
 .luik-beeld {
   height: 184px; flex: none; display: flex; align-items: center; justify-content: center;
@@ -895,9 +887,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .luik-n { grid-row: 1 / span 2; font: 800 2.9rem/.8 var(--font-head); color: var(--luik-acc, var(--g-acc)); transition: color .9s var(--ease-kleur); }
 .luik-txt strong { font-weight: 600; font-size: var(--t-basis); line-height: 1.3; }
 .luik-s { grid-column: 2 / -1; font-size: var(--t-ui); line-height: 1.4; color: var(--g-dim); text-wrap: pretty; }
-.luik-txt .fold-chev { border-color: var(--luik-acc, var(--g-acc)); transition: transform .2s var(--ease), border-color .9s var(--ease-kleur); }
-.luik-txt .fold-chev, .luik-txt .fold-pijl { grid-column: 3; grid-row: 1; align-self: center; }
-/* het pijltje van de hub (een pagina van deze site, hub/): het schuift mee naar rechts */
+.luik-txt .fold-pijl { grid-column: 3; grid-row: 1; align-self: center; }
+/* een pijltje naar een andere pagina van deze site: het schuift mee naar rechts */
 .fold-pijl {
   flex: none; width: 22px; text-align: center; margin-right: 2px;
   color: var(--luik-acc, var(--g-acc)); font-size: var(--t-groot); line-height: 1;
@@ -908,10 +899,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .luiken .luik:hover strong { color: var(--g-acc); }
   .luiken .luik:hover .luik-k { margin-left: -16px; transform: rotate(calc((var(--i) - 2) * 9deg)) translateY(calc(abs(var(--i) - 2) * 9px - 5px)); }
   .luiken .luik:hover .luik-k:first-child { margin-left: 0; }
-  .luik-hub:hover .fold-pijl { transform: translateX(3px); }
+  .luik:hover .fold-pijl { transform: translateX(3px); }
 }
 @media (prefers-reduced-motion: reduce) { .luik-k, .fold-pijl { transition: none; } }
-.fold-luik > .gallery { margin-top: 20px; }
 /* op halve vensters overlappen de stukken meer, anders valt de waaier buiten de kaart */
 @media (max-width: 1180px) {
   .luik-k { margin-left: -52px; }
@@ -919,34 +909,25 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 }
 /* onder elkaar zodra twee kaarten te smal worden */
 @media (max-width: 900px) {
-  .luiken { grid-template-columns: 1fr; row-gap: 16px; }
-  .luiken > .luik-hub { grid-column: 1; grid-row: 2; }
-  .luiken .luik { width: auto; min-height: 0; }
+  .luiken { grid-template-columns: minmax(0, 1fr); }
   .luik-beeld { height: 158px; }
   .luik-k { margin-left: -40px; }
   .luik-k img { width: 82px; height: 116px; }
   .luik-n { font-size: 2.5rem; }
   .luik-txt { gap: 4px 12px; padding: 16px; }
 }
-@media print { .luik-beeld, .luik .fold-chev, .fold-pijl { display: none; } }
+@media print { .luik-beeld, .fold-pijl { display: none; } }
 
-/* ---------- Galerij (werk en foto's) ---------- */
-/* zeven kolommen: dertien stukken vallen dan uit op 7 + 6, zonder een eenzame laatste rij */
-.gallery { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 28px 16px; margin-top: 16px; }
-.gallery-photos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* ---------- Fotogalerij ---------- */
+.gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 16px; margin-top: 16px; }
 .design-item { display: flex; flex-direction: column; min-width: 0; }
 .diploma-thumb {
   position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
   background: color-mix(in srgb, var(--g-ink) 6%, transparent);
 }
-.diploma-thumb.doc-link { cursor: pointer; }
 .diploma-thumb img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: opacity .2s; }
 .gallery-photos .diploma-thumb img { aspect-ratio: 1; }
 @media (hover: hover) { .diploma-thumb:hover img { opacity: .82; } }
-.doc-chip {
-  position: absolute; left: 6px; bottom: 6px; padding: 2px 6px;
-  background: rgba(0, 0, 0, .72); color: #fff; font-size: var(--t-label); font-weight: 600; letter-spacing: .04em;
-}
 .design-cap { display: block; margin-top: 8px; font-size: var(--t-ui); line-height: 1.4; }
 .design-cap-t { display: block; font-weight: 600; }
 .design-cap-s { display: block; color: var(--g-dim); margin-top: 2px; }
@@ -1193,13 +1174,13 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .stack-card:first-of-type .stack-front .label { display: none; } /* de zoekzin gaat voor */
 }
 
-/* ---------- Lenticulaire carrousel (fotografie) en ring (werk) ----------
-   galerij.js zet .is-lenti of .is-reel op de galerij; zonder script blijft het
+/* ---------- Lenticulaire carrousel (fotografie) ----------
+   galerij.js zet .is-lenti op de galerij; zonder script blijft het
    gewone raster hierboven staan. Het bijschrift onder elke kaart blijft in de
    html voor schermlezers en vertaling, maar is visueel verborgen: de
    carrousel drukt het op de achterkant, de ring toont het onder de kaart. */
-.gallery.is-lenti, .gallery.is-reel { display: block; }
-.is-lenti .design-cap, .is-reel .design-cap {
+.gallery.is-lenti { display: block; }
+.is-lenti .design-cap {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 .lenti-view { position: relative; overflow: hidden; padding: 48px 0 40px; touch-action: pan-y; cursor: grab; outline-offset: 4px; }
@@ -1225,27 +1206,10 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .is-lenti .diploma-thumb:hover img { opacity: 1; }
 
 /* de randen links en rechts vervagen, zodat de kaarten opzij wegvloeien */
-.reel-view, .lenti-view {
+.lenti-view {
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
 }
-.reel-view { position: relative; height: calc(var(--rh, 250px) * 1.5); overflow: hidden; touch-action: pan-y; cursor: grab; outline-offset: 4px; }
-.reel-view:active { cursor: grabbing; }
-.reel-ring { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-6deg); }
-.is-reel .design-item {
-  position: absolute; left: 50%; top: 50%;
-  width: var(--rw, 400px); height: var(--rh, 250px);
-  margin: calc(var(--rh, 250px) / -2) 0 0 calc(var(--rw, 400px) / -2);
-  backface-visibility: hidden; will-change: transform;
-}
-.is-reel .diploma-thumb { width: 100%; height: 100%; border-radius: var(--r-l); overflow: hidden; cursor: pointer; background: #000; }
-.is-reel .diploma-thumb img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 15%; }
-.is-reel .diploma-thumb:hover img { opacity: 1; }
-.is-reel .doc-chip { left: 10px; bottom: 10px; }
-.reel-info { text-align: center; min-height: 3.4em; margin-top: 4px; }
-.reel-t { font-weight: 600; font-size: var(--t-basis); }
-.reel-s { color: var(--g-dim); font-size: var(--t-ui); margin-top: 2px; }
-
 .gal-ui { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; padding-bottom: 28px; }
 .gal-btn {
   width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
@@ -1607,26 +1571,10 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   background: transparent; border: 1px solid rgba(255, 255, 255, .3); color: #fff; font-size: 1.6rem; cursor: pointer;
 }
 
-/* ---------- Voorproefvenster ---------- */
-.docbox { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(6, 5, 5, .9); opacity: 0; transition: opacity .25s; }
-.docbox.open { opacity: 1; }
-.docbox[hidden] { display: none; }
-/* het paneel draagt het palet van Portfolio (g-schelde in de html): het hoort bij die sectie */
-.docbox-paneel { width: min(760px, 100%); max-height: 100%; display: flex; flex-direction: column; color: var(--g-ink); background: var(--g-bg); border: 1px solid var(--g-line); border-radius: var(--r-xl); overflow: hidden; }
-.docbox-kop { position: relative; padding: 16px 64px 12px 24px; border-bottom: 1px solid var(--g-line); }
-.docbox-eyebrow { font-size: var(--t-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--g-acc); }
-.docbox-kop h3 { font-size: var(--t-groot); font-weight: 600; margin-top: 4px; }
-.docbox-sluit { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; background: transparent; color: var(--g-ink); border: 1px solid color-mix(in srgb, var(--g-ink) 22%, transparent); border-radius: var(--r-s); cursor: pointer; }
-.docbox-blad { overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; background: color-mix(in srgb, var(--g-bg) 70%, #000); }
-.docbox-pagina { width: 100%; height: auto; background: #fff; }
-.docbox-voet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--g-line); }
-.docbox-vraag { font-size: var(--t-ui); color: var(--g-soft); }
-.docbox-dl { gap: 8px; }
 
 /* ---------- Responsief ---------- */
 @media (max-width: 1080px) {
-  .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .gallery-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
@@ -1676,7 +1624,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 @media (max-width: 560px) {
   .brand { font-size: 1.15rem; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
-  .gallery-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts, .list-2 { grid-template-columns: minmax(0, 1fr); }
   .facts > div { padding: 12px 0 16px; } /* één kolom: iets minder lucht per vakje */
   .row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
@@ -1686,7 +1633,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 
 /* ---------- Afdrukken ---------- */
 @media print {
-  .nav, .lightbox, .docbox, .skip-link { display: none !important; }
+  .nav, .lightbox, .skip-link { display: none !important; }
   .grade, body { background: #fff !important; color: #000 !important; --g-ink: #000; --g-soft: #222; --g-dim: #555; --g-line: #ccc; --g-acc: #000; }
   .frame { display: none; }
 }
@@ -1699,7 +1646,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .print-noot a { color: #000; font-weight: 600; }
   .bg-laag, .scrol-schild, .naar-boven, .nav-cv, .stack, .lint, .luiken, .org-foto,
   .btn, .btn-row, .doc-btn, .ref-knop, .ref-citeer, .kort-knop, .mp-knop, .mp-pijl-plek,
-  .ess-pijl, .ess-stip, .ess-streepjes, .refbox, .mailkeuze, #showreel { display: none !important; }
+  .ess-pijl, .ess-stip, .ess-streepjes, .refbox, .mailkeuze { display: none !important; }
   .paneel.paneel { background: none; padding: 0; border-radius: 0; }
   .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
   .contact { break-inside: avoid; }
@@ -1907,20 +1854,17 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    (blur en saturate) over een halfdoorzichtige tint, zonder lichtrand of
    gloed. De tint is telkens de grondkleur van de sectie waar het venster bij
    hoort (Victors vraag, nov 2026): de referentievensters dragen het palet van
-   hun hoofdstuk, het voorproefvenster dat van Portfolio, en het mailmenu neemt
-   de kleuren over van de plek waar je klikte. De laag erachter dimt minder dan
+   hun hoofdstuk, en het mailmenu neemt de kleuren over van de plek waar je klikte. De laag erachter dimt minder dan
    vroeger, anders zag je door het glas enkel zwart. Zonder backdrop-filter
    blijven de effen vensters staan. */
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .refbox, .docbox-paneel, .mailkeuze {
+  .refbox, .mailkeuze {
     background: color-mix(in srgb, var(--g-bg) 74%, transparent);
     -webkit-backdrop-filter: var(--glas);
     backdrop-filter: var(--glas);
   }
-  :root[data-mode="light"] :is(.refbox, .docbox-paneel, .mailkeuze) { background: color-mix(in srgb, var(--g-bg) 76%, transparent); }
+  :root[data-mode="light"] :is(.refbox, .mailkeuze) { background: color-mix(in srgb, var(--g-bg) 76%, transparent); }
   .refbox::backdrop { background: rgb(0 0 0 / .32); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .docbox { background: rgb(6 5 5 / .4); }
-  .docbox-blad { background: color-mix(in srgb, var(--g-bg) 45%, transparent); }
 }
 
 /* ---------- Tijdens het scrollen geen hover (main.js, .scrol-schild) ----------
@@ -1977,14 +1921,14 @@ a, button, summary, label { touch-action: manipulation; }
    telefoonnummer blijven wel te selecteren. Wie een nieuwe knop of bedieningselement
    toevoegt, zet het in deze lijst (ONTWERP.md, "Niet te selecteren"). */
 button, .btn, summary, label, [role="button"], [role="tab"],
-.nav, .settings-pop, .stack-hoek, .stack-ui, .doc-chip, .fold-peek, .fold-chev, .luik,
-.gallery, .gal-ui, .lightbox, .docbox-kop, .docbox-voet, .mailkeuze button, .mailkeuze a,
+.nav, .settings-pop, .stack-hoek, .stack-ui, .fold-peek, .fold-chev, .luik,
+.gallery, .gal-ui, .lightbox, .mailkeuze button, .mailkeuze a,
 .taal-groet, .taal-lat, .lint {
   -webkit-user-select: none; user-select: none;
   -webkit-touch-callout: none;
 }
 /* vensters: scrollen binnenin loopt niet door naar de pagina erachter */
-.lightbox, .docbox { overscroll-behavior: contain; }
+.lightbox { overscroll-behavior: contain; }
 /* afbeeldingen met width en height houden hun verhouding vrij (geen
    verspringen bij het laden); :where houdt dit zwakker dan elke andere regel */
 :where(img[width][height]) { height: auto; }
@@ -2311,64 +2255,6 @@ img.foto-weg { visibility: hidden; }
 :root[data-motion="reduce"] :is(.settings-pop, .nav-links, .lightbox) { transition: none !important; transform: none !important; }
 :root[data-motion="reduce"] :is(.frame, .org-foto) img.laadt { opacity: 1; }
 :root[data-motion="reduce"] :is(.frame, .org-foto) img.foto-in { animation: none; }
-
-/* ---------- Showreel (reel.js) ----------
-   Dec 2026, Victors keuze A "Ritme" uit drie voorstellen, met meer tempo: een
-   inleiding van 8 s, geen samenvatting. Een venster over het hele scherm, altijd
-   in de donkere paletten (zoals de hero), ook in de lichte versie. Sinds
-   dec 2026 een stuk in de portfolio en niet meer de intro van de site. */
-dialog.reel {
-  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
-  margin: 0; padding: 0; border: 0; overflow: hidden;
-  background: var(--bg, #0c0a0a); color: var(--ink, #efe9e2); font-family: var(--font);
-  /* het slot staat in het palet van Contact, donker; de knoppen lezen deze waarden */
-  --g-bg: #0d1c10; --g-ink: #eef1e9; --g-soft: #c9d2c4; --g-dim: #97a493; --g-line: #243a29; --g-acc: #f0d4ac;
-}
-dialog.reel::backdrop { background: #0c0a0a; }
-dialog.reel[open] { animation: reel-in .22s var(--ease-hover); }
-dialog.reel.sluit, dialog.reel.sluit::backdrop { opacity: 0; transition: opacity .22s var(--ease-hover); }
-@keyframes reel-in { from { opacity: 0; } }
-:root.reel-open { overflow: hidden; }
-/* de strook voor de scrollbalk (scrollbar-gutter) toont de grond van <html>:
-   donker, anders stond er rechts een lichte streep naast de showreel */
-:root.reel-open { background: #0c0a0a; }
-dialog.reel:focus { outline: none; }
-.reel-buhne { position: absolute; inset: 0; transform-origin: 71% 48%; user-select: none; -webkit-user-select: none; }
-.reel-buhne canvas { display: block; width: 100%; height: 100%; }
-.reel-sc { position: absolute; left: 7vw; top: 0; bottom: 0; width: 46vw; display: flex; flex-direction: column; justify-content: center; color: var(--ink); visibility: hidden; transform-origin: 0 50%; }
-.reel-lbl { margin-bottom: 16px; font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); user-select: none; -webkit-user-select: none; }
-.reel-ttl { font-family: var(--font-head); font-weight: 800; text-transform: uppercase; line-height: .92; font-size: clamp(48px, 7vw, 120px); user-select: none; -webkit-user-select: none; }
-.reel-r { display: block; }
-.reel-r > i { display: inline-block; font-style: normal; transform-origin: 0 85%; opacity: 0; }
-.reel-r.em > i { color: var(--acc); }
-.reel-eind { margin-top: 24px; visibility: hidden; }
-.reel-sub { max-width: 40ch; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.45; color: var(--g-soft); }
-.reel-eind .btn-row { margin-top: 24px; }
-.reel-kop { position: absolute; z-index: 2; top: 22px; left: 6vw; right: 6vw; display: flex; align-items: center; gap: 8px;
-  font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); user-select: none; -webkit-user-select: none; }
-.reel-naam { flex: 1; }
-.reel-kop button { width: 40px; height: 40px; border: 0; border-radius: var(--r-m); display: grid; place-items: center; cursor: pointer; color: var(--ink);
-  background: color-mix(in srgb, var(--ink) 12%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .3s var(--ease-hover); }
-@media (hover: hover) { .reel-kop button:hover { background: color-mix(in srgb, var(--ink) 22%, transparent); transition-duration: .14s; } }
-.reel-kop button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-.reel-speel :is(.i-speel, .i-opnieuw) { display: none; }
-.reel-speel[data-staat="speel"] .i-pauze, .reel-speel[data-staat="opnieuw"] .i-pauze { display: none; }
-.reel-speel[data-staat="speel"] .i-speel, .reel-speel[data-staat="opnieuw"] .i-opnieuw { display: inline; }
-.reel-lijn { position: absolute; left: 6vw; right: 6vw; bottom: 26px; height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--ink) 16%, transparent); overflow: hidden; }
-.reel-lijn i { position: absolute; inset: 0; background: var(--acc); transform-origin: left; transform: scaleX(0); }
-:is(.reel-speel, .reel-sluit):active { scale: .97; }
-@media (max-width: 700px), (max-aspect-ratio: 9/10) {
-  .reel-buhne { transform-origin: 50% 30%; }
-  .reel-sc { left: 22px; right: 22px; width: auto; top: auto; bottom: 58px; transform-origin: 0 100%; }
-  .reel-ttl { font-size: clamp(42px, 12vw, 64px); }
-  .reel-kop { left: 20px; right: 20px; top: 16px; }
-  .reel-naam > span { display: none; }
-  .reel-lijn { left: 20px; right: 20px; bottom: 22px; }
-  /* op gsm sluit het kruisje bovenaan al; twee knoppen passen naast elkaar */
-  .reel-eind [data-reel-terug] { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { dialog.reel[open] { animation: none; } }
-:root[data-motion="reduce"] dialog.reel[open] { animation: none; }
 
 /* ---------- Naar boven ----------
    Rechtsonder, pas na anderhalve schermhoogte (main.js "Naar boven"; dec 2026,

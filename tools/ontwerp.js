@@ -1,4 +1,4 @@
-// Kijkt na of style.css en hub/style.css de vaste maten uit ONTWERP.md ("Vaste maten")
+// Kijkt na of style.css, hub/style.css en portfolio/style.css de vaste maten uit ONTWERP.md ("Vaste maten")
 // volgen (dec 2026): lettergroottes, hoeken, tussenruimtes, curves, schaduwen, en rechte
 // apostrofs in zichtbare tekst. Leest enkel de bestanden, geen server of browser nodig.
 //   node tools/ontwerp.js
@@ -28,7 +28,7 @@ const VRIJ = [
 const REM = [.78, .83, .9, .94, 1, 1.06, 1.15], PX = [12.5, 13.3, 14.4, 15];
 let fout = 0;
 const meld = (f, n, wat, regel) => { fout++; console.log(`${f}:${n}  ${wat}\n      ${regel.trim().slice(0, 130)}`); };
-for (const f of ["style.css", "hub/style.css"]) {
+for (const f of ["style.css", "hub/style.css", "portfolio/style.css"]) {
   // commentaar weg, regelnummers blijven
   const css = fs.readFileSync(path.join(wortel, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
   css.split("\n").forEach((r, i) => {
@@ -46,7 +46,7 @@ for (const f of ["style.css", "hub/style.css"]) {
   });
 }
 // rechte apostrofs in tekst die een bezoeker ziet
-for (const f of ["index.html", "hub/index.html", "404.html", "cv-print.html", "cv-print-en.html"]) {
+for (const f of ["index.html", "hub/index.html", "portfolio/index.html", "404.html", "cv-print.html", "cv-print-en.html"]) {
   const t = fs.readFileSync(path.join(wortel, f), "utf8").replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>/g, (c) => c.replace(/[^\n]/g, " "));
   t.split("\n").forEach((r, i) => { if (/\w'\w/.test(r.replace(/<[^>]*>/g, "")) || /(?:alt|aria-label|title|data-en[\w-]*)="[^"]*\w'\w/.test(r)) meld(f, i + 1, "rechte apostrof: gebruik ’", r); });
 }

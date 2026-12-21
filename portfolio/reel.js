@@ -16,13 +16,13 @@
    keuze uit telkens drie, dec 2026; niet gekozen: de koepel van Centraal en een
    diplomarol, een tent met vlag en een kompas). Eigen bouw, geïnspireerd op de Pattern Waves van React Bits.
 
-   Een stuk in de portfolio ("Showreel · Mijn cv in 8 seconden", ook via ?stuk=showreel).
+   Een stuk op de portfoliopagina ("Mijn cv in 8 seconden", ook via ?stuk=showreel).
    Tot dec 2026 speelde hij vanzelf als intro bij het eerste bezoek; Victor wou niet dat
    de site op een "animatie-ding" lijkt, en een intro staat tussen een recruiter en het
-   cv. main.js haalt dit bestand pas op als iemand de showreel opent. Bij minder beweging
+   cv. portfolio/main.js haalt dit bestand pas op als iemand de showreel opent. Bij minder beweging
    staat hij meteen op het slotbeeld, en afspelen kan dan met de knop.
-   De teksten staan in de html (`.reel-bron`, data-i18n), dus de taalwissel
-   werkt vanzelf. De kleuren zijn de donkere paletten van style.css: de reel
+   De teksten staan in de html (`.reel-bron`, data-en), dus de taalwissel
+   werkt vanzelf. De kleuren zijn de donkere paletten van style.css van het cv: de reel
    blijft ook in de lichte versie donker, zoals de hero.
    ============================================================ */
 (() => {
@@ -322,10 +322,7 @@
   function open() {
     if (dlg.open) return;
     dlg.querySelector(".reel-sluit").setAttribute("aria-label", en() ? "Close" : "Sluiten");
-    if (!img.src) img.src = "assets/photos/amsterdam-grachtenpanden-film.jpg";
-    // de knop voor de PDF volgt de taal, zoals die in de hero
-    const pdf = document.querySelector(".hero .btn[download]");
-    if (pdf) eind.querySelector("[download]").setAttribute("href", pdf.getAttribute("href"));
+    if (!img.src) img.src = "../assets/photos/amsterdam-grachtenpanden-film.jpg";
     bouw();
     wortel.classList.add("reel-open");
     dlg.classList.remove("sluit");
@@ -363,7 +360,7 @@
   });
   addEventListener("resize", () => { if (dlg.open) { maat(); teken(T); } });
   // taalwissel terwijl hij open staat (kan enkel via de toetsen, maar toch)
-  addEventListener("cv-layout", () => { if (dlg.open) { bouw(); zetKnop(); teken(T); } });
+  document.addEventListener("hub-taal", () => { if (dlg.open) { bouw(); zetKnop(); teken(T); } });
 
   // zet(t): een vast tijdstip tonen, voor screenshots
   window.__reel = { open, zet: (t) => { spelen = false; T = t; zetKnop(); teken(t); }, duur: EIND };

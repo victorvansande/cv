@@ -21,7 +21,12 @@ cv. De overgang van en naar het cv zit in `../overgang.js`. De werkafspraken van
 
 De vormgeving volgt de vaste maten van het cv (dec 2026, zie "Vaste maten" in
 `../ONTWERP.md`): hetzelfde raster, dezelfde lettergroottes, labels, menubalk, knoppen,
-curves en hetzelfde glas. Pas ze samen aan; `node tools/ontwerp.js` kijkt beide na.
+curves en hetzelfde glas. Pas ze samen aan; `node tools/ontwerp.js` kijkt ze na.
+
+De portfoliopagina (`../portfolio/`, dec 2026) laadt `style.css`, `main.js` en de
+lettertypes van deze map mee. Kijk bij een wijziging hier dus ook daar, en hoog de
+cache-versie op in beide `index.html`-bestanden. Wat enkel op de hub bestaat (de filters,
+het gsm-venster), moet in `main.js` kunnen ontbreken.
 
 Geen framework en geen build: `index.html` (inhoud, Nederlands inline en Engels
 in `data-en`), `style.css` en `main.js` (taal, licht en donker, filters).

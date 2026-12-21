@@ -211,10 +211,28 @@ het ontwerp en over de stappen bij een wijziging.
   er meteen, de naam is gewone tekst in de inktkleur, Special Elite is niet meer
   nodig. De typemachine niet opnieuw voorstellen als intro of als effect op de naam,
   tenzij Victor erom vraagt.
+- **De portfolio krijgt een eigen pagina** (21 dec 2026, Victors vraag en akkoord op een
+  voorbeeld): de draaiende ring onderaan Portfolio vond hij verouderd en "niet logisch om
+  op die manier documenten weer te geven", terwijl de hub wel soepel opent. Ze toonde één
+  stuk tegelijk, sneed posters bij en zei niet wat er te lezen viel. Nu `portfolio/`,
+  met dezelfde opening als de hub, in het palet van Portfolio: het ontwerpwerk groot en
+  op zijn eigen verhouding, de papers en presentaties als lijst (titelpagina, soort, titel
+  en één zin), en de paper over Trump als uitgewerkte case met doel, aanpak en resultaat
+  uit zijn eigen abstract. Dezelfde vorm dient later voor werk van Gekkoo en KSA. Dit lost
+  ook D7 op (visueel werk apart van papers). Stel de ring of een andere carrousel voor
+  documenten niet opnieuw voor. De fotogalerij blijft een carrousel: foto's bekijk je,
+  documenten zoek je.
+- **Groepswerk staat erbij** (21 dec 2026, Victors vraag: "een kleine info-pill-achtig-iets"):
+  een label met twee figuurtjes en "Groepswerk", naast de soort van het stuk en in het
+  venster. In de vorm van een trefwoord (hoeken `--r-xs`, rand in het accent), geen volle
+  pil, zonder hover: het is een label en geen knop. Bij De Kokerjuffer, de twee stukken van
+  Struddy, De communicatiestrateeg en VR in fashion. De namen van de medestudenten staan
+  bewust niet op de pagina.
 - **De showreel is een stuk in de portfolio** (21 dec 2026, Victors akkoord): schrappen
   vond hij jammer, en een losse knop zou niemand aanklikken. In de portfolio klikken
   mensen wel, omdat ze werk willen zien, en de link `?stuk=showreel` kan mee met een
-  sollicitatie. De twee punten hieronder beschrijven hoe het eerder was.
+  sollicitatie. Sinds diezelfde dag staat hij op
+  `portfolio/`, als eerste stuk. De twee punten hieronder beschrijven hoe het eerder was.
 - **De showreel was de intro** (dec 2026, Victors vraag): eerst stond ze enkel achter
   een link in de hero, maar Victor bedoelde ze als intro die bij het laden speelt,
   zoals de typemachine. Nu speelt ze bij het eerste bezoek in een sessie vanzelf en
@@ -348,6 +366,8 @@ het ontwerp en over de stappen bij een wijziging.
   het werk (13 stukken en 12 apps) achter kaartjes van 64 px. Nu twee kaarten naast
   elkaar (`.luiken`, `.luik`): bovenaan een waaier van vijf stukken op een vlak in
   het accent, eronder het aantal in de titelletter, een korte titel en een zin.
+  Sinds 21 dec 2026 zijn beide een link naar een eigen pagina (`portfolio/` en `hub/`);
+  de rest van dit punt beschrijft hoe het daarvoor was.
   Links klapt de galerij open (ze blijft ingeklapt, zoals in D4 beslist), rechts de
   hub (↗). De `<details>` loopt over beide kolommen, zodat de galerij de volle
   breedte houdt; de hubkaart ligt in kolom 2 ernaast, en main.js houdt beide even
@@ -547,12 +567,12 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
-| Showreel | Speelt enkel als iemand hem opent, als stuk in de portfolio of via `?stuk=showreel` (dec 2026, Victors akkoord; eerst de intro van de site) | Een intro staat tussen een recruiter en het cv; als stuk werk toont hij net wat Victor kan |
+| Showreel | Speelt enkel als iemand hem opent, op de portfoliopagina of via `portfolio/?stuk=showreel` (dec 2026, Victors akkoord; eerst de intro van de site) | Een intro staat tussen een recruiter en het cv; als stuk werk toont hij net wat Victor kan |
 | Citaten onder "In één oogopslag" | Wisselen enkel met een klik op een streepje of pijltje, zacht overvloeiend (dec 2026; eerst om de 7 s vanzelf) | Tekst die verdwijnt terwijl je leest, leidt af |
 | Cijfers | Staan stil (dec 2026; eerst klapten ze om als een vertrekbord) | Een cijfer moet je meteen kunnen lezen |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf loopt |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
-| Van het cv naar de hub en terug | De nieuwe pagina opent als een eclips (0,85 s) vanuit de "12" op de hubkaart, en die "12" groeit uit tot de "12" in de titel van de hub. Met de knop Terug krimpt ze weer op de kaart. Niets bij minder beweging; zonder ondersteuning (Firefox) opent gewoon de pagina (dec 2026, Victors akkoord) | Dezelfde eclips als de wissel licht/donker: het voelt als één site |
+| Van het cv naar de hub of de portfolio en terug | De nieuwe pagina opent als een eclips (0,85 s) vanuit het getal op de kaart ("14" of "12"); bij de hub: vanuit de "12" op de hubkaart, en die "12" groeit uit tot de "12" in de titel van de hub. Met de knop Terug krimpt ze weer op de kaart. Niets bij minder beweging; zonder ondersteuning (Firefox) opent gewoon de pagina (dec 2026, Victors akkoord) | Dezelfde eclips als de wissel licht/donker: het voelt als één site |
 | Lijntje onder het menu (pc) | Glijdt in 0,32 s naar het hoofdstuk in beeld | Toont rustig waar je bent |
 | Knoppen bij indrukken | Heel even 3 % kleiner (`scale`) | Je voelt dat je klikte, ook op gsm zonder hover |
 | Icoon licht/donker | Een zon in het accent van het hoofdstuk in beeld (sinds 21 dec 2026, Victors vraag: ze kleurt mee zoals de achtergrond en het lijntje onder het menu, 0,9 s; in de hero goud); in donker schuift er een maan voor (er blijft een sikkel over), in licht schuift ze ernaast. Tegelijk met de eclips, 0,55 s. Dezelfde als op de hub (dec 2026, Victors vraag; eerst een zon met stralen en een maansikkel die van plaats wisselden) | Een kleine eclips in het knopje zelf |
@@ -595,7 +615,7 @@ inconsistencies"). Er stonden toen dertien lettergroottes tussen 11,5 en 15 px, 
 afstanden tussen kolommen en regels tot 155 tekens. Kies hieruit; `node tools/ontwerp.js`
 zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
 
-- **Lettergroottes** (`--t-*` bovenaan `style.css`, de hub heeft dezelfde): label .78,
+- **Lettergroottes** (`--t-*` bovenaan `style.css`, de hub en de portfolio hebben dezelfde): label .78,
   klein .83, ui .9, knop .94, basis 1, groot 1.06, kop 1.15 rem, en de ondertitel van
   een hoofdstuk (1,35 tot 1,75 rem). De titelletter (Big Shoulders) heeft haar eigen
   maten. Het instellingenpaneel gebruikt dezelfde maten in px, want het zoomt niet mee.
@@ -909,7 +929,7 @@ Kom je tot een nieuwe beslissing, of wordt een voorstel afgewezen, schrijf het
 hier bij in het juiste hoofdstuk: wat, waarom, en wat niet werkte. Zo wordt het
 later niet opnieuw voorgesteld.
 - **Glas op elk venster dat openklapt** (Victors vraag, nov 2026): de referentievensters,
-  het voorproefvenster en het mailmenu kregen hetzelfde glas als de menubalk, met als
+  het voorproefvenster (nu op `portfolio/`) en het mailmenu kregen hetzelfde glas als de menubalk, met als
   tint de grondkleur van de sectie waar ze bij horen. Het voorproefvenster had eerst
   de algemene kleuren van de site; het draagt nu het palet van Portfolio. De lichtbak
   voor foto's blijft bewust donker: een foto bekijk je op een rustige, donkere grond.
@@ -950,7 +970,8 @@ later niet opnieuw voorgesteld.
   - *Referenties blijven volledig* (A1): naam, e-mail, telefoon en citaten van alle
     referenties blijven staan; enkel `v1/` (met nog meer nummers) ging offline.
   - *Portfolio blijft ingeklapt* (D4): het voorstel om de galerij standaard open
-    te zetten is afgewezen.
+    te zetten is afgewezen. Sinds dec 2026 staat ze op een eigen pagina, dus ook dan
+    neemt ze op het cv geen plaats in.
   - *Het vel papier blijft* (D6), ook al moet een eerste bezoeker eerst vegen.
     Herzien in dec 2026: op Victors vraag (de opening was te traag) is het vel
     vervangen door de intro "Drukproef", zonder vegen.

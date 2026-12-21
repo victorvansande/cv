@@ -37,8 +37,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   die tonen bezoekers zonder script en de lokale server, waar Jekyll niet draait.
   `bijgewerkt.json` mag nooit in `exclude:` van `_config.yml` komen.
 - **Cache-versie ophogen** bij elke wijziging aan `style.css`, `main.js`,
-  `i18n.js` of een ander script (`reel.js`, `galerij.js`, `stapel.js`, `lint.js`, `overgang.js`; die laatste ook in `hub/index.html`): de `?v=N` in de kop van `index.html` (bij de stylesheet en de
-  scripts). Anders zien
+  `i18n.js` of een ander script (`galerij.js`, `stapel.js`, `lint.js`, `overgang.js`; die laatste ook in `hub/index.html` en `portfolio/index.html`): de `?v=N` in de kop van `index.html` (bij de stylesheet en de
+  scripts). `portfolio/` laadt ook `hub/style.css` en `hub/main.js`: wijzigt er daar een, hoog dan de versie op in beide pagina's. Anders zien
   bezoekers de oude versie.
 - **Alle tekst in Victors eigen schrijfstijl**: de site, beide cv's en de
   Engelse versie. Lees eerst [SCHRIJFSTIJL.md](SCHRIJFSTIJL.md). De
@@ -148,8 +148,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `?lang=nl` in het adres (en dan onthouden), dan zijn eerdere keuze (`cv-lang`), dan
   de browser. Een browser zonder Nederlands krijgt Engels, behalve een Engelse browser
   in de tijdzone van Brussel of Amsterdam: veel Vlamingen hebben hun computer in het
-  Engels. De functie staat drie keer, inline in de kop van `index.html`,
-  `hub/index.html` en `404.html`, want ze moet voor de eerste paint klaar zijn: samen
+  Engels. De functie staat vier keer, inline in de kop van `index.html`,
+  `hub/index.html`, `portfolio/index.html` en `404.html`, want ze moet voor de eerste paint klaar zijn: samen
   aanpassen. `applyLang(lang, bewaar)` bewaart enkel een eigen keuze (`bewaar`), nooit
   een taal die uit de browser volgt. In het Engels blijft de tekst onzichtbaar
   (`.wacht-taal`, hoogstens 3 s) tot main.js ze vertaald heeft: op een trage gsm stond
@@ -157,21 +157,22 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   een test `locale: "nl-BE"` en `timezoneId: "Europe/Brussels"` mee, zoals `tools/shot.js`.
 - **Deelbare adressen** (dec 2026, Victors akkoord): het adres volgt wat je bekijkt,
   met `zetAdres(naam, waarde)` in main.js (en een eigen versie in `hub/main.js`),
-  via `replaceState`. `?weergave=compact` (de compacte versie), `?stuk=<naam>` (een stuk
-  uit de portfolio, open in zijn venster; de naam is `data-doc-slug` of het bestand van
-  het beeld, bv. `struddy-pitch` of `poster-kokerjuffer`), en op de hub
-  `?filter=<app|gsm|jeugdwerk|evenement|werk>`. Te combineren met `&lang=en`. Zo'n link
-  opent het stuk meteen. Een nieuw stuk in de galerij doet vanzelf mee; hernoem een
-  bestand of slug niet zonder reden, want dan breken gedeelde links. Bij `?stuk=` zet
-  main.js de kaart eerst in het midden van de ring (event `toon-stuk` in galerij.js),
-  want een klik op een kaart opzij draait enkel de ring.
+  via `replaceState`. `?weergave=compact` (de compacte versie), op de portfoliopagina
+  `?stuk=<naam>` (een stuk, open in zijn venster; de naam is `data-stuk` op de link,
+  bv. `struddy-pitch` of `poster-kokerjuffer`), en op de hub
+  `?filter=<app|gsm|jeugdwerk|evenement|werk>`. Te combineren met `&lang=en`. Hernoem een
+  `data-stuk` niet zonder reden, want dan breken gedeelde links. Links van voor de
+  portfoliopagina (`victorvansande.be/?stuk=...`) blijven werken: een script vooraan in
+  de kop van `index.html` stuurt ze door naar `portfolio/`.
 - **Vertalingen.** Nederlands staat inline in `index.html` met `data-i18n="sleutel"`.
   Engels staat in `window.I18N.en` in `i18n.js`, als template literals. Elke
   nieuwe zichtbare tekst krijgt dus een sleutel in beide bestanden, ook
   datums, plaatsnamen en skill-tags. `applyLang()` in `main.js` neemt bij de
   eerste wissel een momentopname van de Nederlandse innerHTML; daarna roept het
-  `hertelGetallen()` aan en stuurt het een `cv-layout`-event (dat het
-  voorproefvenster gebruikt om zijn zinnen mee te vertalen).
+  `hertelGetallen()` aan en stuurt het een `cv-layout`-event (voor
+  wie iets meet of zelf tekst bouwt, zoals het lint). De hub en de portfolio vertalen
+  anders: Engels in `data-en`, `data-en-alt`, `data-en-aria` en `data-en-href`, en het
+  event heet daar `hub-taal`.
 - **Cijfers** (`data-count`): het eindgetal staat in de html. `hertelGetallen()` in
   main.js schrijft het bij een taalwissel in de juiste vorm (10.000 / 10,000, 4,5 / 4.5),
   met een achtervoegsel waar het Engels anders schrijft (`data-suffix`,
@@ -246,7 +247,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   4× vertraagde cpu ging de wissel daarmee van 30 naar 60 beelden per seconde. Een
   nieuwe overgang doet daar vanzelf aan mee.
   Zonder `startViewTransition` of bij minder beweging wisselt het meteen. Weinig beweging: enkel hovers en het lint onder Contact (zie daar). Alles staat open,
-  behalve de twee galerijen (werk en fotografie): die zijn op Victors vraag een
+  behalve de fotogalerij: die is op Victors vraag een
   `<details class="fold">` met als voorproef een waaier van zes overlappende,
   licht gedraaide kaartjes (`.peek-kaart`, `--i`), die bij hover verder openwaaiert.
   De kaartjes laden een eigen miniatuur (`assets/peek/`, webp, korte zijde 300 px,
@@ -309,7 +310,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   uitzonderingen: de schakelaars (pil), de printer en zijn gleuf, de meetlat. Geen
   volledig ronde pillen (ook het portret is een afgeronde rechthoek, hoeken 14 %
   van de hoogte via `--pr`; ook in de PDF's en de linkafbeelding).
-  Open- en dichtklappen glijdt (main.js, "Uitklappen van de galerijen": hoogte, galerij fadet in, waaier schuift samen; 420 ms open, 300 ms dicht). Op gsm toont de fotogalerij een teller ("3 / 23") in plaats van de streepjes.
+  Open- en dichtklappen glijdt (main.js, "Uitklappen van de fotogalerij": hoogte, galerij fadet in, waaier schuift samen; 420 ms open, 300 ms dicht). Op gsm toont de fotogalerij een teller ("3 / 23") in plaats van de streepjes.
 - **Hover over de grote foto's** (sinds nov 2026, vervangt de glaslens, die
   op feedback te veel aandacht trok): in rust staat elke `.frame img` licht
   gedempt (`--gr`: minder verzadiging en contrast; in licht iets bleker in plaats
@@ -321,16 +322,24 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   binnen 12 % van de schermhoogte, gedempt vanaf 45 %, smoothstep), de css
   rekent daarmee in `--gr`. Geen zoom. Beide gebruiken dezelfde voorwaarde
   (`(hover: hover) and (pointer: fine)`), zodat elk toestel er één krijgt.
-- **Galerijen** (`galerij.js`, eigen bouw, geïnspireerd op React Bits Pro maar
-  zonder hun code): de fotogalerij wordt een oneindige lenticulaire carrousel (kaart draait
+- **Fotogalerij** (`galerij.js`, eigen bouw, geïnspireerd op React Bits Pro maar
+  zonder hun code): een oneindige lenticulaire carrousel (kaart draait
   strook per strook om bij hover; elke kaart staat op `--x`, rond gerekend over de reeks; achterkant met titel en bijschrift uit
-  `.design-cap`), de werkgalerij een draaiende ring met bewegingsonscherpte. Zonder
-  script blijven de rasters staan. Een klik op een kaart opzij wordt in de
-  capture-fase onderschept; de middelste kaart opent de lichtbak of het
-  voorproefvenster zoals voorheen. Met de muis in een carrousel draait het
-  muiswiel de carrousel, één kaart per stap, in plaats van de pagina
-  (`wielStappen`, Victors vraag; ctrl + wiel blijft inzoomen). Cache-versie van `galerij.js` staat naast de
-  andere in `index.html`.
+  `.design-cap`). Zonder script blijft het raster staan. Een klik op een kaart opzij
+  wordt in de capture-fase onderschept; de middelste kaart opent de lichtbak. Met de
+  muis in de carrousel draait het muiswiel de carrousel, één kaart per stap, in plaats
+  van de pagina (`wielStappen`, Victors vraag; ctrl + wiel blijft inzoomen).
+  Cache-versie van `galerij.js` staat naast de andere in `index.html`.
+- **Portfoliopagina** (dec 2026, Victors akkoord op een voorbeeld): het ontwerp- en
+  projectwerk staat op een eigen pagina, `portfolio/`, live op
+  `victorvansande.be/portfolio/`. Ze vervangt de draaiende ring op het cv. Bovenaan het
+  ontwerpwerk, groot en nooit bijgesneden; daaronder de papers en presentaties als
+  lijst, met één uitgewerkte case (doel, aanpak, resultaat). Elk stuk is een gewone link
+  naar het beeld of de PDF; `portfolio/main.js` opent er het venster mee (de eerste
+  vijf pagina's als jpg, pas de knop onderaan haalt het hele bestand). Vijf stukken zijn
+  groepswerk en dragen het label `.groep` (ook in het venster): dat label komt enkel
+  waar het document of Victor het zegt. Bouw, tekst en stappen om een stuk toe te
+  voegen: `portfolio/README.md` (niet op de site).
 - **Compacte weergave** (`stapel.js`, eigen bouw naar de Scroll Stack van React
   Bits Pro): de hele site als stapel kaarten, één per onderdeel, met de foto en
   het palet van dat onderdeel. De eerste kaart draagt ook het portret (`.stack-portret`
@@ -404,13 +413,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   enkel bij de voorkant: zodra de kaart gedraaid is, vervagen ze (`.gedraaid
   .stack-hoek`). Door hun glas krijgen ze een eigen laag, en WebKit verborg die
   niet mee met de voorkant: op de iPhone stonden ze gespiegeld op de achterkant.
-- **Showreel** (`reel.js`, sinds dec 2026, Victors keuze A "Ritme" uit drie
+- **Showreel** (`portfolio/reel.js`, sinds dec 2026, Victors keuze A "Ritme" uit drie
   voorstellen, met zijn vraag om "meer tempo, pit en ritme": geen samenvatting,
   daar is de compacte versie voor, maar een inleiding van 8 s), in
-  `<dialog id="showreel">` over het hele scherm. Een stuk
-  in de portfolio ("Showreel · Mijn cv in 8 seconden", `.reel-link`, deelbaar als
-  `?stuk=showreel`), niet meer de intro (Victors akkoord, dec 2026). main.js haalt
-  `reel.js` pas op bij een klik; de versie staat in `data-reel` op de knop. Bij minder
+  `<dialog id="showreel">` over het hele scherm. Een stuk op de portfoliopagina
+  ("Mijn cv in 8 seconden", deelbaar als `portfolio/?stuk=showreel`), niet meer de intro
+  (Victors akkoord, dec 2026). `portfolio/main.js` haalt `reel.js` pas op bij een klik;
+  de versie staat in `data-reel` op de scripttag. Bij minder
   beweging opent hij stil op het slotbeeld.
   Een raster van punten op een canvas neemt op elke slag (zo'n 0,55 s) een vorm aan
   in de donkere kleuren van een hoofdstuk: zonsverduistering, drie cirkels voor
@@ -420,11 +429,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Harde snedes met een flard van 80 ms (minder dan twee wissels per seconde, ruim
   onder de grens voor flitsen), woorden die inslaan, een camerastoot van 3,5 % per
   slag. De maat staat in `S` bovenaan `reel.js`, de paletten in `P` (gelijk houden
-  met `style.css`). De teksten staan in `.reel-bron` in de dialog, met
-  vertaalsleutels (`reel_*` en bestaande zoals `nav_ervaring`); reel.js leest ze
-  bij elke opening. Het slot (`.reel-eind`) zijn echte knoppen: cv (volgt de taal
-  van de knop in de hero), mail (de mailkeuze opent in de dialog) en "Terug naar de
-  site" (op gsm weg, het kruisje volstaat). Altijd donker, ook in de lichte
+  met `style.css`). De teksten staan in `.reel-bron` in de dialog (Engels in `data-en`);
+  reel.js leest ze bij elke opening. Het slot (`.reel-eind`) zijn echte knoppen: cv
+  (volgt de taal, `data-en-href`), "Neem contact op" (naar Contact op het cv, want de
+  mailkeuze leeft in main.js van het cv) en "Terug naar de portfolio" (op gsm weg, het
+  kruisje volstaat). Altijd donker, ook in de lichte
   versie, zoals de hero. Voor screenshots: `window.__reel.open()` en
   `window.__reel.zet(t)`. Op gsm stopt het veld van Contact boven de tekst (`G.tt`).
 - **De hub** (dec 2026, Victors vraag): de pagina met al zijn sites en apps staat
@@ -439,18 +448,17 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   relatief (het cv is `../`). De oude repo `victorvansande/hub` stuurt
   `victorvansande.github.io/hub/` (ook `sleeper/` en `thesis/`) hierheen door: pas
   de hub hier aan, niet daar. Op het cv staat ze als rechtse kaart van de twee luiken onderaan Portfolio (`.luiken`, Victors keuze A:
-  links `details.fold.fold-luik` met de galerij, rechts `a.luik.luik-hub` naar `hub/`, met een pijltje → en
+  links `a.luik.luik-werk` naar `portfolio/`, rechts `a.luik.luik-hub` naar `hub/`, elk met een pijltje → en
   zonder nieuw tabblad; sleutels
   `designs_toggle_open`, `designs_toggle_sub`, `hub_titel` en `hub_sub`, waaiers uit
   `assets/peek/`, zie ONTWERP.md), en in de compacte weergave als rondje `.stack-hoek`
-  op de kaart Portfolio (`stack_hub`). Het aantal staat groot in `.luik-n` (13 stukken,
+  op de kaart Portfolio (`stack_werk` en `stack_hub`). Het aantal staat groot in `.luik-n` (14 stukken,
   12 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen
-  (bij een project ook op de hub zelf, zie `hub/README.md`).
+  (ook op de pagina zelf, zie `portfolio/README.md` en `hub/README.md`).
   De kaarten zijn doorschijnend en hun getal, pijltje en vlak achter de waaier volgen
   het accent van het hoofdstuk in beeld (`--luik-acc`, gezet waar ook `--c-zon` gezet
   wordt): ze staan nog in beeld als Ervaring al begint (dec 2026, Victors vraag).
-  main.js ("Luiken even hoog") houdt beide kaarten even hoog, want de hubkaart ligt
-  naast de `<details>`, die over beide kolommen loopt. Het instellingenicoon is sinds dec 2026 een tandwiel
+  Het instellingenicoon is sinds dec 2026 een tandwiel
   (de schuifjes leken op het hamburgermenu).
 - **Lint onder Contact** (`lint.js`, sinds nov 2026, eigen bouw naar de TextLoop
   van React Bits): "Laten we samenwerken" op een golvende band in het accent
@@ -511,11 +519,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   en een printblok onder "Afdrukken" in `style.css` dat knoppen, panelen, galerijen,
   het lint en de zwevende knoppen verbergt. Wie een nieuw interactief element
   toevoegt, zet het daar mee in de lijst.
-- **Van het cv naar de hub** (`overgang.js`, dec 2026, Victors akkoord): een view
-  transition tussen twee pagina's. De hub opent als een eclips vanuit de "12" op de
+- **Van het cv naar de hub en de portfolio** (`overgang.js`, dec 2026, Victors akkoord): een view
+  transition tussen twee pagina's. Voor de portfolio geldt hetzelfde met de "14"; het pad van de
+  andere pagina zegt welk luik meedoet (`kant`). De hub opent als een eclips vanuit de "12" op de
   hubkaart, en die "12" (`.luik-n`) groeit uit tot die in de titel (`.titel-aantal`);
   met de knop Terug van de browser krimpt ze terug op de kaart. `overgang.js` staat
-  zonder `defer` in de kop van beide pagina's (pagereveal komt voor het eerste beeld) en
+  zonder `defer` in de kop van de drie pagina's (pagereveal komt voor het eerste beeld) en
   zet `view-transition-name` enkel tijdens de overgang, anders deed het getal ook mee
   met de wissel licht/donker. De css staat dubbel, in `style.css` en `hub/style.css`
   ("Van het cv naar de hub"): samen aanpassen. "Terug naar mijn cv" scrolt meteen naar
@@ -647,11 +656,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   een naamkaartje: Streamline heeft geen merklogo's. Het mailadres breekt op heel
   smalle schermen na de `@` (`<wbr>`).
 - **Glas voor alles wat openklapt** (nov 2026, Victors vraag): naast het
-  uitklapmenu en de instellingen zijn ook de referentievensters (`.refbox`), het
-  voorproefvenster (`.docbox-paneel`, draagt `g-schelde` van Portfolio) en het
+  uitklapmenu en de instellingen zijn ook de referentievensters (`.refbox`) en het
   mailmenu (`.mailkeuze`) glas: 74 % (licht 76 %) van de grondkleur van hun eigen
   sectie met blur en saturate, css onder "Glas voor alles wat openklapt". De laag
-  erachter dimt daarom minder (`::backdrop` .32, `.docbox` .4). De lichtbak voor
+  erachter dimt daarom minder (`::backdrop` .32). Ook het venster op `portfolio/` is glas. De lichtbak voor
   foto's blijft donker: dat is geen menu.
 - **Raakvlakken**: kleine knoppen (menubalk, galerij, diploma's) krijgen een
   onzichtbare `::after` rond zich, zodat ze 44 px hoog zijn zonder er anders uit
@@ -718,7 +726,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   (`white-space: nowrap`), anders stond het pijltje alleen op de volgende regel.
 - **Trefwoorden** (`.tags span`) staan zonder hekje. Bij hover enkel een
   toestand zonder overgang (tekst naar inkt, rand naar 55 % accent): het zijn
-  labels, geen knoppen, dus geen beweging die een klik belooft. Beide galerijen vervagen
+  labels, geen knoppen, dus geen beweging die een klik belooft. De fotogalerij vervaagt
   links en rechts (mask-image).
 - **Beschrijvingen voor schermlezers**: de Engelse alt-teksten staan per
   bestandsnaam in `I18N.enAlt`, de Engelse labels van knoppen zonder tekst in
@@ -739,7 +747,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   [data-lang]`) en beide
   versies (knop `.mode-toggle`), op 1280 en 375 pixels breed: geen horizontale overloop, geen fouten in de console.
 - **Vaste maten nakijken** (sinds dec 2026, regel in ONTWERP.md): `node tools/ontwerp.js`
-  leest `style.css` en `hub/style.css` en meldt elke lettergrootte, hoek, tussenruimte,
+  leest `style.css`, `hub/style.css` en `portfolio/style.css` en meldt elke lettergrootte, hoek, tussenruimte,
   curve of schaduw buiten de schaal, en rechte apostrofs in zichtbare tekst. Draai het
   na elke wijziging aan de stijl. Een bewuste uitzondering komt met haar reden in `VRIJ`.
 - **Witruimte nameten** (sinds nov 2026, regel in ONTWERP.md): met de server aan
@@ -855,7 +863,8 @@ dan wat er komt, en pas samen aan (Nederlands en Engels): de regel onder de naam
 kaart), "mijn huidige werkgever" bij de citaten en in het venster met de referentie
 (`ess_citaat_wie`, `ref_gk_intro`), de tekst van de rol en de inleiding van Ervaring in de
 tegenwoordige tijd (`gekkoo_role1_p`, `stack_gekkoo_p`, `exp_lead`), "Vanaf januari 2027"
-bij Contact (`contact_final_lead`), de kop van de drie PDF's en de linkafbeelding.
+bij Contact (`contact_final_lead`), de kop van de drie PDF's en de linkafbeelding, en de regel op het
+slotbeeld van de showreel (`portfolio/index.html`, `.reel-sub`).
 In de kop van de twee gestileerde PDF's staat de einddatum niet: met de datum erbij
 brak die regel in twee en schoof de kop open. Ze staat er wel bij Ervaring.
 
@@ -864,8 +873,9 @@ om hem hier later aan te herinneren (de nummers verwijzen naar die review):
 
 - **B2** Echt werk toevoegen als cases (doel, aanpak, resultaat met een cijfer):
   Victor levert documenten aan die hij voor zijn werk maakte (Gekkoo, KSA).
-  De portfoliogalerij wordt daarbij een raster met duidelijke titels, met
-  visueel werk apart van papers en presentaties (D7, Victor akkoord).
+  Ze komen op de portfoliopagina, in dezelfde vorm als de paper over Trump (`.case`).
+  Het tweede deel van die afspraak (D7, visueel werk apart van papers en presentaties,
+  met duidelijke titels) is sinds 21 dec 2026 gebouwd.
 - **B3** Cijfers bij de rol van fondsenwerver (dossiers, benaderde bedrijven).
 - **C3** Bewijs voor Engels C2: Victor voegt een certificaat toe.
 - **C11** Het officiële diploma van UAntwerpen inscannen en toevoegen (nu een

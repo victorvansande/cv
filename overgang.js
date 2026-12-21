@@ -1,17 +1,18 @@
-/* Van het cv naar de hub en terug (dec 2026, Victors akkoord)
-   De nieuwe pagina opent als een eclips vanuit de "12" op de kaart van de hub, en die
-   "12" groeit in dezelfde beweging uit tot de "12" in de titel van de hub (en terug).
+/* Van het cv naar de hub of de portfolio en terug (dec 2026, Victors akkoord)
+   De nieuwe pagina opent als een eclips vanuit het getal op haar luik (de "12" van de hub,
+   de "14" van de portfolio), en dat getal groeit in dezelfde beweging uit tot het getal
+   in de titel van die pagina (en terug).
    Dat is een view transition tussen twee pagina's: de browser houdt een beeld van de
    oude pagina vast en toont de nieuwe erdoorheen. De css staat in style.css en in
-   hub/style.css, telkens onder "Van het cv naar de hub".
+   hub/style.css (dat ook de portfolio laadt), telkens onder "Van het cv naar de hub".
 
-   Staat als gewoon script in de kop van beide pagina's (niet defer): pagereveal komt
+   Staat als gewoon script in de kop van de drie pagina's (niet defer): pagereveal komt
    net voor het eerste beeld, dus dan moet er al iemand luisteren. Een browser zonder
    ondersteuning (Firefox) opent gewoon de pagina. Niets bij minder beweging, ook niet
    als die in de instellingen van het cv aan staat. */
 (function () {
   if (!("onpagereveal" in window)) return;
-  var d = document.documentElement, KLUIS = "vvs-overgang", klik = null;
+  var d = document.documentElement, KLUIS = "vvs-overgang", klik = null, kant = null;
   // zoals bij de wissel licht/donker: WebKit laat de vervaging van glas weg in het beeld
   var webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent);
 
@@ -22,9 +23,14 @@
     d.classList.remove("overgang", "overgang-dek");
     d.style.scrollBehavior = "";
   }
-  // het getal dat meereist; enkel als het in beeld staat, anders komt het van ver aangevlogen
+  function map(url) { try { return new URL(url, location.href).pathname.replace(/index\.html$/, ""); } catch (f) { return ""; } }
+  // het getal dat meereist; enkel als het in beeld staat, anders komt het van ver aangevlogen.
+  // Op het cv staan er twee: dat van het luik naar de andere pagina (kant, een pad)
   function cijfer(altijd) {
-    var el = document.querySelector(".luik-hub .luik-n, .titel-aantal");
+    var el = document.querySelector(".titel-aantal");
+    if (!el) document.querySelectorAll("a.luik").forEach(function (a) {
+      if (map(a.href) === kant) el = a.querySelector(".luik-n");
+    });
     if (!el || altijd) return el;
     var r = el.getBoundingClientRect();
     return r.width && r.top > 40 && r.bottom < innerHeight ? el : null;
@@ -37,11 +43,12 @@
   addEventListener("pageswap", function (e) {
     if (!e.viewTransition) return;
     if (rustig()) { e.viewTransition.skipTransition(); return; }
+    kant = e.activation && e.activation.entry ? map(e.activation.entry.url) : null;
     var el = cijfer(), r = el && el.getBoundingClientRect();
     var punt = r ? [r.left + r.width / 2, r.top + r.height / 2] : klik || [innerWidth / 2, innerHeight / 2];
     if (el) el.style.viewTransitionName = "aantal";
     d.classList.toggle("overgang-dek", webkit);
-    try { sessionStorage.setItem(KLUIS, JSON.stringify({ x: punt[0], y: punt[1], n: !!el })); } catch (f) {}
+    try { sessionStorage.setItem(KLUIS, JSON.stringify({ x: punt[0], y: punt[1], n: !!el, van: map(location.href) })); } catch (f) {}
   });
 
   // terug uit het geheugen van de browser (de knop Terug): de pagina staat er nog zoals
@@ -55,6 +62,7 @@
     var van = null;
     try { van = JSON.parse(sessionStorage.getItem(KLUIS)); sessionStorage.removeItem(KLUIS); } catch (f) {}
     van = van || { x: innerWidth / 2, y: innerHeight / 2 };
+    kant = van.van;
     d.style.setProperty("--vx", van.x.toFixed(1) + "px");
     d.style.setProperty("--vy", van.y.toFixed(1) + "px");
     d.classList.add("overgang");

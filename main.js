@@ -573,9 +573,9 @@
 
   /* ---- Deelbare adressen (dec 2026, Victors akkoord) ----
      Het adres in de balk volgt wat je bekijkt, zodat je het zo kunt doorsturen:
-     ?lang=en (Engels), ?weergave=compact (stapel.js) en ?stuk=... (een stuk uit de
-     portfolio, zie "Een stuk uit de portfolio delen"). De kop van index.html leest
-     ze. replaceState, geen pushState: de knop Terug van de browser blijft naar de
+     ?lang=en (Engels) en ?weergave=compact (stapel.js). Een stuk uit de portfolio
+     (?stuk=...) staat op portfolio/, en de kop van index.html stuurt oude links
+     daarheen door. Diezelfde kop leest de andere twee. replaceState, geen pushState: de knop Terug van de browser blijft naar de
      vorige pagina gaan. */
   const zetAdres = window.zetAdres = (naam, waarde) => {
     try {
@@ -1006,31 +1006,6 @@
     if (im.complete && !im.naturalWidth && im.currentSrc) fout();
   });
 
-  /* ---- Een stuk uit de portfolio delen ----
-     Wie een stuk opent, krijgt ?stuk=<naam> in het adres; bij het sluiten gaat het
-     er weer uit. Zo wijst een doorgestuurde link rechtstreeks naar dat stuk (dec
-     2026, Victors akkoord). De naam is die van de voorproef (data-doc-slug) of het
-     bestand van het beeld. Enkel de portfolio, niet de foto's en de diploma's. */
-  const stukNaam = (knop) => !knop || !knop.closest("#portfolio .design-item") ? null
-    : knop.dataset.docSlug || (knop.dataset.full || "").split("/").pop().replace(/\.\w+$/, "") || null;
-  const gevraagdStuk = (() => { try { return new URLSearchParams(location.search).get("stuk"); } catch (e) { return null; } })();
-  /* Na alle uitgestelde scripts: dan staat de draaiende galerij er al. Het luik gaat
-     open zonder animatie, het stuk komt in het midden (een klik op een kaart opzij
-     draait enkel de galerij) en de gewone klik opent het venster. Wie sluit, staat
-     dus bij de rest van het werk. Een onbekende naam: gewoon de site. */
-  if (gevraagdStuk !== null) document.addEventListener("DOMContentLoaded", () => {
-    const knop = [...document.querySelectorAll("#portfolio .design-item button")].find((k) => stukNaam(k) === gevraagdStuk);
-    if (!knop) { zetAdres("stuk", null); return; }
-    const luik = knop.closest("details"), gal = knop.closest(".gallery");
-    if (luik) luik.open = true;
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      gal.dispatchEvent(new CustomEvent("toon-stuk", { detail: knop.closest(".design-item") }));
-      gal.scrollIntoView({ block: "center", behavior: "instant" });
-      knop.focus({ preventScroll: true });   // daar keert de focus na het sluiten naar terug
-      knop.click();
-    }));
-  });
-
   /* ---- Diploma lightbox ---- */
   const lb = document.querySelector(".lightbox");
   if (lb) {
@@ -1043,165 +1018,34 @@
     lb.setAttribute("aria-modal", "true");
     let lbTerug = null;
     const isEnLb = () => document.documentElement.lang === "en";
-    const open = (src, alt, knop) => {
+    const open = (src, alt) => {
       lbImg.src = src; lbImg.alt = alt || "";
       lb.setAttribute("aria-label", alt || (isEnLb() ? "Image" : "Afbeelding"));
       lbSluit.setAttribute("aria-label", isEnLb() ? "Close" : "Sluiten");
       lbTerug = document.activeElement;
       lb.classList.add("open"); document.body.style.overflow = "hidden";
       lbSluit.focus({ preventScroll: true });
-      zetAdres("stuk", stukNaam(knop));
     };
     const close = () => {
       if (!lb.classList.contains("open")) return;
       lb.classList.remove("open"); document.body.style.overflow = "";
-      zetAdres("stuk", null);
       if (lbTerug && lbTerug.focus) lbTerug.focus({ preventScroll: true });
     };
     lb.addEventListener("keydown", (e) => { if (e.key === "Tab") { e.preventDefault(); lbSluit.focus(); } });
     // .doc-btn is de kleine knop bij de diplomas: die heeft geen voorbeeldbeeld,
     // dus komen pad en omschrijving daar uit data-attributen.
-    // .doc-link is geen vergrootglas maar een echte link naar een volledig
-    // document: die moet de lichtbak met rust laten, anders opent het beeld
-    // van de titelpagina en gaat de link niet door.
     // Enkel knoppen met een beeld (data-full): de knoppen van de referenties
     // dragen ook .doc-btn voor hun uiterlijk, maar openen een eigen venster.
-    document.querySelectorAll(".diploma-thumb:not(.doc-link, .reel-link), .doc-btn[data-full]").forEach((t) => {
+    document.querySelectorAll(".diploma-thumb, .doc-btn[data-full]").forEach((t) => {
       const img = t.querySelector("img");
       t.addEventListener("click", () =>
-        open(t.dataset.full || (img && img.src), t.dataset.alt || (img && img.alt), t));
+        open(t.dataset.full || (img && img.src), t.dataset.alt || (img && img.alt)));
     });
     lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest(".lightbox-close")) close(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
   }
 
-  /* ---- De showreel ----
-     Een stuk in de portfolio (dec 2026, Victors akkoord: niet schrappen, wel verhuizen;
-     eerst speelde hij vanzelf als intro). reel.js komt pas binnen bij een klik, of via
-     ?stuk=showreel: wie hem niet bekijkt, laadt hem niet. */
-  const reelKnop = document.querySelector(".reel-link");
-  if (reelKnop) {
-    let bezig = null;
-    const haal = () => bezig || (bezig = new Promise((klaar, fout) => {
-      const s = document.createElement("script");
-      s.src = reelKnop.dataset.reel;
-      s.onload = klaar;
-      s.onerror = () => { bezig = null; s.remove(); fout(); };
-      document.head.appendChild(s);
-    }));
-    reelKnop.addEventListener("click", () => haal().then(() => window.__reel && window.__reel.open()).catch(() => {}));
-  }
-
-  /* ---- Voorproefvenster bij de volledige documenten ----
-     Een klik op zo'n titelpagina leidde eerst rechtstreeks naar de PDF, en
-     een browser begint die dan meteen te halen - vijf megabyte voor wie enkel
-     even wilde kijken. Nu opent er eerst een venster met de eerste pagina's in
-     verlaagde resolutie; pas de knop onderaan haalt het echte bestand op.
-     De pagina's zijn vooraf gerenderde JPEG's: het venster hoeft dus zelf geen
-     PDF te lezen, wat precies de download zou zijn die we willen vermijden. */
-  const docbox = document.querySelector(".docbox");
-  const docKnoppen = [...document.querySelectorAll(".doc-link")];
-  if (docbox && docKnoppen.length) {
-    const blad = docbox.querySelector(".docbox-blad");
-    const titelEl = docbox.querySelector("#docbox-titel");
-    const vraag = docbox.querySelector(".docbox-vraag");
-    const dl = docbox.querySelector(".docbox-dl");
-    const dlTxt = docbox.querySelector(".docbox-dl-txt");
-    const sluitKnop = docbox.querySelector(".docbox-sluit");
-
-    const sjabloon = (naam) => {
-      const el = docbox.querySelector('[data-sjabloon="' + naam + '"]');
-      return el ? el.textContent : "";
-    };
-    const vulIn = (tekst, waarden) =>
-      tekst.replace(/\{(\w+)\}/g, (m, k) => (k in waarden ? waarden[k] : m));
-    /* Megabytes met één cijfer na de komma, in de schrijfwijze van de taal:
-       5,7 in het Nederlands en 5.7 in het Engels. */
-    const inMb = (bytes) =>
-      (bytes / 1048576).toLocaleString(document.documentElement.lang === "en" ? "en" : "nl", {
-        minimumFractionDigits: 1, maximumFractionDigits: 1,
-      }) + " MB";
-
-    let huidig = null;
-    let vorigeFocus = null;
-
-    const vulVoet = () => {
-      if (!huidig) return;
-      const heel = huidig.voorproef >= huidig.paginas;
-      vraag.textContent = vulIn(sjabloon(heel ? "heel" : "deel"), { n: huidig.voorproef, tot: huidig.paginas });
-      dlTxt.textContent = vulIn(sjabloon("dl"), { grootte: inMb(huidig.bytes) });
-    };
-
-    const dicht = () => {
-      if (!huidig) return;
-      huidig = null;
-      zetAdres("stuk", null);
-      docbox.classList.remove("open");
-      document.body.style.overflow = "";
-      setTimeout(() => { if (!huidig) docbox.hidden = true; }, 260);
-      if (vorigeFocus) vorigeFocus.focus();
-    };
-
-    const open = (knop) => {
-      const d = knop.dataset;
-      huidig = {
-        slug: d.docSlug,
-        pad: d.doc,
-        paginas: parseInt(d.docPages, 10) || 0,
-        voorproef: parseInt(d.docPreview, 10) || 0,
-        bytes: parseInt(d.docBytes, 10) || 0,
-      };
-      vorigeFocus = knop;
-      const item = knop.closest(".design-item");
-      // de titel komt uit het bijschrift, zodat hij vanzelf de taal volgt
-      huidig.kop = item && item.querySelector(".design-cap-t");
-      titelEl.textContent = huidig.kop ? huidig.kop.textContent : "";
-
-      blad.textContent = "";
-      for (let n = 1; n <= huidig.voorproef; n++) {
-        const img = document.createElement("img");
-        img.className = "docbox-pagina";
-        img.src = "assets/docs/voorproef/" + huidig.slug + "-" + n + ".jpg";
-        img.alt = vulIn(sjabloon("pagina"), { n: n });
-        // de eerste pagina is meteen in beeld, de rest pas als je scrolt
-        if (n > 1) img.loading = "lazy";
-        blad.appendChild(img);
-      }
-      blad.scrollTop = 0;
-
-      dl.href = huidig.pad;
-      vulVoet();
-
-      docbox.hidden = false;
-      requestAnimationFrame(() => docbox.classList.add("open"));
-      document.body.style.overflow = "hidden";
-      zetAdres("stuk", stukNaam(knop));
-      sluitKnop.focus();
-    };
-
-    docKnoppen.forEach((knop) => knop.addEventListener("click", () => open(knop)));
-    docbox.addEventListener("click", (e) => {
-      if (e.target === docbox || e.target.closest(".docbox-sluit")) dicht();
-    });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") dicht(); });
-    /* Bij een taalwissel zijn de sjablonen vertaald, maar alles wat daar al uit
-       gevuld is nog niet: de zinnen onderaan, de titel die uit het bijschrift
-       komt, de opschriften bij de pagina's en het label van de sluitknop. */
-    const vertaalMee = () => {
-      sluitKnop.setAttribute("aria-label", sjabloon("sluit"));
-      if (huidig && huidig.kop) titelEl.textContent = huidig.kop.textContent;
-      blad.querySelectorAll(".docbox-pagina").forEach((img, i) => {
-        img.alt = vulIn(sjabloon("pagina"), { n: i + 1 });
-      });
-      vulVoet();
-    };
-    window.addEventListener("cv-layout", vertaalMee);
-    // applyLang draait eerder in dit bestand dan dit blok, dus de eerste ronde
-    // is al voorbij: een keer zelf inhalen
-    vertaalMee();
-  }
-
-  /* ---- Uitklappen van de galerijen ----
+  /* ---- Uitklappen van de fotogalerij ----
      Een <details> springt open en dicht. Hier glijdt hij: de hoogte loopt
      vloeiend naar de nieuwe maat, de galerij komt een paar pixels omhoog en
      fadet in, en de waaier van kaartjes schuift samen en vervaagt in plaats
@@ -1246,30 +1090,6 @@
       anim.onfinish = () => { if (!open) d.open = false; klaar(); };
     });
   });
-
-  /* ---- Luiken even hoog ----
-     De twee kaarten van Portfolio (het ontwerpwerk en de hub) staan naast
-     elkaar, maar de hub ligt in kolom 2 bovenop de <details>, die over beide
-     kolommen loopt. Is de hubkaart hoger dan de summary (een langere zin, of
-     het Engels), dan valt ze over de opengeklapte galerij. Daarom krijgen beide
-     de hoogte van de hoogste. Gemeten met offsetHeight, en nooit als de sectie
-     verborgen is (compacte weergave: dan is alles 0). */
-  (() => {
-    const rij = document.querySelector(".luiken");
-    const kaarten = rij && rij.querySelectorAll(".luik");
-    if (!rij || !kaarten || kaarten.length < 2) return;
-    const meet = () => {
-      rij.style.removeProperty("--luik-h");
-      const [a, b] = kaarten;
-      if (!a.offsetHeight || !b.offsetHeight || a.offsetTop !== b.offsetTop) return; // verborgen, of onder elkaar
-      rij.style.setProperty("--luik-h", Math.max(a.offsetHeight, b.offsetHeight) + "px");
-    };
-    meet();
-    addEventListener("resize", meet);
-    addEventListener("cv-layout", meet);
-    if (document.fonts) document.fonts.ready.then(meet);
-    new MutationObserver(meet).observe(wortel, { attributes: true, attributeFilter: ["data-view"] });
-  })();
 
   /* ---- Masterproef uitklappen ("Spiegeling") ----
      De masterproef staat eerst ingeklapt (Victors keuze, nov 2026): een strook

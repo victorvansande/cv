@@ -35,15 +35,18 @@
   <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
+  <!-- Een gedeelde link naar een stuk (?stuk=poster-kokerjuffer): het ontwerpwerk staat sinds
+       dec 2026 op een eigen pagina. Zo vroeg mogelijk, voor er iets anders laadt. -->
+  <script>if(/[?&]stuk=/.test(location.search))location.replace("portfolio/"+location.search);</script>
   <!-- Oude adressen van secties (#werk heet sinds nov 2026 #portfolio, #over heet
        #over-mij): een gedeelde link met het oude adres komt zo nog op de juiste plek -->
   <script>(function(){var m={"#werk":"#portfolio","#over":"#over-mij"};if(m[location.hash])history.replaceState(null,"",m[location.hash]);addEventListener("hashchange",function(){if(m[location.hash])location.replace(m[location.hash]);});})();</script>
-  <link rel="stylesheet" href="style.css?v=445" />
-  <!-- de overgang van en naar de hub: geen defer, want ze moet luisteren voor het eerste beeld -->
-  <script src="overgang.js?v=2"></script>
-  <script src="i18n.js?v=140" defer></script>
-  <script src="main.js?v=168" defer></script>
-  <script src="galerij.js?v=7" defer></script>
+  <link rel="stylesheet" href="style.css?v=446" />
+  <!-- de overgang van en naar de hub en de portfolio: geen defer, want ze moet luisteren voor het eerste beeld -->
+  <script src="overgang.js?v=3"></script>
+  <script src="i18n.js?v=141" defer></script>
+  <script src="main.js?v=169" defer></script>
+  <script src="galerij.js?v=8" defer></script>
   <script src="stapel.js?v=27" defer></script>
   <script src="lint.js?v=7" defer></script>
   <!-- Voorkeuren al in de kop toepassen, zodat de pagina niet zichtbaar
@@ -54,11 +57,11 @@
        dan onthouden), dan de eerdere keuze, dan de browser. Een browser zonder
        Nederlands krijgt Engels, behalve een Engelse browser in de tijdzone van
        Brussel of Amsterdam: veel Vlamingen hebben hun computer in het Engels staan.
-       Dezelfde functie staat in hub/index.html en 404.html: samen aanpassen.
+       Dezelfde functie staat in hub/, portfolio/ en 404.html: samen aanpassen.
        In het Engels blijft de tekst onzichtbaar (.wacht-taal) tot main.js ze vertaald
        heeft, hoogstens 3 s: anders stond er op een trage gsm bijna een seconde Nederlands.
        Weergave: ?weergave=compact opent meteen de compacte versie. -->
-  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('cv-motion')==='reduce')d.dataset.motion='reduce';if(localStorage.getItem('cv-contrast')==='high')d.dataset.contrast='high';var z=parseInt(localStorage.getItem('cv-zoom'),10);if(z>=80&&z<=130&&z!==100)d.style.fontSize=z+'%';if(localStorage.getItem('cv-modus')==='dark'){d.removeAttribute('data-mode');var t=document.querySelector('meta[name=theme-color]');if(t)t.content='#0c0a0a';}localStorage.removeItem('cv-weergave');if(sessionStorage.getItem('cv-weergave')==='compact')d.dataset.view='compact';}catch(e){}if(/[?&]weergave=compact\b/.test(location.search)){d.dataset.view='compact';try{sessionStorage.setItem('cv-weergave','compact');}catch(e){}}if(/[?&]stuk=/.test(location.search))delete d.dataset.view;d.lang=(function(){var p=/[?&]lang=(en|nl)\b/.exec(location.search),k=null;if(p){try{localStorage.setItem('cv-lang',p[1]);}catch(e){}return p[1];}try{k=localStorage.getItem('cv-lang');}catch(e){}if(k==='en'||k==='nl')return k;var t=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'nl'],z='';for(var i=0;i<t.length;i++)if(/^nl/i.test(t[i]))return'nl';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}return/^en/i.test(t[0])&&/Brussels|Amsterdam/.test(z)?'nl':'en';})();if(d.lang==='en'){d.classList.add('wacht-taal');setTimeout(function(){d.classList.remove('wacht-taal');},3000);}})();</script>
+  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('cv-motion')==='reduce')d.dataset.motion='reduce';if(localStorage.getItem('cv-contrast')==='high')d.dataset.contrast='high';var z=parseInt(localStorage.getItem('cv-zoom'),10);if(z>=80&&z<=130&&z!==100)d.style.fontSize=z+'%';if(localStorage.getItem('cv-modus')==='dark'){d.removeAttribute('data-mode');var t=document.querySelector('meta[name=theme-color]');if(t)t.content='#0c0a0a';}localStorage.removeItem('cv-weergave');if(sessionStorage.getItem('cv-weergave')==='compact')d.dataset.view='compact';}catch(e){}if(/[?&]weergave=compact\b/.test(location.search)){d.dataset.view='compact';try{sessionStorage.setItem('cv-weergave','compact');}catch(e){}}d.lang=(function(){var p=/[?&]lang=(en|nl)\b/.exec(location.search),k=null;if(p){try{localStorage.setItem('cv-lang',p[1]);}catch(e){}return p[1];}try{k=localStorage.getItem('cv-lang');}catch(e){}if(k==='en'||k==='nl')return k;var t=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'nl'],z='';for(var i=0;i<t.length;i++)if(/^nl/i.test(t[i]))return'nl';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}return/^en/i.test(t[0])&&/Brussels|Amsterdam/.test(z)?'nl':'en';})();if(d.lang==='en'){d.classList.add('wacht-taal');setTimeout(function(){d.classList.remove('wacht-taal');},3000);}})();</script>
 </head>
 <body>
   <a class="skip-link" href="#home" data-i18n="skip_link">Meteen naar de inhoud</a>
@@ -175,8 +178,8 @@
           <p class="stack-text"><span data-i18n="hl_lead">Communicatie, media en journalistiek, (web)design, psychologie, technologie en leiderschap: in mijn opleidingen en werk raakten ze telkens aan elkaar. Ik zet ze dan ook vaak samen in.</span></p>
           <div class="btn-row"><a href="#portfolio" class="btn btn-line stack-more" data-i18n="stack_more">Lees verder</a></div>
         </div>
-        <!-- De hub (dec 2026): ook vanuit de compacte versie bereikbaar, als rondje zoals de cv en de mail. -->
-        <div class="stack-hoek"><a href="hub/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="stack_hub">Al mijn sites en apps</span></a></div>
+        <!-- Het ontwerpwerk en de hub (dec 2026): ook vanuit de compacte versie bereikbaar, als rondje zoals de cv en de mail. -->
+        <div class="stack-hoek"><a href="portfolio/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg><span data-i18n="stack_werk">Mijn ontwerp- en projectwerk</span></a><a href="hub/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="stack_hub">Al mijn sites en apps</span></a></div>
       </article>
       <article class="stack-card grade g-theater">
         <picture><source media="(max-width: 700px)" srcset="assets/photos/m/theaterzaal-rood-licht.webp" type="image/webp" /><img width="1600" height="1200" src="assets/photos/theaterzaal-rood-licht.jpg" alt="Theaterzaal in rood licht" loading="lazy" /></picture>
@@ -355,85 +358,19 @@
         <div class="pillar"><h3 data-i18n="card_lead_h">Leiderschap &amp; organisatie</h3><p data-i18n="card_lead_p">Ik gaf ruim tien jaar leiding in een jeugdbeweging, waarvan zeven jaar als hoofdleider van een ploeg van gemiddeld twintig leiders. Daarbij organiseerde ik ook tientallen evenementen.</p></div>
       </div>
 
-      <!-- Portfolio in twee luiken (dec 2026, Victors keuze A uit drie): het
-           ontwerpwerk en de sites en apps als twee kaarten naast elkaar, met een
-           waaier en het aantal in de titelletter. Het linkse luik is een gewoon
-           <details>: werkt zonder javascript, en een schermlezer meldt vanzelf of
-           het open of dicht staat. De <details> loopt over beide kolommen, zodat de
-           galerij de volle breedte krijgt; de summary is half zo breed en het
-           rechtse luik (de link naar de hub) ligt in de tweede kolom ernaast.
-           main.js ("Luiken even hoog") houdt beide kaarten even hoog. -->
+      <!-- Portfolio in twee luiken (dec 2026, Victors keuze A uit drie): het ontwerpwerk
+           en de sites en apps als twee kaarten naast elkaar, met een waaier en het aantal
+           in de titelletter. Allebei een link naar een eigen pagina van deze site, dus een
+           pijltje en geen nieuw tabblad. Tot dec 2026 klapte het linkse open tot een
+           draaiende galerij; Victor vond die verouderd en onhandig voor documenten. -->
       <div class="luiken">
-      <details class="fold fold-luik">
-        <summary class="luik">
-          <span class="luik-beeld" aria-hidden="true"><span class="luik-k" style="--i:0"><picture><source type="image/webp" srcset="assets/peek/poster-kokerjuffer.webp" /><img loading="lazy" decoding="async" width="300" height="424" src="assets/peek/poster-kokerjuffer.jpg" alt="" /></picture></span><span class="luik-k" style="--i:1"><picture><source type="image/webp" srcset="assets/peek/infographic-ph-meting.webp" /><img loading="lazy" decoding="async" width="300" height="424" src="assets/peek/infographic-ph-meting.jpg" alt="" /></picture></span><span class="luik-k" style="--i:2"><picture><source type="image/webp" srcset="assets/peek/poster-dune-voorbeeld.webp" /><img loading="lazy" decoding="async" width="300" height="424" src="assets/peek/poster-dune-voorbeeld.jpg" alt="" /></picture></span><span class="luik-k" style="--i:3"><picture><source type="image/webp" srcset="assets/peek/paper-struddy-campagne.webp" /><img loading="lazy" decoding="async" width="300" height="424" src="assets/peek/paper-struddy-campagne.jpg" alt="" /></picture></span><span class="luik-k" style="--i:4"><picture><source type="image/webp" srcset="assets/peek/brochure-licht-uit.webp" /><img loading="lazy" decoding="async" width="388" height="300" src="assets/peek/brochure-licht-uit.jpg" alt="" /></picture></span></span>
-          <span class="luik-txt"><span class="luik-n">14</span><strong data-i18n="designs_toggle_open">Ontwerp- en projectwerk</strong><span class="luik-s" data-i18n="designs_toggle_sub">Infographics, een brochure, een showreel, presentaties en papers</span><span class="fold-chev" aria-hidden="true"></span></span>
-        </summary>
-      <div class="gallery">
-        <div class="design-item">
-          <button type="button" class="diploma-thumb" data-full="assets/designs/poster-kokerjuffer.jpg"><img width="900" height="1273" src="assets/designs/poster-kokerjuffer.jpg" alt="Infographic-poster ‘De Kokerjuffer’ over de levenscyclus van een insectensoort" loading="lazy" /></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_kokerjuffer_t">Infographic · De Kokerjuffer</span><span class="design-cap-s" data-i18n="design_kokerjuffer_s">Wetenschapscommunicatie, Karel de Grote Hogeschool</span></span>
-        </div>
-        <div class="design-item">
-          <button type="button" class="diploma-thumb" data-full="assets/designs/infographic-ph-meting.jpg"><img width="900" height="1273" src="assets/designs/infographic-ph-meting.jpg" alt="Infographic met stappenplan voor een pH-meting van waterlichamen" loading="lazy" /></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_ph_t">Infographic · pH-meting</span><span class="design-cap-s" data-i18n="design_ph_s">Stap-voor-stap uitleg van een meetproces</span></span>
-        </div>
-        <div class="design-item">
-          <button type="button" class="diploma-thumb" data-full="assets/designs/poster-dune-voorbeeld.jpg"><img width="900" height="1273" src="assets/designs/poster-dune-voorbeeld.jpg" alt="Zelf ontworpen voorbeeldposter over de film Dune, gemaakt als lesmateriaal" loading="lazy" /></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_dune_t">Voorbeeldposter · Dune</span><span class="design-cap-s" data-i18n="design_dune_s">Zelf ontworpen als lesvoorbeeld voor leerlingen</span></span>
-        </div>
-        <div class="design-item">
-          <button type="button" class="diploma-thumb" data-full="assets/designs/brochure-licht-uit.jpg"><img width="1100" height="850" src="assets/designs/brochure-licht-uit.jpg" alt="Drieluik-brochure ‘Licht uit, oogjes toe’ over schermlicht en slaap bij jongeren" loading="lazy" /></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_brochure_t">Brochure · Licht uit, oogjes toe</span><span class="design-cap-s" data-i18n="design_brochure_s">Informatieve drieluik-folder voor en door jongeren</span></span>
-        </div>
-        <!-- De showreel als stuk (dec 2026, Victors akkoord; eerst de intro van de site):
-             main.js haalt reel.js pas op bij een klik of via ?stuk=showreel -->
-        <div class="design-item">
-          <button type="button" class="diploma-thumb reel-link" data-doc-slug="showreel" data-reel="reel.js?v=10"><img width="1400" height="787" src="assets/designs/showreel.jpg" alt="Beeld uit de showreel: een zonsverduistering opgebouwd uit punten, met de naam Victor Van Sande" loading="lazy" /><span class="doc-chip" aria-hidden="true">8 s</span></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_reel_t">Showreel · Mijn cv in 8 seconden</span><span class="design-cap-s" data-i18n="design_reel_s">Een korte inleiding in beeld, gemaakt voor deze site</span></span>
-        </div>
-        <div class="design-item">
-          <button type="button" class="diploma-thumb doc-link" data-doc="assets/docs/struddy-pitch.pdf" data-doc-slug="struddy-pitch" data-doc-pages="18" data-doc-preview="5" data-doc-bytes="1843534"><img width="1400" height="787" src="assets/designs/slides-struddy-pitch.jpg" alt="Titelslide van de conceptpitch ‘Struddy’, een stressapp op basis van wearabledata" loading="lazy" /><span class="doc-chip" aria-hidden="true">PDF · 18 p</span></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_struddy_t">Conceptpitch · Struddy</span><span class="design-cap-s" data-i18n="design_struddy_s">Stress + buddy: een app die op het juiste moment ingrijpt</span></span>
-        </div>
-        <div class="design-item">
-          <button type="button" class="diploma-thumb doc-link" data-doc="assets/docs/struddy-campagnevoorstel.pdf" data-doc-slug="struddy-campagnevoorstel" data-doc-pages="22" data-doc-preview="5" data-doc-bytes="702990"><img width="1000" height="1414" src="assets/designs/paper-struddy-campagne.jpg" alt="Titelpagina van het campagnevoorstel ‘Struddy: Right Time, Right Help with Wearable Data’" loading="lazy" /><span class="doc-chip" aria-hidden="true">PDF · 22 p</span></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_campagne_t">Campagnevoorstel · Struddy</span><span class="design-cap-s" data-i18n="design_campagne_s">Just-in-time interventie, uitgewerkt tot en met het onderzoeksopzet</span></span>
-        </div>
-        <div class="design-item">
-          <button type="button" class="diploma-thumb doc-link" data-doc="assets/docs/framing-trump.pdf" data-doc-slug="framing-trump" data-doc-pages="25" data-doc-preview="5" data-doc-bytes="856095"><img width="1000" height="1414" src="assets/designs/paper-framing-trump.jpg" alt="Titelpagina van de paper over de framing van Trumps verkiezingsoverwinning in 2024" loading="lazy" /><span class="doc-chip" aria-hidden="true">PDF · 25 p</span></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_trump_t">Paper · Framing van Trumps verkiezingswinst</span><span class="design-cap-s" data-i18n="design_trump_s">Kritische discoursanalyse van De Morgen, Doorbraak en Apache</span></span>
-        </div>
-        <div class="design-item">
-          <button type="button" class="diploma-thumb doc-link" data-doc="assets/docs/communicatiestrateeg.pdf" data-doc-slug="communicatiestrateeg" data-doc-pages="44" data-doc-preview="5" data-doc-bytes="5477737"><img width="1400" height="787" src="assets/designs/slides-communicatiestrateeg.jpg" alt="Titelslide van het groepswerk ‘Persona: De communicatiestrateeg’" loading="lazy" /><span class="doc-chip" aria-hidden="true">PDF · 44 p</span></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_strateeg_t">Presentatie · De communicatiestrateeg</span><span class="design-cap-s" data-i18n="design_strateeg_s">Persona van een beroep: takenpakket, werkdomeinen en skills</span></span>
-        </div>
-        <div class="design-item">
-          <button type="button" class="diploma-thumb doc-link" data-doc="assets/docs/persona-mediagebruiker.pdf" data-doc-slug="persona-mediagebruiker" data-doc-pages="47" data-doc-preview="5" data-doc-bytes="6004771"><img width="1400" height="1050" src="assets/designs/slides-persona-dsmm.jpg" alt="Titelslide van de presentatie ‘Persona: nieuwe technologieën, kansen en uitdagingen’" loading="lazy" /><span class="doc-chip" aria-hidden="true">PDF · 47 p</span></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_persona_t">Presentatie · Persona van een mediagebruiker</span><span class="design-cap-s" data-i18n="design_persona_s">Mediagedrag gelezen door het differential susceptibility-model</span></span>
-        </div>
-        <div class="design-item">
-          <button type="button" class="diploma-thumb doc-link" data-doc="assets/docs/vr-in-fashion.pdf" data-doc-slug="vr-in-fashion" data-doc-pages="5" data-doc-preview="5" data-doc-bytes="3537235"><img width="1400" height="1050" src="assets/designs/slides-vr-in-fashion.jpg" alt="Titelslide van de presentatie ‘VR in fashion?’ voor Persuasive Technologies" loading="lazy" /><span class="doc-chip" aria-hidden="true">PDF · 5 p</span></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_vr_t">Presentatie · VR in fashion?</span><span class="design-cap-s" data-i18n="design_vr_s">Wat virtueel winkelen belooft, en wat het kost</span></span>
-        </div>
-        <div class="design-item">
-          <button type="button" class="diploma-thumb doc-link" data-doc="assets/docs/beyond-the-buzz.pdf" data-doc-slug="beyond-the-buzz" data-doc-pages="14" data-doc-preview="5" data-doc-bytes="2089720"><img width="1024" height="768" src="assets/designs/slides-beyond-the-buzz.jpg" alt="Titelslide van de presentatie ‘Beyond the Buzz’, Universiteit Antwerpen" loading="lazy" /><span class="doc-chip" aria-hidden="true">PDF · 14 p</span></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_beyond_t">Presentatie · Beyond the Buzz</span><span class="design-cap-s" data-i18n="design_beyond_s">Academische paper-presentatie, Universiteit Antwerpen</span></span>
-        </div>
-        <div class="design-item">
-          <button type="button" class="diploma-thumb doc-link" data-doc="assets/docs/permanently-online.pdf" data-doc-slug="permanently-online" data-doc-pages="21" data-doc-preview="5" data-doc-bytes="2925005"><img width="1024" height="768" src="assets/designs/slides-permanently-online.jpg" alt="Titelslide van de presentatie ‘Permanently Online, Always Stressed Out?’, Universiteit Antwerpen" loading="lazy" /><span class="doc-chip" aria-hidden="true">PDF · 21 p</span></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_permanently_t">Presentatie · Permanently Online</span><span class="design-cap-s" data-i18n="design_permanently_s">Academische paper-presentatie, Universiteit Antwerpen</span></span>
-        </div>
-        <div class="design-item">
-          <button type="button" class="diploma-thumb" data-full="assets/designs/slides-masterproef-seminarie.jpg"><img width="1024" height="768" src="assets/designs/slides-masterproef-seminarie.jpg" alt="Titelslide van de presentatie van de masterproef ‘De Macht van Misleiding’" loading="lazy" /></button>
-          <span class="design-cap"><span class="design-cap-t" data-i18n="design_masterproef_t">Presentatie · Masterproefseminarie</span><span class="design-cap-s" data-i18n="design_masterproef_s">Voorstelling van ‘De Macht van Misleiding’</span></span>
-        </div>
-      </div>
-      </details>
+      <a class="luik luik-werk" href="portfolio/">
+        <span class="luik-beeld" aria-hidden="true"><span class="luik-k" style="--i:0"><picture><source type="image/webp" srcset="assets/peek/poster-kokerjuffer.webp" /><img loading="lazy" decoding="async" width="300" height="424" src="assets/peek/poster-kokerjuffer.jpg" alt="" /></picture></span><span class="luik-k" style="--i:1"><picture><source type="image/webp" srcset="assets/peek/infographic-ph-meting.webp" /><img loading="lazy" decoding="async" width="300" height="424" src="assets/peek/infographic-ph-meting.jpg" alt="" /></picture></span><span class="luik-k" style="--i:2"><picture><source type="image/webp" srcset="assets/peek/poster-dune-voorbeeld.webp" /><img loading="lazy" decoding="async" width="300" height="424" src="assets/peek/poster-dune-voorbeeld.jpg" alt="" /></picture></span><span class="luik-k" style="--i:3"><picture><source type="image/webp" srcset="assets/peek/paper-struddy-campagne.webp" /><img loading="lazy" decoding="async" width="300" height="424" src="assets/peek/paper-struddy-campagne.jpg" alt="" /></picture></span><span class="luik-k" style="--i:4"><picture><source type="image/webp" srcset="assets/peek/brochure-licht-uit.webp" /><img loading="lazy" decoding="async" width="388" height="300" src="assets/peek/brochure-licht-uit.jpg" alt="" /></picture></span></span>
+        <span class="luik-txt"><span class="luik-n">14</span><strong data-i18n="designs_toggle_open">Ontwerp- en projectwerk</strong><span class="luik-s" data-i18n="designs_toggle_sub">Infographics, een brochure, een showreel, presentaties en papers</span><span class="fold-pijl" aria-hidden="true">→</span></span>
+      </a>
 
       <!-- De hub met al mijn sites en apps (dec 2026, Victors vraag: "waar het past
-           zonder veel plek in te nemen, maar in zijn kracht"). Sinds dec 2026 een
-           pagina van deze site (hub/), dus een pijltje → en geen nieuw tabblad. -->
+           zonder veel plek in te nemen, maar in zijn kracht"). -->
       <a class="luik luik-hub" href="hub/">
         <span class="luik-beeld" aria-hidden="true"><span class="luik-k" style="--i:0"><picture><source type="image/webp" srcset="assets/peek/hub-kwick.webp" /><img loading="lazy" decoding="async" width="300" height="424" src="assets/peek/hub-kwick.jpg" alt="" /></picture></span><span class="luik-k" style="--i:1"><picture><source type="image/webp" srcset="assets/peek/hub-color.webp" /><img loading="lazy" decoding="async" width="300" height="424" src="assets/peek/hub-color.jpg" alt="" /></picture></span><span class="luik-k" style="--i:2"><picture><source type="image/webp" srcset="assets/peek/hub-splash.webp" /><img loading="lazy" decoding="async" width="300" height="424" src="assets/peek/hub-splash.jpg" alt="" /></picture></span><span class="luik-k" style="--i:3"><picture><source type="image/webp" srcset="assets/peek/hub-sleeper.webp" /><img loading="lazy" decoding="async" width="300" height="424" src="assets/peek/hub-sleeper.jpg" alt="" /></picture></span><span class="luik-k" style="--i:4"><picture><source type="image/webp" srcset="assets/peek/hub-bierfeesten.webp" /><img loading="lazy" decoding="async" width="300" height="424" src="assets/peek/hub-bierfeesten.jpg" alt="" /></picture></span></span>
         <span class="luik-txt"><span class="luik-n">12</span><strong data-i18n="hub_titel">Sites en apps</strong><span class="luik-s" data-i18n="hub_sub">Gebouwd naast mijn werk, zoals een weerapp, een kleurenstudie, een slaaptracker en de site van KSA Herentals</span><span class="fold-pijl" aria-hidden="true">→</span></span>
@@ -926,7 +863,7 @@
                  Streamline hebben geen merklogo's, dus bij LinkedIn staat een naamkaartje. -->
             <dl class="contact-list">
               <div><dt><svg class="cl-ico" viewBox="0 0 14 14" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M1.032 10.537a2.09 2.09 0 0 0 1.852 1.814c1.329.14 2.705.286 4.116.286s2.787-.147 4.116-.286a2.09 2.09 0 0 0 1.852-1.814c.142-1.144.282-2.326.282-3.537s-.14-2.393-.282-3.537a2.09 2.09 0 0 0-1.852-1.815C9.787 1.51 8.41 1.364 7 1.364s-2.787.147-4.116.286a2.09 2.09 0 0 0-1.852 1.814C.89 4.607.75 5.79.75 7s.14 2.393.282 3.537"/><path d="m1.06 3.204l4.702 3.708a2 2 0 0 0 2.476 0l4.702-3.708"/></g></svg><span data-i18n="cm_email">E-mail</span></dt><dd><a href="mailto:victorvansande@gmail.com">victorvansande@<wbr>gmail.com</a></dd></div>
-              <div><dt><svg class="cl-ico" viewBox="0 0 14 14" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M9.176 1.48c.71-.596 1.769-.51 2.307.244c.144.201.315.441.61.81a3.51 3.51 0 0 1-.006 4.366c-.752.932-1.54 1.873-2.422 2.754c-.882.882-1.823 1.67-2.755 2.423a3.51 3.51 0 0 1-4.366.005c-.393-.314-.639-.485-.847-.634c-.728-.52-.83-1.54-.261-2.23c.449-.547.95-1.067 1.432-1.576c.384-.405 1.026-.431 1.463-.083c.117.094.263.217.558.494c1.45-.861 2.329-1.75 3.175-3.174a9 9 0 0 1-.499-.564c-.348-.436-.322-1.076.085-1.457c.497-.464 1.002-.94 1.526-1.378"/></svg><span data-i18n="cm_phone">Telefoon</span></dt><dd><a href="tel:+32479878152">0479 87 81 52</a></dd></div>
+              <div><dt><svg class="cl-ico" viewBox="0 0 14 14" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M9.176 1.48c.71-.596 1.769-.51 2.307.244c.144.201.315.441.61.81a3.51 3.51 0 0 1-.006 4.366c-.752.932-1.54 1.873-2.422 2.754c-.882.882-1.823 1.67-2.755 2.423a3.51 3.51 0 0 1-4.366.005c-.393-.314-.639-.485-.847-.634c-.728-.52-.83-1.54-.261-2.23c.449-.547.95-1.067 1.432-1.576c.384-.405 1.026-.431 1.463-.083c.117.094.263.217.558.494c1.45-.861 2.329-1.75 3.175-3.174a9 9 0 0 1-.499-.564c-.348-.436-.322-1.076.085-1.457c.497-.464 1.002-.94 1.526-1.378"/></svg><span data-i18n="cm_phone">Telefoon</span></dt><dd><a href="tel:+32479878152" data-i18n="contact_tel_nr">0479 87 81 52</a></dd></div>
               <div><dt><svg class="cl-ico" viewBox="0 0 14 14" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11.31 10h.067a1 1 0 0 1 .887.538l1.163 2.23a.5.5 0 0 1-.443.732H1.009a.5.5 0 0 1-.445-.728l1.14-2.228A1 1 0 0 1 2.596 10h.065"/><path d="M7.058.5h-.117a4.66 4.66 0 0 0-4.65 4.33c-.086 1.189.183 2.395.905 3.343c.902 1.185 1.819 2.006 3.267 2.976a.965.965 0 0 0 1.073 0c1.449-.97 2.365-1.79 3.268-2.976c.722-.948.99-2.154.905-3.343A4.66 4.66 0 0 0 7.059.5"/><path d="M7 6.5c.96 0 1.5-.54 1.5-1.5S7.96 3.5 7 3.5S5.5 4.04 5.5 5S6.04 6.5 7 6.5"/></g></svg><span data-i18n="cm_location">Locatie</span></dt><dd data-i18n="cm_location_val">Herentals en Antwerpen, België</dd></div>
               <div><dt><svg class="cl-ico" viewBox="0 0 14 14" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M1.08 9.823a1.91 1.91 0 0 0 1.815 1.751a78 78 0 0 0 8.21 0a1.91 1.91 0 0 0 1.815-1.751a36.5 36.5 0 0 0 0-5.646a1.91 1.91 0 0 0-1.815-1.752a78 78 0 0 0-8.21 0c-.96.05-1.742.793-1.815 1.752a36.5 36.5 0 0 0 0 5.646m8.057-4.081h1.511M9.137 8.258h1.511"/><path d="M7.223 9.26c-.195-.951-.952-1.622-2.039-1.622s-1.844.67-2.038 1.621m2.038-1.621c.942 0 1.472-.53 1.472-1.472s-.53-1.472-1.472-1.472s-1.472.53-1.472 1.472s.53 1.472 1.472 1.472"/></g></svg><span data-i18n="cm_linkedin">LinkedIn</span></dt><dd><a href="https://linkedin.com/in/victorvansande" target="_blank" rel="noopener">in/victorvansande</a></dd></div>
             </dl>
@@ -970,46 +907,6 @@
        in de kleur van een hoofdstuk, met een woord dat inslaat. De teksten staan
        hieronder in .reel-bron (met vertaalsleutels); reel.js zet ze in de scènes.
        Het slot (.reel-eind) zijn echte links voor wie niet kijkt maar leest. -->
-  <dialog class="reel" id="showreel" aria-label="Showreel">
-    <p class="sr-tekst" data-i18n="reel_sr">Korte showreel. Victor Van Sande: ik schrijf, ontwerp en organiseer. Gekkoo, UAntwerpen, de masterproef over misleiding, fotografie en KSA Herentals. Laten we samenwerken.</p>
-    <div class="reel-bron" hidden>
-      <span data-r="lbl">Showreel</span>
-      <span data-r="naam1" translate="no">Victor</span>
-      <span data-r="naam2" translate="no">Van Sande</span>
-      <span data-r="lbl1" data-i18n="nav_werk">Portfolio</span>
-      <span data-r="w1" data-i18n="reel_w1">Schrijven.</span>
-      <span data-r="w2" data-i18n="reel_w2">Ontwerpen.</span>
-      <span data-r="w3" data-i18n="reel_w3">Organiseren.</span>
-      <span data-r="m1l" data-i18n="nav_ervaring">Ervaring</span>
-      <span data-r="m1" translate="no">Gekkoo</span>
-      <span data-r="m2l" data-i18n="nav_opleiding">Opleidingen</span>
-      <span data-r="m2" data-i18n="reel_m2">UAntwerpen</span>
-      <span data-r="m3l" data-i18n="tldr_thesis_lbl">Masterproef</span>
-      <span data-r="m3" data-i18n="reel_m3">Onderzoek</span>
-      <span data-r="m4l" data-i18n="nav_over">Over mij</span>
-      <span data-r="m4" data-i18n="reel_m4">Fotografie</span>
-      <span data-r="m5l" data-i18n="ksa_eyebrow">10+ jaar engagement</span>
-      <span data-r="m5" translate="no">KSA</span>
-      <span data-r="slotl" data-i18n="nav_contact">Contact</span>
-      <span data-r="slot1" data-i18n="reel_slot1">Laten we</span>
-      <span data-r="slot2" data-i18n="reel_slot2">samenwerken</span>
-    </div>
-    <div class="reel-kop">
-      <span class="reel-naam" aria-hidden="true"><span translate="no">Victor Van Sande ·</span> Showreel</span>
-      <button type="button" class="reel-speel" aria-label="Pauzeer"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><g class="i-pauze" fill="currentColor"><rect x="2.5" y="1.5" width="3" height="11" rx="1"/><rect x="8.5" y="1.5" width="3" height="11" rx="1"/></g><path class="i-speel" d="M3.5 1.6v10.8L12 7z" fill="currentColor"/><path class="i-opnieuw" d="M11.6 7.2A4.6 4.6 0 1 1 10.2 3.7M10.6 1.2v2.9H7.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="reel-sluit" aria-label="Sluiten"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-    </div>
-    <div class="reel-buhne" aria-hidden="true"><canvas></canvas></div>
-    <div class="reel-eind">
-      <p class="reel-sub"><span data-i18n="hero_eyebrow">Voltijds beschikbaar vanaf januari 2027</span> · <span data-i18n="tldr_avail_sub">Regio Herentals en Antwerpen</span></p>
-      <div class="btn-row">
-        <a href="assets/cv-victor-van-sande.pdf" download class="btn"><span data-i18n="hero_cta_cv">Download/print CV</span></a>
-        <a href="mailto:victorvansande@gmail.com" class="btn btn-line"><span data-i18n="contact_btn_mail">Stuur me een mail</span></a>
-        <button type="button" class="btn btn-line" data-reel-terug><span data-i18n="reel_terug">Terug naar de site</span></button>
-      </div>
-    </div>
-    <div class="reel-lijn" aria-hidden="true"><i></i></div>
-  </dialog>
 
   <dialog class="refbox grade g-theater" id="ref-gekkoo" aria-labelledby="ref-gekkoo-t">
     <div class="refbox-in">
@@ -1049,34 +946,5 @@
     </div>
   </dialog>
   <div class="lightbox"><button class="lightbox-close" aria-label="Sluiten">&times;</button><img alt="" /></div>
-  <!-- Voorproefvenster: toont de eerste pagina's van een document in verlaagde
-       resolutie en vraagt pas daarna of je het hele bestand wil. Zo begint er
-       niets te downloaden zolang de bezoeker dat niet zelf kiest.
-       De zinnen staan hier als verborgen sjablonen zodat de vertaling langs de
-       gewone weg meegaat; main.js vult {n}, {tot} en {grootte} in. -->
-  <div class="docbox" hidden>
-    <div class="docbox-paneel g-schelde" role="dialog" aria-modal="true" aria-labelledby="docbox-titel">
-      <header class="docbox-kop">
-        <span class="docbox-eyebrow" data-i18n="doc_eyebrow">Voorproef</span>
-        <h3 id="docbox-titel"></h3>
-        <button type="button" class="docbox-sluit" aria-label="Sluiten">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </header>
-      <div class="docbox-blad"></div>
-      <footer class="docbox-voet">
-        <p class="docbox-vraag"></p>
-        <a class="btn btn-line docbox-dl" href="#" download>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          <span class="docbox-dl-txt"></span>
-        </a>
-      </footer>
-    </div>
-    <span class="docbox-sjabloon" data-sjabloon="deel" data-i18n="doc_deel" hidden>Je ziet hier de eerste {n} van {tot} pagina’s, in verlaagde resolutie.</span>
-    <span class="docbox-sjabloon" data-sjabloon="heel" data-i18n="doc_heel" hidden>Je ziet hier alle {tot} pagina’s, in verlaagde resolutie.</span>
-    <span class="docbox-sjabloon" data-sjabloon="dl" data-i18n="doc_dl" hidden>Download het volledige document ({grootte})</span>
-    <span class="docbox-sjabloon" data-sjabloon="pagina" data-i18n="doc_pagina" hidden>Pagina {n}</span>
-    <span class="docbox-sjabloon" data-sjabloon="sluit" data-i18n="doc_sluit" hidden>Sluiten</span>
-  </div>
 </body>
 </html>

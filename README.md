@@ -12,10 +12,11 @@ Live: <https://victorvansande.be/> (eigen domein via `CNAME`; het oude adres vic
 |---|---|
 | `index.html` | De volledige one-page site (secties: home, werk, ervaring, opleiding met masterproef, over mij, KSA, contact) |
 | `style.css` | Paletten per sectie (`.g-*`), layout, responsive |
-| `main.js` | Interacties: taal, toegankelijkheid, menu, lightbox, voorproefvenster |
+| `main.js` | Interacties: taal, toegankelijkheid, menu, lightbox |
 | `v1/` | De vorige versie van de site, ongewijzigd bewaard in de repo (sinds nov 2026 niet meer op de site, zie `_config.yml`) |
-| `reel.js` | De showreel: een inleiding van 8 s, een stuk in de portfolio (pas geladen bij een klik) |
-| `overgang.js` | De overgang tussen het cv en de hub (`hub/`) |
+| `portfolio/` | Het ontwerp- en projectwerk op een eigen pagina, met de showreel (`reel.js`, pas geladen bij een klik); zie `portfolio/README.md` |
+| `hub/` | De pagina met al mijn sites en apps; zie `hub/README.md` |
+| `overgang.js` | De overgang tussen het cv en de hub of de portfolio |
 | `i18n.js` | Engelse vertalingen (NL staat inline in `index.html` via `data-i18n`) |
 | `404.html` | Custom 404-pagina in dezelfde stijl |
 | `over.html`, `opleiding.html`, `ervaring.html`, `contact.html` | Redirect-stubs die oude multi-page URL's doorsturen naar de juiste sectie van `index.html` |

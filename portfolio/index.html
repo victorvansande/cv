@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title data-en="Portfolio · Victor Van Sande">Portfolio · Victor Van Sande</title>
+  <meta name="description" content="Ontwerp- en projectwerk van Victor Van Sande: infographics, een poster, een brochure, een showreel, papers en presentaties, elk met een korte uitleg." />
+  <!-- Zoals het cv: niet in zoekmachines, wel open voor wie de link krijgt. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="theme-color" content="#e0ebf8" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Portfolio · Victor Van Sande" />
+  <meta property="og:description" content="Ontwerpwerk, papers en presentaties, elk met een korte uitleg." />
+  <meta property="og:url" content="https://victorvansande.be/portfolio/" />
+  <meta property="og:image" content="https://victorvansande.be/portfolio/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="../assets/icons/favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="icon" href="../assets/icons/favicon-32.png?v=2" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png?v=2" />
+
+  <link rel="preload" href="../hub/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../hub/fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../hub/fonts/fonts.css?v=1" />
+  <!-- De basis (menubalk, titel, zwevende knoppen, voettekst) deelt deze pagina met de hub;
+       style.css hiernaast zet er het palet van Portfolio en de stukken bij. -->
+  <link rel="stylesheet" href="../hub/style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=1" />
+
+  <!-- De overgang van en naar het cv (overgang.js, gedeeld): geen defer, want ze moet
+       luisteren voor het eerste beeld. De titel hoort dan al in de pagina te staan. -->
+  <link rel="expect" href="#titel" blocking="render" />
+  <script src="../overgang.js?v=3"></script>
+
+  <!-- Taal en modus staan vast voor de eerste paint, zodat niets verspringt. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      // dezelfde keuzes als op het cv: het is één site, en zoals het cv start de hub licht.
+      // Ook zonder opslag (dec 2026; eerst werd ze dan donker terwijl het cv licht bleef).
+      d.setAttribute('data-mode', 'light');
+      try {
+        if (localStorage.getItem('cv-modus') === 'dark') d.setAttribute('data-mode', 'dark');
+        // toegankelijkheid uit de instellingen van het cv (dec 2026): minder beweging,
+        // hoger contrast en de tekstgrootte
+        if (localStorage.getItem('cv-motion') === 'reduce') d.setAttribute('data-motion', 'reduce');
+        if (localStorage.getItem('cv-contrast') === 'high') d.setAttribute('data-contrast', 'high');
+        var z = parseInt(localStorage.getItem('cv-zoom'), 10);
+        if (z >= 80 && z <= 130 && z !== 100) d.style.fontSize = z + '%';
+      } catch (e) {}
+      // taal: de functie uit index.html van het cv (?lang=, dan de keuze, dan de browser),
+      // samen aanpassen
+      if ((function(){var p=/[?&]lang=(en|nl)\b/.exec(location.search),k=null;if(p){try{localStorage.setItem('cv-lang',p[1]);}catch(e){}return p[1];}try{k=localStorage.getItem('cv-lang');}catch(e){}if(k==='en'||k==='nl')return k;var t=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'nl'],z='';for(var i=0;i<t.length;i++)if(/^nl/i.test(t[i]))return'nl';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}return/^en/i.test(t[0])&&/Brussels|Amsterdam/.test(z)?'nl':'en';})() === 'en') d.setAttribute('data-lang-start', 'en');
+      d.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#ontwerp" data-en="Skip to the work">Naar het werk</a>
+
+  <header class="balk">
+    <a class="merk" href="../">
+      <span translate="no">Victor Van Sande</span><span class="merk-pil" aria-hidden="true"></span><span class="sr-only" data-en=", go to the CV">, naar het cv</span>
+    </a>
+    <div class="balk-rechts">
+      <div class="taal" role="group" aria-label="Taal" data-en-aria="Language">
+        <button type="button" data-lang="nl" aria-pressed="true" lang="nl">NL</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <button type="button" class="modus" aria-label="Wissel licht en donker" data-en-aria="Switch between light and dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="zon" cx="12" cy="12" r="6"/><circle class="maan" cx="17" cy="9" r="6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Zwevende knoppen, zoals op de hub: terug naar Portfolio op het cv, en naar boven. -->
+  <a class="terug" href="../#portfolio"><span class="terug-pijl" aria-hidden="true">←</span><span data-en="Back to my CV">Terug naar mijn cv</span></a>
+  <a class="naar-boven" href="#" tabindex="-1" aria-hidden="true"><span class="nb-pijl" aria-hidden="true">↑</span><span class="nb-tekst" data-en="Back to top">Naar boven</span></a>
+
+  <main id="inhoud">
+    <section class="intro">
+      <p class="boventitel">Victor Van Sande</p>
+      <h1 id="titel" class="titel"><span>Portfolio</span><sup class="titel-aantal" aria-hidden="true">14</sup></h1>
+      <p class="lead" data-en="Design work, papers and presentations, largely from my studies. Each piece says briefly what it is, and a click opens the preview.">Ontwerpwerk, papers en presentaties, grotendeels uit mijn opleidingen. Bij elk stuk staat kort wat het is, en een klik opent de voorproef.</p>
+      <nav class="springt" aria-label="Inhoud" data-en-aria="Contents">
+        <a href="#ontwerp"><b>5</b><span data-en="Design">Ontwerp</span><i aria-hidden="true">↓</i></a>
+        <a href="#papers"><b>9</b><span data-en="Papers and presentations">Papers en presentaties</span><i aria-hidden="true">↓</i></a>
+      </nav>
+    </section>
+
+    <section class="deel" aria-labelledby="ontwerp">
+      <h2 class="kop2" id="ontwerp" data-en="Design">Ontwerp</h2>
+      <!-- Elk stuk: één link (op de titel) over het hele stuk. main.js opent er het venster
+           mee en zet data-stuk in het adres (?stuk=...); hernoem die niet zonder reden, want
+           dan breken gedeelde links. Zonder script opent de link het beeld of de PDF. -->
+      <div class="wand">
+        <article class="stuk breed" id="s-showreel">
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/showreel-700.webp 700w, assets/showreel-1400.webp 1400w" sizes="(max-width: 700px) 100vw, (max-width: 1360px) 66vw, 820px" /><img src="../assets/designs/showreel.jpg" width="1400" height="787" alt="Beeld uit de showreel: een zonsverduistering opgebouwd uit punten, met de naam Victor Van Sande" data-en-alt="Still from the showreel: a solar eclipse built from dots, with the name Victor Van Sande" decoding="async" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Showreel · 8 seconds">Showreel · 8 seconden</span></p>
+            <h3 class="naam"><a href="../assets/designs/showreel.jpg" data-stuk="showreel" data-en="My CV in 8 seconds">Mijn cv in 8 seconden</a><span class="pijl" aria-hidden="true">→</span></h3>
+            <p class="zin" data-en="A short visual introduction, made entirely in code for this site. Each chapter gets its own shape built from dots.">Een korte inleiding in beeld, volledig in code gemaakt voor deze site. Elk hoofdstuk krijgt er zijn eigen vorm uit punten.</p>
+          </div>
+        </article>
+        <article class="stuk" id="s-poster-kokerjuffer">
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/poster-kokerjuffer-560.webp 560w, assets/poster-kokerjuffer-900.webp 900w" sizes="(max-width: 700px) 100vw, 400px" /><img src="../assets/designs/poster-kokerjuffer.jpg" width="900" height="1273" alt="Infographic-poster ‘De Kokerjuffer’ over de levenscyclus van een insectensoort" data-en-alt="Infographic poster ‘De Kokerjuffer’ about the life cycle of an insect species" loading="lazy" decoding="async" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Infographic">Infographic</span><span class="groep"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><path d="M1.5 13.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M10.5 2.8a2.5 2.5 0 0 1 0 4.4M12 9.8c1.6.5 2.6 1.8 2.6 3.7"/></svg><span data-en="Group project">Groepswerk</span></span></p>
+            <h3 class="naam"><a href="../assets/designs/poster-kokerjuffer.jpg" data-stuk="poster-kokerjuffer" data-en="The Caddisfly">De Kokerjuffer</a><span class="pijl" aria-hidden="true">→</span></h3>
+            <p class="zin" data-en="Science communication about the life cycle of an insect, for Karel de Grote University of Applied Sciences.">Wetenschapscommunicatie over de levenscyclus van een insect, voor de Karel de Grote Hogeschool.</p>
+          </div>
+        </article>
+        <article class="stuk" id="s-infographic-ph-meting">
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/infographic-ph-meting-560.webp 560w, assets/infographic-ph-meting-900.webp 900w" sizes="(max-width: 700px) 100vw, 400px" /><img src="../assets/designs/infographic-ph-meting.jpg" width="900" height="1273" alt="Infographic met stappenplan voor een pH-meting van waterlichamen" data-en-alt="Infographic with a step-by-step plan for measuring the pH of bodies of water" loading="lazy" decoding="async" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Infographic">Infographic</span></p>
+            <h3 class="naam"><a href="../assets/designs/infographic-ph-meting.jpg" data-stuk="infographic-ph-meting" data-en="Measuring the pH of a body of water">pH-meting van een waterlichaam</a><span class="pijl" aria-hidden="true">→</span></h3>
+            <p class="zin" data-en="A measurement with a test kit, explained step by step in four images.">Een meetproces met een testkit, stap voor stap uitgelegd in vier beelden.</p>
+          </div>
+        </article>
+        <article class="stuk" id="s-poster-dune-voorbeeld">
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/poster-dune-voorbeeld-560.webp 560w, assets/poster-dune-voorbeeld-900.webp 900w" sizes="(max-width: 700px) 100vw, 400px" /><img src="../assets/designs/poster-dune-voorbeeld.jpg" width="900" height="1273" alt="Zelf ontworpen voorbeeldposter over de film Dune, gemaakt als lesmateriaal" data-en-alt="Self-designed example poster about the film Dune, made as teaching material" loading="lazy" decoding="async" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Poster · Teaching material">Poster · Lesmateriaal</span></p>
+            <h3 class="naam"><a href="../assets/designs/poster-dune-voorbeeld.jpg" data-stuk="poster-dune-voorbeeld">Dune</a><span class="pijl" aria-hidden="true">→</span></h3>
+            <p class="zin" data-en="Designed as a teaching example for students.">Zelf ontworpen als lesvoorbeeld voor leerlingen.</p>
+          </div>
+        </article>
+        <article class="stuk breed om" id="s-brochure-licht-uit">
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/brochure-licht-uit-640.webp 640w, assets/brochure-licht-uit-1100.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1360px) 66vw, 820px" /><img src="../assets/designs/brochure-licht-uit.jpg" width="1100" height="850" alt="Drieluik-brochure ‘Licht uit, oogjes toe’ over schermlicht en slaap bij jongeren" data-en-alt="Tri-fold brochure ‘Licht uit, oogjes toe’ about screen light and sleep in young people" loading="lazy" decoding="async" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Brochure · Tri-fold">Brochure · Drieluik</span></p>
+            <h3 class="naam"><a href="../assets/designs/brochure-licht-uit.jpg" data-stuk="brochure-licht-uit" data-en="Lights Out, Eyes Shut?">Licht uit, oogjes toe?</a><span class="pijl" aria-hidden="true">→</span></h3>
+            <p class="zin" data-en="A leaflet for and by teens about screen light, and what it does to your sleep.">Een folder voor en door jongeren over schermlicht, en wat dat met je slaap doet.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="deel" aria-labelledby="papers">
+      <h2 class="kop2" id="papers" data-en="Papers and presentations">Papers en presentaties</h2>
+      <article class="stuk case" id="s-framing-trump">
+        <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/paper-framing-trump-620.webp 620w" sizes="(max-width: 700px) 180px, (max-width: 1100px) 33vw, 290px" /><img src="../assets/designs/paper-framing-trump.jpg" width="1000" height="1414" alt="Titelpagina van de paper over de framing van Trumps verkiezingsoverwinning in 2024" data-en-alt="Title page of the paper on the framing of Trump’s 2024 election victory" loading="lazy" decoding="async" /></picture></figure>
+        <div class="case-t">
+          <p class="meta"><span data-en="Paper · 25 pp · University of Antwerp">Paper · 25 p · Universiteit Antwerpen</span></p>
+          <h3 class="naam"><a href="../assets/docs/framing-trump.pdf" data-stuk="framing-trump" data-paginas="25" data-voorproef="5" data-bytes="856095" data-en="How three Flemish media outlets covered Trump’s election victory">Hoe drie Vlaamse media de verkiezingswinst van Trump brachten</a><span class="pijl" aria-hidden="true">→</span></h3>
+          <dl>
+            <div><dt data-en="Goal">Doel</dt><dd data-en="Finding out how De Morgen, Doorbraak and Apache frame the 2024 re-election, and what this does to the debate in Flanders.">Nagaan hoe De Morgen, Doorbraak en Apache de herverkiezing van 2024 framen, en wat dit doet met het debat in Vlaanderen.</dd></div>
+            <div><dt data-en="Approach">Aanpak</dt><dd data-en="A critical discourse analysis of 26 articles, published between 4 November and 4 December 2024.">Een kritische discoursanalyse van 26 artikels, verschenen tussen 4 november en 4 december 2024.</dd></div>
+            <div><dt data-en="Result">Resultaat</dt><dd data-en="Doorbraak generally shows Trump as a populist victor against a progressive elite. Apache criticises systemic failures across the political spectrum, while De Morgen stresses global risk and institutional stability.">Doorbraak toont Trump doorgaans als populistische winnaar tegenover een progressieve elite. Apache bekritiseert het falen van het systeem over het hele politieke spectrum, terwijl De Morgen de nadruk legt op wereldwijde risico’s en stabiele instellingen.</dd></div>
+          </dl>
+        </div>
+      </article>
+      <ul class="lijst">
+        <li class="stuk rij" id="s-struddy-campagnevoorstel">
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/paper-struddy-campagne-420.webp 420w" sizes="(max-width: 700px) 96px, (max-width: 1100px) 24vw, 190px" /><img src="../assets/designs/paper-struddy-campagne.jpg" width="1000" height="1414" alt="Titelpagina van het campagnevoorstel ‘Struddy: Right Time, Right Help with Wearable Data’" data-en-alt="Title page of the campaign proposal ‘Struddy: Right Time, Right Help with Wearable Data’" loading="lazy" decoding="async" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Campaign proposal · 22 pp">Campagnevoorstel · 22 p</span><span class="groep"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><path d="M1.5 13.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M10.5 2.8a2.5 2.5 0 0 1 0 4.4M12 9.8c1.6.5 2.6 1.8 2.6 3.7"/></svg><span data-en="Group project">Groepswerk</span></span></p>
+            <h3 class="naam"><a href="../assets/docs/struddy-campagnevoorstel.pdf" data-stuk="struddy-campagnevoorstel" data-paginas="22" data-voorproef="5" data-bytes="702990">Struddy: Right Time, Right Help</a></h3>
+          </div>
+          <p class="zin" data-en="A proposal for an app that reads stress from smartwatch data and offers help at that very moment.">Een voorstel voor een app die stress afleest uit de data van een smartwatch en op dat moment hulp aanbiedt.</p>
+          <span class="pijl" aria-hidden="true">→</span>
+        </li>
+        <li class="stuk rij" id="s-struddy-pitch">
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/slides-struddy-pitch-420.webp 420w" sizes="(max-width: 700px) 96px, (max-width: 1100px) 24vw, 190px" /><img src="../assets/designs/slides-struddy-pitch.jpg" width="1400" height="787" alt="Titelslide van de conceptpitch ‘Struddy’, een stressapp op basis van wearabledata" data-en-alt="Title slide of the concept pitch ‘Struddy’, a stress app based on wearable data" loading="lazy" decoding="async" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Concept pitch · 18 slides">Conceptpitch · 18 slides</span><span class="groep"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><path d="M1.5 13.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M10.5 2.8a2.5 2.5 0 0 1 0 4.4M12 9.8c1.6.5 2.6 1.8 2.6 3.7"/></svg><span data-en="Group project">Groepswerk</span></span></p>
+            <h3 class="naam"><a href="../assets/docs/struddy-pitch.pdf" data-stuk="struddy-pitch" data-paginas="18" data-voorproef="5" data-bytes="1843534">Struddy</a></h3>
+          </div>
+          <p class="zin" data-en="The same idea, presented as the pitch of a fictional company.">Hetzelfde idee, gebracht als de pitch van een fictief bedrijf.</p>
+          <span class="pijl" aria-hidden="true">→</span>
+        </li>
+        <li class="stuk rij" id="s-communicatiestrateeg">
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/slides-communicatiestrateeg-420.webp 420w" sizes="(max-width: 700px) 96px, (max-width: 1100px) 24vw, 190px" /><img src="../assets/designs/slides-communicatiestrateeg.jpg" width="1400" height="787" alt="Titelslide van het groepswerk ‘Persona: De communicatiestrateeg’" data-en-alt="Title slide of the group project ‘Persona: the communication strategist’" loading="lazy" decoding="async" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Presentation · 44 slides">Presentatie · 44 slides</span><span class="groep"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><path d="M1.5 13.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M10.5 2.8a2.5 2.5 0 0 1 0 4.4M12 9.8c1.6.5 2.6 1.8 2.6 3.7"/></svg><span data-en="Group project">Groepswerk</span></span></p>
+            <h3 class="naam"><a href="../assets/docs/communicatiestrateeg.pdf" data-stuk="communicatiestrateeg" data-paginas="44" data-voorproef="5" data-bytes="5477737" data-en="The communication strategist">De communicatiestrateeg</a></h3>
+          </div>
+          <p class="zin" data-en="A profession mapped out: history, tasks, fields of work and skills.">Een beroep in kaart gebracht: geschiedenis, takenpakket, werkdomeinen en vaardigheden.</p>
+          <span class="pijl" aria-hidden="true">→</span>
+        </li>
+        <li class="stuk rij" id="s-persona-mediagebruiker">
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/slides-persona-dsmm-420.webp 420w" sizes="(max-width: 700px) 96px, (max-width: 1100px) 24vw, 190px" /><img src="../assets/designs/slides-persona-dsmm.jpg" width="1400" height="1050" alt="Titelslide van de presentatie ‘Persona: nieuwe technologieën, kansen en uitdagingen’" data-en-alt="Title slide of the presentation ‘Persona: new technologies, opportunities and challenges’" loading="lazy" decoding="async" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Presentation · 47 slides">Presentatie · 47 slides</span></p>
+            <h3 class="naam"><a href="../assets/docs/persona-mediagebruiker.pdf" data-stuk="persona-mediagebruiker" data-paginas="47" data-voorproef="5" data-bytes="6004771" data-en="Persona of a media user">Persona van een mediagebruiker</a></h3>
+          </div>
+          <p class="zin" data-en="The media use of one persona, and the opportunities and challenges new technology brings to it.">Het mediagebruik van één persona, en de kansen en uitdagingen die nieuwe technologie daarbij meebrengt.</p>
+          <span class="pijl" aria-hidden="true">→</span>
+        </li>
+        <li class="stuk rij" id="s-vr-in-fashion">
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/slides-vr-in-fashion-420.webp 420w" sizes="(max-width: 700px) 96px, (max-width: 1100px) 24vw, 190px" /><img src="../assets/designs/slides-vr-in-fashion.jpg" width="1400" height="1050" alt="Titelslide van de presentatie ‘VR in fashion?’ voor Persuasive Technologies" data-en-alt="Title slide of the presentation ‘VR in fashion?’ for Persuasive Technologies" loading="lazy" decoding="async" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Presentation · 5 slides">Presentatie · 5 slides</span><span class="groep"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><path d="M1.5 13.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M10.5 2.8a2.5 2.5 0 0 1 0 4.4M12 9.8c1.6.5 2.6 1.8 2.6 3.7"/></svg><span data-en="Group project">Groepswerk</span></span></p>
+            <h3 class="naam"><a href="../assets/docs/vr-in-fashion.pdf" data-stuk="vr-in-fashion" data-paginas="5" data-voorproef="5" data-bytes="3537235">VR in fashion?</a></h3>
+          </div>
+          <p class="zin" data-en="What shopping in virtual reality offers, and where it falls short on privacy and accessibility.">Wat winkelen in virtual reality oplevert, en waar het wringt op vlak van privacy en toegankelijkheid.</p>
+          <span class="pijl" aria-hidden="true">→</span>
+        </li>
+        <li class="stuk rij" id="s-beyond-the-buzz">
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/slides-beyond-the-buzz-420.webp 420w" sizes="(max-width: 700px) 96px, (max-width: 1100px) 24vw, 190px" /><img src="../assets/designs/slides-beyond-the-buzz.jpg" width="1024" height="768" alt="Titelslide van de presentatie ‘Beyond the Buzz’, Universiteit Antwerpen" data-en-alt="Title slide of the presentation ‘Beyond the Buzz’, University of Antwerp" loading="lazy" decoding="async" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Presentation · 14 slides">Presentatie · 14 slides</span></p>
+            <h3 class="naam"><a href="../assets/docs/beyond-the-buzz.pdf" data-stuk="beyond-the-buzz" data-paginas="14" data-voorproef="5" data-bytes="2089720">Beyond the Buzz</a></h3>
+          </div>
+          <p class="zin" data-en="A study explained, on what happens when you switch off the notifications on your phone.">Een studie toegelicht over wat er gebeurt als je de meldingen op je gsm uitschakelt.</p>
+          <span class="pijl" aria-hidden="true">→</span>
+        </li>
+        <li class="stuk rij" id="s-permanently-online">
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/slides-permanently-online-420.webp 420w" sizes="(max-width: 700px) 96px, (max-width: 1100px) 24vw, 190px" /><img src="../assets/designs/slides-permanently-online.jpg" width="1024" height="768" alt="Titelslide van de presentatie ‘Permanently Online, Always Stressed Out?’, Universiteit Antwerpen" data-en-alt="Title slide of the presentation ‘Permanently Online, Always Stressed Out?’, University of Antwerp" loading="lazy" decoding="async" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Presentation · 21 slides">Presentatie · 21 slides</span></p>
+            <h3 class="naam"><a href="../assets/docs/permanently-online.pdf" data-stuk="permanently-online" data-paginas="21" data-voorproef="5" data-bytes="2925005">Permanently Online, Always Stressed Out?</a></h3>
+          </div>
+          <p class="zin" data-en="A study explained, on the link between always being online and stress.">Een studie toegelicht over het verband tussen altijd online zijn en stress.</p>
+          <span class="pijl" aria-hidden="true">→</span>
+        </li>
+        <li class="stuk rij" id="s-slides-masterproef-seminarie">
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/slides-masterproef-seminarie-420.webp 420w" sizes="(max-width: 700px) 96px, (max-width: 1100px) 24vw, 190px" /><img src="../assets/designs/slides-masterproef-seminarie.jpg" width="1024" height="768" alt="Titelslide van de presentatie van de masterproef ‘De Macht van Misleiding’" data-en-alt="Title slide of the presentation of the master’s thesis ‘De Macht van Misleiding’" loading="lazy" decoding="async" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Presentation · Title slide">Presentatie · Titelslide</span></p>
+            <h3 class="naam"><a href="../assets/designs/slides-masterproef-seminarie.jpg" data-stuk="slides-masterproef-seminarie" data-en="The Power of Deception">De Macht van Misleiding</a></h3>
+          </div>
+          <p class="zin" data-en="The presentation of my master’s thesis at the seminar, in January 2025.">De voorstelling van mijn masterproef op het seminarie, in januari 2025.</p>
+          <span class="pijl" aria-hidden="true">→</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Het venster: de eerste pagina's van een document in verlaagde resolutie, of een beeld
+       op volle breedte. Pas de knop onderaan haalt het hele bestand op. -->
+  <dialog class="venster" aria-labelledby="v-naam">
+    <header class="v-kop">
+      <p class="v-soort"></p>
+      <h2 class="v-naam" id="v-naam" tabindex="-1" autofocus></h2>
+      <button type="button" class="v-x" aria-label="Sluiten" data-en-aria="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="v-blad"></div>
+    <footer class="v-voet"><p></p><a class="knop" href="#"></a></footer>
+  </dialog>
+
+  <!-- De showreel (reel.js, pas opgehaald bij een klik of via ?stuk=showreel) -->
+  <dialog class="reel" id="showreel" aria-label="Showreel">
+    <p class="sr-only" data-en="Short showreel. Victor Van Sande: I write, design and organise. Gekkoo, UAntwerp, the master’s thesis on deception, photography and KSA Herentals. Let’s work together.">Korte showreel. Victor Van Sande: ik schrijf, ontwerp en organiseer. Gekkoo, UAntwerpen, de masterproef over misleiding, fotografie en KSA Herentals. Laten we samenwerken.</p>
+    <div class="reel-bron" hidden>
+      <span data-r="lbl">Showreel</span>
+      <span data-r="naam1" translate="no">Victor</span>
+      <span data-r="naam2" translate="no">Van Sande</span>
+      <span data-r="lbl1" data-en="Portfolio">Portfolio</span>
+      <span data-r="w1" data-en="Write.">Schrijven.</span>
+      <span data-r="w2" data-en="Design.">Ontwerpen.</span>
+      <span data-r="w3" data-en="Organise.">Organiseren.</span>
+      <span data-r="m1l" data-en="Experience">Ervaring</span>
+      <span data-r="m1" translate="no">Gekkoo</span>
+      <span data-r="m2l" data-en="Education">Opleidingen</span>
+      <span data-r="m2" data-en="UAntwerp">UAntwerpen</span>
+      <span data-r="m3l" data-en="Master’s thesis">Masterproef</span>
+      <span data-r="m3" data-en="Research">Onderzoek</span>
+      <span data-r="m4l" data-en="About me">Over mij</span>
+      <span data-r="m4" data-en="Photography">Fotografie</span>
+      <span data-r="m5l" data-en="10+ years of commitment">10+ jaar engagement</span>
+      <span data-r="m5" translate="no">KSA</span>
+      <span data-r="slotl" data-en="Contact">Contact</span>
+      <span data-r="slot1" data-en="Let’s">Laten we</span>
+      <span data-r="slot2" data-en="work together">samenwerken</span>
+    </div>
+    <div class="reel-kop">
+      <span class="reel-naam" aria-hidden="true"><span translate="no">Victor Van Sande ·</span> Showreel</span>
+      <button type="button" class="reel-speel" aria-label="Pauzeer"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><g class="i-pauze" fill="currentColor"><rect x="2.5" y="1.5" width="3" height="11" rx="1"/><rect x="8.5" y="1.5" width="3" height="11" rx="1"/></g><path class="i-speel" d="M3.5 1.6v10.8L12 7z" fill="currentColor"/><path class="i-opnieuw" d="M11.6 7.2A4.6 4.6 0 1 1 10.2 3.7M10.6 1.2v2.9H7.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="reel-sluit" aria-label="Sluiten"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="reel-buhne" aria-hidden="true"><canvas></canvas></div>
+    <div class="reel-eind">
+      <p class="reel-sub"><span data-en="Available full-time from January 2027">Voltijds beschikbaar vanaf januari 2027</span> · <span data-en="Herentals and Antwerp area">Regio Herentals en Antwerpen</span></p>
+      <div class="reel-knoppen">
+        <a href="../assets/cv-victor-van-sande.pdf" data-en-href="../assets/cv-victor-van-sande-en.pdf" download class="knop vol" data-en="Download/print CV">Download/print CV</a>
+        <a href="../#contact" class="knop" data-en="Get in touch">Neem contact op</a>
+        <button type="button" class="knop" data-reel-terug data-en="Back to the portfolio">Terug naar de portfolio</button>
+      </div>
+    </div>
+    <div class="reel-lijn" aria-hidden="true"><i></i></div>
+  </dialog>
+
+  <footer class="voet">
+    <p class="voet-naam">Victor Van Sande<span class="merk-pil" aria-hidden="true"></span></p>
+    <ul class="voet-links">
+      <li><a href="../" data-en="CV">Cv</a></li>
+      <li><a href="../hub/" data-en="Sites and apps">Sites en apps</a></li>
+    </ul>
+    <p class="voet-klein" data-en="Last updated Dec 2026.">Laatst bijgewerkt dec 2026.</p>
+  </footer>
+
+  <script src="../hub/main.js?v=12" defer></script>
+  <script src="main.js?v=1" data-reel="reel.js?v=11" defer></script>
+</body>
+</html>

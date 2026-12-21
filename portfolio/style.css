@@ -1,0 +1,248 @@
+/* Portfolio · Victor Van Sande (dec 2026, Victors akkoord op het voorbeeld)
+   De eigen pagina van het ontwerp- en projectwerk, in de plaats van de draaiende galerij
+   onderaan Portfolio op het cv. De basis (menubalk, titel, zwevende knoppen, voettekst,
+   de overgang vanuit het cv) komt uit hub/style.css, dat voor dit bestand laadt. Hier
+   staat enkel wat anders is: het palet van Portfolio (g-schelde uit style.css van het
+   cv, samen aanpassen), de stukken en hun venster, en de showreel. */
+
+:root {
+  --bg: #12151f; --bg-2: #1a1f2c; --ink: #e8edf2; --soft: #bfc8d1; --dim: #8d98a4; --line: #2a313f;
+  --goud: #a7bccd; --karmijn: #7f9bb3; --acc: #a7bccd;
+  --verloop: linear-gradient(100deg, #7f9bb3, #c3d3df);
+  --vlak: rgb(0 0 0 / .3);
+}
+:root[data-mode="light"] {
+  --bg: #e0ebf8; --bg-2: #d3e0ef; --ink: #141a21; --soft: #46505b; --dim: #56616c; --line: #c3d2e1;
+  --goud: #3a546a; --karmijn: #3a546a; --acc: #3a546a;
+  --verloop: linear-gradient(100deg, #2f485d, #5d7f9b);
+  --vlak: rgb(0 0 0 / .05);
+}
+:root[data-contrast="high"] { --soft: var(--ink); --dim: #bfc8d1; --line: #5d6a7c; }
+:root[data-contrast="high"][data-mode="light"] { --dim: #46505b; --line: #8094a7; }
+
+/* ---------- Intro ---------- */
+.intro { border-bottom: 0; margin-bottom: 0; padding-bottom: clamp(36px, 4vw, 56px); }
+.titel { font-size: clamp(3.4rem, 17.4vw, 13.4rem); }
+/* de twee delen, met hun aantal: een sprong naar elk */
+.springt { grid-column: 9 / -1; align-self: end; display: grid; }
+.springt a {
+  display: grid; grid-template-columns: 3ch 1fr auto; gap: 12px; align-items: baseline; padding: 12px 0;
+  border-top: 1px solid var(--line); text-decoration: none; color: var(--soft); transition: color .2s ease;
+}
+.springt a:hover { color: var(--ink); }
+.springt b { font: 800 1.35rem/1 var(--f-titel); color: var(--acc); }
+.springt i { font-style: normal; color: var(--acc); }
+
+.deel { padding: 32px 0 clamp(56px, 6vw, 76px); border-top: 1px solid var(--line); }
+.kop2 {
+  margin: 0; font: 800 clamp(2.4rem, 4.4vw, 4rem)/.95 var(--f-titel); text-transform: uppercase;
+  color: var(--acc); scroll-margin-top: 92px;
+}
+
+/* ---------- Een stuk ----------
+   Eén link per stuk (op de titel), die met ::after het hele stuk bedekt. main.js opent
+   er het venster mee; zonder script opent hij gewoon het beeld of de PDF. */
+.stuk { position: relative; min-width: 0; }
+.stuk-beeld {
+  margin: 0; overflow: hidden; border-radius: var(--r-l); background: var(--bg-2);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.stuk-beeld img { width: 100%; transition: transform 1.1s var(--ease); }
+.meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  /* zo hoog als het label, zodat de namen naast elkaar op één lijn staan, met of zonder */
+  min-height: 24px; margin: 12px 0 4px; font-size: var(--t-klein); letter-spacing: .06em; color: var(--dim);
+}
+.naam { margin: 0; font: 600 var(--t-kop)/1.3 var(--f-tekst); text-wrap: balance; }
+.naam a { text-decoration: none; transition: color .2s ease; }
+.naam a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--r-l); }
+.naam a:focus-visible { outline: none; }
+.naam a:focus-visible::after { outline: 2px solid var(--acc); outline-offset: 4px; }
+.pijl { display: inline-block; margin-left: 6px; color: var(--acc); font-weight: 400; transition: transform .35s var(--ease); }
+.zin { margin: 4px 0 0; color: var(--soft); max-width: 60ch; text-wrap: pretty; }
+/* Groepswerk (dec 2026, Victors vraag): een klein label met een icoon, zoals een
+   trefwoord op het cv. Het zegt iets, het doet niets: dus geen hover en geen beweging. */
+.groep {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); border-radius: var(--r-xs);
+  font-size: var(--t-label); font-weight: 400; letter-spacing: .02em; line-height: 1.5; text-transform: none; color: var(--acc); white-space: nowrap;
+}
+.groep svg { width: 13px; height: 13px; flex: none; }
+@media (hover: hover) and (pointer: fine) {
+  .stuk:hover .stuk-beeld img { transform: scale(1.02); }
+  .stuk:hover .naam a { color: var(--acc); }
+  .stuk:hover .pijl { transform: translateX(3px); }
+}
+
+/* ---------- Ontwerp: groot, en nooit bijgesneden ---------- */
+.wand {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(36px, 4vw, 56px) var(--kolom); margin-top: 32px; align-items: start;
+}
+.wand > .stuk { grid-column: span 4; }
+.wand > .breed { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--kolom); align-items: end; }
+.breed > .stuk-beeld { grid-column: 1 / span 8; }
+.breed > .stuk-t { grid-column: 9 / -1; }
+.breed.om > .stuk-beeld { grid-column: 5 / -1; }
+.breed.om > .stuk-t { grid-column: 1 / span 4; grid-row: 1; }
+
+/* ---------- Een uitgewerkte case ----------
+   Op het paneel van de site (doorschijnend zwart). Doel, aanpak en resultaat naast
+   elkaar; ook het latere werk voor Gekkoo en KSA krijgt deze vorm. */
+.case {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px var(--kolom);
+  margin-top: 32px; padding: 24px; border-radius: var(--r-l); background: var(--vlak);
+}
+.case > .stuk-beeld { grid-column: 1 / span 3; align-self: start; border-radius: var(--r-m); }
+.case-t { grid-column: 4 / -1; display: grid; align-content: start; }
+.case .meta { margin-top: 0; }
+.case .naam { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+.case dl { margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--kolom); }
+.case dt { margin-bottom: 4px; font: 600 var(--t-label)/1.6 var(--f-tekst); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.case dd { margin: 0; color: var(--soft); text-wrap: pretty; }
+
+/* ---------- Papers en presentaties: een lijst ---------- */
+.lijst { list-style: none; margin: 24px 0 0; padding: 0; }
+.lijst > li + li { border-top: 1px solid var(--line); }
+.rij { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--kolom); align-items: center; padding: 20px 0; }
+.rij > .stuk-beeld { grid-column: 1 / span 2; max-height: 132px; border-radius: var(--r-s); }
+.rij > .stuk-t { grid-column: 3 / span 4; }
+.rij .meta { margin-top: 0; }
+.rij > .zin { grid-column: 7 / span 5; margin: 0; }
+.rij > .pijl { grid-column: 12; justify-self: end; margin: 0; }
+.rij .naam a::after { border-radius: var(--r-s); }
+
+/* ---------- Het venster ----------
+   De eerste pagina's van een document, of een beeld op volle breedte. Glas, zoals elk
+   venster van de site. */
+.venster {
+  width: min(760px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  margin: auto; padding: 0; overflow: hidden; color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--bg);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .venster { background: color-mix(in srgb, var(--bg) 76%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); }
+}
+.venster[open] { display: flex; flex-direction: column; animation: v-in .25s ease both; }
+.venster[open]::backdrop { background: rgb(6 5 5 / .4); animation: v-in .25s ease both; }
+.venster.sluit, .venster.sluit::backdrop { opacity: 0; transition: opacity .2s ease; animation: none; }
+@keyframes v-in { from { opacity: 0; } }
+:root.venster-open { overflow: hidden; }
+.v-kop { position: relative; flex: none; padding: 16px 72px 12px 24px; border-bottom: 1px solid var(--line); }
+.v-soort { display: flex; align-items: center; gap: 12px; min-height: 24px; margin: 0; font: 600 var(--t-label)/1.6 var(--f-tekst); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.v-naam { margin: 0; font: 600 var(--t-groot)/1.4 var(--f-tekst); }
+.v-naam:focus { outline: none; }
+.v-x {
+  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: var(--r-s); background: none; cursor: pointer;
+  transition: border-color .2s ease;
+}
+.v-x:hover { border-color: var(--acc); }
+.v-x svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; }
+.v-blad { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px; display: grid; gap: 16px; align-content: start; }
+.v-blad img { width: 100%; background: #fff; }
+.v-voet {
+  flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 24px; border-top: 1px solid var(--line); font-size: var(--t-ui); color: var(--soft);
+}
+.v-voet p { margin: 0; }
+.v-voet p:empty { display: none; }
+
+.knop {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: var(--r-s);
+  background: none; cursor: pointer; text-decoration: none; color: var(--ink); font: 500 var(--t-knop)/1.2 var(--f-tekst);
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease, scale .12s ease;
+}
+.knop:hover { border-color: var(--acc); color: var(--acc); }
+.knop:active, .v-x:active { scale: .97; }
+
+/* ---------- Showreel (reel.js) ----------
+   Dec 2026, Victors keuze A "Ritme" uit drie voorstellen, met meer tempo: een
+   inleiding van 8 s, geen samenvatting. Een venster over het hele scherm, altijd
+   in de donkere paletten (zoals de hero), ook in de lichte versie. Eerst de intro
+   van de site, sinds dec 2026 een stuk op deze pagina. */
+dialog.reel {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden;
+  background: var(--bg, #0c0a0a); color: var(--ink, #efe9e2); font-family: var(--f-tekst);
+  /* het slot staat in het palet van Contact, donker; de knoppen lezen deze waarden */
+  --slot-bg: #0d1c10; --slot-ink: #eef1e9; --slot-soft: #c9d2c4;
+}
+dialog.reel::backdrop { background: #0c0a0a; }
+dialog.reel[open] { animation: reel-in .22s ease; }
+dialog.reel.sluit, dialog.reel.sluit::backdrop { opacity: 0; transition: opacity .22s ease; }
+@keyframes reel-in { from { opacity: 0; } }
+:root.reel-open { overflow: hidden; }
+/* de strook voor de scrollbalk (scrollbar-gutter) toont de grond van <html>:
+   donker, anders stond er rechts een lichte streep naast de showreel */
+:root.reel-open { background: #0c0a0a; }
+dialog.reel:focus { outline: none; }
+.reel-buhne { position: absolute; inset: 0; transform-origin: 71% 48%; user-select: none; -webkit-user-select: none; }
+.reel-buhne canvas { display: block; width: 100%; height: 100%; }
+.reel-sc { position: absolute; left: 7vw; top: 0; bottom: 0; width: 46vw; display: flex; flex-direction: column; justify-content: center; color: var(--ink); visibility: hidden; transform-origin: 0 50%; }
+.reel-lbl { margin-bottom: 16px; font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); user-select: none; -webkit-user-select: none; }
+.reel-ttl { font-family: var(--f-titel); font-weight: 800; text-transform: uppercase; line-height: .92; font-size: clamp(48px, 7vw, 120px); user-select: none; -webkit-user-select: none; }
+.reel-r { display: block; }
+.reel-r > i { display: inline-block; font-style: normal; transform-origin: 0 85%; opacity: 0; }
+.reel-r.em > i { color: var(--acc); }
+.reel-eind { margin-top: 24px; visibility: hidden; }
+.reel-sub { max-width: 40ch; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.45; color: var(--slot-soft); }
+.reel-knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.reel .knop { color: var(--slot-ink); border-color: color-mix(in srgb, var(--slot-ink) 34%, transparent); }
+.reel .knop:hover { color: var(--slot-ink); border-color: var(--slot-ink); }
+.reel .knop.vol { background: var(--slot-ink); border-color: var(--slot-ink); color: var(--slot-bg); }
+.reel .knop.vol:hover { background: #fff; }
+.reel-kop { position: absolute; z-index: 2; top: 22px; left: 6vw; right: 6vw; display: flex; align-items: center; gap: 8px;
+  font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); user-select: none; -webkit-user-select: none; }
+.reel-naam { flex: 1; }
+.reel-kop button { width: 40px; height: 40px; border: 0; border-radius: var(--r-m); display: grid; place-items: center; cursor: pointer; color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 12%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .3s ease; }
+@media (hover: hover) { .reel-kop button:hover { background: color-mix(in srgb, var(--ink) 22%, transparent); transition-duration: .14s; } }
+.reel-kop button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.reel-speel :is(.i-speel, .i-opnieuw) { display: none; }
+.reel-speel[data-staat="speel"] .i-pauze, .reel-speel[data-staat="opnieuw"] .i-pauze { display: none; }
+.reel-speel[data-staat="speel"] .i-speel, .reel-speel[data-staat="opnieuw"] .i-opnieuw { display: inline; }
+.reel-lijn { position: absolute; left: 6vw; right: 6vw; bottom: 26px; height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--ink) 16%, transparent); overflow: hidden; }
+.reel-lijn i { position: absolute; inset: 0; background: var(--acc); transform-origin: left; transform: scaleX(0); }
+:is(.reel-speel, .reel-sluit):active { scale: .97; }
+@media (max-width: 700px), (max-aspect-ratio: 9/10) {
+  .reel-buhne { transform-origin: 50% 30%; }
+  .reel-sc { left: 22px; right: 22px; width: auto; top: auto; bottom: 58px; transform-origin: 0 100%; }
+  .reel-ttl { font-size: clamp(42px, 12vw, 64px); }
+  .reel-kop { left: 20px; right: 20px; top: 16px; }
+  .reel-naam > span { display: none; }
+  .reel-lijn { left: 20px; right: 20px; bottom: 22px; }
+  /* op gsm sluit het kruisje bovenaan al; twee knoppen passen naast elkaar */
+  .reel-eind [data-reel-terug] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { dialog.reel[open] { animation: none; } }
+:root[data-motion="reduce"] dialog.reel[open] { animation: none; }
+
+@media (max-width: 1360px) { .springt { grid-column: 8 / -1; } }
+@media (max-width: 1100px) {
+  .springt { grid-column: 1 / -1; margin-top: 28px; }
+  .case > .stuk-beeld { grid-column: 1 / span 4; }
+  .case-t { grid-column: 5 / -1; }
+  .case dl { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .rij > .stuk-beeld { grid-column: 1 / span 3; grid-row: 1 / span 2; align-self: start; }
+  .rij > .stuk-t { grid-column: 4 / span 8; }
+  .rij > .zin { grid-column: 4 / span 8; margin-top: 4px; }
+  .rij > .pijl { grid-row: 1; }
+}
+/* Op gsm staat elk stuk onder elkaar. De beelden houden hier hun marge en hun hoeken,
+   anders dan de foto's op het cv: het zijn bladen, en die lees je tot aan de rand. */
+@media (max-width: 700px) {
+  .wand > .stuk { grid-column: 1 / -1; }
+  .wand > .breed { display: block; }
+  .case { display: block; padding: 16px; }
+  .case > .stuk-beeld { max-width: 180px; margin-bottom: 20px; }
+  .rij { grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; }
+  .rij > .stuk-beeld { grid-column: 1; }
+  .rij > .stuk-t, .rij > .zin { grid-column: 2; }
+  .rij > .pijl { display: none; }
+  .v-kop { padding-left: 16px; }
+  .v-blad { padding: 12px; }
+  .v-voet { padding: 12px 16px; }
+}
+@media print { .terug, .naar-boven, .springt, .venster, .reel, .balk-rechts, .pijl { display: none !important; } }

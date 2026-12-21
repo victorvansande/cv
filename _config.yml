@@ -29,3 +29,6 @@ exclude:
   # van haar linkafbeelding
   - hub/README.md
   - hub/assets/og-source.html
+  # de portfoliopagina (portfolio/, dec 2026): idem
+  - portfolio/README.md
+  - portfolio/assets/og-source.html
