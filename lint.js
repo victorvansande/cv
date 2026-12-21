@@ -73,8 +73,13 @@
     L = tx.getComputedTextLength() / 4 || 1;
     const n = Math.ceil(pad.getTotalLength() / L) + 2;
     for (let k = 4; k < n; k++) tp.appendChild(eenheid());
-    const eerste = tp.querySelectorAll("tspan");
-    vC = eerste[0].getComputedTextLength() + eerste[1].getComputedTextLength() / 2;
+    /* Waar de pil komt: gemeten op een losse tekst naast het pad, niet op de
+       tspans in het textPath (Safari meet die niet altijd juist, en dan stond de
+       pil midden in een woord). Eén eenheid is L; de tekst alleen meten we apart. */
+    const meet = mk("text", { class: "lint-tekst", "font-size": 44 * s, "letter-spacing": 0.6, visibility: "hidden" });
+    meet.textContent = tekst; svg.appendChild(meet);
+    const tl = meet.getComputedTextLength(); meet.remove();
+    vC = tl + (L - tl) / 2;
     padEl = pad; padL = pad.getTotalLength();
     const hoog = 44 * s;
     vormen = [];
@@ -138,6 +143,9 @@
   new MutationObserver(start).observe(wortel, { attributes: true, attributeFilter: ["data-motion"] });
 
   new ResizeObserver(() => bouw()).observe(host);
+  // pas als de letter binnen is kloppen de maten: anders stond de pil, gemeten in
+  // de terugvalletter, na het laden midden in de tekst
+  if (document.fonts) { document.fonts.ready.then(() => bouw(true)); document.fonts.addEventListener?.("loadingdone", () => bouw(true)); }
   addEventListener("cv-layout", () => bouw());
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => bouw(true));
 })();
