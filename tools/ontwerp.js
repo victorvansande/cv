@@ -1,6 +1,6 @@
 // Kijkt na of style.css, hub/style.css en portfolio/style.css de vaste maten uit ONTWERP.md ("Vaste maten")
-// volgen (dec 2026): lettergroottes, hoeken, tussenruimtes, curves, schaduwen, en rechte
-// apostrofs in zichtbare tekst. Leest enkel de bestanden, geen server of browser nodig.
+// volgen (dec 2026): lettergroottes, hoeken, tussenruimtes, curves, schaduwen, schuine
+// letters, en rechte apostrofs in zichtbare tekst. Leest enkel de bestanden, geen server of browser nodig.
 //   node tools/ontwerp.js
 // Geeft niets terug als alles klopt; anders bestand, regel en wat er staat (en code 1).
 const fs = require("fs"), path = require("path");
@@ -41,10 +41,14 @@ for (const f of ["style.css", "hub/style.css", "portfolio/style.css"]) {
     for (const m of r.matchAll(/(?<![\w-])(?:(?:row-|column-)?gap|(?:padding|margin)(?:-\w+)*):\s*([^;}]+)/g))
       for (const g of m[1].matchAll(/(?<![\w.#-])(\d+(?:\.\d+)?)px/g))
         if (+g[1] % 4 && ![1, 2, 6].includes(+g[1]) && !(+g[1] === 30 && /padding-top: 30px/.test(r))) meld(f, n, `tussenruimte ${g[1]}px is geen stap van 4`, r);
+    if (/font-style:\s*(italic|oblique)/.test(r)) meld(f, n, "schuine letter: nooit, ook niet voor één woord of een citaat", r);
     for (const m of r.matchAll(/cubic-bezier\([^)]*\)/g)) meld(f, n, `losse curve ${m[0]}: gebruik een van de vier`, r);
     if (/box-shadow:(?!\s*(none|var|inset|0 0 0 |$))/.test(r)) meld(f, n, "losse schaduw: gebruik --sch-klein, --sch-zweef of --sch-groot", r);
   });
 }
+// schuine woorden via html (em, i of cite rond tekst; een leeg <i> is een vormpje)
+for (const f of ["index.html", "i18n.js", "hub/index.html", "portfolio/index.html", "404.html", "cv-print.html", "cv-print-en.html", "cv-print-ats.html"])
+  fs.readFileSync(path.join(wortel, f), "utf8").split("\n").forEach((r, i) => { if (/<(em|cite)\b|<i>\s*\w|font-style:\s*(italic|oblique)/.test(r)) meld(f, i + 1, "schuine letter: nooit, ook niet voor één woord of een citaat", r); });
 // rechte apostrofs in tekst die een bezoeker ziet
 for (const f of ["index.html", "hub/index.html", "portfolio/index.html", "404.html", "cv-print.html", "cv-print-en.html"]) {
   const t = fs.readFileSync(path.join(wortel, f), "utf8").replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>/g, (c) => c.replace(/[^\n]/g, " "));

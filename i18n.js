@@ -44,7 +44,7 @@ window.I18N = {
     hero_cta_cv: `Download/print CV`,
 
     /* highlights */
-    hl_h2: `Fields that keep <span class="grad-text em-serif">overlapping</span>`,
+    hl_h2: `Fields that keep <span class="acc-woord">overlapping</span>`,
     hl_lead: `Communication, media and journalism, (web)design, psychology, technology and leadership: in my studies and work they kept touching on one another. I often put them to work together.`,
     chip_comm: `Communication`,
     card_comm_h: `Purposeful communication`,
@@ -138,7 +138,7 @@ window.I18N = {
     photo_fonds_t: `Event · Fundraising in youth work`,
 
     /* about */
-    over_h2: `A scientific view of <span class="grad-text em-serif">working with people</span>`,
+    over_h2: `A scientific view of <span class="acc-woord">working with people</span>`,
     over_lead: `Outside work, photography takes up a fairly large part of my time, which also explains the photos on this site.`,
     over_bio2: `For as long as I can remember I was told I should &lsquo;do something with people&rsquo;. My studies gave that instinct a scientific footing, my youth movement a fast-track apprenticeship. That curiosity has stayed, and it extends to the surroundings people move in.`,
     skills_h: `Skills`,
@@ -173,7 +173,7 @@ window.I18N = {
     int_info_p: `Being well informed and recognising misinformation, in myself and in others. This is also what led me to the topic of my master’s thesis.`,
 
     /* education */
-    edu_h2: `Three degrees that <span class="grad-text em-serif">build on each other</span>`,
+    edu_h2: `Three degrees that build on each other`,
     stack_gekkoo_p: `From September until 31 December 2026 I raise funds for Gekkoo. Before that, as content and communications officer, I was responsible for content creation, graphic design and external communication.`,
     stack_edu_p: `A bachelor’s in applied psychology, a Bachelor of Education and a master’s in communication studies at the University of Antwerp.`,
     stack_thesis_p: `Quantitative research on trust and conspiracy thinking among 241 Flemish people. People who trust the media and the government less tend to think more conspiratorially.`,
@@ -260,7 +260,7 @@ window.I18N = {
     brevet_btn: `View certificate`,
 
     /* experience */
-    exp_h2: `A varied <span class="grad-text em-serif">track record</span>`,
+    exp_h2: `A varied track record`,
     exp_lead: `I have worked at Gekkoo since May 2026, where communication, content and organisation come together. Before that, I gained experience through internships and student jobs. Each of those roles centred on working with people, which fits well with my background in psychology and education.`,
     job_eyebrow: `Current employer`,
     gap_date: `Sep 2025 &ndash; May 2026`,
@@ -279,7 +279,7 @@ window.I18N = {
     tag_corporate: `Corporate relations`,
     tag_grants: `Grants &amp; project calls`,
     ksa_eyebrow: `10+ years of commitment`,
-    ksa_h2: `Over ten years of <span class="grad-text em-serif">commitment</span>`,
+    ksa_h2: `Over ten years of commitment`,
     ksa_lead: `A youth movement teaches you things no programme covers: working together in a very mixed team, taking responsibility, and improvising the moment the plan changes.`,
     ksa_desc: `The youth movement with the blue shirts and orange scarves in the heart of Herentals. <a class="web-link" href="https://www.ksa.be/" target="_blank" rel="noopener">ksa.be&nbsp;<span class="web-pijl" aria-hidden="true">↗</span></a>`,
     ksa_role1_h: `Web designer`,
@@ -311,9 +311,9 @@ window.I18N = {
     tldr_edu_sub: `Master in Communication Studies, University of Antwerp`,
     tldr_role_val: `Fundraiser at Gekkoo until 31 December`,
     /* titels van de compacte kaarten: één woord in de themakleur van de kaart */
-    stack_gekkoo: `Fundraiser at <span class="em-serif" translate="no">Gekkoo</span>`,
-    stack_edu: `3 degrees, 2 with <span class="em-serif">distinction</span>`,
-    stack_thesis: `The Power of <span class="em-serif">Deception</span>`,
+    stack_gekkoo: `Fundraiser at <span class="acc-woord" translate="no">Gekkoo</span>`,
+    stack_edu: `3 degrees, 2 with <span class="acc-woord">distinction</span>`,
+    stack_thesis: `The Power of <span class="acc-woord">Deception</span>`,
     tldr_ksa_lbl: `Leadership`,
     tldr_ksa_val: `10+ years at KSA Herentals`,
     tldr_ksa_sub: `Head leader, events drawing 10,000+ visitors in total`,
@@ -337,7 +337,7 @@ window.I18N = {
     ess_citaat_bruijn: `· professor of Persuasive Technologies, University of Antwerp`,
 
     /* contact */
-    contact_final_h2: `Feel free to send me a <span class="grad-text em-serif">message</span>`,
+    contact_final_h2: `Feel free to send me a <span class="acc-woord">message</span>`,
     contact_final_lead: `I am open to questions, projects and an informal first meeting. From January 2027 I am available full-time, employed or freelance, in the Herentals and Antwerp area. I usually reply quickly.`,
     /* met landcode: wie de Engelse versie leest, belt misschien van buiten België */
     contact_tel_nr: `+32 479 87 81 52`,

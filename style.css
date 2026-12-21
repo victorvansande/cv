@@ -584,7 +584,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .ess-citaten { margin: 4px 0 0; padding-top: 24px; border-top: 1px solid var(--g-line); }
 .ess-citaat { margin: 0; }
 .ess-citaat blockquote { margin: 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--g-acc); max-width: 62ch; }
-.ess-citaat blockquote p { font-size: var(--t-kop); line-height: 1.5; color: var(--g-ink); font-style: italic; }
+.ess-citaat blockquote p { font-size: var(--t-kop); line-height: 1.5; color: var(--g-ink); }
 .ess-citaat figcaption { margin-top: 8px; padding-left: calc(16px + 2px); font-size: var(--t-ui); color: var(--g-dim); }
 .ess-citaat figcaption b { font-weight: 600; color: var(--g-soft); }
 .ess-citaten.wisselt { display: grid; }
@@ -634,7 +634,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    wegblijft van de tekst ernaast */
 .sec-title.sec-title-lang { font-size: min(5.8vw, 5.4rem); }
 .sec-sub { font-family: var(--font); font-weight: 600; font-size: var(--t-ondertitel); line-height: 1.2; letter-spacing: -.015em; }
-.sec-sub .em-serif { font-style: italic; font-weight: 500; }
 .sec-lead { margin-top: 12px; color: var(--g-soft); max-width: 62ch; }
 /* naast een sectietitel iets breder, zodat de tekst op minder regels breekt en
    met de titel kan eindigen (main.js lijnt ze uit, "lijnKoppen") */
@@ -1034,7 +1033,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .stack-naam { display: contents; }
 .stack-portret { order: -1; margin-bottom: auto; flex: 0 1 auto; align-self: flex-start; min-height: 0; height: min(225px, 40%); aspect-ratio: 4 / 3; max-width: 100%; border-radius: var(--r-l); overflow: hidden; }
 .stack-card .stack-portret img { position: static; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 41% 32%; display: block; }
-.stack-title .em-serif { color: var(--g-acc); }
+.stack-title .acc-woord { color: var(--g-acc); }
 /* een titel met een lang woord (WETENSCHAPPELIJKE) iets kleiner, anders zit hij krap tegen de rechterrand */
 .stack-title.stack-title-lang { font-size: clamp(1.75rem, 3vw, 2.7rem); }
 .stack-text { color: var(--g-soft); font-size: var(--t-knop); }
@@ -1423,7 +1422,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   font-family: var(--font-head); font-weight: 800; font-size: clamp(3.2rem, 7vw, 6.4rem);
   line-height: .88; text-transform: uppercase;
 }
-.contact-title .em-serif { color: var(--g-acc); }
+.contact-title .acc-woord { color: var(--g-acc); }
 /* Halve vensters (901 tot 1180 px): naast elkaar werd de rechterkolom te smal,
    haar tekst dus hoog, en de titel ernaast (onderaan uitgelijnd) kreeg een gat
    erboven. Daarom staan titel en tekst hier onder elkaar, de tekst op de

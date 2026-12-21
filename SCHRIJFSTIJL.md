@@ -72,6 +72,9 @@ inhoud.
 
 - **Em-dash** (—) in alle vormen, ook `&mdash;`. Vervangen door dubbele punt,
   komma, punt of haakje.
+- **Schuine letters**, ook voor één woord als accent ("Ruim tien jaar *engagement*"),
+  een citaat of een anderstalig woord (21 dec 2026, Victor: "een echte ai-tell. Doe dit
+  nooit"). Enkel een bronnenlijst in APA 7 houdt haar schuine titels.
 - **Antithese in de kop**: "Eén profiel, veel raakvlakken", "Drie diploma's,
   één rode draad", "Analytisch van geest, mensgericht van nature". Eén zo'n
   kop valt niet op; drie op één pagina wel.

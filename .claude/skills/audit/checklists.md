@@ -402,6 +402,9 @@ project.
 - Elke sectie even hoog en even opgebouwd; geen enkel element dat enkel bij dit
   project hoort.
 
+- Eén schuin woord als accent in een kop of ondertitel ("Ruim tien jaar *engagement*"),
+  vaak nog in een schreefletter. Zonder oogt het strakker.
+
 Ontwerp-tells zijn bijna altijd spoor 2. Stel per tell een alternatief voor dat
 uit het project zelf komt (zijn eigen beelden, kleuren uit zijn eigen materiaal,
 zijn eigen woorden), niet een ander cliché.

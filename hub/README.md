@@ -55,7 +55,8 @@ het cv; hou de halve kaarten per twee, anders blijft er een gat.
 
 `thesis/index.html` is een kopie van `visualisatie/macht-van-misleiding.html` uit
 de repo Thesis, die zelf geen GitHub Pages heeft. Enkel de kop is aangepast
-(tekenset, viewport, noindex) en de lettertypes (Archivo en IBM Plex Mono) staan
+(tekenset, viewport, noindex), er staat niets schuin behalve de titels in de bronnenlijst (APA 7;
+één regel css bij `blockquote`) en de lettertypes (Archivo en IBM Plex Mono) staan
 zelf gehost in `thesis/fonts/` in plaats van bij Google Fonts. Wie de visualisatie in Thesis aanpast, kopieert
 ze hier opnieuw.
 

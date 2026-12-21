@@ -107,6 +107,7 @@ DESIGN_TELLS = [
     ('Tailwind-indigo/violet (#6366f1, #8b5cf6, #a855f7, #7c3aed, #4f46e5)', r'(?i)#(?:6366f1|8b5cf6|a855f7|7c3aed|4f46e5|818cf8|c084fc)\b'),
     ('verloop paars-blauw-roze in klassen', r'\b(?:from|via|to)-(?:purple|violet|indigo|fuchsia|pink)-\d{3}\b'),
     ('verloop in koptekst (background-clip: text)', r'(?:-webkit-)?background-clip:\s*text|\bbg-clip-text\b'),
+    ('schuin accentwoord in een kop of ondertitel', r'(?i)<(h[1-6])\b[^>]*>(?:(?!</\1>)[\s\S]){0,300}?<(?:em|i)\b[^>]*>\s*\w|class(?:Name)?="[^"]*\b(?:font-serif italic|italic font-serif|em-serif)\b'),
     ('standaardletter (Inter, Poppins, Geist, Plus Jakarta)', r"(?i)font-family:[^;]*\b(?:inter|poppins|geist|plus jakarta)\b|family=(?:Inter|Poppins|Geist|Plus\+Jakarta)"),
     ('glas (backdrop-filter / backdrop-blur)', r'backdrop-filter:\s*blur|\bbackdrop-blur'),
     ('grote ronde hoeken met schaduw (rounded-2xl/3xl shadow)', r'\brounded-(?:2xl|3xl)\b[^"\']*\bshadow-(?:lg|xl|2xl)\b'),
