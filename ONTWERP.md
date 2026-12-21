@@ -342,6 +342,11 @@ het ontwerp en over de stappen bij een wijziging.
   elk met een raster met titels, wat ook D7 had afgehandeld) en een "Inhoudstafel"
   (drie kolommen met alle titels en een voorbeeld bij hover; staat open, botst
   met D4). De fotogalerij bij Over mij houdt de oude regel.
+- **"Opleidingen" in het meervoud** (21 dec 2026, Victors vraag: hij heeft er drie).
+  De sectietitel, het menu, de compacte weergave, de showreel en de kop in de PDF's
+  (ook de ATS-versie). Het label "Opleiding" in "In één oogopslag" blijft enkelvoud,
+  net als "Ervaring" ernaast: daar is het een soort, geen titel. Engels blijft
+  "Education".
 - **De hub op dit domein** (dec 2026, Victors vraag: "geen twee aparte sites"). Uit
   drie voorstellen (uitklappen in Portfolio, een venster over de site, een eigen
   pagina op het domein) koos Victor de eigen pagina: `victorvansande.be/hub/`, met
