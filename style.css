@@ -2270,3 +2270,25 @@ dialog.reel.auto .reel-over { display: inline; font-size: 12px; font-weight: 600
   .nb-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .naar-boven { translate: none; } }
+
+/* ---------- Paneel ----------
+   Regel voor de hele site (dec 2026, Victors keuze C "Paneel" bij Ervaring): wordt
+   een sectie druk, dan krijgt het blok dat bij elkaar hoort een licht getint vlak
+   (6 % van het accent in de grond), hoeken van een grote foto (--r-l), en vervalt
+   de lijn erboven. Wat ernaast hoort (de stages, de certificaten, Wat me drijft)
+   blijft los op de grond staan. Zo scheidt een vlak de blokken in plaats van nog
+   een lijn. Nu: Gekkoo (Ervaring), de drie diploma's (Opleidingen) en talen,
+   vaardigheden en tools (Over mij). Zie ONTWERP.md. */
+.paneel { background: color-mix(in oklab, var(--g-acc) 6%, var(--g-bg)); border-radius: var(--r-l); padding: 6px 28px; }
+.org.paneel, .rows.paneel, .paneel > .rows { border-top: 0; }
+.paneel .row:last-child, .rows.paneel > .row:last-child { border-bottom: 0; }
+.cols-2.paneel { padding: 24px 28px 28px; }
+.paneel + .sub-block, .paneel + .rows, .paneel + .sub-block > .rows { border-top: 0; }
+.paneel + .sub-block { margin-top: 44px; }
+@media (max-width: 900px) {
+  .paneel { padding: 4px 18px 6px; }
+  .cols-2.paneel { padding: 18px 18px 22px; }
+  .org.paneel > .rows { border-top-color: color-mix(in oklab, var(--g-acc) 18%, transparent); }
+}
+/* op de achterkant van de compacte kaarten geen vlak: daar is de kaart zelf al het vlak */
+.stack-back-inhoud .paneel { background: none; padding: 0; border-radius: 0; }

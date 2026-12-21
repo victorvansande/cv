@@ -483,6 +483,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   dan herrekent elk beeld de stijl van de hele pagina. Zonder script houdt elke
   sectie haar vaste achtergrond; in de compacte weergave staat de laag uit. Wie een
   sectie toevoegt, geeft ze een `.grade` met palet op die plaats, dan doet ze vanzelf mee.
+- **Paneel** (dec 2026, Victors keuze C, als regel voor de hele site): een blok dat
+  druk oogt, staat op een zacht vlak (`.paneel`, 6 % accent in de grondkleur, hoeken
+  `--r-l`, zonder bovenste en onderste lijn): nu Gekkoo (`.org.paneel`), de drie
+  diploma's (`.rows.paneel`) en talen, vaardigheden en tools bij Over mij
+  (`.cols-2.paneel`). Wordt een ander blok te druk, geef het dan ook die klasse
+  (zie ONTWERP.md). In de compacte weergave valt het vlak weg.
 - **Naar boven** (dec 2026, Victors vraag): een knop rechtsonder (`.naar-boven`,
   main.js "Naar boven", sleutel `naar_boven`), pas zichtbaar na anderhalve
   schermhoogte en niet in de compacte weergave; op gsm enkel het pijltje. Glas met

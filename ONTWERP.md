@@ -355,6 +355,20 @@ het ontwerp en over de stappen bij een wijziging.
   (ook de ATS-versie). Het label "Opleiding" in "In één oogopslag" blijft enkelvoud,
   net als "Ervaring" ernaast: daar is het een soort, geen titel. Engels blijft
   "Education".
+- **Paneel voor drukke blokken** (21 dec 2026, Victors keuze C uit drie, met de
+  vraag om er een regel voor de hele site van te maken). Wordt een blok druk of
+  onrustig (veel rijen met lijnen, trefwoorden en datums onder elkaar, of
+  verschillende soorten inhoud naast elkaar), dan staat het op een zacht paneel:
+  6 % accent in de grondkleur van het hoofdstuk, hoeken `--r-l`, geen rand, en de
+  bovenste en onderste lijn vallen weg (css `.paneel`, onderaan `style.css`). Zo
+  leest het blok als één geheel en krijgt de rest lucht. Nu bij Ervaring (het blok
+  van Gekkoo), Opleidingen (de drie diploma's, niet de masterproef: die heeft haar
+  eigen kaart) en Over mij (talen, vaardigheden en tools). KSA Herentals en
+  Portfolio blijven zonder: die zijn rustig genoeg. In de compacte weergave en op
+  de achterkant van de kaarten geen paneel, want de kaart is al een vlak. Niet
+  gekozen: "Adem" (enkel meer witruimte tussen de rijen; te weinig verschil) en
+  "Tijdlijn" (een verticale lijn met punten langs de rollen; voegde net meer
+  lijnen toe).
 - **De hub op dit domein** (dec 2026, Victors vraag: "geen twee aparte sites"). Uit
   drie voorstellen (uitklappen in Portfolio, een venster over de site, een eigen
   pagina op het domein) koos Victor de eigen pagina: `victorvansande.be/hub/`, met
