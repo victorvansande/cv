@@ -28,21 +28,14 @@
   }
 
   const wortel = document.documentElement;
-  /* iets pas doen als de intro (de showreel bij het eerste bezoek, reel.js) weg is */
-  const naIntro = (fn) => {
-    if (!wortel.classList.contains("reel-auto")) { fn(); return; }
-    const mo = new MutationObserver(() => {
-      if (wortel.classList.contains("reel-auto")) return;
-      mo.disconnect(); fn();
-    });
-    mo.observe(wortel, { attributes: true, attributeFilter: ["class"] });
-  };
   const geenBeweging = () => matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
 
-  /* ---- Sectietitels die in hun kolom passen ----
-     De titel vult de linkerkolom, maar een langer woord (zoals "Experience" in
-     het Engels) liep tot tegen de tekst ernaast. Elke titel krimpt daarom tot
-     er minstens 36 px vrij blijft tot de rechterkolom. Herberekend na een
+  /* ---- Sectietitels die hun kolom vullen ----
+     Elke titel krijgt precies de lettergrootte waarbij hij 36 px voor de tekst ernaast
+     eindigt: ze stoppen allemaal op dezelfde lijn (dec 2026, Victors keuze C uit drie).
+     Eerst kromp enkel een te lang woord en bleef de rest op 106 px, zodat elke titel
+     ergens anders eindigde. Bij een titel op twee regels telt de breedste. Staat de
+     titel boven de tekst (gsm), dan geldt de maat uit de css. Herberekend na een
      taalwissel, bij een andere schermmaat en zodra de lettertypes er zijn. */
   const pasTitels = () => document.querySelectorAll(".sec-head .sec-title").forEach((t) => {
     t.style.fontSize = "";
@@ -51,7 +44,7 @@
     const r = document.createRange(); r.selectNodeContents(t);
     const breed = [...r.getClientRects()].reduce((m, q) => Math.max(m, q.right), 0) - t.getBoundingClientRect().left;
     const ruimte = naast.getBoundingClientRect().left - t.getBoundingClientRect().left - 36;
-    if (breed > ruimte && breed > 0) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * ruimte / breed).toFixed(1) + "px";
+    if (breed > 0 && ruimte > 0) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * ruimte / breed).toFixed(1) + "px";
   });
   /* ---- Titel en tekst ernaast op elkaar uitgelijnd ----
      De bovenkant van de hoofdletters in de ondertitel komt op dezelfde hoogte
@@ -499,103 +492,16 @@
     if (document.fonts) document.fonts.ready.then(plan);
   })();
 
-  /* ---- Cijfers als een oud vertrekbord op de luchthaven ----
-     Het eindgetal staat al in de html, zodat een schermlezer of een bezoeker
-     zonder javascript het altijd leest. Hier wordt elk getal opgesplitst in
-     een verborgen tekst voor schermlezers (.tel-sr), een onzichtbare kopie die
-     de breedte vasthoudt (.tel-maat, zodat er niets verspringt), en de
-     zichtbare kopie (.tel-live, aria-hidden). Komt het getal in beeld, dan
-     klapt elk cijfer een tijdje willekeurig door alle cijfers, en landt het
-     daarna op het juiste, van links naar rechts, zoals de klapborden van
-     vroeger. Leestekens (het streepje, de punt) blijven staan. Eén keer per
-     bezoek, niet bij minder beweging. Het scheidingsteken volgt de taal:
-     14.716 in het Nederlands, 14,716 in het Engels. */
+  /* ---- Cijfers in de schrijfwijze van de taal ----
+     Het eindgetal staat in de html; bij een taalwissel volgt enkel het scheidingsteken
+     (10.000 en 10,000; 4,5 en 4.5) en een achtervoegsel ("33 %" en "33%"). Tot dec 2026
+     klapten de cijfers bij het in beeld komen om als een vertrekbord. Dat is weg
+     (Victors vraag: de site mag geen "animatie-ding" zijn), zie ONTWERP.md. */
   const telTaal = () => (document.documentElement.lang === "en" ? "en" : "nl");
-  const telTekst = (el) => el.dataset.count !== undefined
-    ? parseFloat(el.dataset.count).toLocaleString(telTaal()) + ((telTaal() === "en" && el.dataset.suffixEn !== undefined ? el.dataset.suffixEn : el.dataset.suffix) || "")
-    : (el.dataset.vast || (el.dataset.vast = el.textContent.trim()));
-  const telBouw = (el) => {
-    if (el.querySelector(".tel-sr")) return;
-    const t = telTekst(el);
-    el.innerHTML = '<span class="tel-sr"></span><span class="tel-num" aria-hidden="true"><span class="tel-maat"></span><span class="tel-live"></span></span>';
-    el.querySelector(".tel-sr").textContent = t;
-    el.querySelector(".tel-maat").textContent = t;
-  };
-  // de zichtbare tekens: per cijfer een vakje dat kan omklappen
-  const telVakjes = (el, tekst) => {
-    const live = el.querySelector(".tel-live");
-    live.textContent = "";
-    const duizend = el.dataset.count !== undefined && Number.isInteger(parseFloat(el.dataset.count));
-    return [...tekst].map((c) => {
-      const sp = document.createElement("span");
-      sp.textContent = c;
-      // enkel het scheidingsteken van duizendtallen staat gedempt, het streepje van 18–65
-      // niet, en ook de komma of het punt van een decimaal getal niet (4,5/5 of −.54)
-      sp.className = /\d/.test(c) ? "tel-d" : (/[.,]/.test(c) && duizend ? "tel-sep" : "tel-teken");
-      live.appendChild(sp);
-      return sp;
-    });
-  };
-  /* Elk omklappen speelt een korte animatie. Eerst gebeurde dat door de klasse
-     weg te halen, de opmaak te laten herberekenen (offsetWidth) en de klasse
-     terug te zetten: per cijfer, elke 70 ms, en dat kostte op een trage gsm
-     merkbaar rekentijd. Een Web Animation herstart zonder herberekening en
-     ziet er hetzelfde uit (de keyframes van tel-klap in style.css). */
-  const KLAP = [{ transform: "scaleY(.35)", opacity: .55 }, { transform: "none", opacity: 1 }];
-  const klap = (sp, c) => {
-    sp.textContent = c;
-    if (sp.animate) sp.animate(KLAP, { duration: 70, easing: "linear" });
-    else { sp.classList.remove("klap"); void sp.offsetWidth; sp.classList.add("klap"); }
-  };
-  const hertelGetallen = () => document.querySelectorAll("[data-count], [data-flap]").forEach((el) => {
-    const t = telTekst(el);
-    if (!el.querySelector(".tel-sr")) { el.textContent = t; return; }
-    el.querySelector(".tel-sr").textContent = t;
-    el.querySelector(".tel-maat").textContent = t;
-    if (!el.classList.contains("telt")) telVakjes(el, t).forEach((sp) => { if (el.classList.contains("wacht") && sp.className === "tel-d") sp.textContent = String(Math.floor(Math.random() * 10)); });
+  const hertelGetallen = () => document.querySelectorAll("[data-count]").forEach((el) => {
+    el.textContent = parseFloat(el.dataset.count).toLocaleString(telTaal())
+      + ((telTaal() === "en" && el.dataset.suffixEn !== undefined ? el.dataset.suffixEn : el.dataset.suffix) || "");
   });
-  (() => {
-    const tellers = [...document.querySelectorAll("[data-count], [data-flap]")];
-    const stil = matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
-    if (stil || !("IntersectionObserver" in window)) return;
-    tellers.forEach(telBouw);
-    const willekeurig = () => String(Math.floor(Math.random() * 10));
-    const start = (el) => {
-      el.classList.remove("wacht"); el.classList.add("telt");
-      const doel = telTekst(el), vakjes = telVakjes(el, doel);
-      let k = 0;
-      const lopend = [];
-      vakjes.forEach((sp, i) => {
-        if (sp.className !== "tel-d") return;
-        // elk cijfer landt iets later dan zijn linkerbuur, met wat speling
-        const land = 700 + k * 230 + Math.random() * 160;
-        k++;
-        sp.textContent = willekeurig();
-        let t = 0;
-        const tik = () => {
-          t += 70;
-          if (t >= land) { klap(sp, doel[i]); return; }
-          let c = willekeurig(); if (c === sp.textContent) c = String((+c + 1) % 10);
-          klap(sp, c);
-          lopend.push(setTimeout(tik, 70));
-        };
-        lopend.push(setTimeout(tik, 70));
-      });
-      setTimeout(() => el.classList.remove("telt"), 700 + k * 230 + 300);
-    };
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      start(e.target);
-    }), { threshold: 0.4 });
-    // tot ze in beeld komen, staan er willekeurige cijfers; wie dat nooit ziet, leest het eindgetal via .tel-sr
-    tellers.forEach((el) => {
-      el.classList.add("wacht");
-      telVakjes(el, telTekst(el)).forEach((sp) => { if (sp.className === "tel-d") sp.textContent = willekeurig(); });
-    });
-    // achter de intro zou niemand het zien tellen: pas daarna
-    naIntro(() => tellers.forEach((el) => io.observe(el)));
-  })();
 
   /* ---- Language switch (NL / EN) ---- */
   const I18N = (window.I18N && window.I18N.en) || {};
@@ -1160,13 +1066,30 @@
     // van de titelpagina en gaat de link niet door.
     // Enkel knoppen met een beeld (data-full): de knoppen van de referenties
     // dragen ook .doc-btn voor hun uiterlijk, maar openen een eigen venster.
-    document.querySelectorAll(".diploma-thumb:not(.doc-link), .doc-btn[data-full]").forEach((t) => {
+    document.querySelectorAll(".diploma-thumb:not(.doc-link, .reel-link), .doc-btn[data-full]").forEach((t) => {
       const img = t.querySelector("img");
       t.addEventListener("click", () =>
         open(t.dataset.full || (img && img.src), t.dataset.alt || (img && img.alt), t));
     });
     lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest(".lightbox-close")) close(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  }
+
+  /* ---- De showreel ----
+     Een stuk in de portfolio (dec 2026, Victors akkoord: niet schrappen, wel verhuizen;
+     eerst speelde hij vanzelf als intro). reel.js komt pas binnen bij een klik, of via
+     ?stuk=showreel: wie hem niet bekijkt, laadt hem niet. */
+  const reelKnop = document.querySelector(".reel-link");
+  if (reelKnop) {
+    let bezig = null;
+    const haal = () => bezig || (bezig = new Promise((klaar, fout) => {
+      const s = document.createElement("script");
+      s.src = reelKnop.dataset.reel;
+      s.onload = klaar;
+      s.onerror = () => { bezig = null; s.remove(); fout(); };
+      document.head.appendChild(s);
+    }));
+    reelKnop.addEventListener("click", () => haal().then(() => window.__reel && window.__reel.open()).catch(() => {}));
   }
 
   /* ---- Voorproefvenster bij de volledige documenten ----
@@ -1417,23 +1340,18 @@
     }, true);
   })();
 
-  /* ---- Citaten die wisselen (dec 2026, Victors vraag) ----
-     Onder "In één oogopslag" staan zes citaten uit de referenties, letterlijk.
-     Om de 7 s komt het volgende; het streepje van het getoonde vult zich tot dan.
-     De wissel staat stil zolang de muis erop staat, met het toetsenbord erin,
-     buiten beeld, in een verborgen tabblad en bij minder beweging (dan enkel met
-     de streepjes en pijltjes). Geen pauzeknop: zoals bij het lint volstaat dat voor Victor.
-     Geen aria-live: een schermlezer die om de 7 s iets voorleest, stoort meer
-     dan hij helpt. Zonder script staat enkel het eerste citaat er (hidden). */
+  /* ---- Citaten om door te bladeren (dec 2026, Victors vraag) ----
+     Onder "In één oogopslag" staan zes citaten uit de referenties, letterlijk, met
+     streepjes en twee pijltjes. Ze wisselen enkel als iemand klikt: eerst kwam om de
+     7 s vanzelf het volgende, maar tekst die verdwijnt terwijl je leest, leidt af
+     (Victors akkoord, dec 2026). Zonder script staat enkel het eerste er (hidden). */
   (() => {
     const doos = document.querySelector(".essentie .ess-citaten");
     if (!doos) return;
     const citaten = [...doos.querySelectorAll(":scope > .ess-citaat")];
     if (citaten.length < 2) return;
-    const DUUR = 7000;
     citaten.forEach((c) => { c.hidden = false; });
     doos.classList.add("wisselt");
-    doos.style.setProperty("--duur", DUUR + "ms");
     const rij = document.createElement("div");
     rij.className = "ess-stippen";
     rij.setAttribute("role", "group");
@@ -1460,42 +1378,12 @@
     rij.prepend(pijl("Vorig citaat", "m15 18-6-6 6-6", -1));
     rij.append(pijl("Volgend citaat", "m9 18 6-6-6-6", 1));
     doos.appendChild(rij);
-    let nu = 0, klok = null, rest = DUUR, sinds = 0, inBeeld = false, erop = false, focus = false;
-    const loopt = () => !geenBeweging() && inBeeld && !erop && !focus && !document.hidden;
-    const zet = () => {
-      const ja = loopt();
-      doos.classList.toggle("stil", !ja);
-      if (ja && !klok) {
-        sinds = performance.now();
-        klok = setTimeout(() => { klok = null; toon(nu + 1); }, Math.max(0, rest));
-      } else if (!ja && klok) {
-        clearTimeout(klok); klok = null;
-        rest -= performance.now() - sinds;
-      }
-    };
+    let nu = 0;
     const toon = (i) => {
       nu = (i + citaten.length) % citaten.length;
       citaten.forEach((c, j) => c.classList.toggle("aan", j === nu));
-      knoppen.forEach((b, j) => {
-        b.setAttribute("aria-current", j === nu ? "true" : "false");
-        b.classList.remove("vult");
-      });
-      void knoppen[nu].offsetWidth;  // het vullen start opnieuw, ook bij een klik op het getoonde
-      knoppen[nu].classList.add("vult");
-      if (klok) { clearTimeout(klok); klok = null; }
-      rest = DUUR;
-      zet();
+      knoppen.forEach((b, j) => b.setAttribute("aria-current", j === nu ? "true" : "false"));
     };
-    doos.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { erop = true; zet(); } });
-    doos.addEventListener("pointerleave", () => { erop = false; zet(); });
-    // enkel focus van het toetsenbord: na een klik op een streepje blijft de focus
-    // erop staan, en dan zou de wissel stil blijven tot je ergens anders klikt
-    doos.addEventListener("focusin", (e) => { focus = e.target.matches(":focus-visible"); zet(); });
-    doos.addEventListener("focusout", (e) => { if (!doos.contains(e.relatedTarget)) { focus = false; zet(); } });
-    document.addEventListener("visibilitychange", zet);
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((r) => { inBeeld = r[0].isIntersecting; zet(); }, { threshold: 0.6 }).observe(doos);
-    }
     toon(0);
   })();
 

@@ -14,7 +14,7 @@ Live: <https://victorvansande.be/> (eigen domein via `CNAME`; het oude adres vic
 | `style.css` | Paletten per sectie (`.g-*`), layout, responsive |
 | `main.js` | Interacties: taal, toegankelijkheid, menu, lightbox, voorproefvenster |
 | `v1/` | De vorige versie van de site, ongewijzigd bewaard in de repo (sinds nov 2026 niet meer op de site, zie `_config.yml`) |
-| `reel.js` | De showreel: een inleiding van 8 s die bij het eerste bezoek (en daarna hoogstens maandelijks) als intro speelt |
+| `reel.js` | De showreel: een inleiding van 8 s, een stuk in de portfolio (pas geladen bij een klik) |
 | `overgang.js` | De overgang tussen het cv en de hub (`hub/`) |
 | `i18n.js` | Engelse vertalingen (NL staat inline in `index.html` via `data-i18n`) |
 | `404.html` | Custom 404-pagina in dezelfde stijl |

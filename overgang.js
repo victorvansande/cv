@@ -51,8 +51,7 @@
   addEventListener("pagereveal", function (e) {
     var t = e.viewTransition;
     if (!t) return;
-    // de showreel als intro is zelf al een overgang
-    if (rustig() || d.classList.contains("reel-auto")) { t.skipTransition(); return; }
+    if (rustig()) { t.skipTransition(); return; }
     var van = null;
     try { van = JSON.parse(sessionStorage.getItem(KLUIS)); sessionStorage.removeItem(KLUIS); } catch (f) {}
     van = van || { x: innerWidth / 2, y: innerHeight / 2 };

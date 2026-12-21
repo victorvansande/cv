@@ -495,7 +495,7 @@ ul { padding: 0; list-style: none; }
 /* de foto laadde niet (main.js): geen leeg kader tonen */
 .hero-pil.weg { display: none !important; }
 :root[data-motion="reduce"] .hero-pil { transition: none; transform: none; }
-.hero-lead { font-size: var(--t-kop); color: var(--g-soft); max-width: 46ch; }
+.hero-lead { text-wrap: pretty; font-size: var(--t-kop); color: var(--g-soft); max-width: 46ch; }
 .hero-lead [data-i18n="hero_role"] { color: var(--g-ink); font-weight: 600; }
 /* de doelrollen (review B1): onder de inleiding, de rollen zelf in de inktkleur */
 .hero-zoek { margin-top: 16px; font-size: var(--t-basis); color: var(--g-soft); max-width: 46ch; }
@@ -594,27 +594,23 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    overgang (zo'n 76 px; eerst 92, Victors opmerking dec 2026), en erboven niets
    extra: de citaten staan op elkaar, dus onder een korter citaat is er al wat lucht */
 .ess-stippen { grid-area: 2 / 1; display: flex; align-items: center; margin: 0 0 -24px 8px; }
-/* de pijltjes: klein, gedempt, zonder kader; bij hover enkel de inktkleur */
-.ess-pijl { position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--g-dim); cursor: pointer; transition: color .2s; }
+/* de pijltjes: klein en zonder kader; sinds de citaten niet meer vanzelf wisselen
+   (dec 2026) iets duidelijker, want ze zijn nu de enige aanwijzing dat er meer staat */
+.ess-pijl { position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--g-soft); cursor: pointer; transition: color .2s; }
 .ess-pijl:hover { color: var(--g-ink); }
 .ess-pijl::after { content: ""; position: absolute; inset: -10px -2px; }
 .ess-stip { position: relative; width: 28px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .ess-stip::before { content: ""; position: absolute; left: 4px; right: 4px; top: 11px; height: 2px; border-radius: 1px;
-  background: linear-gradient(var(--g-acc), var(--g-acc)) no-repeat 0 0 / 0 100%, var(--ess-streep); transition: background-color .2s; }
+  background: var(--ess-streep); transition: background-color .2s; }
 /* de streepjes en pijltjes zijn knoppen: minstens 3:1 tegen de grond (WCAG 1.4.11,
    audit dec 2026); eerst stonden ze in de lijnkleur (1,9 in licht) */
 .ess-stippen { --ess-streep: color-mix(in oklab, var(--g-dim) 72%, var(--g-line)); }
-.ess-stip:hover::before { background-color: var(--g-dim); }
-.ess-stip[aria-current="true"]::before { background-size: 100% 100%, auto; background-color: color-mix(in oklab, var(--g-acc) 35%, var(--g-line)); }
-.ess-stip.vult::before { animation: ess-vul var(--duur, 7s) linear both; }
-.ess-citaten.stil .ess-stip.vult::before { animation-play-state: paused; }
-@keyframes ess-vul { from { background-size: 0 100%, auto; } to { background-size: 100% 100%, auto; } }
+.ess-stip:hover::before { background: var(--g-dim); }
+.ess-stip[aria-current="true"]::before { background: var(--g-acc); }
 @media (prefers-reduced-motion: reduce) {
   .ess-citaten.wisselt > .ess-citaat, .ess-citaten.wisselt > .ess-citaat.aan { transition: none; translate: none; }
-  .ess-stip.vult::before { animation: none; }
 }
 :root[data-motion="reduce"] .ess-citaten.wisselt > .ess-citaat { transition: none; translate: none; }
-:root[data-motion="reduce"] .ess-stip.vult::before { animation: none; }
 /* op de achterkant van de eerste compacte kaart staan ze gewoon onder elkaar */
 .stack-back-inhoud .ess-citaten { display: block; margin-top: 16px; }
 .stack-back-inhoud .ess-citaten > .ess-citaat { display: block; opacity: 1; visibility: visible; translate: none; }
@@ -1437,22 +1433,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .findings li.ic-find3 { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 5-3.2 8.3-7 10-3.8-1.7-7-5-7-10V6z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E"); }
 .numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .numbers dt { font-family: var(--font-head); font-weight: 700; font-size: 3rem; line-height: 1; color: var(--g-ink); }
-/* tellers: de onzichtbare kopie houdt de breedte vast, de zichtbare telt op
-   (main.js, "Getallen die optellen") */
-.tel-num { display: inline-grid; font-variant-numeric: tabular-nums; }
-.tel-maat, .tel-live { grid-area: 1 / 1; }
-.tel-maat { visibility: hidden; }
-.tel-live { display: inline-flex; justify-content: flex-end; }
-.tel-d { display: inline-block; transform-origin: 50% 50%; }
-/* één klap van een cijfer op het bord: het blad valt kort dicht en weer open */
-.tel-d.klap { animation: tel-klap 70ms linear; }
-@keyframes tel-klap { 0% { transform: scaleY(.35); opacity: .55; } 100% { transform: none; opacity: 1; } }
-.tel-sep { opacity: .55; }
-/* op de achterkant van een compacte kaart (een kopie) staat altijd het eindgetal */
-.stack-back .tel-live { display: none; }
-.stack-back .tel-maat { visibility: visible; }
-.tel-sr, .sr-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .tel-d { animation: none !important; } }
+.sr-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .numbers dd { margin-top: 4px; font-size: var(--t-ui); color: var(--g-soft); }
 /* Op gsm stonden de twee tellers in twee gelijke kolommen: de tweede begon op
    de helft van het scherm, wat niet links en niet gecentreerd oogde (Victors
@@ -1721,9 +1702,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .ess-pijl, .ess-stip, .ess-streepjes, .refbox, .mailkeuze, #showreel { display: none !important; }
   .paneel.paneel { background: none; padding: 0; border-radius: 0; }
   .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
-  /* tellers: altijd het eindgetal, ook als de teller nog liep */
-  .tel-live { display: none; }
-  .tel-maat { visibility: visible; }
   .contact { break-inside: avoid; }
   .row, .org-head, .contact-list > div, .langs > *, .thesis-find li { break-inside: avoid; }
   .sec-head, h2, h3, h4 { break-after: avoid; }
@@ -1780,7 +1758,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* De referentieknoppen (en "Toon citaat" in de vensters) zijn een eigen soort
    knop: in rust een rand en tekst in het accent van het hoofdstuk, met het
    sterretje of het aanhalingsteken. Bij hover golven ze zoals elke knop (dec
-   2026, Victors keuze A: "in rust zie je wat voor knop het is, bij hover golft
+   2026, Victors keuze A: "in rust zie je wat voor knop het is, bij hover kleurt
    hij"). Eerst droegen ze de golf al in rust en werden ze bij hover effen in de
    inktkleur: de hover van "Lees de masterproef" zag er dan uit als de
    promotorknop ernaast in rust. */
@@ -1840,8 +1818,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* ---------- Grainient op elke knop ----------
    Bij hover vloeit er een korrelig verloop onder de tekst, gemaakt uit enkel
    het accent van de sectie: een diepere tint, het accent zelf en een lichtere
-   tint, gemengd in oklab zodat de kleurtoon niet verschuift. Het verloop schuift
-   als een golf door de knop. Een lichte vlek die de cursor volgde, is weg
+   tint, gemengd in oklab zodat de kleurtoon niet verschuift. Het verloop staat stil. Een lichte vlek die de cursor volgde, is weg
    (Victors vraag, nov 2026, review E3: bijna onzichtbaar, wel een luisteraar op
    elke muisbeweging). Eerder had de hero vaste schemerkleuren die niet bij de sectie
    hoorden, en was de korrel gekleurde ruis die de tint telkens scheef trok; de
@@ -1860,7 +1837,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   position: relative; isolation: isolate;
   --gr-diep: color-mix(in oklab, var(--g-acc) 68%, #000);
   --gr-licht: color-mix(in oklab, var(--g-acc) 70%, #fff);
-  /* de drie tinten van de golf; de hero zet er karmijn en goud in */
+  /* de drie tinten van het verloop; de hero zet er karmijn en goud in */
   --w-a: var(--gr-diep); --w-b: var(--g-acc); --w-c: var(--gr-licht);
 }
 :root[data-mode="light"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer) {
@@ -1874,32 +1851,23 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer)::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   opacity: 0; transition: opacity .3s var(--ease-hover);
-  /* "Golf" (Victors keuze uit drie in een proefbank, nov 2026): banden van
-     diep naar licht schuiven schuin en altijd in dezelfde richting door de
-     knop. Het vorige verloop was 2,6 keer zo breed als de knop en dreef in 7 s
-     heen en terug: je zag er maar een stukje van en tijdens een hover bewoog
-     het nauwelijks. Een band is 240 px; onder 115° moet het patroon 265 px
-     (240 / cos 25°) opschuiven om naadloos te lussen, en de tegel is daar een
-     veelvoud van (1060 px), anders liep er een naad door de knop. */
+  /* Een stil verloop (dec 2026, Victors vraag om minder beweging): van diep over het
+     accent naar licht, over de hele knop, dat bij hover zacht inloopt en dan stil
+     staat. Van nov tot dec 2026 schoof hier een golf door de knop, 6 s per lus. */
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.65'/%3E%3C/svg%3E"),
-    radial-gradient(70% 160% at 50% 120%, color-mix(in oklab, var(--w-a) 80%, #000) 0, transparent 70%),
-    repeating-linear-gradient(115deg, var(--w-a) 0, var(--w-b) 60px, var(--w-c) 120px, var(--w-b) 180px, var(--w-a) 240px);
-  background-size: 160px 160px, 100% 100%, 1060px 100%;
-  background-blend-mode: soft-light, normal, normal;
-  animation: golf 6s linear infinite paused;
+    linear-gradient(115deg, var(--w-a), var(--w-b) 55%, var(--w-c));
+  background-size: 160px 160px, 100% 100%;
+  background-blend-mode: soft-light, normal;
 }
 @media (hover: hover) {
   :is(.btn, .doc-btn, .gal-btn:not(:disabled), .stack-hoek a, .ref-citeer):hover { color: var(--g-bg); border-color: var(--gr-diep); transition-duration: .14s; }
-  :is(.btn, .doc-btn, .gal-btn:not(:disabled), .stack-hoek a, .ref-citeer):hover::before { opacity: 1; animation-play-state: running; transition-duration: .14s; }
+  :is(.btn, .doc-btn, .gal-btn:not(:disabled), .stack-hoek a, .ref-citeer):hover::before { opacity: 1; transition-duration: .14s; }
 }
 /* De knoppen met een rand van 1 px: het verloop bedekt de rand mee. Binnen de
    rand droeg het de afronding van de buitenkant (6 px in plaats van 5 px), en
    in elke hoek bleef een donker sikkeltje over tussen rand en verloop. */
 :is(.btn, .doc-btn, .gal-btn, .ref-citeer)[class]::before { inset: -1px; } /* [class]: anders wint de basisregel, die door .stack-hoek a zwaarder weegt */
-@keyframes golf { to { background-position: 160px 80px, 0 0, 265px 0; } }
-@media (prefers-reduced-motion: reduce) { :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer)::before { animation: none; } }
-:root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer)::before { animation: none; }
 /* De hoekknoppen op de compacte kaarten bewegen in één rustig tempo (Victor
    vond ze "bruut"): het vlak schuift open, het label komt een tikje later
    binnen, het verloop vloeit zacht in en drijft niet, en de kleur van het
@@ -1930,7 +1898,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .g-eclipse { --g-acc2: #d75363; }
 :root[data-mode="light"] .g-eclipse { --g-acc2: #a3203a; }
 .g-eclipse .facts dt::before { color: var(--g-acc2); }
-/* de golf van de hero loopt van karmijn via een mengtint naar goud */
+/* het verloop van de hero loopt van karmijn via een mengtint naar goud */
 .g-eclipse :is(.btn, .stack-hoek a) { --w-a: var(--g-acc2); --w-b: color-mix(in oklab, var(--g-acc2) 50%, var(--g-acc)); --w-c: var(--g-acc); }
 @media (hover: hover) { .g-eclipse :is(.btn, .stack-hoek a):hover { border-color: color-mix(in oklab, var(--g-acc2) 80%, #000); } }
 
@@ -2347,8 +2315,8 @@ img.foto-weg { visibility: hidden; }
 /* ---------- Showreel (reel.js) ----------
    Dec 2026, Victors keuze A "Ritme" uit drie voorstellen, met meer tempo: een
    inleiding van 8 s, geen samenvatting. Een venster over het hele scherm, altijd
-   in de donkere paletten (zoals de hero), ook in de lichte versie. Sinds dec 2026
-   enkel nog als intro: de link in de hero is op Victors vraag weg. */
+   in de donkere paletten (zoals de hero), ook in de lichte versie. Sinds
+   dec 2026 een stuk in de portfolio en niet meer de intro van de site. */
 dialog.reel {
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0; overflow: hidden;
@@ -2358,38 +2326,13 @@ dialog.reel {
 }
 dialog.reel::backdrop { background: #0c0a0a; }
 dialog.reel[open] { animation: reel-in .22s var(--ease-hover); }
-/* De overgang naar de site (reel.js, sluit): de showreel krijgt een masker met een
-   gat dat vanuit de zon in de hero groeit, met een zachte rand. Het donker achter de
-   dialog valt dan weg, en tekst en knoppen van de showreel vagen meteen uit, zodat
-   enkel het raster van punten openbreekt. */
-dialog.reel.onthul::backdrop { background: transparent; }
-dialog.reel.onthul :is(.reel-sc, .reel-kop, .reel-lijn, .reel-eind) { opacity: 0; transition: opacity .3s var(--ease-hover); }
-dialog.reel.onthul { pointer-events: none; }
-/* ondertussen zakt de hero op zijn plaats, in de volgorde van de blik */
-@keyframes nr-beeld { from { scale: 1.07; opacity: .4; } }
-@keyframes nr-op { from { opacity: 0; translate: 0 16px; } }
-@keyframes nr-in { from { opacity: 0; } }
-:root.na-reel .hb .hb-beeld img { animation: nr-beeld 1.7s cubic-bezier(.2, .7, 0, 1) both; }
-:root.na-reel .hero-name { animation: nr-op 1s cubic-bezier(.2, .7, 0, 1) .22s both; }
-:root.na-reel .hero > .hero-onder { animation: nr-op 1s cubic-bezier(.2, .7, 0, 1) .36s both; }
-:root.na-reel .hero-side { animation: nr-op 1s cubic-bezier(.2, .7, 0, 1) .48s both; }
-:root.na-reel :is(.hb figcaption, .nav) { animation: nr-in .8s var(--ease-hover) .6s both; }
+dialog.reel.sluit, dialog.reel.sluit::backdrop { opacity: 0; transition: opacity .22s var(--ease-hover); }
 @keyframes reel-in { from { opacity: 0; } }
 :root.reel-open { overflow: hidden; }
 /* de strook voor de scrollbalk (scrollbar-gutter) toont de grond van <html>:
    donker, anders stond er rechts een lichte streep naast de showreel */
 :root.reel-open { background: #0c0a0a; }
 dialog.reel:focus { outline: none; }
-/* De intro: bij het eerste bezoek in een sessie speelt de showreel vanzelf. Het
-   kopscript zet .reel-auto voor de eerste paint; tot reel.js de showreel opent,
-   is enkel donker te zien, zodat de site niet even opflitst. */
-:root.reel-auto, :root.reel-auto body { background: #0c0a0a; }
-:root.reel-auto body { visibility: hidden; }
-:root.reel-auto dialog.reel { visibility: visible; }
-/* "Overslaan" naast het kruisje, enkel als intro */
-.reel-over { display: none; }
-dialog.reel.auto .reel-sluit { width: auto; padding: 0 12px; display: flex; align-items: center; gap: 8px; }
-dialog.reel.auto .reel-over { display: inline; font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .reel-buhne { position: absolute; inset: 0; transform-origin: 71% 48%; user-select: none; -webkit-user-select: none; }
 .reel-buhne canvas { display: block; width: 100%; height: 100%; }
 .reel-sc { position: absolute; left: 7vw; top: 0; bottom: 0; width: 46vw; display: flex; flex-direction: column; justify-content: center; color: var(--ink); visibility: hidden; transform-origin: 0 50%; }

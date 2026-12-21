@@ -16,15 +16,11 @@
    keuze uit telkens drie, dec 2026; niet gekozen: de koepel van Centraal en een
    diplomarol, een tent met vlag en een kompas). Eigen bouw, geïnspireerd op de Pattern Waves van React Bits.
 
-   Hij is ook de intro van de site (Victors vraag, dec 2026, in de plaats van de
-   typemachine): bij het eerste bezoek in een sessie speelt hij vanzelf (klasse
-   reel-auto, gezet door het kopscript), en na het slotbeeld gaat hij zelf over
-   in de site: die opent als een zonsverduistering die openbreekt, een cirkel met
-   een zachte rand vanuit de zon in de foto van de hero, zoals de wissel tussen
-   licht en donker, en de hero zakt ondertussen op zijn plaats. Klikken, scrollen, vegen of een toets slaat hem over. De
-   link "Bekijk de showreel (8 s)" in de hero is sinds dec 2026 weg (Victors vraag),
-   dus hij speelt enkel nog als intro. Bij minder beweging valt enkel de
-   camerastoot weg, en pauzeren kan altijd.
+   Een stuk in de portfolio ("Showreel · Mijn cv in 8 seconden", ook via ?stuk=showreel).
+   Tot dec 2026 speelde hij vanzelf als intro bij het eerste bezoek; Victor wou niet dat
+   de site op een "animatie-ding" lijkt, en een intro staat tussen een recruiter en het
+   cv. main.js haalt dit bestand pas op als iemand de showreel opent. Bij minder beweging
+   staat hij meteen op het slotbeeld, en afspelen kan dan met de knop.
    De teksten staan in de html (`.reel-bron`, data-i18n), dus de taalwissel
    werkt vanzelf. De kleuren zijn de donkere paletten van style.css: de reel
    blijft ook in de lichte versie donker, zoals de hero.
@@ -32,8 +28,6 @@
 (() => {
   "use strict";
   const dlg = document.getElementById("showreel");
-  // De link "Bekijk de showreel (8 s)" in de hero is weg (dec 2026, Victors vraag):
-  // de showreel speelt enkel nog als intro bij het eerste bezoek.
   if (!dlg || typeof dlg.showModal !== "function") return;
 
   const wortel = document.documentElement;
@@ -65,8 +59,6 @@
     { t: 6.1,  p: "veld",     vorm: "avond",     lbl: "slotl",  r: [["slot1", .05], ["slot2", .35]], slot: true }
   ];
   const EIND = S[S.length - 1].t + 1.9;
-  // als intro: hier begint de overgang naar de site ("samenwerken" staat er dan 0,8 s)
-  const UIT = S[S.length - 1].t + 1.15;
   const SLAGEN = S.flatMap((s) => s.r.map(([, a]) => s.t + a)).sort((a, b) => a - b);
 
   // ---------- hulpjes ----------
@@ -303,12 +295,11 @@
         r.style.transform = `translateY(${(1 - eo5(a)) * 18}%) scale(${1 + .2 * (1 - eo5(a))})`;
       });
     });
-    // als intro geen slot met knoppen: daar gaat hij over in de site
-    const e = intro ? 0 : eo(seg(t - S[S.length - 1].t, .9, 1.4));
+    const e = eo(seg(t - S[S.length - 1].t, .9, 1.4));
     eind.style.opacity = e;
     eind.style.translate = `0 ${(1 - e) * 10}px`;
     eind.style.visibility = e > 0 ? "visible" : "hidden";
-    lijn.style.transform = `scaleX(${cl(t / (intro ? UIT : EIND))})`;
+    lijn.style.transform = `scaleX(${cl(t / EIND)})`;
   }
 
   // ---------- afspelen ----------
@@ -322,97 +313,47 @@
   function lus(n) {
     if (vorig !== null && spelen) {
       T = Math.min(EIND, T + Math.min(.05, (n - vorig) / 1000));
-      if (auto && T >= UIT) { T = UIT; sluit(1600); }
-      else if (T >= EIND) { spelen = false; zetKnop(); }
+      if (T >= EIND) { spelen = false; zetKnop(); }
     }
     vorig = n;
     teken(T);
     raf = dlg.open ? requestAnimationFrame(lus) : 0;
   }
-  // auto: speelt als intro en gaat zelf over; intro: toont daarom geen slot met knoppen
-  let auto = false, intro = false, iris = null;
-  function open(alsIntro) {
-    auto = intro = alsIntro === true;
-    dlg.classList.toggle("auto", auto);
-    /* als intro staat er "Overslaan" op de knop: dan hoort dat ook zijn naam te zijn
-       (wie met spraak bedient, zegt wat hij ziet); anders is het enkel het kruisje */
-    const sluitKnop = dlg.querySelector(".reel-sluit"), en = document.documentElement.lang === "en";
-    sluitKnop.setAttribute("aria-label", auto ? dlg.querySelector(".reel-over").textContent.trim() : (en ? "Close" : "Sluiten"));
+  function open() {
+    if (dlg.open) return;
+    dlg.querySelector(".reel-sluit").setAttribute("aria-label", en() ? "Close" : "Sluiten");
     if (!img.src) img.src = "assets/photos/amsterdam-grachtenpanden-film.jpg";
     // de knop voor de PDF volgt de taal, zoals die in de hero
     const pdf = document.querySelector(".hero .btn[download]");
     if (pdf) eind.querySelector("[download]").setAttribute("href", pdf.getAttribute("href"));
     bouw();
     wortel.classList.add("reel-open");
+    dlg.classList.remove("sluit");
     dlg.showModal();
-    // als intro de focus op de showreel zelf, niet op de pauzeknop: anders staat
-    // er meteen een focusring rond, terwijl niemand iets aanraakte
-    if (auto) {
-      dlg.tabIndex = -1; dlg.focus({ preventScroll: true });
-      // pas nu telt hij als gezien: een maand lang speelt hij niet opnieuw (kop van index.html)
-      try { localStorage.setItem("vvs-reel-laatst", String(Date.now())); } catch (e) {}
-    }
+    if (window.zetAdres) window.zetAdres("stuk", "showreel");
     maat();
-    T = 0; spelen = true; vorig = null; zetKnop();
+    // minder beweging: meteen het slotbeeld, stil; "Opnieuw" speelt hem af
+    T = rustig() ? EIND : 0; spelen = !rustig(); vorig = null; zetKnop();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(lus);
   }
-  // ---------- de overgang naar de site ----------
-  // waar de zon staat in de foto van de hero; staat die niet in beeld, het midden
-  function zon() {
-    let x = innerWidth / 2, y = innerHeight * .42;
-    const b = document.querySelector(".hb-beeld img");
-    if (b) {
-      const q = b.getBoundingClientRect();
-      if (q.width && q.bottom > 0 && q.top < innerHeight) {
-        // de zon staat in de foto op 48 % en 59 %; object-fit: cover snijdt soms bij
-        const nw = b.naturalWidth || 4, nh = b.naturalHeight || 3, s = Math.max(q.width / nw, q.height / nh);
-        x = q.left + (q.width - nw * s) / 2 + .48 * nw * s;
-        y = q.top + (q.height - nh * s) / 2 + .59 * nh * s;
-      }
-    }
-    return { x: cl(x, 0, innerWidth), y: cl(y, 0, innerHeight) };
-  }
-  // zacht in en uit (sinus): de cirkel versnelt en remt rustig, zonder ruk in het midden
-  const ioe = (k) => (1 - Math.cos(Math.PI * k)) / 2;
-  function weg() {
-    iris = null;
-    dlg.classList.remove("onthul");
-    dlg.style.removeProperty("-webkit-mask-image"); dlg.style.removeProperty("mask-image");
-    buhne.style.opacity = "";
-    dlg.close();
-    wortel.classList.remove("reel-open", "reel-auto");
-  }
-  function irisLus(n) {
-    if (!iris) return;
-    const k = cl((n - iris.start) / iris.duur), e = ioe(k);
-    // binnen de cirkel is de showreel weg, met een zachte rand, zoals de wissel licht/donker
-    const r = -iris.zacht + e * (iris.R + iris.zacht * 2);
-    const m = `radial-gradient(circle at ${iris.x.toFixed(1)}px ${iris.y.toFixed(1)}px, transparent ${Math.max(0, r).toFixed(1)}px, #000 ${Math.max(0, r + iris.zacht).toFixed(1)}px)`;
-    dlg.style.setProperty("-webkit-mask-image", m); dlg.style.setProperty("mask-image", m);
-    // het raster vervaagt mee, zodat de rand van de cirkel geen punten doormidden knipt
-    buhne.style.opacity = (1 - ss(cl((e - .2) / .6))).toFixed(3);
-    if (k < 1) requestAnimationFrame(irisLus); else weg();
-  }
-  function sluit(duur) {
-    if (!dlg.open || iris) return;
-    spelen = false; auto = false;
-    if (rustig()) { weg(); return; }
-    const { x, y } = zon();
-    const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    iris = { start: performance.now(), duur: typeof duur === "number" ? duur : 800, x, y, R, zacht: Math.max(140, R * .22) };
-    // de site staat klaar onder de showreel; de hero zakt op zijn plaats terwijl de cirkel groeit
-    wortel.classList.remove("reel-auto", "reel-open");
-    wortel.classList.add("na-reel");
-    setTimeout(() => wortel.classList.remove("na-reel"), 2000);
-    dlg.classList.add("onthul");
-    requestAnimationFrame(irisLus);
+  // zacht dicht, zoals de vensters met de referenties
+  function sluit() {
+    if (!dlg.open || dlg.classList.contains("sluit")) return;
+    spelen = false;
+    if (rustig()) { dlg.close(); return; }
+    dlg.classList.add("sluit");
+    setTimeout(() => dlg.close(), 240);
   }
   dlg.querySelector(".reel-sluit").addEventListener("click", () => sluit());
   dlg.querySelector("[data-reel-terug]").addEventListener("click", () => sluit());
   dlg.addEventListener("cancel", (e) => { e.preventDefault(); sluit(); });
-  dlg.addEventListener("close", () => wortel.classList.remove("reel-open", "reel-auto"));
+  dlg.addEventListener("close", () => {
+    spelen = false;
+    dlg.classList.remove("sluit");
+    wortel.classList.remove("reel-open");
+    if (window.zetAdres) window.zetAdres("stuk", null);
+  });
   speelKnop.addEventListener("click", () => {
-    auto = intro = false;   // wie zelf pauzeert, beslist zelf wanneer hij sluit
     if (T >= EIND) T = 0;
     spelen = !spelen; vorig = null; zetKnop();
   });
@@ -420,33 +361,10 @@
     if (e.target.closest("a, button")) return;
     if (e.key === " ") { e.preventDefault(); speelKnop.click(); }
   });
-  // als intro: elke klik (niet op een knop of link), scroll, veeg of toets slaat over
-  const overslaan = (e) => { if (auto && !(e.target.closest && e.target.closest("a, button"))) sluit(); };
-  dlg.addEventListener("click", overslaan);
-  dlg.addEventListener("wheel", overslaan, { passive: true });
-  dlg.addEventListener("touchmove", overslaan, { passive: true });
-  dlg.addEventListener("keydown", (e) => { if (auto && !["Tab", "Shift", " ", "Enter"].includes(e.key)) sluit(); });
   addEventListener("resize", () => { if (dlg.open) { maat(); teken(T); } });
   // taalwissel terwijl hij open staat (kan enkel via de toetsen, maar toch)
   addEventListener("cv-layout", () => { if (dlg.open) { bouw(); zetKnop(); teken(T); } });
 
-  // voor de proefbank en screenshots: een vast tijdstip tonen
-  // de intro: pas openen als de letters binnen zijn (met een dop), anders springen de woorden
-  if (wortel.classList.contains("reel-auto")) {
-    window.__reelAuto = true;
-    if (wortel.dataset.view === "compact") wortel.classList.remove("reel-auto");
-    else {
-      const dop = new Promise((r) => setTimeout(r, Math.max(0, Math.min(1200, 2000 - performance.now()))));
-      Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), dop]).then(() => {
-        if (!wortel.classList.contains("reel-auto")) return;
-        /* In een achtergrondtab loopt de klok traag: dan meteen de site. Ook als het
-           laden al meer dan twee seconden duurde (een trage gsm of verbinding): dan zou
-           de bezoeker nog eens 8 s wachten op wat hij kwam lezen (dec 2026). Zo werkt het
-           ook in Safari, dat de snelheid van de verbinding niet meldt. */
-        if (document.visibilityState !== "visible" || performance.now() > 1990) { wortel.classList.remove("reel-auto"); return; }
-        open(true);
-      });
-    }
-  }
+  // zet(t): een vast tijdstip tonen, voor screenshots
   window.__reel = { open, zet: (t) => { spelen = false; T = t; zetKnop(); teken(t); }, duur: EIND };
 })();

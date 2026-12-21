@@ -20,6 +20,14 @@ het ontwerp en over de stappen bij een wijziging.
   voor Opleiding werd meteen afgewezen.
 - **Beweging enkel waar ze iets betekent.** Een animatie belooft een actie. Wat
   niet klikbaar is, beweegt dus niet.
+- **Niets beweegt uit zichzelf** (dec 2026, Victors vraag: "Ik wil niet dat mijn site
+  meer op een animatie-ding lijkt dan op een professioneel cv [...] dat hij ademt"). Elke
+  beweging antwoordt op wat de bezoeker doet: scrollen, wijzen, klikken. Eén
+  uitzondering, op Victors vraag: het lint onder Contact. Weg zijn de intro, de
+  klapperende cijfers, de citaten die vanzelf wisselden en de golf in de knoppen. Wat de
+  site laat ademen, bleef: de achtergrond die per hoofdstuk verkleurt, de foto's die bij
+  hover hun kleur krijgen, de eclips bij licht en donker en de overgang naar de hub. Stel
+  geen nieuwe beweging voor die vanzelf start.
 - **Elk detail volgt het hoofdstuk.** Knoppen, het lijntje in de menubalk, de
   voortgangsbalk en de scrollbalk van de compacte weergave nemen het accent over
   van het hoofdstuk waartoe ze horen.
@@ -144,7 +152,7 @@ het ontwerp en over de stappen bij een wijziging.
   blokjes koos hij B4: behaalde blokjes in een verloop van diep naar helder
   accent, de rest als omtrek. Niet gekozen: letterladder, stippen, het niveau
   groot, lat met label, trap, blokjes met niveaus, smalle reeks, per twee.
-- **Knoppen: in rust zie je wat voor knop het is, bij hover golft hij** (dec 2026,
+- **Knoppen: in rust zie je wat voor knop het is, bij hover kleurt hij** (dec 2026,
   Victors keuze A uit twee). Victor vond de knoppen willekeurig: de Grainient was
   de hover van elke knop en tegelijk de rust van de referentieknoppen, dus de
   hover van "Lees de masterproef" zag eruit als de promotorknop ernaast; de
@@ -203,7 +211,11 @@ het ontwerp en over de stappen bij een wijziging.
   er meteen, de naam is gewone tekst in de inktkleur, Special Elite is niet meer
   nodig. De typemachine niet opnieuw voorstellen als intro of als effect op de naam,
   tenzij Victor erom vraagt.
-- **De showreel is de intro** (dec 2026, Victors vraag): eerst stond ze enkel achter
+- **De showreel is een stuk in de portfolio** (21 dec 2026, Victors akkoord): schrappen
+  vond hij jammer, en een losse knop zou niemand aanklikken. In de portfolio klikken
+  mensen wel, omdat ze werk willen zien, en de link `?stuk=showreel` kan mee met een
+  sollicitatie. De twee punten hieronder beschrijven hoe het eerder was.
+- **De showreel was de intro** (dec 2026, Victors vraag): eerst stond ze enkel achter
   een link in de hero, maar Victor bedoelde ze als intro die bij het laden speelt,
   zoals de typemachine. Nu speelt ze bij het eerste bezoek in een sessie vanzelf en
   gaat ze na het slotbeeld over in de site. De link om ze opnieuw te zien is sinds
@@ -369,7 +381,7 @@ het ontwerp en over de stappen bij een wijziging.
   pil linksonder zoals op de hub, in de kleuren van de demo; op de masterproef een
   link boven de kopregel, in de stijl van het rapport (een vaste pil lag daar over
   de cijfers). (4) Wie de website afdrukt, krijgt bovenaan de link naar het
-  eigenlijke cv, en geen knoppen, panelen, galerijen of lint; de tellers tonen het
+  eigenlijke cv, en geen knoppen, panelen, galerijen of lint; de cijfers tonen het
   eindgetal. Het verzorgde cv blijft de PDF.
 - **Paneel voor drukke blokken** (21 dec 2026, Victors keuze C uit drie, met de
   vraag om er een regel voor de hele site van te maken). Wordt een blok druk of
@@ -404,7 +416,7 @@ het ontwerp en over de stappen bij een wijziging.
   instellingen in de gewone in plaats van de gedempte tint en iets dichter glas (82 % in
   licht, 78 % in donker; eerst 74 en 72), zodat ze op elke foto 4,5:1 haalt; de voettekst
   houdt plaats vrij voor "Naar boven"; de hub volgt tekstgrootte, contrast en minder
-  beweging van het cv; de intro speelt hoogstens één keer per maand en niet op een trage
+  beweging van het cv; de intro speelde hoogstens één keer per maand (later die dag helemaal weg) en niet op een trage
   verbinding; deelbare links naar de compacte versie, een stuk uit de portfolio en een
   filter op de hub; assistenten mogen de site lezen als iemand erom vraagt; de overgang
   naar de hub. Hoe het werkt, staat in CLAUDE.md.
@@ -530,12 +542,14 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 
 | Element | Gedrag | Waarom |
 |---|---|---|
-| Klikbare knoppen (`.btn`, `.doc-btn`, `.gal-btn`, `.stack-hoek a`, `.ref-citeer`) | Grainient bij hover: een korrelige "golf" uit tinten van het accent van het hoofdstuk schuift schuin door de knop (6 s per lus). Nooit in rust, ook niet bij de referenties | Een knop mag tonen dat hij iets doet; dezelfde reactie overal, zodat de hover van de ene knop nooit op de rust van een andere lijkt |
+| Klikbare knoppen (`.btn`, `.doc-btn`, `.gal-btn`, `.stack-hoek a`, `.ref-citeer`) | Grainient bij hover: een korrelig verloop uit tinten van het accent van het hoofdstuk loopt zacht in en staat dan stil (dec 2026; eerst golfde het door de knop). Nooit in rust, ook niet bij de referenties | Een knop mag tonen dat hij iets doet; dezelfde reactie overal, zodat de hover van de ene knop nooit op de rust van een andere lijkt |
 | Trefwoorden (`.tags span`) | "Stil": tekst naar inktkleur, rand naar 55 % accent, zonder overgang | Labels, geen knoppen; beweging zou een klik beloven |
 | Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
-| Intro bij het eerste bezoek | De showreel speelt vanzelf (zo'n 7 s) en gaat over in de site: een cirkel met een zachte rand opent vanuit de zon in de hero (1,6 s), de hero zakt op zijn plaats; "Overslaan", elke klik, scroll, veeg of toets slaat over. Hoogstens één keer per maand (eerst in elk nieuw tabblad), niet bij minder beweging, in de compacte weergave, bij een link naar een sectie of een stuk, bij databesparing of als het laden traag gaat (dec 2026, Victors vraag; eerst de "Drukproef") | Bam bam bam: een snelle inleiding die niemand ophoudt |
+| Showreel | Speelt enkel als iemand hem opent, als stuk in de portfolio of via `?stuk=showreel` (dec 2026, Victors akkoord; eerst de intro van de site) | Een intro staat tussen een recruiter en het cv; als stuk werk toont hij net wat Victor kan |
+| Citaten onder "In één oogopslag" | Wisselen enkel met een klik op een streepje of pijltje, zacht overvloeiend (dec 2026; eerst om de 7 s vanzelf) | Tekst die verdwijnt terwijl je leest, leidt af |
+| Cijfers | Staan stil (dec 2026; eerst klapten ze om als een vertrekbord) | Een cijfer moet je meteen kunnen lezen |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf loopt |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
 | Van het cv naar de hub en terug | De nieuwe pagina opent als een eclips (0,85 s) vanuit de "12" op de hubkaart, en die "12" groeit uit tot de "12" in de titel van de hub. Met de knop Terug krimpt ze weer op de kaart. Niets bij minder beweging; zonder ondersteuning (Firefox) opent gewoon de pagina (dec 2026, Victors akkoord) | Dezelfde eclips als de wissel licht/donker: het voelt als één site |
@@ -558,7 +572,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   `cubic-bezier(.2, 0, 0, 1)`. De gradering van de foto's is bewust traag (0,9 tot 1,2 s).
 - Elke animatie heeft een variant voor minder beweging.
 - Elk gebaar heeft een alternatief met een klik of toets (galerij: pijltjes;
-  intro: elke klik, tik, toets of scroll slaat ze over; kaart: "Draai om").
+  kaart: "Draai om").
 
 - **Tijdens het scrollen reageert de pagina niet op de muis** (dec 2026, Victors
   vraag "doe wat het beste is"): hij vond het scrollen soms plots sneller of
@@ -618,6 +632,13 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
 
 ### Vormen
 
+- **Elke sectietitel vult zijn kolom** (21 dec 2026, Victors keuze C uit drie, zijn eigen
+  idee): alle titels eindigen 36 px voor de tekst ernaast, dus op dezelfde lijn, zoals
+  de naam in de hero ook haar breedte vult. De letters verschillen daardoor in hoogte
+  (op 1440 px van 87 bij "Opleidingen" tot 116 bij "Over mij"). Niet gekozen: A (hoogstens
+  106 px, enkel een te lang woord krimpt; elke titel eindigde elders) en B (alle titels
+  van één regel op 87 px). Een kort woord wordt te groot: in het Engels kwam "About" op
+  175 px en heet het hoofdstuk daarom "About me".
 - **Sectiekoppen:** titel en tekst ernaast staan op elkaar uitgelijnd: de
   bovenkant van de hoofdletters op dezelfde hoogte, en waar de tekst korter is,
   de laatste regel op de onderlijn van de titel (Victors vraag, nov 2026).
@@ -751,14 +772,12 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
   lichtrand bovenaan en de schaduw zijn weg. Op een volledig zwart vlak lazen ze
   als een witte gloed, terwijl Victor helder, doorschijnend glas bedoelt: enkel
   vervaging en wat meer kleur van wat eronder ligt, met een dunne lijn onderaan.
-- **Grainient wordt een golf** (Victors keuze, nov 2026, uit een interactieve
-  proefbank met drie varianten): het vorige verloop was 2,6 keer zo breed als de
-  knop en dreef in 7 s heen en terug, waardoor het statisch en te ver ingezoomd
-  oogde. Niet gekozen: "Zijde" (drie zwervende vlekken, het dichtst bij de
-  shader van React Bits). In rust loopt geen enkele knop, sinds dec 2026 ook de
-  referentieknoppen niet meer: dat gaf te veel onrust en nam hun signaal "ik reageer
-  op jou" weg. De lichte vlek die de cursor volgde
-  (eerst 75 %, toen 32 %) is in nov 2026 helemaal weg: bijna onzichtbaar (review E3).
+- **Grainient, een stil verloop** (dec 2026, Victors vraag om minder beweging): bij hover
+  loopt het korrelige verloop van diep over het accent naar licht zacht in de knop en
+  blijft dan staan. Van nov tot dec 2026 was het een "golf" die in 6 s door de knop
+  schoof (Victors keuze uit drie; niet gekozen: "Zijde", drie zwervende vlekken). In rust
+  draagt geen enkele knop het verloop, ook de referentieknoppen niet. De lichte vlek die
+  de cursor volgde, is in nov 2026 weggehaald: bijna onzichtbaar (review E3).
 - **Compacte weergave enkel voor één bezoek** (Victors vraag, nov 2026): de keuze
   staat in sessionStorage, niet meer in localStorage. Wie de compacte versie ooit
   koos, kwam anders bij elk volgend bezoek (ook via een gedeelde link) zonder vel
@@ -845,10 +864,10 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
 
 ### Een knop toevoegen
 
-- De regel: in rust zie je wat voor knop het is, bij hover golft hij (Grainient).
+- De regel: in rust zie je wat voor knop het is, bij hover kleurt hij (Grainient).
   Kies een van de drie soorten: `.btn-line` (gewoon), een gevulde `.btn` enkel in
   de hero of bij Contact (in licht is die elders zwart), of een referentie
-  (`data-ref`, rand en tekst in het accent). Nooit de golf in rust, nooit een
+  (`data-ref`, rand en tekst in het accent). Nooit het verloop in rust, nooit een
   hover die een andere soort knop nabootst.
 - Hoogte 44 px, of 36 px voor een kleine knop (zoals "Bekijk diploma"). Een
   ander soort knop die klikbaar is, komt in de lijst van de Grainient
@@ -971,8 +990,8 @@ later niet opnieuw voorgesteld.
     lijn in het accent links, cursief, de naam eronder. Ook op de achterkant van de
     eerste compacte kaart.
   - *Zes citaten die wisselen* (dec 2026, Victors vraag, de keuze liet hij aan
-    Claude): om de 7 s het volgende, zacht overvloeiend, met een streepje per citaat
-    dat zich vult tot het volgende komt (en klikbaar is), en links en rechts daarvan
+    Claude): zacht overvloeiend, met een klikbaar streepje per citaat (tot later die
+    maand wisselden ze om de 7 s vanzelf, zie hoofdstuk 1), en links en rechts daarvan
     een heel subtiel pijltje (`.ess-pijl`, gedempt, zonder kader; Victors vraag).
     Subtiel, maar wel 3:1 tegen de grond, zoals elke knop (audit dec 2026: eerst
     2,7 voor de pijltjes en 1,9 voor de streepjes in licht). Onder de streepjes

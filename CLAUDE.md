@@ -111,7 +111,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   het palet van hun hoofdstuk. De drie knoppen (en "Toon citaat" in de vensters)
   zijn een eigen soort knop: in rust een rand en tekst in het accent van het
   hoofdstuk, met het sterretje of het aanhalingsteken; bij hover golven ze zoals
-  elke knop (dec 2026, Victors keuze A; eerst droegen ze de golf al in rust en
+  elke knop (dec 2026, Victors keuze A; eerst droegen ze het verloop al in rust en
   werden ze bij hover effen inkt, zodat de hover van "Lees de masterproef" leek op
   de promotorknop in rust). Het sterretje (`.ref-ster`, een lijnster) staat in de
   kleur van de tekst en vult zich bij hover. Wie een citaat heeft, krijgt in het venster een
@@ -123,9 +123,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Grainient zet elke `.doc-btn` op `position: relative`, dus de absolute plaats
   van het kruisje heeft `.refbox-in >` nodig voor het gewicht. Bij het openen
   krijgt de titel de focus (`autofocus`), niet het kruisje.
-  Onder "In één oogopslag" staan sinds dec 2026 zes citaten die om de 7 s
-  wisselen (`.ess-citaten`, main.js "Citaten die wisselen", Victors vraag; eerst
-  één, review B5), met streepjes en twee subtiele pijltjes (`.ess-pijl`): zinnen
+  Onder "In één oogopslag" staan sinds dec 2026 zes citaten om
+  door te bladeren (`.ess-citaten`, main.js "Citaten om door te bladeren", Victors
+  vraag; eerst één, review B5), met streepjes en twee pijltjes (`.ess-pijl`), en nooit
+  vanzelf (eerst om de 7 s): zinnen
   van Janssens, De Vries en De Bruijn, letterlijk, met eigen
   vertaalsleutels (`ess_citaat`, `ess_citaat2` tot `6`, `ess_citaat_wie`,
   `_vries`, `_bruijn`). Wie een citaat in een venster aanpast, past dit mee aan.
@@ -160,7 +161,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   uit de portfolio, open in zijn venster; de naam is `data-doc-slug` of het bestand van
   het beeld, bv. `struddy-pitch` of `poster-kokerjuffer`), en op de hub
   `?filter=<app|gsm|jeugdwerk|evenement|werk>`. Te combineren met `&lang=en`. Zo'n link
-  slaat de intro over. Een nieuw stuk in de galerij doet vanzelf mee; hernoem een
+  opent het stuk meteen. Een nieuw stuk in de galerij doet vanzelf mee; hernoem een
   bestand of slug niet zonder reden, want dan breken gedeelde links. Bij `?stuk=` zet
   main.js de kaart eerst in het midden van de ring (event `toon-stuk` in galerij.js),
   want een klik op een kaart opzij draait enkel de ring.
@@ -171,49 +172,16 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   eerste wissel een momentopname van de Nederlandse innerHTML; daarna roept het
   `hertelGetallen()` aan en stuurt het een `cv-layout`-event (dat het
   voorproefvenster gebruikt om zijn zinnen mee te vertalen).
-- **Tellers** (`data-count`): het eindgetal staat al in de html, zodat een
-  bezoeker zonder javascript of een schermlezer nooit "0" leest. Bij het in beeld
-  komen klapt elk cijfer willekeurig door alle cijfers en landt dan, van links
-  naar rechts, zoals een oud vertrekbord; ook `data-flap` (voor 18–65):
-  `main.js` splitst elk getal in `.tel-sr` (eindgetal voor schermlezers),
-  `.tel-maat` (houdt de breedte vast) en `.tel-live` (aria-hidden, telt op).
-  `hertelGetallen()` zet het scheidingsteken volgens de taal (10.000 / 10,000).
-  Ook kommagetallen (`data-count="4.5"` wordt 4,5 of 4.5) en een achtervoegsel
-  (`data-suffix`, met `data-suffix-en` waar het Engels anders schrijft: "33 %" en
-  "33%"); enkel bij gehele getallen staat het scheidingsteken gedempt.
-- **Intro: de showreel** (dec 2026, Victors vraag): bij het eerste bezoek, en daarna
-  hoogstens één keer per maand (Victors akkoord, dec 2026; eerst in elk nieuw
-  tabblad), speelt de showreel (zie onder "Showreel") vanzelf, zoals eerst de
-  typemachine-intro "Drukproef". Die is weg, samen met de typemachineletter bij
-  hover over de naam, Special Elite en de inktfilter `#vel-inkt`. Het inlinescript
-  in de kop zet `reel-auto` op `<html>` voor de eerste paint (`sessionStorage`
-  `vvs-reel-gezien`), behalve bij minder beweging, in de compacte weergave of bij
-  een link naar een sectie (`#contact`) of een deelbaar adres (`?stuk=`,
-  `?weergave=compact`), en ook niet binnen 30 dagen na de vorige keer (`vvs-reel-laatst`
-  in localStorage, gezet door `reel.js` als hij echt opent), bij databesparing of op een
-  verbinding die de browser 2g of 3g noemt. Safari meldt de verbinding niet: daarom
-  slaat `reel.js` hem ook over als er 2 s na het begin van het laden nog niets kon
-  spelen. Het haalt `reel-auto` na 2,5 s zelf weg als `reel.js`
-  dan nog niet geladen is (`window.__reelAuto`). Zolang `reel-auto` staat, is de
-  site verborgen en enkel het donker te zien (css bij de showreel). `reel.js` opent
-  de showreel zodra de lettertypes binnen zijn (dop 1,2 s), met "Overslaan" naast
-  het kruisje (`.reel-over`, `reel_over`). Als intro toont hij geen slot met
-  knoppen: 1,15 s na het begin van de laatste scène (`UIT`) gaat hij zelf over in de
-  site, tenzij iemand zelf pauzeerde. Elke klik (niet op een knop), scroll, veeg of
-  toets slaat over. De overgang ("Eclips", dec 2026, Victors vraag om een mooiere,
-  soepelere overgang; eerst vaagde de showreel in 0,2 s weg en sprong de site in
-  beeld): de site opent als een zonsverduistering die openbreekt. Een masker met
-  een gat en een zachte rand groeit vanuit de zon in de foto van de hero (`zon()`,
-  op 48 % en 59 % van de foto, met object-fit: cover meegerekend), 1,6 s aan het
-  einde van de intro, 0,8 s bij overslaan of sluiten, met een sinusuitloop; tekst en
-  knoppen van de showreel vagen meteen uit, het raster van punten vervaagt mee.
-  Ondertussen zakt de hero op zijn plaats (klasse `na-reel`: foto, naam, regel
-  eronder, tekst rechts, bijschrift en menubalk, 0,22 tot 0,6 s na elkaar, met de
-  losse eigenschappen `scale` en `translate`). Ook sluiten via de link gebeurt zo.
-  De tellers van "In één oogopslag" starten pas daarna (`naIntro` in main.js). Wie de intro ooit
-  terug wil, vindt hem in de geschiedenis van git, voor de commit "Intro en
-  typemachineletters weg"; het vel papier (`vel.js`) staat voor de commit "Intro
-  Drukproef".
+- **Cijfers** (`data-count`): het eindgetal staat in de html. `hertelGetallen()` in
+  main.js schrijft het bij een taalwissel in de juiste vorm (10.000 / 10,000, 4,5 / 4.5),
+  met een achtervoegsel waar het Engels anders schrijft (`data-suffix`,
+  `data-suffix-en`: "33 %" en "33%"). Tot dec 2026 klapten de cijfers om als een
+  vertrekbord; dat is weg.
+- **Niets beweegt uit zichzelf, behalve het lint** (dec 2026, Victors vraag: de site mag
+  geen "animatie-ding" zijn): geen intro, geen tellers, geen citaten die vanzelf
+  wisselen, geen golf in de knoppen. Zie "Beweging" in ONTWERP.md. De intro's (de
+  showreel met de eclips naar de site, daarvoor de Drukproef en het vel papier) staan in
+  de geschiedenis van git.
 - **De naam in de hero** is gewone tekst in de inktkleur (`.hero-name .grad-text`,
   zonder verloop) en staat zonder kerning (`font-kerning: none`), zoals toen hij nog
   in letters opgesplitst werd: zo staat de pil op dezelfde plaats. Geen effect bij
@@ -221,8 +189,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   ONTWERP.md). Elke klikbare knop in een sectie (`.btn`,
   `.doc-btn` "Bekijk diploma/brevet" en de referentieknoppen, `.gal-btn` de galerijpijltjes, `.stack-hoek a`, `.ref-citeer` in de referentievensters)
   krijgt bij hover een korrelig verloop ("Grainient", css onder die naam; de vaste
-  regel sinds dec 2026: in rust zie je wat voor knop het is, bij hover golft hij; sinds nov 2026 een
-  golf die schuin door de knop schuift, 6 s per lus, nooit in rust), enkel
+  regel sinds dec 2026: in rust zie je wat voor knop het is, bij hover kleurt hij; het
+  verloop loopt zacht in en staat dan stil, eerst golfde het door de knop), enkel
   uit tinten van het accent van zijn sectie (`--gr-diep`, `--g-acc`, `--gr-licht`,
   gemengd in oklab), met grijze korrel als bovenste laag in soft-light, alles in
   één `::before` (de `::after` van `.doc-btn` en `.gal-btn` is hun raakvlak van
@@ -277,7 +245,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   randen en tekst van knoppen) die achter de rand van de cirkel nog nakwamen; met
   4× vertraagde cpu ging de wissel daarmee van 30 naar 60 beelden per seconde. Een
   nieuwe overgang doet daar vanzelf aan mee.
-  Zonder `startViewTransition` of bij minder beweging wisselt het meteen. Weinig beweging: enkel hovers, de showreel (als intro) en het lint onder Contact (zie daar). Alles staat open,
+  Zonder `startViewTransition` of bij minder beweging wisselt het meteen. Weinig beweging: enkel hovers en het lint onder Contact (zie daar). Alles staat open,
   behalve de twee galerijen (werk en fotografie): die zijn op Victors vraag een
   `<details class="fold">` met als voorproef een waaier van zes overlappende,
   licht gedraaide kaartjes (`.peek-kaart`, `--i`), die bij hover verder openwaaiert.
@@ -314,8 +282,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Geen secties die pas bij het scrollen verschijnen. De sectietitels vullen de linkerkolom
   (`.sec-head`, 4 van de 12 kolommen); een titel van twee regels krijgt
   `.sec-title-lang` (kleiner, zodat hij ruim wegblijft van de tekst ernaast).
-  Sectietitels krimpen in main.js (`pasTitels`) tot er 36 px vrij blijft tot de
-  rechterkolom, zodat ook langere Engelse woorden passen. Daarna lijnt `lijnKoppen`
+  Elke sectietitel vult in main.js (`pasTitels`) de linkerkolom, tot 36 px voor de
+  tekst ernaast, zodat ze allemaal op dezelfde lijn eindigen (dec 2026, Victors keuze
+  C). Een heel kort woord wordt zo te groot: daarom heet Over mij in het Engels
+  "About me" en niet "About" (175 px). Daarna lijnt `lijnKoppen`
   de rechterkolom uit op de titel: de bovenkant van de hoofdletters van de
   ondertitel (of het eerste tekstelement) op die van de titel, en is de tekst
   korter, de laatste regel op de onderlijn van de titel (een paar pixels te lang:
@@ -437,9 +407,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - **Showreel** (`reel.js`, sinds dec 2026, Victors keuze A "Ritme" uit drie
   voorstellen, met zijn vraag om "meer tempo, pit en ritme": geen samenvatting,
   daar is de compacte versie voor, maar een inleiding van 8 s), in
-  `<dialog id="showreel">` over het hele scherm. Hij speelt enkel nog als intro: de
-  tekstlink "Bekijk de showreel (8 s)" naast "Weinig tijd?" in de hero is weg
-  (dec 2026, Victors vraag).
+  `<dialog id="showreel">` over het hele scherm. Een stuk
+  in de portfolio ("Showreel · Mijn cv in 8 seconden", `.reel-link`, deelbaar als
+  `?stuk=showreel`), niet meer de intro (Victors akkoord, dec 2026). main.js haalt
+  `reel.js` pas op bij een klik; de versie staat in `data-reel` op de knop. Bij minder
+  beweging opent hij stil op het slotbeeld.
   Een raster van punten op een canvas neemt op elke slag (zo'n 0,55 s) een vorm aan
   in de donkere kleuren van een hoofdstuk: zonsverduistering, drie cirkels voor
   schrijven, ontwerpen en organiseren, volgspot (Gekkoo), afstudeerhoed (opleiding),
@@ -548,7 +520,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   met de wissel licht/donker. De css staat dubbel, in `style.css` en `hub/style.css`
   ("Van het cv naar de hub"): samen aanpassen. "Terug naar mijn cv" scrolt meteen naar
   Portfolio, want met de zachte scroll van de site zag je haar in de cirkel van boven
-  naar beneden glijden. Niets bij minder beweging of als de showreel start; Firefox
+  naar beneden glijden. Niets bij minder beweging; Firefox
   opent gewoon de pagina. In WebKit is de menubalk zolang bijna dekkend (`.overgang-dek`),
   zoals bij de eclips; hier niet te testen.
 - **Windows met hoog contrast** (`forced-colors`, dec 2026): de browser vervangt daar
