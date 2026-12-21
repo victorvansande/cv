@@ -38,7 +38,7 @@ de repo Thesis, die zelf geen GitHub Pages heeft. Enkel de kop is aangepast
 zelf gehost in `thesis/fonts/` in plaats van bij Google Fonts. Wie de visualisatie in Thesis aanpast, kopieert
 ze hier opnieuw.
 
-`sleeper/index.html` is een demo van de slaaptracker (Victors vraag, dec 2026; op de hub heet ze "Slaaptracker", in de app zelf blijft het logo "slaap van victor"):
+`sleeper/index.html` is een demo van de slaaptracker (Victors vraag, dec 2026; sinds 21 dec 2026 heet ze ook in de demo zelf "slaaptracker", eerst stond daar het logo van de echte app, "slaap van victor"):
 dezelfde pagina als de echte, met 30 nachten verzonnen gegevens (14 november tot
 13 december 2026, gemaakt met een eenvoudig model, geen echte metingen). De echte
 pagina staat versleuteld in de repo sleeper en blijft daar; de hub verwijst er
@@ -113,6 +113,11 @@ verborgen (`:root:not(.js)`): ze doen dan niets, en alle kaarten staan er.
 `assets/og-image.jpg` komt uit `assets/og-source.html`: serveer de map
 (`python3 -m http.server 4600`) en maak met Playwright een screenshot van
 1200 × 630 als jpeg, nadat `document.fonts.ready` klaar is.
+
+De demo van de slaaptracker en de masterproef hebben elk een eigen linkafbeelding
+(`assets/og-sleeper.jpg`, `assets/og-thesis.jpg`, dec 2026): een screenshot van de
+bovenkant van de pagina op 1200 × 630, in licht en zonder beweging, als jpeg
+(kwaliteit 86). Verandert de bovenkant, maak ze dan opnieuw.
 
 ## Lettertypes
 
