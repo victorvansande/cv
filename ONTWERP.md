@@ -468,6 +468,11 @@ Contact.
 - Opleiding staat voor KSA omdat de opleidingen voor een werkgever relevanter
   zijn dan het jeugdwerk (feedback, nov 2026). Gekkoo blijft eerst als huidige job.
 - Over mij staat voor KSA (Victors keuze, nov 2026).
+- De volgorde blijft zoals ze is (D2, Victors keuze, 21 dec 2026). Overwogen en niet
+  gekozen: KSA meteen na Ervaring (het sterkste bewijs voor eventwerk, maar het jeugdwerk
+  staat bewust niet centraal, en "10+ jaar bij KSA Herentals" met de 10.000+ bezoekers
+  staat al bij "In één oogopslag") en Ervaring voor Portfolio (de huidige rol staat al
+  onder de naam). Niet opnieuw voorstellen tenzij Victor erom vraagt.
 - Het eerste hoofdstuk heet "Portfolio" (nov 2026). Eerst heette het "Werk", wat
   verwarde: Victors job bij Gekkoo staat onder "Ervaring". Het toont vakgebieden en
   werkstukken; in het Engels heette het al "Portfolio". De id was eerst nog `#werk`; sinds nov 2026 is het `#portfolio` (Victors vraag: het adres moet de naam volgen), en `#over` werd `#over-mij`. Een inlinescript in de kop zet oude adressen om.

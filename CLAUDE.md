@@ -884,5 +884,4 @@ als hij er zelf op terugkomt.
 - **C11** Het officiële diploma van UAntwerpen inscannen en toevoegen (nu een
   voorlopig getuigschrift); bij het toevoegen ook geboortedatum, -plaats en
   handtekening afschermen zoals bij de andere scans.
-- **D2** De volgorde van de hoofdstukken herbekijken (na B2).
 
