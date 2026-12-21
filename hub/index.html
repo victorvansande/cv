@@ -8,7 +8,7 @@
   <!-- Zoals het cv: niet in zoekmachines, wel open voor wie de link krijgt. -->
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-  <meta name="theme-color" content="#0c0a0a" />
+  <meta name="theme-color" content="#f6f1ea" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Projecten · Victor Van Sande" />
@@ -29,20 +29,32 @@
   <link rel="preload" href="fonts/big-shoulders-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=15" />
+
+  <!-- De overgang van en naar het cv (overgang.js, gedeeld): geen defer, want ze moet
+       luisteren voor het eerste beeld. De titel hoort dan al in de pagina te staan. -->
+  <link rel="expect" href="#titel" blocking="render" />
+  <script src="../overgang.js?v=1"></script>
 
   <!-- Taal en modus staan vast voor de eerste paint, zodat niets verspringt. -->
   <script>
     (function () {
       var d = document.documentElement;
+      // dezelfde keuzes als op het cv: het is één site, en zoals het cv start de hub licht.
+      // Ook zonder opslag (dec 2026; eerst werd ze dan donker terwijl het cv licht bleef).
+      d.setAttribute('data-mode', 'light');
       try {
-        // dezelfde keuzes als op het cv (cv-modus, cv-lang): het is één site, en zoals het
-        // cv start de hub licht en in het Nederlands
-        var m = localStorage.getItem('cv-modus') === 'dark' ? 'dark' : 'light';
-        d.setAttribute('data-mode', m);
-        var l = localStorage.getItem('cv-lang') === 'en' ? 'en' : 'nl';
-        if (l === 'en') d.setAttribute('data-lang-start', 'en');
-      } catch (e) { d.setAttribute('data-mode', 'dark'); }
+        if (localStorage.getItem('cv-modus') === 'dark') d.setAttribute('data-mode', 'dark');
+        // toegankelijkheid uit de instellingen van het cv (dec 2026): minder beweging,
+        // hoger contrast en de tekstgrootte
+        if (localStorage.getItem('cv-motion') === 'reduce') d.setAttribute('data-motion', 'reduce');
+        if (localStorage.getItem('cv-contrast') === 'high') d.setAttribute('data-contrast', 'high');
+        var z = parseInt(localStorage.getItem('cv-zoom'), 10);
+        if (z >= 80 && z <= 130 && z !== 100) d.style.fontSize = z + '%';
+      } catch (e) {}
+      // taal: de functie uit index.html van het cv (?lang=, dan de keuze, dan de browser),
+      // samen aanpassen
+      if ((function(){var p=/[?&]lang=(en|nl)\b/.exec(location.search),k=null;if(p){try{localStorage.setItem('cv-lang',p[1]);}catch(e){}return p[1];}try{k=localStorage.getItem('cv-lang');}catch(e){}if(k==='en'||k==='nl')return k;var t=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'nl'],z='';for(var i=0;i<t.length;i++)if(/^nl/i.test(t[i]))return'nl';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}return/^en/i.test(t[0])&&/Brussels|Amsterdam/.test(z)?'nl':'en';})() === 'en') d.setAttribute('data-lang-start', 'en');
       d.classList.add('js');
     })();
   </script>
@@ -322,6 +334,6 @@
     <p class="voet-klein" data-en="Last updated Dec 2026.">Laatst bijgewerkt dec 2026.</p>
   </footer>
 
-  <script src="main.js?v=10" defer></script>
+  <script src="main.js?v=11" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ window.I18N = {
     skip_link: `Skip to the content`,
     colofon: `Photos and design by Victor Van Sande`,
     doc_title: `Victor Van Sande · Communication, content and events`,
-    doc_desc: `Portfolio and CV of Victor Van Sande, master in communication studies. Looking for a role as a communications or PR officer, content creator or event coordinator, preferably in culture, media or at an agency.`,
+    doc_desc: `Portfolio and CV of Victor Van Sande, who holds a master's in communication studies. Looking for a role as a communications or PR officer, content creator or event coordinator, preferably in culture, media or at an agency.`,
     /* nav */
     nav_werk: `Portfolio`,
     nav_over: `About`,
@@ -216,8 +216,8 @@ window.I18N = {
 
     /* education */
     edu_h2: `Three degrees that <span class="grad-text em-serif">build on each other</span>`,
-    stack_gekkoo_p: `Since September 2026 I have been raising funds for Gekkoo. Before that, as content and communications officer, I was responsible for content creation, graphic design and external communication.`,
-    stack_edu_p: `A bachelor in applied psychology, a Bachelor of Education and a master in communication studies at the University of Antwerp.`,
+    stack_gekkoo_p: `From September until 31 December 2026 I raise funds for Gekkoo. Before that, as content and communications officer, I was responsible for content creation, graphic design and external communication.`,
+    stack_edu_p: `A bachelor's in applied psychology, a Bachelor of Education and a master's in communication studies at the University of Antwerp.`,
     stack_thesis_p: `Quantitative research on trust and conspiracy thinking among 241 Flemish people. People who trust the media and the government less tend to think more conspiratorially.`,
     stack_ksa_p: `As head leader I coordinated a team of around 20 young adults and organised dozens of events, together drawing over 10,000 visitors. I also built ksaherentals.be myself, and I still manage the site.`,
     edu_lead: `Psychology, a Bachelor of Education and communication studies, in that order. Each programme built on the one before it.`,
@@ -309,8 +309,8 @@ window.I18N = {
     gap_2025_2026: `After my master’s I took the time to look specifically for a place where communication, psychology and youth work come together. In the meantime I stayed on as head leader of KSA Herentals and kept running their website.`,
     gekkoo_desc: `Gekkoo organises playground programmes and holiday camps for children across Flanders and the Ardennes. <a class="web-link" href="https://gekkoo.be/" target="_blank" rel="noopener">gekkoo.be&nbsp;<span class="web-pijl" aria-hidden="true">↗</span></a>`,
     gekkoo_role1_h: `Fundraiser`,
-    gekkoo_role1_date: `Sep 2026 – present`,
-    gekkoo_role1_p: `I raise funds from companies and private donors and through project calls, to help finance and grow Gekkoo’s operations.`,
+    gekkoo_role1_date: `Sep 2026 – Dec 2026`,
+    gekkoo_role1_p: `I raise funds from companies and private donors and through project calls, to help finance and grow Gekkoo’s operations. This role runs until 31 December 2026.`,
     gekkoo_role2_h: `Content officer, communication &amp; design`,
     gekkoo_role2_date: `May 2026 – Sep 2026`,
     gekkoo_role2_p: `As content officer I handled content creation, visual and graphic design, and external communication. I maintained contact with other playground programmes and brought together my background in communication, psychology and youth work in one role. In the summer of 2026 I was also responsible for a project of my own in Essen.`,
@@ -350,7 +350,7 @@ window.I18N = {
     tldr_edu_lbl: `Education`,
     tldr_edu_val: `3 degrees, 2 with distinction`,
     tldr_edu_sub: `Master in Communication Studies, University of Antwerp`,
-    tldr_role_val: `Fundraiser at Gekkoo`,
+    tldr_role_val: `Fundraiser at Gekkoo until 31 December`,
     /* titels van de compacte kaarten: één woord in de themakleur van de kaart */
     stack_gekkoo: `Fundraiser at <span class="em-serif" translate="no">Gekkoo</span>`,
     stack_edu: `3 degrees, 2 with <span class="em-serif">distinction</span>`,

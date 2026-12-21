@@ -5,8 +5,17 @@
 (function () {
   'use strict';
   var d = document.documentElement;
-  var zacht = !matchMedia('(prefers-reduced-motion: reduce)').matches && 'startViewTransition' in document;
-  function overgang(fn) { if (zacht) document.startViewTransition(fn); else fn(); }
+  // minder beweging: van het toestel, of gekozen in de instellingen van het cv
+  function rustig() { return d.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function overgang(fn) { if (!rustig() && 'startViewTransition' in document) document.startViewTransition(fn); else fn(); }
+  // het adres volgt de taal en de filter, zodat je precies die weergave kunt doorsturen
+  function zetAdres(naam, waarde) {
+    try {
+      var u = new URL(location.href);
+      if (waarde === null) u.searchParams.delete(naam); else u.searchParams.set(naam, waarde);
+      if (u.href !== location.href) history.replaceState(history.state, '', u);
+    } catch (e) {}
+  }
 
   /* ---------- Taal ---------- */
   var TITEL = { nl: 'Projecten · Victor Van Sande', en: 'Projects · Victor Van Sande' };
@@ -47,6 +56,7 @@
       var l = b.dataset.lang;
       if (l === taal) return;
       try { localStorage.setItem('cv-lang', l); } catch (e) {}
+      zetAdres('lang', l === 'en' ? 'en' : null);
       overgang(function () { zetTaal(l); meldFilter(); document.dispatchEvent(new Event('hub-taal')); });
     });
   });
@@ -125,7 +135,7 @@
         if (huidige) huidige.querySelector('.k-link').focus({ preventScroll: true });
         huidige = null;
       };
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return weg();
+      if (rustig()) return weg();
       venster.classList.add('sluit');
       setTimeout(weg, 220);
     }
@@ -190,7 +200,7 @@
   inhoud.forEach(function (a) {
     a.addEventListener('click', function () {
       var k = document.querySelector(a.getAttribute('href'));
-      if (k && k.hidden) filter('alles');
+      if (k && k.hidden) { filter('alles'); zetAdres('filter', null); }
     });
   });
 
@@ -198,8 +208,36 @@
     b.addEventListener('click', function () {
       if (b.dataset.filter === actief) return;
       filter(b.dataset.filter);
+      zetAdres('filter', b.dataset.filter === 'alles' ? null : b.dataset.filter);
     });
   });
+  /* Een gedeelde link met ?filter=evenement (of app, gsm, jeugdwerk, werk) opent meteen
+     met die filter (dec 2026). Een onbekende naam toont gewoon alles. */
+  var gevraagd = /[?&]filter=([\w-]+)/.exec(location.search);
+  if (gevraagd && gevraagd[1] !== 'alles') {
+    var bestaat = Array.prototype.some.call(knoppen, function (b) { return b.dataset.filter === gevraagd[1]; });
+    if (bestaat) filter(gevraagd[1]); else zetAdres('filter', null);
+  }
+
+  /* ---------- Laatst bijgewerkt ----------
+     Zoals in de voettekst van het cv: de maand komt uit bijgewerkt.json, dat Jekyll bij
+     elke push schrijft. De maand in de html is de terugval (zonder script, of lokaal). */
+  var maand = null, MND = {
+    nl: ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'],
+    en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  };
+  function zetBijgewerkt() {
+    var el = document.querySelector('.voet-klein');
+    if (!el || !maand) return;
+    el.textContent = (taal === 'en' ? 'Last updated ' : 'Laatst bijgewerkt ') + MND[taal][maand.m - 1] + ' ' + maand.j + '.';
+  }
+  fetch('../bijgewerkt.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (b) {
+    var m = b && /^(\d{4})-(\d{2})$/.exec(b.maand || '');
+    if (!m) return;
+    maand = { j: +m[1], m: +m[2] };
+    zetBijgewerkt();
+  }).catch(function () {});
+  document.addEventListener('hub-taal', zetBijgewerkt);
 })();
 
 /* Naar boven (dec 2026, Victors vraag): rechtsonder, pas zichtbaar als je meer dan
@@ -224,8 +262,7 @@
   zet();
   knop.addEventListener('click', function (e) {
     e.preventDefault();
-    var rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: rustig ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, behavior: document.documentElement.dataset.motion === 'reduce' || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     var merk = document.querySelector('.merk');
     if (merk) merk.focus({ preventScroll: true });
   });

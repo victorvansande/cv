@@ -10,6 +10,18 @@
 User-agent: *
 Allow: /
 
+# Assistenten die de site ophalen omdat iemand er op dat moment naar vraagt
+# (een recruiter die "vat dit cv samen" typt), mogen dat sinds december 2026.
+# Vroeger stond ChatGPT-User bij de geblokkeerde crawlers hieronder, en dan
+# antwoordde die dat hij de site niet kon lezen. Ze verzamelen niet, en bouwen
+# geen index op. Dit staat er uitdrukkelijk, ook al laat de regel hierboven
+# het al toe.
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Perplexity-User
+User-agent: MistralAI-User
+Allow: /
+
 # Crawlers die verzamelen om taalmodellen te trainen of om inhoud door te
 # verkopen, hebben hier niets te zoeken. Zij indexeren niet, dus voor hen is
 # blokkeren wel de juiste route.
@@ -17,9 +29,6 @@ User-agent: GPTBot
 Disallow: /
 
 User-agent: OAI-SearchBot
-Disallow: /
-
-User-agent: ChatGPT-User
 Disallow: /
 
 User-agent: ClaudeBot

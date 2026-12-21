@@ -37,7 +37,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   die tonen bezoekers zonder script en de lokale server, waar Jekyll niet draait.
   `bijgewerkt.json` mag nooit in `exclude:` van `_config.yml` komen.
 - **Cache-versie ophogen** bij elke wijziging aan `style.css`, `main.js`,
-  `i18n.js` of een ander script (`reel.js`, `galerij.js`, `stapel.js`, `lint.js`): de `?v=N` in de kop van `index.html` (bij de stylesheet en de
+  `i18n.js` of een ander script (`reel.js`, `galerij.js`, `stapel.js`, `lint.js`, `overgang.js`; die laatste ook in `hub/index.html`): de `?v=N` in de kop van `index.html` (bij de stylesheet en de
   scripts). Anders zien
   bezoekers de oude versie.
 - **Alle tekst in Victors eigen schrijfstijl**: de site, beide cv's en de
@@ -96,7 +96,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - De `noindex`-metatags blijven staan, op elke html-pagina (ook `404.html`, de
   PDF-bronnen en `assets/og-source.html`). `robots.txt` laat crawlen bewust toe,
   zodat zoekmachines de `noindex` ook effectief lezen; enkel AI- en
-  archiefcrawlers zijn geblokkeerd. Victor vroeg eens "Disallow: /" voor alles en
+  archiefcrawlers zijn geblokkeerd. Assistenten die de site ophalen omdat iemand er op
+  dat moment naar vraagt (ChatGPT-User, Claude-User, Perplexity-User, MistralAI-User)
+  mogen dat sinds dec 2026 wel (Victors keuze): een recruiter kan zo zijn cv laten
+  samenvatten. Crawlers voor training en zoekindexen van AI blijven buiten. Victor vroeg eens "Disallow: /" voor alles en
   koos na uitleg voor deze aanpak (nov 2026).
 - **Referenties** (sinds nov 2026, op Victors vraag): geen eigen sectie, wel
   drie knoppen bij de rol waar ze bij horen, die elk een `<dialog class="refbox">`
@@ -140,6 +143,27 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   De schakelaars in het paneel staan aan in wijnrood, Victors lievelingskleur
   (`--c-acc`, dat enkel daar dient: `#96324e` in licht met een lichte knop, `#a6415c`
   in donker voor 3:1 tegen de grond; dec 2026, zie ONTWERP.md).
+- **Welke taal een bezoeker krijgt** (dec 2026, Victors akkoord): eerst `?lang=en` of
+  `?lang=nl` in het adres (en dan onthouden), dan zijn eerdere keuze (`cv-lang`), dan
+  de browser. Een browser zonder Nederlands krijgt Engels, behalve een Engelse browser
+  in de tijdzone van Brussel of Amsterdam: veel Vlamingen hebben hun computer in het
+  Engels. De functie staat drie keer, inline in de kop van `index.html`,
+  `hub/index.html` en `404.html`, want ze moet voor de eerste paint klaar zijn: samen
+  aanpassen. `applyLang(lang, bewaar)` bewaart enkel een eigen keuze (`bewaar`), nooit
+  een taal die uit de browser volgt. In het Engels blijft de tekst onzichtbaar
+  (`.wacht-taal`, hoogstens 3 s) tot main.js ze vertaald heeft: op een trage gsm stond
+  er anders bijna een seconde Nederlands. Playwright start in het Engels en in UTC: geef
+  een test `locale: "nl-BE"` en `timezoneId: "Europe/Brussels"` mee, zoals `tools/shot.js`.
+- **Deelbare adressen** (dec 2026, Victors akkoord): het adres volgt wat je bekijkt,
+  met `zetAdres(naam, waarde)` in main.js (en een eigen versie in `hub/main.js`),
+  via `replaceState`. `?weergave=compact` (de compacte versie), `?stuk=<naam>` (een stuk
+  uit de portfolio, open in zijn venster; de naam is `data-doc-slug` of het bestand van
+  het beeld, bv. `struddy-pitch` of `poster-kokerjuffer`), en op de hub
+  `?filter=<app|gsm|jeugdwerk|evenement|werk>`. Te combineren met `&lang=en`. Zo'n link
+  slaat de intro over. Een nieuw stuk in de galerij doet vanzelf mee; hernoem een
+  bestand of slug niet zonder reden, want dan breken gedeelde links. Bij `?stuk=` zet
+  main.js de kaart eerst in het midden van de ring (event `toon-stuk` in galerij.js),
+  want een klik op een kaart opzij draait enkel de ring.
 - **Vertalingen.** Nederlands staat inline in `index.html` met `data-i18n="sleutel"`.
   Engels staat in `window.I18N.en` in `i18n.js`, als template literals. Elke
   nieuwe zichtbare tekst krijgt dus een sleutel in beide bestanden, ook
@@ -157,13 +181,19 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Ook kommagetallen (`data-count="4.5"` wordt 4,5 of 4.5) en een achtervoegsel
   (`data-suffix`, met `data-suffix-en` waar het Engels anders schrijft: "33 %" en
   "33%"); enkel bij gehele getallen staat het scheidingsteken gedempt.
-- **Intro: de showreel** (dec 2026, Victors vraag): bij het eerste bezoek in een
-  sessie speelt de showreel (zie onder "Showreel") vanzelf, zoals eerst de
+- **Intro: de showreel** (dec 2026, Victors vraag): bij het eerste bezoek, en daarna
+  hoogstens één keer per maand (Victors akkoord, dec 2026; eerst in elk nieuw
+  tabblad), speelt de showreel (zie onder "Showreel") vanzelf, zoals eerst de
   typemachine-intro "Drukproef". Die is weg, samen met de typemachineletter bij
   hover over de naam, Special Elite en de inktfilter `#vel-inkt`. Het inlinescript
   in de kop zet `reel-auto` op `<html>` voor de eerste paint (`sessionStorage`
   `vvs-reel-gezien`), behalve bij minder beweging, in de compacte weergave of bij
-  een link naar een sectie (`#contact`), en haalt het na 4 s zelf weg als `reel.js`
+  een link naar een sectie (`#contact`) of een deelbaar adres (`?stuk=`,
+  `?weergave=compact`), en ook niet binnen 30 dagen na de vorige keer (`vvs-reel-laatst`
+  in localStorage, gezet door `reel.js` als hij echt opent), bij databesparing of op een
+  verbinding die de browser 2g of 3g noemt. Safari meldt de verbinding niet: daarom
+  slaat `reel.js` hem ook over als er 2 s na het begin van het laden nog niets kon
+  spelen. Het haalt `reel-auto` na 2,5 s zelf weg als `reel.js`
   dan nog niet geladen is (`window.__reelAuto`). Zolang `reel-auto` staat, is de
   site verborgen en enkel het donker te zien (css bij de showreel). `reel.js` opent
   de showreel zodra de lettertypes binnen zijn (dop 1,2 s), met "Overslaan" naast
@@ -431,8 +461,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   de stappen om er een toe te voegen staan in `hub/README.md` (niet op de site). De
   hub heeft haar eigen `index.html`, `style.css`, `main.js` en lettertypes, en haar
   eigen manier van vertalen (`data-en`, niet `i18n.js`); de cache-versies staan in
-  `hub/index.html`. Taal en licht of donker delen de keuze met het cv (`cv-lang`,
-  `cv-modus`), en zoals het cv start ze licht en in het Nederlands. Paden zijn
+  `hub/index.html`. Taal, licht of donker, tekstgrootte, hoger contrast en
+  minder beweging delen de keuze met het cv (`cv-lang`, `cv-modus`, `cv-zoom`,
+  `cv-contrast`, `cv-motion`), en zoals het cv start ze licht. Paden zijn
   relatief (het cv is `../`). De oude repo `victorvansande/hub` stuurt
   `victorvansande.github.io/hub/` (ook `sleeper/` en `thesis/`) hierheen door: pas
   de hub hier aan, niet daar. Op het cv staat ze als rechtse kaart van de twee luiken onderaan Portfolio (`.luiken`, Victors keuze A:
@@ -505,6 +536,22 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   en een printblok onder "Afdrukken" in `style.css` dat knoppen, panelen, galerijen,
   het lint en de zwevende knoppen verbergt. Wie een nieuw interactief element
   toevoegt, zet het daar mee in de lijst.
+- **Van het cv naar de hub** (`overgang.js`, dec 2026, Victors akkoord): een view
+  transition tussen twee pagina's. De hub opent als een eclips vanuit de "12" op de
+  hubkaart, en die "12" (`.luik-n`) groeit uit tot die in de titel (`.titel-aantal`);
+  met de knop Terug van de browser krimpt ze terug op de kaart. `overgang.js` staat
+  zonder `defer` in de kop van beide pagina's (pagereveal komt voor het eerste beeld) en
+  zet `view-transition-name` enkel tijdens de overgang, anders deed het getal ook mee
+  met de wissel licht/donker. De css staat dubbel, in `style.css` en `hub/style.css`
+  ("Van het cv naar de hub"): samen aanpassen. "Terug naar mijn cv" scrolt meteen naar
+  Portfolio, want met de zachte scroll van de site zag je haar in de cirkel van boven
+  naar beneden glijden. Niets bij minder beweging of als de showreel start; Firefox
+  opent gewoon de pagina. In WebKit is de menubalk zolang bijna dekkend (`.overgang-dek`),
+  zoals bij de eclips; hier niet te testen.
+- **Windows met hoog contrast** (`forced-colors`, dec 2026): de browser vervangt daar
+  elke achtergrondkleur. Wat enkel met een vlak toont of het aan of gekozen is, krijgt
+  een systeemkleur in het blok onderaan `style.css` (en in `hub/style.css`). Wie zo'n
+  onderdeel toevoegt, zet het erbij. Testen: `forcedColors: "active"` in Playwright.
 - **Paneel** (dec 2026, Victors keuze C, als regel voor de hele site): een blok dat
   druk oogt, staat op een zacht vlak (`.paneel`, een donkerdere tint van de eigen grondkleur, nooit van het accent: in licht 5 % zwart, in donker 30 %; hoeken
   `--r-l`, zonder bovenste en onderste lijn): nu Gekkoo (`.org.paneel`), de drie
@@ -513,7 +560,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   (zie ONTWERP.md). In de compacte weergave valt het vlak weg.
 - **Naar boven** (dec 2026, Victors vraag): een knop rechtsonder (`.naar-boven`,
   main.js "Naar boven", sleutel `naar_boven`), pas zichtbaar na anderhalve
-  schermhoogte en niet in de compacte weergave; op gsm enkel het pijltje. Glas met
+  schermhoogte en niet in de compacte weergave; op gsm enkel het pijltje. De voettekst
+  houdt boven 700 px rechts plaats vrij (`padding-right`), want helemaal onderaan
+  zweeft de knop op haar hoogte. Glas met
   de mengtint van de achtergrond (main.js geeft hem `--bg-a/b/t` zoals de menubalk),
   het pijltje in het accent van het hoofdstuk in beeld (`--nb-acc`, waar ook
   `--c-zon` gezet wordt). Verborgen is hij aria-hidden en niet te focussen. Na de
@@ -782,6 +831,14 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
     de QR-code in een link. In de ATS-versie enkel klikbaar, zonder pijltjes. Let op:
     `.qr-end-txt > span` (met `>`), anders werd het pijltje een blok op een eigen regel.
     Na het genereren nakijken met een grep op `/URI` in de PDF.
+  - **Leesbaar voor machines** (dec 2026): de letterafstand van de labels (`.lbl`) blijft
+    hoogstens .6pt. Met 1.3pt lazen pypdf, pdfminer en mupdf "P R O F I E L" als losse
+    letters, en systemen voor sollicitaties gebruiken zulke lezers. `tools/pdf.js` maakt
+    getagde PDF's (koppen en lijsten voor schermlezers). De vijf presentaties in
+    `assets/docs/` die enkel uit beelden bestonden, hebben sindsdien een onzichtbare
+    tekstlaag (`ocrmypdf --output-type pdf --optimize 0 -l nld+eng`; de beelden zelf
+    bleven byte voor byte gelijk). Een nieuwe presentatie zonder tekst: zelfde weg, en
+    daarna `data-doc-bytes` in `index.html` aanpassen.
     De vorige PDF en haar bron staan in `v1/` en horen bij de archiefversie.
   - Elders op Linux: hetzelfde met `chromium` of `google-chrome`. Is er geen
     browser, laat de PDF dan staan en meld aan Victor dat hij ze lokaal
@@ -807,6 +864,17 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   letters dicht.
 
 ## Openstaande punten
+
+**Op 1 januari 2027** klopt een deel van de tekst niet meer: Victors rol bij Gekkoo
+loopt tot en met 31 december 2026 (zijn vraag van 21 dec 2026: dat vermelden). Vraag hem
+dan wat er komt, en pas samen aan (Nederlands en Engels): de regel onder de naam
+(`tldr_role_val`, `hero_eyebrow`), "Huidige werkgever" (`job_eyebrow`, ook op de compacte
+kaart), "mijn huidige werkgever" bij de citaten en in het venster met de referentie
+(`ess_citaat_wie`, `ref_gk_intro`), de tekst van de rol en de inleiding van Ervaring in de
+tegenwoordige tijd (`gekkoo_role1_p`, `stack_gekkoo_p`, `exp_lead`), "Vanaf januari 2027"
+bij Contact (`contact_final_lead`), de kop van de drie PDF's en de linkafbeelding.
+In de kop van de twee gestileerde PDF's staat de einddatum niet: met de datum erbij
+brak die regel in twee en schoof de kop open. Ze staat er wel bij Ervaring.
 
 Bekend bij Victor, nog niet beslist. Uit de review van nov 2026 vroeg Victor
 om hem hier later aan te herinneren (de nummers verwijzen naar die review):

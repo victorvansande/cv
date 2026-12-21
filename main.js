@@ -662,7 +662,23 @@
   // de galerijen bouwen hun knoppen pas na deze code: één keer opnieuw zodra alles staat
   addEventListener("load", () => vertaalLabels(document.documentElement.lang === "en"));
 
-  const applyLang = (lang) => {
+  /* ---- Deelbare adressen (dec 2026, Victors akkoord) ----
+     Het adres in de balk volgt wat je bekijkt, zodat je het zo kunt doorsturen:
+     ?lang=en (Engels), ?weergave=compact (stapel.js) en ?stuk=... (een stuk uit de
+     portfolio, zie "Een stuk uit de portfolio delen"). De kop van index.html leest
+     ze. replaceState, geen pushState: de knop Terug van de browser blijft naar de
+     vorige pagina gaan. */
+  const zetAdres = window.zetAdres = (naam, waarde) => {
+    try {
+      const u = new URL(location.href);
+      if (waarde == null) u.searchParams.delete(naam); else u.searchParams.set(naam, waarde);
+      if (u.href !== location.href) history.replaceState(history.state, "", u);
+    } catch (e) {}
+  };
+
+  // bewaar: enkel als de bezoeker zelf koos. Een taal die uit de browser volgt, wordt
+  // niet onthouden, anders lijkt ze bij het volgende bezoek een keuze (dec 2026).
+  const applyLang = (lang, bewaar) => {
     const en = lang === "en";
     document.documentElement.lang = en ? "en" : "nl";
     zetKop(en);
@@ -670,7 +686,10 @@
       const key = el.dataset.i18n;
       el.innerHTML = (en && I18N[key] != null) ? I18N[key] : el.dataset.nlHtml;
     });
-    try { localStorage.setItem("cv-lang", lang); } catch (e) {}
+    if (bewaar) {
+      try { localStorage.setItem("cv-lang", lang); } catch (e) {}
+      zetAdres("lang", en ? "en" : null);
+    }
     taalKnoppen.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.lang === "en") === en)));
     hertelGetallen();
     vertaalLabels(en);
@@ -679,6 +698,7 @@
       a.setAttribute("href", en ? "assets/cv-victor-van-sande-en.pdf" : "assets/cv-victor-van-sande.pdf");
       if (a.closest(".print-noot")) a.textContent = "victorvansande.be/" + a.getAttribute("href");
     });
+    document.documentElement.classList.remove("wacht-taal"); // zie de kop van index.html
     // het voorproefvenster vertaalt zijn eigen ingevulde zinnen mee
     window.dispatchEvent(new Event("cv-layout"));
   };
@@ -688,14 +708,14 @@
   let taalBezig = false;
   taalKnoppen.forEach((b) => b.addEventListener("click", () => {
     if ((b.dataset.lang === "en") === (document.documentElement.lang === "en") || taalBezig) return;
-    if (!document.startViewTransition || geenBeweging()) { applyLang(b.dataset.lang); return; }
+    if (!document.startViewTransition || geenBeweging()) { applyLang(b.dataset.lang, true); return; }
     taalBezig = true;
     wortel.classList.add("taalwissel");
-    const t = document.startViewTransition(() => applyLang(b.dataset.lang));
+    const t = document.startViewTransition(() => applyLang(b.dataset.lang, true));
     t.finished.finally(() => { wortel.classList.remove("taalwissel"); taalBezig = false; });
   }));
-  const savedLang = (() => { try { return localStorage.getItem("cv-lang"); } catch (e) { return null; } })();
-  applyLang(savedLang === "en" ? "en" : "nl");
+  // de kop van index.html koos de taal al: het adres, de eerdere keuze of de browser
+  applyLang(document.documentElement.lang === "en" ? "en" : "nl");
 
   /* ---- Settings menu (mode · language · theme · accessibility in one popover) ---- */
   const setBtn = document.querySelector(".settings-toggle");
@@ -1075,6 +1095,31 @@
     if (im.complete && !im.naturalWidth && im.currentSrc) fout();
   });
 
+  /* ---- Een stuk uit de portfolio delen ----
+     Wie een stuk opent, krijgt ?stuk=<naam> in het adres; bij het sluiten gaat het
+     er weer uit. Zo wijst een doorgestuurde link rechtstreeks naar dat stuk (dec
+     2026, Victors akkoord). De naam is die van de voorproef (data-doc-slug) of het
+     bestand van het beeld. Enkel de portfolio, niet de foto's en de diploma's. */
+  const stukNaam = (knop) => !knop || !knop.closest("#portfolio .design-item") ? null
+    : knop.dataset.docSlug || (knop.dataset.full || "").split("/").pop().replace(/\.\w+$/, "") || null;
+  const gevraagdStuk = (() => { try { return new URLSearchParams(location.search).get("stuk"); } catch (e) { return null; } })();
+  /* Na alle uitgestelde scripts: dan staat de draaiende galerij er al. Het luik gaat
+     open zonder animatie, het stuk komt in het midden (een klik op een kaart opzij
+     draait enkel de galerij) en de gewone klik opent het venster. Wie sluit, staat
+     dus bij de rest van het werk. Een onbekende naam: gewoon de site. */
+  if (gevraagdStuk !== null) document.addEventListener("DOMContentLoaded", () => {
+    const knop = [...document.querySelectorAll("#portfolio .design-item button")].find((k) => stukNaam(k) === gevraagdStuk);
+    if (!knop) { zetAdres("stuk", null); return; }
+    const luik = knop.closest("details"), gal = knop.closest(".gallery");
+    if (luik) luik.open = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      gal.dispatchEvent(new CustomEvent("toon-stuk", { detail: knop.closest(".design-item") }));
+      gal.scrollIntoView({ block: "center", behavior: "instant" });
+      knop.focus({ preventScroll: true });   // daar keert de focus na het sluiten naar terug
+      knop.click();
+    }));
+  });
+
   /* ---- Diploma lightbox ---- */
   const lb = document.querySelector(".lightbox");
   if (lb) {
@@ -1087,17 +1132,19 @@
     lb.setAttribute("aria-modal", "true");
     let lbTerug = null;
     const isEnLb = () => document.documentElement.lang === "en";
-    const open = (src, alt) => {
+    const open = (src, alt, knop) => {
       lbImg.src = src; lbImg.alt = alt || "";
       lb.setAttribute("aria-label", alt || (isEnLb() ? "Image" : "Afbeelding"));
       lbSluit.setAttribute("aria-label", isEnLb() ? "Close" : "Sluiten");
       lbTerug = document.activeElement;
       lb.classList.add("open"); document.body.style.overflow = "hidden";
       lbSluit.focus({ preventScroll: true });
+      zetAdres("stuk", stukNaam(knop));
     };
     const close = () => {
       if (!lb.classList.contains("open")) return;
       lb.classList.remove("open"); document.body.style.overflow = "";
+      zetAdres("stuk", null);
       if (lbTerug && lbTerug.focus) lbTerug.focus({ preventScroll: true });
     };
     lb.addEventListener("keydown", (e) => { if (e.key === "Tab") { e.preventDefault(); lbSluit.focus(); } });
@@ -1111,7 +1158,7 @@
     document.querySelectorAll(".diploma-thumb:not(.doc-link), .doc-btn[data-full]").forEach((t) => {
       const img = t.querySelector("img");
       t.addEventListener("click", () =>
-        open(t.dataset.full || (img && img.src), t.dataset.alt || (img && img.alt)));
+        open(t.dataset.full || (img && img.src), t.dataset.alt || (img && img.alt), t));
     });
     lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest(".lightbox-close")) close(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
@@ -1160,6 +1207,7 @@
     const dicht = () => {
       if (!huidig) return;
       huidig = null;
+      zetAdres("stuk", null);
       docbox.classList.remove("open");
       document.body.style.overflow = "";
       setTimeout(() => { if (!huidig) docbox.hidden = true; }, 260);
@@ -1199,6 +1247,7 @@
       docbox.hidden = false;
       requestAnimationFrame(() => docbox.classList.add("open"));
       document.body.style.overflow = "hidden";
+      zetAdres("stuk", stukNaam(knop));
       sluitKnop.focus();
     };
 

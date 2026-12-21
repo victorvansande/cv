@@ -9,7 +9,14 @@ vraag, dec 2026). Sinds dec 2026 een pagina van het cv (Victors keuze: één sit
 in plaats van twee): live op `https://victorvansande.be/hub/`, de map `hub/` van
 de repo `cv`. De repo `hub` stuurt `victorvansande.github.io/hub/` hierheen door.
 Taal en licht of donker delen de keuze met het cv (`cv-lang`, `cv-modus`), en de
-hub start zoals het cv licht en in het Nederlands. De werkafspraken van het cv
+hub start zoals het cv licht. Sinds 21 dec 2026 volgt ze ook de tekstgrootte, het hogere
+contrast en minder beweging uit de instellingen van het cv (`cv-zoom`, `cv-contrast`,
+`cv-motion`); daarom staan alle lettermaten in rem. De taal zonder keuze volgt de browser,
+met dezelfde functie als het cv (zie `CLAUDE.md`, "Welke taal een bezoeker krijgt").
+
+Een filter is te delen: `?filter=evenement` (of `app`, `gsm`, `jeugdwerk`, `werk`), ook
+samen met `&lang=en`. De maand in de voettekst komt uit `../bijgewerkt.json`, zoals op het
+cv. De overgang van en naar het cv zit in `../overgang.js`. De werkafspraken van het cv
 (`CLAUDE.md`) gelden ook hier.
 
 Geen framework en geen build: `index.html` (inhoud, Nederlands inline en Engels
@@ -93,7 +100,8 @@ heeft dezelfde knop "Naar boven".
 De twee demo's hebben een weg terug naar de hub, "← Alle projecten" (`.naar-hub`,
 naar `../`): op `sleeper/` een vaste pil linksonder in de kleuren van de demo, op
 `thesis/` een link boven de kopregel (een vaste pil lag daar over de cijfers). Beide
-verdwijnen bij het afdrukken. Een nieuwe demo krijgt er ook een.
+verdwijnen bij het afdrukken. Een nieuwe demo krijgt er ook een. In de gsm op de hub valt
+de pil weg (een scriptje eronder): daar opende ze de hub nog eens in het toestel.
 
 ## Inhoud
 

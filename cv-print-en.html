@@ -63,7 +63,10 @@
   .side { width: 52mm; flex: none; }
   .main { flex: 1; min-width: 0; }
 
-  .lbl { font-size: 7pt; font-weight: 600; letter-spacing: 1.3pt; text-transform: uppercase; color: var(--a-eclipse); margin-bottom: 2.4mm; }
+  /* Letterafstand hoogstens .6pt (dec 2026): met 1.3pt lazen programma's die tekst uit
+     een PDF halen (en dus ook systemen voor sollicitaties) "P R O F I E L" als losse
+     letters. Vanaf .1 em tussenruimte denken ze dat er een spatie staat. */
+  .lbl { font-size: 7pt; font-weight: 600; letter-spacing: .6pt; text-transform: uppercase; color: var(--a-eclipse); margin-bottom: 2.4mm; }
   .side .block { margin-bottom: 5mm; }
   .side .block:last-child { margin-bottom: 0; }
 
@@ -241,9 +244,9 @@
         <div class="org"><b>Gekkoo</b><span>playground programmes &amp; holiday camps</span></div>
         <div class="roles">
           <div class="item">
-            <div class="yr">Sep 2026 – present</div>
+            <div class="yr">Sep – Dec 2026</div>
             <div><div class="t">Fundraiser</div>
-            <p class="p">Raising funds from companies and private donors and through project calls, to help finance and grow Gekkoo’s operations.</p></div>
+            <p class="p">Raising funds from companies and private donors and through project calls, to help finance and grow Gekkoo’s operations. This role runs until 31 December 2026.</p></div>
           </div>
           <div class="item">
             <div class="yr">May – Sep 2026</div>

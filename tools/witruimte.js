@@ -13,7 +13,7 @@ const url = process.env.URL || "http://localhost:4322/";
 (async () => {
   const browser = await chromium.launch();
   for (const [w, h] of [[1280, 800], [390, 844]]) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, locale: "nl-BE", timezoneId: "Europe/Brussels" });
     // de showreel speelt bij het eerste bezoek en verbergt de site zolang (dec 2026):
     // zonder dit vond het script geen enkele zichtbare tekst
     await ctx.addInitScript(() => sessionStorage.setItem("vvs-reel-gezien", "1"));

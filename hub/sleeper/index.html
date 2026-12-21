@@ -458,6 +458,9 @@ svg .lbl { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; strok
 <!-- Terug naar de hub (dec 2026, Victors vraag): een vaste pil linksonder, zoals
      "Terug naar mijn cv" op de hub, in de kleuren van deze demo. -->
 <a class="naar-hub" href="../">← <span>Alle projecten</span></a>
+<!-- In de gsm op de hub staat deze pagina in een venster van de hub zelf: daar opende de
+     pil de hub nog eens in het toestel (dec 2026). Dan valt ze weg. -->
+<script>if(self!==top)document.querySelector(".naar-hub").remove();</script>
 <header class="nav">
   <a class="brand" href="#overzicht" aria-label="Slaaptracker, demo"><span>slaap<span class="who">tracker</span></span> <span class="demo-label">demo</span></a>
   <nav class="toc" id="toc" aria-label="Hoofdstukken"></nav>

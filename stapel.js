@@ -379,7 +379,11 @@
     if (op) wortel.dataset.view = "compact";
     else delete wortel.dataset.view;
     if (knop) knop.checked = op;
-    if (bewaar) { try { sessionStorage.setItem("cv-weergave", op ? "compact" : "normaal"); } catch (e) {} }
+    if (bewaar) {
+      try { sessionStorage.setItem("cv-weergave", op ? "compact" : "normaal"); } catch (e) {}
+      // het adres volgt mee, zodat je de compacte versie zo kunt doorsturen (zetAdres in main.js)
+      if (window.zetAdres) window.zetAdres("weergave", op ? "compact" : null);
+    }
     if (op) { huidig = doelStand(); teken(); requestAnimationFrame(pasTekst); }
     // vastklikken pas na een beeld, op de stand waar je nu staat (css: .klikt)
     wortel.classList.remove("klikt");

@@ -16,7 +16,7 @@ const path = require("path");
   await page.evaluate(() => document.fonts.ready);
   // cv-print.html zet na de fonts nog de portretpil met een script
   await page.waitForTimeout(300);
-  await page.pdf({ path: uit, format: "A4", printBackground: true, preferCSSPageSize: true });
+  await page.pdf({ path: uit, format: "A4", printBackground: true, preferCSSPageSize: true, tagged: true });
   await browser.close();
   console.log(uit);
 })();

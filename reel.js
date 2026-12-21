@@ -347,7 +347,11 @@
     dlg.showModal();
     // als intro de focus op de showreel zelf, niet op de pauzeknop: anders staat
     // er meteen een focusring rond, terwijl niemand iets aanraakte
-    if (auto) { dlg.tabIndex = -1; dlg.focus({ preventScroll: true }); }
+    if (auto) {
+      dlg.tabIndex = -1; dlg.focus({ preventScroll: true });
+      // pas nu telt hij als gezien: een maand lang speelt hij niet opnieuw (kop van index.html)
+      try { localStorage.setItem("vvs-reel-laatst", String(Date.now())); } catch (e) {}
+    }
     maat();
     T = 0; spelen = true; vorig = null; zetKnop();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(lus);
@@ -432,11 +436,14 @@
     window.__reelAuto = true;
     if (wortel.dataset.view === "compact") wortel.classList.remove("reel-auto");
     else {
-      const dop = new Promise((r) => setTimeout(r, 1200));
+      const dop = new Promise((r) => setTimeout(r, Math.max(0, Math.min(1200, 2000 - performance.now()))));
       Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), dop]).then(() => {
         if (!wortel.classList.contains("reel-auto")) return;
-        // in een achtergrondtab loopt de klok traag: dan meteen de site
-        if (document.visibilityState !== "visible") { wortel.classList.remove("reel-auto"); return; }
+        /* In een achtergrondtab loopt de klok traag: dan meteen de site. Ook als het
+           laden al meer dan twee seconden duurde (een trage gsm of verbinding): dan zou
+           de bezoeker nog eens 8 s wachten op wat hij kwam lezen (dec 2026). Zo werkt het
+           ook in Safari, dat de snelheid van de verbinding niet meldt. */
+        if (document.visibilityState !== "visible" || performance.now() > 1990) { wortel.classList.remove("reel-auto"); return; }
         open(true);
       });
     }

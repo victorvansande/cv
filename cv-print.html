@@ -63,7 +63,10 @@
   .side { width: 52mm; flex: none; }
   .main { flex: 1; min-width: 0; }
 
-  .lbl { font-size: 7pt; font-weight: 600; letter-spacing: 1.3pt; text-transform: uppercase; color: var(--a-eclipse); margin-bottom: 2.4mm; }
+  /* Letterafstand hoogstens .6pt (dec 2026): met 1.3pt lazen programma's die tekst uit
+     een PDF halen (en dus ook systemen voor sollicitaties) "P R O F I E L" als losse
+     letters. Vanaf .1 em tussenruimte denken ze dat er een spatie staat. */
+  .lbl { font-size: 7pt; font-weight: 600; letter-spacing: .6pt; text-transform: uppercase; color: var(--a-eclipse); margin-bottom: 2.4mm; }
   .side .block { margin-bottom: 5mm; }
   .side .block:last-child { margin-bottom: 0; }
 
@@ -241,9 +244,9 @@
         <div class="org"><b>Gekkoo</b><span>speelpleinwerking &amp; vakantiekampen</span></div>
         <div class="roles">
           <div class="item">
-            <div class="yr">sep 2026 – heden</div>
+            <div class="yr">sep – dec 2026</div>
             <div><div class="t">Fondsenwerver</div>
-            <p class="p">Fondsen werven bij bedrijven en particulieren en via projectoproepen, om de werking van Gekkoo mee te financieren en verder uit te bouwen.</p></div>
+            <p class="p">Fondsen werven bij bedrijven en particulieren en via projectoproepen, om de werking van Gekkoo mee te financieren en verder uit te bouwen. Deze rol loopt tot en met 31 december 2026.</p></div>
           </div>
           <div class="item">
             <div class="yr">mei – sep 2026</div>

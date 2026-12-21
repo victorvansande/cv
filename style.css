@@ -138,6 +138,9 @@ ul { padding: 0; list-style: none; }
 }
 .skip-link:focus { top: 12px; }
 
+/* Engels in aantocht: de Nederlandse tekst uit de html niet eerst tonen (kop van index.html) */
+:root.wacht-taal [data-i18n] { visibility: hidden; }
+
 /* ---------- Navigatie ---------- */
 .nav {
   position: sticky; top: 0; z-index: 100;
@@ -168,11 +171,11 @@ ul { padding: 0; list-style: none; }
   /* het gsm-menu draagt het glas ook dicht (onzichtbaar), zodat de tint niet
      verspringt terwijl het uitvaagt */
   .nav .settings-pop {
-    background: color-mix(in srgb, var(--c-bg) 72%, transparent);
+    background: color-mix(in srgb, var(--c-bg) 78%, transparent);
     -webkit-backdrop-filter: blur(18px) saturate(1.6);
     backdrop-filter: blur(18px) saturate(1.6);
   }
-  :root[data-mode="light"] .nav .settings-pop { background: color-mix(in srgb, var(--c-bg) 74%, transparent); }
+  :root[data-mode="light"] .nav .settings-pop { background: color-mix(in srgb, var(--c-bg) 82%, transparent); }
   @media (max-width: 900px) {
     .nav .nav-links {
       background: color-mix(in srgb, var(--c-bg) 72%, transparent);
@@ -239,9 +242,12 @@ ul { padding: 0; list-style: none; }
    bij elke stap een stukje op, en klikte je bij snel na elkaar inzoomen naast
    het plusje. Ook de bediening van de browser zelf zoomt niet mee. */
 .settings-pop { font-size: 15px; }
+/* Tekst in het paneel in --c-soft, niet in --c-dim (dec 2026): op glas over de donkere
+   hero haalde de gedempte tint in licht maar 2,1 tot 3,5:1. Samen met een iets dichter
+   glas (82 % licht, 78 % donker) blijft het op elke foto boven 4,5:1. */
 .settings-pop h4 {
   font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--c-dim); margin: 0 0 10px;
+  color: var(--c-soft); margin: 0 0 10px;
 }
 .settings-pop h4:not(:first-child) { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgb(var(--c-edge) / .1); }
 .a11y-row, .zoom-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 14.5px; cursor: pointer; }
@@ -260,7 +266,7 @@ ul { padding: 0; list-style: none; }
 .a11y-row input:focus-visible + .sw { outline: 2px solid var(--c-acc); outline-offset: 2px; }
 /* taalkeuze in de instellingen: twee knoppen naast elkaar, de gekozen gevuld */
 .taal-keuze { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; margin-bottom: 4px; border: 1px solid rgb(var(--c-edge) / .18); border-radius: var(--r-s); }
-.taal-keuze button { min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-xs); background: none; color: var(--c-dim); font: inherit; font-size: 15px; cursor: pointer; transition: background .2s, color .2s; }
+.taal-keuze button { min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-xs); background: none; color: var(--c-soft); font: inherit; font-size: 15px; cursor: pointer; transition: background .2s, color .2s; }
 .taal-keuze button[aria-pressed="true"] { background: rgb(var(--c-edge) / .12); color: var(--c-ink); font-weight: 600; }
 @media (hover: hover) { .taal-keuze button:hover { color: var(--c-ink); } }
 .taal-keuze button:focus-visible { outline: 2px solid var(--c-acc); outline-offset: 1px; }
@@ -269,7 +275,7 @@ ul { padding: 0; list-style: none; }
 .zoom-btn:disabled { opacity: .35; cursor: default; }
 .zoom-val { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; font-size: 14.5px; }
 .set-action { display: block; padding: 10px 12px; border: 1px solid rgb(var(--c-edge) / .18); border-radius: var(--r-s); text-decoration: none; font-size: 14.5px; font-weight: 600; }
-.set-action-sub { display: block; font-weight: 400; font-size: 13.5px; color: var(--c-dim); }
+.set-action-sub { display: block; font-weight: 400; font-size: 13.5px; color: var(--c-soft); }
 
 /* knop voor de lichte versie: in de donkere versie staat er een zon, in de
    lichte een maan, dus het icoon toont waar je naartoe gaat */
@@ -1522,6 +1528,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .lint-sep { fill: var(--g-bg); }
 .lint-pil { fill: var(--g-bg); }
 .footer .footer-inner { display: flex; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 32px; border-top: 1px solid var(--g-line); font-size: .87rem; color: var(--g-dim); }
+/* de knop "Naar boven" zweeft hier op de hoogte van deze regel: laat er plaats voor,
+   anders lag hij over de naamsvermelding (dec 2026) */
+@media (min-width: 701px) { .footer .footer-inner { padding-right: calc(var(--gutter) + 9.4rem); } }
 .footer-meta span + span::before, .footer-links > * + *::before { content: "·"; margin: 0 8px; }
 .footer-links a { text-decoration: none; }
 .footer-links a:hover { text-decoration: underline; }
@@ -2156,6 +2165,23 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 @media (prefers-reduced-motion: reduce) { .nav::before { transition: none; } }
 :root[data-motion="reduce"] .nav::before { transition: none; }
 
+/* ---------- Van het cv naar de hub ----------
+   overgang.js (in de kop van beide pagina's): de nieuwe pagina opent als een eclips
+   vanuit de "12" op de kaart van de hub, en die "12" groeit uit tot die in de titel.
+   Staat met dezelfde regels in hub/style.css: samen aanpassen. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+:root.overgang::view-transition-old(root),
+:root.overgang::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root.overgang::view-transition-new(root) {
+  -webkit-mask-image: radial-gradient(circle at var(--vx) var(--vy), #000 var(--vr), transparent calc(var(--vr) + 140px));
+          mask-image: radial-gradient(circle at var(--vx) var(--vy), #000 var(--vr), transparent calc(var(--vr) + 140px));
+}
+:root.overgang::view-transition-group(aantal) { animation-duration: .7s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+:root.overgang::view-transition-old(aantal),
+:root.overgang::view-transition-new(aantal) { animation-duration: .4s; }
+/* WebKit: glas zonder vervaging in het beeld, zoals bij de wissel licht/donker hierboven */
+:root.overgang-dek .nav.nav::before { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); transition: none; }
+
 /* ---------- Mega subtiel (Victors keuze uit voorstellen op video, nov 2026) ----------
    Kleine bewegingen die enkel iets bevestigen: waar je bent, dat je klikte, wat er
    wisselt. Telkens kort, en niets bij minder beweging. */
@@ -2402,4 +2428,21 @@ dialog.reel.auto .reel-over { display: inline; font-size: 12px; font-weight: 600
      kringverwijzing en valt stil weg. */
   --g-dim: color-mix(in oklab, var(--g-soft) 70%, var(--g-ink));
   --g-line: color-mix(in oklab, var(--g-bg), #000 14%);
+}
+
+/* ---------- Windows met hoog contrast ----------
+   In die stand vervangt de browser elke achtergrondkleur door die van het systeem:
+   wat enkel met een vlak aangeeft of het aan of gekozen is, verdwijnt (dec 2026). Hier
+   krijgen die onderdelen een rand of een systeemkleur. */
+@media (forced-colors: active) {
+  .a11y-row .sw { border: 1px solid ButtonText; box-sizing: border-box; }
+  .a11y-row .sw::after { left: 2px; top: 2px; background: ButtonText; forced-color-adjust: none; }
+  .a11y-row input:checked + .sw { background: Highlight; border-color: Highlight; forced-color-adjust: none; }
+  .a11y-row input:checked + .sw::after,
+  :root[data-mode="light"] .a11y-row input:checked + .sw::after { background: HighlightText; }
+  .taal-keuze button[aria-pressed="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .taal-lat i { border-color: GrayText; }
+  .taal-lat i.aan { background: CanvasText; border-color: CanvasText; forced-color-adjust: none; }
+  .ess-stip::before { background: GrayText; forced-color-adjust: none; }
+  .ess-stip[aria-current="true"]::before { background: Highlight; }
 }

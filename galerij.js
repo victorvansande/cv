@@ -443,6 +443,12 @@
     };
     const normaliseer = () => { rot = ((rot % n) + n) % n; };
     const naar = (r) => { doel = r; loop(); };
+    // main.js ("Een stuk uit de portfolio delen"): zet een stuk meteen in het midden
+    gal.addEventListener("toon-stuk", (e) => {
+      const i = items.indexOf(e.detail);
+      if (i < 0) return;
+      maat(); rot = i; vel = 0; doel = null; teken();
+    });
     vorige.addEventListener("click", () => naar(Math.round(rot) - 1));
     volgende.addEventListener("click", () => naar(Math.round(rot) + 1));
     view.addEventListener("keydown", (e) => {

@@ -395,6 +395,24 @@ het ontwerp en over de stappen bij een wijziging.
   inleiding, onderaan gelijk met de inhoudstafel (Victors opmerking: veel wit links
   onder); de streep onder de intro scheidt de kaarten. En "Open de app" staat bij twee
   kaarten naast elkaar op dezelfde hoogte.
+- **Verbeteringen na een frisse blik** (21 dec 2026; Claude deed 18 voorstellen, Victor
+  koos er acht: 3, 4, 5, 6, 7, 14, 15 en 16). Gebouwd: PDF's die machines goed lezen
+  (kleinere letterafstand in de labels, getagd, tekst in de vijf presentaties die enkel
+  uit beelden bestonden); de taal volgt een link (`?lang=en`) of de browser; tekst in de
+  instellingen in de gewone in plaats van de gedempte tint en iets dichter glas (82 % in
+  licht, 78 % in donker; eerst 74 en 72), zodat ze op elke foto 4,5:1 haalt; de voettekst
+  houdt plaats vrij voor "Naar boven"; de hub volgt tekstgrootte, contrast en minder
+  beweging van het cv; de intro speelt hoogstens één keer per maand en niet op een trage
+  verbinding; deelbare links naar de compacte versie, een stuk uit de portfolio en een
+  filter op de hub; assistenten mogen de site lezen als iemand erom vraagt; de overgang
+  naar de hub. Hoe het werkt, staat in CLAUDE.md.
+  Nog niet beslist: de teksten die in januari niet meer kloppen (zie CLAUDE.md), de
+  bijschriften bij de portfolio, de volgorde van de projecten op de hub volgens de
+  doelrollen, een knop "Bewaar contact", camera, lens en film bij de foto's, en een
+  bijschrift met de volgende zonsverduistering. Eerst uitleg gevraagd: een automatische
+  controle met kleinere bestanden bij elke push, een link per sollicitatie met
+  bezoekcijfers zonder cookies, en een eigen mailadres op het domein. Bouw die niet
+  zonder zijn akkoord.
 - **Instellingen: een tandwiel** (dec 2026, Victors opmerking): het icoon met
   drie schuifjes leek op gsm te hard op het hamburgermenu ernaast (beide
   horizontale lijntjes), zodat hij soms het verkeerde aantikte. Een tandwiel
@@ -503,9 +521,10 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
-| Intro bij het eerste bezoek | De showreel speelt vanzelf (zo'n 7 s) en gaat over in de site: een cirkel met een zachte rand opent vanuit de zon in de hero (1,6 s), de hero zakt op zijn plaats; "Overslaan", elke klik, scroll, veeg of toets slaat over. Eenmaal per sessie, niet bij minder beweging, in de compacte weergave of bij een link naar een sectie (dec 2026, Victors vraag; eerst de "Drukproef") | Bam bam bam: een snelle inleiding die niemand ophoudt |
+| Intro bij het eerste bezoek | De showreel speelt vanzelf (zo'n 7 s) en gaat over in de site: een cirkel met een zachte rand opent vanuit de zon in de hero (1,6 s), de hero zakt op zijn plaats; "Overslaan", elke klik, scroll, veeg of toets slaat over. Hoogstens één keer per maand (eerst in elk nieuw tabblad), niet bij minder beweging, in de compacte weergave, bij een link naar een sectie of een stuk, bij databesparing of als het laden traag gaat (dec 2026, Victors vraag; eerst de "Drukproef") | Bam bam bam: een snelle inleiding die niemand ophoudt |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf loopt |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
+| Van het cv naar de hub en terug | De nieuwe pagina opent als een eclips (0,85 s) vanuit de "12" op de hubkaart, en die "12" groeit uit tot de "12" in de titel van de hub. Met de knop Terug krimpt ze weer op de kaart. Niets bij minder beweging; zonder ondersteuning (Firefox) opent gewoon de pagina (dec 2026, Victors akkoord) | Dezelfde eclips als de wissel licht/donker: het voelt als één site |
 | Lijntje onder het menu (pc) | Glijdt in 0,32 s naar het hoofdstuk in beeld | Toont rustig waar je bent |
 | Knoppen bij indrukken | Heel even 3 % kleiner (`scale`) | Je voelt dat je klikte, ook op gsm zonder hover |
 | Icoon licht/donker | Een zon in het accent van het hoofdstuk in beeld (sinds 21 dec 2026, Victors vraag: ze kleurt mee zoals de achtergrond en het lijntje onder het menu, 0,9 s; in de hero goud); in donker schuift er een maan voor (er blijft een sikkel over), in licht schuift ze ernaast. Tegelijk met de eclips, 0,55 s. Dezelfde als op de hub (dec 2026, Victors vraag; eerst een zon met stralen en een maansikkel die van plaats wisselden) | Een kleine eclips in het knopje zelf |
@@ -761,7 +780,8 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 
 1. Site in het Nederlands (`index.html`) en in het Engels (`i18n.js`), in Victors
    schrijfstijl. Feiten en cijfers ongewijzigd laten tenzij Victor ze aanpast.
-2. Een datum: ook `data-periode` op de `.row-when` (de duur wordt berekend).
+2. Een datum: ook `data-periode` op de `.row-when` (de duur wordt berekend). Een rol
+   met een einddatum: het getal van de maand, niet `/nu`.
 3. De kaart in de compacte weergave als die tekst daar ook staat.
 4. Alle drie de PDF's en, bij naam of rol, de linkafbeelding.
 
