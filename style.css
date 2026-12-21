@@ -348,15 +348,18 @@ ul { padding: 0; list-style: none; }
    Bij hover schuiven de lijnen 1,5 px uit elkaar, de kant op waar ze straks
    verdwijnen. */
 .burger svg { display: block; overflow: visible; }
-.burger path { stroke-dasharray: 1 1; transition: stroke-dashoffset .2s cubic-bezier(.55, 0, .75, .4), translate .3s var(--ease); }
-.burger .b-boven { stroke-dashoffset: 0; transition-delay: .16s, 0s; }
-.burger .b-onder { stroke-dashoffset: 0; transition-delay: .2s, 0s; }
-.burger .b-kruis { stroke-dashoffset: 1; }
-.burger .b-k2 { transition-delay: .05s; }
-.burger.on .b-boven { stroke-dashoffset: -1; transition-delay: 0s; }
-.burger.on .b-onder { stroke-dashoffset: 1; transition-delay: .03s; }
-.burger.on .b-kruis { stroke-dashoffset: 0; transition: stroke-dashoffset .26s var(--ease) .15s; }
-.burger.on .b-k2 { transition-delay: .21s; }
+/* Wat ingetrokken is, gaat ook echt weg (opacity, zodra het streepje op nul staat): Safari
+   tekent van een streepje zonder lengte nog de ronde uiteinden, en dan stonden er twee
+   losse puntjes onder de lijnen (dec 2026, Victors iPhone). */
+.burger path { stroke-dasharray: 1 1; transition: stroke-dashoffset .2s cubic-bezier(.55, 0, .75, .4), opacity 0s, translate .3s var(--ease); }
+.burger .b-boven { stroke-dashoffset: 0; transition-delay: .16s, .16s, 0s; }
+.burger .b-onder { stroke-dashoffset: 0; transition-delay: .2s, .2s, 0s; }
+.burger .b-kruis { stroke-dashoffset: 1; opacity: 0; transition-delay: 0s, .2s, 0s; }
+.burger .b-k2 { transition-delay: .05s, .25s, 0s; }
+.burger.on .b-boven { stroke-dashoffset: -1; opacity: 0; transition-delay: 0s, .2s, 0s; }
+.burger.on .b-onder { stroke-dashoffset: 1; opacity: 0; transition-delay: .03s, .23s, 0s; }
+.burger.on .b-kruis { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .26s var(--ease) .15s, opacity 0s .15s; }
+.burger.on .b-k2 { transition-delay: .21s, .21s; }
 @media (hover: hover) {
   .burger:not(.on):hover .b-boven { translate: 1.5px 0; }
   .burger:not(.on):hover .b-onder { translate: -1.5px 0; }
@@ -935,7 +938,10 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    stapel.js zet de kaarten in beweging; hier enkel de opbouw. Elke kaart
    draagt een palet .g-*, dus ook de lichte versie werkt vanzelf. */
 .stack { display: none; }
-:root[data-view="compact"] .stack { display: block; height: calc((var(--n, 8) - 1) * var(--scherm, 100vh) + var(--scherm, 100vh) - 60px); }
+/* --stap: hoeveel je scrolt voor één kaart. Op de pc een schermhoogte, op een
+   aanraakscherm minder (verderop, "Vegen op gsm en tablet"). */
+.stack { --stap: var(--scherm, 100vh); }
+:root[data-view="compact"] .stack { display: block; height: calc((var(--n, 8) - 1) * var(--stap) + var(--scherm, 100vh) - 60px); }
 /* Geen losse footer onder de stapel: de inhoud ervan verschijnt op de laatste
    kaart in de stapel zelf (.stack-voet). */
 
@@ -953,7 +959,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    eerste opbouw koos Chrome de footer als doel en bleef hij daar hangen. */
 :root[data-view="compact"].klikt { scroll-snap-type: y mandatory; scroll-padding-top: 60px; }
 :root[data-view="compact"] .stack { position: relative; }
-.stack-snap { position: absolute; left: 0; width: 1px; height: 1px; top: calc(var(--i) * var(--scherm, 100vh)); scroll-snap-align: start; pointer-events: none; }
+.stack-snap { position: absolute; left: 0; width: 1px; height: 1px; top: calc(var(--i) * var(--stap)); scroll-snap-align: start; pointer-events: none; }
 .stack-stage { position: sticky; top: 60px; height: calc(var(--scherm, 100vh) - 60px); overflow: hidden; }
 /* Op de pc staat de kaart wat lager (eerst 5vh): de ruimte erboven en eronder
    is nu in evenwicht, en de vervaagde kaarten die al voorbij zijn krijgen
@@ -990,7 +996,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .stack-back { transform: rotateY(180deg); display: flex; flex-direction: column; padding: clamp(20px, 2.6vw, 32px); gap: 12px; }
 .stack-back-kop { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 16px; row-gap: 4px; }
 .stack-back-kop .label { grid-column: 1 / -1; }
-.stack-back-kop .stack-title { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+.stack-back-kop .stack-title, .stack-back-kop .stack-title.stack-title-lang { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
 .stack-back-inhoud { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; font-size: var(--t-ui);
   scrollbar-width: none; }
 .stack-back-inhoud::-webkit-scrollbar { display: none; }
@@ -1008,11 +1014,20 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   transition: width .2s var(--ease-hover), margin-left .2s var(--ease-hover); }
 @media (hover: hover) { .stack-scroll:hover i { width: 6px; margin-left: -3px; } }
 .stack-scroll.sleept i { width: 6px; margin-left: -3px; }
+/* Dezelfde lijn onder de kop op elke achterkant (dec 2026): die van het eerste blok zelf
+   scrolde mee weg, en bij de masterproef, Over mij en Contact stond er geen, zodat de
+   inhoud daar tegen de titel plakte. */
+.stack-back-inhoud { border-top: 1px solid var(--g-line); }
+.stack-back-inhoud > :first-child { margin-top: 0; border-top: 0; }
+.stack-back-inhoud > :first-child > :first-child { border-top: 0; }
+.stack-back-inhoud > :first-child:is(.numbers, .prose) { padding-top: 16px; }
 .stack-back-inhoud > * + * { margin-top: 16px; }
-.stack-back-inhoud .row { grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 12px 0; }
+/* 150: "sep 2026 – dec 2026" op één regel */
+.stack-back-inhoud .row { grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 12px 0; }
 .stack-back-inhoud .row :is(h3, h4) { font-size: var(--t-basis); }
 .stack-back-inhoud .facts, .stack-back-inhoud .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin-top: 0; padding-top: 0; border: 0; }
 .stack-back-inhoud .cols-3 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 701px) { .stack-back-inhoud .facts > :nth-child(2) { border-top: 0; } } /* twee naast elkaar */
 /* contact op de achterkant: label boven de waarde, alles links. Naast elkaar
    paste het niet in de smallere kaart: op Victors iPhone brak het mailadres af,
    stond het pijltje op een eigen regel en liep de locatie rechts over twee regels. */
@@ -1024,7 +1039,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 @media (prefers-reduced-motion: reduce) { .stack-flip { transition: none; } }
 :root[data-motion="reduce"] .stack-flip { transition: none; }
 .stack-body { padding: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; min-width: 0; }
-.stack-title { font-family: var(--font-head); font-weight: 800; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: .92; text-transform: uppercase; }
+/* regelafstand 1.08 (dec 2026, Victors iPhone): met .92 stonden twee regels zo dicht op
+   elkaar dat de komma van "3 diploma's, 2x met" in de regel eronder viel */
+.stack-title { font-family: var(--font-head); font-weight: 800; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.08; text-transform: uppercase; }
 /* Het portret op de eerste kaart (Victors keuze C, nov 2026). Op de pc vult
    het de lege ruimte bovenaan het tekstvlak: .stack-naam valt weg
    (display: contents), het portret gaat vooraan en duwt de rest naar onder.
@@ -1049,7 +1066,12 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    krijgen ze een eigen laag, en WebKit verborg die niet mee met de voorkant:
    op de iPhone stonden ze gespiegeld op de achterkant. Daarom vervagen ze
    zodra de kaart draait, en komen ze pas terug als de voorkant weer in beeld is. */
-.stack-card.gedraaid .stack-hoek { opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility 0s linear .15s; }
+.stack-card.gedraaid .stack-hoek, .stack-card.bedekt .stack-hoek { opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility 0s linear .15s; }
+/* bedekt: van een kaart die onder de volgende zit, steekt enkel een randje uit, en daar
+   stond dan een stukje van een rondje in */
+.stack-card.bedekt .stack-hoek { transition-duration: .2s, 0s; }
+/* Geen tik zolang een kaart onderweg is of zich omdraait (stapel.js) */
+.stack-stage.onderweg :is(.stack-card, .stack-ui, .stack-voet), .stack-card.draait { pointer-events: none !important; }
 .stack-hoek a { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .stack-hoek a {
   display: inline-flex; align-items: center; height: 44px; max-width: 44px; padding: 0 13px; overflow: hidden;
@@ -1148,13 +1170,18 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .stack-front .stack-body { position: absolute; left: 0; right: 0; top: var(--foto); bottom: 0; }
   .stack-back-inhoud .facts, .stack-back-inhoud .contact-list { grid-template-columns: minmax(0, 1fr); }
   .stack-back-inhoud .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  /* "Terug" op de regel van het label, op elke kaart op dezelfde plek; de titel krijgt de
+     volle breedte. Ernaast brak "Een wetenschappelijke blik op mensenwerk" in vier regels. */
+  .stack-back-kop .label { grid-column: 1; grid-row: 1; align-self: center; }
+  .stack-back-kop .stack-terug { grid-column: 2; grid-row: 1; }
+  .stack-back-kop .stack-title { grid-column: 1 / -1; grid-row: 2; }
   .stack-body { justify-content: flex-start; padding-top: 20px; }
   .stack-naam { display: flex; align-items: center; gap: 12px; }
   .stack-portret { order: 0; margin: 0; flex: none; width: 56px; height: 56px; aspect-ratio: auto; border-radius: var(--r-m); }
   .stack-front .stack-portret img { position: static; width: 100%; height: 100%; }
   /* de knoppen altijd onderaan, op dezelfde plek in elke kaart, hoe lang de
      tekst erboven ook is */
-  .stack-body .btn-row { margin-top: auto; padding-top: 12px; }
+  .stack-body .btn-row { margin-top: auto; }
   .stack-text { font-size: var(--t-ui); display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
 }
 /* lage gsm (iPhone SE en kleiner): de foto iets lager, anders bleef er onder de
@@ -1172,6 +1199,44 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .stack-card:first-of-type .stack-front { --foto: 20%; }
   .stack-card:first-of-type .stack-front .label { display: none; } /* de zoekzin gaat voor */
 }
+
+/* ---------- Vegen op gsm en tablet (dec 2026, Victors iPhone) ----------
+   Safari scrolde de stapel stroef. Hier wat dat licht maakt; de rest staat in
+   stapel.js (raak): geen naloop en geen waas die elk beeld opnieuw getekend wordt. */
+.stack-waas { display: none; }
+@media (hover: none), (pointer: coarse) {
+  /* 62 % van een schermhoogte per kaart: ze komt sneller aan dan je vinger veegt. Eén veeg
+     is altijd één kaart (snap-stop), anders vloog je er met deze kortere weg over. */
+  .stack { --stap: calc(var(--scherm, 100vh) * .62); }
+  .stack-snap { scroll-snap-stop: always; }
+  .stack-waas { display: block; position: absolute; inset: 0; border-radius: var(--r-xl); background: #000; opacity: 0; pointer-events: none; }
+  /* De rondjes effen in de tint van de kaart, geen glas: Safari laat de vervaging weg
+     zolang de kaart beweegt, dus het mailicoon stond er eerst doorzichtig en kreeg pas
+     daarna zijn kleur. */
+  .stack-stage .stack-card .stack-hoek a {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: color-mix(in srgb, var(--g-bg) 86%, transparent);
+  }
+}
+/* Met een ingeschoven adresbalk is het venster van een iPhone hoger dan de stapel
+   rekent (lvh tegenover svh): de pagina was dan zo'n 90 px te kort, en de laatste kaart
+   bleef even ver onder haar plaats hangen. Elders is dat verschil nul. */
+@supports (height: 100svh) {
+  :root[data-view="compact"] main { padding-bottom: calc(100lvh - 100svh); }
+}
+/* Een eigen, effen grond voor het podium: het kleeft onderaan het scherm, en Safari nam
+   voor de strook rond de adresbalk een staal van wat daar toevallig stond, zoals de
+   schaduw van een kaart die passeerde (een grijze balk). */
+.stack-stage { background: var(--g-bg); }
+/* Het staal voor Safari (main.js, bij zetRand): vast tegen de rand en met een echte
+   achtergrondkleur, maar geknipt tot tekst die er niet is, dus er wordt niets getekend. */
+.safari-strook { position: fixed; left: 0; right: 0; height: 12px; z-index: 101; -webkit-background-clip: text; background-clip: text; }
+.safari-strook.boven { top: 0; }
+.safari-strook.onder { bottom: 0; }
+/* De menubalk op de effen grond van de compacte weergave: het glas maakt alles eronder
+   38 % helderder, en dat gaf hier een gelig wit vlak tegen het beige. Met 1.27 valt de
+   balk samen met de pagina; de kaarten schijnen er nog altijd doorheen. */
+:root[data-view="compact"][data-mode="light"] .nav { --glas: blur(20px) saturate(1.6) contrast(.55) brightness(1.27); }
 
 /* ---------- Lenticulaire carrousel (fotografie) ----------
    galerij.js zet .is-lenti op de galerij; zonder script blijft het
@@ -1643,7 +1708,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 @media print {
   .print-noot { display: block; margin: 0 0 16px; padding: 8px 12px; border: 1px solid #999; border-radius: var(--r-s); font-size: var(--t-klein); color: #000; }
   .print-noot a { color: #000; font-weight: 600; }
-  .bg-laag, .scrol-schild, .naar-boven, .nav-cv, .stack, .lint, .luiken, .org-foto,
+  .bg-laag, .scrol-schild, .safari-strook, .naar-boven, .nav-cv, .stack, .lint, .luiken, .org-foto,
   .btn, .btn-row, .doc-btn, .ref-knop, .ref-citeer, .kort-knop, .mp-knop, .mp-pijl-plek,
   .ess-pijl, .ess-stip, .ess-streepjes, .refbox, .mailkeuze { display: none !important; }
   .paneel.paneel { background: none; padding: 0; border-radius: 0; }
@@ -2353,8 +2418,7 @@ img.foto-weg { visibility: hidden; }
   .cols-2.paneel { padding: 16px 16px 20px; }
   .org.paneel > .rows { border-top-color: color-mix(in oklab, var(--g-acc) 18%, transparent); }
 }
-/* op de achterkant van de compacte kaarten geen vlak: daar is de kaart zelf al het vlak */
-.stack-back-inhoud .paneel { background: none; padding: 0; border-radius: 0; }
+/* op de achterkant van de compacte kaarten geen vlak: stapel.js haalt de klasse daar weg */
 /* in licht is het paneel donkerder dan de grond: de gedempte tekst (datums,
    scholen, bijschriften) haalde daar 4,2 tot 4,3 en geen 4,5 (audit dec 2026),
    dus op het paneel een tikje dieper */

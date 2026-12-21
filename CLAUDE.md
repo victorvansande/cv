@@ -372,6 +372,22 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   het laden een verkeerd doel en bleef hij daar hangen. Het menu volgt de kaart in beeld (`zetNav` in `stapel.js`: het hoofdstuk van haar "Lees verder", de masterproef onder Opleiding, de eerste kaart en KSA zonder item); `main.js` kiest in de compacte weergave niet, anders won altijd Contact (nov 2026 gezien en hersteld). De voortgang rekent
   vanaf de lijn waar het podium kleeft (`plak()`, de top van `.stack-stage`,
   60 px), niet vanaf de bovenrand van het scherm.
+  **Op gsm en tablet** (22 dec 2026, Victor vond het vegen stroef op zijn iPhone;
+  `raak` in `stapel.js`, css onder "Vegen op gsm en tablet"): een kaart is daar 62 % van
+  de schermhoogte scrollen (`--stap` op `.stack`; op de pc een volledig scherm) met
+  `scroll-snap-stop: always`, dus één veeg is één kaart; ze volgt de vinger zonder
+  nabeweging, en in plaats van een `filter` op de foto's (blur en helderheid, duur in
+  WebKit) ligt er een zwarte waas over de vorige kaarten (`.stack-waas`). De rondjes
+  rechtsboven zijn er bijna dekkend in plaats van glas: Safari tekende het glas pas na
+  de draai, dus ze stonden eerst doorzichtig. Meet nooit opnieuw bij elke `resize`: iOS
+  stuurt die ook als de adresbalk inschuift (`bijMaat`).
+  **Geen tik tussen twee kaarten** (`.onderweg` op `.stack-stage`, en `.draait` op een
+  kaart die omdraait): een kaart die nog inschuift, liet een tik door naar de knop van
+  de kaart eronder, en zo belandde Victor op de portfolio. "Lees verder" springt sinds dan
+  ook meteen naar zijn sectie (`behavior: "instant"`): met de zachte scroll van de site
+  gleed je langs de andere, en wie het scherm intussen aanraakte, bleef daar hangen.
+  Op de achterkant verliest de kopie de klasse `paneel` (een vlak op een kaart die zelf al
+  een vlak is, las als een vlek), en opent ze met één lijn onder de kop.
   Pijlen naar de vorige en volgende kaart (dec 2026, Victors vraag): één gedeelde
   knop (`.stack-pijlen`) onderaan op de lijn van de teller, rechts gelijk met de
   rand van de kaart, achter de kaarten zoals de teller; niet onder 700 px. In het
@@ -514,7 +530,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   dan herrekent elk beeld de stijl van de hele pagina. `body` krijgt dezelfde mengkleur
   rechtstreeks als `background-color` (`zetRand` in main.js, dec 2026): Safari op de iPhone
   kleurt daarmee de strook achter het uur en die onder de adresbalk, en die bleven anders
-  beige. `theme-color` springt mee per sectie, voor oudere iPhones en Chrome op Android. Zonder script houdt elke
+  beige. Achter het uur volstaat dat niet, want daar kleeft de menubalk: van een vast
+  element onthoudt Safari de kleur tot er een bijkomt of weggaat. Daarom legt main.js op
+  iPhone en iPad een onzichtbaar strookje bovenaan (`.safari-strook`, in de compacte
+  weergave ook onderaan) in de tint van de menubalk, en vervangt het bij elke nieuwe
+  kleur (`verfStrook`, 22 dec 2026). Geen WebKit in de cloud: enkel op een echte iPhone
+  na te kijken. `theme-color` springt mee per sectie, voor oudere iPhones en Chrome op Android. Zonder script houdt elke
   sectie haar vaste achtergrond; in de compacte weergave staat de laag uit. Wie een
   sectie toevoegt, geeft ze een `.grade` met palet op die plaats, dan doet ze vanzelf mee.
 - **CV (PDF) in de menubalk** (`.nav-cv`, dec 2026, Victors vraag): sinds zijn keuze B enkel het downloadicoon in een knop zoals het zonnetje (de tekst voor schermlezers en als tooltip), boven

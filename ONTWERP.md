@@ -685,6 +685,19 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
   bovenkant van de hoofdletters op dezelfde hoogte, en waar de tekst korter is,
   de laatste regel op de onderlijn van de titel (Victors vraag, nov 2026).
 
+- **Compacte weergave: titels op regelhoogte 1,08** (Victors vraag, 22 dec 2026; eerst
+  .92). Op twee regels viel de komma van "3 diploma's, 2x" over de regel eronder. Geldt
+  voor elke kaart, voor- en achterkant.
+
+- **Compacte weergave op gsm: één veeg is één kaart** (22 dec 2026, Victor vond het
+  scrollen stroef). De weg tussen twee kaarten is er 62 % van het scherm in plaats van
+  een volledig scherm, de kaart volgt de vinger zonder nabeweging, en de vorige kaarten
+  worden donkerder in plaats van wazig. Op de pc blijft alles zoals het was.
+
+- **Compacte weergave: geen glas voor de rondjes op gsm** (22 dec 2026). Het mailicoon
+  op de laatste kaart stond eerst doorzichtig en kreeg pas daarna zijn kleur; het vlakje is
+  daar nu bijna dekkend, in de tint van de kaart. Op de pc blijft het glas.
+
 - **Compacte weergave: de regel onderaan ligt achter de kaarten** (Victors vraag,
   dec 2026). Een kaart die bij het vegen inschuift, bedekt de balk, de teller en
   "Bekijk de volledige versie", in plaats van dat die tekst over haar knoppen staat.

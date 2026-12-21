@@ -30,8 +30,25 @@
     matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const aan = () => wortel.dataset.view === "compact";
+  /* Gsm en tablet (dec 2026, Victor vond het vegen op Safari stroef): daar volgt de
+     stapel je vinger zonder naloop, en worden de kaarten eronder enkel donkerder en
+     niet wazig. Een waas die elk beeld verandert, tekent een iPhone telkens opnieuw
+     over de volle kaart; een zwarte laag die doorschijnt, kost bijna niets. */
+  const raak = matchMedia("(hover: none), (pointer: coarse)");
 
   stapel.style.setProperty("--n", n);
+  /* Een andere schermmaat. Safari op de iPhone meldt "resize" bij elk beeld waarin de
+     adresbalk in- of uitschuift, dus midden in het vegen, terwijl de stapel (in svh)
+     even groot blijft: enkel een echte andere maat telt. */
+  const bijMaatWerk = [];
+  const bijMaat = (f) => bijMaatWerk.push(f);
+  let maat = "";
+  addEventListener("resize", () => {
+    const m = innerWidth + "x" + podium.clientHeight;
+    if (m === maat) return;
+    maat = m;
+    bijMaatWerk.forEach((f) => f());
+  });
   // snap-punten om de kaarten in focus te laten vastklikken (css: .stack-snap)
   kaarten.forEach((k, i) => {
     const p = document.createElement("span");
@@ -69,6 +86,11 @@
     draai.className = "stack-flip";
     draai.append(voor, achter);
     k.appendChild(draai);
+    // de donkere laag over een bedekte kaart, op een aanraakscherm (zie raak)
+    const waas = document.createElement("span");
+    waas.className = "stack-waas"; waas.setAttribute("aria-hidden", "true");
+    k.appendChild(waas);
+    k.__waas = waas;
     const knop = document.createElement("button");
     knop.type = "button"; knop.className = "btn btn-line stack-flipknop";
     const rij = voor.querySelector(".btn-row");
@@ -155,6 +177,9 @@
         const bron = document.querySelector(sel);
         if (!bron) return;
         const kopie = bron.cloneNode(true);
+        // het zachte vlak hoort bij de gewone site: op de achterkant is de kaart zelf al
+        // het vlak, en het stond er als een donkere kader in de tekst (Victors iPhone)
+        [kopie, ...kopie.querySelectorAll(".paneel")].forEach((el) => el.classList.remove("paneel"));
         kopie.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
         kopie.querySelectorAll("[data-i18n]").forEach((el) => el.removeAttribute("data-i18n"));
         kopie.removeAttribute("data-i18n");
@@ -168,6 +193,13 @@
   const zetGedraaid = (k, op) => {
     const d = draaiKaarten.find((x) => x.k === k);
     if (!d) return;
+    /* Tijdens het draaien telt geen tweede tik: "Terug" ligt op de plek waar aan de
+       voorkant de rondjes staan, en wie twee keer tikte, opende zo de portfolio. */
+    if (k.classList.contains("gedraaid") !== op) {
+      k.classList.add("draait");
+      clearTimeout(k.__draait);
+      k.__draait = setTimeout(() => k.classList.remove("draait"), 550);
+    }
     k.classList.toggle("gedraaid", op);
     d.achter.setAttribute("aria-hidden", op ? "false" : "true");
     d.voor.setAttribute("aria-hidden", op ? "true" : "false");
@@ -181,7 +213,7 @@
   });
   vulAchter();
   addEventListener("cv-layout", vulAchter);
-  addEventListener("resize", zetBalken);
+  bijMaat(zetBalken);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(zetBalken);
 
   /* ---- Draaien met een klik op of naast de kaart ----
@@ -192,7 +224,7 @@
      scrollbalk, en niet als je net tekst selecteerde. */
   const naastKaart = (e) => {
     const k = kaarten[Math.round(huidig)];
-    if (!k || e.target.closest(".stack-pijlen")) return null;
+    if (!k || e.target.closest(".stack-pijlen") || onderweg || k.classList.contains("draait")) return null;
     const opKaart = e.target.closest(".stack-card");
     if (opKaart) {
       if (opKaart !== k || e.target.closest("a, button, input, label, select, textarea, summary, [data-ref], .stack-scroll, .stack-hoek")) return null;
@@ -238,7 +270,7 @@
     });
   };
   addEventListener("cv-layout", () => requestAnimationFrame(pasTekst));
-  addEventListener("resize", pasTekst);
+  bijMaat(pasTekst);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(pasTekst);
 
   /* Het accent van elke kaart, voor de kleur van de voortgangsbalk. Opnieuw
@@ -280,7 +312,8 @@
   leesAccenten();
   new MutationObserver(() => { leesAccenten(); if (aan()) teken(); }).observe(wortel, { attributes: true, attributeFilter: ["data-mode"] });
 
-  let huidig = 0, raf = null;
+  // onderweg: tussen twee kaarten in; dan telt geen enkele tik (css: .onderweg)
+  let huidig = 0, raf = null, onderweg = false;
   /* Het podium kleeft onder de menubalk (top: 60px in de css), dus de stapel
      begint te bewegen zodra haar bovenrand die lijn haalt, niet de bovenrand
      van het scherm. Eerder werd vanaf 0 gerekend: alles liep 60 px achter en
@@ -288,7 +321,10 @@
   const plak = () => parseFloat(getComputedStyle(podium).top) || 0;
   // hoeveel elke vorige kaart bovenaan uitsteekt: uit de css (--peek), want op
   // de pc staat de kaart lager en is er meer plaats dan op een gsm
-  const leesPeek = () => { S.peek = parseFloat(getComputedStyle(podium).getPropertyValue("--peek")) || 26; };
+  const leesPeek = () => {
+    S.peek = parseFloat(getComputedStyle(podium).getPropertyValue("--peek")) || 26;
+    S.top = kaarten[0].offsetTop;
+  };
   /* De hoekknoppen schuiven bij hover open tot precies de breedte van hun
      label (--vol). Met een vaste bovengrens van 280 px stond het vlak al na
      60 ms open en leek de beweging bruut. Opnieuw na een taalwissel. */
@@ -303,14 +339,27 @@
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(meetHoeken);
   addEventListener("cv-layout", meetHoeken);
   leesPeek();
-  addEventListener("resize", leesPeek);
+  bijMaat(leesPeek);
   const doelStand = () => {
     const r = stapel.getBoundingClientRect();
     const loop = stapel.offsetHeight - podium.offsetHeight;
     return loop > 0 ? clamp((plak() - r.top) / loop, 0, 1) * (n - 1) : 0;
   };
+  /* De foto's van de volgende twee kaarten al ophalen en uitpakken: anders gebeurde dat
+     pas terwijl de kaart inschoof, en dan haperde net dat beeld. */
+  let gehaald = -1;
+  const haalOp = (r) => {
+    if (r <= gehaald) return;
+    gehaald = r;
+    kaarten.slice(0, r + 3).forEach((k) => {
+      const im = k.querySelector("img");
+      if (!im || im.loading === "eager") return;
+      im.loading = "eager";
+      if (im.decode) im.decode().catch(() => {});
+    });
+  };
   const teken = () => {
-    const h = podium.clientHeight;
+    const h = podium.clientHeight, vinger = raak.matches;
     kaarten.forEach((k, i) => {
       const rel = huidig - i;
       let t, f = "none", z = i, zicht = true;
@@ -319,19 +368,23 @@
         zicht = rel > -1.02;
         t = "translate3d(0," + (-rel * h).toFixed(1) + "px,0)";
       } else {
-        zicht = rel <= S.depth + 1;
+        // op gsm ook niet meer tekenen wat helemaal achter de menubalk verdween
+        zicht = rel <= S.depth + 1 && (!vinger || rel < 2 || S.top - (rel - 2) * S.peek > 0);
         const d = Math.min(rel, S.depth);
         t = "translate3d(0," + (-d * S.peek).toFixed(1) + "px,0) scale(" + (1 - d * S.scaleStep).toFixed(4) + ")";
         if (rel > 0.4 && k.classList.contains("gedraaid")) zetGedraaid(k, false);
         const diep = Math.min(rel, 1);
         const vaag = rustig() ? 0 : S.blur * diep;
         // de bovenste kaart krijgt geen filter: een filter maakt de 3D-draai plat
-        f = rel < 0.02 ? "none" : "brightness(" + (1 - S.dim * Math.min(rel, 1.6)).toFixed(3) + ")" + (vaag > 0.2 ? " blur(" + vaag.toFixed(2) + "px)" : "");
+        f = rel < 0.02 || vinger ? "none" : "brightness(" + (1 - S.dim * Math.min(rel, 1.6)).toFixed(3) + ")" + (vaag > 0.2 ? " blur(" + vaag.toFixed(2) + "px)" : "");
       }
       // enkel schrijven wat verandert: dit loopt elk beeld tijdens het
       // scrollen, en elke schrijfactie (zeker inert) kost een herberekening
       const v = k.__vorig || (k.__vorig = {});
       const vis = zicht ? "visible" : "hidden", inert = Math.round(huidig) !== i;
+      const waas = vinger && rel >= 0.02 ? (S.dim * Math.min(rel, 1.6)).toFixed(3) : "0", dicht = rel > 0.5;
+      if (v.waas !== waas) k.__waas.style.opacity = v.waas = waas;
+      if (v.dicht !== dicht) k.classList.toggle("bedekt", v.dicht = dicht);
       if (v.vis !== vis) k.style.visibility = v.vis = vis;
       if (v.t !== t) k.style.transform = v.t = t;
       if (v.f !== f) k.style.filter = v.f = f;
@@ -346,8 +399,15 @@
       if (a && z) balk.style.background = f < 0.002 || a === z ? a : "color-mix(in oklab, " + a + " " + ((1 - f) * 100).toFixed(1) + "%, " + z + ")";
     }
     if (teller) teller.textContent = (Math.round(huidig) + 1) + " / " + n;
-    zetPijlen(Math.round(huidig));
-    zetNav(Math.round(huidig));
+    const r = Math.round(huidig);
+    zetPijlen(r);
+    zetNav(r);
+    haalOp(r);
+    /* Tussen twee kaarten in telt geen tik. De kaart die inschuift, is dan nog niet
+       aan de beurt en liet een tik door naar de kaart eronder: wie op Gekkoo tikte,
+       kwam via "Lees verder" van de kaart Portfolio op de portfolio terecht. */
+    const o = Math.abs(huidig - r) > (raak.matches ? 0.04 : 0.12);
+    if (o !== onderweg) podium.classList.toggle("onderweg", onderweg = o);
     /* Op weg naar de laatste kaart maken balk en teller plaats voor de footer:
        ze vloeien in elkaar over op dezelfde plek, mee met het scrollen. */
     if (ui && voet) {
@@ -365,7 +425,7 @@
     raf = null;
     if (!aan()) return;
     const doel = doelStand();
-    const factor = rustig() ? 1 : 1 - Math.pow(S.smooth, 0.35);
+    const factor = rustig() || raak.matches ? 1 : 1 - Math.pow(S.smooth, 0.35);
     huidig += (doel - huidig) * factor;
     if (Math.abs(doel - huidig) < 0.0015) huidig = doel;
     teken();
@@ -373,7 +433,7 @@
   };
   const plan = () => { if (raf === null && aan()) raf = requestAnimationFrame(stap); };
   addEventListener("scroll", plan, { passive: true });
-  addEventListener("resize", plan);
+  bijMaat(plan);
 
   const zet = (op, bewaar) => {
     if (op) wortel.dataset.view = "compact";
@@ -384,23 +444,25 @@
       // het adres volgt mee, zodat je de compacte versie zo kunt doorsturen (zetAdres in main.js)
       if (window.zetAdres) window.zetAdres("weergave", op ? "compact" : null);
     }
-    if (op) { huidig = doelStand(); teken(); requestAnimationFrame(pasTekst); }
+    if (op) { leesPeek(); huidig = doelStand(); teken(); requestAnimationFrame(pasTekst); }
     // vastklikken pas na een beeld, op de stand waar je nu staat (css: .klikt)
     wortel.classList.remove("klikt");
     if (op) requestAnimationFrame(() => requestAnimationFrame(() => { if (aan()) wortel.classList.add("klikt"); }));
   };
-  if (knop) knop.addEventListener("change", () => { zet(knop.checked, true); scrollTo(0, 0); });
+  // meteen, niet met de zachte scroll van de site: die gleed zichtbaar langs alles heen
+  const naarBoven = () => scrollTo({ top: 0, behavior: "instant" });
+  if (knop) knop.addEventListener("change", () => { zet(knop.checked, true); naarBoven(); });
   /* "Weinig tijd? Lees de compacte versie" in de hero: zelfde als de
      schakelaar in de instellingen, en de keuze wordt onthouden. */
   document.querySelectorAll("[data-naar-compact]").forEach((b) => {
     b.hidden = false;
-    b.addEventListener("click", () => { zet(true, true); scrollTo(0, 0); });
+    b.addEventListener("click", () => { zet(true, true); naarBoven(); });
   });
   /* "Bekijk de volledige versie" onder de stapel: terug naar de gewone weergave,
      bovenaan de site, en de keuze wordt onthouden (Victors vraag, dec 2026). */
   document.querySelectorAll("[data-naar-volledig]").forEach((b) => {
     b.hidden = false;
-    b.addEventListener("click", () => { zet(false, true); scrollTo({ top: 0, behavior: "instant" }); });
+    b.addEventListener("click", () => { zet(false, true); naarBoven(); });
   });
   zet(aan(), false);
 
@@ -411,7 +473,10 @@
     zet(false, true);
     requestAnimationFrame(() => {
       const el = document.querySelector(hash);
-      if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+      /* instant: "auto" volgt de zachte scroll van de site, en dan gleed de pagina een tot
+         twee seconden langs de secties ervoor. Wie intussen het scherm raakte, bleef daar
+         staan: van Gekkoo kwam je zo op de portfolio uit (dec 2026, Victors iPhone). */
+      if (el) el.scrollIntoView({ behavior: "instant", block: "start" });
       history.replaceState(null, "", hash);
     });
   };

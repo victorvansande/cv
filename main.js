@@ -460,6 +460,47 @@
     const zetRand = (grond, hex) => {
       document.body.style.backgroundColor = grond;
       if (thema && thema.content !== hex) thema.content = hex;
+      if (appel && !strookWacht) strookWacht = setTimeout(verfStrook, 120);
+    };
+    /* Voor de strook achter het uur volstaat body niet: daar kleeft de menubalk, en van
+       zo'n vast element neemt Safari één keer een staal. Hij onthoudt die kleur en kijkt
+       pas opnieuw als er een vast element bijkomt of weggaat (een bekende fout in WebKit):
+       na een wissel naar donker bleef de strook dus licht (Victors iPhone, 22 dec 2026).
+       Daarom ligt er een onzichtbaar strookje bovenaan met een echte achtergrondkleur,
+       dat bij elke andere kleur vervangen wordt door een nieuw, hoogstens acht keer per
+       seconde. Het krijgt de tint van de menubalk in rust: hetzelfde glas (--glas),
+       uitgerekend op de grond van de pagina. In de compacte weergave ook onderaan, want
+       daar kleeft het podium. Enkel op iPhone en iPad; hier niet te testen. */
+    const appel = /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent) && navigator.maxTouchPoints > 0;
+    const staal = appel && Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+    const stroken = {};
+    let strookWacht = 0;
+    const alsGlas = (rgb) => {
+      const g = getComputedStyle(nav).getPropertyValue("--glas");
+      const [s, c, h] = ["saturate", "contrast", "brightness"].map((n) => parseFloat((g.match(new RegExp(n + "\\(([\\d.]+)")) || [0, 1])[1]));
+      const knip = (v) => Math.min(1, Math.max(0, v)), p = rgb.map((v) => v / 255);
+      const grijs = 0.213 * p[0] + 0.715 * p[1] + 0.072 * p[2], deel = wortel.dataset.mode === "light" ? 0.5 : 0.48;
+      return p.map((v) => Math.round(255 * (deel * v + (1 - deel) * knip(knip((knip(grijs + (v - grijs) * s) - 0.5) * c + 0.5) * h))));
+    };
+    const legStrook = (plaats, rgb) => {
+      const kleur = rgb ? "rgb(" + rgb.join(", ") + ")" : "", oud = stroken[plaats];
+      if (oud && oud.style.backgroundColor === kleur) return;
+      if (oud) oud.remove();
+      stroken[plaats] = null;
+      if (!rgb) return;
+      const el = stroken[plaats] = document.createElement("div");
+      el.className = "safari-strook " + plaats;
+      el.setAttribute("aria-hidden", "true");
+      el.style.backgroundColor = kleur;
+      document.body.appendChild(el);
+    };
+    const verfStrook = () => {
+      strookWacht = 0;
+      staal.fillStyle = getComputedStyle(document.body).backgroundColor;
+      staal.fillRect(0, 0, 1, 1);
+      const rgb = [...staal.getImageData(0, 0, 1, 1).data].slice(0, 3);
+      legStrook("boven", nav ? alsGlas(rgb) : rgb);
+      legStrook("onder", wortel.dataset.view === "compact" ? rgb : null);
     };
     let vorig = "";
     const zet = (a, b, t) => {
