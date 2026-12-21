@@ -2098,7 +2098,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
    Tegelijk met de grote eclips. Geen overflow: hidden op de knop, want dat knipte
    zijn onzichtbare raakvlak van 44 px af. */
 .mode-toggle .eclips-ico { display: block; overflow: visible; }
-.mode-toggle .zon { fill: var(--c-zon, #e0a870); transition: fill .35s ease; }
+.mode-toggle .zon { fill: var(--c-zon, #e0a870); transition: fill .9s cubic-bezier(.45, .05, .25, 1); }
 :root[data-mode="light"] .mode-toggle { --c-zon: #975d22; }
 .mode-toggle .maan { transition: transform .55s cubic-bezier(.65, 0, .35, 1); }
 :root[data-mode="light"] .mode-toggle .maan { transform: translate(9px, -9px); }

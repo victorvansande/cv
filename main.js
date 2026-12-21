@@ -956,6 +956,9 @@
       const k = navLijst.style.getPropertyValue("--nav-acc").trim();
       if (!k || k === navKleur) return;
       const oud = navKleur; navKleur = k;
+      /* het zonnetje in de knop licht/donker kleurt mee (dec 2026, Victors vraag):
+         het accent van het hoofdstuk in beeld, in de hero dus goud zoals voorheen */
+      if (modeBtn) modeBtn.style.setProperty("--c-zon", k);
       const terug = scrollY < navY; navY = scrollY;
       if (!oud || geenBeweging() || !navStreep.animate) return;
       if (navLoop) navLoop.cancel();
