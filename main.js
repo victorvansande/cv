@@ -1446,3 +1446,16 @@
   })();
 
 })();
+
+/* Webp die toch niet laadt (dec 2026, op Victors iPhone gezien: de waaiers toonden
+   een kapot icoon; zo gaat het in de Lockdown-modus van iOS en in sommige
+   ingebouwde browsers, die webp weigeren of half ondersteunen). Elke webp staat in
+   een <picture> met een jpg in de img; faalt de webp toch, dan vallen de webp-
+   bronnen weg en laadt de jpg. Eén luisteraar in de capture-fase voor de hele pagina. */
+addEventListener("error", (e) => {
+  const im = e.target;
+  if (!(im instanceof HTMLImageElement) || !/\.webp(\?|$)/.test(im.currentSrc || "")) return;
+  const p = im.parentElement;
+  if (p && p.tagName === "PICTURE") p.querySelectorAll('source[type="image/webp"]').forEach((s) => s.remove());
+  const src = im.getAttribute("src"); if (src) { im.removeAttribute("src"); im.setAttribute("src", src.replace(/\.webp/, ".jpg")); }
+}, true);

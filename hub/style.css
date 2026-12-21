@@ -631,3 +631,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 
 /* Zachte taalwissel */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+
+/* een <picture> kiest enkel de bron (webp, anders jpg); voor de opmaak telt de img */
+picture { display: contents; }
+picture > source { display: none; }

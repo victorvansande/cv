@@ -58,38 +58,32 @@
     const d = golf(W, H / 2, amp, Math.max(380, W * 0.62));
     const pad = mk("path", { id: "lint-pad", d, fill: "none" });
     const band = mk("path", { class: "lint-band", d, fill: "none", "stroke-width": dikte });
-    const tx = mk("text", { class: "lint-tekst", "font-size": 44 * s, "letter-spacing": 0.6, dy: "0.36em" });
-    tp = mk("textPath", { href: "#lint-pad" });
-    tx.appendChild(tp);
-    svg.append(pad, band, tx);
-    const eenheid = () => {
-      const f = document.createDocumentFragment();
-      const a = mk("tspan"); a.textContent = tekst; f.appendChild(a);
-      const b = mk("tspan", { class: "lint-sep" }); b.textContent = "\u2002\u2002\u2002\u2002"; f.appendChild(b);
-      return f;
-    };
-    // eerst vier eenheden om te meten, daarna genoeg om het pad te vullen
-    for (let k = 0; k < 4; k++) tp.appendChild(eenheid());
-    L = tx.getComputedTextLength() / 4 || 1;
-    const n = Math.ceil(pad.getTotalLength() / L) + 2;
-    for (let k = 4; k < n; k++) tp.appendChild(eenheid());
-    /* Waar de pil komt: gemeten op een losse tekst naast het pad, niet op de
-       tspans in het textPath (Safari meet die niet altijd juist, en dan stond de
-       pil midden in een woord). Eén eenheid is L; de tekst alleen meten we apart. */
+    svg.append(pad, band);
+    /* Elk woord staat in een eigen textPath op een vaste plaats (k * L), en de
+       pil op die plaats plus de lengte van het woord. Eerst liep alles in één
+       textPath met tussenruimtes, en Safari legt die anders uit dan het meet:
+       daar schoof de pil per herhaling verder het woord in. Zo telt een
+       meetverschil nooit op. */
     const meet = mk("text", { class: "lint-tekst", "font-size": 44 * s, "letter-spacing": 0.6, visibility: "hidden" });
     meet.textContent = tekst; svg.appendChild(meet);
-    const tl = meet.getComputedTextLength(); meet.remove();
-    vC = tl + (L - tl) / 2;
+    const tl = meet.getComputedTextLength() || tekst.length * 22 * s; meet.remove();
+    const gat = 88 * s;
+    L = tl + gat; vC = tl + gat / 2;
     padEl = pad; padL = pad.getTotalLength();
-    const hoog = 44 * s;
-    vormen = [];
-    for (let k = 0; k < n + 1; k++) { const g = mk("g", { class: "lint-vorm" }); g.innerHTML = pil(hoog); svg.appendChild(g); vormen.push(g); }
+    const n = Math.ceil(padL / L) + 2;
+    tp = []; vormen = [];
+    for (let k = 0; k < n; k++) {
+      const tx = mk("text", { class: "lint-tekst", "font-size": 44 * s, "letter-spacing": 0.6, dy: "0.36em" });
+      const t = mk("textPath", { href: "#lint-pad" }); t.textContent = tekst;
+      tx.appendChild(t); svg.appendChild(tx); tp.push(t);
+      const g = mk("g", { class: "lint-vorm" }); g.innerHTML = pil(44 * s); svg.appendChild(g); vormen.push(g);
+    }
     zet();
   };
   const zet = () => {
     if (!tp) return;
     const o = ((off % L) + L) % L;
-    tp.setAttribute("startOffset", (o - L).toFixed(2));
+    tp.forEach((t, k) => t.setAttribute("startOffset", (o - L + k * L).toFixed(2)));
     vormen.forEach((g, k) => {
       const p = o - L + k * L + vC;
       if (p < 0 || p > padL - 1) { g.setAttribute("visibility", "hidden"); return; }
