@@ -19,6 +19,10 @@ samen met `&lang=en`. De maand in de voettekst komt uit `../bijgewerkt.json`, zo
 cv. De overgang van en naar het cv zit in `../overgang.js`. De werkafspraken van het cv
 (`CLAUDE.md`) gelden ook hier.
 
+De vormgeving volgt de vaste maten van het cv (dec 2026, zie "Vaste maten" in
+`../ONTWERP.md`): hetzelfde raster, dezelfde lettergroottes, labels, menubalk, knoppen,
+curves en hetzelfde glas. Pas ze samen aan; `node tools/ontwerp.js` kijkt beide na.
+
 Geen framework en geen build: `index.html` (inhoud, Nederlands inline en Engels
 in `data-en`), `style.css` en `main.js` (taal, licht en donker, filters).
 
@@ -93,7 +97,7 @@ gebruiken. De QR-codes zijn gemaakt met het npm-pakket `qrcode` en nagelezen met
 Twee vaste knoppen onderaan (dec 2026, Victors vraag): links "Terug naar mijn cv"
 (`.terug`, altijd zichtbaar, naar `../#portfolio`, waar de link naar de hub staat) en rechts "Naar boven" (`.naar-boven`,
 pas zichtbaar na anderhalve schermhoogte, op gsm enkel het pijltje; main.js
-onderaan). Glas zoals de menubalk, hoeken `--r-m`, het pijltje in goud. De voettekst
+onderaan). Donker glas met lichte tekst zoals op het cv, hoeken `--r-m`. De voettekst
 heeft onderaan 96 px extra ruimte, anders lag de linkse knop over de naam. Het cv
 heeft dezelfde knop "Naar boven".
 

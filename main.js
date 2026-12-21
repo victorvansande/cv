@@ -454,12 +454,15 @@
     const nav = document.querySelector(".nav");
     let kleuren = [];
     const leesKleuren = () => { kleuren = blokken.map((b) => getComputedStyle(b).getPropertyValue("--g-bg").trim()); };
+    // wie mee verkleurt: de laag zelf, het glas van de menubalk, "Naar boven" en de
+    // grond onder de foto van Contact. De luiken en de panelen zijn doorschijnend.
+    const mee = [laag, nav, document.querySelector(".naar-boven"), document.querySelector(".ct-foto")];
     let vorig = "";
     const zet = (a, b, t) => {
       const sleutel = a + b + t.toFixed(3);
       if (sleutel === vorig) return;
       vorig = sleutel;
-      for (const el of [laag, nav, document.querySelector(".naar-boven")]) {
+      for (const el of mee) {
         if (!el) continue;
         el.style.setProperty("--bg-a", a);
         el.style.setProperty("--bg-b", b);
@@ -1026,7 +1029,9 @@
       /* het zonnetje in de knop licht/donker kleurt mee (dec 2026, Victors vraag):
          het accent van het hoofdstuk in beeld, in de hero dus goud zoals voorheen */
       if (modeBtn) modeBtn.style.setProperty("--c-zon", k);
-      if (naarBoven) naarBoven.style.setProperty("--nb-acc", k);
+      // de luiken onderaan Portfolio staan nog in beeld als Ervaring al begint
+      const luiken = document.querySelector(".luiken");
+      if (luiken) luiken.style.setProperty("--luik-acc", k);
       if (navCv) navCv.style.setProperty("--nav-acc", k);
       const terug = scrollY < navY; navY = scrollY;
       if (!oud || geenBeweging() || !navStreep.animate) return;

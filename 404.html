@@ -15,17 +15,17 @@
        eerste weergave, zodat er niets verspringt. -->
   <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('cv-modus')==='dark'){d.removeAttribute('data-mode');var t=document.querySelector('meta[name=theme-color]');if(t)t.content='#0c0a0a';}}catch(e){}d.lang=(function(){var p=/[?&]lang=(en|nl)\b/.exec(location.search),k=null;if(p){try{localStorage.setItem('cv-lang',p[1]);}catch(e){}return p[1];}try{k=localStorage.getItem('cv-lang');}catch(e){}if(k==='en'||k==='nl')return k;var t=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'nl'],z='';for(var i=0;i<t.length;i++)if(/^nl/i.test(t[i]))return'nl';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}return/^en/i.test(t[0])&&/Brussels|Amsterdam/.test(z)?'nl':'en';})();})();</script>
   <link rel="stylesheet" href="/fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="/style.css?v=443" />
+  <link rel="stylesheet" href="/style.css?v=444" />
   <style>
     .nf { min-height: 100vh; display: grid; align-content: center; padding-block: 48px; }
     .nf-code { font-family: var(--font-head); font-weight: 800; font-size: clamp(6rem, 22vw, 14rem); line-height: .85; color: var(--g-acc); }
-    .nf h1 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 600; margin-top: 18px; }
-    .nf p { color: var(--g-soft); margin-top: 10px; max-width: 46ch; }
+    .nf h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); line-height: .95; text-transform: uppercase; margin-top: 16px; }
+    .nf p { color: var(--g-soft); margin-top: 12px; max-width: 46ch; }
   </style>
 </head>
 <body class="grade g-eclipse">
   <main class="nf wrap">
-    <div class="nf-code">404</div>
+    <div class="nf-code">404<span class="merk-pil" aria-hidden="true"></span></div>
     <h1 data-en="This page does not exist">Deze pagina bestaat niet</h1>
     <p data-en="The link may be outdated or mistyped. There is still plenty to see elsewhere on the site.">De link is mogelijk verouderd of verkeerd getypt. Elders op de site valt er wel nog genoeg te bekijken.</p>
     <div class="btn-row">

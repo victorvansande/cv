@@ -349,10 +349,12 @@ het ontwerp en over de stappen bij een wijziging.
 - **Naar boven en terug naar het cv** (21 dec 2026, Victors vraag: "duidelijk maar
   stijlvol", "niet te hard storen"). Op het cv en de hub verschijnt rechtsonder een
   knop "Naar boven" zodra je anderhalve schermhoogte gescrold bent; op de hub staat
-  links ook altijd "Terug naar mijn cv". Glas zoals de menubalk, hoeken van een
-  zwevende knop (`--r-m`), geen volledig ronde pil (de hoekenschaal). Op het cv
-  kleurt het pijltje mee met het hoofdstuk, zoals het zonnetje; op de hub is het
-  goud. Op gsm toont "Naar boven" enkel het pijltje, zodat beide knoppen naast
+  links ook altijd "Terug naar mijn cv". Hoeken van een
+  zwevende knop (`--r-m`), geen volledig ronde pil (de hoekenschaal). Later die dag
+  vond Victor dat hij niet opviel: hij was maar 7 % dieper dan de achtergrond. Nu
+  **donker glas in de volle toon van het hoofdstuk** met lichte tekst en een licht
+  pijltje, in de donkere versie omgekeerd een lichtere toon; het vervaagt en kleurt wat
+  eronder ligt zoals de menubalk. De toon volgt de achtergrond in beeld. Op de hub idem. Op gsm toont "Naar boven" enkel het pijltje, zodat beide knoppen naast
   elkaar passen tot 320 px.
 - **"Opleidingen" in het meervoud** (21 dec 2026, Victors vraag: hij heeft er drie).
   De sectietitel, het menu, de compacte weergave, de showreel en de kop in de PDF's
@@ -451,13 +453,13 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 
 | Hoofdstuk | Palet | Foto | Accent donker | Accent licht | PDF |
 |---|---|---|---|---|---|
-| Hero | `g-eclipse` | zonsverduistering | `#e0a870` goud, tweede accent `#d75363` karmijn | `#975d22` (eerst `#9b6026`), karmijn `#a3203a` | `#9a6430` |
-| Portfolio | `g-schelde` | antwerpen-skyline-schelde | `#a7bccd` staalblauw | `#3a546a` | `#3f5568` |
-| Ervaring (Gekkoo) | `g-theater` | theaterzaal-rood-licht | `#f56167` rood | `#ab2833` | `#a8323a` |
+| Hero | `g-eclipse` | zonsverduistering | `#e0a870` goud, tweede accent `#d75363` karmijn | `#975d22` (eerst `#9b6026`), karmijn `#a3203a` | `#975d22` |
+| Portfolio | `g-schelde` | antwerpen-skyline-schelde | `#a7bccd` staalblauw | `#3a546a` | `#3a546a` |
+| Ervaring (Gekkoo) | `g-theater` | theaterzaal-rood-licht | `#f56167` rood | `#ab2833` | `#ab2833` |
 | Opleiding | `g-centraal` | antwerpen-centraal-vensters | `#7fb8b8` petrol | `#2c6a6c` | `#2c6a6c` |
 | Masterproef | `g-urbex` | mas-spiegeling | `#eb8762` terracotta | `#a74221` | `#a74221` |
 | Over mij | `g-gracht` | amsterdam-grachtenpanden-film | `#f08aa0` roze | `#b23a5a` | geen |
-| KSA Herentals | `g-herfst` | herfstbos-contrast | `#e4a55b` amber | `#925614` | `#8f5a1e` |
+| KSA Herentals | `g-herfst` | herfstbos-contrast | `#e4a55b` amber | `#925614` | `#925614` |
 | Contact | `g-veld` | drone-zonsondergang-kampeerveld | `#f0d4ac` crème | `#506e28` groen | geen |
 
 - **Opleiding is petrol** (nov 2026): het enige gat in het kleurenwiel tussen het
@@ -506,11 +508,23 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   enkel de huidige rol in de kop van `cv-print.html` en `cv-print-en.html`
   ("· Fondsenwerver bij Gekkoo") staat in `#96324e`, zoals het karmijn naast het goud
   in de hero. De labels en de QR-tekst blijven goud: wijnrood naast het theaterrood
-  van Gekkoo (`#a8323a`, even helder, 14° verder) leest als een vergissing. De
+  van Gekkoo (`#ab2833`, even helder, 14° verder) leest als een vergissing. De
   ATS-versie bleef ongewijzigd.
 - Het ongebruikte palet `g-bos` (violet met olijf) is in nov 2026 uit `style.css` gehaald.
-- Een nieuw palet moet duidelijk verschillen van deze tabel, in tint en niet
-  enkel in helderheid.
+- **De PDF's dragen dezelfde accenten als de lichte site** (dec 2026): vier ervan
+  liepen een tikje achter op de site (goud, staalblauw, rood en amber).
+- Een nieuw palet moet duidelijk verschillen van de **twee hoofdstukken ernaast**, in
+  tint en niet enkel in helderheid (dec 2026; eerst van de hele tabel). Het goud van de
+  hero en het amber van KSA liggen 3° uit elkaar in OKLCH, en dat stoort niet: er zitten
+  vijf hoofdstukken tussen.
+- **Alles in beeld verkleurt mee** (dec 2026, Victors vraag: de luiken onderaan
+  Portfolio bleven blauw terwijl de rest al rood was). De achtergrond is één laag die
+  van kleur verandert, dus een vlak erop krijgt nooit een eigen effen kleur uit
+  `--g-bg`: het is doorschijnend zwart, wit of inkt (de luiken, `.paneel`, de lijnen),
+  of het rekent met `--bg-a`, `--bg-b` en `--bg-t`. Wat nog in beeld staat als het
+  volgende hoofdstuk begint en een accent draagt (het getal, het pijltje en het vlak
+  achter de waaier op de luiken), volgt het accent van het hoofdstuk in beeld
+  (`--luik-acc`), in 0,9 s.
 
 ## 4. Interactie: wat beweegt en wat niet
 
@@ -536,7 +550,7 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
 | Lichtbak (diploma's) | Vaagt in 0,22 s in en uit, zonder te groeien uit het kleine beeld | Rustig; een groeiend beeld zou te veel aandacht trekken |
 | Foto's die nog laden | Vagen in 0,45 s in beeld zodra ze binnen zijn; wat al geladen is, staat er meteen | Geen beeld dat plots in een leeg vak springt |
 | Naam bij hover | Geen effect: gewone tekst in de inktkleur (dec 2026, Victors vraag) | Eerst de "aanslag van de typemachine" (Victors keuze E uit vijf), daarvoor de Tech Text. Beide weg |
-| Knoppen naar de referenties | Gewone `.doc-btn` met een sterretje in lijn voor het woord "Referentie(s)": wit op donker, het accent op licht, verticaal op het midden van de kleine letters (2 px lager dan het tekstvak) | Subtiel, maar te herkennen als iets bijzonders |
+| Knoppen naar de referenties | In rust een rand en tekst in het accent van het hoofdstuk, met een sterretje in lijn voor het woord "Referentie(s)", verticaal op het midden van de kleine letters (2 px lager dan het tekstvak); bij hover dezelfde Grainient als elke knop | Subtiel, maar te herkennen als iets bijzonders |
 | Venster met referenties | Lijst met initialen, naam, functie en contact; bij wie een citaat heeft een knop "Toon citaat" (rand en tekst in het accent, zoals de referentieknoppen) die omklapt naar "Verberg citaat" | Alles te raadplegen zonder extra lengte op de pagina |
 | Compacte kaarten | Klikken vast in focus; klik naast de kaart draait haar om (naar die kant); eigen scrollbalk op de achterkant | Makkelijk scherp krijgen, minder knoppen nodig |
 
@@ -559,6 +573,50 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   pagina).
 
 ## 5. Vormen en maten
+
+### Vaste maten
+
+Dec 2026, na een meting van alle maten op Victors vraag ("check for design
+inconsistencies"). Er stonden toen dertien lettergroottes tussen 11,5 en 15 px, zes
+afstanden tussen kolommen en regels tot 155 tekens. Kies hieruit; `node tools/ontwerp.js`
+zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
+
+- **Lettergroottes** (`--t-*` bovenaan `style.css`, de hub heeft dezelfde): label .78,
+  klein .83, ui .9, knop .94, basis 1, groot 1.06, kop 1.15 rem, en de ondertitel van
+  een hoofdstuk (1,35 tot 1,75 rem). De titelletter (Big Shoulders) heeft haar eigen
+  maten. Het instellingenpaneel gebruikt dezelfde maten in px, want het zoomt niet mee.
+- **Labels in hoofdletters:** één stijl, `--t-label`, gewicht 600, letterafstand .14em,
+  in het accent, zonder punt op het einde.
+- **Regels hoogstens 70ch** (`--regel`, zo'n 85 tekens). Een kort inleidend zinnetje
+  krijgt `text-wrap: balance`, zodat er geen woord alleen op de tweede regel staat.
+- **Eén raster:** 24 px tussen kolommen (`--kolom`). Op de pc begint de tekst van elke
+  rij (Opleidingen, KSA, stages, certificaten) op dezelfde lijn, een derde van de
+  breedte; ook Gekkoo en de drie troeven bij Portfolio volgen die derden.
+- **Tussenruimtes in stappen van 4** (4, 8, 12, 16, 20, 24, 28, 36, 40, 48, 64), met 2
+  en 6 enkel binnen kleine onderdelen zoals trefwoorden.
+- **Icoonknoppen in de menubalk:** 40 × 36 px met een icoon van 18 px, op cv en hub.
+- **Vier curves:** `--ease` (gewoon), `--ease-hover`, `--ease-glij` (grote vlakken, open
+  en dicht), `--ease-kleur` (een kleur die verschuift).
+- **Drie schaduwen:** `--sch-klein` (kaartjes in een waaier), `--sch-zweef` (menu's),
+  `--sch-groot` (kaart, venster, lichtbak). De menubalk en "Naar boven" hebben er geen.
+- **Eén glas** (`--glas`) voor alles wat over de site zweeft. Dec 2026 uitgesprokener
+  (Victors vraag): de tint van de menubalk ging van 66 naar 50 %, de kleuren erachter
+  zijn voller (`saturate(2.1)`), en `contrast` en `brightness` trekken het beeld eerst
+  naar de grond toe, zodat de tekst leesbaar blijft. Geen lichtrand, gloed of schaduw.
+  In licht is de menutekst een tikje donkerder (`--nav-tekst`). Gemeten op tien plekken
+  op de pagina, in licht en donker: menutekst minstens 5,0:1, "Naar boven" 4,5:1.
+- **Typografische apostrofs** (’) in elke zichtbare tekst, ook in het Engels.
+- **Het pilletje is het logo** (dec 2026, Victors vraag om het te herhalen "als echt
+  logo van de site"): het verloop van karmijn naar goud, zoals in het favicon en op het
+  lint. Het staat altijd vlak **na** de naam, zo hoog als een hoofdletter
+  (`.merk-pil`): in de menubalk en de voettekst van cv en hub, en na "404". Het staat
+  stil. Een pil die openschuift en de naam onthult, is overwogen en niet gebouwd: er is
+  al genoeg beweging, en een naam die je eerst moet onthullen, werkt op een cv tegen je.
+- **Eén schuin woord per ondertitel** (`.em-serif`), bij elk hoofdstuk, sinds dec 2026
+  ook bij KSA ("Ruim tien jaar engagement"; eerst stond daar een label in hoofdletters).
+- **De hub volgt dezelfde regels:** raster, maten, labels, menubalk, knoppen en glas.
+
+### Vormen
 
 - **Sectiekoppen:** titel en tekst ernaast staan op elkaar uitgelijnd: de
   bovenkant van de hoofdletters op dezelfde hoogte, en waar de tekst korter is,
@@ -697,9 +755,9 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   proefbank met drie varianten): het vorige verloop was 2,6 keer zo breed als de
   knop en dreef in 7 s heen en terug, waardoor het statisch en te ver ingezoomd
   oogde. Niet gekozen: "Zijde" (drie zwervende vlekken, het dichtst bij de
-  shader van React Bits). In rust lopen enkel de drie referentieknoppen (die het
-  verloop al altijd dragen); alle knoppen in rust laten lopen gaf te veel onrust
-  en nam hun signaal "ik reageer op jou" weg. De lichte vlek die de cursor volgde
+  shader van React Bits). In rust loopt geen enkele knop, sinds dec 2026 ook de
+  referentieknoppen niet meer: dat gaf te veel onrust en nam hun signaal "ik reageer
+  op jou" weg. De lichte vlek die de cursor volgde
   (eerst 75 %, toen 32 %) is in nov 2026 helemaal weg: bijna onzichtbaar (review E3).
 - **Compacte weergave enkel voor één bezoek** (Victors vraag, nov 2026): de keuze
   staat in sessionStorage, niet meer in localStorage. Wie de compacte versie ooit

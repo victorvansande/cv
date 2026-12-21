@@ -474,6 +474,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   op de kaart Portfolio (`stack_hub`). Het aantal staat groot in `.luik-n` (13 stukken,
   12 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen
   (bij een project ook op de hub zelf, zie `hub/README.md`).
+  De kaarten zijn doorschijnend en hun getal, pijltje en vlak achter de waaier volgen
+  het accent van het hoofdstuk in beeld (`--luik-acc`, gezet waar ook `--c-zon` gezet
+  wordt): ze staan nog in beeld als Ervaring al begint (dec 2026, Victors vraag).
   main.js ("Luiken even hoog") houdt beide kaarten even hoog, want de hubkaart ligt
   naast de `<details>`, die over beide kolommen loopt. Het instellingenicoon is sinds dec 2026 een tandwiel
   (de schuifjes leken op het hamburgermenu).
@@ -553,7 +556,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   een systeemkleur in het blok onderaan `style.css` (en in `hub/style.css`). Wie zo'n
   onderdeel toevoegt, zet het erbij. Testen: `forcedColors: "active"` in Playwright.
 - **Paneel** (dec 2026, Victors keuze C, als regel voor de hele site): een blok dat
-  druk oogt, staat op een zacht vlak (`.paneel`, een donkerdere tint van de eigen grondkleur, nooit van het accent: in licht 5 % zwart, in donker 30 %; hoeken
+  druk oogt, staat op een zacht vlak (`.paneel`, doorschijnend zwart, nooit het accent: in licht 5 %, in donker 30 %; zo verkleurt het mee met de achtergrond; hoeken
   `--r-l`, zonder bovenste en onderste lijn): nu Gekkoo (`.org.paneel`), de drie
   diploma's (`.rows.paneel`) en talen, vaardigheden en tools bij Over mij
   (`.cols-2.paneel`). Wordt een ander blok te druk, geef het dan ook die klasse
@@ -562,10 +565,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   main.js "Naar boven", sleutel `naar_boven`), pas zichtbaar na anderhalve
   schermhoogte en niet in de compacte weergave; op gsm enkel het pijltje. De voettekst
   houdt boven 700 px rechts plaats vrij (`padding-right`), want helemaal onderaan
-  zweeft de knop op haar hoogte. Glas met
-  de mengtint van de achtergrond (main.js geeft hem `--bg-a/b/t` zoals de menubalk),
-  het pijltje in het accent van het hoofdstuk in beeld (`--nb-acc`, waar ook
-  `--c-zon` gezet wordt). Verborgen is hij aria-hidden en niet te focussen. Na de
+  zweeft de knop op haar hoogte. Donker
+  glas met lichte tekst, in de volle toon van de achtergrond in beeld (main.js geeft hem
+  `--bg-a/b/t` zoals de menubalk; `--nb-diep` rekent daarmee in oklab, want in oklch
+  werd een bleke grond in Chromium pruimpaars), in de donkere versie een lichtere toon. Verborgen is hij aria-hidden en niet te focussen. Na de
   sprong krijgt de naam in de menubalk de focus. De hub heeft dezelfde knop, plus
   links "Terug naar mijn cv" (zie `hub/README.md`).
 - **Scrollen zonder hover** (dec 2026, Victor vond het scrollen soms vreemd: plots
@@ -615,8 +618,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   staat `main.js` in de werkmap op CRLF, in de cloud is alles LF. Bij
   vervangingen met scripts rekening mee houden, en nooit bestanden in hun geheel
   van regeleinden laten wisselen.
-- **Menubalk**: glas (backdrop-filter blur en saturate over een halfdoorzichtige
-  tint, enkel een dunne lijn onderaan), met de bijna dekkende balk als terugval.
+- **Menubalk**: glas (`--glas`: blur, saturate, contrast en brightness over een tint van
+  zo'n 50 %, enkel een dunne lijn onderaan), met de bijna dekkende balk als terugval.
+  Uitgesprokener sinds dec 2026 (Victors vraag); hetzelfde recept geldt voor elk menu
+  en venster dat openklapt. Links staat de naam met het pilletje erachter (`.merk-pil`,
+  het logo, zie "Vaste maten" in ONTWERP.md), ook in de voettekst, op de hub en de 404.
   Geen lichtverloop, lichtrand of schaduw: op zwart lazen die als een witte
   gloed (Victors vraag, nov 2026). Het glas zit op `.nav::before`, niet op de
   balk zelf: een element met backdrop-filter laat zijn kinderen enkel vervagen
@@ -760,6 +766,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - Controleer na een wijziging beide talen (in de instellingen, `.taal-keuze
   [data-lang]`) en beide
   versies (knop `.mode-toggle`), op 1280 en 375 pixels breed: geen horizontale overloop, geen fouten in de console.
+- **Vaste maten nakijken** (sinds dec 2026, regel in ONTWERP.md): `node tools/ontwerp.js`
+  leest `style.css` en `hub/style.css` en meldt elke lettergrootte, hoek, tussenruimte,
+  curve of schaduw buiten de schaal, en rechte apostrofs in zichtbare tekst. Draai het
+  na elke wijziging aan de stijl. Een bewuste uitzondering komt met haar reden in `VRIJ`.
 - **Witruimte nameten** (sinds nov 2026, regel in ONTWERP.md): met de server aan
   `NODE_PATH=$(npm root -g) node tools/witruimte.js [drempel]` toont elke zichtbare
   afstand vanaf de drempel (standaard 56 px), op 1280 en 390 px, met wat erboven
@@ -821,8 +831,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
     1,7, hoogstens 12 pt) zodat de eerste regel op de bovenkant van de hoofdletters
     van "VICTOR" begint en de laatste op de onderlijn van "VAN SANDE" staat (dec
     2026; zie ONTWERP.md). De
-    zijkolom van blad 1 houdt ongeveer 8 mm over boven de ondermarge van 11 mm;
-    wie er iets toevoegt, meet dat na. De tools staan op drie volle rijen dankzij
+    zijkolom van blad 1 is sinds dec 2026 vol: met "Educatie & pedagogie" bij de
+    kerngebieden (Victors vraag) blijft er 1,5 mm boven de ondermarge van 11 mm. Komt er
+    nog een regel bij, dan moet er een andere weg. De tools staan op drie volle rijen dankzij
     hun volgorde en maat (7,2 pt, 1,5 mm opvulling, 1 mm tussenruimte): een nieuwe
     tool of een andere naam vraagt een nieuwe puzzel.
     Links zijn klikbaar in alle drie de PDF's (dec 2026, Victors vraag): naar een

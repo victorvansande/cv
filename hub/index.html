@@ -29,7 +29,7 @@
   <link rel="preload" href="fonts/big-shoulders-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="style.css?v=16" />
 
   <!-- De overgang van en naar het cv (overgang.js, gedeeld): geen defer, want ze moet
        luisteren voor het eerste beeld. De titel hoort dan al in de pagina te staan. -->
@@ -65,10 +65,9 @@
   <header class="balk">
     <!-- Geen aria-label: de naam van de link is de zichtbare naam plus een verborgen
          ", naar het cv" (een label dat de zichtbare tekst niet letterlijk bevat, botst
-         met spraakbesturing). Op gsm staat de naam enkel voor schermlezers. -->
+         met spraakbesturing). -->
     <a class="merk" href="../">
-      <span class="merk-v" aria-hidden="true">V</span><span class="merk-pil" aria-hidden="true"></span>
-      <span class="merk-naam">Victor Van Sande</span><span class="sr-only" data-en=", go to the CV">, naar het cv</span>
+      <span translate="no">Victor Van Sande</span><span class="merk-pil" aria-hidden="true"></span><span class="sr-only" data-en=", go to the CV">, naar het cv</span>
     </a>
     <div class="balk-rechts">
       <div class="taal" role="group" aria-label="Taal" data-en-aria="Language">
@@ -202,12 +201,12 @@
 
       <article id="p-thesis" class="kaart breed" data-cat="werk" style="--a:#e0574c; --a-l:#b3302a">
         <figure class="k-beeld">
-          <picture><source type="image/webp" srcset="assets/shots/thesis-600.webp 600w, assets/shots/thesis-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 60vw" /><img src="assets/shots/thesis-1200.jpg" srcset="assets/shots/thesis-600.jpg 600w, assets/shots/thesis-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="750" loading="lazy" alt="De visualisatie van de masterproef: de titel De Macht van Misleiding met de kernbevindingen eronder." data-en-alt="The visualisation of the master's thesis: the title De Macht van Misleiding with the key findings below." /></picture>
+          <picture><source type="image/webp" srcset="assets/shots/thesis-600.webp 600w, assets/shots/thesis-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 60vw" /><img src="assets/shots/thesis-1200.jpg" srcset="assets/shots/thesis-600.jpg 600w, assets/shots/thesis-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="750" loading="lazy" alt="De visualisatie van de masterproef: de titel De Macht van Misleiding met de kernbevindingen eronder." data-en-alt="The visualisation of the master’s thesis: the title De Macht van Misleiding with the key findings below." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">06</span><span data-en="Master's thesis · Data">Masterproef · Data</span></p>
+          <p class="k-meta"><span class="k-nr">06</span><span data-en="Master’s thesis · Data">Masterproef · Data</span></p>
           <h2 class="k-titel"><a class="k-link" href="thesis/">De Macht van Misleiding</a></h2>
-          <p class="k-uitleg" data-en="My master's thesis as a visualisation: a quantitative analysis of epistemic trust, media trust and conspiracy thinking among 241 Flemish respondents. The strongest relation in the study is the one between media trust and conspiracy thinking (r = −.54).">Mijn masterproef als visualisatie: een kwantitatieve analyse van epistemisch vertrouwen, mediavertrouwen en complotdenken bij 241 Vlamingen. Het sterkste verband in de studie is dat tussen mediavertrouwen en complotdenken (r = −.54).</p>
+          <p class="k-uitleg" data-en="My master’s thesis as a visualisation: a quantitative analysis of epistemic trust, media trust and conspiracy thinking among 241 Flemish respondents. The strongest relation in the study is the one between media trust and conspiracy thinking (r = −.54).">Mijn masterproef als visualisatie: een kwantitatieve analyse van epistemisch vertrouwen, mediavertrouwen en complotdenken bij 241 Vlamingen. Het sterkste verband in de studie is dat tussen mediavertrouwen en complotdenken (r = −.54).</p>
           <p class="k-voet"><span class="k-adres" data-en="View the visualisation">Bekijk de visualisatie<span class="k-pijl" aria-hidden="true">→</span></span></p>
         </div>
       </article>
@@ -279,7 +278,7 @@
         <div class="k-tekst">
           <p class="k-meta"><span class="k-nr">11</span><span data-en="Game · Team building">Spel · Teambuilding</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://victorvansande.github.io/splash/">Gekkoo for Color</a></h2>
-          <p class="k-uitleg" data-en="A game for the team building at Gekkoo: pairs look for a secret colour code in every room. Each correct code colours that room on the floor plan and gives one digit of the safe's code.">Een spel voor de teambuilding bij Gekkoo: duo's zoeken per kamer een geheime kleurcode. Elke juiste code kleurt die kamer in op de plattegrond en levert een cijfer van de kluiscode op.</p>
+          <p class="k-uitleg" data-en="A game for the team building at Gekkoo: pairs look for a secret colour code in every room. Each correct code colours that room on the floor plan and gives one digit of the safe’s code.">Een spel voor de teambuilding bij Gekkoo: duo’s zoeken per kamer een geheime kleurcode. Elke juiste code kleurt die kamer in op de plattegrond en levert een cijfer van de kluiscode op.</p>
           <p class="k-voet"><span class="k-adres" data-en="View the game">Bekijk het spel<span class="k-pijl" aria-hidden="true">↗</span></span></p>
         </div>
       </article>
@@ -291,7 +290,7 @@
         <div class="k-tekst">
           <p class="k-meta"><span class="k-nr">12</span><span data-en="Live · Event">Live · Evenement</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://bierfeesten.victorvansande.workers.dev/">Herentalse Bierfeesten</a></h2>
-          <p class="k-uitleg" data-en="A live beer counter for the projector in the hall and for everyone's phone: how many litres have been drunk so far, per table and in total. The figures come straight from the till system.">Een live bierteller voor de beamer in de zaal en voor iedereen op gsm: hoeveel liter er al gedronken is, per tafel en in totaal. De cijfers komen rechtstreeks uit het kassasysteem.</p>
+          <p class="k-uitleg" data-en="A live beer counter for the projector in the hall and for everyone’s phone: how many litres have been drunk so far, per table and in total. The figures come straight from the till system.">Een live bierteller voor de beamer in de zaal en voor iedereen op gsm: hoeveel liter er al gedronken is, per tafel en in totaal. De cijfers komen rechtstreeks uit het kassasysteem.</p>
           <p class="k-voet"><span class="k-adres" data-en="View the dashboard">Bekijk het dashboard<span class="k-pijl" aria-hidden="true">↗</span></span></p>
         </div>
       </article>
@@ -327,7 +326,7 @@
   </dialog>
 
   <footer class="voet">
-    <p class="voet-naam">Victor Van Sande</p>
+    <p class="voet-naam">Victor Van Sande<span class="merk-pil" aria-hidden="true"></span></p>
     <ul class="voet-links">
       <li><a href="../" data-en="CV">Cv</a></li>
           </ul>
