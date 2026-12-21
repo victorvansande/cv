@@ -82,7 +82,7 @@ verontschuldigen en niet verbloemen.
 **Stijl.** Volgens `SCHRIJFSTIJL.md`.
 - Wat er niet in mag:
   - em-dashes en en-dashes;
-  - schuine letters, ook niet voor één woord, een citaat of een titel;
+  - een kernwoord schuin als accent (gewoon schuin mag waar het logisch is, zoals een titel);
   - "niet X maar Y" en "van X tot Y";
   - drie bijvoeglijke naamwoorden op een rij over zichzelf;
   - aforismen en uitroeptekens;

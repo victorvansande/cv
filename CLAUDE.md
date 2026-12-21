@@ -42,8 +42,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   bezoekers de oude versie.
 - **Alle tekst in Victors eigen schrijfstijl**: de site, beide cv's en de
   Engelse versie. Lees eerst [SCHRIJFSTIJL.md](SCHRIJFSTIJL.md). De
-  kern: geen em-dashes (ook geen `&mdash;`), nooit schuine letters (ook niet voor
-  één woord of een citaat; Victors vraag, 21 dec 2026), geen antithese-koppen, geen
+  kern: geen em-dashes (ook geen `&mdash;`), nooit het kernwoord van een
+  kop of ondertitel schuin als accent (Victors vraag, 21 dec 2026; gewone schuine opmaak
+  waar ze logisch is, zoals een citaat, een titel of een vakterm, mag), geen antithese-koppen, geen
   "van X tot Y", geen "niet X maar Y", geen aforismen. Zinnen hangen aan
   elkaar via `Dit`/`Deze`, voorbeelden openen met `Zo`, nuance via `doorgaans`,
   `al dan niet`, `vrij`. Feiten, cijfers en data blijven altijd ongewijzigd.

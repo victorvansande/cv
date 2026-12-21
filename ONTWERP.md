@@ -658,12 +658,13 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
   (`.merk-pil`): in de menubalk en de voettekst van cv en hub, en na "404". Het staat
   stil. Een pil die openschuift en de naam onthult, is overwogen en niet gebouwd: er is
   al genoeg beweging, en een naam die je eerst moet onthullen, werkt op een cv tegen je.
-- **Niets staat schuin** (21 dec 2026, Victors vraag: "een echte ai-tell. Zo een woord in
-  het schuin zetten. Doe dit nooit. Zonder oogt bovendien ook strakker"). Eerst had elke
-  ondertitel één schuin woord, en stonden de citaten onder "In één oogopslag" schuin; de
-  schuine letter zelf is nu ook uit `fonts/` weg. Een citaat herken je aan de lijn links
-  en de naam eronder, zoals in de referentievensters. Enige uitzondering: de titels in de bronnenlijst
-  van de masterproef (`hub/thesis/`), want dat vraagt APA 7. `tools/ontwerp.js` kijkt het na.
+- **Nooit het kernwoord schuin als accent** (21 dec 2026, Victors vraag: "een echte ai-tell.
+  Zo een woord in het schuin zetten. Doe dit nooit. Zonder oogt bovendien ook strakker").
+  Eerst had elke ondertitel één schuin woord ("Ruim tien jaar engagement"); nu staan ze in
+  één stijl. Gewone schuine opmaak mag waar ze logisch is, preciseerde hij: de citaten onder
+  "In één oogopslag", en in de masterproef de vaktermen, de onderzoeksvraag en de titels in
+  de bronnenlijst. Een eerste versie haalde ook die weg; dat was te ruim gelezen.
+  `tools/ontwerp.js` meldt een schuin woord in een kop of ondertitel.
 - **De hub volgt dezelfde regels:** raster, maten, labels, menubalk, knoppen en glas.
 
 ### Vormen
@@ -1024,7 +1025,7 @@ later niet opnieuw voorgesteld.
     aanpakken. Hij integreert en leert zeer snel nieuwe materie."). Gekozen omdat ze
     van zijn huidige leidinggevende komen (voor een werkgever weegt dat het zwaarst)
     en concreet gedrag beschrijven. Opgemaakt zoals de citaten in de vensters: een
-    lijn in het accent links, de naam eronder (tot 21 dec 2026 ook schuin). Ook op de achterkant van de
+    lijn in het accent links, cursief, de naam eronder. Ook op de achterkant van de
     eerste compacte kaart.
   - *Zes citaten die wisselen* (dec 2026, Victors vraag, de keuze liet hij aan
     Claude): zacht overvloeiend, met een klikbaar streepje per citaat (tot later die
