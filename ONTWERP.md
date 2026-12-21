@@ -539,6 +539,11 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   (0,8 s zodra een sectie het midden haalt), rustiger bij snel scrollen maar los van
   je hand. Het palet per sectie (tekst, accent, lijnen) blijft; enkel de grond is
   gedeeld. Ook de menubalk tint mee.
+- **De balken van de browser verkleuren mee** (21 dec 2026, op Victors iPhone gezien: een
+  beige strook onder het groen van Contact, en ook achter het uur). Safari 26 kleurt die
+  zones met de achtergrond van `body`; die volgt nu de sectie in beeld, net als de
+  `theme-color` voor oudere iPhones en Chrome op Android. In de compacte weergave blijft
+  het de gewone grond van de pagina.
 - **De schakelaars in het instellingenpaneel staan aan in wijnrood** (dec 2026,
   Victors vraag: het donkere oranje van de opening vond hij minder; `--c-acc`, dat
   enkel in dat paneel dient). Zijn lievelingskleur `#96324e` ligt in OKLCH op 7°,

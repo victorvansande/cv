@@ -511,7 +511,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   420 px, korter bij een kort blok zoals de ingeklapte masterproef), gecentreerd op
   het moment dat de grens het midden van het scherm passeert. Ook de glazen
   menubalk tint mee (`--bg-live` op `.nav`). Zet die eigenschappen nooit op `<html>`:
-  dan herrekent elk beeld de stijl van de hele pagina. Zonder script houdt elke
+  dan herrekent elk beeld de stijl van de hele pagina. `body` krijgt dezelfde mengkleur
+  rechtstreeks als `background-color` (`zetRand` in main.js, dec 2026): Safari op de iPhone
+  kleurt daarmee de strook achter het uur en die onder de adresbalk, en die bleven anders
+  beige. `theme-color` springt mee per sectie, voor oudere iPhones en Chrome op Android. Zonder script houdt elke
   sectie haar vaste achtergrond; in de compacte weergave staat de laag uit. Wie een
   sectie toevoegt, geeft ze een `.grade` met palet op die plaats, dan doet ze vanzelf mee.
 - **CV (PDF) in de menubalk** (`.nav-cv`, dec 2026, Victors vraag): sinds zijn keuze B enkel het downloadicoon in een knop zoals het zonnetje (de tekst voor schermlezers en als tooltip), boven

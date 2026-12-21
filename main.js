@@ -450,11 +450,23 @@
     // wie mee verkleurt: de laag zelf, het glas van de menubalk, "Naar boven" en de
     // grond onder de foto van Contact. De luiken en de panelen zijn doorschijnend.
     const mee = [laag, nav, document.querySelector(".naar-boven"), document.querySelector(".ct-foto")];
+    /* Safari op de iPhone (vanaf versie 26) kleurt de strook achter het uur en die
+       onder de adresbalk met de achtergrond van <body>, niet met de vaste laag: daar
+       bleef het beige staan, ook bij het groen van Contact (dec 2026, Victors iPhone).
+       Daarom krijgt body dezelfde mengkleur, rechtstreeks en niet via een eigenschap
+       die alles erft. Oudere iPhones en Chrome op Android lezen theme-color: die springt
+       één keer per sectie. In de compacte weergave gelden de gewone kleuren. */
+    const thema = document.querySelector('meta[name="theme-color"]');
+    const zetRand = (grond, hex) => {
+      document.body.style.backgroundColor = grond;
+      if (thema && thema.content !== hex) thema.content = hex;
+    };
     let vorig = "";
     const zet = (a, b, t) => {
       const sleutel = a + b + t.toFixed(3);
       if (sleutel === vorig) return;
       vorig = sleutel;
+      zetRand(t === 0 ? a : t === 1 ? b : `color-mix(in oklab, ${a}, ${b} ${(t * 100).toFixed(1)}%)`, t < 0.5 ? a : b);
       for (const el of mee) {
         if (!el) continue;
         el.style.setProperty("--bg-a", a);
@@ -463,7 +475,10 @@
       }
     };
     const kleur = () => {
-      if (wortel.dataset.view === "compact") return;
+      if (wortel.dataset.view === "compact") {
+        if (vorig !== "compact") { vorig = "compact"; zetRand("", getComputedStyle(wortel).getPropertyValue("--c-bg").trim()); }
+        return;
+      }
       const midden = innerHeight * 0.5, Z = Math.min(innerHeight * 0.5, 420);
       // de bovenkant van elk blok tegenover het midden van het scherm
       // een kort blok (de ingeklapte masterproef, 360 px) krijgt een kortere
