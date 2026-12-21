@@ -18,7 +18,18 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" href="fonts/figtree-latin-400-normal.woff2" crossorigin>
-<style>@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/figtree-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2')}</style>
+<style>@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/figtree-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2')}
+/* terug naar de hub: vaste pil linksonder, in de kleuren van de demo */
+.naar-hub { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 10px;
+  font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none;
+  background: var(--panel); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid var(--axis); box-shadow: 0 6px 20px rgba(59,49,68,.10); }
+.naar-hub span { color: var(--ink); }
+@media (hover: hover) { .naar-hub:hover { border-color: var(--violet); } }
+.naar-hub:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+@media print { .naar-hub { display: none; } }
+</style>
 <style>
 :root {
   color-scheme: light;
@@ -442,6 +453,9 @@ svg .lbl { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; strok
   <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f7bd0" stop-opacity=".34"/><stop offset="1" stop-color="#8f7bd0" stop-opacity="0"/></linearGradient>
 </defs></svg>
 
+<!-- Terug naar de hub (dec 2026, Victors vraag): een vaste pil linksonder, zoals
+     "Terug naar mijn cv" op de hub, in de kleuren van deze demo. -->
+<a class="naar-hub" href="../">← <span>Alle projecten</span></a>
 <header class="nav">
   <a class="brand" href="#overzicht" aria-label="Slaaptracker, demo"><span>slaap<span class="who">tracker</span></span> <span class="demo-label">demo</span></a>
   <nav class="toc" id="toc" aria-label="Hoofdstukken"></nav>

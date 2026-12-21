@@ -483,6 +483,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   dan herrekent elk beeld de stijl van de hele pagina. Zonder script houdt elke
   sectie haar vaste achtergrond; in de compacte weergave staat de laag uit. Wie een
   sectie toevoegt, geeft ze een `.grade` met palet op die plaats, dan doet ze vanzelf mee.
+- **CV (PDF) in de menubalk** (`.nav-cv`, dec 2026, Victors vraag): enkel boven
+  1080 px, wisselt mee met de taal zoals elke link naar de PDF; main.js geeft het
+  `--nav-acc` door (bij de MutationObserver van het menu). **Afdrukken**: `.print-noot`
+  bovenaan (enkel op papier, sleutel `print_noot`, de link wisselt mee met de taal)
+  en een printblok onder "Afdrukken" in `style.css` dat knoppen, panelen, galerijen,
+  het lint en de zwevende knoppen verbergt. Wie een nieuw interactief element
+  toevoegt, zet het daar mee in de lijst.
 - **Paneel** (dec 2026, Victors keuze C, als regel voor de hele site): een blok dat
   druk oogt, staat op een zacht vlak (`.paneel`, 6 % accent in de grondkleur, hoeken
   `--r-l`, zonder bovenste en onderste lijn): nu Gekkoo (`.org.paneel`), de drie

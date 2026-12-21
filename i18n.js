@@ -17,6 +17,8 @@ window.I18N = {
     nav_over: `About`,
     nav_opleiding: `Education`,
     naar_boven: `Back to top`,
+    nav_cv: `CV (PDF)`,
+    print_noot: `This is a printout of the website. The CV itself, on two pages, is at`,
     nav_ervaring: `Experience`,
     nav_contact: `Contact`,
 

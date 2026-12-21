@@ -90,6 +90,11 @@ onderaan). Glas zoals de menubalk, hoeken `--r-m`, het pijltje in goud. De voett
 heeft onderaan 96 px extra ruimte, anders lag de linkse knop over de naam. Het cv
 heeft dezelfde knop "Naar boven".
 
+De twee demo's hebben een weg terug naar de hub, "← Alle projecten" (`.naar-hub`,
+naar `../`): op `sleeper/` een vaste pil linksonder in de kleuren van de demo, op
+`thesis/` een link boven de kopregel (een vaste pil lag daar over de cijfers). Beide
+verdwijnen bij het afdrukken. Een nieuwe demo krijgt er ook een.
+
 ## Inhoud
 
 Onder de titel staat naast de inleiding een inhoudstafel (`nav.inhoud`) met alle

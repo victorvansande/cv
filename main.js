@@ -677,6 +677,7 @@
     // wie de site in het Engels leest, downloadt ook het Engelse cv
     document.querySelectorAll('a[href$="cv-victor-van-sande.pdf"], a[href$="cv-victor-van-sande-en.pdf"]').forEach((a) => {
       a.setAttribute("href", en ? "assets/cv-victor-van-sande-en.pdf" : "assets/cv-victor-van-sande.pdf");
+      if (a.closest(".print-noot")) a.textContent = "victorvansande.be/" + a.getAttribute("href");
     });
     // het voorproefvenster vertaalt zijn eigen ingevulde zinnen mee
     window.dispatchEvent(new Event("cv-layout"));
@@ -981,6 +982,7 @@
        je scrolt (naar onder van links naar rechts), gemengd in oklab, 0,9 s. Ook
        als het lijntje tegelijk naar een ander item glijdt. Css onder "Mega subtiel":
        --nav-oud en --nav-p (geregistreerd), --nav-r de richting. */
+    const navCv = document.querySelector(".nav-cv");
     let navKleur = "", navY = scrollY, navLoop = null;
     new MutationObserver(() => {
       const k = navLijst.style.getPropertyValue("--nav-acc").trim();
@@ -990,6 +992,7 @@
          het accent van het hoofdstuk in beeld, in de hero dus goud zoals voorheen */
       if (modeBtn) modeBtn.style.setProperty("--c-zon", k);
       if (naarBoven) naarBoven.style.setProperty("--nb-acc", k);
+      if (navCv) navCv.style.setProperty("--nav-acc", k);
       const terug = scrollY < navY; navY = scrollY;
       if (!oud || geenBeweging() || !navStreep.animate) return;
       if (navLoop) navLoop.cancel();

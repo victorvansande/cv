@@ -202,6 +202,13 @@ footer{margin-top:64px;padding-block:14px 72px;border-top:2px solid var(--ink);d
 .mcell rect{transition:stroke .12s}.mcell:hover rect{stroke:var(--ink);stroke-width:1.5}
 text.mlab.hl{font-weight:700;text-decoration:underline}
 @media (prefers-reduced-motion: reduce){.dot,.step,.rd,.mk{transition:none}.fig.play *{animation:none!important}}
+
+
+/* terug naar de hub, boven de kopregel */
+.naar-hub{display:inline-flex;align-items:center;min-height:32px;margin:16px 0 0;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--ink)}
+@media (hover:hover){.naar-hub:hover{color:var(--mark);border-color:var(--mark)}}
+.naar-hub:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+@media print{.naar-hub{display:none}}
 </style>
 <script>document.documentElement.lang="nl";if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("rdjs");</script>
 
@@ -211,6 +218,9 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
 <div class="wrap">
 
 <header>
+<!-- Terug naar de hub (dec 2026, Victors vraag): bovenaan in de kopregel, in de
+     stijl van het rapport. Een vaste pil zoals op de hub lag hier over de cijfers. -->
+<a class="naar-hub" href="../">← Alle projecten</a>
 <div class="runhead">
   <span class="lbl-m">Masterproef communicatiewetenschappen · Universiteit Antwerpen</span>
   <span class="lbl-m">Academiejaar 2024–2025 · N = 241</span>

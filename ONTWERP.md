@@ -355,6 +355,16 @@ het ontwerp en over de stappen bij een wijziging.
   (ook de ATS-versie). Het label "Opleiding" in "In één oogopslag" blijft enkelvoud,
   net als "Ervaring" ernaast: daar is het een soort, geen titel. Engels blijft
   "Education".
+- **Gebruiksgemak** (21 dec 2026, Victors keuze uit vijf ideeën: 1, 3 en 4).
+  (1) "CV (PDF)" in de menubalk, enkel boven 1080 px, even hoog en met dezelfde rand
+  als de knoppen ernaast; het pijltje kleurt mee met het hoofdstuk, zoals het
+  zonnetje. Op gsm staat het cv al in de instellingen en in de hero. (3) Op de twee
+  demo's van de hub een weg terug, "← Alle projecten": op de slaaptracker een vaste
+  pil linksonder zoals op de hub, in de kleuren van de demo; op de masterproef een
+  link boven de kopregel, in de stijl van het rapport (een vaste pil lag daar over
+  de cijfers). (4) Wie de website afdrukt, krijgt bovenaan de link naar het
+  eigenlijke cv, en geen knoppen, panelen, galerijen of lint; de tellers tonen het
+  eindgetal. Het verzorgde cv blijft de PDF.
 - **Paneel voor drukke blokken** (21 dec 2026, Victors keuze C uit drie, met de
   vraag om er een regel voor de hele site van te maken). Wordt een blok druk of
   onrustig (veel rijen met lijnen, trefwoorden en datums onder elkaar, of

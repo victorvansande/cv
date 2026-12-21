@@ -204,6 +204,17 @@ ul { padding: 0; list-style: none; }
   cursor: pointer; font-size: .87rem; font-weight: 600; letter-spacing: .04em;
 }
 @media (hover: hover) { .settings-toggle:hover, .burger:hover, .mode-toggle:hover { border-color: rgb(var(--c-edge) / .5); } }
+/* CV (PDF) in de menubalk: zelfde maat en rand als de knoppen ernaast, enkel op de pc */
+.nav-cv {
+  height: 36px; padding: 0 12px; margin-right: 4px;
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid rgb(var(--c-edge) / .22); border-radius: var(--r-s);
+  font-size: .87rem; font-weight: 600; letter-spacing: .04em; text-decoration: none; white-space: nowrap;
+  color: var(--c-ink); transition: border-color .2s;
+}
+.nav-cv svg { color: var(--nav-acc, currentColor); transition: color .9s cubic-bezier(.45, .05, .25, 1), translate .2s cubic-bezier(.2, 0, 0, 1); }
+@media (hover: hover) { .nav-cv:hover { border-color: rgb(var(--c-edge) / .5); } .nav-cv:hover svg { translate: 0 1px; } }
+@media (max-width: 1080px) { .nav-cv { display: none; } }
 
 .settings-wrap { position: relative; }
 .settings-pop {
@@ -1567,6 +1578,26 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .grade, body { background: #fff !important; color: #000 !important; --g-ink: #000; --g-soft: #222; --g-dim: #555; --g-line: #ccc; --g-acc: #000; }
   .frame { display: none; }
 }
+/* Afdrukken van de website (dec 2026, Victors vraag): wie toch de site afdrukt,
+   krijgt bovenaan de link naar het eigenlijke cv en geen knoppen, vlakken of
+   bewegende delen. Het verzorgde cv blijft de PDF. */
+.print-noot { display: none; }
+@media print {
+  .print-noot { display: block; margin: 0 0 18px; padding: 10px 14px; border: 1px solid #999; border-radius: var(--r-s); font-size: .85rem; color: #000; }
+  .print-noot a { color: #000; font-weight: 600; }
+  .bg-laag, .scrol-schild, .naar-boven, .nav-cv, .stack, .lint, .luiken, .org-foto,
+  .btn, .btn-row, .doc-btn, .ref-knop, .ref-citeer, .kort-knop, .mp-knop, .mp-pijl-plek,
+  .ess-pijl, .ess-stip, .ess-streepjes, .refbox, .mailkeuze, #showreel { display: none !important; }
+  .paneel.paneel { background: none; padding: 0; border-radius: 0; }
+  .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
+  /* tellers: altijd het eindgetal, ook als de teller nog liep */
+  .tel-live { display: none; }
+  .tel-maat { visibility: visible; }
+  .contact { break-inside: avoid; }
+  .row, .org-head, .contact-list > div, .langs > *, .thesis-find li { break-inside: avoid; }
+  .sec-head, h2, h3, h4 { break-after: avoid; }
+  a { color: inherit; }
+}
 
 /* ---------- De naam in de hero ----------
    Gewone tekst in de inktkleur, zonder verloop. De intro "Drukproef" en de
@@ -1828,8 +1859,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* ---------- Toegankelijkheid zonder zichtbaar verschil (audit) ----------
    Grotere raakvlakken: een onzichtbare laag rond kleine knoppen, zodat ze op
    een gsm minstens 44 px hoog zijn, zonder dat ze er anders uitzien. */
-.brand, .settings-toggle, .burger, .mode-toggle, .gal-btn, .doc-btn { position: relative; }
-.brand::after, .settings-toggle::after, .burger::after, .mode-toggle::after, .gal-btn::after, .doc-btn::after {
+.brand, .settings-toggle, .burger, .mode-toggle, .nav-cv, .gal-btn, .doc-btn { position: relative; }
+.brand::after, .settings-toggle::after, .burger::after, .mode-toggle::after, .nav-cv::after, .gal-btn::after, .doc-btn::after {
   content: ""; position: absolute; inset: -5px -3px;
 }
 .brand::after { inset: -8px -4px; }
@@ -2089,7 +2120,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 /* Een knop geeft mee als je hem indrukt: heel even 3 % kleiner. Met de losse
    eigenschap scale, zodat het niet botst met een transform die een knop al heeft. */
-:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active:not(:disabled) { scale: .97; }
+:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active:not(:disabled) { scale: .97; }
 
 /* Mini-eclips in het knopje licht/donker (dec 2026, Victors vraag: dezelfde als op
    de hub): een gouden zon en een maan die er in donker voor schuift, zodat er een
@@ -2115,10 +2146,10 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 @media (prefers-reduced-motion: reduce) {
   .nav-lijn, .mode-toggle .maan, .burger path, .settings-toggle .tandwiel, .settings-toggle .tw-as { transition: none !important; }
-  :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active { scale: none; }
+  :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active { scale: none; }
 }
 :root[data-motion="reduce"] :is(.nav-lijn, .mode-toggle .maan, .burger path, .settings-toggle .tandwiel, .settings-toggle .tw-as) { transition: none !important; }
-:root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active { scale: none; }
+:root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active { scale: none; }
 
 /* ---------- Hero: de openingszin in het verloop van de knoppen ----------
    "Ik schrijf, ontwerp en organiseer." loopt van karmijn naar goud, zoals de knoppen
