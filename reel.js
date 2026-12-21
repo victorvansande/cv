@@ -334,6 +334,10 @@
   function open(alsIntro) {
     auto = intro = alsIntro === true;
     dlg.classList.toggle("auto", auto);
+    /* als intro staat er "Overslaan" op de knop: dan hoort dat ook zijn naam te zijn
+       (wie met spraak bedient, zegt wat hij ziet); anders is het enkel het kruisje */
+    const sluitKnop = dlg.querySelector(".reel-sluit"), en = document.documentElement.lang === "en";
+    sluitKnop.setAttribute("aria-label", auto ? dlg.querySelector(".reel-over").textContent.trim() : (en ? "Close" : "Sluiten"));
     if (!img.src) img.src = "assets/photos/amsterdam-grachtenpanden-film.jpg";
     // de knop voor de PDF volgt de taal, zoals die in de hero
     const pdf = document.querySelector(".hero .btn[download]");

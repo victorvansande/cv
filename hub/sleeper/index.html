@@ -397,6 +397,8 @@ nav.toc .tsep { flex: none; width: 1px; height: 18px; align-self: center; margin
 .sig .say { font-size: 14px; line-height: 1.45; margin: 8px 0 0; color: var(--ink); }
 .k-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; }
 .k-two h3 { margin: 0 0 4px; }
+/* de twee panelen onder de kop van "Kort" zijn h2 (er stond een h3 direct onder de h1), met de opmaak van een h3 */
+.k-two .panel > h2 { font-size: 17px; font-weight: 600; line-height: inherit; letter-spacing: -0.01em; margin: 0 0 4px; }
 .drv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--grid); }
 .drv:first-of-type { border-top: 0; }
 .drv b { display: block; font-size: 14.5px; font-weight: 600; } .drv small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
@@ -473,13 +475,13 @@ svg .lbl { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; strok
     <div class="signals" id="signals"></div>
     <div class="k-two">
       <div class="panel reveal">
-        <h3>Wat bij jou samengaat met betere nachten</h3>
+        <h2>Wat bij jou samengaat met betere nachten</h2>
         <p class="what">Uit al je nachten: het verschil in score en slaapduur. Alleen weeknacht met weeknacht en weekend met weekend vergeleken.</p>
         <div id="drivers"></div>
         <p class="k-note">Een verband in je eigen data, geen bewijs van oorzaak.</p>
       </div>
       <div class="panel reveal">
-        <h3>Deze week doen</h3>
+        <h2>Deze week doen</h2>
         <p class="what">De drie stappen die op basis van je signalen nu het meeste opleveren.</p>
         <ol class="acts" id="actions"></ol>
       </div>

@@ -1,12 +1,12 @@
-# Deze site hoort niet in zoekmachines thuis, maar moet wel moeiteloos te
-# openen zijn voor wie de link krijgt of een QR-code scant.
+# Deze site hoort niet in zoekmachines thuis. Wie de link krijgt of een
+# QR-code scant, kan ze wel gewoon openen.
 #
 # Belangrijk: gewone zoekmachines krijgen hier BEWUST toestemming om te
-# crawlen. Dat lijkt tegenstrijdig, maar het is precies wat nodig is. De
+# crawlen. Dat lijkt tegenstrijdig, en het is toch nodig. De
 # noindex-instructie staat in de pagina zelf, en een crawler kan die alleen
 # lezen als hij de pagina mag ophalen. Zou ik hier alles blokkeren, dan zou
 # Google de pagina niet kunnen inzien en toch de kale URL kunnen tonen zodra
-# iemand ergens naar de site linkt - het omgekeerde van het doel.
+# iemand ergens naar de site linkt. Dat is net het omgekeerde van het doel.
 User-agent: *
 Allow: /
 

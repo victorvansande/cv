@@ -2323,3 +2323,7 @@ dialog.reel.auto .reel-over { display: inline; font-size: 12px; font-weight: 600
 }
 /* op de achterkant van de compacte kaarten geen vlak: daar is de kaart zelf al het vlak */
 .stack-back-inhoud .paneel { background: none; padding: 0; border-radius: 0; }
+/* in licht is het paneel donkerder dan de grond: de gedempte tekst (datums,
+   scholen, bijschriften) haalde daar 4,2 tot 4,3 en geen 4,5 (audit dec 2026),
+   dus op het paneel een tikje dieper */
+:root[data-mode="light"] .paneel { --g-dim: color-mix(in oklab, var(--g-dim) 80%, var(--g-ink)); }
