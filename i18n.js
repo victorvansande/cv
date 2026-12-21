@@ -478,6 +478,8 @@ window.I18N.enAria = {
   "Instellingen / Settings": "Settings / Instellingen",
   "Instellingen": "Settings",
   "Kleiner": "Smaller",
+  "Vorige kaart": "Previous card",
+  "Volgende kaart": "Next card",
   "Groter": "Larger",
   "Menu": "Menu",
   "Compacte weergave": "Compact view",

@@ -192,7 +192,7 @@
      scrollbalk, en niet als je net tekst selecteerde. */
   const naastKaart = (e) => {
     const k = kaarten[Math.round(huidig)];
-    if (!k) return null;
+    if (!k || e.target.closest(".stack-pijlen")) return null;
     const opKaart = e.target.closest(".stack-card");
     if (opKaart) {
       if (opKaart !== k || e.target.closest("a, button, input, label, select, textarea, summary, [data-ref], .stack-scroll, .stack-hoek")) return null;
@@ -263,7 +263,20 @@
     navAs.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === navVan[r]));
     if (navLijst && accenten[r]) navLijst.style.setProperty("--nav-acc", accenten[r]);
   };
-  const leesAccenten = () => { accenten = kaarten.map((k) => getComputedStyle(k).getPropertyValue("--g-acc").trim()); navKaart = -1; };
+  const pijlGroepen = [...podium.querySelectorAll(".stack-pijlen")];
+  let pijlKaart = -1;
+  const zetPijlen = (r) => {
+    if (r === pijlKaart || !accenten[r]) return;
+    pijlKaart = r;
+    pijlGroepen.forEach((g) => {
+      g.style.setProperty("--pijl-acc", accenten[r]);
+      g.querySelectorAll(".stack-pijl").forEach((b) => {
+        const rand = b.dataset.stap === "-1" ? r === 0 : r === n - 1;
+        b.setAttribute("aria-disabled", String(rand));
+      });
+    });
+  };
+  const leesAccenten = () => { accenten = kaarten.map((k) => getComputedStyle(k).getPropertyValue("--g-acc").trim()); navKaart = -1; pijlKaart = -1; };
   leesAccenten();
   new MutationObserver(() => { leesAccenten(); if (aan()) teken(); }).observe(wortel, { attributes: true, attributeFilter: ["data-mode"] });
 
@@ -333,6 +346,7 @@
       if (a && z) balk.style.background = f < 0.002 || a === z ? a : "color-mix(in oklab, " + a + " " + ((1 - f) * 100).toFixed(1) + "%, " + z + ")";
     }
     if (teller) teller.textContent = (Math.round(huidig) + 1) + " / " + n;
+    zetPijlen(Math.round(huidig));
     zetNav(Math.round(huidig));
     /* Op weg naar de laatste kaart maken balk en teller plaats voor de footer:
        ze vloeien in elkaar over op dezelfde plek, mee met het scrollen. */
@@ -404,6 +418,30 @@
     naarSectie(a.getAttribute("href"));
   });
 
+  /* Naar kaart i springen: dezelfde plek als waar de snap-punten liggen. */
+  const naarKaart = (i) => {
+    const loop = stapel.offsetHeight - podium.offsetHeight;
+    const top = stapel.getBoundingClientRect().top + scrollY - plak() + (n > 1 ? loop * clamp(i, 0, n - 1) / (n - 1) : 0);
+    scrollTo({ top, behavior: rustig() ? "auto" : "smooth" });
+  };
+  /* ---- Pijlen naar de vorige en volgende kaart ----
+     Links en rechts van de stapel (Victors vraag, dec 2026). Een klik springt
+     één kaart verder of terug, vanaf de kaart in beeld (of waar een vorige
+     sprong naartoe gaat, zodat twee snelle klikken twee kaarten ver gaan). Het
+     pijltje kleurt in het accent van die kaart; aan het begin en het einde staat
+     het ene pijltje gedempt (aria-disabled, zodat de focus niet wegvalt). */
+  let sprongDoel = -1, sprongTijd = 0;
+  podium.querySelectorAll(".stack-pijl").forEach((b) => {
+    b.addEventListener("click", () => {
+      if (b.getAttribute("aria-disabled") === "true") return;
+      const van = performance.now() - sprongTijd < 700 && sprongDoel >= 0 ? sprongDoel : Math.round(huidig);
+      sprongDoel = clamp(van + Number(b.dataset.stap), 0, n - 1);
+      sprongTijd = performance.now();
+      naarKaart(sprongDoel);
+    });
+  });
+  podium.querySelectorAll(".stack-pijlen").forEach((p) => p.removeAttribute("hidden"));
+
   /* In de compacte weergave springen de menu-items naar de juiste kaart in de
      stapel in plaats van naar een verborgen sectie. */
   const doelen = kaarten.map((k) => { const a = k.querySelector(".stack-more"); return a ? a.getAttribute("href") : ""; });
@@ -413,9 +451,7 @@
       const i = doelen.indexOf(a.getAttribute("href"));
       if (i < 0) return;
       e.preventDefault();
-      const loop = stapel.offsetHeight - podium.offsetHeight;
-      const top = stapel.getBoundingClientRect().top + scrollY - plak() + (n > 1 ? loop * i / (n - 1) : 0);
-      scrollTo({ top, behavior: rustig() ? "auto" : "smooth" });
+      naarKaart(i);
     }, true);
   });
 })();

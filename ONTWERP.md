@@ -543,6 +543,12 @@ met een dieper accent. In de PDF's staat het accent als `--a-*` in
   dec 2026). Een kaart die bij het vegen inschuift, bedekt de balk, de teller en
   "Bekijk de volledige versie", in plaats van dat die tekst over haar knoppen staat.
 
+- **Compacte weergave: pijlen naast de kaart** (Victors vraag, dec 2026: niet enkel
+  scrollen). Links en rechts van de kaart, op haar halve hoogte, een pijl omhoog en
+  omlaag in het accent van de kaart in beeld; aan het begin en het einde staat er
+  één gedempt. Enkel vanaf 1040 px: smaller staat de kaart tegen de rand en zou een
+  pijl over haar heen vallen, en op gsm is vegen al vanzelfsprekend.
+
 - **Licht is de standaard** (Victors vraag, dec 2026; eerst donker). Wie nooit
   zelf koos, krijgt de lichte versie, ook zonder javascript (`data-mode="light"`
   staat al op `<html>`, met de lichte `theme-color`). Wie met de knop

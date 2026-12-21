@@ -1040,6 +1040,37 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .stack .vol-knop::after { content: ""; position: absolute; inset: -14px -6px; }
 .stack-voet { visibility: hidden; }
 .stack-ui .vol-knop::before { content: ""; width: 1px; height: 1em; margin-right: 6px; background: color-mix(in srgb, var(--g-ink) 18%, transparent); }
+/* Pijlen naar de vorige en volgende kaart (dec 2026, Victors vraag): links en
+   rechts van de kaart, op haar halve hoogte, enkel waar ernaast plaats is (vanaf
+   1040 px). In rust een rand en het pijltje in het accent van de kaart in beeld
+   (--pijl-acc, gezet door stapel.js), bij hover een zachte vlek van dat accent.
+   Geen Grainient: het zijn bedieningsknoppen van de stapel, zoals de knop naar
+   boven, geen knoppen van een hoofdstuk. */
+.stack-pijlen { display: none; }
+@media (min-width: 1040px) {
+  .stack-pijlen:not([hidden]) {
+    --pijl-acc: var(--g-acc);
+    position: absolute; z-index: 50; display: flex; flex-direction: column; gap: 10px;
+    top: calc(12vh + (var(--scherm, 100vh) - 60px) * .36); translate: 0 -50%;
+  }
+  .stack-pijlen[data-kant="links"] { right: calc(50% + min(880px, calc(100vw - 2 * var(--gutter))) / 2 + 28px); }
+  .stack-pijlen[data-kant="rechts"] { left: calc(50% + min(880px, calc(100vw - 2 * var(--gutter))) / 2 + 28px); }
+}
+.stack-pijl {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
+  border: 1px solid color-mix(in oklab, var(--pijl-acc) 45%, transparent); border-radius: var(--r-m);
+  background: color-mix(in oklab, var(--pijl-acc) 6%, transparent); color: var(--pijl-acc);
+  transition: background-color .25s, border-color .25s, color .25s, opacity .25s;
+}
+.stack-pijl svg { transition: translate .25s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) {
+  .stack-pijl:hover:not([aria-disabled="true"]) { background: color-mix(in oklab, var(--pijl-acc) 14%, transparent); border-color: var(--pijl-acc); }
+  .stack-pijl[data-stap="-1"]:hover:not([aria-disabled="true"]) svg { translate: 0 -2px; }
+  .stack-pijl[data-stap="1"]:hover:not([aria-disabled="true"]) svg { translate: 0 2px; }
+}
+.stack-pijl:focus-visible { outline: 2px solid var(--g-ink); outline-offset: 3px; }
+.stack-pijl[aria-disabled="true"] { opacity: .3; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .stack-pijl, .stack-pijl svg { transition: none; } }
 .stack-rail { width: min(140px, 30vw); height: 2px; background: color-mix(in srgb, var(--g-ink) 18%, transparent); }
 .stack-rail i { display: block; height: 100%; background: var(--g-acc); transform-origin: 0 50%; transform: scaleX(0); }
 @media (max-width: 700px) {
@@ -2126,7 +2157,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 /* Een knop geeft mee als je hem indrukt: heel even 3 % kleiner. Met de losse
    eigenschap scale, zodat het niet botst met een transform die een knop al heeft. */
-:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active:not(:disabled) { scale: .97; }
+:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl, .stack-pijl):active:not(:disabled):not([aria-disabled="true"]) { scale: .97; }
 
 /* Mini-eclips in het knopje licht/donker (dec 2026, Victors vraag: dezelfde als op
    de hub): een gouden zon en een maan die er in donker voor schuift, zodat er een
@@ -2152,10 +2183,10 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 @media (prefers-reduced-motion: reduce) {
   .nav-lijn, .mode-toggle .maan, .burger path, .settings-toggle .tandwiel, .settings-toggle .tw-as { transition: none !important; }
-  :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active { scale: none; }
+  :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl, .stack-pijl):active { scale: none; }
 }
 :root[data-motion="reduce"] :is(.nav-lijn, .mode-toggle .maan, .burger path, .settings-toggle .tandwiel, .settings-toggle .tw-as) { transition: none !important; }
-:root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl):active { scale: none; }
+:root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl, .stack-pijl):active { scale: none; }
 
 /* ---------- Hero: de openingszin in het verloop van de knoppen ----------
    "Ik schrijf, ontwerp en organiseer." loopt van karmijn naar goud, zoals de knoppen
