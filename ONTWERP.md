@@ -873,6 +873,10 @@ later niet opnieuw voorgesteld.
     Claude): om de 7 s het volgende, zacht overvloeiend, met een streepje per citaat
     dat zich vult tot het volgende komt (en klikbaar is), en links en rechts daarvan
     een heel subtiel pijltje (`.ess-pijl`, gedempt, zonder kader; Victors vraag).
+    Subtiel, maar wel 3:1 tegen de grond, zoals elke knop (audit dec 2026: eerst
+    2,7 voor de pijltjes en 1,9 voor de streepjes in licht). Onder de streepjes
+    even veel ruimte tot de foto van Portfolio als bij elke andere overgang (76 px,
+    eerst 92; Victors opmerking dec 2026).
     Gekozen op wat een werkgever het meest zegt, afwisselend per persoon: Janssens
     (aanpakken, snel leren), De Vries (maturiteit en interpersoonlijke
     vaardigheden), De Bruijn (creatief en kritisch), De Vries (onderzoek, complexe

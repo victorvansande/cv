@@ -224,7 +224,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   zwart-witfoto van de fondsenwerving staat klein bij Gekkoo (`.org-foto`). Nieuwe foto's gaan op 1600 pixels en zonder
   metadata (geen GPS) in `assets/photos/`, met een webp-versie van 1080 px in
   `assets/photos/m/` die enkel op gsm laadt (`<picture>` met
-  `media="(max-width: 700px)"`; de pc krijgt altijd het origineel). `picture`
+  `media="(max-width: 700px)"`; de pc krijgt het origineel, behalve de kleine foto bij Gekkoo, die ook op de pc de webp laadt: audit dec 2026). `picture`
   staat op `display: contents`, de `source` op `display: none`. Er is geen vrij kleurthema meer: dat zou dat systeem doorkruisen.
   Wel een lichte versie (knop `.mode-toggle` in de menubalk, `data-mode="light"`
   op `<html>`): per sectie een lichte tint uit dezelfde foto en een dieper

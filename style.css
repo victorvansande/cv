@@ -525,15 +525,21 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .ess-citaten.wisselt { display: grid; }
 .ess-citaten.wisselt > .ess-citaat { grid-area: 1 / 1; opacity: 0; visibility: hidden; translate: 0 6px; transition: opacity .5s ease, translate .5s ease, visibility 0s .5s; }
 .ess-citaten.wisselt > .ess-citaat.aan { opacity: 1; visibility: visible; translate: none; transition: opacity .6s ease .2s, translate .7s cubic-bezier(.32, .72, 0, 1) .2s, visibility 0s; }
-.ess-stippen { grid-area: 2 / 1; display: flex; align-items: center; margin: 8px 0 -6px 10px; }
+/* onder de streepjes even veel ruimte tot de volgende foto als bij elke andere
+   overgang (zo'n 76 px; eerst 92, Victors opmerking dec 2026), en erboven niets
+   extra: de citaten staan op elkaar, dus onder een korter citaat is er al wat lucht */
+.ess-stippen { grid-area: 2 / 1; display: flex; align-items: center; margin: 0 0 -22px 10px; }
 /* de pijltjes: klein, gedempt, zonder kader; bij hover enkel de inktkleur */
-.ess-pijl { position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: color-mix(in oklab, var(--g-dim) 70%, transparent); cursor: pointer; transition: color .2s; }
+.ess-pijl { position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--g-dim); cursor: pointer; transition: color .2s; }
 .ess-pijl:hover { color: var(--g-ink); }
 .ess-pijl::after { content: ""; position: absolute; inset: -10px -2px; }
 .ess-stip { position: relative; width: 28px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .ess-stip::before { content: ""; position: absolute; left: 4px; right: 4px; top: 11px; height: 2px; border-radius: 1px;
-  background: linear-gradient(var(--g-acc), var(--g-acc)) no-repeat 0 0 / 0 100%, var(--g-line); transition: background-color .2s; }
-.ess-stip:hover::before { background-color: color-mix(in oklab, var(--g-dim) 60%, transparent); }
+  background: linear-gradient(var(--g-acc), var(--g-acc)) no-repeat 0 0 / 0 100%, var(--ess-streep); transition: background-color .2s; }
+/* de streepjes en pijltjes zijn knoppen: minstens 3:1 tegen de grond (WCAG 1.4.11,
+   audit dec 2026); eerst stonden ze in de lijnkleur (1,9 in licht) */
+.ess-stippen { --ess-streep: color-mix(in oklab, var(--g-dim) 72%, var(--g-line)); }
+.ess-stip:hover::before { background-color: var(--g-dim); }
 .ess-stip[aria-current="true"]::before { background-size: 100% 100%, auto; background-color: color-mix(in oklab, var(--g-acc) 35%, var(--g-line)); }
 .ess-stip.vult::before { animation: ess-vul var(--duur, 7s) linear both; }
 .ess-citaten.stil .ess-stip.vult::before { animation-play-state: paused; }
