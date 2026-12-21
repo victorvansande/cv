@@ -612,8 +612,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Over mij aan, in het accent van KSA, dec 2026), knoppen die bij indrukken 3 %
   kleiner worden (de losse eigenschap `scale`, zodat het niet botst met een
   bestaande `transform`; een nieuwe knop komt in die lijst), een mini-eclips in het
-  icoon licht/donker (sinds dec 2026 dezelfde als op de hub: een gouden zon, in
-  donker schuift een maan ervoor, als gat in een svg-masker `#eclips-masker`, want
+  icoon licht/donker (sinds dec 2026 dezelfde als op de hub: een zon, in
+  donker schuift een maan ervoor; de zon kleurt mee met het accent van het hoofdstuk
+  in beeld, `--c-zon`, gezet door main.js waar ook `--nav-acc` verandert, in de hero goud; als gat in een svg-masker `#eclips-masker`, want
   de menubalk is glas; geen `overflow: hidden` op de knop, dat knipte het raakvlak af),
   een menuknop op gsm als svg (`.burger`, vier paden met `pathLength="1"`: de lijnen
   trekken zich terug als een schaar en het kruisje tekent zich via
