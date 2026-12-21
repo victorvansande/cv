@@ -208,6 +208,8 @@
         if (Math.abs(p.x - bx) < sp * .5 || Math.abs(p.y - (by + bh)) < sp * .5) return .42;
         const x1 = bx + bw * .08, y1 = by + bh * .14, x2 = bx + bw * .94, y2 = by + bh * .86;
         const dl = Math.abs((y2 - y1) * p.x - (x2 - x1) * p.y + x2 * y1 - y2 * x1) / Math.hypot(y2 - y1, x2 - x1);
+        // langs de lijn blijft het raster leeg: daar staat de stippellijn (teken)
+        if (lijnD(p.x, p.y, x1, y1, x2, y2) < sp * .62) return .04;
         return p.h < Math.exp(-((dl / (R * .3)) ** 2)) * .8 ? .35 + .6 * p.h2 : .05;
       }
       case "raster": { // fotografie: de grachtenpanden als raster van punten
@@ -274,10 +276,18 @@
     }
     ctx.fill();
     if (cur.vorm === "spreiding") { // de dalende lijn door de wolk
+      // als stippellijn in de inktkleur, punten op gelijke afstand die zich van links
+      // naar rechts trekken (dec 2026, Victors vraag: een getekende streep viel uit de
+      // toon tussen al die punten). Zelfde maat als het raster, iets kleiner.
       const bw = G.R * 2.3, bh = G.R * 1.8, bx = G.cx - bw / 2, by = G.cy - bh / 2, k = eo(seg(lt, .08, .4));
-      ctx.strokeStyle = B.ink; ctx.globalAlpha = .85; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(bx + bw * .08, by + bh * .14); ctx.lineTo(bx + bw * (.08 + .86 * k), by + bh * (.14 + .72 * k)); ctx.stroke();
-      ctx.globalAlpha = 1;
+      const x1 = bx + bw * .08, y1 = by + bh * .14, x2 = bx + bw * .94, y2 = by + bh * .86;
+      const n = Math.round(Math.hypot(x2 - x1, y2 - y1) / sp), r = sp * .43 * .78;
+      ctx.fillStyle = B.ink; ctx.beginPath();
+      for (let j = 0; j <= n * k; j++) {
+        const x = x1 + (x2 - x1) * j / n, y = y1 + (y2 - y1) * j / n;
+        ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2);
+      }
+      ctx.fill();
     }
 
     // tekst: elke regel slaat in op zijn slag, en bij de volgende snede is alles meteen weg

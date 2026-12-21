@@ -398,7 +398,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Een raster van punten op een canvas neemt op elke slag (zo'n 0,55 s) een vorm aan
   in de donkere kleuren van een hoofdstuk: zonsverduistering, drie cirkels voor
   schrijven, ontwerpen en organiseren, volgspot (Gekkoo), afstudeerhoed (opleiding),
-  puntenwolk rond een dalende lijn (masterproef), de grachtenpanden als raster
+  puntenwolk rond een dalende stippellijn in de inktkleur (masterproef), de grachtenpanden als raster
   (fotografie), kampvuur (KSA) en de zon boven het kampeerveld (Contact).
   Harde snedes met een flard van 80 ms (minder dan twee wissels per seconde, ruim
   onder de grens voor flitsen), woorden die inslaan, een camerastoot van 3,5 % per

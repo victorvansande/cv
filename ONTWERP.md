@@ -101,6 +101,14 @@ het ontwerp en over de stappen bij een wijziging.
   (in 0,55 s te veel details) en een diplomarol (las als een buis), een tent met vlag
   en een kompas. Een kring van mensen rond het vuur werd op dit raster een rij flesjes.
   Een vorm in de showreel moet in een halve seconde te lezen zijn, ook op de gsm.
+- **Showreel: de lijn bij Onderzoek als stippellijn** (dec 2026, Victors vraag: de
+  lijn door de grafiek "is wat out of place in vergelijking met alle puntjes"). Eerst
+  een getekende streep van 2 px, het enige in de showreel dat geen punt was. Nu
+  punten op gelijke afstand (één rastermaat), iets kleiner dan een vol rasterpunt,
+  in de inktkleur zoals de streep, die zich in 0,3 s van links naar rechts trekken;
+  langs de lijn blijft het raster leeg, zodat de stippen niet botsen met de wolk.
+  Een lijn uit de rasterpunten zelf (in het accent) is geprobeerd: die verdween als
+  trap in de wolk en las niet meer als lijn.
 - **Glas ook voor het uitklapmenu en het instellingenpaneel** (Victors vraag,
   nov 2026), zoals de menubalk: de kleuren van de site schijnen erdoor.
 - **Vel: "portfolio/cv" onder de naam** in plaats van "- CV" erachter, kleiner
