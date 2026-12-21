@@ -913,7 +913,11 @@ later niet opnieuw voorgesteld.
     en "Daglicht" (naar licht stijgt het licht van onderen op, naar donker valt de
     avond van boven, 1,4 s). Ook de bolletjes op het vel papier wisselen met de
     eclips, vanuit het bolletje waarop je klikt (Victors vraag); het typen pauzeert
-    zolang.
+    zolang. Verfijnd in dec 2026 zonder de vorm te veranderen (Victor: "hakkelig,
+    stroef of unfinished"): de oppervlakte groeit gelijkmatig in plaats van de straal,
+    de zachte rand begint in een punt in plaats van als vlek, geen overgangen in de
+    pagina tijdens de wissel (foto's en knoppen kwamen achter de rand nog na), en de
+    menubalk wordt enkel nog in WebKit even dekkend.
   - *Een klik of tik op het vel gaat ook door* (Victors vraag, nov 2026): wie niet
     begreep dat je moet vegen, slepen of swipen, miste de hele site. Een korte klik
     zonder beweging laat het vel weggaan zoals na een veeg; slepen zonder

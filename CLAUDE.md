@@ -239,6 +239,14 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   verste hoek (1,2 s), de css onder "Wissel licht en donker" maskeert
   `::view-transition-new(root)` met een cirkel met zachte rand, enkel zolang de
   klasse `.eclips` op `<html>` staat. Een tweede klik tijdens de wissel telt niet.
+  Verfijnd in dec 2026 (Victor vond de wissel "hakkelig, stroef of unfinished"):
+  de oppervlakte van de cirkel groeit als een zachte S (24 sleutelbeelden, de straal
+  is de wortel daarvan), de zachte rand start in één punt (`--vr` vanaf -140 px), en
+  zolang `.eclips` staat, loopt er geen enkele css-overgang in de pagina behalve het
+  icoon in de knop. Anders liepen er zo'n negentig tegelijk (gradering van de foto's,
+  randen en tekst van knoppen) die achter de rand van de cirkel nog nakwamen; met
+  4× vertraagde cpu ging de wissel daarmee van 30 naar 60 beelden per seconde. Een
+  nieuwe overgang doet daar vanzelf aan mee.
   Zonder `startViewTransition` of bij minder beweging wisselt het meteen. Weinig beweging: enkel hovers, de showreel (als intro) en het lint onder Contact (zie daar). Alles staat open,
   behalve de twee galerijen (werk en fotografie): die zijn op Victors vraag een
   `<details class="fold">` met als voorproef een waaier van zes overlappende,
@@ -564,11 +572,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   wat erin zit. Zo zijn ook het uitklapmenu op gsm (`.nav-links.open`) en het
   instellingenpaneel (`.settings-pop`) glas over de site (Victors vraag, nov
   2026), met een iets dichtere tint voor de leesbaarheid. Tijdens de eclips (wissel
-  licht en donker) is de menubalk bijna dekkend (94 %, `:root.eclips .nav.nav::before`):
+  licht en donker) is de menubalk in WebKit bijna dekkend (94 %, `:root.eclips.eclips-dek .nav.nav::before`; main.js zet `.eclips-dek` enkel in WebKit):
   WebKit laat in de momentopname van een view transition de vervaging weg, en dan
   stond de tekst eronder scherp onder de balk (op Victors iPhone gezien, nov 2026).
   Daarna glijdt de tint in 0,4 s terug naar glas. Chromium toont dat probleem niet,
-  dus het is hier enkel na te bootsen door die klasse te controleren.
+  dus het is hier enkel na te bootsen door die klasse te controleren. Sinds dec 2026
+  niet meer in Chromium: daar sprong de balk bij elke klik naar dekkend en gleed hij
+  na de cirkel nog eens terug, wat de wissel onaf deed lijken.
 - **Hero in de foto** (nov 2026, Victors keuze: zoals Contact, "Avondval"): de
   foto over de volle breedte, de donkere grond stijgt van onderen op, en de naam met
   de pil (links) en de inleiding met de knoppen (rechts) staan onderaan in de foto.

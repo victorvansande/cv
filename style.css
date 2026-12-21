@@ -2128,10 +2128,22 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
    2026). Erin meteen, zodat de momentopname het al heeft; eruit zacht terug naar glas.
    De dubbele .nav weegt op tegen de regels voor de lichte versie bovenaan. */
 .nav::before { transition: background-color .4s ease; }
-:root.eclips .nav.nav::before,
-:root.eclips .nav.nav .settings-pop { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); }
-@media (max-width: 900px) { :root.eclips .nav.nav .nav-links { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); } }
+:root.eclips.eclips-dek .nav.nav::before,
+:root.eclips.eclips-dek .nav.nav .settings-pop { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); }
+@media (max-width: 900px) { :root.eclips.eclips-dek .nav.nav .nav-links { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); } }
 :root.eclips .nav.nav::before { transition: none; }
+/* Enkel in WebKit (klasse .eclips-dek, gezet door main.js): Chromium neemt het glas
+   wel mee in de momentopname, en daar sprong de balk bij elke klik even naar dekkend
+   en gleed hij na de cirkel nog eens terug, een tweede beweging die de wissel
+   onaf deed lijken (Victor, dec 2026: "hakkelig, stroef of unfinished").
+
+   Tijdens de wissel geen enkele overgang in de pagina zelf, behalve het icoon in de
+   knop. Anders liepen in de nieuwe versie zo'n negentig overgangen tegelijk (de
+   gradering van de foto's 0,9 s, randen en tekst van knoppen en links 0,2 tot 0,3 s):
+   achter de rand van de cirkel kwamen de foto's en knoppen dan nog na, en dat
+   kostte ook beelden. */
+:root.eclips :not(.mode-toggle, .mode-toggle *),
+:root.eclips ::before, :root.eclips ::after { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .nav::before { transition: none; } }
 :root[data-motion="reduce"] .nav::before { transition: none; }
 

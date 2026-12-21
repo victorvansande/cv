@@ -867,6 +867,8 @@
        waarvan de straal (--vr) hier van 0 tot de verste hoek groeit. Zonder view
        transitions of bij minder beweging wisselt alles meteen, zoals vroeger. */
     let wisselBezig = false;
+    // WebKit: Safari en elke browser op een iPhone (CriOS, FxiOS, EdgiOS noemen zich geen Chrome)
+    const webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent);
     modeBtn.addEventListener("click", () => {
       const licht = wortel.dataset.mode !== "light";
       if (!document.startViewTransition || geenBeweging()) { zetModus(licht); return; }
@@ -876,13 +878,26 @@
       wortel.style.setProperty("--vx", x.toFixed(1) + "px");
       wortel.style.setProperty("--vy", y.toFixed(1) + "px");
       wortel.classList.add("eclips");
+      wortel.classList.toggle("eclips-dek", webkit);
       const t = document.startViewTransition(() => zetModus(licht));
       t.ready.then(() => {
-        const straal = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-        wortel.animate({ "--vr": ["0px", straal + "px"] },
-          { duration: 1200, easing: "cubic-bezier(.65, 0, .35, 1)", fill: "both", pseudoElement: "::view-transition-new(root)" });
+        /* De oppervlakte groeit gelijkmatig (dec 2026, verfijnd op Victors gevoel van
+           "hakkelig"): eerst groeide de straal met een ease-in-out, en omdat de
+           oppervlakte met het kwadraat van de straal meegaat, bleef het eerst lang
+           stil, veranderde bijna het hele scherm in een paar tienden, en kroop de
+           cirkel op het einde nog door de verste hoek. Nu volgt de oppervlakte een
+           zachte S (sinus), en start de zachte rand (140 px, zie css) in één punt
+           op de knop in plaats van meteen als vlek van 140 px. */
+        const rand = 140, straal = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        const stops = [];
+        for (let i = 0; i <= 24; i++) {
+          const s = (1 - Math.cos(Math.PI * i / 24)) / 2;
+          stops.push(((straal + rand) * Math.sqrt(s) - rand).toFixed(1) + "px");
+        }
+        wortel.animate({ "--vr": stops },
+          { duration: 1200, easing: "linear", fill: "both", pseudoElement: "::view-transition-new(root)" });
       }).catch(() => {});
-      t.finished.finally(() => { wortel.classList.remove("eclips"); wisselBezig = false; });
+      t.finished.finally(() => { wortel.classList.remove("eclips", "eclips-dek"); wisselBezig = false; });
     });
     window.addEventListener("cv-layout", zetLabel);
     zetLabel();
