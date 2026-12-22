@@ -393,7 +393,13 @@ nav.toc .tsep { flex: none; width: 1px; height: 18px; align-self: center; margin
 .sig .cmp { font-size: 13.5px; color: var(--ink-2); line-height: 1.4; } .sig .cmp b { color: var(--ink); font-weight: 600; }
 .sig .spark { position: relative; height: 34px; margin: 12px 0 2px; }
 .sig .spark svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.sig .spark i { position: absolute; width: 7px; height: 7px; border-radius: 50%; transform: translate(-50%, -50%); }
+.sig .spark i { position: absolute; width: 9px; height: 9px; border-radius: 50%; transform: translate(-50%, -50%); box-sizing: border-box; }
+.sig .spark i.van { background: #fffdfb; border: 2px solid; }
+.sig .as { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 12.5px; line-height: 1.35; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sig .as b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.sig .as span:last-child { text-align: right; }
+.stip { white-space: nowrap; }
+.stip::before { content: ""; display: inline-block; width: 17px; border-top: 1.6px dashed currentColor; vertical-align: .28em; margin-right: 5px; }
 .sig .say { font-size: 14px; line-height: 1.45; margin: 8px 0 0; color: var(--ink); }
 .k-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; }
 .k-two h3 { margin: 0 0 4px; }
@@ -419,7 +425,7 @@ ol.acts a { font-size: 13.5px; font-weight: 500; color: var(--violet); text-deco
 @media (max-width: 560px) {
   .kort { padding-top: 28px; } .signals { gap: 10px; margin-top: 20px; }
   .sig { padding: 14px 15px 14px; border-radius: 22px; } .sig .val { font-size: 23px; } .sig .val small { font-size: 12.5px; }
-  .sig .cmp { font-size: 12.5px; } .sig .say { display: none; } .sig .spark { height: 26px; margin-top: 8px; }
+  .sig .cmp { font-size: 12.5px; } .sig .say { display: none; } .sig .spark { height: 30px; margin-top: 10px; } .sig .as { font-size: 12px; } .sig .as b { display: block; margin: 0; }
   .sig .top { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
 
@@ -1789,12 +1795,14 @@ function kStrat(A, B, fn) {
   }
   return den ? num / den : null;
 }
-function spark(vs, color) {
+// Een lijntje met net genoeg houvast: een open punt bij de eerste week, een vol punt bij de laatste, en een stippellijn op de waarde
+// waarmee je vergelijkt (ref). Dezelfde stippellijn staat als sleutel in de tekst erboven. De waarde en de week van het begin staan eronder.
+function spark(vs, color, ref, weeks, fmt) {
   const pts = vs.map((v, i) => [i, v]).filter(p => p[1] != null); if (pts.length < 2) return '';
-  const W = 160, H = 34, lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1])), r = hi - lo || 1;
-  const X = i => 4 + i / (vs.length - 1) * (W - 8), Y = v => 4 + (H - 8) * (1 - (v - lo) / r), xy = pts.map(p => [X(p[0]), Y(p[1])]);
-  const last = xy.at(-1);
-  return `<div class="spark" aria-hidden="true"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${smooth(xy)}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i style="left:${last[0] / W * 100}%;top:${last[1] / H * 100}%;background:${color}"></i></div>`;
+  const all = pts.map(p => p[1]).concat(ref ?? []), W = 160, H = 34, lo = Math.min(...all), hi = Math.max(...all), r = hi - lo || 1, a = pts[0][0], z = pts.at(-1)[0];
+  const X = i => 4 + (i - a) / (z - a) * (W - 8), Y = v => 4 + (H - 8) * (1 - (v - lo) / r), xy = pts.map(p => [X(p[0]), Y(p[1])]);
+  const last = xy.at(-1), first = xy[0], dot = (p, extra) => `<i style="left:${p[0] / W * 100}%;top:${p[1] / H * 100}%;${extra}"`;
+  return `<div class="spark" aria-hidden="true"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${ref == null ? '' : `<path d="M0 ${Y(ref)}H${W}" fill="none" stroke="#3b3144" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="2 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`}<path d="${smooth(xy)}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${dot(first, `border-color:${color}`)} class="van"></i>${dot(last, `background:${color}`)}></i></div><div class="as"><span><b>${fmt(pts[0][1])}</b>${fmtDay(weeks[a].nights[0].date)}</span><span>${z === vs.length - 1 ? 'laatste week' : fmtDay(weeks[z].nights[0].date)}</span></div>`;
 }
 function kortStats() {
   const w7 = ALL.filter(n => n.date > addDays(LAST, -7)), base = ALL.filter(n => n.date > addDays(LAST, -35) && n.date <= addDays(LAST, -7));
@@ -1815,42 +1823,42 @@ function kortSignals(k) {
   // 1. duration
   const d7 = med(w7, n => n.asleep), dB = med(base, n => n.asleep), seven = w7.filter(n => n.asleep >= 420).length;
   out.push({ id: 'duur', label: 'Slaapduur', link: '#duur', level: d7 >= GOAL - 15 ? 'good' : d7 >= GOAL - 60 ? 'warn' : 'act',
-    value: dur(d7), cmp: `gewoonlijk <b>${dur(dB)}</b> · ${seven} van ${w7.length} nachten 7 uur of meer`,
+    value: dur(d7), cmp: `<span class="stip">gewoonlijk</span> <b>${dur(dB)}</b> · ${seven} van ${w7.length} nachten 7 uur of meer`,
     say: d7 < dB - 15 ? `${dur(dB - d7)} korter dan je gewoonte, en ${dur(GOAL - d7)} onder je doel.` : d7 >= GOAL - 15 ? `Rond je doel van ${dur(GOAL)}.` : `Zoals gewoonlijk, maar ${dur(GOAL - d7)} onder je doel van ${dur(GOAL)}.`,
-    spark: wkv(ns => med(ns, n => n.asleep)), phrase: d7 < dB - 15 ? 'korter geslapen' : 'te kort geslapen' });
+    spark: wkv(ns => med(ns, n => n.asleep)), ref: dB, f: dur, phrase: d7 < dB - 15 ? 'korter geslapen' : 'te kort geslapen' });
   // 2. regularity
   const r7 = sdBed(w7), rB = sdBed(base), b7 = w7.filter(startsAtNight).map(n => n.bedN);
   out.push({ id: 'regelmaat', label: 'Regelmaat', link: '#ritme', level: r7 == null ? 'good' : r7 < 30 ? 'good' : r7 < 60 ? 'warn' : 'act',
-    value: r7 == null ? '–' : '± ' + dur(r7), cmp: `gewoonlijk <b>± ${dur(rB)}</b> · zoveel wijkt je inslaaptijd af`,
+    value: r7 == null ? '–' : '± ' + dur(r7), cmp: `<span class="stip">gewoonlijk</span> <b>± ${dur(rB)}</b> · zoveel wijkt je inslaaptijd af`,
     say: b7.length ? `Je viel in slaap tussen ${clock(Math.min(...b7))} en ${clock(Math.max(...b7))}. Onder een half uur is regelmatig.` : '',
-    spark: wkv(sdBed), phrase: 'onregelmatig ritme' });
+    spark: wkv(sdBed), ref: rB, f: v => '± ' + dur(v), phrase: 'onregelmatig ritme' });
   // 3. sleep debt over 14 nights
   const debt = n14.reduce((s, n) => s + n.asleep - (n.goal || GOAL), 0);
   out.push({ id: 'schuld', label: 'Slaaptekort, 14 nachten', link: '#duur', level: debt >= -120 ? 'good' : debt >= -420 ? 'warn' : 'act',
-    value: (debt < 0 ? '−' : '+') + dur(Math.abs(debt)), cmp: `opgeteld tegenover je doel · gemiddeld <b>${signDur(debt / Math.max(1, n14.length))}</b> per nacht`,
+    value: (debt < 0 ? '−' : '+') + dur(Math.abs(debt)), cmp: `opgeteld tegenover <span class="stip">je doel</span> · gemiddeld <b>${signDur(debt / Math.max(1, n14.length))}</b> per nacht`,
     say: debt < -120 ? 'Eén lange uitslaapnacht maakt dit maar deels goed. Een paar nachten iets vroeger slapen helpt meer.' : 'Geen tekort van betekenis.',
-    spark: wkv(ns => ns.reduce((s, n) => s + n.asleep - (n.goal || GOAL), 0)), phrase: 'slaaptekort opgebouwd' });
+    spark: wkv(ns => ns.reduce((s, n) => s + n.asleep - (n.goal || GOAL), 0)), ref: 0, f: signDur, phrase: 'slaaptekort opgebouwd' });
   // 4. recovery: HRV and resting heart rate against your own baseline
   const zH = k.hrvSd ? (k.hrv7 - k.hrvB) / k.hrvSd : 0, zR = k.rhrSd ? (k.rhr7 - k.rhrB) / k.rhrSd : 0;
   const lvl = (zH <= -0.5 && zR >= 0.5) || zH <= -1 || zR >= 1 ? 'act' : zH <= -0.5 || zR >= 0.5 ? 'warn' : 'good';
   out.push({ id: 'herstel', label: 'Herstel', link: '#herstel', level: lvl,
-    value: `${nf(k.hrv7)}<small>ms</small> · ${nf(k.rhr7)}<small>bpm</small>`, cmp: `HRV en rusthartslag · gewoonlijk <b>${nf(k.hrvB)} ms</b> en <b>${nf(k.rhrB)} bpm</b>`,
+    value: `${nf(k.hrv7)}<small>ms</small> · ${nf(k.rhr7)}<small>bpm</small>`, cmp: `HRV en rusthartslag · <span class="stip">gewoonlijk</span> <b>${nf(k.hrvB)} ms</b> en <b>${nf(k.rhrB)} bpm</b>`,
     say: lvl === 'good' ? 'Binnen je eigen normaal: je lichaam herstelt zoals gewoonlijk.' : `${zH <= -0.5 ? 'Lagere HRV' : ''}${zH <= -0.5 && zR >= 0.5 ? ' en ' : ''}${zR >= 0.5 ? (zH <= -0.5 ? 'hogere rusthartslag' : 'Hogere rusthartslag') : ''}: vaak een teken van stress, ziekte, alcohol of te weinig herstel.`,
-    spark: wkv(ns => mean(ns.map(n => n.hrv))), phrase: 'minder hersteld' });
+    spark: wkv(ns => mean(ns.map(n => n.hrv))), ref: k.hrvB, f: v => nf(v) + ' ms', phrase: 'minder hersteld' });
   // 5. restlessness
   const o7 = med(w7, n => n.onrust), oB = med(base, n => n.onrust);
   const on = ALL.filter(n => n.onrust != null && n.score != null).sort((a, b) => a.onrust - b.onrust), q = Math.round(on.length / 4);
   const gain = q >= 5 ? mean(on.slice(0, q).map(n => n.score)) - mean(on.slice(-q).map(n => n.score)) : null;
   out.push({ id: 'onrust', label: 'Onrust', link: '#onrust', level: o7 == null ? 'good' : o7 <= oB + 1 ? 'good' : o7 <= oB + 3 ? 'warn' : 'act',
-    value: o7 == null ? '–' : nf(o7, 1) + '<small>%</small>', cmp: `van je slaap bewogen · gewoonlijk <b>${nf(oB, 1)}%</b>`,
+    value: o7 == null ? '–' : nf(o7, 1) + '<small>%</small>', cmp: `van je slaap bewogen · <span class="stip">gewoonlijk</span> <b>${nf(oB, 1)}%</b>`,
     say: gain ? `Je rustigste nachten scoren ${nf(gain)} punten hoger dan je onrustigste.` : '',
-    spark: wkv(ns => med(ns, n => n.onrust)), phrase: 'onrustiger geslapen' });
+    spark: wkv(ns => med(ns, n => n.onrust)), ref: oB, f: v => nf(v, 1) + '%', phrase: 'onrustiger geslapen' });
   // 6. work-week dip (last 4 weeks)
   const mA = med(n28.filter(midweek), n => n.asleep), mB = med(n28.filter(n => !midweek(n)), n => n.asleep), dip = mA - mB;
   out.push({ id: 'werkweek', label: 'Midden van de week', link: '#ritme', level: dip >= -30 ? 'good' : dip >= -75 ? 'warn' : 'act',
-    value: signDur(dip), cmp: `nachten naar di–do <b>${dur(mA)}</b> · de rest <b>${dur(mB)}</b> · 4 weken`,
+    value: signDur(dip), cmp: `nachten naar di–do <b>${dur(mA)}</b> · <span class="stip">de rest</span> <b>${dur(mB)}</b> · 4 weken`,
     say: dip < -30 ? 'Je kortste nachten vallen midden in de week. Daar zit de grootste winst.' : 'Geen duidelijke dip midden in de week.',
-    spark: wkv(ns => { const a = med(ns.filter(midweek), n => n.asleep), b = med(ns.filter(n => !midweek(n)), n => n.asleep); return a != null && b != null ? a - b : null; }), phrase: null, raw: dip });
+    spark: wkv(ns => { const a = med(ns.filter(midweek), n => n.asleep), b = med(ns.filter(n => !midweek(n)), n => n.asleep); return a != null && b != null ? a - b : null; }), ref: 0, f: signDur, phrase: null, raw: dip });
   return out;
 }
 function kortDrivers() {
@@ -1890,9 +1898,9 @@ function renderKort() {
   const list = off.length > 1 ? off.slice(0, -1).join(', ') + ' en ' + off.at(-1) : off[0];
   $('#kort-over').textContent = `Kort · nachten van ${fmtDay(k.w7[0].date)} tot ${fmtDay(k.w7.at(-1).date)}, tegenover de 4 weken ervoor`;
   $('#kort-title').textContent = off.length ? `Deze week: ${list}.` : 'Een goede week: alles binnen je gewoonte.';
-  $('#kort-lede').textContent = 'Vergeleken met jezelf, niet met een gemiddelde. Groen: binnen je gewoonte of doel. Oranje: let op. Rood: hier win je het meest.';
+  $('#kort-lede').textContent = 'Vergeleken met jezelf, niet met een gemiddelde. Groen: binnen je gewoonte of doel. Oranje: let op. Rood: hier win je het meest. Elk lijntje toont je laatste acht weken, de stippellijn is waarmee je vergelijkt.';
   const COL = { good: css('--good'), warn: css('--wake'), act: css('--bad') };
-  $('#signals').innerHTML = sig.map((s, i) => `<a class="sig reveal" href="${s.link}" style="--d:${i % 3}"><div class="top"><span>${s.label}</span><span class="pill ${s.level}">${K_LEVEL[s.level]}</span></div><div class="val">${s.value}</div><div class="cmp">${s.cmp}</div>${spark(s.spark, COL[s.level])}<p class="say">${s.say}</p></a>`).join('');
+  $('#signals').innerHTML = sig.map((s, i) => `<a class="sig reveal" href="${s.link}" style="--d:${i % 3}"><div class="top"><span>${s.label}</span><span class="pill ${s.level}">${K_LEVEL[s.level]}</span></div><div class="val">${s.value}</div><div class="cmp">${s.cmp}</div>${spark(s.spark, COL[s.level], s.ref, k.weeks, s.f)}<p class="say">${s.say}</p></a>`).join('');
   $('#drivers').innerHTML = drv.length ? drv.map(d => { const f = (v, u, good) => v == null ? '' : `<span class="${(v > 0) === good ? 'pos' : 'neg'}">${v > 0 ? '+' : '−'}${u === 'min' ? dur(Math.abs(v)) : nf(Math.abs(v), 1) + ' ' + u}</span>`; return `<div class="drv"><div><b>${d.name}</b><small>${d.sub} · ${d.na} tegenover ${d.nb} nachten</small></div><div class="eff">${f(d.ds, 'punten', true)}${f(d.dd, 'min', true)}</div></div>`; }).join('') : '<p class="empty">Nog te weinig nachten.</p>';
   $('#actions').innerHTML = acts.map(a => `<li><div><b>${a[1]}</b><p>${a[2]}</p><a href="${a[3]}">${a[3] === '#advies' ? 'Waarom dit werkt' : 'Bekijk de details'} →</a></div></li>`).join('');
 }

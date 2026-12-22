@@ -68,6 +68,17 @@ niet naar. Verschillen met de echte: eigen sleutels in `localStorage`
 `sleeper/fonts/`, een label "demo" naast de naam en een zin in de voettekst die
 zegt dat de gegevens verzonnen zijn. Echte gegevens horen nooit in deze repo.
 
+De lijntjes op het startscherm ("Kort") hebben sinds 22 dec 2026 houvast (Victors
+vraag: zonder referentie, begin- of eindpunt zeiden ze te weinig, en ze moesten
+minimalistisch blijven): een open punt bij de eerste week met de waarde en de datum
+eronder, een vol punt bij de laatste week, en een stippellijn op de waarde waarmee je
+vergelijkt. Diezelfde stippellijn staat als sleutel in de zin erboven (`.stip`, dus geen
+aparte legende). Geen assen: de grote grafieken verderop hebben die al. `spark()`
+krijgt daarvoor `ref` en `f` (de notatie) mee vanuit `kortSignals()`. In de repo sleeper
+doet de schil rond de versleutelde pagina hetzelfde na het openen (`LIJNEN` in
+`index.html` daar); wie de pagina opnieuw maakt vanuit de bron, neemt de code van hier
+over.
+
 Screenshots tonen altijd een rustige toestand: na het laden van animaties, met
 algemene inhoud. Kwick staat op Antwerpen (niet de eigen woonplaats) zonder
 weerwaarschuwing, de Bierfeesten in hun demo (`?demo`) na een halve minuut, de
