@@ -544,19 +544,26 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Het blijft 15 s in beeld, wat iemand ook scrolt of aanklikt (Victors vraag; eerst ging het
   weg met de hero, op gsm dus na één veeg). Enkel het kruisje, Escape of het cv downloaden
   sluit het vroeger. Eén klok (`tik`, elke seconde) telt enkel de tijd dat het te zien is:
-  ze wacht in een ander tabblad, onder een venster of het instellingenpaneel (op dezelfde
-  plek, dus daar is het briefje zolang verborgen) en bij hover of focus. Onthouden onder
+  ze wacht in een ander tabblad, onder een venster, het instellingenpaneel of het uitklapmenu
+  (op dezelfde plek, dus daar is het briefje zolang verborgen) en bij hover of focus. Onthouden onder
   `cv-tip` in localStorage na 5 s in beeld; wis die sleutel om het opnieuw te zien. Het komt
-  niet zolang de compacte weergave openstaat. Op de pc onder het icoon, onder 900 px onderaan het
-  scherm, 16 px van de rand (dichter tegen de rand kleurt Safari er zijn adresbalk mee).
+  niet zolang de compacte weergave openstaat. Het vouwt op elk scherm uit het icoon in de
+  menubalk. Op gsm schoof het eerst van onderen in, maar daar botsten zijn hoeken van 10 px
+  met de veel rondere hoeken van Victors iPhone: zet geen kaartje meer in de hoeken van het
+  scherm. Het verticale bijschrift van de herofoto wijkt er zolang (`.wijkt`).
   Het glas zit op `::before` en die laag groeit met `inset`, niet met een `clip-path`:
-  Safari knipt een vervaagde achtergrond niet altijd mee. De 92 en 132 px in de keyframes
-  volgen de twee knoppen rechts van het icoon: komt er een knop bij, pas ze dan aan.
+  Safari knipt een vervaagde achtergrond niet altijd mee. `--tip-r` is de afstand van
+  het icoon tot de rechterrand (twee knoppen op de pc, drie op gsm, elk `--kb` breed met
+  `--kg` ertussen, gezet op `.nav-inner`): komt er een knop bij, pas dat dan aan.
   `tools/shot.js` en `tools/witruimte.js` zetten `cv-tip`, zodat het niet op elke
   screenshot staat. In de hero staat sindsdien één knop, "Bekijk mijn portfolio"
   (Victors vraag: met "Download/print CV" erbij was het te veel).
-- **CV (PDF) in de menubalk** (`.nav-cv`, dec 2026, Victors vraag): sinds zijn keuze B enkel het downloadicoon in een knop zoals het zonnetje (de tekst voor schermlezers en als tooltip), boven
-  900 px, wisselt mee met de taal zoals elke link naar de PDF; main.js geeft het
+- **CV (PDF) in de menubalk** (`.nav-cv`, dec 2026, Victors vraag): sinds zijn keuze B
+  enkel het downloadicoon in een knop zoals het zonnetje (de tekst voor schermlezers en als
+  tooltip), sinds 22 dec 2026 ook op gsm en tablet (Victors akkoord). Met vier knoppen is de balk daar vol:
+  de naam krimpt mee met de breedte (`.brand`, een `min()` onder 560 en 380 px, gemeten van
+  320 tot 900 px en bij tekst van 80 tot 130 %). Het icoon wisselt mee met de taal
+  zoals elke link naar de PDF; main.js geeft het
   `--nav-acc` door (bij de MutationObserver van het menu). **Afdrukken**: `.print-noot`
   bovenaan (enkel op papier, sleutel `print_noot`, de link wisselt mee met de taal)
   en een printblok onder "Afdrukken" in `style.css` dat knoppen, panelen, galerijen,

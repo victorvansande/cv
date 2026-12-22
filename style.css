@@ -223,7 +223,9 @@ ul { padding: 0; list-style: none; }
     :root[data-mode="light"] .nav .nav-links { background: color-mix(in srgb, var(--c-bg) 74%, transparent); }
   }
 }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+/* --kb en --kg: breedte van een knop in de balk en de ruimte ertussen. De naam op gsm en
+   het briefje bij de downloadknop rekenen ermee: wie een knop toevoegt, past die twee aan. */
+.nav-inner { --kb: 40px; --kg: 6px; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
 .brand {
   font-family: var(--font-head); font-weight: 800; font-size: 1.35rem;
   letter-spacing: .04em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
@@ -239,7 +241,7 @@ ul { padding: 0; list-style: none; }
 /* achter de naam in de voettekst: zo hoog als een hoofdletter van de broodtekst */
 .footer .merk-pil { width: .47em; height: .68em; margin-left: .4em; border-radius: .095em; }
 :root[data-mode="light"] .merk-pil { background: linear-gradient(90deg, #c23a50, #d8734d 55%, #dfa050); }
-.nav-right { display: flex; align-items: center; gap: 6px; }
+.nav-right { position: relative; display: flex; align-items: center; gap: var(--kg); }
 .nav-links { display: flex; gap: 4px; }
 .nav-links a {
   padding: 8px 12px; font-size: var(--t-ui); text-decoration: none; color: var(--c-soft);
@@ -256,7 +258,7 @@ ul { padding: 0; list-style: none; }
 .settings-toggle, .burger, .mode-toggle {
   /* elke knop in de balk 40 bij 36 met een icoon van 18 (dec 2026: ze waren 36, 42 en
      40 breed, met iconen van 15, 20 en 18) */
-  height: 36px; width: 40px; padding: 0;
+  height: 36px; width: var(--kb); padding: 0;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   background: transparent; border: 1px solid rgb(var(--c-edge) / .22); border-radius: var(--r-s);
   cursor: pointer; font-size: var(--t-ui); font-weight: 600; letter-spacing: .04em;
@@ -264,9 +266,10 @@ ul { padding: 0; list-style: none; }
 @media (hover: hover) { .settings-toggle:hover, .burger:hover, .mode-toggle:hover { border-color: rgb(var(--c-edge) / .5); } }
 /* CV (PDF) in de menubalk: enkel het downloadicoon, in een knop zoals het zonnetje
    en het tandwiel ernaast (Victors keuze B, dec 2026: met "CV (PDF)" erbij was hij
-   te luid). De tekst blijft voor schermlezers; de muis krijgt ze als tooltip. */
+   te luid). De tekst blijft voor schermlezers; de muis krijgt ze als tooltip. Sinds
+   22 dec 2026 ook op gsm (Victors akkoord): in de hero staat geen downloadknop meer. */
 .nav-cv {
-  position: relative; height: 36px; width: 40px; padding: 0;
+  position: relative; height: 36px; width: var(--kb); padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
   border: 1px solid rgb(var(--c-edge) / .22); border-radius: var(--r-s);
   text-decoration: none; color: var(--c-ink); transition: border-color .2s;
@@ -275,27 +278,31 @@ ul { padding: 0; list-style: none; }
 .nav-cv span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nav-cv svg { color: var(--nav-ico, var(--nav-acc, currentColor)); transition: color .9s var(--ease-kleur), translate .2s var(--ease-hover); }
 @media (hover: hover) { .nav-cv:hover { border-color: rgb(var(--c-edge) / .5); } .nav-cv:hover svg { translate: 0 1px; } }
-@media (max-width: 900px) { .nav-cv { display: none; } }
 
 /* ---------- Het briefje bij de downloadknop ----------
    Een melding bij het eerste bezoek (22 dec 2026, Victors keuze A uit drie): een kaartje
-   dat op de pc uit het downloadicoon valt en openvouwt, en op gsm, waar dat icoon niet in
-   de balk staat, van onderen komt. Daarna staat het stil. Wanneer het komt en gaat, staat
-   in main.js.
+   dat uit het downloadicoon valt en openvouwt. Daarna staat het stil. Wanneer het komt en
+   gaat, staat in main.js. Op gsm kwam het eerst van onderen, maar daar botsten zijn hoeken
+   met de veel rondere hoeken van het scherm (Victors iPhone); hier zit het los daarvan en
+   heeft het dezelfde hoeken als het instellingenpaneel op die plek.
    Het glas zit op ::before en die laag groeit zelf (inset), niet het kaartje met een
    clip-path: Safari knipt een vervaagde achtergrond niet altijd mee, en zo groeit ook de
    schaduw mee. */
-.nav-right { position: relative; }
 .tip {
-  position: absolute; z-index: 0; right: 0; top: calc(100% + 20px); width: 296px; padding: 20px;
+  --tip-r: calc(2 * (var(--kb) + var(--kg))); /* zo ver staat het icoon van de rechterrand: twee knoppen ernaast */
+  position: absolute; z-index: 0; right: 0; top: calc(100% + 20px); width: min(296px, 100vw - 2 * var(--gutter)); padding: 20px;
   color: var(--c-ink); font-size: var(--t-ui); line-height: 1.45;
   --tip-grond: color-mix(in oklab, var(--c-bg), #fff 9%); /* in donker een tikje lichter dan de foto erachter, anders zie je het amper */
 }
 :root[data-mode="light"] .tip { --tip-grond: var(--c-bg); }
 .tip[hidden] { display: none; }
 /* onder een open menu op dezelfde plek: even weg en daarna terug, de klok in main.js wacht */
-.nav-right:has(.settings-pop.open) > .tip { visibility: hidden; }
-@media (max-width: 900px) and (max-height: 480px) { .nav:has(.nav-links.open) .tip { visibility: hidden; } }
+.nav:has(.settings-pop.open, .nav-links.open) .tip { visibility: hidden; }
+@media (max-width: 900px) { .tip { --tip-r: calc(3 * (var(--kb) + var(--kg))); } } /* op gsm komt de menuknop erbij */
+/* op gsm staat het bijschrift van de herofoto verticaal langs de rand, net onder het briefje
+   door: dat wijkt zolang, anders piepten er halve letters naast uit */
+.frame-hero figcaption { transition: opacity .3s linear; }
+@media (max-width: 700px) { .frame-hero figcaption.wijkt { opacity: 0; } }
 .tip::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--r-m);
   background: var(--c-pop); border: 1px solid rgb(var(--c-edge) / .16); box-shadow: var(--sch-zweef);
@@ -319,37 +326,22 @@ ul { padding: 0; list-style: none; }
 
 /* Open: een strookje zo breed als het icoon valt onder de balk en vouwt open, daarna
    verschijnen de kop, de tekst en de knop na elkaar, en het pijltje valt twee keer in
-   zijn bakje. Dicht: terug in het icoon. 92 en 132 px: het icoon staat links van twee
-   knoppen van 40 met telkens 6 ertussen. */
+   zijn bakje. Dicht: terug in het icoon. */
 .tip::before { animation: tip-vouw .76s var(--ease-glij) backwards; }
-.tip > * { animation: tip-in .38s var(--ease-hover) calc(var(--tip-na, .44s) + var(--i, 0) * .07s) backwards; }
+.tip > * { animation: tip-in .38s var(--ease-hover) calc(.44s + var(--i, 0) * .07s) backwards; }
 .tip > .tip-tekst { --i: 1; } .tip > .btn { --i: 2; } .tip > .tip-x { --i: 3; }
 .nav-cv.tip-aan svg path:first-child { animation: tip-pijl .62s var(--ease) 2; }
 .tip-ico path:first-child { animation: tip-pijl .62s var(--ease) 1s 2; }
 .tip.sluit::before { animation: tip-dicht .3s var(--ease-glij) forwards; }
 .tip.sluit > * { animation: tip-weg .12s linear forwards; }
 @keyframes tip-vouw {
-  0% { inset: -20px 92px calc(100% + 12px) calc(100% - 132px); opacity: 0; }
-  28% { inset: 0 92px calc(100% - 8px) calc(100% - 132px); opacity: 1; }
+  0% { inset: -20px var(--tip-r) calc(100% + 12px) calc(100% - var(--tip-r) - var(--kb)); opacity: 0; }
+  28% { inset: 0 var(--tip-r) calc(100% - 8px) calc(100% - var(--tip-r) - var(--kb)); opacity: 1; }
 }
-@keyframes tip-dicht { 70% { opacity: 1; } to { inset: -20px 92px calc(100% + 12px) calc(100% - 132px); opacity: 0; } }
+@keyframes tip-dicht { 70% { opacity: 1; } to { inset: -20px var(--tip-r) calc(100% + 12px) calc(100% - var(--tip-r) - var(--kb)); opacity: 0; } }
 @keyframes tip-in { from { opacity: 0; translate: 0 8px; } }
 @keyframes tip-weg { to { opacity: 0; } }
 @keyframes tip-pijl { 0% { transform: none; opacity: 1; } 40% { transform: translateY(7px); opacity: 0; } 41% { transform: translateY(-9px); opacity: 0; } 100% { transform: none; opacity: 1; } }
-@media (max-width: 900px) {
-  /* 16 px van de rand: een vast element tegen de onderrand kleurt in Safari de adresbalk mee */
-  .tip {
-    position: fixed; top: auto; left: 12px; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); width: auto; max-width: 420px; margin: 0 auto;
-    --tip-na: .08s; /* geen leeg kaartje dat binnenschuift */
-    animation: tip-op .62s var(--ease) backwards;
-  }
-  .tip::before, .tip.sluit::before, .tip.sluit > * { animation: none; }
-  .tip.sluit { animation: tip-neer .3s var(--ease-kleur) forwards; }
-}
-/* liggende gsm en tablet: een smaller kaartje rechts, want de tekst en de knop van de hero staan links */
-@media (min-width: 561px) and (max-width: 900px) { .tip { max-width: 336px; margin-right: 0; } }
-@keyframes tip-op { from { transform: translateY(calc(100% + 40px)); } 65% { transform: translateY(-8px); } }
-@keyframes tip-neer { to { transform: translateY(calc(100% + 40px)); } }
 @media (prefers-reduced-motion: reduce) { .tip.tip, .tip.tip::before, .tip.tip > *, .tip.tip path, .nav-cv.tip-aan svg path:first-child { animation: none; } }
 :root[data-motion="reduce"] :is(.tip.tip, .tip.tip > *, .tip.tip path, .nav-cv.tip-aan svg path:first-child),
 :root[data-motion="reduce"] .tip.tip::before { animation: none; }
@@ -783,7 +775,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* de duur in het accent van het hoofdstuk (Victors vraag, dec 2026; eerst gedempt
    grijs): elk accent haalt minstens 4,6 op 1, ook in licht, dus geen opacity */
 .row-dur { display: block; margin-top: 2px; font-size: var(--t-label); color: var(--g-acc); font-variant-numeric: tabular-nums; }
-.row :is(h3, h4) { font-size: var(--t-kop); font-weight: 600; line-height: 1.3; }
+.row :is(h3, h4) { font-size: var(--t-kop); font-weight: 600; line-height: 1.3; overflow-wrap: break-word; } /* "communicatiewetenschappen" past niet op 320 px bij grotere tekst */
 .row :is(h3, h4) + p, .row p + p { margin-top: 8px; }
 .row p { color: var(--g-soft); max-width: var(--regel); }
 /* Op de pc staat de tekst van een rij op dezelfde lijn als de tekst naast de
@@ -1747,7 +1739,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
      kwart van de kolom. 16 px speling voor een scrollbalk; op een touchscherm
      (gsm, tablet) neemt de scrollbalk geen plaats in en valt die speling weg. */
   .hero-name { font-size: calc((100vw - 2 * var(--gutter) - 16px) * .25); }
-  .sec-title { font-size: clamp(3.6rem, 19vw, 7rem); }
+  /* hoogstens 19,6vw: "Opleidingen" liep op 320 px met grotere tekst buiten het scherm */
+  .sec-title { font-size: min(19.6vw, clamp(3.6rem, 19vw, 7rem)); }
   .sec-title.sec-title-lang { font-size: clamp(3.2rem, 15vw, 5.6rem); }
   /* "KSA Herentals" staat hier op één regel: de titel heeft de volle breedte en
      past op elke gsm (ook 320 px). De regelbreuk is er enkel voor de smalle
@@ -1763,7 +1756,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .frame img { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 560px) {
-  .brand { font-size: 1.15rem; }
+  /* de naam krimpt mee als er vier knoppen naast staan en de tekst groter gezet is (op 390 px
+     past ze tot 1.15rem): ze is met het pilletje 7,85 keer zo breed als haar letter */
+  .brand { font-size: min(1.15rem, (100vw - 2 * var(--gutter) - 4 * var(--kb) - 3 * var(--kg) - 18px) / 7.85); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
   .facts, .list-2 { grid-template-columns: minmax(0, 1fr); }
   .facts > div { padding: 12px 0 16px; } /* één kolom: iets minder lucht per vakje */
@@ -2113,11 +2108,10 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
    scherm, waardoor de browser de hele pagina uitzoomde. */
 @media (max-width: 380px) {
   :root { --gutter: 16px; }
-  .nav-inner { gap: 8px; }
-  .nav-right { gap: 4px; }
-  .brand { font-size: 1.02rem; letter-spacing: .02em; }
-  .settings-toggle, .burger, .mode-toggle { min-width: 34px; padding: 0 8px; }
+  .nav-inner { --kg: 4px; gap: 8px; }
+  .brand { font-size: min(1.02rem, (100vw - 2 * var(--gutter) - 4 * var(--kb) - 3 * var(--kg) - 12px) / 7.55); letter-spacing: .02em; }
 }
+@media (max-width: 350px) { .nav-inner { --kb: 36px; } }
 /* Liggende gsm: het scherm is maar zo'n 390 px hoog. De kaarten van de
    compacte weergave worden hoger en de tekst korter, anders vielen de knoppen
    onderaan weg. */

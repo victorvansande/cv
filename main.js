@@ -703,7 +703,7 @@
      Het blijft 15 s staan, wat iemand intussen ook scrolt of aanklikt (Victors vraag; eerst
      ging het weg met de hero, en daar is een gsm met één veeg voorbij). Enkel het kruisje,
      Escape of het cv downloaden sluit het vroeger. De klok telt enkel de tijd dat het echt
-     te zien is: niet in een ander tabblad, niet onder een venster of het instellingenpaneel,
+     te zien is: niet in een ander tabblad, niet onder een venster of een open menu,
      en niet zolang iemand het aanwijst of er met Tab in staat.
      Onthouden onder cv-tip na 5 s in beeld: wie meteen doorklikt naar een andere pagina,
      krijgt het nog eens. Het komt niet als de compacte weergave openstaat (de eerste kaart
@@ -716,27 +716,31 @@
     const icoon = document.querySelector(".nav-cv"), muis = matchMedia("(hover: hover)");
     const WACHT = 2, BLIJFT = 15, ONTHOUD = 5;
     let open = false, klaar = false, sec = 0, klok = 0;
-    const bedekt = () => document.hidden || document.querySelector(".settings-pop.open, dialog[open], .lightbox.open, .mailkeuze");
+    const toon = (aan) => {
+      open = aan;
+      icoon.classList.toggle("tip-aan", aan);
+      const bijschrift = document.querySelector(".frame-hero figcaption");
+      if (bijschrift) bijschrift.classList.toggle("wijkt", aan);
+    };
+    const bedekt = () => document.hidden || document.querySelector(".settings-pop.open, .nav-links.open, dialog[open], .lightbox.open, .mailkeuze");
     const onthou = () => { try { localStorage.setItem("cv-tip", "1"); } catch (e) {} };
     const sluit = () => {
       klaar = true;
       clearInterval(klok);
       if (!open) return;
-      open = false;
-      icoon.classList.remove("tip-aan");
+      toon(false);
       // wie met het toetsenbord sluit, blijft in de menubalk staan
-      if (tip.contains(document.activeElement)) (icoon.offsetParent ? icoon : burger).focus({ preventScroll: true });
+      if (tip.contains(document.activeElement)) icoon.focus({ preventScroll: true });
       tip.classList.add("sluit");
       setTimeout(() => { tip.hidden = true; }, geenBeweging() ? 0 : 300);
     };
     const tik = () => {
       if (bedekt()) return;
       if (!open) {
-        if (wortel.dataset.view === "compact" || links.classList.contains("open") || ++sec < WACHT) return;
-        open = true;
+        if (wortel.dataset.view === "compact" || ++sec < WACHT) return;
         sec = 0;
         tip.hidden = false;
-        icoon.classList.add("tip-aan");
+        toon(true);
         return;
       }
       if (tip.matches(":focus-within") || (muis.matches && tip.matches(":hover"))) return;
@@ -752,7 +756,7 @@
     }, true);
     // in de capture-fase: sluit Escape een menu of venster, dan blijft het briefje staan
     document.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape" || !open || bedekt() || links.classList.contains("open")) return;
+      if (e.key !== "Escape" || !open || bedekt()) return;
       onthou();
       sluit();
     }, true);
