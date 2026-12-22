@@ -840,7 +840,7 @@
     const zetModus = (licht) => {
       if (licht) document.documentElement.dataset.mode = "light";
       else document.documentElement.removeAttribute("data-mode");
-      if (themaKleur) themaKleur.content = licht ? "#f6f1ea" : "#0c0a0a";
+      if (themaKleur) themaKleur.content = licht ? "#f6f1ea" : "#131111";
       try { localStorage.setItem("cv-modus", licht ? "light" : "dark"); } catch (e) {}
       zetLabel();
     };

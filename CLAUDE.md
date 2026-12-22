@@ -563,7 +563,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   een systeemkleur in het blok onderaan `style.css` (en in `hub/style.css`). Wie zo'n
   onderdeel toevoegt, zet het erbij. Testen: `forcedColors: "active"` in Playwright.
 - **Paneel** (dec 2026, Victors keuze C, als regel voor de hele site): een blok dat
-  druk oogt, staat op een zacht vlak (`.paneel`, doorschijnend zwart, nooit het accent: in licht 5 %, in donker 30 %; zo verkleurt het mee met de achtergrond; hoeken
+  druk oogt, staat op een zacht vlak (`.paneel`, doorschijnend zwart, nooit het accent: in licht 5 %, in donker 18 %; zo verkleurt het mee met de achtergrond; hoeken
   `--r-l`, zonder bovenste en onderste lijn): nu Gekkoo (`.org.paneel`), de drie
   diploma's (`.rows.paneel`) en talen, vaardigheden en tools bij Over mij
   (`.cols-2.paneel`). Wordt een ander blok te druk, geef het dan ook die klasse

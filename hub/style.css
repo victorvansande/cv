@@ -6,12 +6,12 @@
    kleur heeft. Hoeken volgen dezelfde schaal als het cv. */
 
 :root {
-  --bg: #0c0a0a;
-  --bg-2: #151110;
+  --bg: #131111;
+  --bg-2: #1c1817;
   --ink: #efe9e2;
   --soft: #c9c1b8;
   --dim: #9a9087;
-  --line: #2b2420;
+  --line: #332b27;
   --goud: #e0a870;
   --karmijn: #d75363;
   --verloop: linear-gradient(100deg, var(--karmijn), var(--goud));
@@ -142,7 +142,7 @@ button { font: inherit; color: inherit; }
    Dezelfde regels als .mode-toggle in style.css van het cv: samen aanpassen. */
 .modus .zon { fill: var(--goud); }
 .modus .maan {
-  fill: color-mix(in oklab, var(--goud) 30%, #0c0a0a);
+  fill: color-mix(in oklab, var(--goud) 30%, #131111);
   transition: transform .55s cubic-bezier(.65, 0, .35, 1), opacity .55s cubic-bezier(.65, 0, .35, 1);
 }
 :root[data-mode="light"] .modus .maan { transform: translate(9px, -9px); opacity: 0; }

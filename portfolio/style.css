@@ -6,10 +6,10 @@
    cv, samen aanpassen), de stukken en hun venster, en de showreel. */
 
 :root {
-  --bg: #12151f; --bg-2: #1a1f2c; --ink: #e8edf2; --soft: #bfc8d1; --dim: #8d98a4; --line: #2a313f;
+  --bg: #161923; --bg-2: #1e2331; --ink: #e8edf2; --soft: #bfc8d1; --dim: #8d98a4; --line: #2e3543;
   --goud: #a7bccd; --karmijn: #7f9bb3; --acc: #a7bccd;
   --verloop: linear-gradient(100deg, #7f9bb3, #c3d3df);
-  --vlak: rgb(0 0 0 / .3);
+  --vlak: rgb(0 0 0 / .18);
 }
 :root[data-mode="light"] {
   --bg: #e0ebf8; --bg-2: #d3e0ef; --ink: #141a21; --soft: #46505b; --dim: #56616c; --line: #c3d2e1;
@@ -165,18 +165,18 @@
 dialog.reel {
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0; overflow: hidden;
-  background: var(--bg, #0c0a0a); color: var(--ink, #efe9e2); font-family: var(--f-tekst);
+  background: var(--bg, #131111); color: var(--ink, #efe9e2); font-family: var(--f-tekst);
   /* het slot staat in het palet van Contact, donker; de knoppen lezen deze waarden */
-  --slot-bg: #0d1c10; --slot-ink: #eef1e9; --slot-soft: #c9d2c4;
+  --slot-bg: #112014; --slot-ink: #eef1e9; --slot-soft: #c9d2c4;
 }
-dialog.reel::backdrop { background: #0c0a0a; }
+dialog.reel::backdrop { background: #131111; }
 dialog.reel[open] { animation: reel-in .22s ease; }
 dialog.reel.sluit, dialog.reel.sluit::backdrop { opacity: 0; transition: opacity .22s ease; }
 @keyframes reel-in { from { opacity: 0; } }
 :root.reel-open { overflow: hidden; }
 /* de strook voor de scrollbalk (scrollbar-gutter) toont de grond van <html>:
    donker, anders stond er rechts een lichte streep naast de showreel */
-:root.reel-open { background: #0c0a0a; }
+:root.reel-open { background: #131111; }
 dialog.reel:focus { outline: none; }
 .reel-buhne { position: absolute; inset: 0; transform-origin: 71% 48%; user-select: none; -webkit-user-select: none; }
 .reel-buhne canvas { display: block; width: 100%; height: 100%; }

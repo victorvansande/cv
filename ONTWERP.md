@@ -410,7 +410,7 @@ het ontwerp en over de stappen bij een wijziging.
   onrustig (veel rijen met lijnen, trefwoorden en datums onder elkaar, of
   verschillende soorten inhoud naast elkaar), dan staat het op een zacht paneel:
   een donkerdere tint van de grondkleur van het hoofdstuk (in licht 5 % zwart, in
-  donker 30 %), nooit een tint van het accent (Victors regel, dec 2026: bij Over
+  donker 18 %, eerst 30: dat las bij Ervaring als zwart), nooit een tint van het accent (Victors regel, dec 2026: bij Over
   mij gaf 6 % roze in het mintgroen een grijsroze vlak dat er niet bij hoorde), hoeken `--r-l`, geen rand, en de
   bovenste en onderste lijn vallen weg (css `.paneel`, onderaan `style.css`). Zo
   leest het blok als één geheel en krijgt de rest lucht. Nu bij Ervaring (het blok
@@ -494,6 +494,15 @@ onder `:root[data-mode="light"]`. Donker: de achtergrond is de donkerste tint ui
 de foto, het accent een heldere tint. Licht: een lichte tint uit dezelfde foto,
 met een dieper accent. In de PDF's staat het accent als `--a-*` in
 `cv-print.html` en `cv-print-en.html`.
+
+De donkere gronden zijn sinds 22 dec 2026 een tikje lichter (Victors vraag, "zeker geen
+grote aanpassing": op sommige plekken was het zo donker dat het luguber werd). De kleurtoon
+bleef, enkel de helderheid (oklch) steeg: .02 voor de meeste, .03 voor de hero en .05 voor
+Ervaring, waar het bijna zwarte rood het ergst was. Alle tekst haalt er minstens 4,5:1. Wie
+een donkere grond aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:root` in
+`style.css`, de vaste kleuren en verlopen in de hero en bij Contact, `hub/style.css`,
+`portfolio/style.css`, `P` in `portfolio/reel.js`, en de `theme-color` in de kop van
+`index.html` en `404.html` en in `main.js`.
 
 | Hoofdstuk | Palet | Foto | Accent donker | Accent licht | PDF |
 |---|---|---|---|---|---|
