@@ -180,7 +180,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
   align-self: start;
 }
 
-/* Inhoud: de twaalf projecten op een rij, rechts naast de inleiding, in twee
+/* Inhoud: de dertien projecten op een rij, rechts naast de inleiding, in twee
    kolommen. Het nummer staat in het accent van het project, zoals op de kaart. */
 .inhoud {
   grid-column: 9 / -1; align-self: start;
@@ -194,7 +194,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .inhoud ol {
   list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column;
-  grid-template-rows: repeat(6, auto); column-gap: var(--kolom);
+  grid-template-rows: repeat(7, auto); column-gap: var(--kolom);
 }
 .inhoud li { --acc: var(--a); min-width: 0; }
 :root[data-mode="light"] .inhoud li { --acc: var(--a-l); }
@@ -566,13 +566,13 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 @media (max-width: 1100px) {
   .lead { grid-column: 1 / span 9; }
   .inhoud, .filters { grid-column: 1 / -1; }
-  .inhoud ol { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); }
+  .inhoud ol { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); }
   .kaart.breed .k-beeld { grid-column: 1 / span 6; }
   .kaart.breed .k-tekst { grid-column: 7 / -1; }
 }
 @media (max-width: 760px) {
   .lead { grid-column: 1 / -1; }
-  .inhoud ol { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: 16px; }
+  .inhoud ol { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); column-gap: 16px; }
   .inhoud a { font-size: var(--t-ui); padding: 6px 0; }
   .raster { grid-template-columns: 1fr; }
   .kaart.breed { display: flex; }
@@ -667,7 +667,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 
 /* ---------- Van het cv naar de hub ----------
    overgang.js (in de kop van beide pagina's): de nieuwe pagina opent als een eclips
-   vanuit de "12" op de kaart van de hub, en die "12" groeit uit tot die in de titel.
+   vanuit het getal op de kaart van de hub, en dat getal groeit uit tot die in de titel.
    Staat met dezelfde regels in style.css van het cv: samen aanpassen. */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 @property --vr { syntax: "<length>"; inherits: false; initial-value: 0px; }

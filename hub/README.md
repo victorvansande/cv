@@ -42,16 +42,19 @@ in `data-en`), `style.css` en `main.js` (taal, licht en donker, filters).
 | 05 | De Macht van Misleiding | `thesis/` op deze site | Thesis |
 | 06 | Bonsai-almanak (gsm) | victorvansande.github.io/bonsai | bonsai |
 | 07 | Slaaptracker (gsm, demo) | `sleeper/` op deze site | sleeper |
-| 08 | GekkooPedia | gekkoo.victorvansande.workers.dev | gekkoopedia |
-| 09 | KSA Herentals | www.ksaherentals.be | (geen repo) |
-| 10 | Gekkoo for Color | victorvansande.github.io/splash | splash |
-| 11 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
-| 12 | Cv en portfolio | victorvansande.be (`../`) | cv |
+| 08 | Fitness hub (gsm, demo) | `fitness/` op deze site | fitness |
+| 09 | GekkooPedia | gekkoo.victorvansande.workers.dev | gekkoopedia |
+| 10 | KSA Herentals | www.ksaherentals.be | (geen repo) |
+| 11 | Gekkoo for Color | victorvansande.github.io/splash | splash |
+| 12 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
+| 13 | Cv en portfolio | victorvansande.be (`../`) | cv |
 
 Het cv staat als laatste (Victors vraag, 21 dec 2026: "mega irrelevant om eerst te zetten"), met erbij
 dat hij ook die site zelf maakte. Als brede kaart sluit het het raster van twee kolommen af: de
-andere elf zijn tien halve kaarten en één brede (de masterproef). Een nieuw project komt dus voor
-het cv; hou de halve kaarten per twee, anders blijft er een gat.
+andere twaalf zijn tien halve kaarten en twee brede (de masterproef en, sinds 22 dec 2026, de Fitness
+hub: als halve kaart naast de slaaptracker liet ze een gat). Een nieuw project komt dus voor
+het cv; hou de halve kaarten per twee, anders blijft er een gat. Komt er nog een bij, maak dan van de
+Fitness hub een halve kaart.
 
 `thesis/index.html` is een kopie van `visualisatie/macht-van-misleiding.html` uit
 de repo Thesis, die zelf geen GitHub Pages heeft. Enkel de kop is aangepast
@@ -79,6 +82,15 @@ doet de schil rond de versleutelde pagina hetzelfde na het openen (`LIJNEN` in
 `index.html` daar); wie de pagina opnieuw maakt vanuit de bron, neemt de code van hier
 over.
 
+`fitness/` is een demo van de Fitness hub (Victors vraag, 22 dec 2026): dezelfde code als de app
+in de repo `fitness`, met vijftien weken verzonnen gegevens die telkens vanaf vandaag gerekend
+worden (`fitness/js/demo.js`), dus ze veroudert niet. Pas ze nooit hier aan: wijzig de app en draai
+`node tools/fitness-demo.js <map van de app>`. Dat script zet `data-voorproef` op `<html>` (de app
+leest en bewaart dan niets, en koppelen met GitHub kan niet), verbiedt elke verbinding
+(`connect-src 'none'`), laat het manifest, de service worker en de QR-code weg, en voegt de weg terug
+naar de hub toe. De demo bevat ook geen klacht of aandachtspunten: die in de app leken eerst op
+Victors eigen profiel, en gezondheidsgegevens horen nooit in deze repo.
+
 Screenshots tonen altijd een rustige toestand: na het laden van animaties, met
 algemene inhoud. Kwick staat op Antwerpen (niet de eigen woonplaats) zonder
 weerwaarschuwing, de Bierfeesten in hun demo (`?demo`) na een halve minuut, de
@@ -96,7 +108,7 @@ gekkooessen) en de lege repo's essen en gekkoo-website.
 ## Apps voor de gsm
 
 Projecten die voor een gsm gemaakt zijn (Victors vraag, dec 2026: Aligno, de
-Bonsai-almanak en de slaaptracker) staan in de
+Bonsai-almanak, de slaaptracker en de Fitness hub) staan in de
 kaart in een gsm-kader (`.k-gsm` met `.gsm`), met een screenshot op 390 × 797
 (het scherm van een gsm onder de statusbalk). Hun kaart draagt `data-gsm` (het
 adres) en `data-qr` (de naam van `assets/qr-<naam>.svg`). Op een computer (muis
@@ -122,9 +134,9 @@ onderaan). Donker glas met lichte tekst zoals op het cv, hoeken `--r-m`. De voet
 heeft onderaan 96 px extra ruimte, anders lag de linkse knop over de naam. Het cv
 heeft dezelfde knop "Naar boven".
 
-De twee demo's hebben een weg terug naar de hub, "← Alle projecten" (`.naar-hub`,
-naar `../`): op `sleeper/` een vaste pil linksonder in de kleuren van de demo, op
-`thesis/` een link boven de kopregel (een vaste pil lag daar over de cijfers). Beide
+De drie demo's hebben een weg terug naar de hub, "← Alle projecten" (`.naar-hub`,
+naar `../`): op `sleeper/` en `fitness/` een vaste pil linksonder in de kleuren van de demo (op `fitness/` valt ze op gsm weg tijdens een training, want daar staat dan "Eindig training"), op
+`thesis/` een link boven de kopregel (een vaste pil lag daar over de cijfers). Ze
 verdwijnen bij het afdrukken. Een nieuwe demo krijgt er ook een. In de gsm op de hub valt
 de pil weg (een scriptje eronder): daar opende ze de hub nog eens in het toestel.
 
@@ -151,8 +163,9 @@ verborgen (`:root:not(.js)`): ze doen dan niets, en alle kaarten staan er.
 3. Het nummer van de volgende kaarten, de tellers bij de filters en het getal bij
    de titel (`.titel-aantal`, ook in `assets/og-source.html`) ophogen, en een regel
    in de inhoudstafel (`nav.inhoud`) met hetzelfde accent en een id `p-<naam>` op
-   de kaart. Bij meer dan twaalf projecten ook het aantal rijen van de tafel in
-   `style.css` aanpassen (`grid-template-rows`).
+   de kaart. Bij meer dan veertien projecten ook het aantal rijen van de tafel in
+   `style.css` aanpassen (`grid-template-rows`, op drie breedtes). Ook het getal op de
+   hubkaart van het cv (`.luik-n` in `../index.html`).
 4. Cache-versie `?v=N` bij `style.css` en `main.js` ophogen als die wijzigen.
 
 ## Linkafbeelding
@@ -161,8 +174,8 @@ verborgen (`:root:not(.js)`): ze doen dan niets, en alle kaarten staan er.
 (`python3 -m http.server 4600`) en maak met Playwright een screenshot van
 1200 × 630 als jpeg, nadat `document.fonts.ready` klaar is.
 
-De demo van de slaaptracker en de masterproef hebben elk een eigen linkafbeelding
-(`assets/og-sleeper.jpg`, `assets/og-thesis.jpg`, dec 2026): een screenshot van de
+De demo's van de slaaptracker en de Fitness hub en de masterproef hebben elk een eigen linkafbeelding
+(`assets/og-sleeper.jpg`, `assets/og-fitness.jpg`, `assets/og-thesis.jpg`, dec 2026): een screenshot van de
 bovenkant van de pagina op 1200 × 630, in licht en zonder beweging, als jpeg
 (kwaliteit 86). Verandert de bovenkant, maak ze dan opnieuw.
 
@@ -170,5 +183,5 @@ bovenkant van de pagina op 1200 × 630, in licht en zonder beweging, als jpeg
 
 Big Shoulders Display en Familjen Grotesk, zelf gehost uit de pakketten van
 Fontsource (SIL OFL 1.1, licenties in `fonts/`), dezelfde als op het cv. De demo
-van Slaap (Figtree) en de masterproef (Archivo, IBM Plex Mono) hebben hun eigen
+van Slaap en van de Fitness hub (Figtree) en de masterproef (Archivo, IBM Plex Mono) hebben hun eigen
 map `fonts/`. Geen enkele pagina laadt iets van Google Fonts.

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title data-en="Projects · Victor Van Sande">Projecten · Victor Van Sande</title>
-  <meta name="description" content="Alle sites en apps die Victor Van Sande bouwde, op één pagina: zijn cv, Orbit, Kwick Weather, My True Colors, Aligno, de Bonsai-almanak, een slaaptracker, GekkooPedia, de site van KSA Herentals, de visualisatie van zijn masterproef en meer." />
+  <meta name="description" content="Alle sites en apps die Victor Van Sande bouwde, op één pagina: zijn cv, Orbit, Kwick Weather, My True Colors, Aligno, de Bonsai-almanak, een slaaptracker, de Fitness hub, GekkooPedia, de site van KSA Herentals, de visualisatie van zijn masterproef en meer." />
   <!-- Zoals het cv: niet in zoekmachines, wel open voor wie de link krijgt. -->
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
@@ -29,7 +29,7 @@
   <link rel="preload" href="fonts/big-shoulders-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="style.css?v=18" />
+  <link rel="stylesheet" href="style.css?v=19" />
 
   <!-- De overgang van en naar het cv (overgang.js, gedeeld): geen defer, want ze moet
        luisteren voor het eerste beeld. De titel hoort dan al in de pagina te staan. -->
@@ -91,7 +91,7 @@
     <section class="intro">
       <p class="boventitel">Victor Van Sande</p>
       <h1 id="titel" class="titel">
-        <span data-en="Projects">Projecten</span><sup class="titel-aantal" aria-hidden="true">12</sup>
+        <span data-en="Projects">Projecten</span><sup class="titel-aantal" aria-hidden="true">13</sup>
       </h1>
       <p class="lead" data-en="Besides my work I regularly build sites and apps, usually because I needed one myself or for an organisation I am involved in. This page brings them together, each with a short explanation and a link.">Naast mijn werk bouw ik geregeld sites en apps, doorgaans omdat ik er zelf een nodig had of voor een organisatie waar ik bij betrokken ben. Deze pagina bundelt ze, elk met een korte uitleg en een link.</p>
       <!-- Inhoud: alle projecten op een rij, zodat je ziet wat er is zonder de hele
@@ -107,19 +107,20 @@
         <li style="--a:#e0574c; --a-l:#b3302a"><a href="#p-thesis"><span class="i-nr">05</span><span class="i-naam">De Macht van Misleiding</span></a></li>
         <li style="--a:#d9534a; --a-l:#a3302a"><a href="#p-bonsai"><span class="i-nr">06</span><span class="i-naam" data-en="Bonsai almanac">Bonsai-almanak</span></a></li>
         <li style="--a:#b48ad8; --a-l:#7a4aa3"><a href="#p-slaap"><span class="i-nr">07</span><span class="i-naam" data-en="Sleep tracker">Slaaptracker</span></a></li>
-        <li style="--a:#7f98ff; --a-l:#2846b8"><a href="#p-gekkoopedia"><span class="i-nr">08</span><span class="i-naam">GekkooPedia</span></a></li>
-        <li style="--a:#6fb2ec; --a-l:#1f5f9e"><a href="#p-ksa"><span class="i-nr">09</span><span class="i-naam">KSA Herentals</span></a></li>
-        <li style="--a:#ffc94a; --a-l:#8a6400"><a href="#p-splash"><span class="i-nr">10</span><span class="i-naam">Gekkoo for Color</span></a></li>
-        <li style="--a:#f2d23b; --a-l:#806500"><a href="#p-bierfeesten"><span class="i-nr">11</span><span class="i-naam">Herentalse Bierfeesten</span></a></li>
-        <li style="--a:#e0a870; --a-l:#975d22"><a href="#p-cv"><span class="i-nr">12</span><span class="i-naam" data-en="CV and portfolio">Cv en portfolio</span></a></li>
+        <li style="--a:#f0906a; --a-l:#a8492b"><a href="#p-fitness"><span class="i-nr">08</span><span class="i-naam">Fitness hub</span></a></li>
+        <li style="--a:#7f98ff; --a-l:#2846b8"><a href="#p-gekkoopedia"><span class="i-nr">09</span><span class="i-naam">GekkooPedia</span></a></li>
+        <li style="--a:#6fb2ec; --a-l:#1f5f9e"><a href="#p-ksa"><span class="i-nr">10</span><span class="i-naam">KSA Herentals</span></a></li>
+        <li style="--a:#ffc94a; --a-l:#8a6400"><a href="#p-splash"><span class="i-nr">11</span><span class="i-naam">Gekkoo for Color</span></a></li>
+        <li style="--a:#f2d23b; --a-l:#806500"><a href="#p-bierfeesten"><span class="i-nr">12</span><span class="i-naam">Herentalse Bierfeesten</span></a></li>
+        <li style="--a:#e0a870; --a-l:#975d22"><a href="#p-cv"><span class="i-nr">13</span><span class="i-naam" data-en="CV and portfolio">Cv en portfolio</span></a></li>
         </ol>
       </nav>
       <!-- De filters staan in de intro: op brede schermen vullen ze het vlak onder de
            inleiding, naast de inhoud (Victors opmerking, dec 2026: daar stond veel wit). -->
       <nav class="filters" aria-label="Filter de projecten" data-en-aria="Filter the projects">
-        <button type="button" data-filter="alles" aria-pressed="true"><span data-en="All">Alles</span><span class="f-n">12</span></button>
-        <button type="button" data-filter="app" aria-pressed="false"><span data-en="Apps">Apps</span><span class="f-n">6</span></button>
-        <button type="button" data-filter="gsm" aria-pressed="false"><span data-en="For phones">Voor de gsm</span><span class="f-n">3</span></button>
+        <button type="button" data-filter="alles" aria-pressed="true"><span data-en="All">Alles</span><span class="f-n">13</span></button>
+        <button type="button" data-filter="app" aria-pressed="false"><span data-en="Apps">Apps</span><span class="f-n">7</span></button>
+        <button type="button" data-filter="gsm" aria-pressed="false"><span data-en="For phones">Voor de gsm</span><span class="f-n">4</span></button>
         <button type="button" data-filter="jeugdwerk" aria-pressed="false"><span data-en="Youth work">Jeugdwerk</span><span class="f-n">3</span></button>
         <button type="button" data-filter="evenement" aria-pressed="false"><span data-en="Events">Evenementen</span><span class="f-n">2</span></button>
         <button type="button" data-filter="werk" aria-pressed="false"><span data-en="Study and work">Studie en werk</span><span class="f-n">2</span></button>
@@ -235,12 +236,31 @@
         </div>
       </article>
 
+      <!-- Breed (dec 2026): met dertien projecten bleef er anders een gat in het raster van twee kolommen. -->
+      <article id="p-fitness" class="kaart breed" data-cat="app gsm" data-gsm="fitness/" data-qr="fitness" style="--a:#f0906a; --a-l:#a8492b">
+        <figure class="k-beeld k-gsm">
+          <div class="gsm" style="--sb:#fbf2e3">
+            <div class="gsm-scherm">
+              <div class="gsm-status" aria-hidden="true"><span>9:41</span><i class="gsm-eiland"></i><svg viewBox="0 0 54 12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 3h2v8h-2z"/><path d="M27 4.2a8 8 0 0 1 10 0l-1.2 1.4a6 6 0 0 0-7.6 0zM29.4 7a4.4 4.4 0 0 1 5.2 0L32 10z"/><rect x="40" y="2" width="11" height="8" rx="2" fill="none" stroke="currentColor"/><rect x="41.5" y="3.5" width="7" height="5" rx="1"/><rect x="52" y="4.5" width="1.4" height="3" rx=".7"/></svg></div>
+              <picture><source type="image/webp" srcset="assets/shots/fitness-gsm.webp" /><img src="assets/shots/fitness-gsm.jpg" width="480" height="981" loading="lazy" alt="De Fitness hub op een gsm: de knop om een training te starten, en een halter met een schijf per week op rij. Verzonnen gegevens." data-en-alt="The Fitness hub on a phone: the button to start a workout, and a barbell with a plate for every week in a row. Made-up data." /></picture>
+            </div>
+            <i class="gsm-thuis" aria-hidden="true"></i>
+          </div>
+        </figure>
+        <div class="k-tekst">
+          <p class="k-meta"><span class="k-nr">08</span><span data-en="App · Demo · For phones">App · Demo · Voor de gsm</span></p>
+          <h2 class="k-titel"><a class="k-link" href="fitness/">Fitness hub</a></h2>
+          <p class="k-uitleg" data-en="A quiet hub for keeping track of my strength training: for each exercise I only enter the number of sets and my best set. From that it works out which muscles are lagging behind, how my strength is developing and whether I should do more, as many or fewer sets. My own data stays private, so this demo shows fifteen weeks of made-up data.">Een rustige hub om mijn krachttraining bij te houden: per oefening vul ik enkel het aantal sets en mijn beste set in. Daaruit volgt welke spieren achterlopen, hoe mijn kracht evolueert en of ik beter meer, evenveel of minder sets doe. Mijn eigen gegevens blijven privé, dus deze demo toont vijftien weken verzonnen gegevens.</p>
+          <p class="k-voet"><span class="k-adres" data-en="Try the demo">Probeer de demo<span class="k-pijl" aria-hidden="true">→</span></span></p>
+        </div>
+      </article>
+
       <article id="p-gekkoopedia" class="kaart" data-cat="jeugdwerk" style="--a:#7f98ff; --a-l:#2846b8">
         <figure class="k-beeld">
           <picture><source type="image/webp" srcset="assets/shots/gekkoopedia-600.webp 600w, assets/shots/gekkoopedia-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="assets/shots/gekkoopedia-1200.jpg" srcset="assets/shots/gekkoopedia-600.jpg 600w, assets/shots/gekkoopedia-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="GekkooPedia: de openingspagina met een zoekbalk en de basisprincipes van Gekkoo." data-en-alt="GekkooPedia: the opening page with a search bar and the core principles of Gekkoo." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">08</span><span data-en="Guide · Gekkoo">Gids · Gekkoo</span></p>
+          <p class="k-meta"><span class="k-nr">09</span><span data-en="Guide · Gekkoo">Gids · Gekkoo</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://gekkoo.victorvansande.workers.dev/">GekkooPedia</a></h2>
           <p class="k-uitleg" data-en="The volunteer guide of Gekkoo, a youth work organisation in Antwerp: everything a volunteer needs to know, with practice scenarios, the house rules and who can help.">De vrijwilligersgids van Gekkoo, een jeugdwerkorganisatie in Antwerpen: alles wat je als vrijwilliger moet weten, met oefensituaties, het huisreglement en wie je kan helpen.</p>
           <p class="k-voet"><span class="k-adres" data-en="Open the guide">Open de gids<span class="k-pijl" aria-hidden="true">↗</span></span></p>
@@ -252,7 +272,7 @@
           <picture><source type="image/webp" srcset="assets/shots/ksa-600.webp 600w, assets/shots/ksa-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="assets/shots/ksa-1200.jpg" srcset="assets/shots/ksa-600.jpg 600w, assets/shots/ksa-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="De startpagina van ksaherentals.be: het logo, het menu en een welkomsttekst." data-en-alt="The home page of ksaherentals.be: the logo, the menu and a welcome text." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">09</span><span data-en="Website · KSA">Site · KSA</span></p>
+          <p class="k-meta"><span class="k-nr">10</span><span data-en="Website · KSA">Site · KSA</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://www.ksaherentals.be/">KSA Herentals</a></h2>
           <p class="k-uitleg" data-en="The website of KSA Herentals, which I built myself and still manage. It is the central platform for the entire operation: member planning, activities and a monthly blog I write and publish myself.">De website van KSA Herentals, die ik zelf bouwde en nog altijd beheer. Ze is het hoofdplatform voor de volledige werking: ledenplanning, activiteiten en een maandelijkse blog die ik zelf schrijf en publiceer.</p>
           <p class="k-voet"><span class="k-adres" data-en="Visit the site">Bezoek de site<span class="k-pijl" aria-hidden="true">↗</span></span></p>
@@ -264,7 +284,7 @@
           <picture><source type="image/webp" srcset="assets/shots/splash-600.webp 600w, assets/shots/splash-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="assets/shots/splash-1200.jpg" srcset="assets/shots/splash-600.jpg 600w, assets/shots/splash-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="Gekkoo for Color: de opening van het spel, een dossier op een grijze werktafel met de tekst dat alle kleur gestolen is en een timer van 25 minuten." data-en-alt="Gekkoo for Color: the opening of the game, a file on a grey worktable saying all colour has been stolen, with a 25-minute timer." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">10</span><span data-en="Game · Team building">Spel · Teambuilding</span></p>
+          <p class="k-meta"><span class="k-nr">11</span><span data-en="Game · Team building">Spel · Teambuilding</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://victorvansande.github.io/splash/">Gekkoo for Color</a></h2>
           <p class="k-uitleg" data-en="A game for the team building at Gekkoo: pairs look for a secret colour code in every room. Each correct code colours that room on the floor plan and gives one digit of the safe’s code.">Een spel voor de teambuilding bij Gekkoo: duo’s zoeken per kamer een geheime kleurcode. Elke juiste code kleurt die kamer in op de plattegrond en levert een cijfer van de kluiscode op.</p>
           <p class="k-voet"><span class="k-adres" data-en="View the game">Bekijk het spel<span class="k-pijl" aria-hidden="true">↗</span></span></p>
@@ -276,7 +296,7 @@
           <picture><source type="image/webp" srcset="assets/shots/bierfeesten-600.webp 600w, assets/shots/bierfeesten-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="assets/shots/bierfeesten-1200.jpg" srcset="assets/shots/bierfeesten-600.jpg 600w, assets/shots/bierfeesten-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="De Herentalse Bierfeesten in hun demo: het tafelplan van de zalen, het totaal in liter in het midden en rechts de dorstigste tafels en populairste bieren." data-en-alt="The Herentalse Bierfeesten in their demo: the floor plan of the halls, the total in litres in the middle and on the right the thirstiest tables and most popular beers." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">11</span><span data-en="Live · Event">Live · Evenement</span></p>
+          <p class="k-meta"><span class="k-nr">12</span><span data-en="Live · Event">Live · Evenement</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://bierfeesten.victorvansande.workers.dev/">Herentalse Bierfeesten</a></h2>
           <p class="k-uitleg" data-en="A live beer counter for the projector in the hall and for everyone’s phone: how many litres have been drunk so far, per table and in total. The figures come straight from the till system.">Een live bierteller voor de beamer in de zaal en voor iedereen op gsm: hoeveel liter er al gedronken is, per tafel en in totaal. De cijfers komen rechtstreeks uit het kassasysteem.</p>
           <p class="k-voet"><span class="k-adres" data-en="View the dashboard">Bekijk het dashboard<span class="k-pijl" aria-hidden="true">↗</span></span></p>
@@ -290,7 +310,7 @@
           <picture><source type="image/webp" srcset="assets/shots/cv-600.webp 600w, assets/shots/cv-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 60vw" /><img src="assets/shots/cv-1200.jpg" srcset="assets/shots/cv-600.jpg 600w, assets/shots/cv-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="750" loading="lazy" alt="De openingspagina van het cv: de naam met het portret bij een zonsverduistering." data-en-alt="The opening page of the CV: the name with the portrait beside a solar eclipse." /></picture>
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">12</span><span data-en="Website · NL and EN">Site · NL en EN</span></p>
+          <p class="k-meta"><span class="k-nr">13</span><span data-en="Website · NL and EN">Site · NL en EN</span></p>
           <h2 class="k-titel"><a class="k-link" href="../" data-en="CV and portfolio">Cv en portfolio</a></h2>
           <p class="k-uitleg" data-en="I made this site myself too. It brings together my CV, portfolio, photography and references. Short on time? Read the compact version. The CV itself is also available as a PDF, in Dutch and English.">Ook deze site maakte ik zelf. Ze bundelt mijn cv, portfolio, fotografie en referenties. Wie weinig tijd heeft, leest de compacte versie. Het cv zelf staat er ook als PDF, in het Nederlands en het Engels.</p>
           <p class="k-voet"><span class="k-adres" data-en="Visit the site">Bezoek de site<span class="k-pijl" aria-hidden="true">→</span></span></p>

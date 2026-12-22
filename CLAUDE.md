@@ -471,7 +471,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `designs_toggle_open`, `designs_toggle_sub`, `hub_titel` en `hub_sub`, waaiers uit
   `assets/peek/`, zie ONTWERP.md), en in de compacte weergave als rondje `.stack-hoek`
   op de kaart Portfolio (`stack_werk` en `stack_hub`). Het aantal staat groot in `.luik-n` (14 stukken,
-  12 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen
+  13 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen
   (ook op de pagina zelf, zie `portfolio/README.md` en `hub/README.md`).
   De kaarten zijn doorschijnend en hun getal, pijltje en vlak achter de waaier volgen
   het accent van het hoofdstuk in beeld (`--luik-acc`, gezet waar ook `--c-zon` gezet
@@ -562,8 +562,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   toevoegt, zet het daar mee in de lijst.
 - **Van het cv naar de hub en de portfolio** (`overgang.js`, dec 2026, Victors akkoord): een view
   transition tussen twee pagina's. Voor de portfolio geldt hetzelfde met de "14"; het pad van de
-  andere pagina zegt welk luik meedoet (`kant`). De hub opent als een eclips vanuit de "12" op de
-  hubkaart, en die "12" (`.luik-n`) groeit uit tot die in de titel (`.titel-aantal`);
+  andere pagina zegt welk luik meedoet (`kant`). De hub opent als een eclips vanuit de "13" op de
+  hubkaart, en die "13" (`.luik-n`) groeit uit tot die in de titel (`.titel-aantal`);
   met de knop Terug van de browser krimpt ze terug op de kaart. `overgang.js` staat
   zonder `defer` in de kop van de drie pagina's (pagereveal komt voor het eerste beeld) en
   zet `view-transition-name` enkel tijdens de overgang, anders deed het getal ook mee
