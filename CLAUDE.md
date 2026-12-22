@@ -541,11 +541,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - **Het briefje bij de downloadknop** (22 dec 2026, Victors keuze A uit drie; `.tip` in
   `.nav-right`, css en main.js onder die naam, sleutels `tip_kop`, `tip_tekst`,
   `tip_knop`): bij het eerste bezoek één keer, 2 s na het laden, met het cv als pdf.
-  Onthouden onder `cv-tip` in localStorage zodra het getoond is of zodra iemand het cv zelf
-  downloadt; wis die sleutel om het opnieuw te zien. Het hangt vast aan de hero (een
-  IntersectionObserver op `.hb`): het komt enkel als die in beeld is, dus niet bij een link
-  naar een hoofdstuk en niet in de compacte weergave, en gaat weg zodra de hero voor de
-  helft van het scherm voorbij is. Op de pc onder het icoon, onder 900 px onderaan het
+  Het blijft 15 s in beeld, wat iemand ook scrolt of aanklikt (Victors vraag; eerst ging het
+  weg met de hero, op gsm dus na één veeg). Enkel het kruisje, Escape of het cv downloaden
+  sluit het vroeger. Eén klok (`tik`, elke seconde) telt enkel de tijd dat het te zien is:
+  ze wacht in een ander tabblad, onder een venster of het instellingenpaneel (op dezelfde
+  plek, dus daar is het briefje zolang verborgen) en bij hover of focus. Onthouden onder
+  `cv-tip` in localStorage na 5 s in beeld; wis die sleutel om het opnieuw te zien. Het komt
+  niet zolang de compacte weergave openstaat. Op de pc onder het icoon, onder 900 px onderaan het
   scherm, 16 px van de rand (dichter tegen de rand kleurt Safari er zijn adresbalk mee).
   Het glas zit op `::before` en die laag groeit met `inset`, niet met een `clip-path`:
   Safari knipt een vervaagde achtergrond niet altijd mee. De 92 en 132 px in de keyframes
