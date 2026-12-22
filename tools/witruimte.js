@@ -15,6 +15,7 @@ const url = process.env.URL || "http://localhost:4322/";
   for (const [w, h] of [[1280, 800], [390, 844]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, locale: "nl-BE", timezoneId: "Europe/Brussels" });
     const page = await ctx.newPage();
+    await page.addInitScript(() => { try { localStorage.setItem("cv-tip", "1"); } catch (e) {} }); // geen briefje bij de downloadknop
     await page.goto(url);
     await page.waitForTimeout(2200);
     // langs alles scrollen, zodat de lazy foto's laden

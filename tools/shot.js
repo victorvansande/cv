@@ -17,6 +17,8 @@ const fs = require("fs");
   for (const breedte of [1280, 375]) {
     // Nederlandse browser: anders kiest de site sinds dec 2026 zelf voor Engels
     const page = await browser.newPage({ viewport: { width: breedte, height: breedte === 375 ? 812 : 800 }, locale: "nl-BE", timezoneId: "Europe/Brussels" });
+    // het briefje bij de downloadknop (eerste bezoek) hoort niet op elke screenshot
+    await page.addInitScript(() => { try { localStorage.setItem("cv-tip", "1"); } catch (e) {} });
     const fouten = [];
     page.on("pageerror", (e) => fouten.push(e.message));
     page.on("console", (m) => { if (m.type() === "error") fouten.push(m.text()); });
@@ -39,6 +41,7 @@ const fs = require("fs");
   for (const naam of ["Pixel 7", "Galaxy S8", "iPhone SE"]) {
     const ctx = await browser.newContext({ ...devices[naam], locale: "nl-BE", timezoneId: "Europe/Brussels" });
     const page = await ctx.newPage();
+    await page.addInitScript(() => { try { localStorage.setItem("cv-tip", "1"); } catch (e) {} });
     const fouten = [];
     page.on("pageerror", (e) => fouten.push(e.message));
     page.on("console", (m) => { if (m.type() === "error") fouten.push(m.text()); });

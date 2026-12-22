@@ -180,8 +180,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   met een achtervoegsel waar het Engels anders schrijft (`data-suffix`,
   `data-suffix-en`: "33 %" en "33%"). Tot dec 2026 klapten de cijfers om als een
   vertrekbord; dat is weg.
-- **Niets beweegt uit zichzelf, behalve het lint** (dec 2026, Victors vraag: de site mag
-  geen "animatie-ding" zijn): geen intro, geen tellers, geen citaten die vanzelf
+- **Niets beweegt uit zichzelf, behalve het lint en één keer het briefje bij de
+  downloadknop** (dec 2026, Victors vraag: de site mag geen "animatie-ding" zijn): geen intro, geen tellers, geen citaten die vanzelf
   wisselen, geen golf in de knoppen. Zie "Beweging" in ONTWERP.md. De intro's (de
   showreel met de eclips naar de site, daarvoor de Drukproef en het vel papier) staan in
   de geschiedenis van git.
@@ -350,7 +350,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `<html>`, onthouden onder `cv-weergave` in sessionStorage, dus enkel voor dat
   bezoek: een nieuw bezoek start altijd met de volledige site, Victors
   vraag nov 2026; de kop wist een oude keuze in localStorage), of via de tekstlink "Weinig tijd? Lees
-  de compacte versie" onder de knoppen in de hero (`.kort-knop`, `data-naar-compact`,
+  de compacte versie" onder de knop in de hero (`.kort-knop`, `data-naar-compact`,
   `hero_kort`; zonder script verborgen). De kaarten staan als gewone html in
   `#compact` en hergebruiken bestaande vertaalsleutels, behalve de teksten met de essentie (`stack_gekkoo_p`, `stack_edu_p`, `stack_thesis_p`, `stack_ksa_p`; de eerste kaart toont `hero_zoek` en de beschikbaarheid, zie ONTWERP.md); wie een onderdeel
   toevoegt of hernoemt, past ook de kaart aan. "Lees verder" zet de gewone
@@ -538,6 +538,21 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   na te kijken. `theme-color` springt mee per sectie, voor oudere iPhones en Chrome op Android. Zonder script houdt elke
   sectie haar vaste achtergrond; in de compacte weergave staat de laag uit. Wie een
   sectie toevoegt, geeft ze een `.grade` met palet op die plaats, dan doet ze vanzelf mee.
+- **Het briefje bij de downloadknop** (22 dec 2026, Victors keuze A uit drie; `.tip` in
+  `.nav-right`, css en main.js onder die naam, sleutels `tip_kop`, `tip_tekst`,
+  `tip_knop`): bij het eerste bezoek één keer, 2 s na het laden, met het cv als pdf.
+  Onthouden onder `cv-tip` in localStorage zodra het getoond is of zodra iemand het cv zelf
+  downloadt; wis die sleutel om het opnieuw te zien. Het hangt vast aan de hero (een
+  IntersectionObserver op `.hb`): het komt enkel als die in beeld is, dus niet bij een link
+  naar een hoofdstuk en niet in de compacte weergave, en gaat weg zodra de hero voor de
+  helft van het scherm voorbij is. Op de pc onder het icoon, onder 900 px onderaan het
+  scherm, 16 px van de rand (dichter tegen de rand kleurt Safari er zijn adresbalk mee).
+  Het glas zit op `::before` en die laag groeit met `inset`, niet met een `clip-path`:
+  Safari knipt een vervaagde achtergrond niet altijd mee. De 92 en 132 px in de keyframes
+  volgen de twee knoppen rechts van het icoon: komt er een knop bij, pas ze dan aan.
+  `tools/shot.js` en `tools/witruimte.js` zetten `cv-tip`, zodat het niet op elke
+  screenshot staat. In de hero staat sindsdien één knop, "Bekijk mijn portfolio"
+  (Victors vraag: met "Download/print CV" erbij was het te veel).
 - **CV (PDF) in de menubalk** (`.nav-cv`, dec 2026, Victors vraag): sinds zijn keuze B enkel het downloadicoon in een knop zoals het zonnetje (de tekst voor schermlezers en als tooltip), boven
   900 px, wisselt mee met de taal zoals elke link naar de PDF; main.js geeft het
   `--nav-acc` door (bij de MutationObserver van het menu). **Afdrukken**: `.print-noot`

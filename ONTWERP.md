@@ -22,8 +22,9 @@ het ontwerp en over de stappen bij een wijziging.
   niet klikbaar is, beweegt dus niet.
 - **Niets beweegt uit zichzelf** (dec 2026, Victors vraag: "Ik wil niet dat mijn site
   meer op een animatie-ding lijkt dan op een professioneel cv [...] dat hij ademt"). Elke
-  beweging antwoordt op wat de bezoeker doet: scrollen, wijzen, klikken. Eén
-  uitzondering, op Victors vraag: het lint onder Contact. Weg zijn de intro, de
+  beweging antwoordt op wat de bezoeker doet: scrollen, wijzen, klikken. Twee
+  uitzonderingen, allebei op Victors vraag: het lint onder Contact en, sinds 22 dec 2026,
+  het briefje bij de downloadknop, dat één keer openvouwt en dan stilstaat. Weg zijn de intro, de
   klapperende cijfers, de citaten die vanzelf wisselden en de golf in de knoppen. Wat de
   site laat ademen, bleef: de achtergrond die per hoofdstuk verkleurt, de foto's die bij
   hover hun kleur krijgen, de eclips bij licht en donker en de overgang naar de hub. Stel
@@ -270,8 +271,19 @@ het ontwerp en over de stappen bij een wijziging.
   de tekst in de grondkleur; bij hover gaat het drijven. Zo springen ze eruit
   naast de gewone knoppen "Bekijk diploma".
 - **"Weinig tijd? Lees de compacte versie"** (nov 2026, Victors vraag): een
-  stille tekstlink onder de twee knoppen in de hero, geen derde knop, zodat de
-  knoppen hun gewicht houden. Zelfde werking als de schakelaar in de instellingen.
+  stille tekstlink onder de knop in de hero, geen extra knop, zodat die
+  haar gewicht houdt. Zelfde werking als de schakelaar in de instellingen.
+- **Het briefje bij de downloadknop** (22 dec 2026, Victors vraag om een melding die opvalt
+  bij het eerste bezoek; zijn keuze A uit drie): "Geen tijd om te scrollen? Mijn cv past ook
+  op twee pagina’s, in een gewone pdf." met een echte knop, op glas zoals elk menu. Niet
+  gekozen: B "Druppel" (het pilletje uit het logo valt uit het icoon en rolt open tot een
+  gekleurde pil) en C "Twee bladen" (de twee pagina’s van het cv waaieren uit de menubalk).
+  Het komt één keer en nooit samen met een open menu, en gaat weg met de hero.
+- **Eén knop in de hero** (22 dec 2026, Victors vraag): "Download/print CV" is er weg, want
+  met het briefje en het icoon in de menubalk erbij was het te veel. "Bekijk mijn portfolio"
+  bleef en is nu de gevulde knop, met de link naar de compacte versie eronder: zonder knop
+  had de hero geen duidelijke volgende stap. Het cv staat op gsm nog in het briefje, in de
+  instellingen en bij Contact. Zet er geen tweede knop naast.
 - **Over mij: tools gelijk met de talen** (dec 2026, Victors vraag): in de brede
   weergave zakken de tools naar onderen (`.over-rechts`, flex met `margin-top:
   auto`), zodat de onderkant van de trefwoorden gelijk ligt met de blokjes van
@@ -596,7 +608,8 @@ een donkere grond aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:ro
 | Showreel | Speelt enkel als iemand hem opent, op de portfoliopagina of via `portfolio/?stuk=showreel` (dec 2026, Victors akkoord; eerst de intro van de site) | Een intro staat tussen een recruiter en het cv; als stuk werk toont hij net wat Victor kan |
 | Citaten onder "In één oogopslag" | Wisselen enkel met een klik op een streepje of pijltje, zacht overvloeiend (dec 2026; eerst om de 7 s vanzelf) | Tekst die verdwijnt terwijl je leest, leidt af |
 | Cijfers | Staan stil (dec 2026; eerst klapten ze om als een vertrekbord) | Een cijfer moet je meteen kunnen lezen |
-| Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf loopt |
+| Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf blijft lopen |
+| Briefje bij de downloadknop | Bij het eerste bezoek, 2 s na het laden: op de pc valt een strookje uit het downloadicoon en vouwt het open (0,76 s), op gsm schuift het kaartje van onderen in; het pijltje valt twee keer in zijn bakje, daarna staat alles stil. Dicht: terug in het icoon (0,3 s). Bij minder beweging staat het er meteen (22 dec 2026, Victors keuze A) | Moet één keer opvallen voor wie enkel het cv zoekt; daarna stoort het niemand meer |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
 | Van het cv naar de hub of de portfolio en terug | De nieuwe pagina opent als een eclips (0,85 s) vanuit het getal op de kaart ("14" of "12"); bij de hub: vanuit de "12" op de hubkaart, en die "12" groeit uit tot de "12" in de titel van de hub. Met de knop Terug krimpt ze weer op de kaart. Niets bij minder beweging; zonder ondersteuning (Firefox) opent gewoon de pagina (dec 2026, Victors akkoord) | Dezelfde eclips als de wissel licht/donker: het voelt als één site |
 | Lijntje onder het menu (pc) | Glijdt in 0,32 s naar het hoofdstuk in beeld | Toont rustig waar je bent |

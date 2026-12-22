@@ -697,6 +697,60 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePop(); });
   }
 
+  /* ---- Het briefje bij de downloadknop ----
+     "Geen tijd om te scrollen?" met het cv als pdf (22 dec 2026, Victors keuze A uit drie):
+     bij het eerste bezoek één keer, 2 s nadat de pagina er staat, uit het downloadicoon.
+     Onthouden onder cv-tip zodra het getoond is, of zodra iemand het cv zelf al downloadt.
+     Het hoort bij de hero: het komt pas als die in beeld is en gaat weg zodra ze voor de
+     helft van het scherm voorbij is. Een link naar een hoofdstuk of de compacte weergave
+     (daar is de hero verborgen) krijgt het dus niet over de tekst heen. Nooit samen met een
+     open menu, en zonder de focus te nemen. Laat de browser niets bewaren, dan komt het
+     niet: anders kwam het bij elk bezoek terug. Voor een test: localStorage.cv-tip wissen. */
+  const tip = document.querySelector(".tip"), tipBij = document.querySelector(".hb");
+  let tipOud = true;
+  try { tipOud = localStorage.getItem("cv-tip") !== null; } catch (e) {}
+  if (tip && tipBij && !tipOud && "IntersectionObserver" in window) {
+    const icoon = document.querySelector(".nav-cv");
+    let open = false, klaar = false, inBeeld = false;
+    const kijk = new IntersectionObserver((r) => {
+      inBeeld = r[r.length - 1].isIntersecting;
+      if (open && !inBeeld) sluit(); else probeer();
+    }, { rootMargin: "-50% 0px 0px 0px" });
+    const onthou = () => {
+      tipOud = true;
+      try { localStorage.setItem("cv-tip", "1"); } catch (e) {}
+    };
+    const probeer = () => {
+      if (tipOud || !klaar || !inBeeld) return;
+      if (document.hidden) { klaar = false; document.addEventListener("visibilitychange", wacht, { once: true }); return; }
+      if (document.querySelector(".settings-pop.open, .nav-links.open, dialog[open]")) { klaar = false; wacht(); return; }
+      onthou();
+      open = true;
+      tip.hidden = false;
+      icoon.classList.add("tip-aan");
+    };
+    const wacht = () => setTimeout(() => { klaar = true; probeer(); }, 2000);
+    const sluit = () => {
+      if (!open) return;
+      open = false;
+      kijk.disconnect();
+      icoon.classList.remove("tip-aan");
+      // wie met het toetsenbord sluit, blijft in de menubalk staan
+      if (tip.contains(document.activeElement)) (icoon.offsetParent ? icoon : burger).focus({ preventScroll: true });
+      tip.classList.add("sluit");
+      setTimeout(() => { tip.hidden = true; }, geenBeweging() ? 0 : 300);
+    };
+    // in de capture-fase: het tandwiel houdt zijn klik bij zich (stopPropagation)
+    document.addEventListener("click", (e) => {
+      const cv = e.target.closest('a[download][href*="cv-victor-van-sande"]');
+      if (cv) onthou();
+      if (cv || e.target.closest(".tip-x, .settings-toggle, .burger")) sluit();
+    }, true);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") sluit(); });
+    kijk.observe(tipBij);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(wacht);
+  }
+
   /* ---- Tekstgrootte ----
      Zet de basislettergrootte op <html>. De site meet in rem, dus tekst én
      witruimte schalen samen mee; de koppen staan in clamp() met vw en groeien
