@@ -278,7 +278,9 @@ het ontwerp en over de stappen bij een wijziging.
   op twee pagina’s, in een gewone pdf." met een echte knop, op glas zoals elk menu. Niet
   gekozen: B "Druppel" (het pilletje uit het logo valt uit het icoon en rolt open tot een
   gekleurde pil) en C "Twee bladen" (de twee pagina’s van het cv waaieren uit de menubalk).
-  Het komt één keer en nooit samen met een open menu, en gaat weg met de hero.
+  Het komt één keer en blijft 15 s in beeld, wat iemand ook scrolt of aanklikt (Victors
+  vraag, zelfde dag: eerst ging het weg met de hero, op gsm dus na één veeg). Maak het
+  sluiten nooit meer afhankelijk van scrollen.
 - **Eén knop in de hero** (22 dec 2026, Victors vraag): "Download/print CV" is er weg, want
   met het briefje en het icoon in de menubalk erbij was het te veel. "Bekijk mijn portfolio"
   bleef en is nu de gevulde knop, met de link naar de compacte versie eronder: zonder knop
@@ -609,7 +611,7 @@ een donkere grond aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:ro
 | Citaten onder "In één oogopslag" | Wisselen enkel met een klik op een streepje of pijltje, zacht overvloeiend (dec 2026; eerst om de 7 s vanzelf) | Tekst die verdwijnt terwijl je leest, leidt af |
 | Cijfers | Staan stil (dec 2026; eerst klapten ze om als een vertrekbord) | Een cijfer moet je meteen kunnen lezen |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf blijft lopen |
-| Briefje bij de downloadknop | Bij het eerste bezoek, 2 s na het laden: op de pc valt een strookje uit het downloadicoon en vouwt het open (0,76 s), op gsm schuift het kaartje van onderen in; het pijltje valt twee keer in zijn bakje, daarna staat alles stil. Dicht: terug in het icoon (0,3 s). Bij minder beweging staat het er meteen (22 dec 2026, Victors keuze A) | Moet één keer opvallen voor wie enkel het cv zoekt; daarna stoort het niemand meer |
+| Briefje bij de downloadknop | Bij het eerste bezoek, 2 s na het laden: op de pc valt een strookje uit het downloadicoon en vouwt het open (0,76 s), op gsm schuift het kaartje van onderen in; het pijltje valt twee keer in zijn bakje, daarna staat alles stil. Na 15 s in beeld, los van scrollen en klikken, gaat het vanzelf dicht: terug in het icoon (0,3 s). Bij minder beweging staat het er meteen (22 dec 2026, Victors keuze A) | Moet één keer opvallen voor wie enkel het cv zoekt; daarna stoort het niemand meer |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
 | Van het cv naar de hub of de portfolio en terug | De nieuwe pagina opent als een eclips (0,85 s) vanuit het getal op de kaart ("14" of "12"); bij de hub: vanuit de "12" op de hubkaart, en die "12" groeit uit tot de "12" in de titel van de hub. Met de knop Terug krimpt ze weer op de kaart. Niets bij minder beweging; zonder ondersteuning (Firefox) opent gewoon de pagina (dec 2026, Victors akkoord) | Dezelfde eclips als de wissel licht/donker: het voelt als één site |
 | Lijntje onder het menu (pc) | Glijdt in 0,32 s naar het hoofdstuk in beeld | Toont rustig waar je bent |

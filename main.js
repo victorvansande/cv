@@ -700,55 +700,63 @@
   /* ---- Het briefje bij de downloadknop ----
      "Geen tijd om te scrollen?" met het cv als pdf (22 dec 2026, Victors keuze A uit drie):
      bij het eerste bezoek één keer, 2 s nadat de pagina er staat, uit het downloadicoon.
-     Onthouden onder cv-tip zodra het getoond is, of zodra iemand het cv zelf al downloadt.
-     Het hoort bij de hero: het komt pas als die in beeld is en gaat weg zodra ze voor de
-     helft van het scherm voorbij is. Een link naar een hoofdstuk of de compacte weergave
-     (daar is de hero verborgen) krijgt het dus niet over de tekst heen. Nooit samen met een
-     open menu, en zonder de focus te nemen. Laat de browser niets bewaren, dan komt het
-     niet: anders kwam het bij elk bezoek terug. Voor een test: localStorage.cv-tip wissen. */
-  const tip = document.querySelector(".tip"), tipBij = document.querySelector(".hb");
+     Het blijft 15 s staan, wat iemand intussen ook scrolt of aanklikt (Victors vraag; eerst
+     ging het weg met de hero, en daar is een gsm met één veeg voorbij). Enkel het kruisje,
+     Escape of het cv downloaden sluit het vroeger. De klok telt enkel de tijd dat het echt
+     te zien is: niet in een ander tabblad, niet onder een venster of het instellingenpaneel,
+     en niet zolang iemand het aanwijst of er met Tab in staat.
+     Onthouden onder cv-tip na 5 s in beeld: wie meteen doorklikt naar een andere pagina,
+     krijgt het nog eens. Het komt niet als de compacte weergave openstaat (de eerste kaart
+     heeft zelf een downloadknop) en neemt de focus niet. Laat de browser niets bewaren, dan
+     komt het niet: anders kwam het bij elk bezoek terug. Voor een test: cv-tip wissen. */
+  const tip = document.querySelector(".tip");
   let tipOud = true;
   try { tipOud = localStorage.getItem("cv-tip") !== null; } catch (e) {}
-  if (tip && tipBij && !tipOud && "IntersectionObserver" in window) {
-    const icoon = document.querySelector(".nav-cv");
-    let open = false, klaar = false, inBeeld = false;
-    const kijk = new IntersectionObserver((r) => {
-      inBeeld = r[r.length - 1].isIntersecting;
-      if (open && !inBeeld) sluit(); else probeer();
-    }, { rootMargin: "-50% 0px 0px 0px" });
-    const onthou = () => {
-      tipOud = true;
-      try { localStorage.setItem("cv-tip", "1"); } catch (e) {}
-    };
-    const probeer = () => {
-      if (tipOud || !klaar || !inBeeld) return;
-      if (document.hidden) { klaar = false; document.addEventListener("visibilitychange", wacht, { once: true }); return; }
-      if (document.querySelector(".settings-pop.open, .nav-links.open, dialog[open]")) { klaar = false; wacht(); return; }
-      onthou();
-      open = true;
-      tip.hidden = false;
-      icoon.classList.add("tip-aan");
-    };
-    const wacht = () => setTimeout(() => { klaar = true; probeer(); }, 2000);
+  if (tip && !tipOud) {
+    const icoon = document.querySelector(".nav-cv"), muis = matchMedia("(hover: hover)");
+    const WACHT = 2, BLIJFT = 15, ONTHOUD = 5;
+    let open = false, klaar = false, sec = 0, klok = 0;
+    const bedekt = () => document.hidden || document.querySelector(".settings-pop.open, dialog[open], .lightbox.open, .mailkeuze");
+    const onthou = () => { try { localStorage.setItem("cv-tip", "1"); } catch (e) {} };
     const sluit = () => {
+      klaar = true;
+      clearInterval(klok);
       if (!open) return;
       open = false;
-      kijk.disconnect();
       icoon.classList.remove("tip-aan");
       // wie met het toetsenbord sluit, blijft in de menubalk staan
       if (tip.contains(document.activeElement)) (icoon.offsetParent ? icoon : burger).focus({ preventScroll: true });
       tip.classList.add("sluit");
       setTimeout(() => { tip.hidden = true; }, geenBeweging() ? 0 : 300);
     };
-    // in de capture-fase: het tandwiel houdt zijn klik bij zich (stopPropagation)
+    const tik = () => {
+      if (bedekt()) return;
+      if (!open) {
+        if (wortel.dataset.view === "compact" || links.classList.contains("open") || ++sec < WACHT) return;
+        open = true;
+        sec = 0;
+        tip.hidden = false;
+        icoon.classList.add("tip-aan");
+        return;
+      }
+      if (tip.matches(":focus-within") || (muis.matches && tip.matches(":hover"))) return;
+      sec++;
+      if (sec === ONTHOUD) onthou();
+      if (sec >= BLIJFT) sluit();
+    };
     document.addEventListener("click", (e) => {
       const cv = e.target.closest('a[download][href*="cv-victor-van-sande"]');
-      if (cv) onthou();
-      if (cv || e.target.closest(".tip-x, .settings-toggle, .burger")) sluit();
+      if (!cv && !e.target.closest(".tip-x")) return;
+      onthou();
+      sluit();
     }, true);
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") sluit(); });
-    kijk.observe(tipBij);
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(wacht);
+    // in de capture-fase: sluit Escape een menu of venster, dan blijft het briefje staan
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !open || bedekt() || links.classList.contains("open")) return;
+      onthou();
+      sluit();
+    }, true);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (!klaar) klok = setInterval(tik, 1000); });
   }
 
   /* ---- Tekstgrootte ----

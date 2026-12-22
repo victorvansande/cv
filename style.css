@@ -287,12 +287,15 @@ ul { padding: 0; list-style: none; }
    schaduw mee. */
 .nav-right { position: relative; }
 .tip {
-  position: absolute; z-index: 1; right: 0; top: calc(100% + 20px); width: 296px; padding: 20px;
+  position: absolute; z-index: 0; right: 0; top: calc(100% + 20px); width: 296px; padding: 20px;
   color: var(--c-ink); font-size: var(--t-ui); line-height: 1.45;
   --tip-grond: color-mix(in oklab, var(--c-bg), #fff 9%); /* in donker een tikje lichter dan de foto erachter, anders zie je het amper */
 }
 :root[data-mode="light"] .tip { --tip-grond: var(--c-bg); }
 .tip[hidden] { display: none; }
+/* onder een open menu op dezelfde plek: even weg en daarna terug, de klok in main.js wacht */
+.nav-right:has(.settings-pop.open) > .tip { visibility: hidden; }
+@media (max-width: 900px) and (max-height: 480px) { .nav:has(.nav-links.open) .tip { visibility: hidden; } }
 .tip::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--r-m);
   background: var(--c-pop); border: 1px solid rgb(var(--c-edge) / .16); box-shadow: var(--sch-zweef);
