@@ -188,3 +188,10 @@ Big Shoulders Display en Familjen Grotesk, zelf gehost uit de pakketten van
 Fontsource (SIL OFL 1.1, licenties in `fonts/`), dezelfde als op het cv. De demo
 van Slaap en van de Fitness hub (Figtree) en de masterproef (Archivo, IBM Plex Mono) hebben hun eigen
 map `fonts/`. Geen enkele pagina laadt iets van Google Fonts.
+
+## De naam in de menubalk
+
+Sinds 23 dec 2026 staat de naam op de hub en de portfolio op exact dezelfde plek als op het cv
+(nagemeten op 390 tot 1920 px). Dat hangt aan drie dingen in `style.css` hier: `scrollbar-gutter:
+stable` op `html` (zoals het cv), `--rand` met `100%` in plaats van `100vw`, en `.merk` als gewone
+regel (`inline-block`), niet als flexbox. Onder 700 px is de marge 22 px, zoals op het cv.

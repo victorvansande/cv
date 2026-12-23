@@ -23,7 +23,9 @@
   --gutter: 40px;
   --max: 1240px;
   --kolom: 24px;
-  --rand: max(var(--gutter), calc((100vw - var(--max)) / 2));
+  /* 100 % en niet 100vw: vw telt de scrollbalk mee, en dan stond de naam in de menubalk
+     7 px verder dan op het cv (style.css, .wrap), dus sprong hij bij elke overgang */
+  --rand: max(var(--gutter), calc((100% - var(--max)) / 2));
   /* dezelfde vaste lettergroottes, curves en hetzelfde glas als style.css van het cv:
      samen aanpassen. Zie ONTWERP.md, "Vaste maten". */
   --t-label: .78rem; --t-klein: .83rem; --t-ui: .9rem; --t-knop: .94rem;
@@ -58,7 +60,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 /* Letters in rem (dec 2026): zo volgen ze de tekstgrootte uit de instellingen van het
    cv (cv-zoom, de kop zet ze op <html>) en die van de browser. */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; } /* zoals het cv: zo staat de menubalk op dezelfde plek, met of zonder scrollbalk */
 body {
   margin: 0;
   background: var(--bg);
@@ -88,7 +90,7 @@ button { font: inherit; color: inherit; }
 .balk {
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  min-height: 60px; padding: env(safe-area-inset-top) var(--rand) 0;
+  min-height: 61px; padding: env(safe-area-inset-top) var(--rand) 1px; /* 60 px en een lijn van 1, zoals de menubalk van het cv */
 }
 .balk::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -101,7 +103,9 @@ button { font: inherit; color: inherit; }
 /* de naam zoals in de menubalk van het cv (dec 2026; eerst een V met de pil ernaast
    en de naam klein en gespatieerd: twee schrijfwijzen voor hetzelfde merk) */
 .merk {
-  display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap;
+  /* een gewone regel en geen flexbox, zoals .brand op het cv: in een flexbox stond de pil
+     als los item gecentreerd, en dan 1 px lager dan op het cv. De opvulling maakt 44 px. */
+  display: inline-block; padding-block: calc((44px - 1.6em) / 2); text-decoration: none; white-space: nowrap;
   font: 800 1.35rem/1.6 var(--f-titel); letter-spacing: .04em; text-transform: uppercase;
 }
 
@@ -554,7 +558,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 /* ---------- Kleinere schermen ---------- */
 /* marges en naam zoals het cv op dezelfde breedtes */
 @media (max-width: 900px) { :root { --gutter: 22px; } }
-@media (max-width: 700px) { :root { --gutter: 16px; } }
+/* onder 700 px eerst 16 px; nu 22 zoals op het cv, zodat de naam in de menubalk niet verspringt */
 @media (max-width: 560px) { .merk { font-size: 1.15rem; } }
 @media (max-width: 380px) { .merk { font-size: 1.02rem; letter-spacing: .02em; } }
 /* Tussen 1101 en 1360 px is een derde van de breedte te smal voor twee kolommen
