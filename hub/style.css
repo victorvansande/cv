@@ -152,6 +152,18 @@ button { font: inherit; color: inherit; }
 @media (max-width: 560px) { .naar-cv { padding: 0 12px; margin-right: 0; } .naar-cv-mijn { display: none; } }
 /* onder 400 px ook zonder pijltje: "cv" in een kader leest nog als knop */
 @media (max-width: 400px) { .balk { gap: 12px; } .naar-cv-pijl { display: none; } }
+/* Wisselen tussen de hub en de portfolio (23 dec 2026, Victors vraag): boven 700 px een
+   tweede knop in de balk, daaronder een link onder de inleiding, want op gsm is de balk vol. */
+.naar-ander-pijl { margin-left: 6px; transition: translate .2s ease; }
+.naar-ander:hover .naar-ander-pijl { translate: 2px 0; }
+.ander-link {
+  grid-column: 1 / -1; justify-self: start; display: none; margin-top: 20px;
+  font: 500 var(--t-ui)/1.4 var(--f-tekst); color: var(--ink);
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px;
+  transition: text-decoration-color .2s ease;
+}
+.ander-link:hover { text-decoration-color: var(--ink); }
+@media (max-width: 700px) { .naar-ander { display: none; } .ander-link { display: inline-block; } }
 .modus {
   width: 40px; height: 36px; padding: 0; display: grid; place-items: center;
   border: 1px solid var(--line); border-radius: var(--r-s);

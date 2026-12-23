@@ -203,3 +203,9 @@ Sinds 23 dec 2026 staat rechts in de menubalk van de hub en de portfolio een kno
 zonnetje. Op gsm enkel "← cv", onder 400 px enkel "cv", en onder 360 px krimpt de naam mee:
 anders schoof het zonnetje uit beeld (gemeten tot 320 px). De zwevende knop onderaan blijft.
 Komt er een knop bij in de balk, meet dan opnieuw op 320 en 360 px.
+
+## Wisselen tussen de hub en de portfolio
+
+Sinds 23 dec 2026 verwijzen de twee pagina's naar elkaar: boven 700 px als tweede knop in de
+menubalk (`.naar-ander`, naast "Mijn cv": "Sites en apps →" op de portfolio, "Ontwerpwerk →"
+op de hub), daaronder als link onder de inleiding (`.ander-link`), want op gsm is de balk vol.

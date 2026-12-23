@@ -227,6 +227,9 @@ het ontwerp en over de stappen bij een wijziging.
   hij liet de keuze aan mij): een knop "← Mijn cv" zoals de taalkeuze, niet de tekstlink
   "← Terug naar cv", want een kader leest meteen als iets om op te klikken. De naam linkte
   al naar het cv, maar dat ziet niet iedereen.
+- **Hub en portfolio verwijzen naar elkaar** (23 dec 2026, Victors vraag en akkoord op een
+  voorbeeld): op de pc een tweede knop in de menubalk, op gsm een link onder de inleiding.
+  Een vijfde knop in de balk op gsm duwde het zonnetje uit beeld.
 - **Fotogalerij als contactblad** (23 dec 2026, Victors keuze A uit drie): de
   lenticulaire carrousel oogte als een glimmend speelkaartje naast de rustige rest, en
   sneed alle 37 foto's bij tot dezelfde staande kaart, terwijl 19 ervan liggend zijn.
