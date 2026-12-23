@@ -1008,7 +1008,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .gallery.gallery-photos { --gal-h: 230px; display: flex; flex-wrap: wrap; gap: 12px; }
 .gallery-photos::after { content: ""; flex: 999 1 0; }
 .gallery-photos.gal-kort::after { display: none; } /* ingekort: ook de laatste zichtbare rij loopt vol */
-.gallery-photos .design-item { position: relative; flex: var(--r, 1.333) 1 calc(var(--r, 1.333) * var(--gal-h)); }
+.gallery-photos .design-item { position: relative; flex: var(--r, 1.333) 1 calc(var(--r, 1.333) * var(--gal-h)); max-width: calc(var(--r, 1.333) * var(--gal-h) * 2.5); }
+/* max-width: een foto groeit hoogstens tot 2,5 keer (minder liet op gsm rijen open), ook als ze alleen op een rij staat
+   (Victor zag de laatste foto, de dalmatiër, over de volle breedte, dec 2026) */
 .gallery-photos .design-item.gal-weg { display: none; }
 .gallery-photos .diploma-thumb { border-radius: var(--r-m); overflow: hidden; }
 .gallery-photos .diploma-thumb img { display: block; height: auto; aspect-ratio: auto; }
