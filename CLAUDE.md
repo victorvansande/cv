@@ -919,6 +919,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 
 ## Openstaande punten
 
+**Tijdelijke glasdemo** (23 dec 2026, Victors vraag): `glasdemo.css` en `glasdemo.js` in de root,
+geladen door een klein script onderaan `index.html`, `hub/index.html` en `portfolio/index.html`,
+enkel met `?glasdemo` in het adres (daarna voor de rest van dat bezoek, `sessionStorage`). Een
+paneel wisselt tussen varianten van het glas op de menubalk (nu, A tot D) en zet vier afwijkende
+knoppen op het glas van de rest. Kiest Victor, bouw dan de keuze in `style.css` en `hub/style.css`
+in en haal de demo weg: de twee bestanden en de drie laadscripts.
+
 **Op 1 januari 2027** klopt een deel van de tekst niet meer: Victors rol bij Gekkoo
 loopt tot en met 31 december 2026 (zijn vraag van 21 dec 2026: dat vermelden). Vraag hem
 dan wat er komt, en pas samen aan (Nederlands en Engels): de regel onder de naam

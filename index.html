@@ -958,5 +958,7 @@
     </div>
   </dialog>
   <div class="lightbox"><button class="lightbox-close" aria-label="Sluiten">&times;</button><img alt="" /><p class="lb-cap" hidden></p></div>
+<!-- Tijdelijke glasdemo (dec 2026): laadt enkel met ?glasdemo in het adres, en dan voor de rest van dat bezoek. -->
+<script>try{if(/[?&]glasdemo(=|&|$)/.test(location.search))sessionStorage.setItem("glasdemo","1");if(sessionStorage.getItem("glasdemo")){var gl=document.createElement("link");gl.rel="stylesheet";gl.href="glasdemo.css";document.head.appendChild(gl);var gs=document.createElement("script");gs.src="glasdemo.js";document.body.appendChild(gs)}}catch(e){}</script>
 </body>
 </html>
