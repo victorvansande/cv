@@ -434,7 +434,9 @@ het ontwerp en over de stappen bij een wijziging.
   mij gaf 6 % roze in het mintgroen een grijsroze vlak dat er niet bij hoorde), hoeken `--r-l`, geen rand, en de
   bovenste en onderste lijn vallen weg (css `.paneel`, onderaan `style.css`). Zo
   leest het blok als één geheel en krijgt de rest lucht. Nu bij Ervaring (het blok
-  van Gekkoo), Opleidingen (de drie diploma's, niet de masterproef: die heeft haar
+  van Gekkoo), Opleidingen (de drie diploma's, en sinds 23 dec 2026 ook het
+  opengeklapte deel van de masterproef met bevindingen en kerncijfers: Victor vroeg
+  waarom dat ontbrak, en het is even druk als Gekkoo, ook al heeft de masterproef haar
   eigen kaart) en Over mij (talen, vaardigheden en tools). KSA Herentals en
   Portfolio blijven zonder: die zijn rustig genoeg. In de compacte weergave en op
   de achterkant van de kaarten geen paneel, want de kaart is al een vlak. Niet
