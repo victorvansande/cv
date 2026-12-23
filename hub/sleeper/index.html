@@ -264,13 +264,8 @@ html.static .fade { opacity: var(--o, 1) !important; animation: none !important;
 /* ---------- title ---------- */
 .brand { display: inline-flex; align-items: baseline; gap: .28em; }
 .brand .who, .lock-who {
-  background: linear-gradient(100deg, #e98d6b 0%, #c76fa2 35%, #7b5aa6 65%, #e98d6b 100%);
-  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: dusk 9s ease-in-out infinite alternate;
+  color: var(--violet);
 }
-.brand:hover .who { animation-duration: 2.4s; }
-@keyframes dusk { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
-@media (prefers-reduced-motion: reduce) { .brand .who { animation: none; } }
 
 /* ---------- advice page ---------- */
 nav.toc a.adv-link { color: var(--violet); font-weight: 600; }

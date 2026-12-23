@@ -1,8 +1,8 @@
 // De pagina: tekent alles uit één toestand (S) en schrijft elke wijziging meteen weg.
-import { GROEPEN, LOS, KLEUR, OEF, SPIER, REDEN, GOED, MIN, PLAFOND, KENNIS, BRONNEN, KNELPUNT } from './data.js';
+import { ADRES, GROEPEN, LOS, KLEUR, OEF, SPIER, REDEN, GOED, MIN, PLAFOND, KENNIS, BRONNEN, KNELPUNT } from './data.js';
 import * as R from './reken.js';
 import * as O from './opslag.js';
-import { golf, kalender, lijn, vonk, kort } from './grafiek.js';
+import { golf, kalender, lijn, vonk, kort, letter } from './grafiek.js';
 import { demo as maakDemo } from './demo.js';
 import { VOOR, ACHTER, figuur, kleur } from './lichaam.js';
 
@@ -17,6 +17,7 @@ const prest = (o, kg, h) => OEF[o].lijf && !kg ? `${h}\u00a0herhalingen` : `${h}
 const KRUIS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg>', VINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
 const voorproef = 'voorproef' in document.documentElement.dataset, forceerDemo = voorproef || new URLSearchParams(location.search).has('demo');
+const verhuisd = !!ADRES && !forceerDemo && location.hostname.endsWith('.github.io');
 let S, demo, koppel = null, vd = R.vandaag(), concept = null, stand = '', bezig = false, nogEens = false, timer, vondst = null;
 
 /* ---------- start ---------- */
@@ -24,7 +25,7 @@ function begin() {
   koppel = forceerDemo ? null : O.koppeling(); const l = forceerDemo ? null : O.lokaal();
   demo = !koppel && !l; S = demo ? maakDemo(vd) : l || O.leeg(); concept = demo ? null : O.concept();
   document.documentElement.classList.toggle('is-demo', demo); $('#demo-label').hidden = !demo;
-  $('#begin').innerHTML = demo && !forceerDemo ? beginTekst() : ''; if (!demo && !koppel && !O.kopie()) onthoudKopie(0);
+  $('#begin').innerHTML = verhuisd ? verhuisTekst() : demo && !forceerDemo ? beginTekst() : ''; if (!demo && !koppel && !O.kopie()) onthoudKopie(0);
   $('#voet').textContent = demo ? 'Alle cijfers op deze pagina zijn verzonnen. Wat je aantikt, wordt niet bewaard.' : koppel ? 'Je gegevens staan enkel op je eigen toestellen en in je privé-repo.' : 'Je gegevens staan enkel op dit toestel.';
 }
 /* ---------- bewaren en gelijkzetten ---------- */
@@ -51,10 +52,9 @@ function toast(t, terug) {
 
 /* ---------- wijzigen: elk item krijgt een nieuwe tijdstempel ----------
    Altijd later dan de versie die het vervangt: loopt de klok van dit toestel achter op die van een ander, dan zou de oude versie anders winnen. */
-const later = oud => Math.max(Date.now(), (oud?.t || 0) + 1);
-const zet = (k, item) => { const i = S[k].findIndex(x => x.id === item.id), n = { ...item, t: later(S[k][i]) }; if (i < 0) S[k].push(n); else S[k][i] = n; };
+const zet = (k, item) => { const i = S[k].findIndex(x => x.id === item.id), n = { ...item, t: O.later(S[k][i]?.t) }; if (i < 0) S[k].push(n); else S[k][i] = n; };
 const wis = (k, id) => zet(k, { id, x: 1 });
-const profiel = o => { S.profiel = { ...S.profiel, ...o, t: later(S.profiel) }; };
+const profiel = o => { S.profiel = O.zetProfiel(S.profiel, o); };
 const terugNaar = (k, id, oud) => () => { oud ? zet(k, oud) : wis(k, id); bewaar('Teruggezet.'); };
 const zoek = (k, id) => S[k].find(x => x.id === id && !x.x);
 const training = d => R.trainingen(S).find(t => t.d === d);
@@ -84,7 +84,7 @@ function tekenSessie() {
   const kaartje = x => { const X = OEF[x.o], v = vorigeKeer(x.o, c.d); return c.open !== x.o
     ? `<li class="oefk" style="--k:${KLEUR[X.g]}"><button data-doe="open" data-o="${x.o}" data-f="open-${x.o}" aria-expanded="false"><span class="nm">${X.n}</span><span class="wat">${kort1(x)}</span></button></li>`
     : `<li class="oefk open" style="--k:${KLEUR[X.g]}"><div class="okop"><button data-doe="open" data-o="${x.o}" data-f="open-${x.o}" aria-expanded="true"><span class="nm">${X.n}</span></button><button class="kruis" data-doe="weg" data-o="${x.o}" aria-label="${X.n} uit deze training halen">${KRUIS}</button></div>${stap(0, 'Sets', x.n, 'Een set')}${stap(1, 'Max reps', x.h, 'Een herhaling')}${stap(2, X.lijf ? 'Extra kg' : X.kant ? 'Kg per hand' : 'Kg', x.kg, `${nl(X.stap)} kg`)}<p class="what">${v.n || v.g ? `Vorige keer: ${[v.n && meer(v.n, 'set', 'sets'), v.g && prest(x.o, v.g.kg, v.g.h)].filter(Boolean).join(', ')}.` : zoek('gw', `${x.o}-${c.d}`) ? 'Deze max noteerde je al op die dag.' : `Je eerste keer. Vul de beste set van ${c.d === vd ? 'vandaag' : 'die dag'} in.`}</p></li>`; };
-  e.innerHTML = `<div class="log">${c.anders ? `<div class="datum"><label class="lab" for="s-d">Dag</label><input id="s-d" type="date" max="${vd}" value="${c.d}"></div>` : ''}${c.l.length ? `<ol class="oefl">${c.l.map(kaartje).join('')}</ol>` : ''}</div>
+  e.innerHTML = `<div class="log">${c.anders ? `<div class="datum"><label class="lab" for="s-d">Dag</label><input id="s-d" type="date" max="${vd}" value="${c.d}"></div>` : ''}${c.l.length ? `<ol class="oefl">${c.l.map(kaartje).join('')}</ol>` : ''}${!c.start && training(c.d) ? '<button class="link" data-doe="dag-weg" data-f="dag-weg">Wis deze training</button>' : ''}</div>
   <div class="panel kies"><h2>${c.l.length ? 'Volgende oefening' : c.start ? 'Waarmee begin je?' : 'Wat deed je?'}</h2>${over.length ? `<div class="knoppen">${over.map(o => { const g = begin_(o, c.d); return `<button data-doe="erbij" data-o="${o}" data-f="erbij-${o}" style="--k:${KLEUR[OEF[o].g]}"${op.has(OEF[o].g) ? ' class="op"' : ''}><span class="nm">${OEF[o].n}</span><small>${g ? prest(o, g.kg, g.h) : 'nog geen max'}</small></button>`; }).join('')}</div>` : '<p class="what">Al je oefeningen staan in deze training.</p>'}${stippel ? '<p class="what sleutel"><i aria-hidden="true"></i>Kreeg deze week nog weinig</p>' : ''}<button class="link" data-doe="kies" data-f="kies2">Oefening toevoegen of wegdoen</button></div>
   ${c.start ? opwarming() : ''}<div class="eind">${c.l.length ? `<button class="kn vol groot" data-doe="eindig" data-f="eindig">${c.start ? `${VINK}Eindig training` : 'Bewaren'}</button>` : '<button class="link" data-doe="eindig" data-f="eindig">Enkel meetellen, de oefeningen vul ik later in</button>'}</div>`;
   tekenKop();
@@ -99,7 +99,7 @@ function bij(v, w) { const x = concept.l.find(x => x.o === concept.open); if (!x
 function eindig() {
   const c = concept, max = {}, fout = x => { c.open = x.o; tekenSessie(); $(getal(x.h) >= 1 ? '#w2' : '#w1').focus(); toast(`Vul bij ${klein1(OEF[x.o].n)} herhalingen en kg in, of laat beide leeg.`); };
   for (const x of c.l) { const lijf = OEF[x.o].lijf, h = getal(x.h), kg = x.kg === '' && lijf ? 0 : getal(x.kg); if (x.h === '' && (x.kg === '' || lijf)) continue; if (!(h >= 1 && h <= 60 && kg != null && kg <= 500 && (lijf ? kg >= 0 : kg > 0))) return fout(x); max[x.o] = { kg, h: Math.round(h) }; }
-  const t = training(c.d), id = t?.id || 't' + c.d, o = Object.fromEntries(c.l.map(x => [x.o, x.n])), voor = R.week(S, c.d).n, nieuw = [], terug = [], doel = S.profiel.doel, deze = R.maandag(c.d) === R.maandag(vd);
+  const t = training(c.d), id = t?.id || 't' + c.d, o = Object.fromEntries(c.l.map(x => [x.o, x.n])), voor = R.week(S, c.d).n, nieuw = [], terug = [], doel = R.doel(S, vd), deze = R.maandag(c.d) === R.maandag(vd);
   const doe = (k, item) => { const oud = zoek(k, item.id); terug.push(() => oud ? zet(k, oud) : wis(k, item.id)); item.x ? wis(k, item.id) : zet(k, item); };
   for (const k of new Set([...Object.keys(o), ...Object.keys(t?.o || {})])) { const g = `${k}-${c.d}`, m = max[k]; if (m) { const r = R.record({ ...S, gw: S.gw.filter(x => x.id !== g) }, k); if (r && R.e1(S, k, m.kg, m.h) > R.e1(S, k, r.kg, r.h) + 1e-6) nieuw.push(k); doe('gw', { id: g, o: k, d: c.d, ...m }); } else if (zoek('gw', g)) doe('gw', { id: g, x: 1 }); }
   const min = c.start ? Math.round((Date.now() - c.start) / 6e4) : 0;
@@ -109,24 +109,30 @@ function eindig() {
   bewaar(zin, () => { terug.reverse().forEach(f => f()); concept = c; hou(); bewaar(); }); scrollTo({ top: 0, behavior: rust.matches ? 'instant' : 'smooth' });
 }
 
+// Een training wissen neemt de max van haar oefeningen op die dag mee.
+function wisTraining(d) {
+  const t = training(d), gw = Object.keys(t.o || {}).map(o => zoek('gw', `${o}-${d}`)).filter(Boolean); wis('tr', t.id); gw.forEach(g => wis('gw', g.id));
+  bewaar(d === vd ? 'Gewist.' : `Je training van ${zonderDag(d)} is gewist.`, () => { zet('tr', t); gw.forEach(g => zet('gw', g)); bewaar('Teruggezet.'); });
+}
+
 /* ---------- vandaag ----------
    Drie standen. Rust: starten staat bovenaan, met de reeks eronder. Bezig: enkel het logboek telt. Klaar: eerst de reeks, als beloning. */
 const rust = matchMedia('(prefers-reduced-motion:reduce)');
 function tekenVandaag() {
-  const w = R.week(S, vd), t = klaar(vd), open = !t && training(vd), P = S.profiel, pauze = R.inPauze(S, vd), over = P.doel - w.n, a = R.advies(S, vd), nu = concept ? 'bezig' : t ? 'klaar' : 'rust', V = $('#vandaag'), nog = over === 1 ? 'één training' : `${WOORD[over]?.toLowerCase() || over} trainingen`;
+  const w = R.week(S, vd), t = klaar(vd), open = !t && training(vd), doel = R.doel(S, vd), pauze = R.inPauze(S, vd), over = doel - w.n, a = R.advies(S, vd), nu = concept ? 'bezig' : t ? 'klaar' : 'rust', V = $('#vandaag'), nog = over === 1 ? 'één training' : `${WOORD[over]?.toLowerCase() || over} trainingen`;
   V.dataset.stand = nu; const r = $('#reeks'); if (nu === 'klaar') { if (r !== V.firstElementChild) V.prepend(r); } else if (r.previousElementSibling !== $('#sessie')) $('#sessie').after(r);
   tekenSessie();
   if (!concept) {
     $('#v-over').textContent = hoofd(lang(vd)); const rest = R.verschil(vd, w.tot);
-    $('#v-titel').textContent = t ? (over > 0 ? `Klaar. Nog ${nog} deze week.` : 'Klaar. Je week is rond.') : open ? 'Je training staat er al in.' : pauze ? 'Je staat op pauze.' : over > 0 ? (w.n ? `Nog ${nog} deze week.` : `${WOORD[P.doel]} trainingen deze week.`) : 'Je week is rond.';
+    $('#v-titel').textContent = t ? (over > 0 ? `Klaar. Nog ${nog} deze week.` : 'Klaar. Je week is rond.') : open ? 'Je training staat er al in.' : pauze ? 'Je staat op pauze.' : over > 0 ? (w.n ? `Nog ${nog} deze week.` : `${WOORD[doel] || doel} trainingen deze week.`) : 'Je week is rond.';
     $('#v-lede').textContent = t ? '' : open ? `${open.min ? `Ze duurde ${open.min} minuten. ` : ''}Vul nog aan welke oefeningen je deed.` : pauze ? 'Train je toch, dan telt dat gewoon mee.'
-      : over <= 0 ? (w.n >= P.doel + 1 ? 'Je deed al meer dan je doel. Rusten kost je niets.' : 'Een extra training is een bonus.')
+      : over <= 0 ? (w.n > doel ? 'Je deed al meer dan je doel. Rusten kost je niets.' : 'Een extra training is een bonus.')
       : a.stand === 'minder' || a.stand === 'start' ? `${a.kop} ${a.reden[0]}` : over > rest + 1 ? 'Dat lukt deze week niet meer helemaal. Doe wat past, de rest valt gewoon weg.' : '';
-    $('#v-doe').innerHTML = t ? '' : `<button class="kn vol groot" data-doe="${open ? 'invullen' : 'start'}" data-f="start">${open ? 'Vul je oefeningen in' : 'Start training'}</button><button class="link" data-doe="dag" data-f="dag">Een andere dag invullen</button>`;
+    $('#v-doe').innerHTML = t ? '' : `<button class="kn vol groot" data-doe="${open ? 'invullen' : 'start'}" data-f="start">${open ? 'Vul je oefeningen in' : 'Start training'}</button><button class="link" data-doe="dag" data-f="dag">Een andere dag invullen of aanpassen</button>`;
   } else { $('#v-lede').textContent = ''; $('#v-doe').innerHTML = ''; }
   $('#v-lede').hidden = !$('#v-lede').textContent;
   const k = $('#klaar'); k.hidden = nu !== 'klaar';
-  if (nu === 'klaar') k.innerHTML = `<h2>Vandaag</h2><ul class="uit">${Object.entries(R.oefSets(S, t)).filter(([o]) => OEF[o]).sort((a, b) => volg(a[0]) - volg(b[0])).map(([o, n]) => { const g = zoek('gw', `${o}-${vd}`), rec = g && R.record(S, o)?.id === g.id && R.metingen(S, o).length > 1; return `<li><span><b>${OEF[o].n}</b>${g ? `<small>Max ${prest(o, g.kg, g.h)}${rec ? ', een record' : ''}</small>` : ''}</span><em>${nl(n)}<small> ${n === 1 ? 'set' : 'sets'}</small></em></li>`; }).join('')}</ul><div class="rijtje"><button class="kn" data-doe="invullen" data-f="aanpassen">Aanpassen</button><button class="kn" data-doe="tik-weg" data-f="weg">Wissen</button><button class="link" data-doe="dag" data-f="dag">Een andere dag invullen</button></div>`;
+  if (nu === 'klaar') k.innerHTML = `<h2>Vandaag</h2><ul class="uit">${Object.entries(R.oefSets(S, t)).filter(([o]) => OEF[o]).sort((a, b) => volg(a[0]) - volg(b[0])).map(([o, n]) => { const g = zoek('gw', `${o}-${vd}`), rec = g && R.record(S, o)?.id === g.id && R.metingen(S, o).length > 1; return `<li><span><b>${OEF[o].n}</b>${g ? `<small>Max ${prest(o, g.kg, g.h)}${rec ? ', een record' : ''}</small>` : ''}</span><em>${nl(n)}<small> ${n === 1 ? 'set' : 'sets'}</small></em></li>`; }).join('')}</ul><div class="rijtje"><button class="kn" data-doe="invullen" data-f="aanpassen">Aanpassen</button><button class="kn" data-doe="tik-weg" data-f="weg">Wissen</button><button class="link" data-doe="dag" data-f="dag">Een andere dag invullen of aanpassen</button></div>`;
   const wacht = concept ? [] : R.trainingen(S).filter(t => !heeft(t) && t.d < vd && t.d >= R.plus(vd, -21)).reverse(), W = $('#wacht'); W.hidden = !wacht.length;
   W.innerHTML = `<h2 class="h3">${wacht.length > 1 ? 'Deze trainingen wachten' : 'Deze training wacht'} nog op je oefeningen</h2><ul class="vond">${wacht.map(t => `<li><span>${hoofd(lang(t.d))}${t.min ? `, ${t.min} minuten` : ''}</span><button class="kn" data-doe="vul" data-d="${esc(t.d)}" data-f="vul-${esc(t.d)}">Invullen</button></li>`).join('')}</ul>`;
   tekenReeks();
@@ -136,7 +142,7 @@ const volg = o => [...GROEPEN, LOS].findIndex(([g]) => g === OEF[o].g) * 100 + O
 /* ---------- advies en cijfers bovenaan Verloop ---------- */
 function tekenOverzicht() {
   const P = S.profiel, vier = R.wekenreeks(S, vd, 5).slice(0, 4), n4 = vier.reduce((a, k) => a + k.n, 0), alle = R.trainingen(S).length, sl = R.slaap(S, vd), stijg = P.actief.filter(o => { const v = R.vooruit(S, o); return v.keer && R.verschil(v.d, vd) < 28; }).length;
-  $('#tegels').innerHTML = [['Vorige vier weken', n4, `van ${4 * P.doel} trainingen`], ['Gestegen', stijg, `van ${P.actief.length} oefeningen in vier weken`], sl.week ? ['Slaap deze week', R.uur(sl.week).replace('u ', '<small>u</small> '), sl.gewoon ? `gewoonlijk ${R.uur(sl.gewoon)}` : 'gemiddeld per nacht'] : null, ['Trainingen', alle, 'sinds je begon']].filter(Boolean)
+  $('#tegels').innerHTML = [['Vorige vier weken', n4, `van ${vier.reduce((a, k) => a + R.doel(S, k.van), 0)} trainingen`], ['Gestegen', stijg, `van ${P.actief.length} oefeningen in vier weken`], sl.week ? ['Slaap deze week', R.uur(sl.week).replace('u ', '<small>u</small> '), sl.gewoon ? `gewoonlijk ${R.uur(sl.gewoon)}` : 'gemiddeld per nacht'] : null, ['Trainingen', alle, 'sinds je begon']].filter(Boolean)
     .map(([a, b, c]) => `<div class="tile"><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('');
   const a = R.advies(S, vd), PIL = { meer: 'Meer', minder: 'Minder', gelijk: 'Gelijk', start: 'Begin', pauze: 'Pauze' };
   $('#advies').innerHTML = `<span class="pil ${a.stand}">${PIL[a.stand]}</span><h3>${esc(a.kop)}</h3>${a.reden.map(r => `<p>${esc(r)}</p>`).join('')}${a.doe ? `<button class="kn" data-doe="meer" data-g="${a.doe.g}" data-n="${a.doe.n}" data-f="meer">Zet ${R.naam(a.doe.g).toLowerCase()} op ${a.doe.n} sets</button>` : ''}`;
@@ -145,7 +151,7 @@ function tekenOverzicht() {
    training. Bij het openen schuiven de schijven er een voor een op; is een week vol, dan enkel de nieuwe. Daarna staat alles stil. */
 let speel = 'alles';
 function tekenReeks() {
-  const e = $('#reeks'), n = R.reeks(S, vd), top = R.langste(S, vd), w = R.week(S, vd), P = S.profiel, vol = w.n >= P.doel, over = P.doel - w.n, pauze = R.inPauze(S, vd), hoe = rust.matches ? '' : speel; speel = '';
+  const e = $('#reeks'), n = R.reeks(S, vd), top = R.langste(S, vd), w = R.week(S, vd), doel = R.doel(S, vd), vol = w.n >= doel, over = doel - w.n, pauze = R.inPauze(S, vd), hoe = rust.matches ? '' : speel; speel = '';
   const nog = over === 1 ? 'Nog één training' : `Nog ${WOORD[over]?.toLowerCase() || over} trainingen`;
   const zin = pauze && !vol ? (n ? 'Pauze. Je reeks blijft gewoon hangen.' : 'Pauze. Beginnen kan daarna.') : vol ? `Deze week is binnen. Maandag begint week ${n + 1}.` : n ? `${nog} tot week ${n + 1}.` : top ? `${nog} en je hangt er weer aan.` : `${nog} en je eerste schijf hangt eraan.`;
   const extra = n > 1 && n >= top ? 'Dit is je langste reeks tot nu toe.' : top > n ? `Je langste reeks was ${meer(top, 'week', 'weken')}.` : 'Elke volle week geeft een schijf, elke vierde een grote.';
@@ -157,7 +163,7 @@ function tekenReeks() {
   const kl = i => { const d = toon < 2 ? 1 : i / (toon - 1); return d < .5 ? `color-mix(in oklab,#c76fa2 ${Math.round(d * 200)}%,#8d6cc0)` : `color-mix(in oklab,#f0906b ${Math.round(d * 200 - 100)}%,#c76fa2)`; };
   let s = `<rect x="4" y="${m - 6}" width="${B}" height="12" rx="6" class="staaf"/><rect x="${stop}" y="${m - 19}" width="13" height="38" rx="5" class="kraag"/><rect x="${stop + 13}" y="${m - 9}" width="${B}" height="18" class="kraag"/>`;
   for (let i = 0; i < toon; i++) { const h = hoog(i), v = hoe === 'alles' ? Math.round(i * tik) : hoe === 'nieuw' && i === toon - 1 ? 120 : -1; s += `<g${v >= 0 ? ` class="schuif" style="animation-delay:${v}ms;--van:${Math.round(-x(i) - b - 20)}px"` : ''}><rect class="golf" style="--i:${toon - i}" x="${x(i).toFixed(1)}" y="${(m - h / 2).toFixed(1)}" width="${b.toFixed(1)}" height="${h.toFixed(1)}" rx="${r.toFixed(1)}" fill="${kl(i)}"/></g>`; }
-  if (!vol) { const h = hoog(toon), X = x(toon), deel = Math.min(1, w.n / P.doel), y = m + h / 2 - h * deel; s += `<clipPath id="r-knip"><rect x="${X}" y="${m - h / 2}" width="${b}" height="${h}" rx="${r}"/></clipPath><rect x="${X}" y="${m - h / 2}" width="${b}" height="${h}" rx="${r}" class="leeg"/>${deel ? `<rect clip-path="url(#r-knip)" x="${X}" y="${y}" width="${b}" height="${h * deel}" class="${hoe === 'deel' ? 'groei' : ''}" fill="#f0906b"/>` : ''}<rect x="${X}" y="${m - h / 2}" width="${b}" height="${h}" rx="${r}" class="rand"/>`; }
+  if (!vol) { const h = hoog(toon), X = x(toon), deel = Math.min(1, w.n / doel), y = m + h / 2 - h * deel; s += `<clipPath id="r-knip"><rect x="${X}" y="${m - h / 2}" width="${b}" height="${h}" rx="${r}"/></clipPath><rect x="${X}" y="${m - h / 2}" width="${b}" height="${h}" rx="${r}" class="leeg"/>${deel ? `<rect clip-path="url(#r-knip)" x="${X}" y="${y}" width="${b}" height="${h * deel}" class="${hoe === 'deel' ? 'groei' : ''}" fill="#f0906b"/>` : ''}<rect x="${X}" y="${m - h / 2}" width="${b}" height="${h}" rx="${r}" class="rand"/>`; }
   vak.innerHTML = `<svg viewBox="0 0 ${B} ${H}" width="${B}" height="${H}" aria-hidden="true"><g class="${hoe === 'nieuw' ? 'klap' : hoe === 'alles' && n ? 'veer' : ''}" style="--na:${hoe === 'nieuw' ? 520 : Math.round(toon * tik + 330)}ms">${s}</g></svg>`;
   clearInterval(e._t); if (hoe === 'alles' && n > 1) { const c = e.querySelector('b'), t0 = performance.now(); c.textContent = 0; e._t = setInterval(() => { const k = Math.min(n, Math.max(0, Math.floor((performance.now() - t0 - 330) / tik * (n / toon)) + 1)); c.textContent = k; if (k >= n) clearInterval(e._t); }, 30); }
 }
@@ -179,6 +185,14 @@ async function leesFitbit(bestanden) {
     vondst = { f, nieuw: nieuw.reverse(), tekst: !f.tr.length && !nachten ? 'In dit bestand staan geen trainingen of nachten die de hub herkent.' : kracht.length || !f.tr.length ? `Ingeladen: ${meer(nachten, 'nacht', 'nachten')} en ${meer(kracht.length, 'training', 'trainingen')}. Er ontbreekt niets.` : 'Er staan activiteiten in, maar geen herkenbare krachttraining.', soorten: f.tr.length && !kracht.length ? [...new Set(f.tr.map(t => t.soort))] : null };
     bewaar(nachten || bij ? `${meer(nachten, 'nacht', 'nachten')} ingeladen.` : '');
   }
+}
+
+/* ---------- hoofdstukken ----------
+   Een hoofdstuk staat er pas als er iets in kan staan. Wie begint, ziet dus enkel zijn training en zijn oefeningen, en geen rij nullen. */
+function tekenHoofdstukken() {
+  const tr = R.trainingen(S), aan = { lichaam: tr.some(heeft), mijlpalen: tr.length || S.gw.some(g => !g.x) || S.profiel.mijlpalen.length, verloop: tr.length, maand: tr.length || R.maanden(S).length || S.slt || vondst };
+  for (const k in aan) { $('#' + k).hidden = !aan[k]; $(`.toc a[href="#${k}"]`).hidden = !aan[k]; }
+  $('#straks').hidden = !!tr.length; $('#straks .link').hidden = !!aan.maand;
 }
 
 /* ---------- lichaam: wat is getraind, wat loopt achter ----------
@@ -203,7 +217,7 @@ function tekenLichaam() {
 
 /* ---------- gewichten ---------- */
 function tekenGewichten() {
-  $('#gew-lede').hidden = !S.profiel.actief.some(o => R.nu(S, o)); $('#gw').innerHTML = [...GROEPEN, LOS].flatMap(([g]) => S.profiel.actief.filter(o => OEF[o]?.g === g)).map(o => {
+  const iets = S.profiel.actief.some(o => R.nu(S, o)); $('#gew-lede').hidden = !iets; $('#gew-leeg').hidden = iets; $('#gw').innerHTML = [...GROEPEN, LOS].flatMap(([g]) => S.profiel.actief.filter(o => OEF[o]?.g === g)).map(o => {
     const n = R.nu(S, o), v = R.volgende(S, o), l = R.metingen(S, o), X = OEF[o]; if (!n) return `<button class="oef leeg-o" data-doe="oef" data-o="${o}" data-f="oef-${o}" style="--k:${KLEUR[X.g]}"><span class="nm">${X.n}</span><span class="st">Nog geen max</span></button>`;
     const p = Math.round(100 * R.e1(S, o, n.kg, n.h) / R.e1(S, o, l[0].kg, l[0].h) - 100), een = l.length < 2 || l[0].d === n.d;
     return `<button class="oef" data-doe="oef" data-o="${o}" data-f="oef-${o}" style="--k:${KLEUR[X.g]}"><span class="nm">${X.n}</span><span class="li"><span class="w">${X.lijf && !n.kg ? `${n.h}<small> herhalingen</small>` : `${n.h}<small> × </small>${X.lijf ? '+' : ''}${nl(n.kg)}<small> kg</small>`}</span><span class="st">Hierna ${prest(o, v.kg, v.h)}</span></span><span class="tr">${vonk(l.map(x => [R.verschil(l[0].d, x.d), R.e1(S, o, x.kg, x.h)]))}<span class="as"><span>${een ? 'je begin' : prest(o, l[0].kg, l[0].h)}<br>${kort(l[0].d)}</span>${een ? '' : `<span><b>${p > 0 ? '+' : p < 0 ? '−' : ''}\u00a0${Math.abs(p)}\u00a0%</b><br>${n.d === vd ? 'vandaag' : kort(n.d)}</span>`}</span></span></button>`;
@@ -244,21 +258,22 @@ function tekenMijlpalen() {
 /* ---------- verloop ---------- */
 let breed = 0;
 function tekenVerloop() {
-  const smal = innerWidth < 640, max = smal ? 12 : 16, tr = R.trainingen(S), w = R.wekenreeks(S, vd, Math.min(max, Math.max(8, tr[0] ? Math.ceil(R.verschil(tr[0].d, vd) / 7) + 2 : 0))), ws = R.wekenreeks(S, vd, max), B = S.profiel.budget;
+  breed = innerWidth; if ($('#verloop').hidden) return;
+  const k1 = letter(), maat = (s, anders) => $(s).clientWidth / k1 || anders, smal = innerWidth / k1 < 640, max = smal ? 12 : 16, tr = R.trainingen(S), w = R.wekenreeks(S, vd, Math.min(max, Math.max(8, tr[0] ? Math.ceil(R.verschil(tr[0].d, vd) / 7) + 2 : 0))), ws = R.wekenreeks(S, vd, max), B = S.profiel.budget;
   // De golven tonen enkel volle weken: de lopende week lijkt anders elke maandag een instorting.
   const vol = R.datum(vd).getDay() ? w.slice(0, -1) : w, vier = vol.filter(k => !k.pauze && tr[0] && k.tot >= tr[0].d).slice(-4), gem = Object.fromEntries(GROEPEN.map(([g]) => [g, vier.length ? vier.reduce((a, k) => a + k.sets[g], 0) / vier.length : 0])), plan = GROEPEN.filter(([g]) => B[g]), haalt = plan.filter(([g]) => gem[g] >= .9 * B[g]).length;
   $('#ver-titel').textContent = !vier.length ? 'Sets per spiergroep' : haalt === plan.length ? 'Elke spiergroep haalt je weekplan' : `${haalt} van je ${plan.length} spiergroepen ${haalt === 1 ? 'haalt' : 'halen'} je weekplan`;
-  const e = $('#c-golf'), iets = vol.some(k => R.somSets(k.sets)), G = golf(e.clientWidth || 340, vol, B, gem); breed = innerWidth;
+  const e = $('#c-golf'), iets = vol.some(k => R.somSets(k.sets)), G = golf(maat('#c-golf', 340), vol, B, gem);
   $('#ver-lede').hidden = !iets; e.innerHTML = !iets ? '<div class="panel"><p>Na je eerste volle week komen hier negen golven, één per spiergroep.</p></div>' : G.html + `<details><summary>Toon de cijfers als tabel</summary><div style="overflow-x:auto" tabindex="0" role="region" aria-label="Sets per spiergroep, week per week"><table><thead><tr><th scope="col">Week van</th>${GROEPEN.map(g => `<th scope="col">${g[1]}</th>`).join('')}</tr></thead><tbody><tr><th scope="row">Je weekplan</th>${GROEPEN.map(([g]) => `<td>${B[g]}</td>`).join('')}</tr>${w.slice().reverse().map(k => `<tr><th scope="row">${kort(k.van)}</th>${GROEPEN.map(([g]) => `<td>${k.sets[g]}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
   const s = e.querySelector('svg'), g = s?.querySelector('.lees'); let vorig = -1;
-  const wijs = ev => { const r = s.getBoundingClientRect(), px = (ev.clientX - r.left) * (e.clientWidth / r.width); let b = 0; vol.forEach((_, i) => { if (Math.abs(G.x(i) - px) < Math.abs(G.x(b) - px)) b = i; }); if (b !== vorig) { vorig = b; g.innerHTML = G.wijs(b); } g.removeAttribute('hidden'); };
+  const wijs = ev => { const r = s.getBoundingClientRect(), px = (ev.clientX - r.left) * (e.clientWidth / k1 / r.width); let b = 0; vol.forEach((_, i) => { if (Math.abs(G.x(i) - px) < Math.abs(G.x(b) - px)) b = i; }); if (b !== vorig) { vorig = b; g.innerHTML = G.wijs(b); } g.removeAttribute('hidden'); };
   if (iets) s.onpointermove = wijs; if (iets) s.onpointerdown = wijs; if (iets) s.onpointerleave = () => { g.innerHTML = ''; vorig = -1; };
-  $('#c-kalender').innerHTML = kalender($('#c-kalender').clientWidth || 300, w, tr, vd);
+  $('#c-kalender').innerHTML = kalender(maat('#c-kalender', 300), w, tr, vd);
   const ix = R.index(S, w), nu = ix.at(-1);
   $('#k-titel').textContent = nu ? (nu >= 100 ? `Je kracht: ${Math.round(nu - 100)} % hoger dan in het begin` : `Je kracht: ${Math.round(100 - nu)} % lager dan in het begin`) : 'Je kracht';
-  $('#c-kracht').innerHTML = lijn($('#c-kracht').clientWidth || 300, w, ix, { kl: '#6c589f', vorm: x => Math.round(x) + ' %', ref: 100, label: 'Gemiddelde kracht per week, begin is 100 procent' });
+  $('#c-kracht').innerHTML = lijn(maat('#c-kracht', 300), w, ix, { kl: '#6c589f', vorm: x => Math.round(x) + ' %', ref: 100, label: 'Gemiddelde kracht per week, begin is 100 procent' });
   const sl = ws.map(k => { const l = [0, 1, 2, 3, 4, 5, 6].map(i => S.sl[R.plus(k.van, i)]).filter(x => x); return l.length > 2 ? l.reduce((a, b) => a + b, 0) / l.length : null; }), heeft = sl.filter(x => x).length > 1; $('#slaap').hidden = !heeft;
-  if (heeft) { const l = sl.filter(x => x), m = l.reduce((a, b) => a + b, 0) / l.length; $('#s-titel').textContent = `Je slaapt gemiddeld ${R.uur(m)} per nacht`; $('#c-slaap').innerHTML = lijn($('#c-slaap').clientWidth || 300, ws, sl, { kl: '#8a6bb8', vorm: R.uur, label: 'Gemiddelde slaapduur per week' }); }
+  if (heeft) { const l = sl.filter(x => x), m = l.reduce((a, b) => a + b, 0) / l.length; $('#s-titel').textContent = `Je slaapt gemiddeld ${R.uur(m)} per nacht`; $('#c-slaap').innerHTML = lijn(maat('#c-slaap', 300), ws, sl, { kl: '#8a6bb8', vorm: R.uur, label: 'Gemiddelde slaapduur per week' }); }
 }
 
 /* ---------- maand ---------- */
@@ -286,11 +301,12 @@ const SLEUTEL = 'https://github.com/settings/personal-access-tokens/new?name=Fit
 const iosPagina = navigator.standalone === false && navigator.maxTouchPoints > 1;
 const beginTekst = () => `<h2 class="h3">Begin je eigen hub</h2>${iosPagina ? `<p>Wat je nu ziet, is een voorbeeld met verzonnen cijfers. Zet de hub eerst op je beginscherm en begin daar.</p><ol><li>Tik op Deel (soms eerst op de drie puntjes) en kies “Zet op beginscherm”.</li><li>Open de hub met het nieuwe icoon.</li></ol><p class="what">Safari kan de gegevens wissen van een pagina die je een week niet opent. Het icoon op je beginscherm houdt ze wel bij, los van Safari.</p><button class="link" data-doe="leeg" style="justify-self:start">Toch hier beginnen</button>`
   : '<p>Wat je nu ziet, is een voorbeeld met verzonnen cijfers. Je eigen trainingen blijven op dit toestel, zonder account of sleutel.</p><div class="rijtje"><button class="kn vol" data-doe="leeg">Begin op dit toestel</button><button class="kn" data-doe="terug">Kopie inladen</button></div><p class="what">Heb je al een bestand van de hub, laad dat dan in.</p>'}`;
+const verhuisTekst = () => `<h2 class="h3">De hub is verhuisd</h2><p>Ze staat nu op <b>${ADRES}</b>.${demo ? '' : ' Je gegevens staan nog hier, op het oude adres. Zo neem je ze mee:'}</p>${demo ? '' : `<ol><li>Bewaar een kopie met de knop hieronder.</li><li>Open ${ADRES}${/iP(hone|ad|od)/.test(navigator.userAgent) ? ' in Safari, zet de hub op je beginscherm en open ze daar' : ''}.</li><li>Kies “Kopie inladen” en neem dat bestand.</li></ol>`}<div class="rijtje">${demo ? '' : '<button class="kn vol" data-doe="kopie" data-f="verhuis">Kopie bewaren</button>'}<a class="kn" href="https://${ADRES}/" target="_blank" rel="noopener">Open het nieuwe adres</a></div>${demo ? '' : '<p class="what">Wat je daarna nog op dit oude adres invult, gaat niet mee.</p>'}`;
 const zonderDag = d => R.datum(d).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long' });
 // Zonder koppeling is er geen tweede plek. De hub vraagt daarom om de dertig dagen een kopie, enkel als er iets nieuws in staat.
 const MAAND = 30, onthoudKopie = echt => { O.kopie({ d: vd, ms: Date.now(), echt, na: R.plus(vd, MAAND) }); navigator.storage?.persist?.().catch(() => {}); };
 function tekenBewaar() {
-  $('#begin').hidden = !demo || forceerDemo || !!concept;
+  $('#begin').hidden = !(demo || verhuisd) || forceerDemo || !!concept;
   const e = $('#bewaar'), k = O.kopie(), toon = !demo && !koppel && !concept && k && k.na <= vd && [...S.tr, ...S.gw, ...S.mnd].some(x => (x.t || 0) > (k.echt ? k.ms : 0)); e.hidden = !toon;
   if (toon) e.innerHTML = `<h2 class="h3">Bewaar een kopie</h2><p>${k.echt ? `Je laatste kopie is van ${zonderDag(k.d)}.` : 'Je hebt nog geen kopie.'} Alles staat enkel op dit toestel, dus zet het bestand ergens anders, bijvoorbeeld in ${/iP(hone|ad|od)|Mac/.test(navigator.userAgent) ? 'iCloud' : 'Google Drive'}.</p><div class="rijtje"><button class="kn" data-doe="kopie" data-f="bewaar">Kopie bewaren</button><button class="link" data-doe="later" data-f="later">Volgende week</button></div>`;
 }
@@ -300,7 +316,7 @@ function tekenInst() {
   const terugKn = '<button class="kn" data-doe="terug">Kopie terugzetten</button>', wisKn = '<button class="link" data-doe="wis" style="justify-self:start">Wis alles op dit toestel</button>';
   const eerst = koppel ? `<div class="panel inst"><h2 class="h3">Koppelen met GitHub</h2><p>Gekoppeld aan <b>${esc(koppel.eigenaar)}/${esc(koppel.repo)}</b>. <span id="i-stand">${esc(stand)}</span></p><div class="rijtje"><button class="kn" data-doe="gelijk">Nu gelijkzetten</button><button class="kn" data-doe="tweede">Tweede toestel koppelen</button></div><button class="link" data-doe="los" style="justify-self:start">Dit toestel ontkoppelen</button></div>`
     : forceerDemo ? `<div class="panel inst"><h2 class="h3">Je gegevens</h2><p>${voorproef ? 'Dit is een demo: ze bewaart niets. In de echte hub blijven de gegevens op het toestel zelf, en wie op gsm en pc hetzelfde wil zien, koppelt een privé-repo op GitHub.' : 'Je bekijkt de demo. <a href="./">Open de echte hub</a> om zelf te beginnen.'}</p></div>`
-    : demo ? `<div class="panel inst">${beginTekst()}</div>`
+    : demo ? `<div class="panel inst">${verhuisd ? verhuisTekst() : beginTekst()}</div>`
     : `<div class="panel inst"><h2 class="h3">Je gegevens</h2><p>Alles staat enkel op dit toestel. ${kp?.echt ? `Je laatste kopie is van ${zonderDag(kp.d)}.` : 'Je hebt nog geen kopie.'}</p><p class="what">Een kopie is één bestand met alles erin. Terugzetten vult aan wat ontbreekt en wist niets.</p><div class="rijtje"><button class="kn vol" data-doe="kopie" data-f="kopie">Kopie bewaren</button>${terugKn}</div>${wisKn}</div>`;
   const laatst = koppel || forceerDemo ? `<div class="panel inst"><h2 class="h3">Reservekopie</h2><p class="what">Eén bestand met alles erin. Terugzetten vult aan wat ontbreekt en wist niets.</p><div class="rijtje"><button class="kn" data-doe="kopie">Kopie bewaren</button>${terugKn}</div>${demo ? '' : wisKn}</div>`
     : `<div class="panel inst"><h2 class="h3">Ook op een tweede toestel</h2><p>Op één toestel heb je dit niet nodig. Wil je op gsm en pc hetzelfde zien, dan bewaart de hub je gegevens in een privé-repo op je eigen GitHub. Daarvoor vraagt GitHub een sleutel.</p><details id="koppelen"${open ? ' open' : ''}><summary>Koppelen met GitHub</summary><ol><li><a href="${SLEUTEL}" target="_blank" rel="noopener noreferrer">Maak een sleutel op GitHub</a>. Kies bij Repository access voor “Only select repositories” en duid enkel <b>fitness-data</b> aan.</li><li>Kopieer de sleutel en plak hem hieronder. Hij blijft op dit toestel.</li></ol><form id="i-form"><label>Je naam op GitHub<input type="text" name="eigenaar" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(eig)}" required></label><label>Privé-repo<input type="text" name="repo" autocomplete="off" autocapitalize="off" spellcheck="false" value="fitness-data" required></label><label>Sleutel<input type="password" name="sleutel" autocomplete="off" required></label><button class="kn vol">Koppelen</button><p class="fout" id="i-fout" role="alert" hidden></p></form></details></div>`;
@@ -329,7 +345,7 @@ $('#venster').addEventListener('close', () => { if (terugFocus) document.querySe
 /* ---------- tekenen ---------- */
 function teken() {
   const f = document.activeElement?.dataset?.f;
-  tekenVandaag(); tekenLichaam(); tekenGewichten(); tekenMijlpalen(); tekenOverzicht(); tekenFitbit(); if (!$('#w-hub').hidden) tekenVerloop(); tekenMaand(); tekenBewaar(); tekenInst();
+  tekenHoofdstukken(); tekenVandaag(); tekenLichaam(); tekenGewichten(); tekenMijlpalen(); tekenOverzicht(); tekenFitbit(); if (!$('#w-hub').hidden) tekenVerloop(); tekenMaand(); tekenBewaar(); tekenInst();
   if (f && !$('#venster').open) document.querySelector(`[data-f="${CSS.escape(f)}"]`)?.focus({ preventScroll: true });
 }
 const BLAD = ['kennis', 'instellingen'];
@@ -349,7 +365,7 @@ function vraagKoppel(c) {
     $('#k-nee').onclick = dicht; $('#k-ja').onclick = async e => { e.target.disabled = true; try { await koppelMet(c); dicht(); toast('Dit toestel is gekoppeld.'); } catch (x) { $('#k-fout').hidden = false; $('#k-fout').textContent = (FOUT[x.soort] || 'Koppelen lukt niet') + '.'; e.target.disabled = false; } }; });
 }
 function actief(vast) {
-  let h = vast; if (!h) { h = 'vandaag'; for (const s of document.querySelectorAll('#w-hub>section')) if (s.getBoundingClientRect().top < innerHeight * .4) h = s.id; if (scrollY + innerHeight > document.documentElement.scrollHeight - 4) h = 'maand'; }
+  let h = vast; if (!h) { h = 'vandaag'; const l = [...document.querySelectorAll('#w-hub>section:not([hidden])')]; for (const s of l) if (s.getBoundingClientRect().top < innerHeight * .4) h = s.id; if (scrollY > 0 && scrollY + innerHeight > document.documentElement.scrollHeight - 4) h = l.at(-1).id; }
   document.querySelectorAll('.toc a,.tandwiel').forEach(a => { const aan = a.hash === '#' + h; if (aan === a.hasAttribute('aria-current')) return; aan ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); if (aan && a.parentElement.id === 'toc') { const n = a.parentElement; n.scrollTo({ left: a.offsetLeft - n.offsetLeft - n.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' }); } });
 }
 let wacht; addEventListener('scroll', () => { if (!wacht) wacht = requestAnimationFrame(() => { wacht = 0; if (!$('#w-hub').hidden) actief(); }); }, { passive: true });
@@ -362,20 +378,20 @@ const eigen = echt => { onthoudKopie(echt); begin(); teken(); if (location.hash 
 const DOE = {
   start() { nieuwConcept(vorm(vd, { start: Date.now() })); }, invullen() { nieuwConcept(vorm(vd)); },
   dag() { nieuwConcept(vorm(R.plus(vd, -1), { anders: 1 })); }, vul(b) { nieuwConcept(vorm(b.d, { anders: 1 })); location.hash = '#vandaag'; },
-  erbij(b) { const g = begin_(b.o, concept.d); concept.l.push({ o: b.o, n: vorigeKeer(b.o, concept.d).n || 3, h: g ? String(g.h) : '', kg: g ? nl(g.kg) : '' }); concept.open = b.o; hou(); tekenSessie(); const k = $('.oefk.open'), y = k.getBoundingClientRect().top - ($('header.nav').offsetHeight + 24); if (innerWidth < 900) scrollBy({ top: y, behavior: rust.matches ? 'instant' : 'smooth' }); k.querySelector('.okop button').focus({ preventScroll: true }); },
+  erbij(b) { const g = begin_(b.o, concept.d); concept.l.push({ o: b.o, n: vorigeKeer(b.o, concept.d).n || 3, h: g ? String(g.h) : '', kg: g ? nl(g.kg) : '' }); concept.open = b.o; hou(); tekenSessie(); const k = $('.oefk.open'), y = k.getBoundingClientRect().top - ($('header.nav').offsetHeight + 24); if (matchMedia('(max-width:56.25em)').matches) scrollBy({ top: y, behavior: rust.matches ? 'instant' : 'smooth' }); k.querySelector('.okop button').focus({ preventScroll: true }); },
   open(b) { concept.open = concept.open === b.o ? null : b.o; hou(); tekenSessie(); document.querySelector(`[data-f="open-${b.o}"]`).focus({ preventScroll: true }); },
   weg(b) { const i = concept.l.findIndex(x => x.o === b.o), [x] = concept.l.splice(i, 1); concept.open = null; hou(); tekenSessie(); toast(`${OEF[x.o].n} is eruit.`, () => { if (concept) { concept.l.splice(i, 0, x); hou(); tekenSessie(); } }); },
   stap(b) { const v = +b.v, x = concept.l.find(x => x.o === concept.open), i = $('#w' + v), st = v === 2 ? OEF[x.o].stap : 1, oud = getal(i.value); let n = oud == null ? (+b.n > 0 ? (v === 2 && OEF[x.o].lijf ? st : 10) : null) : Math.max(v === 2 ? 0 : 1, Math.min(v === 2 ? 500 : v ? 60 : 20, oud + +b.n * st)); i.value = n == null ? '' : nl(n); bij(v, i.value); },
   annuleer() { const c = concept; concept = null; hou(); teken(); if (c.l.length) toast('Niets bewaard.', () => { concept = c; hou(); teken(); }); }, eindig,
-  'tik-weg'() { const t = training(vd), gw = Object.keys(t.o || {}).map(o => zoek('gw', `${o}-${vd}`)).filter(Boolean); wis('tr', t.id); gw.forEach(g => wis('gw', g.id)); bewaar('Gewist.', () => { zet('tr', t); gw.forEach(g => zet('gw', g)); bewaar('Teruggezet.'); }); },
+  'tik-weg'() { wisTraining(vd); }, 'dag-weg'() { const d = concept.d; concept = null; hou(); wisTraining(d); scrollTo({ top: 0, behavior: 'instant' }); $('#v-titel').focus({ preventScroll: true }); },
   reeks() { speel = 'alles'; tekenReeks(); }, meer(b) { const oud = S.profiel.budget; profiel({ budget: { ...oud, [b.g]: +b.n } }); bewaar(`${R.naam(b.g)} staat op ${b.n} sets per week.`, () => { profiel({ budget: oud }); bewaar(); }); },
-  async fitbit() { const f = await kiesBestand('.zip,.json,.csv', true); if (f.length) { $('#fitbit p').textContent = 'Even lezen.'; leesFitbit(f); } },
+  async fitbit() { const f = await kiesBestand('.zip,.json,.csv', true); if (!f.length) return; const weg = $('#maand').hidden; $('#fitbit p').textContent = 'Even lezen.'; await leesFitbit(f); if (weg) { tekenHoofdstukken(); $('#fitbit').scrollIntoView({ block: 'center', behavior: 'instant' }); } },
   vond(b) { const k = vondst.nieuw.find(x => x.id === b.id); vondst.nieuw = vondst.nieuw.filter(x => x !== k); vondst.tekst = 'Alles is aangevuld.'; zet('tr', { id: 't' + k.d, d: k.d, s: {}, min: k.min, ...(k.hr ? { hr: k.hr } : {}), bron: 'fitbit' }); bewaar('Toegevoegd. Vul bovenaan nog je oefeningen in.', terugNaar('tr', 't' + k.d)); },
   soort(b) { profiel({ soorten: [...(S.profiel.soorten || []), b.s] }); const f = vondst.f; const nieuw = f.tr.filter(t => t.soort === b.s && t.min >= 20 && t.d >= R.plus(vd, -120) && !training(t.d)).reverse(); vondst = { f, nieuw, tekst: 'Er ontbreekt niets.' }; bewaar(); },
   spier(b) { spier = b.g; tekenLichaam(); }, dagen(b) { dagen = +b.n; teken(); },
   oef: b => oefVenster(b.o), kies: kiesVenster,
   mnd(b) { zetMaand({ [b.k]: b.k === 'foto' ? b.w === 'ja' : b.w }); },
-  doel(b) { profiel({ doel: +b.n }); bewaar(); }, bud(b) { const B = S.profiel.budget; profiel({ budget: { ...B, [b.g]: Math.max(0, Math.min(24, B[b.g] + +b.n)) } }); bewaar(); },
+  doel(b) { const n = +b.n; if (n === S.profiel.doel) return; profiel(R.nieuwDoel(S, n, vd)); bewaar(R.doel(S, vd) === n ? `${WOORD[n]} trainingen vanaf deze week. Je vorige weken houden hun eigen doel.` : `Je week is al rond, dus ${WOORD[n].toLowerCase()} trainingen gelden vanaf maandag.`); }, bud(b) { const B = S.profiel.budget; profiel({ budget: { ...B, [b.g]: Math.max(0, Math.min(24, B[b.g] + +b.n)) } }); bewaar(); },
   gelijk, 'pz-weg'(b) { const o = zoek('pz', b.id); wis('pz', b.id); bewaar('Pauze gewist.', terugNaar('pz', b.id, o)); },
   los() { venster('Ontkoppelen', '<p>Je gegevens blijven in je privé-repo staan. Op dit toestel verdwijnen ze, samen met de sleutel.</p><div class="rijtje"><button class="kn vol" id="l-ja">Ontkoppelen</button><button class="kn" id="l-nee">Annuleren</button></div>', () => { $('#l-nee').onclick = dicht; $('#l-ja').onclick = async () => { if (O.vuil()) { await gelijk(); if (O.vuil()) { dicht(); return toast('Er staan nog wijzigingen klaar die niet verstuurd zijn. Probeer opnieuw met verbinding.'); } } O.wisLokaal(); zetStand(''); dicht(); begin(); teken(); }; }); },
   wis() { venster('Alles wissen', '<p>Alles op dit toestel verdwijnt. Bewaar eerst een kopie als je dit later nog nodig hebt.</p><div class="rijtje"><button class="kn vol" id="l-ja">Wissen</button><button class="kn" id="l-nee">Annuleren</button></div>', () => { $('#l-nee').onclick = dicht; $('#l-ja').onclick = () => { clearTimeout(timer); O.wisLokaal(); zetStand(''); dicht(); begin(); teken(); }; }); },

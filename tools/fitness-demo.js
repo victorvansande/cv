@@ -41,15 +41,11 @@ fs.writeFileSync(path.join(naar, 'js', 'naar-hub.js'), "if (self !== top) docume
 fs.writeFileSync(path.join(naar, 'css', 'style.css'), fs.readFileSync(path.join(van, 'css', 'style.css'), 'utf8') + `
 /* Enkel in de demo: terug naar de hub, een vaste pil linksonder zoals op de slaaptracker. Tijdens een training valt ze op gsm weg,
    want dan blijft daar de knop "Eindig training" staan. */
-.naar-hub{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:rgba(255,253,251,.86);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(59,49,68,.18);box-shadow:0 6px 20px rgba(59,49,68,.10)}
+.naar-hub{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:10px;font-size:.875rem;font-weight:600;color:var(--ink);text-decoration:none;background:rgba(255,253,251,.86);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(59,49,68,.18);box-shadow:0 6px 20px rgba(59,49,68,.10)}
 .naar-hub:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(hover:hover){.naar-hub:hover{border-color:var(--ink)}}
-@media(max-width:900px){body:has(#vandaag[data-stand=bezig]) .naar-hub{display:none}}
+@media(max-width:56.25em){body:has(#vandaag[data-stand=bezig]) .naar-hub{display:none}}
 footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 @media print{.naar-hub{display:none}}
-/* Enkel in de demo: de pagina blijft onzichtbaar tot de app ze getekend heeft (eerst sprong alles
-   een fractie van een seconde na het laden op zijn plaats). Na 3 s komt ze er hoe dan ook. */
-html[data-voorproef] #w-hub:has(#gw:empty){visibility:hidden;animation:fh-toon 0s 3s forwards}
-@keyframes fh-toon{to{visibility:visible}}
 `);
 console.log('hub/fitness is bijgewerkt');
