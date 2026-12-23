@@ -195,3 +195,11 @@ Sinds 23 dec 2026 staat de naam op de hub en de portfolio op exact dezelfde plek
 (nagemeten op 390 tot 1920 px). Dat hangt aan drie dingen in `style.css` hier: `scrollbar-gutter:
 stable` op `html` (zoals het cv), `--rand` met `100%` in plaats van `100vw`, en `.merk` als gewone
 regel (`inline-block`), niet als flexbox. Onder 700 px is de marge 22 px, zoals op het cv.
+
+## Terug naar het cv in de menubalk
+
+Sinds 23 dec 2026 staat rechts in de menubalk van de hub en de portfolio een knop "← Mijn cv"
+(`.naar-cv`, in `style.css` hier, naar `../#portfolio`), in de vorm van de taalkeuze en het
+zonnetje. Op gsm enkel "← cv", onder 400 px enkel "cv", en onder 360 px krimpt de naam mee:
+anders schoof het zonnetje uit beeld (gemeten tot 320 px). De zwevende knop onderaan blijft.
+Komt er een knop bij in de balk, meet dan opnieuw op 320 en 360 px.

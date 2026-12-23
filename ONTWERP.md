@@ -223,6 +223,10 @@ het ontwerp en over de stappen bij een wijziging.
   ook D7 op (visueel werk apart van papers). Stel de ring of een andere carrousel voor
   documenten niet opnieuw voor. De fotogalerij blijft een carrousel: foto's bekijk je,
   documenten zoek je.
+- **Terug naar het cv in de menubalk van hub en portfolio** (23 dec 2026, Victors vraag;
+  hij liet de keuze aan mij): een knop "← Mijn cv" zoals de taalkeuze, niet de tekstlink
+  "← Terug naar cv", want een kader leest meteen als iets om op te klikken. De naam linkte
+  al naar het cv, maar dat ziet niet iedereen.
 - **Fotogalerij als contactblad** (23 dec 2026, Victors keuze A uit drie): de
   lenticulaire carrousel oogte als een glimmend speelkaartje naast de rustige rest, en
   sneed alle 37 foto's bij tot dezelfde staande kaart, terwijl 19 ervan liggend zijn.

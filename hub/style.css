@@ -131,6 +131,22 @@ button { font: inherit; color: inherit; }
 .taal button:hover { color: var(--ink); }
 .taal button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 
+/* Terug naar het cv, in de menubalk (23 dec 2026, Victors vraag): de naam linkt er ook
+   naartoe, maar dat ziet niet iedereen. Dezelfde vorm als de taalkeuze en het zonnetje;
+   op gsm enkel "← cv", anders schoof het zonnetje uit beeld. */
+.naar-cv {
+  position: relative; display: inline-flex; align-items: center; height: 36px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: var(--r-s); margin-right: 4px;
+  font: 500 var(--t-ui)/1 var(--f-tekst); color: var(--ink); text-decoration: none; white-space: nowrap;
+  transition: border-color .2s ease;
+}
+.naar-cv::after { content: ""; position: absolute; inset: -5px -3px; } /* raakvlak van 44 px */
+.naar-cv:hover { border-color: var(--dim); }
+.naar-cv-pijl { margin-right: 6px; transition: translate .2s ease; } /* geen gap: tussen "Mijn" en "cv" staat al een spatie */
+.naar-cv:hover .naar-cv-pijl { translate: -2px 0; }
+@media (max-width: 560px) { .naar-cv { padding: 0 12px; margin-right: 0; } .naar-cv-mijn { display: none; } }
+/* onder 400 px ook zonder pijltje: "cv" in een kader leest nog als knop */
+@media (max-width: 400px) { .balk { gap: 12px; } .naar-cv-pijl { display: none; } }
 .modus {
   width: 40px; height: 36px; padding: 0; display: grid; place-items: center;
   border: 1px solid var(--line); border-radius: var(--r-s);
@@ -561,6 +577,8 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 /* onder 700 px eerst 16 px; nu 22 zoals op het cv, zodat de naam in de menubalk niet verspringt */
 @media (max-width: 560px) { .merk { font-size: 1.15rem; } }
 @media (max-width: 380px) { .merk { font-size: 1.02rem; letter-spacing: .02em; } }
+/* onder 360 px krimpt de naam mee, met de knop naar het cv in de balk (gemeten tot 320 px) */
+@media (max-width: 359px) { .merk { font-size: min(1.02rem, (100vw - 2 * var(--gutter) - 188px) / 7.55); } }
 /* Tussen 1101 en 1360 px is een derde van de breedte te smal voor twee kolommen
    namen: de inhoud schuift een kolom op en de inleiding wordt iets smaller. */
 @media (max-width: 1360px) {
