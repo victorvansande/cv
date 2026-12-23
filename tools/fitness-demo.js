@@ -47,5 +47,9 @@ fs.writeFileSync(path.join(naar, 'css', 'style.css'), fs.readFileSync(path.join(
 @media(max-width:900px){body:has(#vandaag[data-stand=bezig]) .naar-hub{display:none}}
 footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 @media print{.naar-hub{display:none}}
+/* Enkel in de demo: de pagina blijft onzichtbaar tot de app ze getekend heeft (eerst sprong alles
+   een fractie van een seconde na het laden op zijn plaats). Na 3 s komt ze er hoe dan ook. */
+html[data-voorproef] #w-hub:has(#gw:empty){visibility:hidden;animation:fh-toon 0s 3s forwards}
+@keyframes fh-toon{to{visibility:visible}}
 `);
 console.log('hub/fitness is bijgewerkt');

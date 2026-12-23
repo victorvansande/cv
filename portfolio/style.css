@@ -141,6 +141,8 @@
 .v-x svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; }
 .v-blad { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px; display: grid; gap: 16px; align-content: start; }
 .v-blad img { width: 100%; background: #fff; }
+/* het blad is te focussen, zodat je het ook met de pijltjes scrolt; de rand valt binnen het venster */
+.v-blad:focus-visible { outline-offset: -3px; border-radius: 0; }
 .v-voet {
   flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
   padding: 16px 24px; border-top: 1px solid var(--line); font-size: var(--t-ui); color: var(--soft);
