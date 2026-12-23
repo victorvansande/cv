@@ -160,6 +160,9 @@ verborgen (`:root:not(.js)`): ze doen dan niets, en alle kaarten staan er.
 2. Een `<article class="kaart">` in `index.html`, met `data-cat` (app, gsm, jeugdwerk,
    evenement, werk), een accent `--a` (donker) en `--a-l` (licht, donker genoeg
    voor 4,5:1 op `#f6f1ea`), en de Engelse tekst in `data-en` en `data-en-alt`.
+   Is het project enkel in het Nederlands, dan eindigt de Engelse regel boven de titel
+   (`.k-meta`) op "· In Dutch" (dec 2026, audit): wie in het Engels leest, weet dan
+   wat hij aantreft. Het Nederlands krijgt geen label.
 3. Het nummer van de volgende kaarten, de tellers bij de filters en het getal bij
    de titel (`.titel-aantal`, ook in `assets/og-source.html`) ophogen, en een regel
    in de inhoudstafel (`nav.inhoud`) met hetzelfde accent en een id `p-<naam>` op

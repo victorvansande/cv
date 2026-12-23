@@ -31,13 +31,13 @@ t = t.replace(/<meta name="description"[^>]*>/, () => `<meta name="description" 
 vervang("connect-src 'self' https://api.github.com;", "connect-src 'none';");
 t = t.replace(/<meta name="apple-mobile-web-app-title"[^>]*>\n<link rel="manifest"[^>]*>\n<link rel="icon"[^>]*>\n<link rel="apple-touch-icon"[^>]*>/, '<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">');
 if (/manifest|icons\/icon-/.test(t)) throw new Error('de kop van de app is veranderd: kijk de vervangingen na');
-vervang('<header class="nav">', '<a class="naar-hub" href="../">← <span>Alle projecten</span></a>\n<header class="nav">');
+vervang('<header class="nav">', '<nav aria-label="Hub"><a class="naar-hub" href="../">← <span>Alle projecten</span></a></nav>\n<header class="nav">');
 vervang('<a href="https://victorvansande.be/">', '<a href="../../" target="_top">');
 vervang('<script type="module" src="js/app.js"></script>', '<script src="js/naar-hub.js"></script>\n<script type="module" src="js/app.js"></script>');
 fs.writeFileSync(path.join(naar, 'index.html'), t);
 
 // In de gsm op de hub staat de demo in een venster van de hub zelf: daar zou de pil de hub nog eens in het toestel openen.
-fs.writeFileSync(path.join(naar, 'js', 'naar-hub.js'), "if (self !== top) document.querySelector('.naar-hub').remove();\n");
+fs.writeFileSync(path.join(naar, 'js', 'naar-hub.js'), "if (self !== top) document.querySelector('.naar-hub').parentNode.remove();\n");
 fs.writeFileSync(path.join(naar, 'css', 'style.css'), fs.readFileSync(path.join(van, 'css', 'style.css'), 'utf8') + `
 /* Enkel in de demo: terug naar de hub, een vaste pil linksonder zoals op de slaaptracker. Tijdens een training valt ze op gsm weg,
    want dan blijft daar de knop "Eindig training" staan. */

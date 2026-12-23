@@ -267,7 +267,7 @@ window.I18N = {
     exp_lead: `I have worked at Gekkoo since May 2026, where communication, content and organisation come together. Before that, I gained experience through internships and student jobs. Each of those roles centred on working with people, which fits well with my background in psychology and education.`,
     job_eyebrow: `Current employer`,
     gap_date: `Sep 2025 &ndash; May 2026`,
-    gap_2025_2026: `After my master’s I took the time to look specifically for a place where communication, psychology and youth work come together. In the meantime I stayed on as head leader of KSA Herentals and kept running their website.`,
+    gap_2025_2026: `After my master’s I took the time to look specifically for a role that matched my studies and my years in youth work. In the meantime I stayed on as head leader of KSA Herentals and kept running their website.`,
     gekkoo_desc: `Gekkoo organises playground programmes and holiday camps for children across Flanders and the Ardennes. <a class="web-link" href="https://gekkoo.be/" target="_blank" rel="noopener">gekkoo.be&nbsp;<span class="web-pijl" aria-hidden="true">↗</span></a>`,
     gekkoo_role1_h: `Fundraiser`,
     gekkoo_role1_date: `Sep 2026 – Dec 2026`,
