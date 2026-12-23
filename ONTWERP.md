@@ -227,6 +227,8 @@ het ontwerp en over de stappen bij een wijziging.
   hij liet de keuze aan mij): een knop "← Mijn cv" zoals de taalkeuze, niet de tekstlink
   "← Terug naar cv", want een kader leest meteen als iets om op te klikken. De naam linkte
   al naar het cv, maar dat ziet niet iedereen.
+- **Kopieer het gsm-nummer** (23 dec 2026, Victors keuze): een klein knopje naast het nummer bij
+  Contact, met het vinkje van het mailmenu. Wie aan een pc zit, kan met een tel:-link niets.
 - **Vier onderdelen uit React Bits** (23 dec 2026, Victors keuze na een demo op de site): de
   schakelaars rekken en veren (SquishSwitch), het vlak van de taalkeuze glijdt (RubberSegment),
   bij "Kopieer adres" tekent zich een vinkje (StatusMark) en de icoonknoppen van de menubalk
