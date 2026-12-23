@@ -997,8 +997,35 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   background: color-mix(in srgb, var(--g-ink) 6%, transparent);
 }
 .diploma-thumb img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: opacity .2s; }
-.gallery-photos .diploma-thumb img { aspect-ratio: 1; }
 @media (hover: hover) { .diploma-thumb:hover img { opacity: .82; } }
+/* De fotogalerij als contactblad (23 dec 2026, Victors keuze A uit drie; eerst een
+   lenticulaire carrousel die elke foto bijsneed tot dezelfde staande kaart, terwijl
+   19 van de 37 liggend zijn). Rijen van gelijke hoogte: elke foto groeit naar haar
+   eigen verhouding (--r, uit width en height, gezet door main.js), dus staand en
+   liggend komen even tot hun recht en niets wordt bijgesneden. De laatste rij vult
+   niet op (::after), anders werden haar foto's reusachtig. main.js toont eerst drie
+   rijen (op gsm vier), de knop eronder de rest. */
+.gallery.gallery-photos { --gal-h: 230px; display: flex; flex-wrap: wrap; gap: 12px; }
+.gallery-photos::after { content: ""; flex: 999 1 0; }
+.gallery-photos.gal-kort::after { display: none; } /* ingekort: ook de laatste zichtbare rij loopt vol */
+.gallery-photos .design-item { position: relative; flex: var(--r, 1.333) 1 calc(var(--r, 1.333) * var(--gal-h)); }
+.gallery-photos .design-item.gal-weg { display: none; }
+.gallery-photos .diploma-thumb { border-radius: var(--r-m); overflow: hidden; }
+.gallery-photos .diploma-thumb img { display: block; height: auto; aspect-ratio: auto; }
+/* het bijschrift: bij hover onderaan in de foto, voor schermlezers altijd; in de lichtbak eronder */
+.gallery-photos .design-cap {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 32px 12px 12px; pointer-events: none;
+  border-radius: 0 0 var(--r-m) var(--r-m); color: #f4efe9; opacity: 0;
+  background: linear-gradient(to top, rgb(10 9 9 / .72), rgb(10 9 9 / 0));
+  transition: opacity .2s var(--ease-hover);
+}
+.gallery-photos .design-cap-s { color: rgb(244 239 233 / .78); }
+@media (hover: hover) {
+  .gallery-photos .diploma-thumb:hover img { opacity: 1; }
+  .gallery-photos .design-item:hover .design-cap, .gallery-photos .diploma-thumb:focus-visible + .design-cap { opacity: 1; }
+}
+.gal-meer { margin: -4px 0 0; padding-bottom: 28px; }
+@media (max-width: 700px) { .gallery.gallery-photos { --gal-h: 120px; gap: 6px; } .gallery-photos .design-cap { display: none; } }
 .design-cap { display: block; margin-top: 8px; font-size: var(--t-ui); line-height: 1.4; }
 .design-cap-t { display: block; font-weight: 600; }
 .design-cap-s { display: block; color: var(--g-dim); margin-top: 2px; }
@@ -1306,58 +1333,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    38 % helderder, en dat gaf hier een gelig wit vlak tegen het beige. Met 1.27 valt de
    balk samen met de pagina; de kaarten schijnen er nog altijd doorheen. */
 :root[data-view="compact"][data-mode="light"] .nav { --glas: blur(20px) saturate(1.6) contrast(.55) brightness(1.27); }
-
-/* ---------- Lenticulaire carrousel (fotografie) ----------
-   galerij.js zet .is-lenti op de galerij; zonder script blijft het
-   gewone raster hierboven staan. Het bijschrift onder elke kaart blijft in de
-   html voor schermlezers en vertaling, maar is visueel verborgen: de
-   carrousel drukt het op de achterkant, de ring toont het onder de kaart. */
-.gallery.is-lenti { display: block; }
-.is-lenti .design-cap {
-  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-}
-.lenti-view { position: relative; overflow: hidden; padding: 48px 0 40px; touch-action: pan-y; cursor: grab; outline-offset: 4px; }
-.lenti-view:active { cursor: grabbing; }
-/* de kaarten staan los op hun eigen plek (--x, uit galerij.js): zo kan de
-   reeks rondlopen zonder einde */
-.lenti-track { position: relative; width: var(--lw, 260px); height: var(--lh, 347px); transition: transform .55s var(--ease); will-change: transform; }
-.is-lenti .design-item {
-  position: absolute; left: 0; top: 0;
-  width: var(--lw, 260px); flex: none; perspective: 1200px;
-  transform: translateX(var(--x, 0px)) scale(.9); filter: brightness(.55);
-  transition: transform .55s var(--ease), filter .55s;
-}
-.is-lenti .design-item.is-active { transform: translateX(var(--x, 0px)); filter: none; }
-.is-lenti .diploma-thumb {
-  position: relative; width: var(--lw, 260px); height: var(--lh, 347px); border-radius: var(--r-l); overflow: hidden;
-  transform-style: preserve-3d; background: #000; cursor: pointer;
-  box-shadow: var(--sch-groot);
-}
-.is-lenti .design-item:not(.is-active) .diploma-thumb { cursor: pointer; }
-.is-lenti .diploma-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
-.lenti-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.is-lenti .diploma-thumb:hover img { opacity: 1; }
-
-/* de randen links en rechts vervagen, zodat de kaarten opzij wegvloeien */
-.lenti-view {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
-}
-.gal-ui { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; padding-bottom: 28px; }
-.gal-btn {
-  width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
-  background: transparent; border: 1px solid color-mix(in srgb, var(--g-ink) 28%, transparent); border-radius: var(--r-s); cursor: pointer;
-}
-.gal-btn:disabled { opacity: .3; cursor: default; }
-/* het spoor krimpt mee als er veel foto's zijn, zodat het op een gsm nooit
-   breder wordt dan het scherm */
-.gal-rail { display: flex; gap: 4px; flex: 0 1 auto; min-width: 0; }
-.gal-btn { flex-shrink: 0; }
-.gal-seg { flex: 0 1 22px; min-width: 5px; width: 22px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; }
-.gal-seg::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: color-mix(in srgb, var(--g-ink) 25%, transparent); transition: background .3s; }
-.gal-seg[aria-current="true"]::after { background: var(--g-acc); }
-.gal-count { min-width: 64px; text-align: center; font-size: var(--t-ui); color: var(--g-dim); font-variant-numeric: tabular-nums; }
-@media (max-width: 560px) { .gal-seg { flex-basis: 14px; width: 14px; } .gal-rail { gap: 4px; } }
 
 /* ---------- Over mij ---------- */
 .langs div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--g-line); }
@@ -1706,6 +1681,10 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .lightbox { display: flex; visibility: hidden; opacity: 0; transition: opacity .22s var(--ease-hover), visibility 0s .22s; }
 .lightbox.open { visibility: visible; opacity: 1; transition: opacity .22s var(--ease-hover), visibility 0s; }
 .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: var(--sch-groot); }
+/* bijschrift van een foto onder het beeld (sinds het contactblad, dec 2026) */
+.lightbox:has(.lb-cap:not([hidden])) { padding-bottom: 76px; }
+.lb-cap { position: absolute; left: 24px; right: 24px; bottom: 22px; margin: 0; text-align: center; font-size: var(--t-ui); line-height: 1.4; color: rgb(244 239 233 / .72); }
+.lb-cap b { color: #f4efe9; font-weight: 600; }
 .lightbox-close {
   position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: var(--r-s);
   background: transparent; border: 1px solid rgba(255, 255, 255, .3); color: #fff; font-size: 1.6rem; cursor: pointer;
@@ -2051,8 +2030,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 }
 .brand::after { inset: -8px -4px; }
 /* de streepjes onder de fotogalerij: 44 px hoog raakvlak, de lijn blijft even dun */
-.gal-seg { height: 44px; margin: -13px 0; }
-.gal-seg::after { top: 21px; }
 /* de streepjes onder de citaten: 44 px hoog raakvlak, zonder dat ze elkaar overlappen */
 .ess-stip::after { content: ""; position: absolute; inset: -10px 0; }
 /* geen vertraging bij een tik (dubbeltik-zoom) op knoppen en links */
@@ -2078,13 +2055,7 @@ button, .btn, summary, label, [role="button"], [role="tab"],
 :root[data-motion="reduce"] .stack-hoek a, :root[data-motion="reduce"] .stack-hoek a span { transition: none; }
 
 /* ---------- Na de audit: kleine zichtbare verfijningen ----------
-   De fotogalerij toont op een smal scherm een teller in plaats van de 23
-   streepjes; op een groot scherm blijven de streepjes. */
-.is-lenti .gal-count { display: none; }
-@media (max-width: 560px) {
-  .is-lenti .gal-rail { display: none; }
-  .is-lenti .gal-count { display: block; }
-}
+   (De teller van de oude carrousel stond hier; die is weg sinds het contactblad.) */
 /* titels verdelen hun woorden gelijkmatig over de regels (geen los woord onderaan) */
 h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .stack-title { text-wrap: balance; }
 /* een tik op gsm licht kort op in het accent van de sectie, in plaats van grijs */
@@ -2222,7 +2193,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
   grid-row: 2; grid-column: 1; position: relative; z-index: 1; align-self: end;
   /* ruimte boven de naam voor de sikkel: 260 px, op een laag scherm minder (main.js
      houdt de sikkel dan kleiner, zodat ze nooit achter de tekst schuift) */
-  padding: clamp(150px, 36svh, 260px) 0 clamp(28px, 4.5svh, 48px); color: var(--g-ink);
+  padding: clamp(152px, 36svh, 260px) 0 clamp(28px, 4.5svh, 48px); color: var(--g-ink);
 }
 /* op een laag scherm krimpt de naam mee met de hoogte, maar blijft op twee regels
    (de pil hoort naast "Victor") */

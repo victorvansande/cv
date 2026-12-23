@@ -429,7 +429,7 @@
      scrol je met het wiel terwijl de muis stil op de pagina staat, dan schuiven
      foto's, waaiers en carrousels onder de cursor door. Elke foto zoomt dan in
      (hover), een waaier waaiert open, en een opengeklapte carrousel vangt het wiel
-     (wielStappen in galerij.js): de pagina stopte plots en ging pas verder als de
+     (wielStappen in de vroegere galerij.js, tot dec 2026): de pagina stopte plots en ging pas verder als de
      carrousel voorbij was. Zolang er gescrold wordt, ligt daarom een onzichtbaar
      schild over de pagina (.scrol-schild, onder de menubalk): het wiel blijft bij
      de pagina, er start geen hover en de browser hoeft niets opnieuw te tekenen.
@@ -1173,8 +1173,18 @@
     lb.setAttribute("aria-modal", "true");
     let lbTerug = null;
     const isEnLb = () => document.documentElement.lang === "en";
-    const open = (src, alt) => {
+    const lbCap = lb.querySelector(".lb-cap");
+    const open = (src, alt, cap) => {
       lbImg.src = src; lbImg.alt = alt || "";
+      if (lbCap) {
+        lbCap.hidden = !cap;
+        lbCap.innerHTML = "";
+        if (cap) {
+          const t = cap.querySelector(".design-cap-t"), o = cap.querySelector(".design-cap-s");
+          const b = document.createElement("b"); b.textContent = t ? t.textContent : "";
+          lbCap.append(b, o ? " · " + o.textContent : "");
+        }
+      }
       lb.setAttribute("aria-label", alt || (isEnLb() ? "Image" : "Afbeelding"));
       lbSluit.setAttribute("aria-label", isEnLb() ? "Close" : "Sluiten");
       lbTerug = document.activeElement;
@@ -1194,11 +1204,59 @@
     document.querySelectorAll(".diploma-thumb, .doc-btn[data-full]").forEach((t) => {
       const img = t.querySelector("img");
       t.addEventListener("click", () =>
-        open(t.dataset.full || (img && img.src), t.dataset.alt || (img && img.alt)));
+        open(t.dataset.full || (img && img.src), t.dataset.alt || (img && img.alt),
+          t.closest(".gallery-photos") && t.parentNode.querySelector(".design-cap")));
     });
     lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest(".lightbox-close")) close(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
   }
+
+  /* ---- Fotogalerij als contactblad (23 dec 2026, Victors keuze A) ----
+     Elke foto krijgt haar eigen verhouding (--r, uit width en height in de html),
+     de css legt ze in rijen van gelijke hoogte. Eerst staan er drie rijen (op gsm
+     vier), met een knop voor de rest: zo blijft de pagina even lang als vroeger met
+     de carrousel. Welke foto's buiten die rijen vallen, kan enkel gemeten worden
+     terwijl de galerij open en zichtbaar is: bij het openklappen (vorm(), vanuit
+     het uitklappen hieronder) en bij een andere breedte. In de lichtbak staat het
+     bijschrift onder de foto, want in het contactblad toont het enkel bij hover. */
+  (() => {
+    const gal = document.querySelector(".gallery-photos");
+    const meer = document.querySelector(".gal-meer");
+    if (!gal || !meer) return;
+    const items = [...gal.querySelectorAll(".design-item")];
+    items.forEach((it) => {
+      const img = it.querySelector("img");
+      const w = +img.getAttribute("width"), h = +img.getAttribute("height");
+      if (w && h) it.style.setProperty("--r", (w / h).toFixed(3));
+    });
+    let alles = false, breed = 0;
+    const vorm = () => {
+      if (alles || !gal.offsetParent) return;
+      breed = gal.clientWidth;
+      gal.classList.remove("gal-kort");
+      items.forEach((it) => it.classList.remove("gal-weg"));
+      const rijen = innerWidth <= 700 ? 4 : 3;
+      const toppen = [...new Set(items.map((it) => it.offsetTop))].sort((a, b) => a - b);
+      if (toppen.length <= rijen) { meer.hidden = true; return; }
+      const grens = toppen[rijen];
+      items.forEach((it) => it.classList.toggle("gal-weg", it.offsetTop >= grens));
+      gal.classList.add("gal-kort");
+      meer.hidden = false;
+    };
+    gal.closest("details").__vorm = vorm;
+    addEventListener("resize", () => { if (gal.clientWidth !== breed) vorm(); });
+    document.addEventListener("cv-layout", vorm);
+    meer.querySelector("button").addEventListener("click", () => {
+      alles = true;
+      const eerste = items.find((it) => it.classList.contains("gal-weg"));
+      items.forEach((it) => it.classList.remove("gal-weg"));
+      gal.classList.remove("gal-kort");
+      meer.hidden = true;
+      // de focus naar de eerste foto die erbij kwam, anders valt ze weg met de knop
+      const knop = eerste && eerste.querySelector("button");
+      if (knop) knop.focus({ preventScroll: true });
+    });
+  })();
 
   /* ---- Uitklappen van de fotogalerij ----
      Een <details> springt open en dicht. Hier glijdt hij: de hoogte loopt
@@ -1223,6 +1281,7 @@
       inh.getAnimations().forEach((a) => a.cancel());
       anim = null;
     };
+    d.addEventListener("toggle", () => { if (d.open && d.__vorm && !anim) d.__vorm(); });
     sum.addEventListener("click", (e) => {
       if (rustigMotion() || !d.animate) return;
       e.preventDefault();
@@ -1231,6 +1290,7 @@
       if (anim) { anim.onfinish = null; anim.cancel(); klaar(); }
       if (open) zetPeek();
       d.open = true;                                   // ook bij dichtklappen blijft de inhoud tot het einde staan
+      if (open && d.__vorm) d.__vorm();                // het contactblad kiest zijn rijen voor de hoogte gemeten wordt
       if (!open) { d.open = false; zetPeek(); d.open = true; }
       d.classList.add("fold-anim");
       d.classList.toggle("fold-sluit", !open);

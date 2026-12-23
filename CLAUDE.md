@@ -37,7 +37,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   die tonen bezoekers zonder script en de lokale server, waar Jekyll niet draait.
   `bijgewerkt.json` mag nooit in `exclude:` van `_config.yml` komen.
 - **Cache-versie ophogen** bij elke wijziging aan `style.css`, `main.js`,
-  `i18n.js` of een ander script (`galerij.js`, `stapel.js`, `lint.js`, `overgang.js`; die laatste ook in `hub/index.html` en `portfolio/index.html`): de `?v=N` in de kop van `index.html` (bij de stylesheet en de
+  `i18n.js` of een ander script (`stapel.js`, `lint.js`, `overgang.js`; die laatste ook in `hub/index.html` en `portfolio/index.html`): de `?v=N` in de kop van `index.html` (bij de stylesheet en de
   scripts). `portfolio/` laadt ook `hub/style.css` en `hub/main.js`: wijzigt er daar een, hoog dan de versie op in beide pagina's. Anders zien
   bezoekers de oude versie.
 - **Alle tekst in Victors eigen schrijfstijl**: de site, beide cv's en de
@@ -190,7 +190,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   in letters opgesplitst werd: zo staat de pil op dezelfde plaats. Geen effect bij
   hover: de "aanslag van de typemachine" en eerder de Tech Text zijn weg (zie
   ONTWERP.md). Elke klikbare knop in een sectie (`.btn`,
-  `.doc-btn` "Bekijk diploma/brevet" en de referentieknoppen, `.gal-btn` de galerijpijltjes, `.stack-hoek a`, `.ref-citeer` in de referentievensters)
+  `.doc-btn` "Bekijk diploma/brevet" en de referentieknoppen, `.stack-hoek a`, `.ref-citeer` in de referentievensters)
   krijgt bij hover een korrelig verloop ("Grainient", css onder die naam; de vaste
   regel sinds dec 2026: in rust zie je wat voor knop het is, bij hover kleurt hij; het
   verloop loopt zacht in en staat dan stil, eerst golfde het door de knop), enkel
@@ -324,14 +324,15 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   binnen 12 % van de schermhoogte, gedempt vanaf 45 %, smoothstep), de css
   rekent daarmee in `--gr`. Geen zoom. Beide gebruiken dezelfde voorwaarde
   (`(hover: hover) and (pointer: fine)`), zodat elk toestel er één krijgt.
-- **Fotogalerij** (`galerij.js`, eigen bouw, geïnspireerd op React Bits Pro maar
-  zonder hun code): een oneindige lenticulaire carrousel (kaart draait
-  strook per strook om bij hover; elke kaart staat op `--x`, rond gerekend over de reeks; achterkant met titel en bijschrift uit
-  `.design-cap`). Zonder script blijft het raster staan. Een klik op een kaart opzij
-  wordt in de capture-fase onderschept; de middelste kaart opent de lichtbak. Met de
-  muis in de carrousel draait het muiswiel de carrousel, één kaart per stap, in plaats
-  van de pagina (`wielStappen`, Victors vraag; ctrl + wiel blijft inzoomen).
-  Cache-versie van `galerij.js` staat naast de andere in `index.html`.
+- **Fotogalerij** (23 dec 2026, Victors keuze A "contactblad" uit drie; eerst een
+  lenticulaire carrousel in `galerij.js`, die elke foto bijsneed tot een staande kaart en
+  glom, nu weg): rijen van gelijke hoogte (`--gal-h`), elke foto op haar eigen verhouding
+  (`--r`, door main.js uit `width`/`height` in de html: die moeten dus kloppen), niets
+  bijgesneden. main.js ("Fotogalerij als contactblad") toont eerst drie rijen (op gsm
+  vier) en de knop `.gal-meer` (`photos_alle`) de rest; gemeten bij het openklappen
+  (`__vorm` op de details) en bij een andere breedte. Het bijschrift staat bij hover
+  in de foto en in de lichtbak eronder (`.lb-cap`). Komt er een foto bij, pas dan ook
+  het getal in `photos_alle` en `photos_toggle_sub` aan. Zonder script staan alle foto's er.
 - **Portfoliopagina** (dec 2026, Victors akkoord op een voorbeeld): het ontwerp- en
   projectwerk staat op een eigen pagina, `portfolio/`, live op
   `victorvansande.be/portfolio/`. Ze vervangt de draaiende ring op het cv. Bovenaan het

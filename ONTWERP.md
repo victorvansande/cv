@@ -223,6 +223,13 @@ het ontwerp en over de stappen bij een wijziging.
   ook D7 op (visueel werk apart van papers). Stel de ring of een andere carrousel voor
   documenten niet opnieuw voor. De fotogalerij blijft een carrousel: foto's bekijk je,
   documenten zoek je.
+- **Fotogalerij als contactblad** (23 dec 2026, Victors keuze A uit drie): de
+  lenticulaire carrousel oogte als een glimmend speelkaartje naast de rustige rest, en
+  sneed alle 37 foto's bij tot dezelfde staande kaart, terwijl 19 ervan liggend zijn.
+  Nu rijen van gelijke hoogte, elke foto op haar eigen verhouding, drie rijen en een knop
+  voor de rest. Niet gekozen: B, een filmstrook met bijschriften (bleef een carrousel), en
+  C, één grote foto met miniaturen (zwaar, en de miniaturen te klein op gsm). Dit vervangt
+  de regel hierboven dat de fotogalerij een carrousel blijft.
 - **Groepswerk staat erbij** (21 dec 2026, Victors vraag: "een kleine info-pill-achtig-iets"):
   een label met twee figuurtjes en "Groepswerk", naast de soort van het stuk en in het
   venster. In de vorm van een trefwoord (hoeken `--r-xs`, rand in het accent), geen volle
