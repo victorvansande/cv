@@ -32,7 +32,7 @@
   --t-basis: 1rem; --t-groot: 1.06rem; --t-kop: 1.15rem;
   --regel: 70ch;
   --ease: cubic-bezier(.32, .72, 0, 1);
-  --glas: blur(20px) saturate(2.1) contrast(.62) brightness(.72);
+  --glas: blur(14px) saturate(2.4) contrast(.62) brightness(.72); /* variant B, zoals het cv (23 dec 2026) */
 
   --f-titel: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
   --f-tekst: 'Familjen Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -48,7 +48,7 @@
   --line: #ddd2c4;
   --goud: #975d22;
   --karmijn: #a3203a;
-  --glas: blur(20px) saturate(2.1) contrast(.55) brightness(1.38);
+  --glas: blur(14px) saturate(2.4) contrast(.55) brightness(1.38);
   color-scheme: light;
 }
 
@@ -94,7 +94,7 @@ button { font: inherit; color: inherit; }
 }
 .balk::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: color-mix(in srgb, var(--bg) 49%, transparent);
+  background: color-mix(in srgb, var(--bg) 41%, transparent);
   -webkit-backdrop-filter: var(--glas);
   backdrop-filter: var(--glas);
   border-bottom: 1px solid color-mix(in oklab, var(--line) 70%, transparent);
@@ -652,12 +652,12 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .terug, .naar-boven {
   --knop-diep: color-mix(in oklab, var(--bg), #fff 34%); --knop-licht: var(--ink);
   --knop-bg: color-mix(in srgb, var(--knop-diep) 62%, transparent);
-  --knop-glas: blur(16px) saturate(2.1) contrast(.6) brightness(.8);
+  --knop-glas: blur(14px) saturate(2.4) contrast(.6) brightness(.8);
 }
 :root[data-mode="light"] :is(.terug, .naar-boven) {
   --knop-diep: color-mix(in oklab, var(--bg), #000 74%); --knop-licht: #fdfaf6;
   --knop-bg: color-mix(in srgb, var(--knop-diep) 66%, transparent);
-  --knop-glas: blur(16px) saturate(2.1) contrast(.7) brightness(.72);
+  --knop-glas: blur(14px) saturate(2.4) contrast(.7) brightness(.72);
 }
 @supports (color: oklab(from red l a b)) {
   .terug, .naar-boven { --knop-diep: oklab(from var(--bg) .48 calc(a * 2.4) calc(b * 2.4)); }

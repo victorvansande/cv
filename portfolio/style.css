@@ -121,7 +121,7 @@
   border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--bg);
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .venster { background: color-mix(in srgb, var(--bg) 76%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); }
+  .venster { background: color-mix(in srgb, var(--bg) 76%, transparent); -webkit-backdrop-filter: var(--glas); backdrop-filter: var(--glas); }
 }
 .venster[open] { display: flex; flex-direction: column; animation: v-in .25s ease both; }
 .venster[open]::backdrop { background: rgb(6 5 5 / .4); animation: v-in .25s ease both; }
@@ -199,7 +199,7 @@ dialog.reel:focus { outline: none; }
   font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); user-select: none; -webkit-user-select: none; }
 .reel-naam { flex: 1; }
 .reel-kop button { width: 40px; height: 40px; border: 0; border-radius: var(--r-m); display: grid; place-items: center; cursor: pointer; color: var(--ink);
-  background: color-mix(in srgb, var(--ink) 12%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .3s ease; }
+  background: color-mix(in srgb, var(--ink) 12%, transparent); -webkit-backdrop-filter: blur(14px) saturate(2.4) contrast(.6) brightness(.8); backdrop-filter: blur(14px) saturate(2.4) contrast(.6) brightness(.8); transition: background-color .3s ease; }
 @media (hover: hover) { .reel-kop button:hover { background: color-mix(in srgb, var(--ink) 22%, transparent); transition-duration: .14s; } }
 .reel-kop button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .reel-speel :is(.i-speel, .i-opnieuw) { display: none; }

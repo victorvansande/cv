@@ -652,9 +652,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   staat `main.js` in de werkmap op CRLF, in de cloud is alles LF. Bij
   vervangingen met scripts rekening mee houden, en nooit bestanden in hun geheel
   van regeleinden laten wisselen.
-- **Menubalk**: glas (`--glas`: blur, saturate, contrast en brightness over een tint van
-  zo'n 50 %, enkel een dunne lijn onderaan), met de bijna dekkende balk als terugval.
-  Uitgesprokener sinds dec 2026 (Victors vraag); hetzelfde recept geldt voor elk menu
+- **Menubalk**: glas (`--glas`: blur 14 px, saturate 2,4, contrast en brightness over een tint van
+  40 % (licht 42, hub 41), enkel een dunne lijn onderaan), met de bijna dekkende balk als terugval.
+  Uitgesprokener sinds dec 2026 (Victors vraag), en op 23 dec 2026 variant B uit een demo op de
+  echte site: minder vervaging en meer verzadiging, zodat je vormen herkent. De zwevende knoppen,
+  de knop op de masterproef, de rondjes op de compacte kaarten, het venster op de portfolio en de
+  knoppen van de showreel volgen dezelfde stap (14 px, saturate 2,4); hetzelfde recept geldt voor elk menu
   en venster dat openklapt. Links staat de naam met het pilletje erachter (`.merk-pil`,
   het logo, zie "Vaste maten" in ONTWERP.md), ook in de voettekst, op de hub en de 404.
   Geen lichtverloop, lichtrand of schaduw: op zwart lazen die als een witte
@@ -919,12 +922,6 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 
 ## Openstaande punten
 
-**Tijdelijke glasdemo** (23 dec 2026, Victors vraag): `glasdemo.css` en `glasdemo.js` in de root,
-geladen door een klein script onderaan `index.html`, `hub/index.html` en `portfolio/index.html`,
-enkel met `?glasdemo` in het adres (daarna voor de rest van dat bezoek, `sessionStorage`). Een
-paneel wisselt tussen varianten van het glas op de menubalk (nu, A tot D) en zet vier afwijkende
-knoppen op het glas van de rest. Kiest Victor, bouw dan de keuze in `style.css` en `hub/style.css`
-in en haal de demo weg: de twee bestanden en de drie laadscripts.
 
 **Op 1 januari 2027** klopt een deel van de tekst niet meer: Victors rol bij Gekkoo
 loopt tot en met 31 december 2026 (zijn vraag van 21 dec 2026: dat vermelden). Vraag hem

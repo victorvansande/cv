@@ -65,8 +65,10 @@
      boven"). Sinds dec 2026 uitgesprokener (Victors vraag): de tint is dunner en de
      kleuren erachter zijn voller, maar contrast en helderheid trekken het beeld eerst
      naar de grond toe. Zo blijft de tekst leesbaar, ook met een donkere foto onder de
-     lichte balk. Bewust geen lichtrand of gloed. */
-  --glas: blur(20px) saturate(2.1) contrast(.62) brightness(.72);
+     lichte balk. Bewust geen lichtrand of gloed. Op 23 dec 2026 koos Victor in een demo
+     variant B: minder vervaging (14 px, eerst 20) en meer verzadiging, zodat je de vormen
+     erachter herkent, en een dunnere tint op de menubalk (40 %, eerst 48). */
+  --glas: blur(14px) saturate(2.4) contrast(.62) brightness(.72);
   --wrap: 1320px;
   --gutter: 40px;
 
@@ -114,7 +116,7 @@
   --c-bg: #f6f1ea; --c-bar: rgba(246, 241, 234, .95); --c-pop: #fffcf8;
   --c-ink: #1b1612; --c-soft: #4d453d; --c-dim: #756b61; --c-acc: #96324e;
   --c-edge: 27 22 18; --c-track: #d8cfc4;
-  --glas: blur(20px) saturate(2.1) contrast(.55) brightness(1.38);
+  --glas: blur(14px) saturate(2.4) contrast(.55) brightness(1.38);
   color-scheme: light;
 }
 /* De gedempte tint (--g-dim) staat in licht per hoofdstuk net donker genoeg voor
@@ -199,11 +201,11 @@ ul { padding: 0; list-style: none; }
   .nav { background: none; border-bottom-color: rgb(var(--c-edge) / .09); }
   .nav::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: color-mix(in srgb, var(--c-bg) 48%, transparent);
+    background: color-mix(in srgb, var(--c-bg) 40%, transparent);
     -webkit-backdrop-filter: var(--glas);
     backdrop-filter: var(--glas);
   }
-  :root[data-mode="light"] .nav::before { background: color-mix(in srgb, var(--c-bg) 50%, transparent); }
+  :root[data-mode="light"] .nav::before { background: color-mix(in srgb, var(--c-bg) 42%, transparent); }
   /* uitklapmenu (gsm) en instellingenpaneel: hetzelfde glas, iets dichter, zodat
      de tekst erop goed leesbaar blijft boven een foto */
   /* het gsm-menu draagt het glas ook dicht (onzichtbaar), zodat de tint niet
@@ -1193,9 +1195,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
     /* een lichte tint: mat glas maakt het licht erachter iets helderder; met de
        grondkleur verdween het boven een donkere foto helemaal */
     background: rgb(255 255 255 / .12);
-    -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(14px) saturate(2.4) contrast(.6) brightness(.8); backdrop-filter: blur(14px) saturate(2.4) contrast(.6) brightness(.8);
   }
-  :root[data-mode="light"] .stack-hoek a { background: rgb(255 255 255 / .5); }
+  :root[data-mode="light"] .stack-hoek a { background: rgb(255 255 255 / .5); -webkit-backdrop-filter: blur(14px) saturate(2.4) contrast(.55) brightness(1.3); backdrop-filter: blur(14px) saturate(2.4) contrast(.55) brightness(1.3); }
 }
 @media (prefers-reduced-motion: reduce) { .stack-hoek a, .stack-hoek a span { transition: none; } }
 .stack-ui { position: absolute; left: 50%; bottom: var(--ui-onder, 4vh); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; color: var(--g-dim); font-size: var(--t-ui); font-variant-numeric: tabular-nums; z-index: 50; }
@@ -1334,7 +1336,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* De menubalk op de effen grond van de compacte weergave: het glas maakt alles eronder
    38 % helderder, en dat gaf hier een gelig wit vlak tegen het beige. Met 1.27 valt de
    balk samen met de pagina; de kaarten schijnen er nog altijd doorheen. */
-:root[data-view="compact"][data-mode="light"] .nav { --glas: blur(20px) saturate(1.6) contrast(.55) brightness(1.27); }
+:root[data-view="compact"][data-mode="light"] .nav { --glas: blur(14px) saturate(1.9) contrast(.55) brightness(1.27); }
 
 /* ---------- Over mij ---------- */
 .langs div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--g-line); }
@@ -1439,7 +1441,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   background: color-mix(in srgb, var(--g-bg) 88%, transparent); transition: background .25s ease; }
 .mp-beeld .mp-knop::before { display: none; }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .mp-beeld .mp-knop { background: rgb(255 255 255 / .12); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); }
+  .mp-beeld .mp-knop { background: rgb(255 255 255 / .12); -webkit-backdrop-filter: blur(14px) saturate(2.4) contrast(.6) brightness(.8); backdrop-filter: blur(14px) saturate(2.4) contrast(.6) brightness(.8); }
   /* ook in licht staat de knop op een donkere foto: dus dezelfde knop als in donker */
   :root[data-mode="light"] .mp-beeld .mp-knop { background: rgb(255 255 255 / .12); color: #ebedf3; }
   @media (hover: hover) {
@@ -2019,8 +2021,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    bijna dekkend) */
 :root.levend .nav { --bg-live: color-mix(in oklab, var(--bg-a, var(--c-bg)), var(--bg-b, var(--c-bg)) var(--bg-t, 0%)); }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  :root.levend:where(:not([data-view="compact"])) .nav::before { background: color-mix(in srgb, var(--bg-live) 48%, transparent); }
-  :root.levend[data-mode="light"]:where(:not([data-view="compact"])) .nav::before { background: color-mix(in srgb, var(--bg-live) 50%, transparent); }
+  :root.levend:where(:not([data-view="compact"])) .nav::before { background: color-mix(in srgb, var(--bg-live) 40%, transparent); }
+  :root.levend[data-mode="light"]:where(:not([data-view="compact"])) .nav::before { background: color-mix(in srgb, var(--bg-live) 42%, transparent); }
 }
 
 /* ---------- Toegankelijkheid zonder zichtbaar verschil (audit) ----------
@@ -2413,7 +2415,7 @@ img.foto-weg { visibility: hidden; }
      omgekeerd een lichtere tint, want donker op donker verdwijnt. */
   --nb-diep: color-mix(in oklab, var(--nb-bg), #fff 34%);
   --nb-tint: 62%; --nb-licht: var(--c-ink);
-  --nb-glas: blur(16px) saturate(2.1) contrast(.6) brightness(.8);
+  --nb-glas: blur(14px) saturate(2.4) contrast(.6) brightness(.8);
   border: 1px solid color-mix(in srgb, var(--nb-licht) 24%, transparent); border-radius: var(--r-m);
   background: color-mix(in srgb, var(--nb-diep) 92%, transparent);
   color: var(--nb-licht); font-size: var(--t-ui); font-weight: 500; text-decoration: none;
@@ -2424,7 +2426,7 @@ img.foto-weg { visibility: hidden; }
 :root[data-mode="light"] .naar-boven {
   --nb-diep: color-mix(in oklab, var(--nb-bg), #000 74%);
   --nb-tint: 66%; --nb-licht: #fdfaf6;
-  --nb-glas: blur(16px) saturate(2.1) contrast(.7) brightness(.72);
+  --nb-glas: blur(14px) saturate(2.4) contrast(.7) brightness(.72);
 }
 /* de volle toon van het hoofdstuk, waar de browser een kleur kan ontleden. In oklab en
    niet in oklch: bij een bleke grond noemt Chromium de toon "none" en werd de knop bij

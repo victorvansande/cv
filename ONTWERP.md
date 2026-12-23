@@ -227,6 +227,15 @@ het ontwerp en over de stappen bij een wijziging.
   hij liet de keuze aan mij): een knop "← Mijn cv" zoals de taalkeuze, niet de tekstlink
   "← Terug naar cv", want een kader leest meteen als iets om op te klikken. De naam linkte
   al naar het cv, maar dat ziet niet iedereen.
+- **Glas, variant B** (23 dec 2026, Victors keuze uit vier in een demo op de echte site): `--glas`
+  vervaagt 14 px in plaats van 20 en verzadigt 2,4 in plaats van 2,1, de menubalk heeft een tint
+  van 40 % in plaats van 48. Je herkent de vormen achter het glas, de tekst blijft leesbaar. Alle
+  glas volgt: menu's, vensters, het briefje, de zwevende knoppen en de vier knoppen die nog een
+  eigen, eenvoudiger recept hadden (masterproef, compacte kaarten, venster op de portfolio,
+  showreel). Afgewezen: echt "liquid glass" met breking en kleurschifting (een svg-filter, dat
+  enkel Chromium kent, dus niet op de iPhone, en zwaar bij het scrollen) en een glasrand op elk
+  element (las in licht als een wit kader). A, C en D (helderder, met lijn, doorzichtiger en
+  zachter) waren de andere varianten.
 - **Hub en portfolio verwijzen naar elkaar** (23 dec 2026, Victors vraag en akkoord op een
   voorbeeld): op de pc een tweede knop in de menubalk, op gsm een link onder de inleiding.
   Een vijfde knop in de balk op gsm duwde het zonnetje uit beeld.

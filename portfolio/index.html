@@ -28,8 +28,8 @@
   <link rel="stylesheet" href="../hub/fonts/fonts.css?v=1" />
   <!-- De basis (menubalk, titel, zwevende knoppen, voettekst) deelt deze pagina met de hub;
        style.css hiernaast zet er het palet van Portfolio en de stukken bij. -->
-  <link rel="stylesheet" href="../hub/style.css?v=23" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="../hub/style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=4" />
 
   <!-- De overgang van en naar het cv (overgang.js, gedeeld): geen defer, want ze moet
        luisteren voor het eerste beeld. De titel hoort dan al in de pagina te staan. -->
@@ -300,7 +300,5 @@
 
   <script src="../hub/main.js?v=12" defer></script>
   <script src="main.js?v=1" data-reel="reel.js?v=12" defer></script>
-<!-- Tijdelijke glasdemo (dec 2026): laadt enkel met ?glasdemo in het adres, en dan voor de rest van dat bezoek. -->
-<script>try{if(/[?&]glasdemo(=|&|$)/.test(location.search))sessionStorage.setItem("glasdemo","1");if(sessionStorage.getItem("glasdemo")){var gl=document.createElement("link");gl.rel="stylesheet";gl.href="../glasdemo.css";document.head.appendChild(gl);var gs=document.createElement("script");gs.src="../glasdemo.js";document.body.appendChild(gs)}}catch(e){}</script>
 </body>
 </html>
