@@ -1024,6 +1024,22 @@ later niet opnieuw voorgesteld.
   kader en loopt het aan de zijkanten en onderaan over in het zwart. Eerst gebouwd en
   afgewezen: "Sikkel rechts" (de foto rechts, de tekst links ernaast op het zwart);
   Victor wou de tekst in de foto, niet ernaast. Ook niet gekozen: "Enkel de naam".
+- **Hero schermvullend** (23 dec 2026, Victors keuze B uit drie, na een vergelijking in
+  24 venstermaten): Victor wou dat het zwarte kader met de naam op elk scherm de volle
+  ruimte inneemt. Het loopt nu van rand tot rand, zonder hoeken, en is minstens zo hoog
+  als het scherm onder de menubalk min 56 px, zodat "In één oogopslag" nog net
+  verschijnt en je ziet dat er meer komt. Het bijschrift staat linksboven in de foto. Op
+  de pc schaalt de foto met de hoogte, nooit zo groot dat de sikkel achter de tekst
+  schuift; op een laag scherm krimpt de naam mee, op twee regels. Op tablet groeit de
+  foto bovenaan tot het kader vol is. Op gsm veranderde niets: de inleiding is daar
+  langer dan één scherm. Waar het niet past, loopt het kader door zoals vroeger: tussen
+  901 en 1180 px (de naam vult daar de breedte, variant D), op een gsm die liggend staat,
+  en een paar tientallen pixels op heel lage laptopschermen (1366 × 650, 1600 × 600).
+  Niet gekozen: A (schermhoog binnen de kolom, met rand en hoeken) en C (de menubalk als
+  donker glas over de foto: botst met de kleur achter het uur op de iPhone).
+  **Terugdraaien**: de staat ervoor is commit `51249e7`. `git revert` van de commit
+  "Hero schermvullend" zet de hero terug (style.css, main.js "Hero schermvullend",
+  de cache-versies en deze notities).
 - **Niet elke sectie in de foto** (nov 2026, op proef bekeken en afgewezen): Portfolio,
   Ervaring, Opleiding, Over mij en KSA met hun kop onderaan in de foto. Dezelfde opening
   vijf keer na elkaar viel niet meer op, elke foto werd zo'n 250 px hoger, en de lichte

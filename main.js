@@ -114,6 +114,39 @@
     const verschil = (basislijn(naam) - kapHoogte(naam)) - (basislijn(lead) - kapHoogte(lead));
     zij.style.marginTop = verschil.toFixed(1) + "px";
   };
+  /* ---- Hero schermvullend ----
+     (23 dec 2026, Victors keuze B; de staat ervoor is commit 51249e7.) Het zwarte
+     kader is minstens zo hoog als het scherm onder de menubalk min een strook van
+     56 px, zodat "In één oogopslag" nog net verschijnt. Het scherm meet een vast
+     element van 100svh: op iOS springt innerHeight mee met de adresbalk.
+     Boven 1180 px schaalt de foto met het kader, maar nooit zo groot dat de
+     onderkant van de sikkel (52 % van de fotohoogte, gerekend vanaf de bovenrand
+     van het kader) dichter dan 44 px bij de naam en de tekst komt. Daaronder
+     staat de foto bovenaan en groeit ze tot het kader vol is (--hb-p); de css
+     rekent daarmee de opvulling boven de naam (r keer de fotohoogte). */
+  const hbPeil = document.createElement("div");
+  hbPeil.setAttribute("aria-hidden", "true");
+  hbPeil.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";
+  document.body.append(hbPeil);
+  const heroVul = () => {
+    const hb = document.querySelector(".hb"), beeld = hb && hb.querySelector(".hb-beeld");
+    const hero = hb && hb.querySelector(".hero"), img = beeld && beeld.querySelector("img");
+    if (!img || !hero) return;
+    const nav = document.querySelector(".nav");
+    const kader = Math.max(0, hbPeil.offsetHeight - (nav ? nav.offsetHeight : 0) - 56);
+    hb.style.setProperty("--hb-min", kader + "px");
+    ["--hb-p", "--hb-h", "--hb-y"].forEach((k) => hb.style.removeProperty(k));
+    const tekst = hero.offsetHeight - parseFloat(getComputedStyle(hero).paddingTop);
+    if (innerWidth > 1180) {
+      const hoog = beeld.offsetHeight, H = Math.min(hoog * 1.16, (hoog - tekst - 44) / .52);
+      hb.style.setProperty("--hb-h", Math.round(H) + "px");
+      hb.style.setProperty("--hb-y", Math.round(-.138 * H) + "px");
+      return;
+    }
+    const r = innerWidth <= 700 ? .76 : innerWidth <= 900 ? .62 : .8;
+    const P0 = img.offsetHeight, P = (kader - tekst) / r;
+    if (P > P0 + 1) hb.style.setProperty("--hb-p", Math.round(P) + "px");
+  };
   /* Contact lijnt zoals de hero: de bovenkant van de hoofdletters van de
      eerste regel rechts ("Ik sta open…") op die van de titel. Enkel als ze
      naast elkaar staan (boven 1180 px); daaronder staan ze onder elkaar. */
@@ -134,7 +167,7 @@
      opnieuw meten zodra de weergave wisselt. */
   const koppen = () => {
     if (wortel.dataset.view === "compact") return;
-    pasTitels(); lijnKoppen(); heroLijn(); contactLijn();
+    pasTitels(); lijnKoppen(); heroLijn(); heroVul(); contactLijn();
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(koppen);
   addEventListener("resize", koppen);

@@ -670,8 +670,13 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - **Hero in de foto** (nov 2026, Victors keuze: zoals Contact, "Avondval"): de
   foto over de volle breedte, de donkere grond stijgt van onderen op, en de naam met
   de pil (links) en de inleiding met de knoppen (rechts) staan onderaan in de foto.
-  Het beeld is smaller dan het kader (64 %, zijkanten en onderkant vervagen met een
-  mask) en steekt bovenaan uit, zodat de sikkel boven de tekst blijft. Eerst stond de
+  Sinds 23 dec 2026 is het kader schermvullend (Victors keuze B; de staat ervoor is
+  commit `51249e7`, zie ONTWERP.md): van rand tot rand, minstens het scherm onder de
+  menubalk min 56 px (`--hb-min`), het bijschrift linksboven in de foto. `heroVul` in
+  main.js (in `koppen()`, dus nooit in de compacte weergave) meet dat met een vast
+  element van 100svh en zet op de pc `--hb-h`/`--hb-y` (de foto schaalt met het kader,
+  de sikkel eindigt 44 px boven de tekst) en daaronder `--hb-p` (de foto bovenaan groeit
+  tot het kader vol is). Zijkanten en onderkant vervagen met een mask. Eerst stond de
   tekst links naast de foto ("Sikkel rechts"); Victor wou het zoals Contact. Opbouw: `.hb` is een raster
   met `figure.frame-hero` op `display: contents` (bijschrift in rij 1, `.hb-beeld`
   met de foto in rij 2) en `.hero` in dezelfde cel als het beeld. De naam staat

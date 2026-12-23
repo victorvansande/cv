@@ -522,7 +522,7 @@ ul { padding: 0; list-style: none; }
 #contact.sec > .wrap { padding-top: 17px; }
 
 /* ---------- Hero ---------- */
-#home > .wrap { padding-top: 20px; padding-bottom: 56px; } /* eerst 72: 123 px zichtbaar tot de foto van Portfolio; dec 2026 van 48 naar 56: van de streepjes onder de citaten tot de foto 80 px, zoals tussen de hoofdstukken */
+#home > .wrap { padding-top: 0; padding-bottom: 56px; } /* eerst 72: 123 px zichtbaar tot de foto van Portfolio; dec 2026 van 48 naar 56: van de streepjes onder de citaten tot de foto 80 px, zoals tussen de hoofdstukken */
 .hero {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px;
   align-items: end; padding-top: 24px;
@@ -2170,21 +2170,38 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
    tekst gelden altijd de donkere kleuren van het palet eclipse. */
 .hb { display: grid; grid-template-columns: minmax(0, 1fr); }
 .hb > .frame-hero { display: contents; }
-.hb figcaption { grid-row: 1; grid-column: 1; margin: 0 0 8px; }
+/* Schermvullend (23 dec 2026, Victors keuze B uit drie; de staat ervoor is commit
+   51249e7, zie ONTWERP.md): het kader loopt van rand tot rand, zonder hoeken, en is
+   minstens zo hoog als het scherm onder de menubalk min een strook van 56 px, zodat
+   "In één oogopslag" nog net verschijnt. --hb-min zet main.js ("Hero schermvullend");
+   de terugval rekent met een menubalk van 61 px. De naam en de tekst blijven in de
+   kolom: enkel het beeld krijgt de negatieve marges. #home knipt wat onder de
+   scrollbalk valt, anders kon je opzij scrollen. */
+#home { overflow-x: clip; }
+/* het bijschrift staat linksboven in de foto, op de lijn van de kolom (op gsm verticaal, zie verder) */
+.hb figcaption {
+  grid-row: 2; grid-column: 1; align-self: start; position: relative; z-index: 2; pointer-events: none;
+  margin: 20px 0 0; color: rgb(239 233 226 / .62);
+}
 .hb-beeld, .hb > .hero {
   --g-bg: #131111; --g-ink: #efe9e2; --g-soft: #c9c1b8; --g-dim: #9a9087; --g-line: #3d3022; --g-acc: #e0a870; --g-acc2: #d75363;
   --grad-ink: linear-gradient(var(--g-ink), var(--g-ink));
 }
 .hb-beeld {
   grid-row: 2; grid-column: 1; position: relative; overflow: hidden; isolation: isolate;
-  border-radius: var(--r-l); background: var(--g-bg);
+  background: var(--g-bg);
+  margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  min-height: var(--hb-min, calc(var(--scherm, 100vh) - 117px));
 }
 /* .hb .hb-beeld ervoor: .frame-hero img en de regels per schermbreedte wegen anders mee */
 .hb .hb-beeld img {
-  --fr: 0px; position: absolute; left: 18%; right: auto; top: -20%; bottom: auto; z-index: -2;
-  width: 64%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%;
-  /* het beeld is smaller dan het kader, zodat de sikkel boven de tekst blijft;
-     de zijkanten lopen over in het zwart (de randen van de foto zijn al bijna zwart) */
+  --fr: 0px; position: absolute; left: 50%; right: auto; top: var(--hb-y, -16%); bottom: auto; z-index: -2;
+  width: auto; height: var(--hb-h, 116%); aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%;
+  translate: -50% 0;
+  /* de foto schaalt met de hoogte van het kader: main.js zet --hb-h en --hb-y zo dat
+     de onderkant van de sikkel (zo'n 52 % van de fotohoogte onder de bovenrand)
+     44 px boven de naam en de tekst eindigt; de zijkanten lopen over in het zwart
+     (de randen van de foto zijn al bijna zwart) */
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, #000 62%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, #000 62%, transparent 100%);
@@ -2196,15 +2213,20 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 }
 .hb > .hero {
   grid-row: 2; grid-column: 1; position: relative; z-index: 1; align-self: end;
-  padding: clamp(260px, 28vw, 400px) clamp(28px, 3.4vw, 48px) 40px; color: var(--g-ink);
+  padding: 260px 0 clamp(28px, 4.5svh, 48px); color: var(--g-ink);
+}
+/* op een laag scherm krimpt de naam mee met de hoogte, maar blijft op twee regels
+   (de pil hoort naast "Victor") */
+@media (min-width: 1181px) {
+  .hb > .hero > .hero-name { font-size: clamp(4.2rem, min(10.4vw, 15.5svh), 9.6rem); max-width: 4.4em; }
 }
 .hb > .hero .btn-line { border-color: color-mix(in srgb, var(--g-ink) 40%, transparent); }
 /* tot 1180 px: de foto bovenaan, de tekst eronder op het zwart */
 @media (max-width: 1180px) {
-  .hb-beeld { min-height: 0; }
-  .hb .hb-beeld img { left: 0; right: 0; top: 0; bottom: auto; width: 100%; height: clamp(320px, 44vw, 460px); aspect-ratio: auto; object-position: 50% 50%; -webkit-mask-image: none; mask-image: none; }
-  .hb-beeld::after { background: linear-gradient(to bottom, rgb(19 17 17 / 0) 0, rgb(19 17 17 / 0) calc(clamp(320px, 44vw, 460px) * .45), var(--g-bg) clamp(320px, 44vw, 460px)); }
-  .hb > .hero { align-self: end; padding: calc(clamp(320px, 44vw, 460px) * .62) clamp(24px, 3.4vw, 40px) 36px; }
+  /* de foto bovenaan groeit tot het kader vol is: --hb-p zet main.js */
+  .hb .hb-beeld img { left: 0; right: 0; top: 0; bottom: auto; width: 100%; height: var(--hb-p, clamp(320px, 44vw, 460px)); aspect-ratio: auto; object-position: 50% 50%; translate: none; -webkit-mask-image: none; mask-image: none; }
+  .hb-beeld::after { background: linear-gradient(to bottom, rgb(19 17 17 / 0) 0, rgb(19 17 17 / 0) calc(var(--hb-p, clamp(320px, 44vw, 460px)) * .45), var(--g-bg) var(--hb-p, clamp(320px, 44vw, 460px))); }
+  .hb > .hero { align-self: end; padding: calc(var(--hb-p, clamp(320px, 44vw, 460px)) * .62) 0 36px; }
   .hb > .hero > .hero-name { grid-column: 1 / -1; }
   /* onder elkaar: naam, de regel eronder, dan de tekst (gewone volgorde) */
   .hb > .hero > :is(.hero-name, .hero-onder, .hero-side) { grid-row: auto; }
@@ -2212,22 +2234,14 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 }
 @media (min-width: 901px) and (max-width: 1180px) {
   .hb > .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter) - 2 * clamp(24px, 3.4vw, 40px) - 16px) * .25); }
   .hb > .hero > .hero-side { grid-column: 1 / -1; }
   /* de naam is hier zo breed als het venster: hij begint lager, zodat hij niet over de sikkel valt */
-  .hb > .hero { padding-top: calc(clamp(320px, 44vw, 460px) * .8); }
-}
-@media (max-width: 900px) {
-  .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter) - 2 * clamp(24px, 3.4vw, 40px) - 16px) * .25); }
-}
-@media (max-width: 900px) and (pointer: coarse) {
-  .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter) - 2 * clamp(24px, 3.4vw, 40px)) * .248); }
+  .hb > .hero { padding-top: calc(var(--hb-p, clamp(320px, 44vw, 460px)) * .8); }
 }
 @media (max-width: 700px) {
-  .hb-beeld { border-radius: 0; margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
-  .hb .hb-beeld img { height: 330px; }
-  .hb-beeld::after { background: linear-gradient(to bottom, rgb(19 17 17 / 0) 0, rgb(19 17 17 / 0) 150px, var(--g-bg) 330px); }
-  .hb > .hero { padding: 250px 0 32px; }
+  .hb .hb-beeld img { height: var(--hb-p, 330px); }
+  .hb-beeld::after { background: linear-gradient(to bottom, rgb(19 17 17 / 0) 0, rgb(19 17 17 / 0) calc(var(--hb-p, 330px) * .45), var(--g-bg) var(--hb-p, 330px)); }
+  .hb > .hero { padding: calc(var(--hb-p, 330px) * .76) 0 32px; }
   .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter) - 16px) * .25); }
   /* Het bijschrift staat hier verticaal langs de rechterrand in de foto, van onder
      naar boven te lezen (Victors keuze B uit drie, nov 2026): boven de foto stond het
