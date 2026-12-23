@@ -551,7 +551,7 @@ ul { padding: 0; list-style: none; }
 .hero-meta [data-i18n="tldr_avail_sub"] { white-space: nowrap; } /* dichter bij de naam dan de rij-afstand van 28 px */
 /* de tekst rechts loopt over beide rijen; zijn extra hoogte gaat naar de onderste
    rij, anders groeide ook de rij van de naam en zakte deze regel van de naam weg */
-@media (min-width: 1181px) { .hb > .hero { grid-template-rows: auto 1fr; } }
+@media (min-width: 1181px), (min-width: 901px) and (orientation: landscape) { .hb > .hero { grid-template-rows: auto 1fr; } }
 /* portret als afgeronde rechthoek naast "Victor" (geen volledige pil, zoals de
    rest van de site); main.js zet plaats, maat en hoekafronding (--pr, 14 % van
    de hoogte) */
@@ -1562,8 +1562,16 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    erboven. Daarom staan titel en tekst hier onder elkaar, de tekst op de
    breedte van een leesbare regel. Op gsm stonden ze al onder elkaar. */
 @media (min-width: 901px) and (max-width: 1180px) {
-  .hero, .contact { row-gap: 24px; }
+  .contact { row-gap: 24px; }
   .contact > :first-child { grid-column: 1 / -1; }
+  .contact > :last-child { grid-column: 1 / span 8; }
+}
+/* De hero op een halve, staande vensterbreedte. Een liggend venster van die
+   breedte (breder dan hoog, zoals een laptop op 125 % of een iPad liggend) krijgt
+   de opbouw van de pc: met de naam over de volle breedte was het kader daar twee
+   keer zo hoog als het scherm (23 dec 2026, Victors vraag). */
+@media (min-width: 901px) and (max-width: 1180px) and (orientation: portrait) {
+  .hero { row-gap: 24px; }
   /* Variant D (Victors keuze, nov 2026): de naam blijft op twee regels (de
      portretpil hoort naast "Victor") en wordt zo groot dat hij de volle breedte
      vult; de tekst eronder staat in twee kolommen: links de inleiding, rechts
@@ -1580,7 +1588,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .hero-side > .hero-zoek { margin-top: 2px; }
   .hero-side > .hero-meta { margin-top: 4px; }
   .hero-side > .btn-row { margin-top: 16px; }
-  .contact > :last-child { grid-column: 1 / span 8; }
 }
 /* ---------- Contact in de foto ----------
    Victors keuze A "Avondval" uit drie (nov 2026): de titel, de tekst met de
@@ -2213,16 +2220,18 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 }
 .hb > .hero {
   grid-row: 2; grid-column: 1; position: relative; z-index: 1; align-self: end;
-  padding: 260px 0 clamp(28px, 4.5svh, 48px); color: var(--g-ink);
+  /* ruimte boven de naam voor de sikkel: 260 px, op een laag scherm minder (main.js
+     houdt de sikkel dan kleiner, zodat ze nooit achter de tekst schuift) */
+  padding: clamp(150px, 36svh, 260px) 0 clamp(28px, 4.5svh, 48px); color: var(--g-ink);
 }
 /* op een laag scherm krimpt de naam mee met de hoogte, maar blijft op twee regels
    (de pil hoort naast "Victor") */
-@media (min-width: 1181px) {
+@media (min-width: 1181px), (min-width: 901px) and (orientation: landscape) {
   .hb > .hero > .hero-name { font-size: clamp(4.2rem, min(10.4vw, 15.5svh), 9.6rem); max-width: 4.4em; }
 }
 .hb > .hero .btn-line { border-color: color-mix(in srgb, var(--g-ink) 40%, transparent); }
 /* tot 1180 px: de foto bovenaan, de tekst eronder op het zwart */
-@media (max-width: 1180px) {
+@media (max-width: 900px), (max-width: 1180px) and (orientation: portrait) {
   /* de foto bovenaan groeit tot het kader vol is: --hb-p zet main.js */
   .hb .hb-beeld img { left: 0; right: 0; top: 0; bottom: auto; width: 100%; height: var(--hb-p, clamp(320px, 44vw, 460px)); aspect-ratio: auto; object-position: 50% 50%; translate: none; -webkit-mask-image: none; mask-image: none; }
   .hb-beeld::after { background: linear-gradient(to bottom, rgb(19 17 17 / 0) 0, rgb(19 17 17 / 0) calc(var(--hb-p, clamp(320px, 44vw, 460px)) * .45), var(--g-bg) var(--hb-p, clamp(320px, 44vw, 460px))); }
@@ -2232,7 +2241,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
   .hb > .hero > :is(.hero-name, .hero-onder, .hero-side) { grid-row: auto; }
   .hb > .hero > .hero-onder { grid-column: 1 / -1; font-size: var(--t-knop); margin-top: -8px; }
 }
-@media (min-width: 901px) and (max-width: 1180px) {
+@media (min-width: 901px) and (max-width: 1180px) and (orientation: portrait) {
   .hb > .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .hb > .hero > .hero-side { grid-column: 1 / -1; }
   /* de naam is hier zo breed als het venster: hij begint lager, zodat hij niet over de sikkel valt */
@@ -2480,7 +2489,7 @@ img.foto-weg { visibility: hidden; }
 .paneel { background: rgb(0 0 0 / .18); /* doorschijnend: verkleurt mee met de achtergrond */ border-radius: var(--r-l); padding: 8px 28px; }
 .org.paneel, .rows.paneel, .paneel > .rows { border-top: 0; }
 .paneel .row:last-child, .rows.paneel > .row:last-child { border-bottom: 0; }
-.cols-2.paneel { padding: 24px 28px 28px; }
+.cols-2.paneel, .numbers.paneel { padding: 24px 28px 28px; }
 :root[data-mode="light"] .paneel { background: rgb(0 0 0 / .05); }
 /* de labels een tikje dieper, zodat ze op het donkerdere vlak 4,5:1 houden (een
    --g-acc die zichzelf mengt, kan niet: dat is een kringverwijzing) */
@@ -2500,7 +2509,7 @@ img.foto-weg { visibility: hidden; }
   .paneel + .sub-block { margin-top: 44px; }
   .rows.paneel + .sub-block { margin-top: 28px; } /* de laatste rij heeft daar zelf al 20 px */
   .paneel { padding: 4px 16px; }
-  .cols-2.paneel { padding: 16px 16px 20px; }
+  .cols-2.paneel, .numbers.paneel { padding: 16px 16px 20px; }
   .org.paneel > .rows { border-top-color: color-mix(in oklab, var(--g-acc) 18%, transparent); }
 }
 /* op de achterkant van de compacte kaarten geen vlak: stapel.js haalt de klasse daar weg */

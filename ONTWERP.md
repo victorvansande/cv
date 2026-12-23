@@ -434,10 +434,11 @@ het ontwerp en over de stappen bij een wijziging.
   mij gaf 6 % roze in het mintgroen een grijsroze vlak dat er niet bij hoorde), hoeken `--r-l`, geen rand, en de
   bovenste en onderste lijn vallen weg (css `.paneel`, onderaan `style.css`). Zo
   leest het blok als één geheel en krijgt de rest lucht. Nu bij Ervaring (het blok
-  van Gekkoo), Opleidingen (de drie diploma's, en sinds 23 dec 2026 ook het
-  opengeklapte deel van de masterproef met bevindingen en kerncijfers: Victor vroeg
-  waarom dat ontbrak, en het is even druk als Gekkoo, ook al heeft de masterproef haar
-  eigen kaart) en Over mij (talen, vaardigheden en tools). KSA Herentals en
+  van Gekkoo), Opleidingen (de drie diploma's, en sinds 23 dec 2026 de zes kerncijfers van de masterproef:
+  Victor vroeg waarom de masterproef ontbrak. Eerst stond het hele opengeklapte deel op
+  één paneel, maar dat ordende niets; hij koos A uit drie, enkel de cijfers, het drukste
+  deel. Niet gekozen: B, de hele rechterkolom (te hoog en zwaar) en C, enkel de
+  bevindingen (die hadden met hun lijnen al orde)) en Over mij (talen, vaardigheden en tools). KSA Herentals en
   Portfolio blijven zonder: die zijn rustig genoeg. In de compacte weergave en op
   de achterkant van de kaarten geen paneel, want de kaart is al een vlak. Niet
   gekozen: "Adem" (enkel meer witruimte tussen de rijen; te weinig verschil) en
@@ -1034,9 +1035,12 @@ later niet opnieuw voorgesteld.
   de pc schaalt de foto met de hoogte, nooit zo groot dat de sikkel achter de tekst
   schuift; op een laag scherm krimpt de naam mee, op twee regels. Op tablet groeit de
   foto bovenaan tot het kader vol is. Op gsm veranderde niets: de inleiding is daar
-  langer dan één scherm. Waar het niet past, loopt het kader door zoals vroeger: tussen
-  901 en 1180 px (de naam vult daar de breedte, variant D), op een gsm die liggend staat,
-  en een paar tientallen pixels op heel lage laptopschermen (1366 × 650, 1600 × 600).
+  langer dan één scherm. Tussen 901 en 1180 px houdt een staand venster
+  variant D (de naam vult de breedte), en krijgt een liggend venster de opbouw van de pc
+  (Victors vraag, zelfde dag: op zijn laptop op 125 %, zo'n 984 × 496, was het kader met
+  variant D twee keer zo hoog als het scherm). Op een laag scherm krimpt ook de ruimte
+  boven de naam (tot 150 px). Waar het niet past, loopt het kader door: op een gsm die
+  liggend staat en op heel lage vensters (984 × 496: 150 px).
   Niet gekozen: A (schermhoog binnen de kolom, met rand en hoeken) en C (de menubalk als
   donker glas over de foto: botst met de kleur achter het uur op de iPhone).
   **Terugdraaien**: de staat ervoor is commit `51249e7`. `git revert` van de commit

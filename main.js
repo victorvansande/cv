@@ -119,7 +119,7 @@
      kader is minstens zo hoog als het scherm onder de menubalk min een strook van
      56 px, zodat "In één oogopslag" nog net verschijnt. Het scherm meet een vast
      element van 100svh: op iOS springt innerHeight mee met de adresbalk.
-     Boven 1180 px schaalt de foto met het kader, maar nooit zo groot dat de
+     Boven 1180 px (en in een liggend venster vanaf 901 px, zie style.css) schaalt de foto met het kader, maar nooit zo groot dat de
      onderkant van de sikkel (52 % van de fotohoogte, gerekend vanaf de bovenrand
      van het kader) dichter dan 44 px bij de naam en de tekst komt. Daaronder
      staat de foto bovenaan en groeit ze tot het kader vol is (--hb-p); de css
@@ -137,7 +137,7 @@
     hb.style.setProperty("--hb-min", kader + "px");
     ["--hb-p", "--hb-h", "--hb-y"].forEach((k) => hb.style.removeProperty(k));
     const tekst = hero.offsetHeight - parseFloat(getComputedStyle(hero).paddingTop);
-    if (innerWidth > 1180) {
+    if (matchMedia("(min-width: 1181px), (min-width: 901px) and (orientation: landscape)").matches) {
       const hoog = beeld.offsetHeight, H = Math.min(hoog * 1.16, (hoog - tekst - 44) / .52);
       hb.style.setProperty("--hb-h", Math.round(H) + "px");
       hb.style.setProperty("--hb-y", Math.round(-.138 * H) + "px");

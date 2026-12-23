@@ -508,7 +508,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `bewaard/bonnetje.md`). Wie het ooit terug wil, vindt het in de geschiedenis
   van git, voor de commit "Verbeterronde na de review".
 - **Halve vensters (901 tot 1180 px)**: de hero en het slot van Contact staan
-  daar onder elkaar. De hero volgt variant D (Victors keuze, nov 2026): de naam
+  daar onder elkaar (de hero sinds 23 dec 2026 enkel in een staand venster; liggend
+  krijgt ze de opbouw van de pc). De hero volgt variant D (Victors keuze, nov 2026): de naam
   op twee regels (de portretpil hoort naast "Victor") en zo groot dat hij de
   volle breedte vult (`font-size` berekend uit `100vw - 2 * --gutter`, met 16 px
   speling voor een scrollbalk, anders brak "VAN SANDE" af op 901 px), en de
@@ -589,8 +590,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - **Paneel** (dec 2026, Victors keuze C, als regel voor de hele site): een blok dat
   druk oogt, staat op een zacht vlak (`.paneel`, doorschijnend zwart, nooit het accent: in licht 5 %, in donker 18 %; zo verkleurt het mee met de achtergrond; hoeken
   `--r-l`, zonder bovenste en onderste lijn): nu Gekkoo (`.org.paneel`), de drie
-  diploma's (`.rows.paneel`), het opengeklapte deel van de masterproef
-  (`.thesis-grid.paneel`, sinds 23 dec 2026) en talen, vaardigheden en tools bij Over mij
+  diploma's (`.rows.paneel`), de zes kerncijfers van de masterproef
+  (`.numbers.paneel`, sinds 23 dec 2026, Victors keuze A) en talen, vaardigheden en tools bij Over mij
   (`.cols-2.paneel`). Wordt een ander blok te druk, geef het dan ook die klasse
   (zie ONTWERP.md). In de compacte weergave valt het vlak weg.
 - **Naar boven** (dec 2026, Victors vraag): een knop rechtsonder (`.naar-boven`,
@@ -677,7 +678,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   main.js (in `koppen()`, dus nooit in de compacte weergave) meet dat met een vast
   element van 100svh en zet op de pc `--hb-h`/`--hb-y` (de foto schaalt met het kader,
   de sikkel eindigt 44 px boven de tekst) en daaronder `--hb-p` (de foto bovenaan groeit
-  tot het kader vol is). Zijkanten en onderkant vervagen met een mask. Eerst stond de
+  tot het kader vol is). Tussen 901 en 1180 px krijgt een liggend venster
+  (`orientation: landscape`) de opbouw van de pc en een staand venster variant D: die
+  voorwaarde staat in style.css en in `heroVul`, samen aanpassen. Zijkanten en
+  onderkant vervagen met een mask. Eerst stond de
   tekst links naast de foto ("Sikkel rechts"); Victor wou het zoals Contact. Opbouw: `.hb` is een raster
   met `figure.frame-hero` op `display: contents` (bijschrift in rij 1, `.hb-beeld`
   met de foto in rij 2) en `.hero` in dezelfde cel als het beeld. De naam staat
