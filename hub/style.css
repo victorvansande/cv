@@ -144,6 +144,11 @@ button { font: inherit; color: inherit; }
 .naar-cv:hover { border-color: var(--dim); }
 .naar-cv-pijl { margin-right: 6px; transition: translate .2s ease; } /* geen gap: tussen "Mijn" en "cv" staat al een spatie */
 .naar-cv:hover .naar-cv-pijl { translate: -2px 0; }
+/* de tekst 1 px hoger: een regel wordt gecentreerd met ruimte voor stokken en staarten,
+   en "cv" heeft er geen, dus stond het 1,4 px te laag in zijn kader (Victor zag het) */
+.naar-cv > span { position: relative; top: -1px; }
+/* enkel "cv" in kleine letters (gsm, Nederlands): zonder hoofdletter nog 1 px hoger */
+@media (max-width: 560px) { :root[lang="nl"] .naar-cv > span:last-child { top: -2px; } }
 @media (max-width: 560px) { .naar-cv { padding: 0 12px; margin-right: 0; } .naar-cv-mijn { display: none; } }
 /* onder 400 px ook zonder pijltje: "cv" in een kader leest nog als knop */
 @media (max-width: 400px) { .balk { gap: 12px; } .naar-cv-pijl { display: none; } }
