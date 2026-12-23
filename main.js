@@ -398,6 +398,7 @@
         if (e.target.closest(".mailkeuze-kopie")) {
           const klaar = () => {
             kopie.firstChild.textContent = t.gekopieerd; kopie.classList.add("ok");
+            if (!kopie.querySelector(".mk-vink")) kopie.insertAdjacentHTML("beforeend", '<svg class="mk-vink" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M3 8.5l3.2 3.2L13 4.8"/></svg>');
             setTimeout(() => sluit(true), 1100);
           };
           const selecteer = () => { // terugval: het adres selecteren, zodat Ctrl+C werkt
@@ -1436,3 +1437,43 @@ addEventListener("error", (e) => {
   if (p && p.tagName === "PICTURE") p.querySelectorAll('source[type="image/webp"]').forEach((s) => s.remove());
   const src = im.getAttribute("src"); if (src) { im.removeAttribute("src"); im.setAttribute("src", src.replace(/\.webp/, ".jpg")); }
 }, true);
+
+/* ---------- Labels bij de icoonknoppen en de taalkeuze die rekt ----------
+   Naar WarmTooltip en RubberSegment van React Bits (23 dec 2026, Victors keuze na een demo).
+   Het label staat in het glas van de site, onder de knop. Het eerste wacht 450 ms; wie
+   binnen 600 ms naar de knop ernaast schuift, krijgt het meteen en het schuift mee. Op gsm
+   verschijnt het bij lang drukken. De tekst komt uit aria-label, dat de taal al volgt; de
+   title van de knop gaat weg, anders toonde de browser er nog een tweede. */
+(() => {
+  const lab = document.createElement("div"); lab.className = "knop-label"; lab.setAttribute("aria-hidden", "true");
+  document.body.appendChild(lab);
+  let wacht, koel, warm = false;
+  const naam = (k) => {
+    if (k.classList.contains("nav-cv")) return "CV (PDF)";
+    if (k.classList.contains("settings-toggle")) return document.documentElement.lang === "en" ? "Settings" : "Instellingen";
+    return k.getAttribute("aria-label") || "";
+  };
+  const toon = (k) => {
+    if (k.getAttribute("aria-expanded") === "true" || document.documentElement.classList.contains("eclips")) return;
+    const r = k.getBoundingClientRect(); lab.textContent = naam(k);
+    const w = lab.offsetWidth; lab.style.top = r.bottom + 8 + "px";
+    lab.style.left = Math.min(innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2)) + "px";
+    lab.classList.toggle("warm", warm); lab.classList.add("aan"); warm = true;
+  };
+  const weg = () => { clearTimeout(wacht); lab.classList.remove("aan"); clearTimeout(koel); koel = setTimeout(() => (warm = false), 600); };
+  document.querySelectorAll(".nav-cv, .mode-toggle, .settings-toggle").forEach((k) => {
+    k.removeAttribute("title");
+    const nu = () => { clearTimeout(koel); clearTimeout(wacht); wacht = setTimeout(() => toon(k), warm ? 0 : 450); };
+    k.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") nu(); });
+    k.addEventListener("focus", () => { if (k.matches(":focus-visible")) nu(); });
+    ["pointerleave", "blur", "click"].forEach((t) => k.addEventListener(t, weg));
+    let lang;
+    k.addEventListener("touchstart", () => { lang = setTimeout(() => { warm = false; toon(k); setTimeout(weg, 1400); }, 500); }, { passive: true });
+    ["touchend", "touchmove"].forEach((t) => k.addEventListener(t, () => clearTimeout(lang), { passive: true }));
+  });
+  addEventListener("scroll", () => { if (lab.classList.contains("aan")) weg(); }, { passive: true });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".taal-keuze button"); if (!b) return;
+    const g = b.parentNode; g.classList.add("rek"); setTimeout(() => g.classList.remove("rek"), 180);
+  });
+})();

@@ -922,7 +922,6 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 
 ## Openstaande punten
 
-**Tijdelijke demo van React Bits** (23 dec 2026): `rbdemo.css` en `rbdemo.js`, geladen door een klein script onderaan `index.html`, enkel met `?rbdemo` in het adres. Kiest Victor, bouw de keuze in en haal de demo weg (de twee bestanden en het laadscript).
 
 
 **Op 1 januari 2027** klopt een deel van de tekst niet meer: Victors rol bij Gekkoo

@@ -15,6 +15,7 @@ const VRIJ = [
   ["250px 0", "hoogte van de sikkel in de hero"],
   ["calc(", "berekend"],
   ["cubic-bezier(.3, 1", "veer: het tandwiel en de draai van een kaart"],
+  [".a11y-row .sw", "veer en schaduw van de schakelaars, naar SquishSwitch van React Bits"],
   ["cubic-bezier(.35, .1", "de hoekknoppen op de compacte kaarten (Victor vond de eerste te bruut)"],
   ["cubic-bezier(.2, .7, 0, 1)", "de hero die op haar plaats zakt"],
   ["cubic-bezier(.65, 0", "de eclips"], ["cubic-bezier(.55, 0", "de menuknop"], ["cubic-bezier(.4, 0, 1", "een venster dat sluit"],

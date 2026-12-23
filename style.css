@@ -398,6 +398,23 @@ ul { padding: 0; list-style: none; }
 .taal-keuze button[aria-pressed="true"] { background: rgb(var(--c-edge) / .12); color: var(--c-ink); font-weight: 600; }
 @media (hover: hover) { .taal-keuze button:hover { color: var(--c-ink); } }
 .taal-keuze button:focus-visible { outline: 2px solid var(--c-acc); outline-offset: 1px; }
+/* Uit React Bits (23 dec 2026, Victors keuze na een demo op de site). De schakelaars naar
+   SquishSwitch: een baan met schaduw binnenin, een bolletje dat rekt zolang je drukt en bij
+   het omzetten een tikje voorbij zijn plaats veert. De taalkeuze naar RubberSegment: één vlak
+   dat naar de gekozen taal glijdt en even rekt (klasse .rek, main.js). */
+.a11y-row .sw { box-shadow: inset 0 1px 3px rgb(0 0 0 / .22); transition: background .25s, scale .2s; }
+.a11y-row .sw.sw::after { transition: transform .42s cubic-bezier(.34, 1.56, .64, 1), width .22s var(--ease, ease), background .2s; box-shadow: 0 1px 2px rgb(0 0 0 / .2); }
+.a11y-row:active .sw::after { width: 19px; }
+.a11y-row:active input:checked + .sw::after { transform: translateX(11px); }
+@media (hover: hover) { .a11y-row:hover .sw { scale: 1.05; } }
+.taal-keuze { position: relative; }
+.taal-keuze::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 6px); border-radius: var(--r-xs); background: rgb(var(--c-edge) / .12); transition: translate .45s cubic-bezier(.34, 1.4, .64, 1), scale .2s; }
+.taal-keuze:has([data-lang="en"][aria-pressed="true"])::before { translate: calc(100% + 4px) 0; }
+.taal-keuze.rek::before { scale: 1.08 .92; }
+.taal-keuze button { position: relative; }
+.taal-keuze button[aria-pressed="true"] { background: none; }
+:root[data-motion="reduce"] :is(.a11y-row .sw.sw::after, .taal-keuze::before) { transition-duration: .01s; }
+@media (prefers-reduced-motion: reduce) { :is(.a11y-row .sw.sw::after, .taal-keuze::before) { transition-duration: .01s; } }
 .zoom-ctl { display: flex; align-items: center; gap: 8px; }
 .zoom-btn { width: 30px; height: 30px; border: 1px solid rgb(var(--c-edge) / .22); background: transparent; cursor: pointer; border-radius: var(--r-s); }
 .zoom-btn:disabled { opacity: .35; cursor: default; }
@@ -2503,6 +2520,18 @@ img.foto-weg { visibility: hidden; }
    In die stand vervangt de browser elke achtergrondkleur door die van het systeem:
    wat enkel met een vlak aangeeft of het aan of gekozen is, verdwijnt (dec 2026). Hier
    krijgen die onderdelen een rand of een systeemkleur. */
+/* Vinkje bij "Kopieer adres" (naar StatusMark van React Bits, 23 dec 2026): tekent zich
+   naast "Gekopieerd" (main.js, Mailkeuze). */
+.mk-vink { width: 14px; height: 14px; margin-left: 8px; vertical-align: middle; }
+.mk-vink path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mk-teken .32s .05s var(--ease, ease) forwards; }
+@keyframes mk-teken { to { stroke-dashoffset: 0; } }
+/* Labels bij de icoonknoppen van de menubalk (naar WarmTooltip van React Bits, 23 dec 2026):
+   in het glas van de site, in de plaats van de tooltip van de browser. Het eerste wacht even,
+   wie naar de knop ernaast schuift, krijgt het meteen (.warm). main.js, "Labels". */
+.knop-label { position: fixed; z-index: 1001; padding: 4px 8px; border-radius: var(--r-xs); font-size: var(--t-label, .78rem); font-weight: 500; line-height: 1.2; color: var(--c-ink); background: color-mix(in srgb, var(--c-bg) 78%, transparent); -webkit-backdrop-filter: var(--glas); backdrop-filter: var(--glas); pointer-events: none; opacity: 0; translate: 0 -3px; transition: opacity .14s, translate .14s; white-space: nowrap; }
+.knop-label.aan { opacity: 1; translate: 0 0; }
+.knop-label.warm { transition: opacity .08s, translate 0s, left .16s var(--ease, ease); }
+@media print { .knop-label { display: none; } }
 @media (forced-colors: active) {
   .a11y-row .sw { border: 1px solid ButtonText; box-sizing: border-box; }
   .a11y-row .sw::after { left: 2px; top: 2px; background: ButtonText; forced-color-adjust: none; }
@@ -2510,6 +2539,7 @@ img.foto-weg { visibility: hidden; }
   .a11y-row input:checked + .sw::after,
   :root[data-mode="light"] .a11y-row input:checked + .sw::after { background: HighlightText; }
   .taal-keuze button[aria-pressed="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .taal-keuze::before { display: none; }
   .taal-lat i { border-color: GrayText; }
   .taal-lat i.aan { background: CanvasText; border-color: CanvasText; forced-color-adjust: none; }
   .ess-stip::before { background: GrayText; forced-color-adjust: none; }
