@@ -27,8 +27,8 @@ Geen framework en geen build:
    en presentaties, met één link op de titel. Die draagt `data-stuk` (de naam in het
    adres, voor een document gelijk aan de bestandsnaam) en bij een document ook
    `data-paginas`, `data-voorproef` en `data-bytes`.
-3. **Eén zin** die zegt wat het is, met enkel feiten uit het stuk zelf. Op gsm staat die zin bij
-   de papers in het venster en niet in de lijst (`.v-zin`, `main.js`).
+3. **Eén zin** die zegt wat het is, met enkel feiten uit het stuk zelf. Ze staat ook in het venster
+   (`.v-zin`, `main.js`, sinds 24 dec 2026 op elk scherm); op gsm staat ze bij de papers enkel daar.
 4. **Groepswerk?** Dan het label `.groep` in de regel met de soort. Enkel als het document
    of Victor het zegt, en zonder namen van anderen.
 5. **Het aantal** ophogen: `.titel-aantal`, de telling in `.springt`, `.luik-n` op het
@@ -41,7 +41,7 @@ neem dus ook de knop `.case-knop` en het omhulsel `.vouw` over, met een eigen `i
 
 ## Gsm
 
-Tot 700 px veeg je door het ontwerpwerk en zijn de papers korte rijen (24 dec 2026). De balk
+Tot 700 px, en op een liggende gsm, veeg je door het ontwerpwerk en zijn de papers korte rijen (24 dec 2026). De balk
 onderaan, de lettermaten en het openklappen deelt deze pagina met de hub: zie `../hub/README.md`,
 "Gsm".
 

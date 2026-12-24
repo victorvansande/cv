@@ -16,8 +16,8 @@ Live: <https://victorvansande.be/> (eigen domein via `CNAME`; het oude adres vic
 | `v1/` | De vorige versie van de site, ongewijzigd bewaard in de repo (sinds nov 2026 niet meer op de site, zie `_config.yml`) |
 | `portfolio/` | Het ontwerp- en projectwerk op een eigen pagina, met de showreel (`reel.js`, pas geladen bij een klik); zie `portfolio/README.md` |
 | `hub/` | De pagina met al mijn sites en apps; zie `hub/README.md` |
-| `gsm.js` | De kortere versie op gsm (tot 700 px): rijen die openklappen en de tabjes bij Over mij |
-| `overgang.js` | De overgang tussen het cv en de hub of de portfolio |
+| `gsm.js` | De kortere versie op gsm (tot 700 px, en liggend): rijen die openklappen en de tabjes bij Over mij |
+| `overgang.js` | Gedeeld door het cv, de hub en de portfolio: de overgang ertussen, de andere pagina's vooraf ophalen, je plaats bewaren bij het draaien van een gsm, en ingeklapte tekst vindbaar houden |
 | `i18n.js` | Engelse vertalingen (NL staat inline in `index.html` via `data-i18n`) |
 | `404.html` | Custom 404-pagina in dezelfde stijl |
 | `over.html`, `opleiding.html`, `ervaring.html`, `contact.html` | Redirect-stubs die oude multi-page URL's doorsturen naar de juiste sectie van `index.html` |

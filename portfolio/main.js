@@ -36,7 +36,7 @@
     if (!huidig) return;
     const { paginas, voorproef, bytes } = huidig.dataset, stuk = huidig.closest(".stuk");
     naam.textContent = huidig.textContent;
-    // op gsm staat de zin over een paper niet in de lijst, maar hier (style.css)
+    // wat het is en voor welk vak: op gsm staat die zin niet in de lijst, enkel hier
     const over = stuk.querySelector(".zin");
     zin.textContent = over ? over.textContent : "";
     soort.textContent = paginas ? (en() ? "Preview" : "Voorproef") : (en() ? "Full image" : "Volledig beeld");
@@ -120,9 +120,16 @@
   }));
 
   /* Doel, aanpak en resultaat van een case staan op gsm achter een tik. */
-  document.querySelectorAll(".case-knop").forEach((k) => k.addEventListener("click", () => {
-    k.setAttribute("aria-expanded", String(k.closest(".case").classList.toggle("open")));
-  }));
+  const kort = matchMedia("(max-width: 700px), (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)");
+  document.querySelectorAll(".case-knop").forEach((k) => {
+    const geval = k.closest(".case"), open = () => geval.classList.contains("open");
+    const zet = (o) => { geval.classList.toggle("open", o); k.setAttribute("aria-expanded", String(o)); };
+    const meld = window.vindbaar ? window.vindbaar(geval.querySelector(".vouw"), () => zet(true), 320) : () => {}; // te vinden met zoeken op de pagina (../overgang.js)
+    const vorm = () => meld(!kort.matches || open());
+    vorm();
+    kort.addEventListener("change", vorm);
+    k.addEventListener("click", () => { const o = !open(); meld(o, true); zet(o); });
+  });
 
   /* Een gedeelde link (?stuk=poster-kokerjuffer) opent dat stuk meteen. De pagina staat
      dan al bij het stuk, zodat je na het sluiten verder kunt kijken. Onbekende naam:

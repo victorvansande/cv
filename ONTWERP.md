@@ -296,6 +296,10 @@ het ontwerp en over de stappen bij een wijziging.
   voor de rest. Niet gekozen: B, een filmstrook met bijschriften (bleef een carrousel), en
   C, één grote foto met miniaturen (zwaar, en de miniaturen te klein op gsm). Dit vervangt
   de regel hierboven dat de fotogalerij een carrousel blijft.
+  Sinds 24 dec 2026 (Victors vraag) loopt elke rij tot de rechterrand, bij eender hoeveel
+  foto's: de rijen worden samen verdeeld in plaats van een voor een. Eerst bleef de laatste
+  foto soms alleen staan. Naast "Toon alle 37 foto's" staat "Galerij sluiten", die je
+  terugbrengt naar de kop van de galerij.
 - **Groepswerk staat erbij** (21 dec 2026, Victors vraag: "een kleine info-pill-achtig-iets"):
   een label met twee figuurtjes en "Groepswerk", naast de soort van het stuk en in het
   venster. In de vorm van een trefwoord (hoeken `--r-xs`, rand in het accent), geen volle
@@ -579,7 +583,7 @@ schermen (iPhone 13). Op de pc veranderde niets (vergeleken op vijf breedtes).
   pc"). Van de inleiding blijft de openingszin met wat hij zoekt, en de compacte versie staat
   als korte link naast de knop. Op lage schermen (iPhone SE) krimpt de naam mee met de hoogte,
   en de sikkel schuift omhoog zodat ze altijd achter de pil eindigt. Enkel bij tekst op 130 %
-  en op een liggende gsm loopt het kader door.
+  loopt het kader door.
 - **Talen, vaardigheden en tools achter drie tabjes**, in een vlak dat altijd even hoog
   blijft. Vaardigheden en tools zijn lijsten met lijnen, zoals op de pc. In de proef waren het
   losse vakjes van ongelijke breedte: "Vaardigheden blokjes zien er ook wat onafgewerkt uit".
@@ -602,6 +606,21 @@ schermen (iPhone 13). Op de pc veranderde niets (vergeleken op vijf breedtes).
     van dezelfde hoogte (nooit bijgesneden), zodat staande en liggende stukken samen een rustige
     rij vormen. De papers zijn korte rijen, en de zin over elk stuk staat in het venster. Van de
     uitgewerkte case klappen doel, aanpak en resultaat open.
+- **Een liggende gsm krijgt dezelfde korte versie** (24 dec 2026, Victors akkoord op een voorstel
+  uit de audit): eerst kreeg je er de pc-versie, 36 schermen van 390 px hoog, nu 18. De balken
+  zijn er lager, de hero heeft de opbouw van de pc en de foto's zijn 7 op 2. Draai je je gsm, dan
+  blijft in beeld wat je las.
+- **De balk doet wat een app doet** (24 dec 2026, Victor: "zorg ervoor dat de menu gewoon altijd
+  super werkt en niet schokkerig"). De knop kleurt op het moment dat je tikt, de andere pagina
+  staat er meteen op haar plaats, en ga je terug naar waar je net was, dan sta je waar je gebleven
+  was. Tussen twee hoofdstukken licht enkel het gekozen hoofdstuk op. Geen eclips tussen de
+  pagina's via de balk: die blijft voor wie op een van de luiken onder Portfolio tikt.
+- **Enkel het hoofdvlak van een icoon in de balk vult zich**, in 22 % van het accent. Eerst vulden
+  ook de lijnen erin mee, en oogde de flap van de envelop dubbel zo donker als de rest.
+- **Wat ingeklapt is, blijft te vinden** met "Zoeken op deze pagina" (24 dec 2026, Victors
+  akkoord): een treffer klapt vanzelf open, ook in de masterproef op de pc.
+- Voorgesteld en **niet gekozen** (24 dec 2026): stages en certificaten ook op de pc achter één
+  regel. Daar is plaats genoeg, en een recruiter ziet ze er zonder te klikken.
 
 ## 2. Volgorde van de hoofdstukken
 
@@ -726,19 +745,19 @@ een donkere grond aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:ro
 
 | Element | Gedrag | Waarom |
 |---|---|---|
-| Klikbare knoppen (`.btn`, `.doc-btn`, `.gal-btn`, `.stack-hoek a`, `.ref-citeer`) | Grainient bij hover: een korrelig verloop uit tinten van het accent van het hoofdstuk loopt zacht in en staat dan stil (dec 2026; eerst golfde het door de knop). Nooit in rust, ook niet bij de referenties | Een knop mag tonen dat hij iets doet; dezelfde reactie overal, zodat de hover van de ene knop nooit op de rust van een andere lijkt |
+| Klikbare knoppen (`.btn`, `.doc-btn`, `.gal-btn`, `.stack-hoek a`, `.ref-citeer`, en de min en de plus bij Tekstgrootte) | Grainient bij hover: een korrelig verloop uit tinten van het accent van het hoofdstuk (in de instellingen dat van het hoofdstuk in beeld) loopt zacht in en staat dan stil (dec 2026; eerst golfde het door de knop). Nooit in rust, ook niet bij de referenties | Een knop mag tonen dat hij iets doet; dezelfde reactie overal, zodat de hover van de ene knop nooit op de rust van een andere lijkt |
 | Trefwoorden (`.tags span`) | "Stil": tekst naar inktkleur, rand naar 55 % accent, zonder overgang | Labels, geen knoppen; beweging zou een klik beloven |
 | Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
-| Rijen, tabjes en de balk onderaan (gsm) | Een rij glijdt open in 0,4 s, het vlakje achter het tabje schuift mee, het icoon in de balk vult zich licht in het accent | Dezelfde curve als de fotogalerij; je ziet wat je opende |
+| Rijen, tabjes en de balk onderaan (gsm) | Een rij glijdt open in 0,4 s, het vlakje achter het tabje schuift mee, het icoon in de balk vult zich licht in het accent zodra je tikt | Dezelfde curve als de fotogalerij; je ziet wat je opende |
 | Showreel | Speelt enkel als iemand hem opent, op de portfoliopagina of via `portfolio/?stuk=showreel` (dec 2026, Victors akkoord; eerst de intro van de site) | Een intro staat tussen een recruiter en het cv; als stuk werk toont hij net wat Victor kan |
 | Citaten onder "In één oogopslag" | Wisselen enkel met een klik op een streepje of pijltje, zacht overvloeiend (dec 2026; eerst om de 7 s vanzelf) | Tekst die verdwijnt terwijl je leest, leidt af |
 | Cijfers | Staan stil (dec 2026; eerst klapten ze om als een vertrekbord) | Een cijfer moet je meteen kunnen lezen |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf blijft lopen |
 | Briefje bij de downloadknop | Bij het eerste bezoek, 2 s na het laden: een strookje valt uit het downloadicoon en vouwt open (0,76 s); het pijltje valt twee keer in zijn bakje, daarna staat alles stil. Na 15 s in beeld, los van scrollen en klikken, gaat het vanzelf dicht: terug in het icoon (0,3 s). Bij minder beweging staat het er meteen (22 dec 2026, Victors keuze A) | Moet één keer opvallen voor wie enkel het cv zoekt; daarna stoort het niemand meer |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
-| Van het cv naar de hub of de portfolio en terug | De nieuwe pagina opent als een eclips (0,85 s) vanuit het getal op de kaart ("14" of "13"); bij de hub: vanuit de "13" op de hubkaart, en die "13" groeit uit tot de "13" in de titel van de hub. Met de knop Terug krimpt ze weer op de kaart. Niets bij minder beweging; zonder ondersteuning (Firefox) opent gewoon de pagina (dec 2026, Victors akkoord) | Dezelfde eclips als de wissel licht/donker: het voelt als één site |
+| Van het cv naar de hub of de portfolio en terug | De nieuwe pagina opent als een eclips (0,85 s) vanuit het getal op de kaart ("14" of "13"); bij de hub: vanuit de "13" op de hubkaart, en die "13" groeit uit tot de "13" in de titel van de hub. Met de knop Terug krimpt ze weer op de kaart. Op gsm enkel vanaf een luik, niet via de balk onderaan (24 dec 2026). Niets bij minder beweging; zonder ondersteuning (Firefox) opent gewoon de pagina (dec 2026, Victors akkoord) | Dezelfde eclips als de wissel licht/donker: het voelt als één site |
 | Lijntje onder het menu (pc) | Glijdt in 0,32 s naar het hoofdstuk in beeld | Toont rustig waar je bent |
 | Knoppen bij indrukken | Heel even 3 % kleiner (`scale`) | Je voelt dat je klikte, ook op gsm zonder hover |
 | Icoon licht/donker | Een zon in het accent van het hoofdstuk in beeld (sinds 21 dec 2026, Victors vraag: ze kleurt mee zoals de achtergrond en het lijntje onder het menu, 0,9 s; in de hero goud); in donker schuift er een echte maan voor, in licht schuift ze weg en vervaagt ze. De maan is een schijfje in een donkere tint van de zon (30 % op bijna zwart), dus altijd te zien en per hoofdstuk van kleur (21 dec 2026, Victors keuze A "echte maan"). Tegelijk met de eclips, 0,55 s. Gelijk op het cv, de hub en de portfolio. Eerst: op het cv een gat in de zon (enkel een sikkel), op de hub een maan in de kleur van de pagina, die op het glas nu eens wegviel en dan weer als los bolletje naast de zon stond. Niet gekozen: B, overal enkel de sikkel. Nog eerder een zon met stralen en een maansikkel die van plaats wisselden | Een kleine eclips in het knopje zelf |

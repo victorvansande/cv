@@ -65,6 +65,7 @@ window.I18N = {
     stack_werk: `My design and project work`,
     photos_toggle_open: `See examples of my photography`,
     photos_alle: `Show all 37 photos`,
+    photos_dicht: `Close gallery`,
     photos_toggle_sub: `37 photos: architecture, nature, street, animals &amp; astrophotography`,
     photo_urbex_t: `Urbex · Abandoned room`,
     photo_urbex_s: `Light beams through tall windows in a derelict building`,

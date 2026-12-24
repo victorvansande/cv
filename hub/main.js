@@ -68,11 +68,39 @@
 
   /* ---------- Licht en donker ---------- */
   var modusKnop = document.querySelector('.modus');
+  var smalScherm = matchMedia('(max-width: 700px), (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)');
   var themaKleur = document.querySelector('meta[name="theme-color"]');
   function zetThemaKleur() {
     // de grond van de pagina zelf: de hub en de portfolio hebben elk hun eigen palet
     if (themaKleur) themaKleur.content = getComputedStyle(d).getPropertyValue('--bg').trim();
+    legStroken();
   }
+  /* Safari op de iPhone kleurt de strook achter het uur en die onder de balk met een staal van
+     wat daar vast staat. Zoals op het cv (main.js daar, bij zetRand): een onzichtbaar strookje
+     met de tint van het glas, zodat die randen bij het wisselen tussen de pagina's niet van
+     kleur verspringen (24 dec 2026). Telkens een nieuw element, want enkel dan kijkt Safari
+     opnieuw. Hier niet te testen. */
+  var appel = /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent) && navigator.maxTouchPoints > 0;
+  function legStroken() {
+    if (!appel) return;
+    document.querySelectorAll('.safari-strook').forEach(function (s) { s.remove(); });
+    var cs = getComputedStyle(d), hex = cs.getPropertyValue('--bg').trim(), glas = cs.getPropertyValue('--glas');
+    if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
+    var maal = function (n) { return parseFloat((new RegExp(n + '\\(([\\d.]+)').exec(glas) || [0, 1])[1]); };
+    var knip = function (v) { return Math.min(1, Math.max(0, v)); };
+    var p = [1, 3, 5].map(function (i) { return parseInt(hex.slice(i, i + 2), 16) / 255; });
+    var grijs = 0.213 * p[0] + 0.715 * p[1] + 0.072 * p[2];
+    var door = p.map(function (v) { return knip(knip((knip(grijs + (v - grijs) * maal('saturate')) - 0.5) * maal('contrast') + 0.5) * maal('brightness')); });
+    [['boven', 0.41], ['onder', 0.58]].forEach(function (s) { // de tint van .balk en .onderbalk
+      if (s[0] === 'onder' && !smalScherm.matches) return;
+      var el = document.createElement('div');
+      el.className = 'safari-strook ' + s[0];
+      el.setAttribute('aria-hidden', 'true');
+      el.style.backgroundColor = 'rgb(' + p.map(function (v, i) { return Math.round(255 * (s[1] * v + (1 - s[1]) * door[i])); }).join(', ') + ')';
+      document.body.appendChild(el);
+    });
+  }
+  smalScherm.addEventListener('change', legStroken);
   zetThemaKleur();
   modusKnop.addEventListener('click', function () {
     var nieuw = d.getAttribute('data-mode') === 'light' ? 'dark' : 'light';
@@ -225,7 +253,7 @@
      draagt er één het adres: op gsm de actie, want daar opent de titel de rij. Een <a> zonder
      href is geen link, ook niet voor het toetsenbord en schermlezers. Boven 700 px tellen de
      knop en de omhulsels niet mee (style.css). Zonder dit script is de hele rij een link. */
-  var smal = matchMedia('(max-width: 700px)'), gebouwd = false;
+  var smal = smalScherm, gebouwd = false, melden = [];
   function el(naam, klasse) { var e = document.createElement(naam); e.className = klasse; return e; }
   function bouwRijen() {
     gebouwd = true;
@@ -243,12 +271,16 @@
       uitleg.before(vouw); vouw.append(binnen); binnen.append(uitleg, voet);
       k.prepend(knop);
       k.classList.add('rij');
-      knop.addEventListener('click', function () { knop.setAttribute('aria-expanded', String(k.classList.toggle('open'))); });
+      function zet(open) { k.classList.toggle('open', open); knop.setAttribute('aria-expanded', String(open)); }
+      var meld = window.vindbaar ? window.vindbaar(vouw, function () { zet(true); }, 320) : function () {}; // te vinden met zoeken op de pagina (../overgang.js)
+      melden.push(function () { meld(!smal.matches || k.classList.contains('open')); });
+      knop.addEventListener('click', function () { var open = !k.classList.contains('open'); meld(open, true); zet(open); });
     });
   }
   function vormRijen() {
     if (smal.matches && !gebouwd) bouwRijen();
     if (!gebouwd) return;
+    melden.forEach(function (f) { f(); });
     kaarten.forEach(function (k) {
       var titel = k.querySelector('.k-link'), actie = k.querySelector('.k-open');
       var van = smal.matches ? titel : actie, naar = smal.matches ? actie : titel;
@@ -311,10 +343,25 @@
       e.preventDefault(); k.click();
     });
   }
+  var stappen = history.length, zetTerug = null;
   document.querySelectorAll('.onderbalk a').forEach(function (a) {
     tikMeteen(a);
-    if (a.hasAttribute('aria-current')) a.addEventListener('click', function (e) { e.preventDefault(); omhoog(); });
+    if (a.hasAttribute('aria-current')) { a.addEventListener('click', function (e) { e.preventDefault(); omhoog(); }); return; }
+    /* Wisselen zoals in een app (24 dec 2026, Victors vraag: "niet schokkerig"). De knop kleurt
+       meteen, nog voor de andere pagina er is. Kwam je daar net vandaan, dan ga je gewoon terug:
+       de browser heeft haar nog klaarstaan, op de plaats waar je was. history.length: enkel als
+       er sindsdien geen stap bijkwam, anders bleef je op deze pagina. */
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var hier = document.querySelector('.onderbalk [aria-current]');
+      hier.removeAttribute('aria-current'); a.setAttribute('aria-current', 'page');
+      zetTerug = function () { a.removeAttribute('aria-current'); hier.setAttribute('aria-current', 'page'); zetTerug = null; };
+      setTimeout(function () { if (zetTerug) zetTerug(); }, 4000); // de pagina kwam niet, bijvoorbeeld zonder netwerk
+      var weg = function (u) { return u.split(/[?#]/)[0]; };
+      if (stappen > 1 && history.length === stappen && weg(document.referrer) === weg(a.href)) { e.preventDefault(); history.back(); }
+    });
   });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && zetTerug) zetTerug(); });
 
   if (!knop) return;
   var toon = null, raf = 0, klikWeg = false, vorigeY = window.scrollY;

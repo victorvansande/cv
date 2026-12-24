@@ -329,8 +329,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   glom, nu weg): rijen van gelijke hoogte (`--gal-h`), elke foto op haar eigen verhouding
   (`--r`, door main.js uit `width`/`height` in de html: die moeten dus kloppen), niets
   bijgesneden. main.js ("Fotogalerij als contactblad") toont eerst drie rijen (op gsm
-  vier) en de knop `.gal-meer` (`photos_alle`) de rest; gemeten bij het openklappen
-  (`__vorm` op de details) en bij een andere breedte. Het bijschrift staat bij hover
+  vier) en de knop `.gal-alle` (`photos_alle`) de rest, met `.gal-dicht` (`photos_dicht`)
+  ernaast om te sluiten; gemeten bij het openklappen
+  (`__vorm` op de details) en bij een andere breedte. `verdeel()` kiest de rijen samen, zodat
+  elke rij tot de rand loopt en er nooit een losse foto overblijft (24 dec 2026), en geeft elke
+  foto haar breedte (`--b`). Het bijschrift staat bij hover
   in de foto en in de lichtbak eronder (`.lb-cap`). Komt er een foto bij, pas dan ook
   het getal in `photos_alle` en `photos_toggle_sub` aan. Zonder script staan alle foto's er.
 - **Portfoliopagina** (dec 2026, Victors akkoord op een voorbeeld): het ontwerp- en
@@ -480,7 +483,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Het instellingenicoon is sinds dec 2026 een tandwiel
   (de schuifjes leken op het hamburgermenu).
 - **Kortere versie op gsm** (24 dec 2026, Victors keuze "Zo kort mogelijk" uit vijf versies in
-  een proef; het ontwerp staat in ONTWERP.md, "Gsm"). Tot 700 px, in drie delen:
+  een proef; het ontwerp staat in ONTWERP.md, "Gsm"). Tot 700 px, en sinds 24 dec 2026 ook op
+  een liggende gsm. De voorwaarde (`KORT` in main.js) staat ook in `gsm.js`, `overgang.js`,
+  de kop van `index.html`, `hub/main.js`, `portfolio/main.js` en de drie stylesheets ("Een liggende gsm"): overal samen
+  aanpassen. In drie delen:
   - `gsm.js` (voor `main.js` geladen) zet knoppen over de rijen van Ervaring, Opleiding en KSA
     (`.lg`, `.lg-knop`, inhoud in `.lg-vouw`), over de blokken Stages en Certificaten
     (`.lg-blok`, met de korte regel `.lg-kort` uit `index.html`) en bouwt de tabjes bij Over
@@ -495,6 +501,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   - de balk onderaan is gewone html (`nav.balk` in `index.html`), en main.js duidt het
     hoofdstuk in beeld aan (`aria-current`), kleurt ze mee en legt er op iPhone en iPad het
     strookje voor Safari onder. Wie een menu-item toevoegt of hernoemt, past ook de balk aan.
+    In een icoon krijgt enkel het hoofdvlak `class="vul"`. Een tik zet het hoofdstuk meteen
+    vast (`onderweg` in main.js) tot de pagina er is.
   `heroVul` laat de hero op gsm precies tussen de twee balken passen (`--hb-p`, `--hb-o`). De
   hamburger bestaat daar enkel nog in de compacte weergave (en overal van 701 tot 900 px).
   `stapel.js` haalt de knoppen en omhulsels weer uit zijn kopie voor de achterkant van de
@@ -506,7 +514,20 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   openklappen, op de portfolio een strook om te vegen en korte rijen. Uitleg in `hub/README.md`,
   "Gsm". Lettermaten, balk en gebaren staan dus dubbel, in `style.css` en `hub/style.css`: samen
   aanpassen.
-- **Verborgen is verborgen** (24 dec 2026): `[hidden] { display: none !important; }` staat bovenaan
+- **Aankomen op gsm** (24 dec 2026): wie van de hub, de portfolio of een link naar een sectie komt,
+  krijgt de inhoud van het cv pas te zien als ze op haar plaats staat (`.komt-aan`, script in de kop
+  van `index.html`, `komAan` in main.js, hoogstens 1,5 s). Eerst zag je de hero, die zich nog
+  herschikte, en gleed de pagina dan naar Portfolio. De balk op de hub en de portfolio kleurt meteen
+  en gaat met `history.back()` terug als je daar net vandaan kwam (`hub/main.js`).
+  `overgang.js` haalt de andere twee pagina's vooraf op, en houdt bij het draaien van een gsm in
+  beeld wat je las.
+- **Ingeklapte tekst is te vinden met zoeken op de pagina** (24 dec 2026, Victors akkoord):
+  `vindbaar(omhulsel, open, duur)` in `overgang.js` geeft wat dicht is `hidden="until-found"`, en de
+  browser klapt het bij een treffer open. Gebruikt voor de rijen en tabjes (`gsm.js`), de masterproef
+  (main.js), de rijen van de hub en de case op de portfolio. Een nieuw omhulsel dat inklapt, krijgt
+  dat ook, en mag dan niet met `visibility` of `inert` verborgen zijn, want dan vindt de browser
+  het niet. Testen: open de pagina met `#:~:text=<woorden>` achter het adres.
+- **Verborgen is verborgen** (24 dec 2026): `[hidden]:not([hidden="until-found"]) { display: none !important; }` staat bovenaan
   `style.css` en `hub/style.css`. Een klasse met een eigen `display` toonde een verborgen onderdeel
   anders toch (de brede kaarten bij elke filter van de hub, een lege knop in het venster van een
   poster, een halve regel op een compacte kaart).
@@ -612,7 +633,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   met de wissel licht/donker. De css staat dubbel, in `style.css` en `hub/style.css`
   ("Van het cv naar de hub"): samen aanpassen. "Terug naar mijn cv" scrolt meteen naar
   Portfolio, want met de zachte scroll van de site zag je haar in de cirkel van boven
-  naar beneden glijden. Niets bij minder beweging; Firefox
+  naar beneden glijden. Op gsm enkel vanaf een luik: via de balk onderaan wisselt de pagina meteen
+  (24 dec 2026). Niets bij minder beweging; Firefox
   opent gewoon de pagina. In WebKit is de menubalk zolang bijna dekkend (`.overgang-dek`),
   zoals bij de eclips; hier niet te testen.
 - **Windows met hoog contrast** (`forced-colors`, dec 2026): de browser vervangt daar

@@ -143,7 +143,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 /* Wat verborgen is, blijft verborgen, ook als een klasse zelf een display zet (24 dec 2026;
    dezelfde regel in hub/style.css): zo bleef de tekst op een compacte kaart half staan. */
-[hidden] { display: none !important; }
+[hidden]:not([hidden="until-found"]) { display: none !important; }
+/* ingeklapte tekst die de browser wel doorzoekt (overgang.js, vindbaar): bij een treffer meteen
+   open. De browser verbergt de inhoud zelf, want met visibility vindt hij ze niet. */
+.meteen, .meteen > div, .meteen .thesis { transition: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
 /* De ruimte voor de scrollbalk staat altijd vast, zodat de pagina nooit 15 px
    opzij schuift (Windows) wanneer de balk verschijnt of verdwijnt. */
@@ -384,6 +387,9 @@ ul { padding: 0; list-style: none; }
    bij elke stap een stukje op, en klikte je bij snel na elkaar inzoomen naast
    het plusje. Ook de bediening van de browser zelf zoomt niet mee. */
 .settings-pop { font-size: 15px; }
+/* op een laag scherm (een liggende gsm, een laag venster) scrolt het paneel: eerst viel het
+   onderste deel buiten beeld en was "Weergave" niet te bereiken (24 dec 2026) */
+.settings-pop { max-height: calc(100vh - 76px); max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; }
 /* Tekst in het paneel in --c-soft, niet in --c-dim (dec 2026): op glas over de donkere
    hero haalde de gedempte tint in licht maar 2,1 tot 3,5:1. Samen met een iets dichter
    glas (82 % licht, 78 % donker) blijft het op elke foto boven 4,5:1. */
@@ -429,7 +435,7 @@ ul { padding: 0; list-style: none; }
 .taal-keuze button[aria-pressed="true"] { background: none; }
 :root[data-motion="reduce"] :is(.a11y-row .sw.sw::after, .taal-keuze::before) { transition-duration: .01s; }
 @media (prefers-reduced-motion: reduce) { :is(.a11y-row .sw.sw::after, .taal-keuze::before) { transition-duration: .01s; } }
-.zoom-ctl { display: flex; align-items: center; gap: 8px; }
+.zoom-ctl { display: flex; align-items: center; gap: 8px; --g-acc: var(--nav-acc, var(--c-acc)); --g-bg: var(--c-bg); } /* de kleuren voor het verloop bij hover */
 .zoom-btn { width: 30px; height: 30px; border: 1px solid rgb(var(--c-edge) / .22); background: transparent; cursor: pointer; border-radius: var(--r-s); }
 .zoom-btn:disabled { opacity: .35; cursor: default; }
 .zoom-val { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; font-size: 14.4px; }
@@ -1058,18 +1064,19 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    lenticulaire carrousel die elke foto bijsneed tot dezelfde staande kaart, terwijl
    19 van de 37 liggend zijn). Rijen van gelijke hoogte: elke foto groeit naar haar
    eigen verhouding (--r, uit width en height, gezet door main.js), dus staand en
-   liggend komen even tot hun recht en niets wordt bijgesneden. De laatste rij vult
-   niet op (::after), anders werden haar foto's reusachtig. main.js toont eerst drie
-   rijen (op gsm vier), de knop eronder de rest. */
+   liggend komen even tot hun recht en niets wordt bijgesneden. main.js verdeelt ze zo
+   dat elke rij vol loopt, ook de laatste, en toont eerst drie rijen (op gsm vier); de
+   knop eronder toont de rest. Zonder script vult de laatste rij niet op (::after),
+   anders werden haar foto's reusachtig. */
 .gallery.gallery-photos { --gal-h: 230px; display: flex; flex-wrap: wrap; gap: 12px; }
 .gallery-photos::after { content: ""; flex: 999 1 0; }
-.gallery-photos.gal-kort::after { display: none; } /* ingekort: ook de laatste zichtbare rij loopt vol */
-.gallery-photos .design-item { position: relative; flex: var(--r, 1.333) 1 calc(var(--r, 1.333) * var(--gal-h)); max-width: calc(var(--r, 1.333) * var(--gal-h) * 2.5); }
-/* max-width: een foto groeit hoogstens tot 2,5 keer (minder liet op gsm rijen open), ook als ze alleen op een rij staat
-   (Victor zag de laatste foto, de dalmatiër, over de volle breedte, dec 2026) */
+.gallery-photos .design-item { position: relative; flex: var(--r, 1.333) 1 calc(var(--r, 1.333) * var(--gal-h)); }
+/* main.js kiest de rijen zo dat ook de laatste vol loopt, en geeft elke foto haar breedte (--b) */
+.gallery-photos.gal-rijen::after { display: none; }
+.gallery-photos.gal-rijen .design-item { flex-basis: var(--b); max-width: calc(var(--r, 1.333) * var(--gal-h) * 2 + 1px); }
 .gallery-photos .design-item.gal-weg { display: none; }
 .gallery-photos .diploma-thumb { border-radius: var(--r-m); overflow: hidden; }
-.gallery-photos .diploma-thumb img { display: block; height: auto; aspect-ratio: auto; }
+.gallery-photos .diploma-thumb img { display: block; height: auto; aspect-ratio: auto var(--r, 1.333); } /* --r: houdt de plaats vrij tot de foto geladen is */
 /* het bijschrift: bij hover onderaan in de foto, voor schermlezers altijd; in de lichtbak eronder */
 .gallery-photos .design-cap {
   position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 32px 12px 12px; pointer-events: none;
@@ -1082,8 +1089,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .gallery-photos .diploma-thumb:hover img { opacity: 1; }
   .gallery-photos .design-item:hover .design-cap, .gallery-photos .diploma-thumb:focus-visible + .design-cap { opacity: 1; }
 }
-.gal-meer { margin: -4px 0 0; padding-bottom: 28px; }
-@media (max-width: 700px) { .gallery.gallery-photos { --gal-h: 120px; gap: 6px; } .gallery-photos .design-cap { display: none; } }
+.gal-meer.btn-row { margin: -4px 0 0; padding-bottom: 28px; }
+@media (max-width: 700px), (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse) { .gallery.gallery-photos { --gal-h: 120px; gap: 6px; } .gallery-photos .design-cap { display: none; } }
 .design-cap { display: block; margin-top: 8px; font-size: var(--t-ui); line-height: 1.4; }
 .design-cap-t { display: block; font-weight: 600; }
 .design-cap-s { display: block; color: var(--g-dim); margin-top: 2px; }
@@ -1540,7 +1547,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .mp-vouw, .mp-vouw .thesis, .mp-kop, .mp-kop-in > *, .mp-pijl svg, .mp-k-tekst > span { transition: none !important; }
 }
 :root[data-motion="reduce"] :is(.mp-vouw, .mp-vouw .thesis, .mp-kop, .mp-kop-in > *, .mp-pijl svg, .mp-k-tekst > span) { transition: none !important; }
-@media print { .mp-dicht .mp-vouw { grid-template-rows: 1fr; } .mp-dicht .mp-vouw .thesis { opacity: 1; transform: none; } }
+@media print { .mp-dicht .mp-vouw { grid-template-rows: 1fr; content-visibility: visible; } .mp-dicht .mp-vouw .thesis { opacity: 1; transform: none; } }
 .findings { margin-top: 24px; border-top: 1px solid var(--g-line); }
 .findings li { padding: 12px 0 12px 22px; border-bottom: 1px solid var(--g-line); position: relative; color: var(--g-soft); }
 /* Elke bevinding krijgt een eigen lijnpictogram in het accent: een vergrootglas
@@ -1978,23 +1985,25 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
    menubalk (die hoort bij geen sectie). Alles zit in één laag (::before),
    met de korrel als bovenste achtergrond in soft-light: ::after is bij
    .doc-btn en .gal-btn het onzichtbare raakvlak van 44 px, en zonder
-   overflow: hidden blijft dat raakvlak werken. */
-.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer {
+   overflow: hidden blijft dat raakvlak werken. De min en de plus bij Tekstgrootte
+   doen sinds 24 dec 2026 ook mee (Victors vraag): het paneel hoort bij geen sectie,
+   dus ze nemen het accent van het hoofdstuk in beeld, zoals het zonnetje ernaast. */
+.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .zoom-btn {
   position: relative; isolation: isolate;
   --gr-diep: color-mix(in oklab, var(--g-acc) 68%, #000);
   --gr-licht: color-mix(in oklab, var(--g-acc) 70%, #fff);
   /* de drie tinten van het verloop; de hero zet er karmijn en goud in */
   --w-a: var(--gr-diep); --w-b: var(--g-acc); --w-c: var(--gr-licht);
 }
-:root[data-mode="light"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer) {
+:root[data-mode="light"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .zoom-btn) {
   --gr-diep: color-mix(in oklab, var(--g-acc) 76%, #000);
   --gr-licht: color-mix(in oklab, var(--g-acc) 82%, #fff);
 }
 /* Eén tempo voor elke knop: snel in (0,14 s, bij hover hieronder), trager uit
    (0,3 s). De hoekknoppen van de compacte kaarten hebben hun eigen, tragere
    tempo (verderop), omdat ze ook openschuiven. */
-:is(.btn, .doc-btn, .gal-btn, .ref-citeer) { transition: background-color .3s var(--ease-hover), color .3s var(--ease-hover), border-color .3s var(--ease-hover); }
-:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer)::before {
+:is(.btn, .doc-btn, .gal-btn, .ref-citeer, .zoom-btn) { transition: background-color .3s var(--ease-hover), color .3s var(--ease-hover), border-color .3s var(--ease-hover); }
+:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .zoom-btn)::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   opacity: 0; transition: opacity .3s var(--ease-hover);
   /* Een stil verloop (dec 2026, Victors vraag om minder beweging): van diep over het
@@ -2007,13 +2016,13 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   background-blend-mode: soft-light, normal;
 }
 @media (hover: hover) {
-  :is(.btn, .doc-btn, .gal-btn:not(:disabled), .stack-hoek a, .ref-citeer):hover { color: var(--g-bg); border-color: var(--gr-diep); transition-duration: .14s; }
-  :is(.btn, .doc-btn, .gal-btn:not(:disabled), .stack-hoek a, .ref-citeer):hover::before { opacity: 1; transition-duration: .14s; }
+  :is(.btn, .doc-btn, .gal-btn:not(:disabled), .stack-hoek a, .ref-citeer, .zoom-btn:not(:disabled)):hover { color: var(--g-bg); border-color: var(--gr-diep); transition-duration: .14s; }
+  :is(.btn, .doc-btn, .gal-btn:not(:disabled), .stack-hoek a, .ref-citeer, .zoom-btn:not(:disabled)):hover::before { opacity: 1; transition-duration: .14s; }
 }
 /* De knoppen met een rand van 1 px: het verloop bedekt de rand mee. Binnen de
    rand droeg het de afronding van de buitenkant (6 px in plaats van 5 px), en
    in elke hoek bleef een donker sikkeltje over tussen rand en verloop. */
-:is(.btn, .doc-btn, .gal-btn, .ref-citeer)[class]::before { inset: -1px; } /* [class]: anders wint de basisregel, die door .stack-hoek a zwaarder weegt */
+:is(.btn, .doc-btn, .gal-btn, .ref-citeer, .zoom-btn)[class]::before { inset: -1px; } /* [class]: anders wint de basisregel, die door .stack-hoek a zwaarder weegt */
 /* De hoekknoppen op de compacte kaarten bewegen in één rustig tempo (Victor
    vond ze "bruut"): het vlak schuift open, het label komt een tikje later
    binnen, het verloop vloeit zacht in en drijft niet, en de kleur van het
@@ -2197,8 +2206,8 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
    beide knoppen even hoog. Enkel rijen met meer dan één knop (:has); de
    compacte kaarten hebben hun eigen, kleinere knoppen en blijven zoals ze zijn. */
 @media (max-width: 700px) {
-  .btn-row:not(.stack-body .btn-row):has(> .btn + .btn) { flex-wrap: nowrap; gap: 8px; }
-  .btn-row:not(.stack-body .btn-row):has(> .btn + .btn) > .btn {
+  .btn-row:not(.stack-body .btn-row):has(> .btn:not([hidden]) + .btn) { flex-wrap: nowrap; gap: 8px; }
+  .btn-row:not(.stack-body .btn-row):has(> .btn:not([hidden]) + .btn) > .btn {
     flex: 1 1 auto; min-width: 0; justify-content: center; text-align: center;
     padding: 8px 12px; line-height: 1.2; font-size: var(--t-ui);
   }
@@ -2629,10 +2638,15 @@ img.foto-weg { visibility: hidden; }
    5. Geen inleiding bij een hoofdstuk, lagere foto's, kleinere letters.
    Enkel op het scherm: op papier staat alles open. */
 .balk, .lg-knop, .lg-kort, .seg, .enkel-gsm { display: none; }
+/* aankomen vanaf de portfolio of de hub (script in de kop van index.html, main.js) */
+:root.komt-aan :is(main, .footer) { visibility: hidden; }
+/* zolang al de grond van Portfolio (.g-schelde): daar leiden de links van de andere pagina's naartoe */
+:root.komt-aan[data-naar="portfolio"] body { background: #161923; }
+:root[data-mode="light"].komt-aan[data-naar="portfolio"] body { background: #e0ebf8; }
 /* de omhulsels van gsm.js tellen buiten gsm niet mee */
 .lg-vouw, .lg-vouw > div, .tab-vak { display: contents; }
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 700px), screen and (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse) {
   /* Een halve stap kleiner dan op de pc. De lopende tekst is 15 px (iOS gebruikt die maat
      voor bijtekst), niets onder 12 px behalve de balk. In rem, dus de tekstgrootte uit de
      instellingen en die van het toestel blijven werken. */
@@ -2667,10 +2681,12 @@ img.foto-weg { visibility: hidden; }
     -webkit-tap-highlight-color: transparent; transition: color .3s var(--ease-kleur);
   }
   :root[data-mode="light"] .balk a { color: color-mix(in oklab, var(--c-soft) 45%, var(--c-ink)); }
-  .balk svg { fill: transparent; transition: fill .3s var(--ease-kleur); }
+  /* enkel het hoofdvlak van een icoon vult zich (.vul): eerst vulden ook de losse lijnen erin
+     mee, en was de flap van de envelop dubbel zo donker als de rest (Victor, 24 dec 2026). */
+  .balk .vul { fill: transparent; transition: fill .3s var(--ease-kleur); }
   .balk a[aria-current] { color: var(--nav-acc, var(--c-ink)); font-weight: 600; }
   :root[data-mode="light"] .balk a[aria-current] { color: color-mix(in oklab, var(--nav-acc, var(--c-ink)) 80%, #000); }
-  .balk a[aria-current] svg { fill: color-mix(in srgb, currentColor 18%, transparent); }
+  .balk a[aria-current] .vul { fill: color-mix(in srgb, currentColor 22%, transparent); }
   .balk a:active svg { scale: .9; }
   .balk a:focus-visible { outline-offset: -4px; border-radius: var(--r-m); }
   @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
@@ -2749,6 +2765,7 @@ img.foto-weg { visibility: hidden; }
   /* boven de knop van de rij, zodat links en knoppen in de tekst werken */
   .lg-vouw { display: grid; grid-template-rows: 0fr; position: relative; z-index: 2; visibility: hidden; transition: grid-template-rows .32s var(--ease-glij), visibility 0s .32s; }
   .lg-vouw > div { display: block; min-height: 0; overflow: hidden; opacity: 0; transition: opacity .2s ease; }
+  .lg-vouw[hidden], .tab-vak[hidden] { visibility: visible; pointer-events: none; } /* vindbaar met zoeken op de pagina */
   .lg.open > .lg-vouw, .lg.open > .lg-vak > .lg-vouw { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .4s var(--ease-glij), visibility 0s; }
   .lg.open > .lg-vouw > div, .lg.open > .lg-vak > .lg-vouw > div { opacity: 1; transition: opacity .3s ease .08s; }
   /* de periode tussen twee functies: twee regels, de rest na een tik */
@@ -2834,11 +2851,46 @@ img.foto-weg { visibility: hidden; }
   .contact-list a { padding-block: 12px; } /* raakvlak van 44 px, zonder dat de rij hoger wordt */
   .contact-list dd { font-size: var(--t-groot); }
 }
-@media screen and (max-width: 700px) and (prefers-reduced-motion: reduce) {
-  .lg-vouw, .lg-vouw > div, .lg.open .lg-vouw, .lg.open .lg-vouw > div, .seg::before, .tab-vak.aan, .balk a, .balk svg,
+/* ---- Een liggende gsm ----
+   (24 dec 2026, Victors akkoord.) Dezelfde korte versie als staand: eerst kreeg een gsm die je
+   kantelt de lange site, 36 schermen op een iPhone 13. Een liggende gsm is breed maar laag, dus
+   herkend aan de hoogte en de vinger, nooit aan de breedte alleen: een tablet of een laag
+   venster op de pc valt er niet onder. De voorwaarde staat ook in main.js (KORT, LIGGEND),
+   gsm.js en hub/main.js, en in de css van de hub en de portfolio: samen aanpassen. Hoogte is
+   hier schaars: een lagere menubalk, lagere foto's, en naast elkaar wat staand onder elkaar staat. */
+@media screen and (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse) {
+  html { scroll-padding-top: 56px; }
+  :root:not([data-view="compact"]) .nav-inner { height: 48px; }
+  /* de hero zoals op de pc: de sikkel bovenaan, de naam links en de tekst rechts */
+  .hb .hb-beeld img {
+    left: 50%; right: auto; top: var(--hb-y, -16%); bottom: auto; width: auto; height: var(--hb-h, 116%);
+    aspect-ratio: 4 / 3; object-position: 50% 50%; translate: -50% 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, #000 62%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, #000 62%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .hb-beeld::after { background: linear-gradient(to top, var(--g-bg) 0%, var(--g-bg) 24%, rgb(19 17 17 / .9) 36%, rgb(19 17 17 / .45) 54%, rgb(19 17 17 / 0) 72%); }
+  .hb > .hero { grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr); padding: 56px 0 12px; gap: 6px 24px; }
+  .hb > .hero > .hero-name { grid-area: 1 / 1; font-size: min(10vw, 22svh); }
+  .hb > .hero > .hero-onder { grid-area: 2 / 1; }
+  .hb > .hero > .hero-side { grid-area: 1 / 2 / span 2; }
+  .hb figcaption { display: none; }
+  .hero-side :is(.btn-row, .kort-knop) { margin-top: 12px; }
+  .luiken { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sec .cols-3 > .pillar { flex-basis: min(300px, 74%); }
+  .sec .frame:not(.frame-hero, .mp-frame, .ct-frame) img { aspect-ratio: 7 / 2; }
+  .org-foto .diploma-thumb img { aspect-ratio: 3 / 1; }
+  .mp-frame { --mp-band: 212px; }
+  .mp-frame img { aspect-ratio: 7 / 2; }
+  .mp-kop-in { justify-content: flex-start; padding-top: 16px; } /* de knop staat eronder, niet over de cijfers */
+  .ct-foto { padding-top: 40svh; }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .lg-vouw, .lg-vouw > div, .lg.open .lg-vouw, .lg.open .lg-vouw > div, .seg::before, .tab-vak.aan, .balk a, .balk .vul,
   .lg-vak > :is(h3, h4)::after, .lg-blok > .label::after, .lg-stil > .row-when::after { transition: none !important; }
 }
-:root[data-motion="reduce"] :is(.lg-vouw, .lg-vouw > div, .tab-vak, .balk a, .balk svg) { transition: none !important; }
+:root[data-motion="reduce"] :is(.lg-vouw, .lg-vouw > div, .tab-vak, .balk a, .balk .vul) { transition: none !important; }
 :root[data-motion="reduce"] .seg::before, :root[data-motion="reduce"] .lg-vak > :is(h3, h4)::after,
 :root[data-motion="reduce"] .lg-blok > .label::after, :root[data-motion="reduce"] .lg-stil > .row-when::after { transition: none !important; }
 /* Windows met hoog contrast: wat gekozen is, krijgt een systeemkleur */

@@ -212,17 +212,22 @@ op de hub), daaronder in de balk onderaan.
 
 ## Gsm
 
-Tot 700 px krijgen de hub en de portfolio dezelfde korte opmaak als het cv (24 dec 2026; het
+Tot 700 px en op een liggende gsm krijgen de hub en de portfolio dezelfde korte opmaak als het cv (24 dec 2026; het
 waarom staat in `../ONTWERP.md`, "Gsm: zo kort mogelijk"). De regels staan onderaan `style.css`
 hier, onder dezelfde naam, en voor de stukken in `../portfolio/style.css`.
 
 - **De balk onderaan** (`nav.onderbalk`) staat als gewone html in beide pagina's, met dezelfde drie
   links: samen aanpassen. `aria-current="page"` staat op de pagina zelf; een tik daarop brengt je
   naar boven (main.js). De klasse heet niet `.balk`, want zo heet hier de menubalk bovenaan.
+  Een tik op een andere pagina kleurt haar knop meteen, en gaat terug in de geschiedenis als je daar
+  net vandaan kwam: dan staat ze er zoals je ze achterliet.
 - **De rijen op de hub** maakt main.js ("Kortere versie op gsm"): een knop over de rij (`.k-knop`)
   en een omhulsel rond uitleg en voet (`.vouw`). Een nieuwe kaart doet vanzelf mee. Elke kaart heeft
   dan twee links, de titel en de actie ("Open de app"), en telkens draagt er één het adres: op gsm de
   actie, daarboven de titel.
+- Wat ingeklapt is, blijft vindbaar met zoeken op de pagina (`vindbaar` in `../overgang.js`).
+- Op iPhone en iPad legt main.js een onzichtbaar strookje boven- en onderaan (`legStroken`), waarmee
+  Safari de randen van het scherm kleurt, zoals op het cv.
 - Wie de tweede zin van een inleiding wijzigt: die staat in `.lead-rest` en valt op gsm weg.
 - Een onderdeel met `hidden` blijft verborgen, ook als zijn klasse een `display` zet (de regel
-  `[hidden]` bovenaan). Eerst bleven de brede kaarten bij elke filter staan.
+  `[hidden]` bovenaan; `until-found` is de uitzondering). Eerst bleven de brede kaarten bij elke filter staan.

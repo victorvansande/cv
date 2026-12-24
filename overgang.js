@@ -1,5 +1,9 @@
-/* Van het cv naar de hub of de portfolio en terug (dec 2026, Victors akkoord)
-   De nieuwe pagina opent als een eclips vanuit het getal op haar luik (de "12" van de hub,
+/* Wat het cv, de hub en de portfolio delen. Eerst vier kleine dingen (meteen op de plaats van
+   het adres, ingeklapte tekst vindbaar, je gsm draaien, de andere pagina's vooraf ophalen),
+   daarna de overgang ertussen:
+
+   Van het cv naar de hub of de portfolio en terug (dec 2026, Victors akkoord)
+   De nieuwe pagina opent als een eclips vanuit het getal op haar luik (de "13" van de hub,
    de "14" van de portfolio), en dat getal groeit in dezelfde beweging uit tot het getal
    in de titel van die pagina (en terug).
    Dat is een view transition tussen twee pagina's: de browser houdt een beeld van de
@@ -9,10 +13,91 @@
    Staat als gewoon script in de kop van de drie pagina's (niet defer): pagereveal komt
    net voor het eerste beeld, dus dan moet er al iemand luisteren. Een browser zonder
    ondersteuning (Firefox) opent gewoon de pagina. Niets bij minder beweging, ook niet
-   als die in de instellingen van het cv aan staat. */
+   als die in de instellingen van het cv aan staat.
+
+   Op gsm enkel vanaf een luik op het cv. De balk onderaan wisselt meteen, zoals in een app:
+   met de eclips vanuit de knop, het getal dat door het beeld vloog en het glas dat zolang
+   dekkend werd, oogde dat schokkerig (24 dec 2026, Victors vraag). */
 (function () {
+  var d = document.documentElement;
+  // rechtstreeks naar een sectie: meteen op haar plaats. De site scrolt zacht, en dan gleed de
+  // pagina na het openen nog zichtbaar van boven naar beneden
+  if (location.hash) {
+    d.style.scrollBehavior = "auto";
+    addEventListener("load", function () { setTimeout(function () { d.style.scrollBehavior = ""; }, 200); });
+  }
+  /* Ingeklapte tekst vindbaar met "Zoeken op deze pagina" (24 dec 2026, Victors akkoord).
+     Wat dicht is, krijgt hidden="until-found": de browser doorzoekt het dan toch, en klapt het
+     via beforematch open op de plaats van de treffer. Voor schermlezers en het toetsenbord
+     blijft het verborgen. Kent de browser dat niet, dan doet dit niets en verbergt de css het
+     zoals voorheen. open(): klapt open. Je krijgt een functie terug om te melden of het open
+     is; duur is hoelang het dichtglijden duurt (0: meteen). */
+  window.vindbaar = function (vouw, open, duur) {
+    if (!("onbeforematch" in d)) return function () {};
+    var klok = 0;
+    vouw.addEventListener("beforematch", function () {
+      // zonder glijden: de browser springt meteen naar de treffer, en die moet er dan al staan
+      vouw.classList.add("meteen");
+      open();
+      setTimeout(function () { vouw.classList.remove("meteen"); }, 100);
+    });
+    return function (isOpen, traag) {
+      clearTimeout(klok);
+      if (isOpen) vouw.removeAttribute("hidden");
+      else if (traag && duur) klok = setTimeout(function () { vouw.setAttribute("hidden", "until-found"); }, duur);
+      else vouw.setAttribute("hidden", "until-found");
+    };
+  };
+
+  /* Je gsm draaien (24 dec 2026): wat je las, blijft in beeld. De browsers doen dat zelf ook,
+     maar rekenen voor de scripts de hero en de foto's opnieuw gemeten hebben. Onthouden wordt
+     het element op een derde van het scherm, en hoe ver dat al voorbij was. */
+  var anker = null, breedte = innerWidth, plan = 0, los = true;
+  function onthoud() {
+    plan = 0;
+    if (innerWidth !== breedte || d.dataset.view === "compact") return;
+    var lijn = innerHeight / 3, el = scrollY > 40 && document.elementFromPoint(innerWidth / 2, lijn);
+    var r = el && el.closest("main, footer") && el.getBoundingClientRect();
+    anker = r && r.height ? { el: el, deel: (lijn - r.top) / r.height } : null;
+  }
+  function herstel() {
+    if (los || !anker || !anker.el.isConnected) return;
+    var r = anker.el.getBoundingClientRect();
+    if (r.height) scrollBy({ top: r.top + anker.deel * r.height - innerHeight / 3, behavior: "instant" });
+  }
+  if (matchMedia("(hover: none) and (pointer: coarse)").matches) {
+    addEventListener("scroll", function () { if (!plan) plan = setTimeout(onthoud, 120); }, { passive: true });
+    addEventListener("touchstart", function () { los = true; }, { passive: true });
+    addEventListener("resize", function () {
+      if (innerWidth === breedte) return; // enkel de adresbalk
+      los = false;
+      requestAnimationFrame(function () { requestAnimationFrame(herstel); });
+      setTimeout(function () { herstel(); breedte = innerWidth; los = true; onthoud(); }, 350);
+    });
+  }
+
+  /* De andere twee pagina's alvast ophalen zodra deze klaar is, met hun stijl en scripts:
+     Safari kent geen prefetch, een gewone fetch vult dezelfde cache. Niet bij databesparing. */
+  addEventListener("load", function () {
+    if (navigator.connection && navigator.connection.saveData) return;
+    setTimeout(function () {
+      var gezien = {};
+      document.querySelectorAll("a.luik, .onderbalk a:not([aria-current])").forEach(function (a) {
+        var url = a.href.split("#")[0];
+        if (gezien[url] || !/^http/.test(url)) return;
+        gezien[url] = 1;
+        fetch(url, { priority: "low" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+          (t.match(/ (?:href|src)="[^":]+\.(?:css|js)\?v=\d+"/g) || []).forEach(function (x) {
+            fetch(new URL(x.split('"')[1], url), { priority: "low" }).catch(function () {});
+          });
+        }).catch(function () {});
+      });
+    }, 1200);
+  });
+
   if (!("onpagereveal" in window)) return;
-  var d = document.documentElement, KLUIS = "vvs-overgang", klik = null, kant = null;
+  var KLUIS = "vvs-overgang", klik = null, kant = null, luik = false;
+  var gsm = matchMedia("(max-width: 700px), (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)");
   // zoals bij de wissel licht/donker: WebKit laat de vervaging van glas weg in het beeld
   var webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent);
 
@@ -37,12 +122,15 @@
   }
 
   addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest("a") && (e.clientX || e.clientY)) klik = [e.clientX, e.clientY];
+    var a = e.target.closest && e.target.closest("a");
+    if (!a) return;
+    luik = a.classList.contains("luik");
+    if (e.clientX || e.clientY) klik = [e.clientX, e.clientY];
   }, true);
 
   addEventListener("pageswap", function (e) {
     if (!e.viewTransition) return;
-    if (rustig()) { e.viewTransition.skipTransition(); return; }
+    if (rustig() || (gsm.matches && !luik)) { e.viewTransition.skipTransition(); return; }
     kant = e.activation && e.activation.entry ? map(e.activation.entry.url) : null;
     var el = cijfer(), r = el && el.getBoundingClientRect();
     var punt = r ? [r.left + r.width / 2, r.top + r.height / 2] : klik || [innerWidth / 2, innerHeight / 2];
@@ -53,7 +141,7 @@
 
   // terug uit het geheugen van de browser (de knop Terug): de pagina staat er nog zoals
   // ze vertrok, dus eerst opruimen
-  addEventListener("pageshow", function (e) { if (e.persisted) opruimen(); });
+  addEventListener("pageshow", function (e) { if (e.persisted) { luik = false; opruimen(); } });
 
   addEventListener("pagereveal", function (e) {
     var t = e.viewTransition;

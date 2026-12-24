@@ -17,9 +17,10 @@
    ============================================================ */
 (() => {
   "use strict";
-  const smal = matchMedia("(max-width: 700px)");
+  const smal = matchMedia("(max-width: 700px), (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)");
   const een = (s, w = document) => w.querySelector(s);
   const alle = (s, w = document) => [...w.querySelectorAll(s)];
+  const vindbaar = window.vindbaar || (() => () => {}); // overgang.js: ingeklapte tekst blijft te vinden met zoeken
   let klaar = false, nr = 0;
   // [kopie, bron]: teksten die een andere tekst op de pagina volgen, ook na een taalwissel
   const volgt = [];
@@ -39,6 +40,8 @@
      links en knoppen daarin gewoon werken. */
   const laag = (rij, naam, dicht) => {
     const knop = maak("button", "lg-knop", { type: "button", "aria-expanded": "false", "aria-labelledby": metId(naam) });
+    let meld = () => {};
+    const zet = (open) => { rij.classList.toggle("open", open); knop.setAttribute("aria-expanded", String(open)); };
     terug.push(() => { knop.remove(); rij.classList.remove("lg", "open"); });
     if (dicht && dicht.length) {
       const vouw = maak("div", "lg-vouw"), binnen = maak("div");
@@ -46,11 +49,13 @@
       binnen.append(...dicht);
       vouw.append(binnen);
       knop.setAttribute("aria-controls", metId(vouw));
+      meld = vindbaar(vouw, () => zet(true), 320);
+      meld(false);
       terug.push(() => vouw.replaceWith(...binnen.childNodes));
     }
     rij.classList.add("lg");
     rij.prepend(knop);
-    knop.addEventListener("click", () => knop.setAttribute("aria-expanded", String(rij.classList.toggle("open"))));
+    knop.addEventListener("click", () => { const open = !rij.classList.contains("open"); meld(open, true); zet(open); });
   };
 
   const rijen = () => {
@@ -81,11 +86,14 @@
     const over = een("#over-mij .cols-2.paneel");
     if (!over) return;
     over.classList.add("over-tabs");
-    const seg = maak("div", "seg", { role: "tablist", "aria-label": "Talen, vaardigheden en tools" }), tabs = [], vakken = [];
+    const seg = maak("div", "seg", { role: "tablist", "aria-label": "Talen, vaardigheden en tools" }), tabs = [], vakken = [], melden = [];
+    let nu = 0;
     const kies = (i, focus) => {
+      nu = i;
+      melden.forEach((meld, j) => meld(i === j));
       seg.style.setProperty("--n", i);
       tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
-      vakken.forEach((v, j) => v.classList.toggle("aan", i === j));
+      vakken.forEach((v, j) => { v.classList.toggle("aan", i === j); v.setAttribute("aria-hidden", String(i !== j)); });
       if (focus) tabs[i].focus();
     };
     const labels = alle(".label", over);
@@ -103,11 +111,29 @@
         e.preventDefault();
         kies((naar + labels.length) % labels.length, true);
       });
+      melden.push(vindbaar(vak, () => kies(i), 0));
       tabs.push(tab); vakken.push(vak); seg.append(tab);
     });
     labels[0].before(seg);
     kies(0);
-    terug.push(() => { seg.remove(); vakken.forEach((v) => v.replaceWith(...v.childNodes)); over.classList.remove("over-tabs"); });
+    /* Een lijst die de browser verbergt maar doorzoekt (hidden="until-found"), telt niet mee
+       voor de hoogte: ze krijgt daarom de hoogte die de drie samen nodig hebben. */
+    let breed = 0;
+    const meet = () => {
+      if (!over.offsetWidth) return;
+      vakken.forEach((v) => { v.removeAttribute("hidden"); v.style.containIntrinsicBlockSize = ""; });
+      const hoogte = vakken[0].offsetHeight + "px";
+      vakken.forEach((v) => { v.style.containIntrinsicBlockSize = hoogte; });
+      melden.forEach((meld, j) => meld(j === nu));
+    };
+    const kijk = new ResizeObserver(() => { if (over.offsetWidth !== breed) { breed = over.offsetWidth; meet(); } });
+    kijk.observe(over);
+    addEventListener("cv-layout", meet);
+    if (document.fonts) document.fonts.ready.then(() => { if (vakken[0].isConnected) meet(); });
+    terug.push(() => {
+      kijk.disconnect(); removeEventListener("cv-layout", meet);
+      seg.remove(); vakken.forEach((v) => v.replaceWith(...v.childNodes)); over.classList.remove("over-tabs");
+    });
   };
 
   /* De stroken om te vegen: met het toetsenbord te bereiken, en dan met de pijltjes te

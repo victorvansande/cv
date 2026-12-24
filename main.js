@@ -28,6 +28,10 @@
   }
 
   const wortel = document.documentElement;
+  /* De korte versie: smalle schermen, en een gsm die ligt (breed maar laag, met een vinger).
+     Dezelfde voorwaarden staan in style.css ("Gsm"), gsm.js en hub/main.js. */
+  const LIGGEND = "(min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)";
+  const KORT = "(max-width: 700px), " + LIGGEND;
   const geenBeweging = () => matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
 
   /* ---- Sectietitels die hun kolom vullen ----
@@ -151,8 +155,9 @@
     hb.style.setProperty("--hb-min", kader + "px");
     ["--hb-p", "--hb-h", "--hb-y", "--hb-o"].forEach((k) => hb.style.removeProperty(k));
     const tekst = hero.offsetHeight - parseFloat(getComputedStyle(hero).paddingTop);
-    if (matchMedia("(min-width: 1181px), (min-width: 901px) and (orientation: landscape)").matches) {
-      const hoog = beeld.offsetHeight, H = Math.min(hoog * 1.16, (hoog - tekst - 44) / .52);
+    const ligt = matchMedia(LIGGEND).matches; // een liggende gsm volgt de pc, met minder lucht
+    if (ligt || matchMedia("(min-width: 1181px), (min-width: 901px) and (orientation: landscape)").matches) {
+      const hoog = beeld.offsetHeight, H = Math.min(hoog * 1.16, (hoog - tekst - (ligt ? 20 : 44)) / .52);
       hb.style.setProperty("--hb-h", Math.round(H) + "px");
       hb.style.setProperty("--hb-y", Math.round(-.138 * H) + "px");
       return;
@@ -189,7 +194,20 @@
     if (wortel.dataset.view === "compact") return;
     pasTitels(); lijnKoppen(); heroLijn(); heroVul(); contactLijn();
   };
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(koppen);
+  /* Wie via een link naar een sectie komt, of op gsm vanaf de portfolio of de hub: pas tonen
+     als alles op zijn plaats staat (.komt-aan, script in de kop). Het meten hierboven maakt
+     de hero hoger of lager, dus daarna nog eens naar de sectie, tenzij je zelf al scrolde.
+     Terug of herladen: dan zet de browser je waar je was. */
+  let zelf = false;
+  ["touchstart", "wheel", "keydown", "mousedown"].forEach((s) => addEventListener(s, () => { zelf = true; }, { once: true, passive: true }));
+  const komAan = () => {
+    const [nav] = performance.getEntriesByType("navigation");
+    const doel = !zelf && (!nav || nav.type === "navigate") && wortel.dataset.view !== "compact" && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (doel) doel.scrollIntoView({ behavior: "instant", block: "start" });
+    wortel.classList.remove("komt-aan");
+  };
+  const letters = document.fonts ? document.fonts.ready : Promise.resolve();
+  letters.then(koppen).then(komAan);
   addEventListener("resize", koppen);
   addEventListener("cv-layout", koppen);
   new MutationObserver(() => requestAnimationFrame(koppen)).observe(wortel, { attributes: true, attributeFilter: ["data-view"] });
@@ -564,7 +582,7 @@
     // wie mee verkleurt: de laag zelf, het glas van de menubalk, "Naar boven" en de
     // grond onder de foto van Contact. De luiken en de panelen zijn doorschijnend.
     const mee = [laag, nav, document.querySelector(".naar-boven"), document.querySelector(".ct-foto"), document.querySelector(".balk")];
-    const gsm = matchMedia("(max-width: 700px)"); // daar kleeft de balk met de hoofdstukken onderaan
+    const gsm = matchMedia(KORT); // daar kleeft de balk met de hoofdstukken onderaan
     /* Safari op de iPhone (vanaf versie 26) kleurt de strook achter het uur en die
        onder de adresbalk met de achtergrond van <body>, niet met de vaste laag: daar
        bleef het beige staan, ook bij het groen van Contact (dec 2026, Victors iPhone).
@@ -1139,12 +1157,13 @@
   // dezelfde hoofdstukken in de balk onderaan op gsm (in de compacte weergave staat ze er niet)
   const balk = document.querySelector(".balk"), balkAs = balk ? [...balk.querySelectorAll("a")] : [];
   if (secs.length && navAs.length) {
-    let current = "";
+    let current = "", onderweg = null;
     const kies = () => {
       const lijn = window.innerHeight * 0.42;
       let gekozen = null;
       for (const s of secs) if (s.getBoundingClientRect().top <= lijn) gekozen = s;
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) gekozen = secs[secs.length - 1];
+      if (onderweg) gekozen = onderweg;
       const id = gekozen ? gekozen.id : "";
       if (id === current) return;
       current = id;
@@ -1168,6 +1187,20 @@
     const planKies = () => { if (!kiesRaf && wortel.dataset.view !== "compact") kiesRaf = requestAnimationFrame(() => { kiesRaf = 0; kies(); }); };
     addEventListener("scroll", planKies, { passive: true });
     addEventListener("resize", planKies);
+    /* Een tik in het menu of in de balk onderaan: meteen het gekozen hoofdstuk, tot de pagina
+       er is. Eerst lichtten onderweg alle hoofdstukken ertussen om de beurt op, elk in hun
+       eigen kleur (24 dec 2026, Victors vraag: "niet schokkerig"). Wie zelf begint te
+       scrollen, krijgt weer het hoofdstuk in beeld. */
+    let rustKlok = 0;
+    const erIs = () => { clearTimeout(rustKlok); if (onderweg) { onderweg = null; planKies(); } };
+    [...navAs, ...balkAs].forEach((a) => a.addEventListener("click", (e) => {
+      const doel = !e.ctrlKey && !e.metaKey && !e.shiftKey && document.getElementById((a.getAttribute("href") || "").slice(1));
+      if (!doel || wortel.dataset.view === "compact") return;
+      onderweg = doel; kies();
+      clearTimeout(rustKlok); rustKlok = setTimeout(erIs, 400);
+    }));
+    addEventListener("scroll", () => { if (onderweg) { clearTimeout(rustKlok); rustKlok = setTimeout(erIs, 200); } }, { passive: true });
+    ["wheel", "touchmove"].forEach((s) => addEventListener(s, erIs, { passive: true }));
     // na een wissel tussen licht en donker verandert elk accent: opnieuw kiezen
     // in de compacte weergave niet: daar wint anders altijd de laatste sectie
     // (Contact), want verborgen secties staan allemaal op top 0. Bij de terugkeer
@@ -1211,6 +1244,9 @@
       if (luiken) luiken.style.setProperty("--luik-acc", k);
       if (navCv) navCv.style.setProperty("--nav-acc", k);
       if (balk) balk.style.setProperty("--nav-acc", k);
+      // de min en de plus bij Tekstgrootte, voor hun verloop bij hover
+      const maat = document.querySelector(".zoom-ctl");
+      if (maat) maat.style.setProperty("--nav-acc", k);
       const terug = scrollY < navY; navY = scrollY;
       if (!oud || geenBeweging() || !navStreep.animate) return;
       if (navLoop) navLoop.cancel();
@@ -1397,43 +1433,84 @@
      de carrousel. Welke foto's buiten die rijen vallen, kan enkel gemeten worden
      terwijl de galerij open en zichtbaar is: bij het openklappen (vorm(), vanuit
      het uitklappen hieronder) en bij een andere breedte. In de lichtbak staat het
-     bijschrift onder de foto, want in het contactblad toont het enkel bij hover. */
+     bijschrift onder de foto, want in het contactblad toont het enkel bij hover.
+     Ernaast staat "Galerij sluiten" (24 dec 2026, Victors vraag): met alle foto's open
+     moest je anders helemaal terug naar boven om ze dicht te klappen. */
   (() => {
     const gal = document.querySelector(".gallery-photos");
-    const meer = document.querySelector(".gal-meer");
-    if (!gal || !meer) return;
+    const onder = document.querySelector(".gal-meer");
+    if (!gal || !onder) return;
+    const meer = onder.querySelector(".gal-alle"), dicht = onder.querySelector(".gal-dicht");
+    onder.hidden = false;
     const items = [...gal.querySelectorAll(".design-item")];
     items.forEach((it) => {
       const img = it.querySelector("img");
       const w = +img.getAttribute("width"), h = +img.getAttribute("height");
       if (w && h) it.style.setProperty("--r", (w / h).toFixed(3));
     });
+    /* De rijen (24 dec 2026, Victors vraag: "geen foto die er zo wat verloren staat").
+       Elke rij vult de volle breedte, ook de laatste, hoeveel foto's er ook zijn: het
+       script kiest de verdeling waarbij de rijhoogtes samen het dichtst bij --gal-h
+       blijven (elke mogelijke laatste rij, met de beste verdeling ervoor). Vroeger liet
+       het de browser de rijen vullen en bleef op het einde over wat overbleef. Eén, twee
+       of drie foto's worden hoogstens dubbel zo hoog als een gewone rij. */
+    const verdeel = (breedte, doel, gat) => {
+      const r = items.map((it) => +it.style.getPropertyValue("--r") || 1.333), best = [{ kost: 0 }];
+      for (let tot = 1; tot <= r.length; tot++) {
+        let som = 0;
+        best[tot] = { kost: Infinity };
+        for (let van = tot - 1; van >= 0; van--) {
+          som += r[van];
+          const hoog = (breedte - gat * (tot - van - 1)) / som;
+          const kost = best[van].kost + Math.log(hoog / doel) ** 2;
+          if (kost < best[tot].kost) best[tot] = { kost, van, hoog: Math.min(hoog, 2 * doel) };
+          if (hoog < doel / 3) break; // nog meer foto's op deze rij wordt enkel slechter
+        }
+      }
+      const rijen = [];
+      for (let tot = r.length; tot > 0; tot = best[tot].van) rijen.unshift({ van: best[tot].van, tot, hoog: best[tot].hoog });
+      return rijen;
+    };
     let alles = false, breed = 0;
     const vorm = () => {
-      if (alles || !gal.offsetParent) return;
+      if (!gal.offsetParent) return;
+      const cs = getComputedStyle(gal);
       breed = gal.clientWidth;
-      gal.classList.remove("gal-kort");
-      items.forEach((it) => it.classList.remove("gal-weg"));
-      const rijen = innerWidth <= 700 ? 4 : 3;
-      const toppen = [...new Set(items.map((it) => it.offsetTop))].sort((a, b) => a - b);
-      if (toppen.length <= rijen) { meer.hidden = true; return; }
-      const grens = toppen[rijen];
-      items.forEach((it) => it.classList.toggle("gal-weg", it.offsetTop >= grens));
-      gal.classList.add("gal-kort");
-      meer.hidden = false;
+      const rijen = verdeel(breed, parseFloat(cs.getPropertyValue("--gal-h")) || 230, parseFloat(cs.columnGap) || 0);
+      const eerst = matchMedia(KORT).matches ? 4 : 3, kort = !alles && rijen.length > eerst;
+      gal.classList.add("gal-rijen");
+      rijen.forEach((rij, n) => items.slice(rij.van, rij.tot).forEach((it) => {
+        // een halve pixel speling, zodat afronding nooit een foto naar de volgende rij duwt
+        it.style.setProperty("--b", (+it.style.getPropertyValue("--r") * rij.hoog - .5).toFixed(2) + "px");
+        it.classList.toggle("gal-weg", kort && n >= eerst);
+      }));
+      meer.hidden = !kort;
     };
     gal.closest("details").__vorm = vorm;
     addEventListener("resize", () => { if (gal.clientWidth !== breed) vorm(); });
     document.addEventListener("cv-layout", vorm);
-    meer.querySelector("button").addEventListener("click", () => {
+    meer.addEventListener("click", () => {
       alles = true;
       const eerste = items.find((it) => it.classList.contains("gal-weg"));
-      items.forEach((it) => it.classList.remove("gal-weg"));
-      gal.classList.remove("gal-kort");
-      meer.hidden = true;
+      vorm();
       // de focus naar de eerste foto die erbij kwam, anders valt ze weg met de knop
       const knop = eerste && eerste.querySelector("button");
       if (knop) knop.focus({ preventScroll: true });
+    });
+    /* Sluiten loopt via de kopregel, dus met dezelfde beweging. Staat die boven het scherm,
+       dan eerst terug ernaartoe en dan pas dicht, zoals bij de masterproef: anders kromp de
+       pagina onder je weg en stond je plots bij KSA Herentals. */
+    dicht.addEventListener("click", () => {
+      const vak = gal.closest("details"), kop = vak.querySelector("summary");
+      const sluit = () => { if (!vak.open) return; kop.focus({ preventScroll: true }); kop.click(); };
+      const balk = (document.querySelector(".nav") || { offsetHeight: 0 }).offsetHeight;
+      if (kop.getBoundingClientRect().top >= balk) { sluit(); return; }
+      const rust = rustigMotion();
+      let klaar = false;
+      const verder = () => { if (klaar) return; klaar = true; removeEventListener("scrollend", verder); sluit(); };
+      addEventListener("scrollend", verder);
+      setTimeout(verder, rust ? 0 : 700);
+      vak.scrollIntoView({ behavior: rust ? "auto" : "smooth", block: "start" });
     });
   })();
 
@@ -1500,10 +1577,14 @@
     const img = sec && sec.querySelector(".mp-frame img");
     if (!sec || !knop || !vouw || !img) return;
     const rustig = () => matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
-    const zet = (open) => {
+    // dicht: niet te bereiken met het toetsenbord, wel te vinden met zoeken op de pagina (overgang.js)
+    const zoekt = "onbeforematch" in wortel && !!window.vindbaar;
+    const meld = zoekt ? window.vindbaar(vouw, () => zet(true), 500) : () => {};
+    const zet = (open, traag) => {
+      meld(open, traag);
       sec.classList.toggle("mp-dicht", !open);
       knop.setAttribute("aria-expanded", String(open));
-      if (open) vouw.removeAttribute("inert"); else vouw.setAttribute("inert", "");
+      vouw.toggleAttribute("inert", !open && !zoekt);
     };
     /* zelfde tempo en uitloop als de css (.mp-vouw): openen 700 ms, sluiten 500 ms */
     const EASE = "cubic-bezier(.32, .72, 0, 1)";
@@ -1516,7 +1597,7 @@
            de foto in haar hoverzoom (2 % groter), en dan eindigde de animatie
            op een te grote maat en schokte de foto daarna naar haar echte maat */
         const van = img.offsetHeight;
-        zet(open);
+        zet(open, !rust);
         if (rust || !img.animate) return;
         const naar = img.offsetHeight;
         bezig = true;
@@ -1601,6 +1682,8 @@
     toon(0);
   })();
 
+  // alles is gebouwd: wie aankomt, krijgt de pagina nu al te zien, zonder op de letters te wachten
+  if (wortel.classList.contains("komt-aan")) { koppen(); komAan(); }
 })();
 
 /* Webp die toch niet laadt (dec 2026, op Victors iPhone gezien: de waaiers toonden
