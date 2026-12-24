@@ -278,8 +278,19 @@ ul { padding: 0; list-style: none; }
 }
 :root[data-mode="light"] .nav-cv { --nav-ico: color-mix(in oklab, var(--nav-acc, var(--c-ink)) 80%, #000); }
 .nav-cv span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.nav-cv svg { color: var(--nav-ico, var(--nav-acc, currentColor)); transition: color .9s var(--ease-kleur), translate .2s var(--ease-hover); }
-@media (hover: hover) { .nav-cv:hover { border-color: rgb(var(--c-edge) / .5); } .nav-cv:hover svg { translate: 0 1px; } }
+.nav-cv svg { color: var(--nav-ico, var(--nav-acc, currentColor)); transition: color .9s var(--ease-kleur); }
+/* Downloaden (24 dec 2026, Victors vraag: zoals de andere knoppen in de menubalk). Bij hover zakt
+   enkel het pijltje een tikje; bij een klik valt het in het bakje, het bakje veert even mee en een
+   nieuw pijltje schuift van boven in (de svg knipt wat buiten haar vak valt). main.js zet .valt. */
+.nav-cv svg path { transition: transform .2s var(--ease-hover); }
+@media (hover: hover) { .nav-cv:hover { border-color: rgb(var(--c-edge) / .5); } .nav-cv:hover svg path:first-child { transform: translateY(1.5px); } }
+.nav-cv svg path:last-child { transform-origin: 12px 21px; }
+.nav-cv.valt svg path:first-child { animation: dl-pijl .62s var(--ease); }
+.nav-cv.valt svg path:last-child { animation: dl-bak .62s var(--ease); }
+@keyframes dl-pijl { 0% { transform: translateY(1.5px); } 38% { transform: translateY(9px); opacity: 0; } 39% { transform: translateY(-12px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes dl-bak { 0%, 30% { transform: none; } 45% { transform: scaleY(.8); } 70%, 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-cv.valt svg path { animation: none; } }
+:root[data-motion="reduce"] .nav-cv.valt svg path { animation: none; }
 
 /* ---------- Het briefje bij de downloadknop ----------
    Een melding bij het eerste bezoek (22 dec 2026, Victors keuze A uit drie): een kaartje

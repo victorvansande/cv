@@ -1611,3 +1611,12 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest('a[target="_blank"][href*="linkedin.com"]');
   if (a && matchMedia("(pointer: coarse)").matches) a.removeAttribute("target");
 }, true);
+
+/* ---------- Downloadknop in de menubalk ----------
+   Bij een klik valt het pijltje in het bakje (css onder "Downloaden", 24 dec 2026). */
+document.querySelectorAll(".nav-cv").forEach((k) => {
+  k.addEventListener("click", () => {
+    k.classList.remove("valt"); void k.offsetWidth; k.classList.add("valt");
+    setTimeout(() => k.classList.remove("valt"), 700);
+  });
+});

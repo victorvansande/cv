@@ -227,6 +227,9 @@ het ontwerp en over de stappen bij een wijziging.
   hij liet de keuze aan mij): een knop "← Mijn cv" zoals de taalkeuze, niet de tekstlink
   "← Terug naar cv", want een kader leest meteen als iets om op te klikken. De naam linkte
   al naar het cv, maar dat ziet niet iedereen.
+- **Het downloadknopje beweegt zoals de rest van de menubalk** (24 dec 2026, Victors vraag): bij
+  hover zakt het pijltje, bij een klik valt het in het bakje, dat even meeveert, en schuift er een
+  nieuw pijltje van boven in (0,62 s).
 - **Naar boven tijdens het uitglijden** (24 dec 2026, Victors vraag): op een iPhone stopt een tik
   tijdens het uitglijden van de pagina enkel het scrollen, zonder klik. De knop reageert daarom ook
   op het loslaten van de vinger (cv en hub).
