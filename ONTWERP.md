@@ -227,6 +227,11 @@ het ontwerp en over de stappen bij een wijziging.
   hij liet de keuze aan mij): een knop "← Mijn cv" zoals de taalkeuze, niet de tekstlink
   "← Terug naar cv", want een kader leest meteen als iets om op te klikken. De naam linkte
   al naar het cv, maar dat ziet niet iedereen.
+- **Het portret als afdruk** (24 dec 2026, Victors vraag: groter bekijken, maar geen foto over het
+  hele scherm): een klik op de pil laat het portret uit de pil groeien tot een vierkante afdruk op
+  fotopapier (lichte rand, onderaan breder, met de naam), die 2° scheef landt bij de naam, een
+  knipoog naar zijn analoge fotografie. Een klik, Escape of scrollen laat het terugkrimpen. Hoogstens
+  300 px: het portret is 400 px groot. Geen plaats of jaartal onder de foto: die zijn niet gekend.
 - **Bladeren in de lichtbak** (24 dec 2026, Victors vraag): een geopende foto uit de fotogalerij
   heeft links en rechts een stil pijltje (op gsm onderaan, naast het bijschrift), en volgt ook de
   pijltoetsen en een veeg. De lijst loopt rond. De diploma's openen zonder pijltjes. Bij het bladeren schuift de foto 12 px weg en

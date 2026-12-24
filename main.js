@@ -201,6 +201,55 @@
       if (pogingen++ === 0) { setTimeout(() => { img.src = "assets/victor-profiel.jpg?p=2"; }, 400); return; }
       pil.classList.add("weg");
     });
+    /* ---- Portret als afdruk ----
+       Het portret groeit uit de pil tot een vierkante afdruk met een lichte rand (zoals
+       fotopapier) en landt 2° scheef, in de buurt van de pil maar binnen het scherm. Een
+       klik, Escape of scrollen laat het terug in de pil krimpen. Het bestand is 400 px: de
+       afdruk blijft daarom hoogstens 300 px, scherp genoeg en zo bedoeld (Victors vraag). */
+    pil.addEventListener("click", () => {
+      if (document.querySelector(".afdruk")) return;
+      const stil = matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
+      const r = pil.getBoundingClientRect();
+      const rand = 10, onder = 30;                       // rand van het papier, onderaan iets breder
+      const z = Math.round(Math.min(300, innerWidth * 0.7, (innerHeight - 120) * 0.75));
+      const w = z + 2 * rand, h = z + rand + onder;
+      const cx = Math.min(innerWidth - w / 2 - 16, Math.max(w / 2 + 16, r.left + r.width / 2));
+      const cy = Math.min(innerHeight - h / 2 - 16, Math.max(h / 2 + 76, r.top + r.height / 2));
+      const laag = document.createElement("div"); laag.className = "afdruk-laag";
+      const kaart = document.createElement("div"); kaart.className = "afdruk"; kaart.setAttribute("aria-hidden", "true");
+      kaart.innerHTML = '<img src="assets/victor-profiel.jpg" alt="" /><span class="afdruk-onder" translate="no">Victor Van Sande</span>';
+      const im = kaart.firstChild;
+      Object.assign(kaart.style, { left: cx - w / 2 + "px", top: cy - h / 2 + "px", width: w + "px", height: h + "px" });
+      Object.assign(im.style, { position: "absolute", left: rand + "px", top: rand + "px", width: z + "px", height: z + "px", objectPosition: "41% 33%" });
+      document.body.append(laag, kaart);
+      // van de pil naar de afdruk: schaal en plaats via transform, de hoeken en het papier lopen mee
+      const sx = r.width / w, sy = r.height / h, dx = r.left - (cx - w / 2), dy = r.top - (cy - h / 2);
+      const van = { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, borderRadius: getComputedStyle(pil).borderRadius };
+      const naar = { transform: "translate(0, 0) scale(1) rotate(-2deg)", borderRadius: "4px" };
+      kaart.style.transformOrigin = "0 0";
+      const duur = stil ? 0 : 520, ease = "cubic-bezier(.32, .72, 0, 1)";
+      kaart.animate([van, naar], { duration: duur, easing: ease, fill: "forwards" });
+      im.animate([{ left: "0px", top: "0px", width: w + "px", height: h + "px" }, { left: rand + "px", top: rand + "px", width: z + "px", height: z + "px" }], { duration: duur, easing: ease });
+      pil.style.visibility = "hidden";
+      requestAnimationFrame(() => { laag.classList.add("aan"); kaart.classList.add("aan"); });
+      let dicht = false;
+      const sluit = () => {
+        if (dicht) return; dicht = true;
+        removeEventListener("scroll", sluit); document.removeEventListener("keydown", toets);
+        const r2 = pil.getBoundingClientRect();
+        const terug = { transform: `translate(${r2.left - (cx - w / 2)}px, ${r2.top - (cy - h / 2)}px) scale(${r2.width / w}, ${r2.height / h})`, borderRadius: getComputedStyle(pil).borderRadius };
+        laag.classList.remove("aan"); kaart.classList.remove("aan");
+        const d2 = stil ? 0 : 380;
+        im.animate([{ left: rand + "px", top: rand + "px", width: z + "px", height: z + "px" }, { left: "0px", top: "0px", width: w + "px", height: h + "px" }], { duration: d2, easing: ease, fill: "forwards" });
+        kaart.animate([naar, terug], { duration: d2, easing: ease, fill: "forwards" }).finished.then(() => {
+          pil.style.visibility = ""; kaart.remove(); laag.remove();
+        });
+      };
+      const toets = (e) => { if (e.key === "Escape") sluit(); };
+      laag.addEventListener("click", sluit);
+      addEventListener("scroll", sluit, { passive: true });
+      document.addEventListener("keydown", toets);
+    });
     const KOPX = 0.41, KOP = 0.33;          // plaats van het hoofd in de foto (0 tot 1)
     const ZOOM = 1;                         // zo ver mogelijk uitgezoomd: de foto vult net de breedte van de pil
     const meet = document.createElement("canvas").getContext("2d");

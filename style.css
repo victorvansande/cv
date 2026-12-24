@@ -586,6 +586,19 @@ ul { padding: 0; list-style: none; }
 /* de foto laadde niet (main.js): geen leeg kader tonen */
 .hero-pil.weg { display: none !important; }
 :root[data-motion="reduce"] .hero-pil { transition: none; transform: none; }
+/* Het portret als afdruk (24 dec 2026, Victors vraag: "iets groter bekijken, maar niet hier is
+   mijn foto in het groot"). Een klik op de pil laat het portret uit de pil groeien tot een
+   foto op fotopapier met een lichte rand, die een tikje scheef landt, als een afdruk die je
+   aangereikt krijgt. Een klik, Escape of scrollen laat het terugkrimpen. main.js, "Portret als afdruk". */
+.hero-pil.toon { pointer-events: auto; cursor: zoom-in; }
+@media (hover: hover) { .hero-pil.toon:hover { transform: scale(1.03); } }
+.afdruk-laag { position: fixed; inset: 0; z-index: 1002; background: rgb(6 5 5 / 0); cursor: zoom-out; transition: background .45s var(--ease); }
+.afdruk-laag.aan { background: rgb(6 5 5 / .35); }
+.afdruk { position: fixed; z-index: 1003; overflow: hidden; background: #f4efe9; pointer-events: none; box-shadow: var(--sch-groot); }
+.afdruk img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.afdruk-onder { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; padding: 0 12px 8px; font-size: var(--t-label); line-height: 1; color: #6b625a; opacity: 0; transition: opacity .3s .25s; }
+.afdruk.aan .afdruk-onder { opacity: 1; }
+@media print { .afdruk, .afdruk-laag { display: none; } }
 .hero-lead { text-wrap: pretty; font-size: var(--t-kop); color: var(--g-soft); max-width: 46ch; }
 .hero-lead [data-i18n="hero_role"] { color: var(--g-ink); font-weight: 600; }
 /* de doelrollen (review B1): onder de inleiding, de rollen zelf in de inktkleur */
