@@ -230,10 +230,14 @@
         const fx = pi.offsetWidth - pw, fy = pi.offsetHeight - ph;
         return (fx > 0.5 ? (-pi.offsetLeft / fx) * 100 : 50).toFixed(1) + "% " + (fy > 0.5 ? (-pi.offsetTop / fy) * 100 : 50).toFixed(1) + "%";
       };
-      const opPil = (q) => ({ left: q.left + "px", top: q.top + "px", width: q.width + "px", height: q.height + "px", borderRadius: getComputedStyle(pil).borderRadius, rotate: "0deg" });
-      const open = { left: L + "px", top: T + "px", width: w + "px", height: h + "px", borderRadius: "4px", rotate: "-2deg" };
+      /* De kaart staat op de pagina, niet op het scherm (24 dec 2026): wie snel verder scrolt
+         terwijl ze terugkrimpt, ziet ze nu mee schuiven en in de pil landen. Eerst vloog ze naar
+         de plek op het scherm waar de pil stond toen het sluiten begon. */
+      const sx0 = scrollX, sy0 = scrollY;
+      const opPil = (q) => ({ left: q.left + scrollX + "px", top: q.top + scrollY + "px", width: q.width + "px", height: q.height + "px", borderRadius: getComputedStyle(pil).borderRadius, rotate: "0deg" });
+      const open = { left: L + sx0 + "px", top: T + sy0 + "px", width: w + "px", height: h + "px", borderRadius: "4px", rotate: "-2deg" };
       const vol = { padding: "0px" }, papier = { padding: `${rand}px ${rand}px ${onder}px` };
-      Object.assign(kaart.style, open, papier, { boxSizing: "border-box" });
+      Object.assign(kaart.style, open, papier, { boxSizing: "border-box", position: "absolute" });
       im.style.objectPosition = "41% 33%";
       document.body.append(laag, kaart);
       const duur = stil ? 0 : 480, ease = "cubic-bezier(.32, .72, 0, 1)";
@@ -1052,13 +1056,16 @@
      menubalk de focus, zodat wie met het toetsenbord werkt ook boven staat. */
   const naarBoven = document.querySelector(".naar-boven");
   if (naarBoven) {
-    let toon = null;
+    let toon = null, klikWeg = false, vorigeY = scrollY;
     const zetBoven = () => {
-      const aan = wortel.dataset.view !== "compact" && scrollY > innerHeight * 1.5;
+      /* Na een klik vervaagt de knop meteen en blijft weg tot je weer naar beneden scrolt
+         (24 dec 2026, Victors vraag: rustiger dan een pijltje dat wegvliegt). */
+      if (scrollY > vorigeY + 2 || scrollY <= innerHeight * 1.5) klikWeg = false;
+      vorigeY = scrollY;
+      const aan = !klikWeg && wortel.dataset.view !== "compact" && scrollY > innerHeight * 1.5;
       if (aan === toon) return;
       toon = aan;
       naarBoven.classList.toggle("zichtbaar", aan);
-      if (!aan) setTimeout(() => { if (!toon) naarBoven.classList.remove("stijgt"); }, 450);
       naarBoven.toggleAttribute("aria-hidden", !aan);
       naarBoven.tabIndex = aan ? 0 : -1;
     };
@@ -1069,10 +1076,7 @@
     zetBoven();
     naarBoven.addEventListener("click", (e) => {
       e.preventDefault();
-      // het pijltje vliegt mee naar boven en blijft weg tot de knop verdwijnt (zetBoven); stopt
-      // iemand halverwege, dan komt het na 3 s terug
-      naarBoven.classList.add("stijgt");
-      clearTimeout(naarBoven._stijg); naarBoven._stijg = setTimeout(() => naarBoven.classList.remove("stijgt"), 3000);
+      klikWeg = true; zetBoven();
       scrollTo({ top: 0, behavior: geenBeweging() ? "auto" : "smooth" });
       const merk = document.querySelector(".nav a");
       if (merk) merk.focus({ preventScroll: true });

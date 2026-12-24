@@ -699,13 +699,6 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .naar-boven:hover { border-color: color-mix(in srgb, var(--knop-licht) 60%, transparent); }
 .naar-boven:hover .nb-pijl { transform: translateY(-2px); }
 
-/* Bij een klik vliegt het pijltje naar boven weg en komt er van onderen een nieuw in, zoals het
-   pijltje van de downloadknop in de menubalk (24 dec 2026, Victors vraag). main.js zet .stijgt. */
-.nb-pijl { display: inline-block; }
-.naar-boven.stijgt .nb-pijl { animation: nb-stijg .4s var(--ease) forwards; }
-@keyframes nb-stijg { 0% { transform: translateY(-2px); } 100% { transform: translateY(-14px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .naar-boven.stijgt .nb-pijl { animation: none; } }
-:root[data-motion="reduce"] .naar-boven.stijgt .nb-pijl { animation: none; }
 .naar-boven:active { scale: .97; }
 @media (max-width: 700px) {
   .naar-boven { padding: 0; width: 44px; justify-content: center; }
