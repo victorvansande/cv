@@ -10,8 +10,9 @@
    Dit script maakt daarvoor de omhulsels en de knoppen, de opmaak staat in style.css
    ("Gsm"). Er verhuist enkel html, er wordt niets gekopieerd behalve de vermelding bij
    een diploma: zo blijven de vertaling en de duur van main.js gewoon werken. Boven 700 px
-   doet het niets. Wie het venster daarna breder maakt, ziet de gewone opmaak: de
-   omhulsels tellen daar niet mee (display: contents). Zonder script staat alles open.
+   doet het niets. Wie het venster daarna breder maakt, of een grote gsm draait, krijgt de
+   gewone html terug (breekAf): met de omhulsels er nog in klopten selectors met > en + niet
+   meer, en stonden de stages in één smalle kolom. Zonder script staat alles open.
    De balk onderaan staat als gewone html in index.html.
    ============================================================ */
 (() => {
@@ -22,6 +23,8 @@
   let klaar = false, nr = 0;
   // [kopie, bron]: teksten die een andere tekst op de pagina volgen, ook na een taalwissel
   const volgt = [];
+  // hoe elke ingreep weer ongedaan gemaakt wordt
+  const terug = [];
   const volg = () => volgt.forEach(([kopie, bron]) => { kopie.innerHTML = bron.innerHTML; });
   const maak = (naam, klasse, eigenschappen = {}) => {
     const e = document.createElement(naam);
@@ -36,12 +39,14 @@
      links en knoppen daarin gewoon werken. */
   const laag = (rij, naam, dicht) => {
     const knop = maak("button", "lg-knop", { type: "button", "aria-expanded": "false", "aria-labelledby": metId(naam) });
+    terug.push(() => { knop.remove(); rij.classList.remove("lg", "open"); });
     if (dicht && dicht.length) {
       const vouw = maak("div", "lg-vouw"), binnen = maak("div");
       dicht[0].before(vouw);
       binnen.append(...dicht);
       vouw.append(binnen);
       knop.setAttribute("aria-controls", metId(vouw));
+      terug.push(() => vouw.replaceWith(...binnen.childNodes));
     }
     rij.classList.add("lg");
     rij.prepend(knop);
@@ -52,17 +57,20 @@
     alle("#ervaring .org .row, #opleiding .rows.paneel > .row, #ksa .rows > .row").forEach((rij) => {
       const vak = rij.lastElementChild, kop = een("h3, h4", vak);
       vak.classList.add("lg-vak");
+      terug.push(() => { vak.classList.remove("lg-vak"); rij.classList.remove("lg-stil"); });
       // de periode tussen twee functies heeft geen titel: twee regels, de rest na een tik
       if (!kop) { rij.classList.add("lg-stil"); laag(rij, een(".row-date", rij)); return; }
       const eer = een(".honour", vak);
       if (eer) {
         const regel = maak("p", "lg-kort"), tekst = maak("span", "honour");
         regel.append(tekst); kop.after(regel); volgt.push([tekst, eer]);
+        terug.push(() => regel.remove());
       }
       laag(rij, kop, alle(":scope > p:not(.tags):not(.lg-kort)", vak));
     });
     alle("#ervaring .org + .sub-block, #opleiding .rows.paneel + .sub-block").forEach((blok) => {
       blok.classList.add("lg-blok");
+      terug.push(() => blok.classList.remove("lg-blok"));
       laag(blok, een(".label", blok), [een(".rows", blok)]);
     });
   };
@@ -99,6 +107,7 @@
     });
     labels[0].before(seg);
     kies(0);
+    terug.push(() => { seg.remove(); vakken.forEach((v) => v.replaceWith(...v.childNodes)); over.classList.remove("over-tabs"); });
   };
 
   /* De stroken om te vegen: met het toetsenbord te bereiken, en dan met de pijltjes te
@@ -111,10 +120,16 @@
     if (kop) s.setAttribute("aria-labelledby", metId(kop));
   });
 
+  const breekAf = () => {
+    terug.splice(0).forEach((f) => f());
+    volgt.length = 0;
+  };
+
   const bouw = () => {
     stroken();
-    if (klaar || !smal.matches) return;
-    klaar = true;
+    if (smal.matches === klaar) return;
+    klaar = smal.matches;
+    if (!klaar) { breekAf(); return; }
     rijen(); tabjes(); volg();
   };
   bouw();

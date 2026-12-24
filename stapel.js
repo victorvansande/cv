@@ -183,7 +183,7 @@
         // op gsm klapt gsm.js rijen en lijsten in: op de achterkant staat alles open
         kopie.querySelectorAll(".lg-knop, .lg-kort, .seg").forEach((el) => el.remove());
         kopie.querySelectorAll(".lg-vouw > div, .lg-vouw, .tab-vak").forEach((el) => el.replaceWith(...el.childNodes));
-        [kopie, ...kopie.querySelectorAll(".lg")].forEach((el) => el.classList.remove("lg", "lg-stil", "lg-blok", "open"));
+        [kopie, ...kopie.querySelectorAll(".lg, .lg-vak")].forEach((el) => el.classList.remove("lg", "lg-stil", "lg-blok", "lg-vak", "open"));
         kopie.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
         kopie.querySelectorAll("[data-i18n]").forEach((el) => el.removeAttribute("data-i18n"));
         kopie.removeAttribute("data-i18n");

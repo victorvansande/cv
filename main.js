@@ -133,13 +133,21 @@
   hbPeil.setAttribute("aria-hidden", "true");
   hbPeil.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";
   document.body.append(hbPeil);
+  /* De hoogte van de balk onderaan, met het thuisstreepje erbij. Enkel opnieuw gemeten als het
+     scherm echt verandert: Safari maakt dat streepje pas ruimte zodra zijn adresbalk inschuift,
+     en dan versprong de hero onder je vinger. */
+  let balkHoog = 56, balkVoor = "";
+  const meetBalk = () => {
+    const nu = [innerWidth, hbPeil.offsetHeight, getComputedStyle(wortel).fontSize].join();
+    if (nu !== balkVoor) { const b = document.querySelector(".balk"); balkVoor = nu; balkHoog = (b && b.offsetHeight) || 56; }
+    return balkHoog;
+  };
   const heroVul = () => {
     const hb = document.querySelector(".hb"), beeld = hb && hb.querySelector(".hb-beeld");
     const hero = hb && hb.querySelector(".hero"), img = beeld && beeld.querySelector("img");
     if (!img || !hero) return;
-    const nav = document.querySelector(".nav"), onder = document.querySelector(".balk");
-    // op gsm de echte hoogte van de balk onderaan: met een thuisstreepje is die hoger dan 56 px
-    const kader = Math.max(0, hbPeil.offsetHeight - (nav ? nav.offsetHeight : 0) - ((onder && onder.offsetHeight) || 56));
+    const nav = document.querySelector(".nav");
+    const kader = Math.max(0, hbPeil.offsetHeight - (nav ? nav.offsetHeight : 0) - meetBalk());
     hb.style.setProperty("--hb-min", kader + "px");
     ["--hb-p", "--hb-h", "--hb-y", "--hb-o"].forEach((k) => hb.style.removeProperty(k));
     const tekst = hero.offsetHeight - parseFloat(getComputedStyle(hero).paddingTop);

@@ -488,8 +488,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
     vertaling, duur en vensters blijven werken. Een nieuwe rij in die hoofdstukken doet vanzelf
     mee; komt er een stage of certificaat bij, pas dan ook `stages_kort` of `cert_kort` aan.
   - de css staat onderaan `style.css` onder "Gsm: zo kort mogelijk", binnen
-    `@media screen`: op papier staat alles open. Boven 700 px staan de omhulsels op
-    `display: contents`. Let op met `+` in selectors: `.lg-kort` staat altijd in de html, ook
+    `@media screen`: op papier staat alles open. Wordt het venster breder dan 700 px (of
+    draait een grote gsm), dan haalt `gsm.js` alles weer weg (`breekAf`): wie er iets toevoegt,
+    zet in `terug` ook hoe het weer verdwijnt. Let op met `+` in selectors: `.lg-kort` staat altijd in de html, ook
     als hij verborgen is (zo werd de pc-versie eerst 12 px korter).
   - de balk onderaan is gewone html (`nav.balk` in `index.html`), en main.js duidt het
     hoofdstuk in beeld aan (`aria-current`), kleurt ze mee en legt er op iPhone en iPad het

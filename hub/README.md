@@ -98,7 +98,7 @@ Bonsai-almanak op het scherm van vandaag met een verzonnen bonsai (Kiko), zonder
 namen van wie hem kreeg (Victors vraag). Orbit zonder het uitlegvenster van het
 eerste bezoek ("Naar mijn taken" aangeklikt), Aligno op het laatste beeld van het
 huis op de startpagina ("Month 8", dat even blijft staan). Werden projecten
-bijgewerkt, fotografeer ze dan opnieuw (laatst op 16 dec 2026: cv, Orbit, Aligno,
+bijgewerkt, fotografeer ze dan opnieuw (het cv op 24 dec 2026; op 16 dec 2026 Orbit, Aligno,
 de masterproef, Gekkoo for Color en de Bierfeesten).
 
 Bewust niet opgenomen (Victors keuze, dec 2026): het streepkarton van KSA
