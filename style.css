@@ -1664,14 +1664,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .contact-list dd { margin: 0; font-weight: 500; font-size: var(--t-kop); text-align: right; overflow-wrap: anywhere; }
 .contact-list a { text-decoration: none; }
 .contact-list a::after { content: "\2192"; display: inline-block; margin-left: .35em; color: var(--g-acc); transition: transform .25s var(--ease); }
-/* Kopieer het gsm-nummer (23 dec 2026, Victors keuze): wie aan een pc zit, kan met tel:
-   niets. Het icoon wordt bij het kopiëren het vinkje van het mailmenu (main.js, "Kopieer nummer"). */
-.kopieer-nr { position: relative; display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 12px; vertical-align: middle; padding: 0; border: 1px solid rgb(var(--c-edge) / .25); border-radius: var(--r-s); background: none; color: var(--g-acc); cursor: pointer; transition: border-color .2s, color .2s; }
-.kopieer-nr::after { content: ""; position: absolute; inset: -8px; }
-@media (hover: hover) { .kopieer-nr:hover { border-color: var(--g-acc); } }
-.kopieer-nr:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 2px; }
-.kopieer-nr .mk-vink { margin: 0; }
-@media print { .kopieer-nr { display: none; } }
 .contact-list a:focus-visible::after { transform: translateX(4px); }
 @media (hover: hover) { .contact-list > div:hover a::after { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .contact-list a::after { transition: none; } }
@@ -2365,7 +2357,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 /* Een knop geeft mee als je hem indrukt: heel even 3 % kleiner. Met de losse
    eigenschap scale, zodat het niet botst met een transform die een knop al heeft. */
-:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl, .stack-pijl, .kopieer-nr, .lb-pijl):active:not(:disabled):not([aria-disabled="true"]) { scale: .97; }
+:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl, .stack-pijl, .lb-pijl):active:not(:disabled):not([aria-disabled="true"]) { scale: .97; }
 
 /* Mini-eclips in het knopje licht/donker: een zon en een echte maan (21 dec 2026,
    Victors keuze A "echte maan") die er in donker voor schuift en in licht wegschuift

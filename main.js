@@ -1517,18 +1517,3 @@ addEventListener("error", (e) => {
   });
 })();
 
-/* ---------- Kopieer nummer ----------
-   Naast het gsm-nummer bij Contact (23 dec 2026). Kopieert het nummer zoals het er staat,
-   en toont twee seconden het vinkje van het mailmenu. */
-document.addEventListener("click", (e) => {
-  const k = e.target.closest(".kopieer-nr"); if (!k) return;
-  const a = k.nextElementSibling, nr = a ? a.textContent.trim() : "";
-  const en = document.documentElement.lang === "en";
-  const klaar = () => {
-    const oud = k.innerHTML;
-    k.innerHTML = '<svg class="mk-vink" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
-    k.setAttribute("aria-label", en ? "Number copied" : "Nummer gekopieerd");
-    clearTimeout(k.__t); k.__t = setTimeout(() => { k.innerHTML = oud; k.setAttribute("aria-label", en ? "Copy number" : "Kopieer nummer"); }, 2000);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(nr).then(klaar, () => {});
-});

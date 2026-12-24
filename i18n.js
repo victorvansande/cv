@@ -424,8 +424,6 @@ window.I18N.enAria = {
   "Hoofdmenu": "Main menu",
   "Licht / donker": "Light / dark",
   "Instellingen": "Settings",
-  "Kopieer nummer": "Copy number",
-  "Nummer gekopieerd": "Number copied",
   "Lichte versie": "Light version",
   "Donkere versie": "Dark version",
   "Taal / Language": "Language / Taal",
