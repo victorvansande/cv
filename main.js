@@ -581,7 +581,8 @@
     const leesKleuren = () => { kleuren = blokken.map((b) => getComputedStyle(b).getPropertyValue("--g-bg").trim()); };
     // wie mee verkleurt: de laag zelf, het glas van de menubalk, "Naar boven" en de
     // grond onder de foto van Contact. De luiken en de panelen zijn doorschijnend.
-    const mee = [laag, nav, document.querySelector(".naar-boven"), document.querySelector(".ct-foto"), document.querySelector(".balk")];
+    const mee = [laag, nav, document.querySelector(".naar-boven")];
+    const grondOnder = document.querySelector(".ct-inhoud .contact"); // enkel op gsm, zie "Contact in de foto" in style.css
     const gsm = matchMedia(KORT); // daar kleeft de balk met de hoofdstukken onderaan
     /* Safari op de iPhone (vanaf versie 26) kleurt de strook achter het uur en die
        onder de adresbalk met de achtergrond van <body>, niet met de vaste laag: daar
@@ -647,7 +648,7 @@
       if (sleutel === vorig) return;
       vorig = sleutel;
       zetRand(t === 0 ? a : t === 1 ? b : `color-mix(in oklab, ${a}, ${b} ${(t * 100).toFixed(1)}%)`, t < 0.5 ? a : b);
-      for (const el of mee) {
+      for (const el of gsm.matches ? [...mee, grondOnder] : mee) {
         if (!el) continue;
         el.style.setProperty("--bg-a", a);
         el.style.setProperty("--bg-b", b);
@@ -677,7 +678,10 @@
     const plan = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; kleur(); }); };
     addEventListener("scroll", plan, { passive: true });
     addEventListener("resize", plan);
+    gsm.addEventListener("change", () => { vorig = ""; });
     addEventListener("cv-layout", plan);
+    // ook als een blok open- of dichtklapt zonder dat er gescrold wordt (24 dec 2026)
+    if (window.ResizeObserver) new ResizeObserver(plan).observe(document.body);
     // na een wissel tussen licht en donker veranderen alle kleuren, en bij de
     // terugkeer uit de compacte weergave staan de secties weer op hun plaats
     new MutationObserver(() => { leesKleuren(); vorig = ""; plan(); }).observe(wortel, { attributes: true, attributeFilter: ["data-mode", "data-view"] });
@@ -1187,6 +1191,7 @@
     const planKies = () => { if (!kiesRaf && wortel.dataset.view !== "compact") kiesRaf = requestAnimationFrame(() => { kiesRaf = 0; kies(); }); };
     addEventListener("scroll", planKies, { passive: true });
     addEventListener("resize", planKies);
+    if (window.ResizeObserver) new ResizeObserver(planKies).observe(document.body); // een blok dat open- of dichtklapt
     /* Een tik in het menu of in de balk onderaan: meteen het gekozen hoofdstuk, tot de pagina
        er is. Eerst lichtten onderweg alle hoofdstukken ertussen om de beurt op, elk in hun
        eigen kleur (24 dec 2026, Victors vraag: "niet schokkerig"). Wie zelf begint te
@@ -1497,34 +1502,32 @@
       const knop = eerste && eerste.querySelector("button");
       if (knop) knop.focus({ preventScroll: true });
     });
-    /* Sluiten loopt via de kopregel, dus met dezelfde beweging. Staat die boven het scherm,
-       dan eerst terug ernaartoe en dan pas dicht, zoals bij de masterproef: anders kromp de
-       pagina onder je weg en stond je plots bij KSA Herentals. */
-    dicht.addEventListener("click", () => {
-      const vak = gal.closest("details"), kop = vak.querySelector("summary");
-      const sluit = () => { if (!vak.open) return; kop.focus({ preventScroll: true }); kop.click(); };
-      const balk = (document.querySelector(".nav") || { offsetHeight: 0 }).offsetHeight;
-      if (kop.getBoundingClientRect().top >= balk) { sluit(); return; }
-      const rust = rustigMotion();
-      let klaar = false;
-      const verder = () => { if (klaar) return; klaar = true; removeEventListener("scrollend", verder); sluit(); };
-      addEventListener("scrollend", verder);
-      setTimeout(verder, rust ? 0 : 700);
-      vak.scrollIntoView({ behavior: rust ? "auto" : "smooth", block: "start" });
-    });
+    dicht.addEventListener("click", () => gal.closest("details").__sluit());
   })();
 
   /* ---- Uitklappen van de fotogalerij ----
      Een <details> springt open en dicht. Hier glijdt hij: de hoogte loopt
      vloeiend naar de nieuwe maat, de galerij komt een paar pixels omhoog en
      fadet in, en de waaier van kaartjes schuift samen en vervaagt in plaats
-     van in één beeld te verdwijnen. Dichtklappen gaat iets sneller, omdat
-     wie dichtklapt al verder wil. De waaier ligt tijdens de overgang los
-     (absoluut) op zijn oude plaats, anders verspringt de kopregel. */
+     van in één beeld te verdwijnen. De waaier ligt tijdens de overgang los
+     (absoluut) op zijn oude plaats, anders verspringt de kopregel.
+
+     Dichtklappen (24 dec 2026, Victor vond het stroef) is één beweging, over enkel het
+     stuk dat in beeld staat. Eerst liep de volle hoogte terug, tot 2200 px in 0,3 s: het
+     meeste daarvan zag je niet, en de rest viel in een paar beelden dicht. Met de knop
+     onderaan scrolde de pagina er bovendien eerst door alle foto's naar boven, en kwam wat
+     eronder stond daarna weer terug: heen, stop en terug.
+     Nu springt de pagina bij die knop in hetzelfde beeld naar de kop, en krijgt de galerij
+     een negatieve marge zodat ze op het scherm net staat waar ze stond. Die marge loopt
+     dan verder: de foto's schuiven omhoog en vervagen, wat eronder staat glijdt mee
+     rechtstreeks naar zijn plaats, en de kop komt op. Eén eigenschap, dus foto's, knop en
+     het volgende hoofdstuk bewegen altijd gelijk. */
   const rustigMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
   document.querySelectorAll("details.fold").forEach((d) => {
     const sum = d.querySelector(":scope > summary"), peek = d.querySelector(".fold-peek"), inh = d.querySelector(":scope > .gallery");
     if (!sum || !inh) return;
+    const onder = d.querySelector(":scope > .gal-meer");
+    const EASE = "cubic-bezier(.2, .8, .2, 1)", ZACHT = "cubic-bezier(.45, .05, .25, 1)"; // ZACHT: --ease-kleur, met een zachte start
     let anim = null;
     const zetPeek = () => {
       if (!peek) return;
@@ -1532,33 +1535,68 @@
       peek.style.left = (r.left - s.left) + "px"; peek.style.top = (r.top - s.top) + "px";
     };
     const klaar = () => {
-      d.classList.remove("fold-anim", "fold-sluit"); d.style.height = ""; d.style.overflow = "";
-      if (peek) { peek.style.left = peek.style.top = ""; peek.getAnimations().forEach((a) => a.cancel()); }
-      inh.getAnimations().forEach((a) => a.cancel());
+      d.classList.remove("fold-anim", "fold-sluit"); d.style.height = d.style.overflow = "";
+      sum.style.minHeight = wortel.style.overflowAnchor = "";
+      if (peek) peek.style.left = peek.style.top = "";
+      [d, peek, inh, onder, sum].forEach((el) => { if (el) el.getAnimations().forEach((a) => a.cancel()); });
       anim = null;
     };
     d.addEventListener("toggle", () => { if (d.open && d.__vorm && !anim) d.__vorm(); });
+    const speel = (el, beeld, duration, extra) => el && el.animate(beeld, { duration, easing: ZACHT, fill: "both", ...extra });
+    const sluit = (naarKop) => {
+      const van = anim ? d.getBoundingClientRect().height : d.offsetHeight;
+      if (anim) { anim.onfinish = null; anim.cancel(); klaar(); }
+      const vak = d.getBoundingClientRect(), kopVan = sum.offsetHeight;
+      d.open = false; zetPeek();
+      const naar = d.offsetHeight, kopNaar = sum.offsetHeight; // dicht is de kop hoger, want dan ligt de waaier erin
+      d.open = true;                                           // de inhoud blijft tot het einde staan
+      d.classList.add("fold-anim", "fold-sluit");
+      const duur = 560;
+      if (naarKop) {
+        sum.style.minHeight = kopNaar + "px";
+        const vol = d.offsetHeight, basis = parseFloat(getComputedStyle(inh).marginTop) || 0;
+        const marge = (hoogte) => basis - (vol - hoogte) + "px";
+        wortel.style.overflowAnchor = "none"; // anders schuift de browser zelf nog eens bij
+        inh.style.marginTop = marge(naar);
+        d.scrollIntoView({ behavior: "instant", block: "start" });
+        inh.style.marginTop = "";
+        const zicht = Math.max(0, Math.min(vak.bottom, innerHeight) - d.getBoundingClientRect().top);
+        anim = speel(inh, { marginTop: [marge(zicht), marge(naar)] }, duur);
+        speel(sum, { opacity: [0, 1] }, 300, { delay: 140, easing: "ease-out" });
+      } else {
+        d.style.overflow = "hidden";
+        anim = speel(d, { height: [Math.max(naar, Math.min(van, innerHeight - vak.top)) + "px", naar + "px"] }, duur);
+        speel(sum, { minHeight: [kopVan + "px", kopNaar + "px"] }, duur);
+      }
+      [inh, onder].forEach((el) => speel(el, { opacity: [1, 0] }, 260, { easing: "ease-out" }));
+      speel(peek, { opacity: [0, 1], transform: ["scale(.92) translateX(16px)", "none"] }, duur);
+      anim.onfinish = () => { d.open = false; klaar(); };
+    };
+    // de knop "Galerij sluiten" onder de foto's; staat de kop nog in beeld, dan klapt ze gewoon op haar plaats dicht
+    d.__sluit = () => {
+      if (!d.open || d.classList.contains("fold-sluit")) return;
+      const naarKop = sum.getBoundingClientRect().top < (document.querySelector(".nav") || { offsetHeight: 0 }).offsetHeight;
+      sum.focus({ preventScroll: true });
+      if (!rustigMotion() && d.animate) { sluit(naarKop); return; }
+      d.open = false;
+      if (naarKop) d.scrollIntoView({ behavior: "instant", block: "start" });
+    };
     sum.addEventListener("click", (e) => {
       if (rustigMotion() || !d.animate) return;
       e.preventDefault();
-      const open = !d.open;
+      if (d.open && !d.classList.contains("fold-sluit")) { sluit(false); return; }
       const van = anim ? d.getBoundingClientRect().height : d.offsetHeight;
       if (anim) { anim.onfinish = null; anim.cancel(); klaar(); }
-      if (open) zetPeek();
-      d.open = true;                                   // ook bij dichtklappen blijft de inhoud tot het einde staan
-      if (open && d.__vorm) d.__vorm();                // het contactblad kiest zijn rijen voor de hoogte gemeten wordt
-      if (!open) { d.open = false; zetPeek(); d.open = true; }
+      d.open = false; zetPeek(); const kopVan = sum.offsetHeight; d.open = true; // de waaier is enkel te meten als het blok dicht is
+      if (d.__vorm) d.__vorm();                // het contactblad kiest zijn rijen voor de hoogte gemeten wordt
       d.classList.add("fold-anim");
-      d.classList.toggle("fold-sluit", !open);
-      const naar = open ? d.offsetHeight : (() => { d.open = false; const h = d.offsetHeight; d.open = true; return h; })();
+      const naar = d.offsetHeight, kopNaar = sum.offsetHeight, duur = 420;
       d.style.overflow = "hidden";
-      const duur = open ? 420 : 300, ease = "cubic-bezier(.2, .8, .2, 1)";
-      anim = d.animate({ height: [van + "px", naar + "px"] }, { duration: duur, easing: ease });
-      inh.animate(open ? { opacity: [0, 1], transform: ["translateY(10px)", "none"] } : { opacity: [1, 0], transform: ["none", "translateY(6px)"] },
-        { duration: open ? duur : 200, easing: ease, fill: "both" });
-      if (peek) peek.animate(open ? { opacity: [1, 0], transform: ["none", "scale(.92) translateX(16px)"] } : { opacity: [0, 1], transform: ["scale(.92) translateX(16px)", "none"] },
-        { duration: open ? 220 : duur, easing: ease, fill: "both" });
-      anim.onfinish = () => { if (!open) d.open = false; klaar(); };
+      anim = d.animate({ height: [van + "px", naar + "px"] }, { duration: duur, easing: EASE });
+      sum.animate({ minHeight: [kopVan + "px", kopNaar + "px"] }, { duration: duur, easing: EASE });
+      inh.animate({ opacity: [0, 1], transform: ["translateY(10px)", "none"] }, { duration: duur, easing: EASE, fill: "both" });
+      if (peek) peek.animate({ opacity: [1, 0], transform: ["none", "scale(.92) translateX(16px)"] }, { duration: 220, easing: EASE, fill: "both" });
+      anim.onfinish = klaar;
     });
   });
 

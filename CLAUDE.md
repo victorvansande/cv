@@ -312,7 +312,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   uitzonderingen: de schakelaars (pil), de printer en zijn gleuf, de meetlat. Geen
   volledig ronde pillen (ook het portret is een afgeronde rechthoek, hoeken 14 %
   van de hoogte via `--pr`; ook in de PDF's en de linkafbeelding).
-  Open- en dichtklappen glijdt (main.js, "Uitklappen van de fotogalerij": hoogte, galerij fadet in, waaier schuift samen; 420 ms open, 300 ms dicht). Op gsm toont de fotogalerij een teller ("3 / 23") in plaats van de streepjes.
+  Open- en dichtklappen glijdt (main.js, "Uitklappen van de fotogalerij": hoogte, galerij fadet in, waaier schuift samen; 420 ms open, 560 ms dicht). Sluiten loopt enkel over het stuk dat in beeld staat (24 dec 2026): met "Galerij sluiten" springt de pagina in hetzelfde beeld naar de kop en houdt een negatieve marge de foto's op hun plaats, die dan verder loopt.
 - **Hover over de grote foto's** (sinds nov 2026, vervangt de glaslens, die
   op feedback te veel aandacht trok): in rust staat elke `.frame img` licht
   gedempt (`--gr`: minder verzadiging en contrast; in licht iets bleker in plaats
@@ -583,7 +583,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   420 px, korter bij een kort blok zoals de ingeklapte masterproef), gecentreerd op
   het moment dat de grens het midden van het scherm passeert. Ook de glazen
   menubalk tint mee (`--bg-live` op `.nav`). Zet die eigenschappen nooit op `<html>`:
-  dan herrekent elk beeld de stijl van de hele pagina. `body` krijgt dezelfde mengkleur
+  dan herrekent elk beeld de stijl van de hele pagina. Om dezelfde reden erven `--bg-a`, `--bg-b`, `--bg-t` en `--bg-live` niet (`@property`, 24 dec 2026): wie zo'n kleur in een kind of een `::before` nodig heeft, schrijft daar `inherit`. `body` krijgt dezelfde mengkleur
   rechtstreeks als `background-color` (`zetRand` in main.js, dec 2026): Safari op de iPhone
   kleurt daarmee de strook achter het uur en die onder de adresbalk, en die bleven anders
   beige. Achter het uur volstaat dat niet, want daar kleeft de menubalk: van een vast

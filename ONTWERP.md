@@ -299,7 +299,10 @@ het ontwerp en over de stappen bij een wijziging.
   Sinds 24 dec 2026 (Victors vraag) loopt elke rij tot de rechterrand, bij eender hoeveel
   foto's: de rijen worden samen verdeeld in plaats van een voor een. Eerst bleef de laatste
   foto soms alleen staan. Naast "Toon alle 37 foto's" staat "Galerij sluiten", die je
-  terugbrengt naar de kop van de galerij.
+  terugbrengt naar de kop van de galerij. Sluiten is één beweging van 0,56 s (Victor vond de
+  eerste versie stroef): de foto's vervagen en schuiven omhoog, wat eronder staat glijdt
+  rechtstreeks naar zijn plaats en de achtergrond verkleurt mee. Eerst scrolde de pagina door
+  alle foto's naar boven, stond ze even stil, en viel de galerij dan in 0,1 s dicht.
 - **Groepswerk staat erbij** (21 dec 2026, Victors vraag: "een kleine info-pill-achtig-iets"):
   een label met twee figuurtjes en "Groepswerk", naast de soort van het stuk en in het
   venster. In de vorm van een trefwoord (hoeken `--r-xs`, rand in het accent), geen volle

@@ -961,7 +961,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* tijdens het open- en dichtklappen (main.js) ligt de waaier los op zijn plaats */
 .fold > summary { position: relative; }
 .fold.fold-anim[open] .fold-peek { display: flex; position: absolute; pointer-events: none; }
-.fold.fold-sluit .fold-chev { transform: rotate(45deg); margin-bottom: 4px; }
+.fold.fold-anim > summary { align-content: flex-start; } /* op gsm loopt de kop over twee regels: de tekst blijft bovenaan */
+.fold.fold-sluit[open] .fold-chev { transform: rotate(45deg); margin-bottom: 4px; }
+.fold.fold-sluit > :is(.gallery, .gal-meer) { pointer-events: none; }
 .fold-chev {
   flex: none; width: 10px; height: 10px; margin: 0 6px 4px 4px;
   border-right: 1.5px solid var(--g-acc); border-bottom: 1.5px solid var(--g-acc);
@@ -2108,6 +2110,13 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
 /* de menubalk tint mee met de achtergrond eronder (even zwaar als de regel voor
    de eclips verderop, die daardoor blijft winnen: tijdens de wissel is de balk
    bijna dekkend) */
+/* Deze vier erven niet: anders herrekende elke nieuwe tint alle onderdelen van de menubalk, bij
+   elk beeld van het scrollen (24 dec 2026, gemeten: 5 van de 9 ms). Enkel het glas heeft ze nodig. */
+@property --bg-a { syntax: "*"; inherits: false; }
+@property --bg-b { syntax: "*"; inherits: false; }
+@property --bg-t { syntax: "*"; inherits: false; }
+@property --bg-live { syntax: "*"; inherits: false; }
+.nav::before { --bg-live: inherit; }
 :root.levend .nav { --bg-live: color-mix(in oklab, var(--bg-a, var(--c-bg)), var(--bg-b, var(--c-bg)) var(--bg-t, 0%)); }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   :root.levend:where(:not([data-view="compact"])) .nav::before { background: color-mix(in srgb, var(--bg-live) 40%, transparent); }
