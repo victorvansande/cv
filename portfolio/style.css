@@ -60,7 +60,7 @@
 .naam a { text-decoration: none; transition: color .2s ease; }
 .naam a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--r-l); }
 .naam a:focus-visible { outline: none; }
-.naam a:focus-visible::after { outline: 2px solid var(--acc); outline-offset: 4px; }
+.naam a:focus-visible::after { outline: 2px solid var(--acc); outline-offset: 3px; }
 .pijl { display: inline-block; margin-left: 6px; color: var(--acc); font-weight: 400; transition: transform .35s var(--ease); }
 .zin { margin: 4px 0 0; color: var(--soft); max-width: 60ch; text-wrap: pretty; }
 /* Groepswerk (dec 2026, Victors vraag): een klein label met een icoon, zoals een
@@ -204,7 +204,7 @@ dialog.reel:focus { outline: none; }
 .reel-kop button { width: 40px; height: 40px; border: 0; border-radius: var(--r-m); display: grid; place-items: center; cursor: pointer; color: var(--ink);
   background: color-mix(in srgb, var(--ink) 12%, transparent); -webkit-backdrop-filter: blur(14px) saturate(2.4) contrast(.6) brightness(.8); backdrop-filter: blur(14px) saturate(2.4) contrast(.6) brightness(.8); transition: background-color .3s ease; }
 @media (hover: hover) { .reel-kop button:hover { background: color-mix(in srgb, var(--ink) 22%, transparent); transition-duration: .14s; } }
-.reel-kop button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.reel-kop button:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
 .reel-speel :is(.i-speel, .i-opnieuw) { display: none; }
 .reel-speel[data-staat="speel"] .i-pauze, .reel-speel[data-staat="opnieuw"] .i-pauze { display: none; }
 .reel-speel[data-staat="speel"] .i-speel, .reel-speel[data-staat="opnieuw"] .i-opnieuw { display: inline; }

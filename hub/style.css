@@ -374,7 +374,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 /* De hele kaart is klikbaar via de link op de titel. */
 .k-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--r-l); }
 .k-link:focus-visible { outline: none; }
-.k-link:focus-visible::after { outline: 2px solid var(--acc); outline-offset: 6px; }
+.k-link:focus-visible::after { outline: 2px solid var(--acc); outline-offset: 3px; }
 
 .k-uitleg { margin: 0 0 16px; color: var(--soft); max-width: 60ch; text-wrap: pretty; }
 

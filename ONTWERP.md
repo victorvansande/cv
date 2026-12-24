@@ -237,6 +237,8 @@ het ontwerp en over de stappen bij een wijziging.
   de portfolio deden "Ook gemaakt →", "↓" en "Open in een nieuw tabblad ↗" niets); (2) elke knop veert
   bij indrukken 3 % in, ook het kruisje van de lichtbak en de knoppen in de balk van hub en portfolio;
   (3) een sluitknop toont bij hover een helderdere rand (het kruisje van de lichtbak deed niets).
+  (4) de focusring (Tab) staat overal 3 px van de knop (eerst 0 tot 6 px), behalve waar een vak hem
+  zou wegknippen: de achterkant van een compacte kaart (4 px) en de bladen in het venster van de portfolio (−3 px).
   De pijltjes bij de citaten en in de lichtbak schuiven bij hover 2 px in hun richting, zoals op de
   compacte kaarten. Verder krijgt niets een eigen beweging: elke knop veert al bij indrukken, en meer
   zou de site druk maken.
