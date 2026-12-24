@@ -305,7 +305,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   (naar de Staggered Menu) zijn op Victors vraag weg. Een kop binnen een sectie (`.sub-head >
   .sec-sub`, Wat me drijft) staat in de titelletter, kleiner dan de sectietitel.
   Hoeken volgen één schaal (`--r-xs` 4, `--r-s` 6, `--r-m` 10, `--r-l` 12,
-  `--r-xl` 16 px, bovenaan `style.css`): trefwoorden xs, knoppen s, kleine beelden
+  `--r-xl` 16 px, bovenaan `style.css`): labels xs, knoppen s, kleine beelden
   en zwevende knoppen m (ook de zwevende menu's: het instellingenpaneel en het mailmenu), grote foto's en galerijkaarten l, grote vensters xl. Bewuste
   uitzonderingen: de schakelaars (pil), de printer en zijn gleuf, de meetlat. Geen
   volledig ronde pillen (ook het portret is een afgeronde rechthoek, hoeken 14 %
@@ -752,10 +752,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `i18n.js`: overal dezelfde hover (onderlijn
   naar het accent, tekst helderder, pijltje schuift 2 px schuin mee). De link breekt niet
   (`white-space: nowrap`), anders stond het pijltje alleen op de volgende regel.
-- **Trefwoorden** (`.tags span`) staan zonder hekje. Bij hover enkel een
-  toestand zonder overgang (tekst naar inkt, rand naar 55 % accent): het zijn
-  labels, geen knoppen, dus geen beweging die een klik belooft. De fotogalerij vervaagt
-  links en rechts (mask-image).
+- **Trefwoorden** (`p.tags`, sinds 24 dec 2026 Victors keuze B): halfvette woorden op een
+  regel met het pilletje uit het logo ertussen, in het accent van het hoofdstuk; zonder hekje,
+  rand of hover, want het zijn labels en geen knoppen. Het pilletje is `::before` van elk woord:
+  de regel schuift `--x` naar links en wordt daar afgeknipt (`clip-path`), zodat er nooit een
+  pilletje aan het begin van een regel staat. Zet een spatie tussen de spans (die telt mee in de
+  marge van het pilletje). Een regel bij hoog contrast en bij afdrukken staat in die blokken.
 - **Beschrijvingen voor schermlezers**: de Engelse alt-teksten staan per
   bestandsnaam in `I18N.enAlt`, de Engelse labels van knoppen zonder tekst in
   `I18N.enAria` (onderaan `i18n.js`); `vertaalLabels()` in `main.js` zet ze bij

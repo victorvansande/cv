@@ -297,7 +297,7 @@ het ontwerp en over de stappen bij een wijziging.
   alle foto's naar boven, stond ze even stil, en viel de galerij dan in 0,1 s dicht.
 - **Groepswerk staat erbij** (21 dec 2026, Victors vraag: "een kleine info-pill-achtig-iets"):
   een label met twee figuurtjes en "Groepswerk", naast de soort van het stuk en in het
-  venster. In de vorm van een trefwoord (hoeken `--r-xs`, rand in het accent), geen volle
+  venster. In de vorm van een klein label (hoeken `--r-xs`, rand in het accent), geen volle
   pil, zonder hover: het is een label en geen knop. Bij De Kokerjuffer, de twee stukken van
   Struddy, De communicatiestrateeg en VR in fashion. De andere stukken zijn geen
   groepswerk (Victor bevestigde dat voor de pH-infographic, de brochure, Persona van een
@@ -377,6 +377,18 @@ het ontwerp en over de stappen bij een wijziging.
   twee kolommen zoals de vaardigheden erboven. Eerst waren het vakjes van ongelijke breedte op
   twee rafelige rijen, met een gat erboven. Op gsm stond ze al zo. In de PDF's blijven het
   vakjes op drie volle rijen (zie hieronder): voor een lijst is de zijkolom te vol.
+- **Trefwoorden als regel met pilletjes** (24 dec 2026, Victors keuze B uit drie, met de vraag
+  om het "ineens gelijk" te trekken op de pc): halfvette woorden in de gewone letter, met het
+  pilletje uit het logo ertussen in het accent van het hoofdstuk (`.tags`). Bij Gekkoo, de
+  masterproef en KSA, op pc en gsm; in de ingeklapte rijen op gsm niet vet, want daar staat de
+  titel er vlak boven. Eerst waren het omrande vakjes van ongelijke breedte, die onaf oogden
+  ("Deze blokjes komen niet mooi uit"): de rijen rafelden. Een gewone lijst wou hij niet. Niet
+  gekozen: A, dezelfde regel in de titelletter (valt het meest op), en C, geen aparte
+  trefwoorden maar de kernwoorden gemarkeerd in de tekst zelf (kort, maar "Storytelling",
+  "UI-design" en "Sociale media" vielen weg, en daar scant een recruiter op). Afgevallen voor
+  het tonen: één label in vakken (leek op tabjes) en reuzeletters (werkt enkel bij de
+  masterproef). Bij de masterproef staat Post-truth voor Epistemisch vertrouwen, zodat de twee
+  regels even lang zijn.
 - **Correcte informatie als drijfveer** (dec 2026, Victors vraag): de interesse
   achter het onderwerp van de masterproef (correct geïnformeerd zijn,
   misinformatie herkennen en tegengaan) staat als vierde kaart onder "Wat me
@@ -578,8 +590,8 @@ schermen (iPhone 13). Op de pc veranderde niets (vergeleken op vijf breedtes).
 
 - **Eerst de kern, de rest na een tik.** Elke functie en opleiding is een rij met periode,
   titel en trefwoorden, met een pijltje zoals bij de fotogalerij. Stages en certificaten
-  zitten achter één regel. De trefwoorden zijn daar gewone tekst met een punt ertussen:
-  als vakjes naast een pijltje leken ze op knoppen.
+  zitten achter één regel. De trefwoorden zijn daar gewone tekst met het pilletje ertussen
+  (eerst een punt): als vakjes naast een pijltje leken ze op knoppen.
 - **Een balk onderaan met de vijf hoofdstukken**, onder de duim, in hetzelfde glas als de
   menubalk en met het hoofdstuk in beeld in zijn eigen accent. Ze vervangt het hamburgermenu
   én "Naar boven" (een tik op de naam brengt je ook bovenaan).
@@ -748,7 +760,7 @@ een donkere grond aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:ro
 | Element | Gedrag | Waarom |
 |---|---|---|
 | Klikbare knoppen (`.btn`, `.doc-btn`, `.gal-btn`, `.ref-citeer`, en de min en de plus bij Tekstgrootte) | Grainient bij hover: een korrelig verloop uit tinten van het accent van het hoofdstuk (in de instellingen dat van het hoofdstuk in beeld) loopt zacht in en staat dan stil (dec 2026; eerst golfde het door de knop). Nooit in rust, ook niet bij de referenties | Een knop mag tonen dat hij iets doet; dezelfde reactie overal, zodat de hover van de ene knop nooit op de rust van een andere lijkt |
-| Trefwoorden (`.tags span`) | "Stil": tekst naar inktkleur, rand naar 55 % accent, zonder overgang | Labels, geen knoppen; beweging zou een klik beloven |
+| Trefwoorden (`.tags`) | Niets, ook geen kleur bij hover (tot 24 dec 2026 kleurden de rand en de tekst mee) | Labels, geen knoppen; een reactie zou een klik beloven |
 | Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
@@ -814,7 +826,7 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
   rij (Opleidingen, KSA, stages, certificaten) op dezelfde lijn, een derde van de
   breedte; ook Gekkoo en de drie troeven bij Portfolio volgen die derden.
 - **Tussenruimtes in stappen van 4** (4, 8, 12, 16, 20, 24, 28, 36, 40, 48, 64), met 2
-  en 6 enkel binnen kleine onderdelen zoals trefwoorden.
+  en 6 enkel binnen kleine onderdelen zoals labels.
 - **Icoonknoppen in de menubalk:** 40 × 36 px met een icoon van 18 px, op cv en hub.
 - **Vier curves:** `--ease` (gewoon), `--ease-hover`, `--ease-glij` (grote vlakken, open
   en dicht), `--ease-kleur` (een kleur die verschuift).
@@ -1059,7 +1071,9 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
 
 ### Trefwoorden toevoegen
 
-- In een `.tags`-lijst als `<span>`, zonder hekje en zonder eigen animatie.
+- In een `<p class="tags">` als `<span>`, met een spatie tussen de spans (anders plakken de
+  woorden aan elkaar bij kopiëren en voor wie de tekst machinaal leest), zonder hekje en zonder
+  eigen animatie. Het pilletje ertussen komt vanzelf en staat nooit aan het begin van een regel.
 - Een tool bij Over mij is een `<li>` in `.list-2.tools`, liefst per twee, zodat de laatste rij
   vol is.
 

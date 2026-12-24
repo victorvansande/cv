@@ -63,8 +63,8 @@
 .naam a:focus-visible::after { outline: 2px solid var(--acc); outline-offset: 3px; }
 .pijl { display: inline-block; margin-left: 6px; color: var(--acc); font-weight: 400; transition: transform .35s var(--ease); }
 .zin { margin: 4px 0 0; color: var(--soft); max-width: 60ch; text-wrap: pretty; }
-/* Groepswerk (dec 2026, Victors vraag): een klein label met een icoon, zoals een
-   trefwoord op het cv. Het zegt iets, het doet niets: dus geen hover en geen beweging. */
+/* Groepswerk (dec 2026, Victors vraag): een klein label met een icoon.
+   Het zegt iets, het doet niets: dus geen hover en geen beweging. */
 .groep {
   display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px;
   border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); border-radius: var(--r-xs);

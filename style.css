@@ -16,7 +16,7 @@
 /* ---------- Tokens ---------- */
 :root {
   /* Eén schaal voor alle hoeken, afgestemd op de grootte van het element:
-     xs voor trefwoorden en labels, s voor knoppen, m voor kleine beelden en
+     xs voor labels, s voor knoppen, m voor kleine beelden en
      zwevende knoppen, l voor de grote foto's en galerijkaarten. Het portret volgt zijn eigen hoogte
      (--pr, 14 %), wat op de pc op ongeveer l uitkomt. */
   --r-xs: 4px; --r-s: 6px; --r-m: 10px; --r-l: 12px; --r-xl: 16px;
@@ -35,7 +35,7 @@
      Het instellingenpaneel gebruikt dezelfde maten in px, want het zoomt niet mee.
      Nakijken: tools/ontwerp.js. Zie ONTWERP.md, "Vaste maten". */
   --t-label: .78rem;   /* 12,5  labels in hoofdletters, duur, kleinste noot */
-  --t-klein: .83rem;   /* 13,3  bijschriften, trefwoorden, kleine datums */
+  --t-klein: .83rem;   /* 13,3  bijschriften, kleine datums */
   --t-ui: .9rem;       /* 14,4  menu, kleine knoppen, datums, bijtekst */
   --t-knop: .94rem;    /* 15    knoppen, tekst in kaarten en kolommen */
   --t-basis: 1rem;     /* 16    lopende tekst */
@@ -864,15 +864,19 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    naast en een lange niet, en stond de knop telkens elders (Victors vraag) */
 @media (max-width: 700px) { .row-foot .honour { flex-basis: 100%; } }
 
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-/* Trefwoorden zijn labels, geen knoppen: bij hover springen tekst en rand
-   naar hun toestand en terug, zonder overgang. Elke beweging zou een klik
-   beloven die er niet is. */
-.tags span {
-  font-size: var(--t-klein); padding: 2px 8px; border: 1px solid var(--g-line); color: var(--g-soft);
-  border-radius: var(--r-xs); cursor: default;
-}
-@media (hover: hover) { .tags span:hover { color: var(--g-ink); border-color: color-mix(in oklab, var(--g-acc) 55%, var(--g-line)); } }
+/* Trefwoorden: halfvette woorden op een regel, met het pilletje uit het logo ertussen in het
+   accent van het hoofdstuk (24 dec 2026, Victors keuze B uit drie; eerst omrande vakjes van
+   ongelijke breedte, waardoor de rijen rafelden). Het zijn labels, geen knoppen: geen rand en
+   geen hover. Elk woord draagt zijn pilletje voor zich, in --x ruimte; de hele regel schuift die
+   ruimte naar links en wordt daar afgeknipt, zodat er nooit een pilletje aan het begin van een
+   regel staat, hoe de woorden ook breken. Een woord breekt niet (inline-block), en balance
+   houdt de regels even lang. */
+p.tags { --x: 1.05em; margin: 12px 0 0 calc(var(--x) * -1); clip-path: inset(0 0 0 var(--x)); font-size: var(--t-ui); line-height: 1.7; font-weight: 600; color: var(--g-ink); text-wrap: balance; }
+p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
+.tags span { display: inline-block; }
+/* op de basislijn en zo hoog als een hoofdletter, zoals .merk-pil; links minder marge, want daar
+   staat ook nog de spatie. De twee marges en de breedte zijn samen --x. */
+.tags span::before { content: ""; display: inline-block; width: .29em; height: .65em; margin: 0 .48em 0 .28em; border-radius: .1em; background: var(--g-acc); }
 /* Over mij: talen links, vaardigheden en tools rechts eindigen op dezelfde lijn (Victors
    vraag, dec 2026). Sinds de tools ook een lijst met lijnen zijn (24 dec 2026, zijn akkoord op
    een voorbeeld), is nu eens de linkse kolom de langste en dan weer de rechtse. Is het de
@@ -1109,13 +1113,12 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* ---------- Masterproef ---------- */
 .thesis { padding-top: 40px; }
 /* Het accent maakt hier het onderscheid tussen de onderdelen: de cijfers, de
-   streepjes bij de bevindingen, de namen van de promotoren en de randen van de
+   streepjes bij de bevindingen, de namen van de promotoren en de pilletjes tussen de
    trefwoorden. De knop blijft zoals elders. */
 .thesis .numbers dt { color: var(--g-acc); }
 /* de titel van de masterproef in het accent, zoals het label erboven (Victors vraag, nov 2026) */
 .thesis .sec-sub { color: var(--g-acc); }
-.thesis .tags span { border-color: color-mix(in srgb, var(--g-acc) 40%, transparent); }
-@media (hover: hover) { .thesis .tags span:hover { border-color: var(--g-acc); } }
+.thesis p.tags { margin-top: 16px; }
 .thesis-grid { margin-top: 16px; }
 
 /* ---------- Masterproef uitklappen ("Spiegeling") ----------
@@ -1536,6 +1539,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   .paneel.paneel { background: none; padding: 0; border-radius: 0; }
   .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
   .contact { break-inside: avoid; }
+  .tags span::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
   .row, .org-head, .contact-list > div, .langs > *, .thesis-find li { break-inside: avoid; }
   .sec-head, h2, h3, h4 { break-after: avoid; }
   a { color: inherit; }
@@ -2260,6 +2264,7 @@ img.foto-weg { visibility: hidden; }
   .taal-lat i.aan { background: CanvasText; border-color: CanvasText; forced-color-adjust: none; }
   .ess-stip::before { background: GrayText; forced-color-adjust: none; }
   .ess-stip[aria-current="true"]::before { background: Highlight; }
+  .tags span::before { background: CanvasText; forced-color-adjust: none; }
 }
 
 /* ---------- Ontwikkelen: de opening ----------
@@ -2395,13 +2400,12 @@ img.foto-weg { visibility: hidden; }
     rotate: 45deg; transition: rotate .32s var(--ease-glij), translate .32s var(--ease-glij);
   }
   .lg.open > .lg-vak > :is(h3, h4)::after, .lg-blok.open > .label::after, .lg-stil.open > .row-when::after { rotate: -135deg; translate: 0 5px; }
-  /* de trefwoorden worden de samenvatting: gewone tekst in plaats van vakjes, voor de rest */
-  .lg-kort, .lg .tags { display: block; margin-top: 2px; padding-right: 36px; font-size: var(--t-ui); line-height: 1.5; color: var(--g-dim); }
+  /* de trefwoorden worden de samenvatting, voor de rest: met dezelfde pilletjes, maar niet vet,
+     want de titel van de rij staat er vlak boven */
+  .lg-kort, .lg .tags { display: block; margin-top: 2px; padding-right: 36px; font-size: var(--t-ui); font-weight: 400; text-wrap: wrap; line-height: 1.5; color: var(--g-dim); }
   .lg .lg-vak > .lg-kort { margin-top: 2px; }
   .lg .lg-kort .honour { font-size: inherit; }
   .lg .lg-vouw .honour { display: none; }
-  .lg .tags span { padding: 0; border: 0; font-size: inherit; color: inherit; }
-  .lg .tags span + span::before { content: " · "; }
   .lg-vak > .lg-vouw { order: 3; }
   .lg .lg-vouw p { margin-top: 8px; }
   .lg .lg-vouw .row-foot { margin-top: 12px; margin-bottom: 4px; }
