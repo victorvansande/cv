@@ -2193,8 +2193,11 @@ img.foto-weg { visibility: hidden; }
    Regel voor de hele site (dec 2026, Victors keuze C "Paneel" bij Ervaring): wordt
    een sectie druk, dan krijgt het blok dat bij elkaar hoort een vlak in een
    donkerdere tint van de eigen grondkleur (nooit van het accent: bij Over mij gaf
-   6 % roze in het mintgroen een grijsroze vlak, Victors opmerking dec 2026; in
-   licht 5 % zwart, in donker 30 %), hoeken van een grote foto (--r-l), en vervalt
+   6 % roze in het mintgroen een grijsroze vlak, Victors opmerking dec 2026). In donker is
+   dat 18 % zwart. In licht maakte 5 % zwart er vuil grijs van (Victor, 24 dec 2026: "wat vies
+   grijs ipv een variant op roze/rood"), dus daar is het een laagje van dezelfde toon, dieper en
+   voller. main.js geeft de grond van het hoofdstuk in beeld (--vlak-grond), zodat het vlak mee
+   verkleurt als het volgende hoofdstuk begint. Hoeken van een grote foto (--r-l), en vervalt
    de lijn erboven. Wat ernaast hoort (de stages, de certificaten, Wat me drijft)
    blijft los op de grond staan. Zo scheidt een vlak de blokken in plaats van nog
    een lijn. Nu: Gekkoo (Ervaring), de drie diploma's (Opleidingen) en talen,
@@ -2204,6 +2207,11 @@ img.foto-weg { visibility: hidden; }
 .paneel .row:last-child, .rows.paneel > .row:last-child { border-bottom: 0; }
 .cols-2.paneel, .numbers.paneel { padding: 24px 28px 28px; }
 :root[data-mode="light"] .paneel { background: rgb(0 0 0 / .05); }
+@supports (color: oklab(from red l a b)) {
+  :root[data-mode="light"] :is(.paneel, .pillar) { --vlak: oklab(from var(--vlak-grond, var(--g-bg)) .6 calc(a * 5) calc(b * 5) / .1); }
+  :root[data-mode="light"] .paneel { background: var(--vlak); transition: background-color .9s var(--ease-kleur); }
+}
+@property --vlak-grond { syntax: "*"; inherits: false; }
 /* de labels een tikje dieper, zodat ze op het donkerdere vlak 4,5:1 houden (een
    --g-acc die zichzelf mengt, kan niet: dat is een kringverwijzing) */
 :root[data-mode="light"] .paneel .label { color: color-mix(in oklab, var(--g-acc) 88%, #000); }
@@ -2465,7 +2473,7 @@ img.foto-weg { visibility: hidden; }
   }
   .sec .cols-3::-webkit-scrollbar { display: none; }
   .sec .cols-3 > .pillar { flex: 0 0 74%; scroll-snap-align: start; padding: 16px; border: 0; border-radius: var(--r-l); background: rgb(0 0 0 / .18); }
-  :root[data-mode="light"] .sec .cols-3 > .pillar { background: rgb(0 0 0 / .05); }
+  :root[data-mode="light"] .sec .cols-3 > .pillar { background: var(--vlak, rgb(0 0 0 / .05)); transition: background-color .9s var(--ease-kleur); }
 
   /* ---- 5. Korter ---- */
   /* titels: allemaal de maat die KSA Herentals al had */

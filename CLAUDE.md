@@ -413,7 +413,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
     strookje voor Safari onder. Wie een menu-item toevoegt of hernoemt, past ook de balk aan.
     In een icoon krijgt enkel het hoofdvlak `class="vul"`. Een tik zet het hoofdstuk meteen
     vast (`onderweg` in main.js) tot de pagina er is.
-  `heroVul` laat de hero op gsm precies tussen de twee balken passen (`--hb-p`, `--hb-o`). De
+  `heroVul` laat de hero op gsm precies tussen de twee balken passen (`--hb-p`, `--hb-o`).
+  `meetBalk` rekent de plaats voor het thuisstreepje van de iPhone (34 px) enkel mee als er geen
+  adresbalk is (`100dvh` gelijk aan `100svh`), en een ResizeObserver meet opnieuw als ze pas na het
+  laden komt (24 dec 2026: de laatste regel stond achter de balk). Na te bootsen in Playwright met
+  `Emulation.setSafeAreaInsetsOverride`. De
   hamburger bestaat enkel nog van 701 tot 900 px. `viewport-fit=cover` staat aan
   voor de ruimte onder de balk (`env(safe-area-inset-bottom)`); daarom rekent `--gutter` met
   de inkeping van een liggende iPhone.
@@ -548,7 +552,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   een systeemkleur in het blok onderaan `style.css` (en in `hub/style.css`). Wie zo'n
   onderdeel toevoegt, zet het erbij. Testen: `forcedColors: "active"` in Playwright.
 - **Paneel** (dec 2026, Victors keuze C, als regel voor de hele site): een blok dat
-  druk oogt, staat op een zacht vlak (`.paneel`, doorschijnend zwart, nooit het accent: in licht 5 %, in donker 18 %; zo verkleurt het mee met de achtergrond; hoeken
+  druk oogt, staat op een zacht vlak (`.paneel`, nooit het accent: in donker 18 % zwart, in licht 10 % van een diepere, vollere toon van de grond in beeld, `--vlak` uit `--vlak-grond`, die main.js zet; 5 % zwart werd daar vies grijs, 24 dec 2026; op de portfolio dezelfde `--vlak`; hoeken
   `--r-l`, zonder bovenste en onderste lijn): nu Gekkoo (`.org.paneel`), de drie
   diploma's (`.rows.paneel`), de zes kerncijfers van de masterproef
   (`.numbers.paneel`, sinds 23 dec 2026, Victors keuze A) en talen, vaardigheden en tools bij Over mij

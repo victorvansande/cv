@@ -514,8 +514,10 @@ het ontwerp en over de stappen bij een wijziging.
   vraag om er een regel voor de hele site van te maken). Wordt een blok druk of
   onrustig (veel rijen met lijnen, trefwoorden en datums onder elkaar, of
   verschillende soorten inhoud naast elkaar), dan staat het op een zacht paneel:
-  een donkerdere tint van de grondkleur van het hoofdstuk (in licht 5 % zwart, in
-  donker 18 %, eerst 30: dat las bij Ervaring als zwart), nooit een tint van het accent (Victors regel, dec 2026: bij Over
+  een diepere tint van de grondkleur van het hoofdstuk (in licht een laagje van 10 % van
+  dezelfde toon, dieper en voller, in donker 18 % zwart, eerst 30: dat las bij Ervaring als
+  zwart). In licht was het eerst 5 % zwart, maar zwart op een bleke grond haalt er de kleur
+  uit: bij Ervaring las het als vies grijs in plaats van roze (Victor, 24 dec 2026). Nooit een tint van het accent (Victors regel, dec 2026: bij Over
   mij gaf 6 % roze in het mintgroen een grijsroze vlak dat er niet bij hoorde), hoeken `--r-l`, geen rand, en de
   bovenste en onderste lijn vallen weg (css `.paneel`, onderaan `style.css`). Zo
   leest het blok als één geheel en krijgt de rest lucht. Nu bij Ervaring (het blok
@@ -749,7 +751,8 @@ een donkere grond aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:ro
 - **Alles in beeld verkleurt mee** (dec 2026, Victors vraag: de luiken onderaan
   Portfolio bleven blauw terwijl de rest al rood was). De achtergrond is één laag die
   van kleur verandert, dus een vlak erop krijgt nooit een eigen effen kleur uit
-  `--g-bg`: het is doorschijnend zwart, wit of inkt (de luiken, `.paneel`, de lijnen),
+  `--g-bg`: het is doorschijnend zwart, wit of inkt (de luiken, de lijnen, `.paneel` in
+  donker), het volgt het hoofdstuk in beeld (`.paneel` in licht, met `--vlak-grond`),
   of het rekent met `--bg-a`, `--bg-b` en `--bg-t`. Wat nog in beeld staat als het
   volgende hoofdstuk begint en een accent draagt (het getal, het pijltje en het vlak
   achter de waaier op de luiken), volgt het accent van het hoofdstuk in beeld

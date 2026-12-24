@@ -17,6 +17,10 @@
   --verloop: linear-gradient(100deg, #2f485d, #5d7f9b);
   --vlak: rgb(0 0 0 / .05);
 }
+/* zoals .paneel op het cv: een diepere tint van de eigen grond, 5 % zwart werd grijs */
+@supports (color: oklab(from red l a b)) {
+  :root[data-mode="light"] { --vlak: oklab(from var(--bg) .6 calc(a * 5) calc(b * 5) / .1); }
+}
 :root[data-contrast="high"] { --soft: var(--ink); --dim: #bfc8d1; --line: #5d6a7c; }
 :root[data-contrast="high"][data-mode="light"] { --dim: #46505b; --line: #8094a7; }
 
@@ -90,7 +94,7 @@
 .breed.om > .stuk-t { grid-column: 1 / span 4; grid-row: 1; }
 
 /* ---------- Een uitgewerkte case ----------
-   Op het paneel van de site (doorschijnend zwart). Doel, aanpak en resultaat naast
+   Op het paneel van de site (--vlak). Doel, aanpak en resultaat naast
    elkaar; ook het latere werk voor Gekkoo en KSA krijgt deze vorm. */
 .case {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px var(--kolom);

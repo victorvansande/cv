@@ -133,18 +133,26 @@
      strook op de pc. De foto krijgt er de ruimte die de tekst overlaat, ook als dat minder
      is dan haar gewone hoogte. De sikkel (35 tot 84 % van de fotohoogte) schuift dan mee
      omhoog (--hb-o), zodat haar punt net achter de pil verdwijnt, zoals op een hoger scherm. */
-  const hbPeil = document.createElement("div");
-  hbPeil.setAttribute("aria-hidden", "true");
-  hbPeil.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";
-  document.body.append(hbPeil);
-  /* De hoogte van de balk onderaan, met het thuisstreepje erbij. Enkel opnieuw gemeten als het
-     scherm echt verandert: Safari maakt dat streepje pas ruimte zodra zijn adresbalk inschuift,
-     en dan versprong de hero onder je vinger. */
-  let balkHoog = 56, balkVoor = "";
+  const peil = (hoog) => {
+    const el = document.createElement("div");
+    el.setAttribute("aria-hidden", "true");
+    el.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;height:" + hoog + ";visibility:hidden;pointer-events:none";
+    document.body.append(el);
+    return el;
+  };
+  const hbPeil = peil("100svh"), hbNu = peil("100dvh"), hbOnder = peil("env(safe-area-inset-bottom, 0px)");
+  /* De hoogte van de balk onderaan, met de plaats voor het thuisstreepje van de iPhone erbij.
+     Die plaats telt zoals ze is met de adresbalk in beeld: schuift die in, dan maakt Safari er
+     34 px bij, en dan versprong de hero onder je vinger. Zonder adresbalk (de site vanaf het
+     beginscherm) is die 34 px er altijd, maar soms pas na de eerste meting: de laatste regel
+     stond daardoor achter de balk (Victor, 24 dec 2026). Vandaar de ResizeObserver hieronder. */
+  let streep = 0, streepBreed = 0;
   const meetBalk = () => {
-    const nu = [innerWidth, hbPeil.offsetHeight, getComputedStyle(wortel).fontSize].join();
-    if (nu !== balkVoor) { const b = document.querySelector(".balk"); balkVoor = nu; balkHoog = (b && b.offsetHeight) || 56; }
-    return balkHoog;
+    const b = document.querySelector(".balk"), nu = hbOnder.offsetHeight;
+    if (Math.abs(hbNu.offsetHeight - hbPeil.offsetHeight) < 2 || innerWidth > innerHeight) streep = nu;
+    else if (streepBreed !== innerWidth) streep = 0; // geladen met de adresbalk weg
+    streepBreed = innerWidth;
+    return b && b.offsetHeight ? b.offsetHeight - nu + streep : 56;
   };
   const heroVul = () => {
     const hb = document.querySelector(".hb"), beeld = hb && hb.querySelector(".hb-beeld");
@@ -205,6 +213,15 @@
   letters.then(koppen).then(komAan);
   addEventListener("resize", koppen);
   addEventListener("cv-layout", koppen);
+  // de plaats voor het thuisstreepje kwam later: bovenaan meteen, en verderop pas als Safari klaar is met schuiven
+  if (window.ResizeObserver) {
+    let streepKlok = 0;
+    new ResizeObserver(() => {
+      const voor = streep, kijk = () => { meetBalk(); if (streep !== voor) heroVul(); };
+      clearTimeout(streepKlok);
+      if (scrollY < 1) kijk(); else streepKlok = setTimeout(kijk, 400);
+    }).observe(hbOnder);
+  }
 
   /* ---- Portret in een pil naast de naam ----
      Rechts van "Victor" staat een pil met het portret, even hoog als de
@@ -632,12 +649,16 @@
       legStrook("boven", nav ? alsGlas(rgb) : rgb);
       legStrook("onder", gsm.matches && nav ? alsGlas(rgb) : null);
     };
-    let vorig = "";
+    let vorig = "", vlakGrond = "";
+    // de panelen: een diepere tint van de grond in beeld (css onder "Paneel"), één keer per hoofdstuk
+    const vlakken = document.querySelectorAll(".paneel, .pillar");
     const zet = (a, b, t) => {
       const sleutel = a + b + t.toFixed(3);
       if (sleutel === vorig) return;
       vorig = sleutel;
       zetRand(t === 0 ? a : t === 1 ? b : `color-mix(in oklab, ${a}, ${b} ${(t * 100).toFixed(1)}%)`, t < 0.5 ? a : b);
+      const grond = t < 0.5 ? a : b;
+      if (grond !== vlakGrond) { vlakGrond = grond; vlakken.forEach((v) => v.style.setProperty("--vlak-grond", grond)); }
       for (const el of gsm.matches ? [...mee, grondOnder] : mee) {
         if (!el) continue;
         el.style.setProperty("--bg-a", a);
