@@ -267,10 +267,15 @@
       // Chromium meldt zo'n tekst als flow-root, dus kijken naar de afkapping zelf
       if (!cs.webkitLineClamp || cs.webkitLineClamp === "none") return;
       const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.6;
-      const n = Math.floor((t.clientHeight + 1) / lh);
+      let n = Math.floor((t.clientHeight + 1) / lh);
+      /* Na het afkappen opnieuw kijken: met minder regels verdeelt de kaart haar plaats
+         anders, en dan bleef er op een liggende gsm soms nog een halve regel staan. */
+      for (; n >= 1; n--) {
+        t.style.setProperty("-webkit-line-clamp", String(n));
+        if (t.clientHeight + 1 >= Math.floor(n * lh)) return;
+      }
       // past er geen volledige regel, dan liever geen tekst dan een halve
-      if (n < 1) { t.hidden = true; return; }
-      t.style.setProperty("-webkit-line-clamp", String(n));
+      t.hidden = true;
     });
   };
   addEventListener("cv-layout", () => requestAnimationFrame(pasTekst));

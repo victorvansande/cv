@@ -27,7 +27,8 @@ Geen framework en geen build:
    en presentaties, met één link op de titel. Die draagt `data-stuk` (de naam in het
    adres, voor een document gelijk aan de bestandsnaam) en bij een document ook
    `data-paginas`, `data-voorproef` en `data-bytes`.
-3. **Eén zin** die zegt wat het is, met enkel feiten uit het stuk zelf.
+3. **Eén zin** die zegt wat het is, met enkel feiten uit het stuk zelf. Op gsm staat die zin bij
+   de papers in het venster en niet in de lijst (`.v-zin`, `main.js`).
 4. **Groepswerk?** Dan het label `.groep` in de regel met de soort. Enkel als het document
    of Victor het zegt, en zonder namen van anderen.
 5. **Het aantal** ophogen: `.titel-aantal`, de telling in `.springt`, `.luik-n` op het
@@ -35,7 +36,14 @@ Geen framework en geen build:
 6. Cache-versies `?v=N` ophogen bij wat wijzigt.
 
 Een uitgewerkte case (`.case`: doel, aanpak, resultaat) is bedoeld voor werk met een
-aantoonbaar resultaat, zoals later de stukken van Gekkoo en KSA.
+aantoonbaar resultaat, zoals later de stukken van Gekkoo en KSA. Op gsm zit dat deel achter een tik:
+neem dus ook de knop `.case-knop` en het omhulsel `.vouw` over, met een eigen `id`.
+
+## Gsm
+
+Tot 700 px veeg je door het ontwerpwerk en zijn de papers korte rijen (24 dec 2026). De balk
+onderaan, de lettermaten en het openklappen deelt deze pagina met de hub: zie `../hub/README.md`,
+"Gsm".
 
 ## Linkafbeelding
 

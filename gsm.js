@@ -73,7 +73,7 @@
     const over = een("#over-mij .cols-2.paneel");
     if (!over) return;
     over.classList.add("over-tabs");
-    const seg = maak("div", "seg", { role: "tablist" }), tabs = [], vakken = [];
+    const seg = maak("div", "seg", { role: "tablist", "aria-label": "Talen, vaardigheden en tools" }), tabs = [], vakken = [];
     const kies = (i, focus) => {
       seg.style.setProperty("--n", i);
       tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
@@ -101,7 +101,18 @@
     kies(0);
   };
 
+  /* De stroken om te vegen: met het toetsenbord te bereiken, en dan met de pijltjes te
+     schuiven. Enkel zolang het stroken zijn, op de pc staan de kaartjes naast elkaar. */
+  const stroken = () => alle(".sec .cols-3").forEach((s) => {
+    const kop = een("h2, .sub-head > h3", s.closest(".sub-block, .sec"));
+    if (!smal.matches) { ["tabindex", "role", "aria-labelledby"].forEach((k) => s.removeAttribute(k)); return; }
+    s.tabIndex = 0;
+    s.setAttribute("role", "group");
+    if (kop) s.setAttribute("aria-labelledby", metId(kop));
+  });
+
   const bouw = () => {
+    stroken();
     if (klaar || !smal.matches) return;
     klaar = true;
     rijen(); tabjes(); volg();

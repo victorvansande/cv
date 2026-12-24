@@ -218,6 +218,47 @@
       zetAdres('filter', b.dataset.filter === 'alles' ? null : b.dataset.filter);
     });
   });
+  /* ---------- Kortere versie op gsm ----------
+     Tot 700 px is elke kaart een rij met het beeld klein, de soort en de titel; de uitleg en
+     de link klappen open na een tik (24 dec 2026, dezelfde lagen als op het cv, gsm.js daar).
+     Er staan twee links per kaart, de titel en de actie onderaan ("Open de app"), en telkens
+     draagt er één het adres: op gsm de actie, want daar opent de titel de rij. Een <a> zonder
+     href is geen link, ook niet voor het toetsenbord en schermlezers. Boven 700 px tellen de
+     knop en de omhulsels niet mee (style.css). Zonder dit script is de hele rij een link. */
+  var smal = matchMedia('(max-width: 700px)'), gebouwd = false;
+  function el(naam, klasse) { var e = document.createElement(naam); e.className = klasse; return e; }
+  function bouwRijen() {
+    gebouwd = true;
+    kaarten.forEach(function (k) {
+      var titel = k.querySelector('.k-titel'), adres = k.querySelector('.k-adres');
+      var uitleg = k.querySelector('.k-uitleg'), voet = k.querySelector('.k-voet');
+      var knop = el('button', 'k-knop'), vouw = el('div', 'vouw'), binnen = document.createElement('div'), actie = el('a', 'k-open');
+      titel.id = k.id + '-titel'; vouw.id = k.id + '-uitleg'; actie.id = k.id + '-open';
+      knop.type = 'button';
+      knop.setAttribute('aria-expanded', 'false');
+      knop.setAttribute('aria-labelledby', titel.id);
+      knop.setAttribute('aria-controls', vouw.id);
+      actie.setAttribute('aria-labelledby', actie.id + ' ' + titel.id); // "Open de app Orbit"
+      adres.before(actie); actie.append(adres);
+      uitleg.before(vouw); vouw.append(binnen); binnen.append(uitleg, voet);
+      k.prepend(knop);
+      k.classList.add('rij');
+      knop.addEventListener('click', function () { knop.setAttribute('aria-expanded', String(k.classList.toggle('open'))); });
+    });
+  }
+  function vormRijen() {
+    if (smal.matches && !gebouwd) bouwRijen();
+    if (!gebouwd) return;
+    kaarten.forEach(function (k) {
+      var titel = k.querySelector('.k-link'), actie = k.querySelector('.k-open');
+      var van = smal.matches ? titel : actie, naar = smal.matches ? actie : titel;
+      if (!van.hasAttribute('href')) return;
+      naar.setAttribute('href', van.getAttribute('href'));
+      van.removeAttribute('href');
+    });
+  }
+  if (kaarten.length) { vormRijen(); smal.addEventListener('change', vormRijen); }
+
   /* Een gedeelde link met ?filter=evenement (of app, gsm, jeugdwerk, werk) opent meteen
      met die filter (dec 2026). Een onbekende naam toont gewoon alles. */
   var gevraagd = /[?&]filter=([\w-]+)/.exec(location.search);
@@ -249,9 +290,32 @@
 
 /* Naar boven (dec 2026, Victors vraag): rechtsonder, pas zichtbaar als je meer dan
    anderhalve schermhoogte gescrold bent. Zolang hij verborgen is, krijgt hij geen
-   focus en leest een schermlezer hem niet. Na de sprong krijgt het merk de focus. */
+   focus en leest een schermlezer hem niet. Na de sprong krijgt het merk de focus.
+   Op gsm staat hij er niet: daar brengt de balk onderaan je naar boven, met een tik op
+   de pagina waar je bent. */
 (function () {
   var knop = document.querySelector('.naar-boven');
+  function omhoog() {
+    window.scrollTo({ top: 0, behavior: document.documentElement.dataset.motion === 'reduce' || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  /* Een tik tijdens het uitglijden van de pagina geeft op een iPhone geen klik: een knop
+     die vastzweeft, reageert daarom ook op het loslaten van de vinger (24 dec 2026, zoals op
+     het cv). Lang indrukken telt niet: dan opent de browser zijn eigen menu bij de link. */
+  function tikMeteen(k, mag) {
+    var raak = null;
+    k.addEventListener('touchstart', function (e) { var t = e.touches[0]; raak = [t.clientX, t.clientY, e.timeStamp]; }, { passive: true });
+    k.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0], van = raak;
+      raak = null;
+      if (!van || (mag && !mag()) || e.timeStamp - van[2] > 500 || Math.hypot(t.clientX - van[0], t.clientY - van[1]) > 12) return;
+      e.preventDefault(); k.click();
+    });
+  }
+  document.querySelectorAll('.onderbalk a').forEach(function (a) {
+    tikMeteen(a);
+    if (a.hasAttribute('aria-current')) a.addEventListener('click', function (e) { e.preventDefault(); omhoog(); });
+  });
+
   if (!knop) return;
   var toon = null, raf = 0, klikWeg = false, vorigeY = window.scrollY;
   function zet() {
@@ -273,19 +337,11 @@
   knop.addEventListener('click', function (e) {
     e.preventDefault();
     klikWeg = true; zet();
-    window.scrollTo({ top: 0, behavior: document.documentElement.dataset.motion === 'reduce' || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    omhoog();
     var merk = document.querySelector('.merk');
     if (merk) merk.focus({ preventScroll: true });
   });
-  /* Een tik tijdens het uitglijden van de pagina geeft op een iPhone geen klik: de knop
-     reageert daarom ook op het loslaten van de vinger (24 dec 2026, zoals op het cv). */
-  var raak = null;
-  knop.addEventListener('touchstart', function (e) { var t = e.touches[0]; raak = [t.clientX, t.clientY]; }, { passive: true });
-  knop.addEventListener('touchend', function (e) {
-    var t = e.changedTouches[0];
-    if (!raak || !knop.classList.contains('zichtbaar') || Math.hypot(t.clientX - raak[0], t.clientY - raak[1]) > 12) { raak = null; return; }
-    raak = null; e.preventDefault(); knop.click();
-  });
+  tikMeteen(knop, function () { return knop.classList.contains('zichtbaar'); });
 })();
 
 /* Webp die toch niet laadt (dec 2026, op Victors iPhone gezien: de waaiers toonden

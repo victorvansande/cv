@@ -24,7 +24,7 @@
      op: vijf megabyte voor wie enkel even wou kijken. Daarom eerst de eerste pagina's als
      jpg; pas de knop onderaan haalt het hele bestand. Een beeld staat er op volle breedte. */
   const v = document.querySelector(".venster");
-  const soort = v.querySelector(".v-soort"), naam = v.querySelector(".v-naam"), blad = v.querySelector(".v-blad");
+  const soort = v.querySelector(".v-soort"), naam = v.querySelector(".v-naam"), blad = v.querySelector(".v-blad"), zin = v.querySelector(".v-zin");
   const voet = v.querySelector(".v-voet"), uitleg = voet.querySelector("p"), knop = voet.querySelector(".knop");
   let huidig = null;
 
@@ -36,6 +36,9 @@
     if (!huidig) return;
     const { paginas, voorproef, bytes } = huidig.dataset, stuk = huidig.closest(".stuk");
     naam.textContent = huidig.textContent;
+    // op gsm staat de zin over een paper niet in de lijst, maar hier (style.css)
+    const over = stuk.querySelector(".zin");
+    zin.textContent = over ? over.textContent : "";
     soort.textContent = paginas ? (en() ? "Preview" : "Voorproef") : (en() ? "Full image" : "Volledig beeld");
     // wie via een gedeelde link binnenkomt, ziet enkel het venster: het label staat er dus ook
     const groep = stuk.querySelector(".groep");
@@ -114,6 +117,11 @@
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     toon(a);
+  }));
+
+  /* Doel, aanpak en resultaat van een case staan op gsm achter een tik. */
+  document.querySelectorAll(".case-knop").forEach((k) => k.addEventListener("click", () => {
+    k.setAttribute("aria-expanded", String(k.closest(".case").classList.toggle("open")));
   }));
 
   /* Een gedeelde link (?stuk=poster-kokerjuffer) opent dat stuk meteen. De pagina staat

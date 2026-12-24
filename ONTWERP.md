@@ -481,8 +481,8 @@ het ontwerp en over de stappen bij een wijziging.
   vond Victor dat hij niet opviel: hij was maar 7 % dieper dan de achtergrond. Nu
   **donker glas in de volle toon van het hoofdstuk** met lichte tekst en een licht
   pijltje, in de donkere versie omgekeerd een lichtere toon; het vervaagt en kleurt wat
-  eronder ligt zoals de menubalk. De toon volgt de achtergrond in beeld. Op de hub idem. Op gsm toont "Naar boven" enkel het pijltje, zodat beide knoppen naast
-  elkaar passen tot 320 px.
+  eronder ligt zoals de menubalk. De toon volgt de achtergrond in beeld. Op de hub idem. Op gsm staan beide knoppen
+  er sinds 24 dec 2026 niet meer: daar is de balk onderaan (zie "Gsm").
 - **"Opleidingen" in het meervoud** (21 dec 2026, Victors vraag: hij heeft er drie).
   De sectietitel, het menu, de compacte weergave, de showreel en de kop in de PDF's
   (ook de ATS-versie). Het label "Opleiding" in "In één oogopslag" blijft enkelvoud,
@@ -590,7 +590,18 @@ schermen (iPhone 13). Op de pc veranderde niets (vergeleken op vijf breedtes).
 - Niet gekozen in dezelfde proef: de middenweg zonder kortere openingen, een app met één
   hoofdstuk per scherm (de site is dan geen pagina meer, en zoeken of afdrukken lijdt
   daaronder), en de compacte kaarten als startpagina op gsm.
-- De hub en de portfolio houden op gsm voorlopig hun eigen opmaak.
+- **De hub en de portfolio volgen dezelfde aanpak** (24 dec 2026, Victor: "Vergeet de aparte
+  portfolio paginas niet he"). De hub ging van 11,8 naar 2,4 schermen, de portfolio van 9,4
+  naar 3 (iPhone 13).
+  - Onderaan een balk met de drie pagina's: Cv, Portfolio, Sites en apps. Ze vervangt de twee
+    zwevende knoppen, die op gsm telkens een stuk tekst bedekten, en ook "← cv" bovenaan en de
+    link naar de andere pagina. De weg terug naar het cv blijft zo altijd in beeld.
+  - Op de hub is elk project een rij met een klein beeld, de soort en de titel. De uitleg en de
+    link klappen open na een tik. De inhoudslijst bovenaan viel weg: de rijen zijn er een.
+  - Op de portfolio veeg je door het ontwerpwerk. Elk stuk staat er in zijn geheel op een vlak
+    van dezelfde hoogte (nooit bijgesneden), zodat staande en liggende stukken samen een rustige
+    rij vormen. De papers zijn korte rijen, en de zin over elk stuk staat in het venster. Van de
+    uitgewerkte case klappen doel, aanpak en resultaat open.
 
 ## 2. Volgorde van de hoofdstukken
 
@@ -774,7 +785,7 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
   klein .83, ui .9, knop .94, basis 1, groot 1.06, kop 1.15 rem, en de ondertitel van
   een hoofdstuk (1,35 tot 1,75 rem). Op gsm een halve stap kleiner (24 dec 2026, Victors
   vraag, "maar niet zodat ze niet meer toegankelijk of mooi leesbaar zijn"): .75, .81, .875,
-  .9, .94, 1, 1.06 en 1.19 rem. Daar is niets kleiner dan 12 px, behalve de vijf woorden in de
+  .9, .94, 1, 1.06 en 1.19 rem. Daar is niets kleiner dan 12 px, behalve de woorden in de
   balk onderaan (11 px). De titelletter (Big Shoulders) heeft haar eigen
   maten. Het instellingenpaneel gebruikt dezelfde maten in px, want het zoomt niet mee.
 - **Labels in hoofdletters:** één stijl, `--t-label`, gewicht 600, letterafstand .14em,

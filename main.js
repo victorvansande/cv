@@ -137,8 +137,9 @@
     const hb = document.querySelector(".hb"), beeld = hb && hb.querySelector(".hb-beeld");
     const hero = hb && hb.querySelector(".hero"), img = beeld && beeld.querySelector("img");
     if (!img || !hero) return;
-    const nav = document.querySelector(".nav");
-    const kader = Math.max(0, hbPeil.offsetHeight - (nav ? nav.offsetHeight : 0) - 56);
+    const nav = document.querySelector(".nav"), onder = document.querySelector(".balk");
+    // op gsm de echte hoogte van de balk onderaan: met een thuisstreepje is die hoger dan 56 px
+    const kader = Math.max(0, hbPeil.offsetHeight - (nav ? nav.offsetHeight : 0) - ((onder && onder.offsetHeight) || 56));
     hb.style.setProperty("--hb-min", kader + "px");
     ["--hb-p", "--hb-h", "--hb-y", "--hb-o"].forEach((k) => hb.style.removeProperty(k));
     const tekst = hero.offsetHeight - parseFloat(getComputedStyle(hero).paddingTop);
@@ -1077,11 +1078,12 @@
   const naarBoven = document.querySelector(".naar-boven");
   const tikMeteen = (knop, mag = () => true) => {
     let raak = null;
-    knop.addEventListener("touchstart", (e) => { const t = e.touches[0]; raak = [t.clientX, t.clientY]; }, { passive: true });
+    knop.addEventListener("touchstart", (e) => { const t = e.touches[0]; raak = [t.clientX, t.clientY, e.timeStamp]; }, { passive: true });
     knop.addEventListener("touchend", (e) => {
       const t = e.changedTouches[0], van = raak;
       raak = null;
-      if (!van || !mag() || Math.hypot(t.clientX - van[0], t.clientY - van[1]) > 12) return;
+      // lang indrukken telt niet: dan opent de browser zijn eigen menu bij de link
+      if (!van || !mag() || e.timeStamp - van[2] > 500 || Math.hypot(t.clientX - van[0], t.clientY - van[1]) > 12) return;
       e.preventDefault(); knop.click();
     });
   };

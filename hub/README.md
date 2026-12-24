@@ -127,9 +127,9 @@ gebruiken. De QR-codes zijn gemaakt met het npm-pakket `qrcode` en nagelezen met
 
 ## Terug naar het cv en naar boven
 
-Twee vaste knoppen onderaan (dec 2026, Victors vraag): links "Terug naar mijn cv"
+Twee vaste knoppen onderaan, boven 700 px (dec 2026, Victors vraag): links "Terug naar mijn cv"
 (`.terug`, altijd zichtbaar, naar `../#portfolio`, waar de link naar de hub staat) en rechts "Naar boven" (`.naar-boven`,
-pas zichtbaar na anderhalve schermhoogte, op gsm enkel het pijltje; main.js
+pas zichtbaar na anderhalve schermhoogte; main.js
 onderaan). Donker glas met lichte tekst zoals op het cv, hoeken `--r-m`. De voettekst
 heeft onderaan 96 px extra ruimte, anders lag de linkse knop over de naam. Het cv
 heeft dezelfde knop "Naar boven".
@@ -200,12 +200,29 @@ regel (`inline-block`), niet als flexbox. Onder 700 px is de marge 22 px, zoals 
 
 Sinds 23 dec 2026 staat rechts in de menubalk van de hub en de portfolio een knop "← Mijn cv"
 (`.naar-cv`, in `style.css` hier, naar `../#portfolio`), in de vorm van de taalkeuze en het
-zonnetje. Op gsm enkel "← cv", onder 400 px enkel "cv", en onder 360 px krimpt de naam mee:
-anders schoof het zonnetje uit beeld (gemeten tot 320 px). De zwevende knop onderaan blijft.
-Komt er een knop bij in de balk, meet dan opnieuw op 320 en 360 px.
+zonnetje. De zwevende knop onderaan blijft. Tot 700 px staan beide er niet: daar doet de balk
+onderaan dat (zie "Gsm"). De naam is er zo groot als op het cv (de formule bij `.merk`); komt er
+een knop bij in de menubalk, meet dan opnieuw op 320 en 360 px.
 
 ## Wisselen tussen de hub en de portfolio
 
 Sinds 23 dec 2026 verwijzen de twee pagina's naar elkaar: boven 700 px als tweede knop in de
 menubalk (`.naar-ander`, naast "Mijn cv": "Sites en apps →" op de portfolio, "Ontwerpwerk →"
-op de hub), daaronder als link onder de inleiding (`.ander-link`), want op gsm is de balk vol.
+op de hub), daaronder in de balk onderaan.
+
+## Gsm
+
+Tot 700 px krijgen de hub en de portfolio dezelfde korte opmaak als het cv (24 dec 2026; het
+waarom staat in `../ONTWERP.md`, "Gsm: zo kort mogelijk"). De regels staan onderaan `style.css`
+hier, onder dezelfde naam, en voor de stukken in `../portfolio/style.css`.
+
+- **De balk onderaan** (`nav.onderbalk`) staat als gewone html in beide pagina's, met dezelfde drie
+  links: samen aanpassen. `aria-current="page"` staat op de pagina zelf; een tik daarop brengt je
+  naar boven (main.js). De klasse heet niet `.balk`, want zo heet hier de menubalk bovenaan.
+- **De rijen op de hub** maakt main.js ("Kortere versie op gsm"): een knop over de rij (`.k-knop`)
+  en een omhulsel rond uitleg en voet (`.vouw`). Een nieuwe kaart doet vanzelf mee. Elke kaart heeft
+  dan twee links, de titel en de actie ("Open de app"), en telkens draagt er één het adres: op gsm de
+  actie, daarboven de titel.
+- Wie de tweede zin van een inleiding wijzigt: die staat in `.lead-rest` en valt op gsm weg.
+- Een onderdeel met `hidden` blijft verborgen, ook als zijn klasse een `display` zet (de regel
+  `[hidden]` bovenaan). Eerst bleven de brede kaarten bij elke filter staan.

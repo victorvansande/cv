@@ -20,7 +20,7 @@
   /* Hetzelfde raster als het cv (dec 2026): 1240 px inhoud, 40 px marge (22 en 16 op
      kleinere schermen) en 24 px tussen de kolommen. Eerst had de hub eigen maten en
      liep de menubalk tot tegen de rand van het scherm. */
-  --gutter: 40px;
+  --gutter: max(40px, env(safe-area-inset-left), env(safe-area-inset-right)); /* naast de inkeping van een liggende iPhone, zoals het cv */
   --max: 1240px;
   --kolom: 24px;
   /* 100 % en niet 100vw: vw telt de scrollbalk mee, en dan stond de naam in de menubalk
@@ -58,6 +58,10 @@
 :root[data-contrast="high"][data-mode="light"] { --dim: #4d453d; --line: #8d8175; }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* Wat verborgen is, blijft verborgen, ook als een klasse zelf een display zet (24 dec 2026).
+   Eerst bleven de brede kaarten bij elke filter staan (.kaart.breed is een raster), en kreeg
+   het venster van een beeld onderaan een lege knop (.v-voet is een flexbox). */
+[hidden] { display: none !important; }
 /* Letters in rem (dec 2026): zo volgen ze de tekstgrootte uit de instellingen van het
    cv (cv-zoom, de kop zet ze op <html>) en die van de browser. */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; } /* zoals het cv: zo staat de menubalk op dezelfde plek, met of zonder scrollbalk */
@@ -132,8 +136,8 @@ button { font: inherit; color: inherit; }
 .taal button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 
 /* Terug naar het cv, in de menubalk (23 dec 2026, Victors vraag): de naam linkt er ook
-   naartoe, maar dat ziet niet iedereen. Dezelfde vorm als de taalkeuze en het zonnetje;
-   op gsm enkel "← cv", anders schoof het zonnetje uit beeld. */
+   naartoe, maar dat ziet niet iedereen. Dezelfde vorm als de taalkeuze en het zonnetje.
+   Op gsm staat het cv sinds 24 dec 2026 in de balk onderaan ("Gsm", onderaan dit bestand). */
 .naar-cv {
   position: relative; display: inline-flex; align-items: center; height: 36px; padding: 0 12px;
   border: 1px solid var(--line); border-radius: var(--r-s); margin-right: 4px;
@@ -147,32 +151,18 @@ button { font: inherit; color: inherit; }
 /* de tekst 1 px hoger: een regel wordt gecentreerd met ruimte voor stokken en staarten,
    en "cv" heeft er geen, dus stond het 1,4 px te laag in zijn kader (Victor zag het) */
 .naar-cv > span { position: relative; top: -1px; }
-/* enkel "cv" in kleine letters (gsm, Nederlands): zonder hoofdletter nog 1 px hoger */
-@media (max-width: 560px) { :root[lang="nl"] .naar-cv > span:last-child { top: -2px; } }
-@media (max-width: 560px) { .naar-cv { padding: 0 12px; margin-right: 0; } .naar-cv-mijn { display: none; } }
-/* onder 400 px ook zonder pijltje: "cv" in een kader leest nog als knop */
-@media (max-width: 400px) { .balk { gap: 12px; } .naar-cv-pijl { display: none; } }
 /* Wisselen tussen de hub en de portfolio (23 dec 2026, Victors vraag): boven 700 px een
-   tweede knop in de balk, daaronder een link onder de inleiding, want op gsm is de balk vol. */
+   tweede knop in de balk, op gsm in de balk onderaan. */
 .naar-ander-pijl { margin-left: 6px; transition: translate .2s ease; }
 .naar-ander:hover .naar-ander-pijl { translate: 2px 0; }
-.ander-link {
-  grid-column: 1 / -1; justify-self: start; display: none; margin-top: 20px;
-  font: 500 var(--t-ui)/1.4 var(--f-tekst); color: var(--ink);
-  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px;
-  transition: text-decoration-color .2s ease;
-}
-.ander-link:hover { text-decoration-color: var(--ink); }
 /* Eén regel voor de hele site (24 dec 2026): het pijltje van een link schuift bij hover 2 px in
    zijn richting, en elke knop veert bij indrukken 3 % in. */
-.ander-link > span[aria-hidden], .gv-knop > span[aria-hidden] { display: inline-block; transition: translate .2s var(--ease); }
+.gv-knop > span[aria-hidden] { display: inline-block; transition: translate .2s var(--ease); }
 @media (hover: hover) {
-  .ander-link:hover > span[aria-hidden] { translate: 2px 0; }
   .gv-knop:hover > span[aria-hidden] { translate: 2px -2px; }
 }
 :is(.naar-cv, .modus, .taal button, .gv-sluit):active { scale: .97; }
-@media (prefers-reduced-motion: reduce) { .ander-link > span[aria-hidden], .gv-knop > span[aria-hidden] { transition: none; } }
-@media (max-width: 700px) { .naar-ander { display: none; } .ander-link { display: inline-block; } }
+@media (prefers-reduced-motion: reduce) { .gv-knop > span[aria-hidden] { transition: none; } }
 .modus {
   width: 40px; height: 36px; padding: 0; display: grid; place-items: center;
   border: 1px solid var(--line); border-radius: var(--r-s);
@@ -318,7 +308,6 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
   min-width: 0;
 }
 :root[data-mode="light"] .kaart { --acc: var(--a-l); }
-.kaart[hidden] { display: none; }
 
 .kaart.breed {
   grid-column: 1 / -1;
@@ -599,12 +588,9 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 
 /* ---------- Kleinere schermen ---------- */
 /* marges en naam zoals het cv op dezelfde breedtes */
-@media (max-width: 900px) { :root { --gutter: 22px; } }
+@media (max-width: 900px) { :root { --gutter: max(22px, env(safe-area-inset-left), env(safe-area-inset-right)); } }
+@media (max-width: 380px) { :root { --gutter: 16px; } .merk { letter-spacing: .02em; } }
 /* onder 700 px eerst 16 px; nu 22 zoals op het cv, zodat de naam in de menubalk niet verspringt */
-@media (max-width: 560px) { .merk { font-size: 1.15rem; } }
-@media (max-width: 380px) { .merk { font-size: 1.02rem; letter-spacing: .02em; } }
-/* onder 360 px krimpt de naam mee, met de knop naar het cv in de balk (gemeten tot 320 px) */
-@media (max-width: 359px) { .merk { font-size: min(1.02rem, (100vw - 2 * var(--gutter) - 188px) / 7.55); } }
 /* Tussen 1101 en 1360 px is een derde van de breedte te smal voor twee kolommen
    namen: de inhoud schuift een kolom op en de inleiding wordt iets smaller. */
 @media (max-width: 1360px) {
@@ -623,17 +609,12 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
   .inhoud ol { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); column-gap: 16px; }
   .inhoud a { font-size: var(--t-ui); padding: 6px 0; }
   .raster { grid-template-columns: 1fr; }
-  .kaart.breed { display: flex; }
+  .kaart.breed { display: flex; align-items: stretch; } /* anders volgde de breedte het beeld, en stond alles rechts */
   .kaart.breed .k-titel { font-size: clamp(2.125rem, 9vw, 2.75rem); }
   .filters { flex-wrap: nowrap; overflow-x: auto; margin: 28px calc(-1 * var(--gutter)) 0; padding-left: var(--gutter); padding-right: var(--gutter); scrollbar-width: none; }
   .filters::-webkit-scrollbar { display: none; }
   .filters button { flex: none; }
   .voet { grid-template-columns: 1fr; }
-}
-@media (max-width: 700px) {
-  /* zoals de grote foto's op het cv: op gsm van rand tot rand, zonder hoeken */
-  .k-beeld { margin: 0 calc(-1 * var(--gutter)); border-radius: 0; box-shadow: none; }
-  .k-link::after { border-radius: 0; }
 }
 
 /* ---------- Terug naar het cv ----------
@@ -678,7 +659,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .terug:active { scale: .97; }
 
 /* Naar boven: rechtsonder, hetzelfde glas en dezelfde hoeken, pas zichtbaar na
-   anderhalve schermhoogte (main.js). Op gsm enkel het pijltje. */
+   anderhalve schermhoogte (main.js). Op gsm staan beide er niet (zie "Gsm"). */
 .naar-boven {
   position: fixed; z-index: 40;
   right: var(--rand);
@@ -700,10 +681,6 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .naar-boven:hover .nb-pijl { transform: translateY(-2px); }
 
 .naar-boven:active { scale: .97; }
-@media (max-width: 700px) {
-  .naar-boven { padding: 0; width: 44px; justify-content: center; }
-  .nb-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; }
@@ -730,15 +707,122 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 :root.overgang::view-transition-old(aantal),
 :root.overgang::view-transition-new(aantal) { animation-duration: .4s; }
 /* WebKit laat in het beeld van een view transition de vervaging van glas weg */
-:root.overgang-dek .balk::before { background-color: color-mix(in oklab, var(--bg) 94%, transparent); transition: none; }
+:root.overgang-dek :is(.balk, .onderbalk)::before { background-color: color-mix(in oklab, var(--bg) 94%, transparent); transition: none; }
 
 /* ---------- Windows met hoog contrast ----------
    Achtergrondkleuren vallen dan weg: de gekozen taal en filter krijgen een systeemkleur. */
 @media (forced-colors: active) {
   :is(.taal, .filters) button[aria-pressed="true"],
   .filters button[aria-pressed="true"] * { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .onderbalk { background: Canvas; }
+  .onderbalk a[aria-current] { color: Highlight; }
 }
 
 /* een <picture> kiest enkel de bron (webp, anders jpg); voor de opmaak telt de img */
 picture { display: contents; }
 picture > source { display: none; }
+
+/* ---------- Gsm: zo kort mogelijk ----------
+   (24 dec 2026, Victors vraag om na het cv ook deze pagina's te doen.) Tot 700 px breed,
+   dezelfde aanpak en maten als "Gsm: zo kort mogelijk" in style.css van het cv: samen
+   aanpassen. De hub gaat van 11,8 naar zo'n 2,5 schermen.
+   1. Een balk onderaan met de drie pagina's, in de plaats van de zwevende knoppen (die
+      telkens tekst bedekten) en van de knoppen naar het cv en naar de andere pagina.
+   2. Kleinere letters en een kortere inleiding.
+   3. Op de hub is elk project een rij: beeld klein, soort en titel; uitleg en link na een
+      tik (main.js, "Kortere versie op gsm").
+   Enkel op het scherm: op papier staat alles open. */
+.onderbalk, .k-knop { display: none; }
+/* de omhulsels van main.js tellen buiten gsm niet mee */
+.k-open, .vouw, .vouw > div { display: contents; }
+
+@media screen and (max-width: 700px) {
+  :root {
+    --t-label: .75rem; --t-klein: .8125rem; --t-ui: .875rem; --t-knop: .9rem;
+    --t-basis: .9375rem; --t-groot: 1rem; --t-kop: 1.0625rem;
+    /* zo blijft wat de focus krijgt, boven de balk staan */
+    scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  body { line-height: 1.55; }
+
+  /* ---- 1. De balken ---- */
+  .naar-cv, .terug, .naar-boven { display: none; }
+  /* dezelfde grootte als de naam in de menubalk van het cv, zodat hij bij de overgang niet verspringt */
+  .merk { font-size: min(1.2rem, (100vw - 2 * var(--gutter) - 134px) / 7.85); }
+  .onderbalk {
+    position: fixed; z-index: 50; inset: auto 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0 max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
+    border-top: 1px solid color-mix(in oklab, var(--line) 70%, transparent); background: var(--bg);
+  }
+  .onderbalk a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 55px;
+    color: var(--soft); font-size: min(.6875rem, 3.4vw); line-height: 1.3; white-space: nowrap; text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .onderbalk svg { fill: transparent; }
+  .onderbalk a[aria-current] { color: var(--goud); font-weight: 600; }
+  :root[data-mode="light"] .onderbalk a { color: color-mix(in oklab, var(--soft) 45%, var(--ink)); }
+  :root[data-mode="light"] .onderbalk a[aria-current] { color: color-mix(in oklab, var(--goud) 80%, #000); }
+  .onderbalk a[aria-current] svg { fill: color-mix(in srgb, currentColor 18%, transparent); }
+  .onderbalk a:active svg { scale: .9; }
+  .onderbalk a:focus-visible { outline-offset: -4px; border-radius: var(--r-m); }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .onderbalk { background: none; }
+    .onderbalk::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: color-mix(in srgb, var(--bg) 58%, transparent); -webkit-backdrop-filter: var(--glas); backdrop-filter: var(--glas);
+      transition: background-color .35s ease;
+    }
+  }
+  /* liggend is hoogte kostbaar: het icoon naast de tekst */
+  @media (max-height: 480px) { .onderbalk a { flex-direction: row; gap: 6px; min-height: 44px; } }
+
+  /* ---- 2. De inleiding ---- */
+  .intro { padding: 28px 0 20px; }
+  .boventitel, .lead-rest, .inhoud { display: none; }
+  .lead { margin-top: 16px; font-size: var(--t-groot); line-height: 1.5; }
+  .filters { margin-top: 16px; padding-top: 0; border-top: 0; }
+  .voet-links a { padding-block: 12px; } /* raakvlak van 44 px */
+  .voet { gap: 4px; padding: 20px var(--gutter) calc(76px + env(safe-area-inset-bottom)); }
+
+  /* ---- 3. De projecten als rijen ----
+     Opmaak op :root.js, dus al voor main.js de knoppen maakt: anders stonden er eerst
+     dertien volle kaarten. */
+  :root.js .raster { display: block; padding-bottom: 20px; }
+  :root.js .kaart {
+    display: grid; grid-template-columns: 96px minmax(0, 1fr) 24px; gap: 0 16px; padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  :root.js .k-tekst { display: contents; }
+  :root.js .kaart .k-beeld { grid-area: 1 / 1 / span 2; align-self: center; border-radius: var(--r-s); }
+  /* een app voor de gsm: het toestel groter, anders was het in zo'n klein beeld een streepje */
+  .k-gsm .gsm { width: 52%; top: 12%; }
+  :root.js .k-meta { grid-area: 1 / 2; align-self: end; gap: 8px; margin: 0 0 2px; }
+  :root.js .kaart .k-titel { grid-area: 2 / 2; margin: 0; font-size: clamp(1.35rem, 6.2vw, 1.75rem); line-height: 1; }
+  :root.js .kaart::after {
+    content: ""; grid-area: 1 / 3 / span 2; place-self: center end; width: 9px; height: 9px; margin: -5px 6px 0 0;
+    border-right: 1.5px solid var(--acc); border-bottom: 1.5px solid var(--acc);
+    rotate: 45deg; transition: rotate .32s var(--ease), translate .32s var(--ease);
+  }
+  :root.js .kaart.open::after { rotate: -135deg; translate: 0 5px; }
+  :root.js .kaart:not(.rij) :is(.k-uitleg, .k-voet) { display: none; }
+  .kaart.rij .k-link::after { content: none; }
+  .k-knop {
+    display: block; position: absolute; z-index: 1; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer;
+    border-radius: var(--r-s); -webkit-tap-highlight-color: transparent;
+  }
+  .k-knop:focus-visible { outline-color: var(--acc); outline-offset: 0; }
+  .kaart .vouw { grid-area: 3 / 1 / auto / -1; }
+  /* boven de knop van de rij, zodat de link en de tekst gewoon werken */
+  .vouw { display: grid; grid-template-rows: 0fr; position: relative; z-index: 2; visibility: hidden; transition: grid-template-rows .32s var(--ease), visibility 0s .32s; }
+  .vouw > div { display: block; min-height: 0; overflow: hidden; opacity: 0; transition: opacity .2s ease; }
+  .open > .vouw, .open > :is(.k-tekst, .case-t) > .vouw { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .4s var(--ease), visibility 0s; }
+  .open > .vouw > div, .open > :is(.k-tekst, .case-t) > .vouw > div { opacity: 1; transition: opacity .3s ease .08s; }
+  .k-uitleg { margin: 12px 0; }
+  .k-voet { margin: 0; padding: 0 0 8px; border: 0; }
+  .k-open {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none;
+    border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent); border-radius: var(--r-s); font-weight: 500;
+  }
+  .k-open:active { scale: .97; }
+}

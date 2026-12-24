@@ -500,6 +500,15 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   kaarten: een nieuw omhulsel in `gsm.js` moet ook daar weg. `viewport-fit=cover` staat aan
   voor de ruimte onder de balk (`env(safe-area-inset-bottom)`); daarom rekent `--gutter` met
   de inkeping van een liggende iPhone.
+  **De hub en de portfolio** volgen hetzelfde (24 dec 2026, Victors vraag): een balk onderaan met
+  de drie pagina's (`nav.onderbalk`, gelijk in beide html-bestanden), op de hub rijen die
+  openklappen, op de portfolio een strook om te vegen en korte rijen. Uitleg in `hub/README.md`,
+  "Gsm". Lettermaten, balk en gebaren staan dus dubbel, in `style.css` en `hub/style.css`: samen
+  aanpassen.
+- **Verborgen is verborgen** (24 dec 2026): `[hidden] { display: none !important; }` staat bovenaan
+  `style.css` en `hub/style.css`. Een klasse met een eigen `display` toonde een verborgen onderdeel
+  anders toch (de brede kaarten bij elke filter van de hub, een lege knop in het venster van een
+  poster, een halve regel op een compacte kaart).
 - **Lint onder Contact** (`lint.js`, sinds nov 2026, eigen bouw naar de TextLoop
   van React Bits): "Laten we samenwerken" op een golvende band in het accent
   van Contact, met de tekst in de grondkleur, over de volle breedte onderaan
@@ -626,7 +635,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `--bg-a/b/t` zoals de menubalk; `--nb-diep` rekent daarmee in oklab, want in oklch
   werd een bleke grond in Chromium pruimpaars), in de donkere versie een lichtere toon. Verborgen is hij aria-hidden en niet te focussen. Na de
   sprong krijgt de naam in de menubalk de focus. De hub heeft dezelfde knop, plus
-  links "Terug naar mijn cv" (zie `hub/README.md`).
+  links "Terug naar mijn cv", beide enkel boven 700 px (zie `hub/README.md`).
 - **Scrollen zonder hover** (dec 2026, Victor vond het scrollen soms vreemd: plots
   sneller of stokkend): zolang de pagina scrolt, legt main.js een onzichtbaar schild
   over de inhoud (`.scrol-schild`, z-index 90, onder de menubalk), en 160 ms na de

@@ -426,6 +426,7 @@ window.I18N.enAlt = {
 window.I18N.enAria = {
   "Hoofdmenu": "Main menu",
   "Hoofdstukken": "Chapters",
+  "Talen, vaardigheden en tools": "Languages, skills and tools",
   "Licht / donker": "Light / dark",
   "Instellingen": "Settings",
   "Lichte versie": "Light version",

@@ -141,6 +141,9 @@
 
 /* ---------- Basis ---------- */
 *, *::before, *::after { box-sizing: border-box; }
+/* Wat verborgen is, blijft verborgen, ook als een klasse zelf een display zet (24 dec 2026;
+   dezelfde regel in hub/style.css): zo bleef de tekst op een compacte kaart half staan. */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
 /* De ruimte voor de scrollbalk staat altijd vast, zodat de pagina nooit 15 px
    opzij schuift (Windows) wanneer de balk verschijnt of verdwijnt. */
@@ -2517,10 +2520,6 @@ img.foto-weg { visibility: hidden; }
 
 .naar-boven:active { scale: .97; }
 .naar-boven:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 3px; }
-@media (max-width: 700px) {
-  .naar-boven { padding: 0; width: 44px; justify-content: center; }
-  .nb-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
 @media (prefers-reduced-motion: reduce) { .naar-boven { translate: none; } }
 
 /* ---------- Paneel ----------
@@ -2648,6 +2647,8 @@ img.foto-weg { visibility: hidden; }
     --t-ondertitel: 1.1875rem; /* 19 */
   }
   body { line-height: 1.55; }
+  /* zo blijft wat met het toetsenbord de focus krijgt, boven de balk staan */
+  :root:not([data-view="compact"]) { scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .enkel-gsm { display: inline; }
   .enkel-breed { display: none; }
 
@@ -2722,7 +2723,7 @@ img.foto-weg { visibility: hidden; }
     border-radius: var(--r-s); -webkit-tap-highlight-color: transparent;
   }
   .lg-knop:focus-visible { outline-offset: 2px; }
-  .lg.row { padding: 12px 0; gap: 2px; }
+  .lg.row { grid-template-columns: minmax(0, 1fr); padding: 12px 0; gap: 2px; } /* ook boven 540 px één kolom: daar stond het pijltje anders in het midden */
   .lg > .lg-vak { display: flex; flex-direction: column; }
   .lg .row-when { display: flex; align-items: baseline; gap: 8px; }
   .lg .row-when .row-date { padding: 0; font-size: var(--t-klein); }
@@ -2830,6 +2831,7 @@ img.foto-weg { visibility: hidden; }
   .sec .sub-block:not(.lg-blok) { margin-top: 28px; }
   .ct-inhoud .contact-list { margin-top: 24px; }
   .contact-list > div { padding: 12px 0; }
+  .contact-list a { padding-block: 12px; } /* raakvlak van 44 px, zonder dat de rij hoger wordt */
   .contact-list dd { font-size: var(--t-groot); }
 }
 @media screen and (max-width: 700px) and (prefers-reduced-motion: reduce) {
