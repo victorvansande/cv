@@ -1223,6 +1223,9 @@ later niet opnieuw voorgesteld.
     streepjes en pijltjes boven het citaat (het pijltje links op de lijn in het
     accent) en volgt de hoogte zacht het getoonde citaat (`--ess-h`, main.js). De
     knoppen staan zo altijd stil; enkel wat eronder staat schuift na een klik mee.
+    Het gekozen streepje staat sinds 24 dec 2026 in de inktkleur en is dubbel zo dik
+    (4 px tegen 2): in het accent verschilde het te weinig van de andere (Victors
+    opmerking, 1,5:1 in licht, nu 5:1; in donker 2,2:1, nu 3,8:1).
     Afgewezen: vaste hoogte met het citaat verticaal in het midden (B), want de
     lege ruimte blijft dan, enkel verdeeld. Stil bij hover,
     toetsenbordfocus, buiten beeld en bij minder beweging; geen pauzeknop en geen

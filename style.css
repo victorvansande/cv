@@ -720,7 +720,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    audit dec 2026); eerst stonden ze in de lijnkleur (1,9 in licht) */
 .ess-stippen { --ess-streep: color-mix(in oklab, var(--g-dim) 72%, var(--g-line)); }
 .ess-stip:hover::before { background: var(--g-dim); }
-.ess-stip[aria-current="true"]::before { background: var(--g-acc); }
+/* Het gekozen streepje in de inktkleur en dubbel zo dik (24 dec 2026, Victor zag op zijn
+   iPhone te weinig verschil): in het accent stond het in licht maar 1,5:1 tegen de andere. */
+.ess-stip[aria-current="true"]::before { background: var(--g-ink); top: 10px; height: 4px; border-radius: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .ess-citaten.wisselt > .ess-citaat, .ess-citaten.wisselt > .ess-citaat.aan { transition: none; translate: none; }
 }
