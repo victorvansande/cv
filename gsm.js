@@ -1,0 +1,112 @@
+/* ============================================================
+   Victor Van Sande - CV website  ·  kortere versie op gsm
+   ------------------------------------------------------------
+   (24 dec 2026, Victors keuze "Zo kort mogelijk" uit vijf versies in een proef op zijn
+   iPhone.) Tot 700 px breed toont de pagina eerst de kern, en de rest na een tik:
+   - elke functie en opleiding is een rij met periode, titel en trefwoorden; de tekst en
+     de knoppen klappen open (.lg);
+   - de stages en de certificaten zitten achter één regel (.lg-blok);
+   - talen, vaardigheden en tools staan achter drie tabjes (.seg).
+   Dit script maakt daarvoor de omhulsels en de knoppen, de opmaak staat in style.css
+   ("Gsm"). Er verhuist enkel html, er wordt niets gekopieerd behalve de vermelding bij
+   een diploma: zo blijven de vertaling en de duur van main.js gewoon werken. Boven 700 px
+   doet het niets. Wie het venster daarna breder maakt, ziet de gewone opmaak: de
+   omhulsels tellen daar niet mee (display: contents). Zonder script staat alles open.
+   De balk onderaan staat als gewone html in index.html.
+   ============================================================ */
+(() => {
+  "use strict";
+  const smal = matchMedia("(max-width: 700px)");
+  const een = (s, w = document) => w.querySelector(s);
+  const alle = (s, w = document) => [...w.querySelectorAll(s)];
+  let klaar = false, nr = 0;
+  // [kopie, bron]: teksten die een andere tekst op de pagina volgen, ook na een taalwissel
+  const volgt = [];
+  const volg = () => volgt.forEach(([kopie, bron]) => { kopie.innerHTML = bron.innerHTML; });
+  const maak = (naam, klasse, eigenschappen = {}) => {
+    const e = document.createElement(naam);
+    if (klasse) e.className = klasse;
+    Object.entries(eigenschappen).forEach(([k, v]) => e.setAttribute(k, v));
+    return e;
+  };
+  const metId = (e) => { if (!e.id) e.id = "lg-" + ++nr; return e.id; };
+
+  /* Een rij wordt een laag: een knop over de hele rij, met de titel als naam, en een
+     omhulsel rond wat eerst dicht is. De knop ligt onder de inhoud van dat omhulsel, zodat
+     links en knoppen daarin gewoon werken. */
+  const laag = (rij, naam, dicht) => {
+    const knop = maak("button", "lg-knop", { type: "button", "aria-expanded": "false", "aria-labelledby": metId(naam) });
+    if (dicht && dicht.length) {
+      const vouw = maak("div", "lg-vouw"), binnen = maak("div");
+      dicht[0].before(vouw);
+      binnen.append(...dicht);
+      vouw.append(binnen);
+      knop.setAttribute("aria-controls", metId(vouw));
+    }
+    rij.classList.add("lg");
+    rij.prepend(knop);
+    knop.addEventListener("click", () => knop.setAttribute("aria-expanded", String(rij.classList.toggle("open"))));
+  };
+
+  const rijen = () => {
+    alle("#ervaring .org .row, #opleiding .rows.paneel > .row, #ksa .rows > .row").forEach((rij) => {
+      const vak = rij.lastElementChild, kop = een("h3, h4", vak);
+      vak.classList.add("lg-vak");
+      // de periode tussen twee functies heeft geen titel: twee regels, de rest na een tik
+      if (!kop) { rij.classList.add("lg-stil"); laag(rij, een(".row-date", rij)); return; }
+      const eer = een(".honour", vak);
+      if (eer) {
+        const regel = maak("p", "lg-kort"), tekst = maak("span", "honour");
+        regel.append(tekst); kop.after(regel); volgt.push([tekst, eer]);
+      }
+      laag(rij, kop, alle(":scope > p:not(.tags):not(.lg-kort)", vak));
+    });
+    alle("#ervaring .org + .sub-block, #opleiding .rows.paneel + .sub-block").forEach((blok) => {
+      blok.classList.add("lg-blok");
+      laag(blok, een(".label", blok), [een(".rows", blok)]);
+    });
+  };
+
+  /* Tabjes bij Over mij. De drie lijsten liggen in dezelfde cel op elkaar, zodat het vlak
+     even hoog blijft als je wisselt. Met de pijltjes van het toetsenbord ook te wisselen. */
+  const tabjes = () => {
+    const over = een("#over-mij .cols-2.paneel");
+    if (!over) return;
+    over.classList.add("over-tabs");
+    const seg = maak("div", "seg", { role: "tablist" }), tabs = [], vakken = [];
+    const kies = (i, focus) => {
+      seg.style.setProperty("--n", i);
+      tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+      vakken.forEach((v, j) => v.classList.toggle("aan", i === j));
+      if (focus) tabs[i].focus();
+    };
+    const labels = alle(".label", over);
+    labels.forEach((label, i) => {
+      const lijst = label.nextElementSibling, vak = maak("div", "tab-vak", { role: "tabpanel" });
+      const tab = maak("button", "", { type: "button", role: "tab" }), tekst = maak("span");
+      lijst.before(vak); vak.append(lijst);
+      tab.append(tekst); volgt.push([tekst, label]);
+      tab.setAttribute("aria-controls", metId(vak));
+      vak.setAttribute("aria-labelledby", metId(tab));
+      tab.addEventListener("click", () => kies(i));
+      tab.addEventListener("keydown", (e) => {
+        const naar = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: labels.length - 1 }[e.key];
+        if (naar === undefined) return;
+        e.preventDefault();
+        kies((naar + labels.length) % labels.length, true);
+      });
+      tabs.push(tab); vakken.push(vak); seg.append(tab);
+    });
+    labels[0].before(seg);
+    kies(0);
+  };
+
+  const bouw = () => {
+    if (klaar || !smal.matches) return;
+    klaar = true;
+    rijen(); tabjes(); volg();
+  };
+  bouw();
+  smal.addEventListener("change", bouw);
+  addEventListener("cv-layout", volg);
+})();

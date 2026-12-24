@@ -37,7 +37,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   die tonen bezoekers zonder script en de lokale server, waar Jekyll niet draait.
   `bijgewerkt.json` mag nooit in `exclude:` van `_config.yml` komen.
 - **Cache-versie ophogen** bij elke wijziging aan `style.css`, `main.js`,
-  `i18n.js` of een ander script (`stapel.js`, `lint.js`, `overgang.js`; die laatste ook in `hub/index.html` en `portfolio/index.html`): de `?v=N` in de kop van `index.html` (bij de stylesheet en de
+  `i18n.js` of een ander script (`stapel.js`, `lint.js`, `gsm.js`, `overgang.js`; die laatste ook in `hub/index.html` en `portfolio/index.html`): de `?v=N` in de kop van `index.html` (bij de stylesheet en de
   scripts). `portfolio/` laadt ook `hub/style.css` en `hub/main.js`: wijzigt er daar een, hoog dan de versie op in beide pagina's. Anders zien
   bezoekers de oude versie.
 - **Alle tekst in Victors eigen schrijfstijl**: de site, beide cv's en de
@@ -479,6 +479,27 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   wordt): ze staan nog in beeld als Ervaring al begint (dec 2026, Victors vraag).
   Het instellingenicoon is sinds dec 2026 een tandwiel
   (de schuifjes leken op het hamburgermenu).
+- **Kortere versie op gsm** (24 dec 2026, Victors keuze "Zo kort mogelijk" uit vijf versies in
+  een proef; het ontwerp staat in ONTWERP.md, "Gsm"). Tot 700 px, in drie delen:
+  - `gsm.js` (voor `main.js` geladen) zet knoppen over de rijen van Ervaring, Opleiding en KSA
+    (`.lg`, `.lg-knop`, inhoud in `.lg-vouw`), over de blokken Stages en Certificaten
+    (`.lg-blok`, met de korte regel `.lg-kort` uit `index.html`) en bouwt de tabjes bij Over
+    mij (`.seg`, `.tab-vak`). Het verplaatst bestaande html en kopieert ze niet, zodat
+    vertaling, duur en vensters blijven werken. Een nieuwe rij in die hoofdstukken doet vanzelf
+    mee; komt er een stage of certificaat bij, pas dan ook `stages_kort` of `cert_kort` aan.
+  - de css staat onderaan `style.css` onder "Gsm: zo kort mogelijk", binnen
+    `@media screen`: op papier staat alles open. Boven 700 px staan de omhulsels op
+    `display: contents`. Let op met `+` in selectors: `.lg-kort` staat altijd in de html, ook
+    als hij verborgen is (zo werd de pc-versie eerst 12 px korter).
+  - de balk onderaan is gewone html (`nav.balk` in `index.html`), en main.js duidt het
+    hoofdstuk in beeld aan (`aria-current`), kleurt ze mee en legt er op iPhone en iPad het
+    strookje voor Safari onder. Wie een menu-item toevoegt of hernoemt, past ook de balk aan.
+  `heroVul` laat de hero op gsm precies tussen de twee balken passen (`--hb-p`, `--hb-o`). De
+  hamburger bestaat daar enkel nog in de compacte weergave (en overal van 701 tot 900 px).
+  `stapel.js` haalt de knoppen en omhulsels weer uit zijn kopie voor de achterkant van de
+  kaarten: een nieuw omhulsel in `gsm.js` moet ook daar weg. `viewport-fit=cover` staat aan
+  voor de ruimte onder de balk (`env(safe-area-inset-bottom)`); daarom rekent `--gutter` met
+  de inkeping van een liggende iPhone.
 - **Lint onder Contact** (`lint.js`, sinds nov 2026, eigen bouw naar de TextLoop
   van React Bits): "Laten we samenwerken" op een golvende band in het accent
   van Contact, met de tekst in de grondkleur, over de volle breedte onderaan
@@ -555,14 +576,14 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   scherm. Het verticale bijschrift van de herofoto wijkt er zolang (`.wijkt`).
   Het glas zit op `::before` en die laag groeit met `inset`, niet met een `clip-path`:
   Safari knipt een vervaagde achtergrond niet altijd mee. `--tip-r` is de afstand van
-  het icoon tot de rechterrand (twee knoppen op de pc, drie op gsm, elk `--kb` breed met
+  het icoon tot de rechterrand (twee knoppen, drie waar de hamburger staat, elk `--kb` breed met
   `--kg` ertussen, gezet op `.nav-inner`): komt er een knop bij, pas dat dan aan.
   `tools/shot.js` en `tools/witruimte.js` zetten `cv-tip`, zodat het niet op elke
   screenshot staat. In de hero staat sindsdien één knop, "Bekijk mijn portfolio"
   (Victors vraag: met "Download/print CV" erbij was het te veel).
 - **CV (PDF) in de menubalk** (`.nav-cv`, dec 2026, Victors vraag): sinds zijn keuze B
   enkel het downloadicoon in een knop zoals het zonnetje (de tekst voor schermlezers en als
-  tooltip), sinds 22 dec 2026 ook op gsm en tablet (Victors akkoord). Met vier knoppen is de balk daar vol:
+  tooltip), sinds 22 dec 2026 ook op gsm en tablet (Victors akkoord). Met vier knoppen (nu nog van 701 tot 900 px en in de compacte weergave) is de balk daar vol:
   de naam krimpt mee met de breedte (`.brand`, een `min()` onder 560 en 380 px, gemeten van
   320 tot 900 px en bij tekst van 80 tot 130 %). Het icoon wisselt mee met de taal
   zoals elke link naar de PDF; main.js geeft het
@@ -597,7 +618,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   (zie ONTWERP.md). In de compacte weergave valt het vlak weg.
 - **Naar boven** (dec 2026, Victors vraag): een knop rechtsonder (`.naar-boven`,
   main.js "Naar boven", sleutel `naar_boven`), pas zichtbaar na anderhalve
-  schermhoogte en niet in de compacte weergave; op gsm enkel het pijltje. De voettekst
+  schermhoogte en niet in de compacte weergave; op gsm (tot 700 px) niet meer sinds de balk
+  met de hoofdstukken onderaan. De voettekst
   houdt boven 700 px rechts plaats vrij (`padding-right`), want helemaal onderaan
   zweeft de knop op haar hoogte. Donker
   glas met lichte tekst, in de volle toon van de achtergrond in beeld (main.js geeft hem

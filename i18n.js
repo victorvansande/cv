@@ -43,6 +43,7 @@ window.I18N = {
     hero_lead_2: `I think analytically and like working with people: first find out who I want to reach, then decide and make. A text often gets its image right away, since I also photograph outside work.`,
     hero_cta_work: `See my work`,
     hero_kort: `Short on time? Read the compact version`,
+    hero_kort_gsm: `Compact version`,
     stack_vol: `View the full version`,
     hero_cta_cv: `Download/print CV`,
 
@@ -256,6 +257,7 @@ window.I18N = {
 
     /* certificates */
     cert_eyebrow: `Certificates`,
+    cert_kort: `First Aid and Helper, Red Cross`,
     cert_note: `together a partial qualification as Event First-Aider`,
     cert_org: `Red Cross`,
     cert1_h: `First Aid (basic course)`,
@@ -302,6 +304,7 @@ window.I18N = {
     ksa_role3_date: `Sep 2016 – Sep 2026`,
     ksa_role3_p: `Alongside my role as head leader, I ran weekly activities for members myself, with an eye for story, imagination and group spirit. The two roles ran in parallel by choice.`,
     tag_creativity: `Creativity`,
+    stages_kort: `3 internships and 2 student jobs`,
     stages_eyebrow: `Internships &amp; student jobs`,
     stage1_short: `English teacher (internship) · TEFL`,
     stage2_short: `Science teacher (internship)`,
@@ -422,6 +425,7 @@ window.I18N.enAlt = {
 };
 window.I18N.enAria = {
   "Hoofdmenu": "Main menu",
+  "Hoofdstukken": "Chapters",
   "Licht / donker": "Light / dark",
   "Instellingen": "Settings",
   "Lichte versie": "Light version",

@@ -70,7 +70,7 @@
      erachter herkent, en een dunnere tint op de menubalk (40 %, eerst 48). */
   --glas: blur(14px) saturate(2.4) contrast(.62) brightness(.72);
   --wrap: 1320px;
-  --gutter: 40px;
+  --gutter: max(40px, env(safe-area-inset-left), env(safe-area-inset-right)); /* naast de inkeping van een liggende iPhone (viewport-fit=cover) */
 
   /* standaardpalet = dat van de hero; elke .g-* hieronder overschrijft het */
   --g-bg: #131111;
@@ -671,8 +671,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 }
 /* een label boven een lijst rijen krijgt wat lucht tot de lijn eronder, zoals
    bij de vaardigheden (behalve waar het label links naast de rijen staat) */
-.sub-block > .label + .rows { margin-top: 12px; }
-.org + .sub-block > .label + .rows { margin-top: 0; }
+/* .lg-kort en .lg-vouw: de korte regel en het omhulsel op gsm staan ertussen, ook als ze niet te zien zijn */
+.sub-block > :is(.label, .lg-kort) + .rows, .sub-block > .lg-vouw .rows { margin-top: 12px; }
+.org + .sub-block > :is(.label, .lg-kort) + .rows, .org + .sub-block > .lg-vouw .rows { margin-top: 0; }
 .label-gap { margin-top: 44px; }
 /* In één oogopslag: elk item onder een dun lijntje, met een klein nummer in
    het accent (via css, zodat de tekst zelf ongemoeid blijft) */
@@ -1770,7 +1771,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-  :root { --gutter: 22px; }
+  :root { --gutter: max(22px, env(safe-area-inset-left), env(safe-area-inset-right)); }
   .nav-links {
     position: fixed; inset: 60px 0 auto 0; flex-direction: column; gap: 0;
     padding: 8px var(--gutter) 16px; background: var(--c-bg); border-bottom: 1px solid rgb(var(--c-edge) / .12);
@@ -1839,7 +1840,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
 @media print {
   .print-noot { display: block; margin: 0 0 16px; padding: 8px 12px; border: 1px solid #999; border-radius: var(--r-s); font-size: var(--t-klein); color: #000; }
   .print-noot a { color: #000; font-weight: 600; }
-  .bg-laag, .scrol-schild, .safari-strook, .naar-boven, .nav-cv, .stack, .lint, .luiken, .org-foto,
+  .bg-laag, .scrol-schild, .safari-strook, .naar-boven, .balk, .nav-cv, .stack, .lint, .luiken, .org-foto,
   .btn, .btn-row, .doc-btn, .ref-knop, .ref-citeer, .kort-knop, .mp-knop, .mp-pijl-plek,
   .ess-pijl, .ess-stip, .ess-streepjes, .refbox, .mailkeuze { display: none !important; }
   .paneel.paneel { background: none; padding: 0; border-radius: 0; }
@@ -2114,7 +2115,7 @@ a, button, summary, label { touch-action: manipulation; }
    telefoonnummer blijven wel te selecteren. Wie een nieuwe knop of bedieningselement
    toevoegt, zet het in deze lijst (ONTWERP.md, "Niet te selecteren"). */
 button, .btn, summary, label, [role="button"], [role="tab"],
-.nav, .settings-pop, .stack-hoek, .stack-ui, .fold-peek, .fold-chev, .luik,
+.nav, .balk, .seg, .lg-knop, .settings-pop, .stack-hoek, .stack-ui, .fold-peek, .fold-chev, .luik,
 .gallery, .gal-ui, .lightbox, .mailkeuze button, .mailkeuze a,
 .taal-groet, .taal-lat, .lint {
   -webkit-user-select: none; user-select: none;
@@ -2336,6 +2337,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
    2026). Erin meteen, zodat de momentopname het al heeft; eruit zacht terug naar glas.
    De dubbele .nav weegt op tegen de regels voor de lichte versie bovenaan. */
 .nav::before { transition: background-color .4s ease; }
+:root.eclips.eclips-dek .balk.balk::before,
 :root.eclips.eclips-dek .nav.nav::before,
 :root.eclips.eclips-dek .nav.nav .settings-pop { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); }
 @media (max-width: 900px) { :root.eclips.eclips-dek .nav.nav .nav-links { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); } }
@@ -2370,7 +2372,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 :root.overgang::view-transition-old(aantal),
 :root.overgang::view-transition-new(aantal) { animation-duration: .4s; }
 /* WebKit: glas zonder vervaging in het beeld, zoals bij de wissel licht/donker hierboven */
-:root.overgang-dek .nav.nav::before { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); transition: none; }
+:root.overgang-dek :is(.nav.nav, .balk.balk)::before { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); transition: none; }
 
 /* ---------- Mega subtiel (Victors keuze uit voorstellen op video, nov 2026) ----------
    Kleine bewegingen die enkel iets bevestigen: waar je bent, dat je klikte, wat er
@@ -2616,3 +2618,231 @@ img.foto-weg { visibility: hidden; }
 :root.intro .hero-side > :nth-child(2) { animation-delay: .46s; }
 :root.intro .hero-side > :nth-child(n+3) { animation-delay: .52s; }
 :root.intro.wacht-taal :is(.hb-beeld, .hero-name .grad-text, .hero > .hero-onder, .hero-side > *) { animation-play-state: paused; }
+
+/* ---------- Gsm: zo kort mogelijk ----------
+   (24 dec 2026, Victors keuze uit vijf versies in een proef op zijn iPhone: "Momenteel is
+   het zo goed als dezelfde versie, maar gewoon aangepast aan een gsm-scherm".) Tot 700 px
+   breed: van 21,6 naar zo'n 11 schermen. Zie ONTWERP.md, "Gsm".
+   1. Een balk onderaan met de hoofdstukken, in de plaats van het menu en "Naar boven".
+   2. De hero past op één scherm (main.js, heroVul).
+   3. Lagen: titel en trefwoorden eerst, de rest na een tik (gsm.js).
+   4. Korte blokken naast elkaar, om te vegen.
+   5. Geen inleiding bij een hoofdstuk, lagere foto's, kleinere letters.
+   Enkel op het scherm: op papier staat alles open. */
+.balk, .lg-knop, .lg-kort, .seg, .enkel-gsm { display: none; }
+/* de omhulsels van gsm.js tellen buiten gsm niet mee */
+.lg-vouw, .lg-vouw > div, .tab-vak { display: contents; }
+
+@media screen and (max-width: 700px) {
+  /* Een halve stap kleiner dan op de pc. De lopende tekst is 15 px (iOS gebruikt die maat
+     voor bijtekst), niets onder 12 px behalve de balk. In rem, dus de tekstgrootte uit de
+     instellingen en die van het toestel blijven werken. */
+  :root {
+    --t-label: .75rem;       /* 12 */
+    --t-klein: .8125rem;     /* 13 */
+    --t-ui: .875rem;         /* 14 */
+    --t-knop: .9rem;         /* 14,4 */
+    --t-basis: .9375rem;     /* 15 */
+    --t-groot: 1rem;         /* 16 */
+    --t-kop: 1.0625rem;      /* 17 */
+    --t-ondertitel: 1.1875rem; /* 19 */
+  }
+  body { line-height: 1.55; }
+  .enkel-gsm { display: inline; }
+  .enkel-breed { display: none; }
+
+  /* ---- 1. De balk met de hoofdstukken ----
+     Hetzelfde glas als de menubalk, ook op een eigen laag (::before). 56 px hoog, evenveel
+     als de strook die de hero op de pc vrijlaat. Niet in de compacte weergave: daar staat
+     onderaan de voortgang van de kaarten, en blijft het menu. */
+  :root:not([data-view="compact"]) .balk {
+    position: fixed; z-index: 96; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 0 max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
+    border-top: 1px solid rgb(var(--c-edge) / .1); background: var(--c-bar);
+  }
+  .balk a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 55px;
+    color: var(--c-soft); font-size: min(.6875rem, 3.4vw); line-height: 1.3; white-space: nowrap; text-decoration: none;
+    -webkit-tap-highlight-color: transparent; transition: color .3s var(--ease-kleur);
+  }
+  :root[data-mode="light"] .balk a { color: color-mix(in oklab, var(--c-soft) 45%, var(--c-ink)); }
+  .balk svg { fill: transparent; transition: fill .3s var(--ease-kleur); }
+  .balk a[aria-current] { color: var(--nav-acc, var(--c-ink)); font-weight: 600; }
+  :root[data-mode="light"] .balk a[aria-current] { color: color-mix(in oklab, var(--nav-acc, var(--c-ink)) 80%, #000); }
+  .balk a[aria-current] svg { fill: color-mix(in srgb, currentColor 18%, transparent); }
+  .balk a:active svg { scale: .9; }
+  .balk a:focus-visible { outline-offset: -4px; border-radius: var(--r-m); }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    :root:not([data-view="compact"]) .balk { background: none; }
+    .balk::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: color-mix(in srgb, var(--c-bg) 58%, transparent); -webkit-backdrop-filter: var(--glas); backdrop-filter: var(--glas);
+      transition: background-color .4s ease;
+    }
+  }
+  /* liggend is hoogte kostbaar: het icoon naast de tekst, zoals in de balk van iOS */
+  @media (max-height: 480px) {
+    .balk a { flex-direction: row; gap: 6px; min-height: 44px; }
+  }
+  body:has(.lightbox.open) .balk { visibility: hidden; }
+  :root:not([data-view="compact"]) :is(.burger, .nav-links, .naar-boven) { display: none; }
+  /* drie knoppen in de menubalk in plaats van vier: de naam kan wat groter */
+  :root:not([data-view="compact"]) .brand { font-size: min(1.2rem, (100vw - 2 * var(--gutter) - 3 * var(--kb) - 2 * var(--kg) - 18px) / 7.85); }
+  :root:not([data-view="compact"]) .tip { --tip-r: calc(2 * (var(--kb) + var(--kg))); }
+  /* de voettekst eindigt boven de balk */
+  .footer .footer-inner { padding-top: 16px; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+
+  /* ---- 2. De hero op één scherm ----
+     Tussen de menubalk en de balk onderaan. Van de inleiding blijft de openingszin, met de
+     zin over wat Victor zoekt eronder; de link naar de compacte versie staat naast de knop. */
+  .hb .hb-beeld img { object-position: 50% var(--hb-o, 50%); }
+  .hb > .hero { padding-bottom: 16px; row-gap: 12px; }
+  .hb > .hero > .hero-onder { margin-top: 0; font-size: var(--t-klein); line-height: 1.5; }
+  .hero-onder > span { display: inline-block; } /* breekt enkel tussen rol, beschikbaarheid en regio */
+  .hero-side { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; }
+  .hero-side > :is(.hero-lead, .hero-zoek) { flex-basis: 100%; }
+  .lead-rest { display: none; }
+  .hero-zoek { margin-top: 6px; line-height: 1.5; }
+  .hero-side .btn-row { margin-top: 16px; }
+  .hero-side .btn { padding: 0 16px; }
+  .hero-side .kort-knop { margin-top: 16px; }
+  /* lage schermen (iPhone SE, kleine Android): de naam krimpt mee met de hoogte, zoals op de
+     pc, en alles schuift wat dichter; naast een smalle kolom past het bijschrift niet meer */
+  @media (max-height: 620px) {
+    .hb > .hero > .hero-name { font-size: min((100vw - 2 * var(--gutter)) * .248, 12.4svh); }
+    .hb > .hero { row-gap: 8px; padding-bottom: 12px; }
+    .hero-side :is(.btn-row, .kort-knop) { margin-top: 12px; }
+  }
+  @media (max-width: 380px) { .hb figcaption { display: none; } }
+
+  /* ---- 3. Lagen ---- */
+  .lg { position: relative; }
+  .lg-knop {
+    display: block; position: absolute; z-index: 1; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; /* over de titel, onder .lg-vouw */
+    border-radius: var(--r-s); -webkit-tap-highlight-color: transparent;
+  }
+  .lg-knop:focus-visible { outline-offset: 2px; }
+  .lg.row { padding: 12px 0; gap: 2px; }
+  .lg > .lg-vak { display: flex; flex-direction: column; }
+  .lg .row-when { display: flex; align-items: baseline; gap: 8px; }
+  .lg .row-when .row-date { padding: 0; font-size: var(--t-klein); }
+  .lg .row-dur { margin: 0; }
+  /* het pijltje, op de hoogte van de titel, zoals bij de fotogalerij */
+  .lg-vak > :is(h3, h4), .lg-blok > .label, .lg-stil > .row-when { position: relative; padding-right: 36px; }
+  .lg-vak > :is(h3, h4)::after, .lg-blok > .label::after, .lg-stil > .row-when::after {
+    content: ""; position: absolute; right: 6px; top: calc(.65em - 7px); width: 9px; height: 9px;
+    border-right: 1.5px solid var(--g-acc); border-bottom: 1.5px solid var(--g-acc);
+    rotate: 45deg; transition: rotate .32s var(--ease-glij), translate .32s var(--ease-glij);
+  }
+  .lg.open > .lg-vak > :is(h3, h4)::after, .lg-blok.open > .label::after, .lg-stil.open > .row-when::after { rotate: -135deg; translate: 0 5px; }
+  /* de trefwoorden worden de samenvatting: gewone tekst in plaats van vakjes, voor de rest */
+  .lg-kort, .lg .tags { display: block; margin-top: 2px; padding-right: 36px; font-size: var(--t-ui); line-height: 1.5; color: var(--g-dim); }
+  .lg .lg-vak > .lg-kort { margin-top: 2px; }
+  .lg .lg-kort .honour { font-size: inherit; }
+  .lg .lg-vouw .honour { display: none; }
+  .lg .tags span { padding: 0; border: 0; font-size: inherit; color: inherit; }
+  .lg .tags span + span::before { content: " · "; }
+  .lg-vak > .lg-vouw { order: 3; }
+  .lg .lg-vouw p { margin-top: 8px; }
+  .lg .lg-vouw .row-foot { margin-top: 12px; margin-bottom: 4px; }
+  /* boven de knop van de rij, zodat links en knoppen in de tekst werken */
+  .lg-vouw { display: grid; grid-template-rows: 0fr; position: relative; z-index: 2; visibility: hidden; transition: grid-template-rows .32s var(--ease-glij), visibility 0s .32s; }
+  .lg-vouw > div { display: block; min-height: 0; overflow: hidden; opacity: 0; transition: opacity .2s ease; }
+  .lg.open > .lg-vouw, .lg.open > .lg-vak > .lg-vouw { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .4s var(--ease-glij), visibility 0s; }
+  .lg.open > .lg-vouw > div, .lg.open > .lg-vak > .lg-vouw > div { opacity: 1; transition: opacity .3s ease .08s; }
+  /* de periode tussen twee functies: twee regels, de rest na een tik */
+  .lg-stil:not(.open) p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .lg-stil p { padding-right: 36px; }
+  /* stages en certificaten: het hele blok achter één regel, tussen twee lijnen */
+  .sub-block.lg-blok { margin-top: 24px; padding: 12px 0; border-block: 1px solid var(--g-line); }
+  .lg-blok > .label { margin: 0; padding-top: 0; }
+  .sub-block.lg-blok > .lg-vouw .rows { margin-top: 12px; }
+  .lg-blok .rows .row:last-child { padding-bottom: 0; border-bottom: 0; }
+
+  /* Talen, vaardigheden en tools: drie tabjes. De lijsten liggen in dezelfde cel, dus het
+     vlak springt niet als je wisselt; elke lijst verdeelt zijn rijen over die hoogte. De
+     vaardigheden en tools staan zoals op de pc als lijst met lijnen: als losse vakjes van
+     ongelijke breedte oogden ze onafgewerkt (Victor, 24 dec 2026). */
+  .over-tabs { gap: 0; }
+  .over-tabs > :is(.prose, .over-rechts) { display: contents; }
+  .over-tabs .label { display: none; }
+  .seg {
+    position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px 0 4px; padding: 4px;
+    border: 1px solid color-mix(in srgb, var(--g-ink) 16%, transparent); border-radius: var(--r-m);
+  }
+  .seg::before {
+    content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: var(--r-s);
+    background: color-mix(in srgb, var(--g-ink) 11%, transparent); translate: calc(100% * var(--n, 0)) 0; transition: translate .4s var(--ease-glij);
+  }
+  .seg button { position: relative; min-height: 40px; padding: 0 4px; border: 0; background: none; color: var(--g-soft); font-size: min(var(--t-ui), 3.9vw); /* "Vaardigheden" past ook bij grotere tekst */ cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .seg button::after { content: ""; position: absolute; inset: -4px 0; } /* raakvlak van 48 px */
+  .seg button[aria-selected="true"] { color: var(--g-ink); font-weight: 600; }
+  .seg button:focus-visible { outline-offset: -2px; border-radius: var(--r-s); }
+  .tab-vak { display: grid; grid-row: 3; grid-column: 1; visibility: hidden; opacity: 0; }
+  .tab-vak.aan { visibility: visible; opacity: 1; transition: opacity .25s ease; }
+  .over-tabs .tab-vak > * { display: grid; grid-auto-rows: 1fr; margin: 0; border: 0; }
+  .over-tabs .langs div { padding: 8px 0; }
+  .over-tabs .list-2 { grid-template-columns: minmax(0, 1fr); }
+  .over-tabs .tab-vak > .tags { grid-template-columns: minmax(0, 1fr) max-content; gap: 0; }
+  .over-tabs :is(.list-2 li, .tags span) {
+    display: flex; align-items: center; min-height: 34px; padding: 4px 0; border: 0; border-bottom: 1px solid var(--g-line); border-radius: 0;
+    font-size: var(--t-knop); line-height: 1.35; color: var(--g-ink);
+  }
+  .over-tabs .tags span:nth-child(odd) { padding-right: 16px; }
+  .over-tabs :is(.langs div, .list-2 li):last-child, .over-tabs .tags span:nth-last-child(-n+2) { border-bottom: 0; }
+
+  /* ---- 4. Vegen ----
+     De drie troeven bij Portfolio en de kaartjes van Wat me drijft naast elkaar. De volgende
+     kaart steekt altijd uit, zodat je ziet dat er meer is. */
+  .sec .cols-3 {
+    display: flex; gap: 12px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+  }
+  .sec .cols-3::-webkit-scrollbar { display: none; }
+  .sec .cols-3 > .pillar { flex: 0 0 74%; scroll-snap-align: start; padding: 16px; border: 0; border-radius: var(--r-l); background: rgb(0 0 0 / .18); }
+  :root[data-mode="light"] .sec .cols-3 > .pillar { background: rgb(0 0 0 / .05); }
+
+  /* ---- 5. Korter ---- */
+  /* titels: allemaal de maat die KSA Herentals al had */
+  .sec-title, .sec-title.sec-title-lang { font-size: clamp(2.9rem, 14.5vw, 5rem); }
+  .sub-head > .sec-sub { font-size: clamp(2rem, 9.5vw, 3rem); }
+  .sec-head { padding-top: 16px; margin-bottom: 16px; row-gap: 8px; }
+  .sec-head .sec-lead { display: none; }
+  .sec > .wrap, .sec > .grade > .wrap, section.grade > .wrap { padding-bottom: 20px; }
+  .sec .frame:not(.frame-hero, .mp-frame, .ct-frame) img { aspect-ratio: 5 / 2; }
+  .org-foto .diploma-thumb img { aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 22%; }
+  .org-foto { margin-top: 12px; }
+  .org-head { padding-top: 12px; }
+  .mp-frame { --mp-band: 244px; }
+  .mp-kop-in { padding-top: 20px; }
+  .essentie { margin-top: 24px; }
+  .facts { margin-top: 12px; }
+  .facts > div { padding: 12px 0; }
+  .facts dd { margin-top: 4px; }
+  .facts dd.sub { margin-top: 2px; }
+  .ess-citaten { padding-top: 16px; }
+  .ess-citaat blockquote p { font-size: var(--t-groot); }
+  .luiken { gap: 12px; margin-top: 20px; }
+  .luik-beeld { height: 128px; }
+  .luik-k img { width: 68px; height: 96px; }
+  .luik-k { margin-left: -34px; }
+  .luik-txt { padding: 12px 16px; }
+  .sec .sub-block:not(.lg-blok) { margin-top: 28px; }
+  .ct-inhoud .contact-list { margin-top: 24px; }
+  .contact-list > div { padding: 12px 0; }
+  .contact-list dd { font-size: var(--t-groot); }
+}
+@media screen and (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .lg-vouw, .lg-vouw > div, .lg.open .lg-vouw, .lg.open .lg-vouw > div, .seg::before, .tab-vak.aan, .balk a, .balk svg,
+  .lg-vak > :is(h3, h4)::after, .lg-blok > .label::after, .lg-stil > .row-when::after { transition: none !important; }
+}
+:root[data-motion="reduce"] :is(.lg-vouw, .lg-vouw > div, .tab-vak, .balk a, .balk svg) { transition: none !important; }
+:root[data-motion="reduce"] .seg::before, :root[data-motion="reduce"] .lg-vak > :is(h3, h4)::after,
+:root[data-motion="reduce"] .lg-blok > .label::after, :root[data-motion="reduce"] .lg-stil > .row-when::after { transition: none !important; }
+/* Windows met hoog contrast: wat gekozen is, krijgt een systeemkleur */
+@media (forced-colors: active) {
+  .balk { background: Canvas; }
+  .balk a[aria-current] { color: Highlight; }
+  .seg::before { display: none; }
+  .seg button[aria-selected="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}

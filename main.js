@@ -123,7 +123,12 @@
      onderkant van de sikkel (52 % van de fotohoogte, gerekend vanaf de bovenrand
      van het kader) dichter dan 44 px bij de naam en de tekst komt. Daaronder
      staat de foto bovenaan en groeit ze tot het kader vol is (--hb-p); de css
-     rekent daarmee de opvulling boven de naam (r keer de fotohoogte). */
+     rekent daarmee de opvulling boven de naam (r keer de fotohoogte).
+     Op gsm (tot 700 px) past alles op één scherm, tussen de menubalk en de balk onderaan
+     (24 dec 2026, Victors vraag: "zoals de regel op pc"); die balk is 56 px, evenveel als de
+     strook op de pc. De foto krijgt er de ruimte die de tekst overlaat, ook als dat minder
+     is dan haar gewone hoogte. De sikkel (35 tot 84 % van de fotohoogte) schuift dan mee
+     omhoog (--hb-o), zodat haar punt net achter de pil verdwijnt, zoals op een hoger scherm. */
   const hbPeil = document.createElement("div");
   hbPeil.setAttribute("aria-hidden", "true");
   hbPeil.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";
@@ -135,7 +140,7 @@
     const nav = document.querySelector(".nav");
     const kader = Math.max(0, hbPeil.offsetHeight - (nav ? nav.offsetHeight : 0) - 56);
     hb.style.setProperty("--hb-min", kader + "px");
-    ["--hb-p", "--hb-h", "--hb-y"].forEach((k) => hb.style.removeProperty(k));
+    ["--hb-p", "--hb-h", "--hb-y", "--hb-o"].forEach((k) => hb.style.removeProperty(k));
     const tekst = hero.offsetHeight - parseFloat(getComputedStyle(hero).paddingTop);
     if (matchMedia("(min-width: 1181px), (min-width: 901px) and (orientation: landscape)").matches) {
       const hoog = beeld.offsetHeight, H = Math.min(hoog * 1.16, (hoog - tekst - 44) / .52);
@@ -143,7 +148,13 @@
       hb.style.setProperty("--hb-y", Math.round(-.138 * H) + "px");
       return;
     }
-    const r = innerWidth <= 700 ? .76 : innerWidth <= 900 ? .62 : .8;
+    if (innerWidth <= 700) {
+      const boven = Math.max(72, kader - tekst), P = boven / .76, vol = Math.max(P, innerWidth * .75);
+      hb.style.setProperty("--hb-p", Math.round(P) + "px");
+      hb.style.setProperty("--hb-o", Math.round(Math.max(P - vol, Math.min(0, boven + 14 - .84 * vol))) + "px");
+      return;
+    }
+    const r = innerWidth <= 900 ? .62 : .8;
     const P0 = img.offsetHeight, P = (kader - tekst) / r;
     if (P > P0 + 1) hb.style.setProperty("--hb-p", Math.round(P) + "px");
   };
@@ -543,7 +554,8 @@
     const leesKleuren = () => { kleuren = blokken.map((b) => getComputedStyle(b).getPropertyValue("--g-bg").trim()); };
     // wie mee verkleurt: de laag zelf, het glas van de menubalk, "Naar boven" en de
     // grond onder de foto van Contact. De luiken en de panelen zijn doorschijnend.
-    const mee = [laag, nav, document.querySelector(".naar-boven"), document.querySelector(".ct-foto")];
+    const mee = [laag, nav, document.querySelector(".naar-boven"), document.querySelector(".ct-foto"), document.querySelector(".balk")];
+    const gsm = matchMedia("(max-width: 700px)"); // daar kleeft de balk met de hoofdstukken onderaan
     /* Safari op de iPhone (vanaf versie 26) kleurt de strook achter het uur en die
        onder de adresbalk met de achtergrond van <body>, niet met de vaste laag: daar
        bleef het beige staan, ook bij het groen van Contact (dec 2026, Victors iPhone).
@@ -564,7 +576,9 @@
        dat bij elke andere kleur vervangen wordt door een nieuw, hoogstens acht keer per
        seconde. Het krijgt de tint van de menubalk in rust: hetzelfde glas (--glas),
        uitgerekend op de grond van de pagina. In de compacte weergave ook onderaan, want
-       daar kleeft het podium. Enkel op iPhone en iPad; hier niet te testen. */
+       daar kleeft het podium, en op gsm onder de balk met de hoofdstukken. Dat strookje ligt
+       over de onderkant van de balk: een tik erop gaat door naar de link eronder. Enkel op
+       iPhone en iPad; hier niet te testen. */
     const appel = /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent) && navigator.maxTouchPoints > 0;
     const staal = appel && Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
     const stroken = {};
@@ -586,6 +600,10 @@
       el.className = "safari-strook " + plaats;
       el.setAttribute("aria-hidden", "true");
       el.style.backgroundColor = kleur;
+      if (plaats === "onder") el.addEventListener("click", (e) => {
+        const a = document.elementsFromPoint(e.clientX, e.clientY).map((x) => x.closest(".balk a")).find(Boolean);
+        if (a) a.click();
+      });
       document.body.appendChild(el);
     };
     const verfStrook = () => {
@@ -594,7 +612,7 @@
       staal.fillRect(0, 0, 1, 1);
       const rgb = [...staal.getImageData(0, 0, 1, 1).data].slice(0, 3);
       legStrook("boven", nav ? alsGlas(rgb) : rgb);
-      legStrook("onder", wortel.dataset.view === "compact" ? rgb : null);
+      legStrook("onder", wortel.dataset.view === "compact" ? rgb : gsm.matches && nav ? alsGlas(rgb) : null);
     };
     let vorig = "";
     const zet = (a, b, t) => {
@@ -1057,6 +1075,16 @@
      krijgen en leest een schermlezer hem niet. Na de sprong krijgt de naam in de
      menubalk de focus, zodat wie met het toetsenbord werkt ook boven staat. */
   const naarBoven = document.querySelector(".naar-boven");
+  const tikMeteen = (knop, mag = () => true) => {
+    let raak = null;
+    knop.addEventListener("touchstart", (e) => { const t = e.touches[0]; raak = [t.clientX, t.clientY]; }, { passive: true });
+    knop.addEventListener("touchend", (e) => {
+      const t = e.changedTouches[0], van = raak;
+      raak = null;
+      if (!van || !mag() || Math.hypot(t.clientX - van[0], t.clientY - van[1]) > 12) return;
+      e.preventDefault(); knop.click();
+    });
+  };
   if (naarBoven) {
     let toon = null, klikWeg = false, vorigeY = scrollY;
     const zetBoven = () => {
@@ -1086,15 +1114,11 @@
     /* Op een iPhone telt een tik tijdens het uitglijden van de pagina enkel als "stop
        met scrollen": er volgt geen klik (24 dec 2026, Victors vraag). Daarom reageert de
        knop ook op het loslaten van de vinger zelf, als die niet verschoof; de klik die
-       daarna eventueel nog volgt, valt weg (preventDefault op touchend). */
-    let raak = null;
-    naarBoven.addEventListener("touchstart", (e) => { const t = e.touches[0]; raak = [t.clientX, t.clientY]; }, { passive: true });
-    naarBoven.addEventListener("touchend", (e) => {
-      const t = e.changedTouches[0];
-      if (!raak || !naarBoven.classList.contains("zichtbaar") || Math.hypot(t.clientX - raak[0], t.clientY - raak[1]) > 12) { raak = null; return; }
-      raak = null; e.preventDefault(); naarBoven.click();
-    });
+       daarna eventueel nog volgt, valt weg (preventDefault op touchend). De balk onderaan
+       op gsm doet hetzelfde. */
+    tikMeteen(naarBoven, () => naarBoven.classList.contains("zichtbaar"));
   }
+  document.querySelectorAll(".balk a").forEach((a) => tikMeteen(a));
 
   /* ---- Welke sectie is in beeld: het menu-item onderlijnen ----
      De sectie waar een leeslijn iets boven het midden van het scherm door
@@ -1102,6 +1126,8 @@
      wat er onder die lijn overblijft. */
   const secs = [...document.querySelectorAll(".sec[id]")];
   const navAs = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  // dezelfde hoofdstukken in de balk onderaan op gsm (in de compacte weergave staat ze er niet)
+  const balk = document.querySelector(".balk"), balkAs = balk ? [...balk.querySelectorAll("a")] : [];
   if (secs.length && navAs.length) {
     let current = "";
     const kies = () => {
@@ -1117,6 +1143,7 @@
          wel met haar eigen accent voor het lijntje */
       const naar = gekozen && gekozen.dataset.nav ? gekozen.dataset.nav : id;
       navAs.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + naar));
+      balkAs.forEach((a) => { if (a.getAttribute("href") === "#" + naar) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
       /* het lijntje krijgt het accent van dat hoofdstuk: dat van zijn eerste
          palet (.grade), dus bij Opleiding petrol, ook in de masterproef */
       if (gekozen) {
@@ -1173,6 +1200,7 @@
       const luiken = document.querySelector(".luiken");
       if (luiken) luiken.style.setProperty("--luik-acc", k);
       if (navCv) navCv.style.setProperty("--nav-acc", k);
+      if (balk) balk.style.setProperty("--nav-acc", k);
       const terug = scrollY < navY; navY = scrollY;
       if (!oud || geenBeweging() || !navStreep.animate) return;
       if (navLoop) navLoop.cancel();

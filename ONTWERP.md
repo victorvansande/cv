@@ -561,6 +561,37 @@ het ontwerp en over de stappen bij een wijziging.
   blok, maar dat was publiek leesbaar in de paginabron en Victor had er niet om
   gevraagd. Een referentie verandert nooit zonder zijn vraag.
 
+### Gsm: zo kort mogelijk
+
+24 dec 2026. Victor: "ik voel alsof het gewoon een PC-website is die toch maar op een
+gsm-scherm gepropt is", en het was te veel scrollen. Hij koos "Zo kort mogelijk" uit vijf
+versies in een proef op zijn iPhone. Tot 700 px breed ging de pagina van 21,6 naar 11,8
+schermen (iPhone 13). Op de pc veranderde niets (vergeleken op vijf breedtes).
+
+- **Eerst de kern, de rest na een tik.** Elke functie en opleiding is een rij met periode,
+  titel en trefwoorden, met een pijltje zoals bij de fotogalerij. Stages en certificaten
+  zitten achter één regel. De trefwoorden zijn daar gewone tekst met een punt ertussen:
+  als vakjes naast een pijltje leken ze op knoppen.
+- **Een balk onderaan met de vijf hoofdstukken**, onder de duim, in hetzelfde glas als de
+  menubalk en met het hoofdstuk in beeld in zijn eigen accent. Ze vervangt het hamburgermenu
+  én "Naar boven" (een tik op de naam brengt je ook bovenaan). Niet in de compacte weergave.
+- **De hero past op één scherm**, tussen de twee balken (Victors vraag: "zoals de regel op
+  pc"). Van de inleiding blijft de openingszin met wat hij zoekt, en de compacte versie staat
+  als korte link naast de knop. Op lage schermen (iPhone SE) krimpt de naam mee met de hoogte,
+  en de sikkel schuift omhoog zodat ze altijd achter de pil eindigt. Enkel bij tekst op 130 %
+  en op een liggende gsm loopt het kader door.
+- **Talen, vaardigheden en tools achter drie tabjes**, in een vlak dat altijd even hoog
+  blijft. Vaardigheden en tools zijn lijsten met lijnen, zoals op de pc. In de proef waren het
+  losse vakjes van ongelijke breedte: "Vaardigheden blokjes zien er ook wat onafgewerkt uit".
+- **Vegen** door de drie troeven en Wat me drijft. De volgende kaart steekt altijd uit.
+- **Geen inleiding onder een hoofdstuktitel, en lagere foto's** (5 op 2). Lagere foto's waren
+  eerder afgewezen; op gsm koos Victor ze nu zelf, want daar kost elke foto een half scherm.
+- **Kleinere letters** (zie "Vaste maten"), maar de lopende tekst blijft 15 px.
+- Niet gekozen in dezelfde proef: de middenweg zonder kortere openingen, een app met één
+  hoofdstuk per scherm (de site is dan geen pagina meer, en zoeken of afdrukken lijdt
+  daaronder), en de compacte kaarten als startpagina op gsm.
+- De hub en de portfolio houden op gsm voorlopig hun eigen opmaak.
+
 ## 2. Volgorde van de hoofdstukken
 
 Portfolio, Ervaring (Gekkoo), Opleiding met de masterproef, Over mij, KSA Herentals,
@@ -689,6 +720,7 @@ een donkere grond aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:ro
 | Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
+| Rijen, tabjes en de balk onderaan (gsm) | Een rij glijdt open in 0,4 s, het vlakje achter het tabje schuift mee, het icoon in de balk vult zich licht in het accent | Dezelfde curve als de fotogalerij; je ziet wat je opende |
 | Showreel | Speelt enkel als iemand hem opent, op de portfoliopagina of via `portfolio/?stuk=showreel` (dec 2026, Victors akkoord; eerst de intro van de site) | Een intro staat tussen een recruiter en het cv; als stuk werk toont hij net wat Victor kan |
 | Citaten onder "In één oogopslag" | Wisselen enkel met een klik op een streepje of pijltje, zacht overvloeiend (dec 2026; eerst om de 7 s vanzelf) | Tekst die verdwijnt terwijl je leest, leidt af |
 | Cijfers | Staan stil (dec 2026; eerst klapten ze om als een vertrekbord) | Een cijfer moet je meteen kunnen lezen |
@@ -740,7 +772,10 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
 
 - **Lettergroottes** (`--t-*` bovenaan `style.css`, de hub en de portfolio hebben dezelfde): label .78,
   klein .83, ui .9, knop .94, basis 1, groot 1.06, kop 1.15 rem, en de ondertitel van
-  een hoofdstuk (1,35 tot 1,75 rem). De titelletter (Big Shoulders) heeft haar eigen
+  een hoofdstuk (1,35 tot 1,75 rem). Op gsm een halve stap kleiner (24 dec 2026, Victors
+  vraag, "maar niet zodat ze niet meer toegankelijk of mooi leesbaar zijn"): .75, .81, .875,
+  .9, .94, 1, 1.06 en 1.19 rem. Daar is niets kleiner dan 12 px, behalve de vijf woorden in de
+  balk onderaan (11 px). De titelletter (Big Shoulders) heeft haar eigen
   maten. Het instellingenpaneel gebruikt dezelfde maten in px, want het zoomt niet mee.
 - **Labels in hoofdletters:** één stijl, `--t-label`, gewicht 600, letterafstand .14em,
   in het accent, zonder punt op het einde.
@@ -1107,8 +1142,8 @@ later niet opnieuw voorgesteld.
   verschijnt en je ziet dat er meer komt. Het bijschrift staat linksboven in de foto. Op
   de pc schaalt de foto met de hoogte, nooit zo groot dat de sikkel achter de tekst
   schuift; op een laag scherm krimpt de naam mee, op twee regels. Op tablet groeit de
-  foto bovenaan tot het kader vol is. Op gsm veranderde niets: de inleiding is daar
-  langer dan één scherm. Tussen 901 en 1180 px houdt een staand venster
+  foto bovenaan tot het kader vol is. Op gsm veranderde toen niets, want de inleiding was
+  langer dan één scherm; sinds 24 dec 2026 past ze er wel op (zie "Gsm"). Tussen 901 en 1180 px houdt een staand venster
   variant D (de naam vult de breedte), en krijgt een liggend venster de opbouw van de pc
   (Victors vraag, zelfde dag: op zijn laptop op 125 %, zo'n 984 × 496, was het kader met
   variant D twee keer zo hoog als het scherm). Op een laag scherm krimpt ook de ruimte
