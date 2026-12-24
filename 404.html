@@ -15,7 +15,7 @@
        eerste weergave, zodat er niets verspringt. -->
   <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('cv-modus')==='dark'){d.removeAttribute('data-mode');var t=document.querySelector('meta[name=theme-color]');if(t)t.content='#131111';}}catch(e){}d.lang=(function(){var p=/[?&]lang=(en|nl)\b/.exec(location.search),k=null;if(p){try{localStorage.setItem('cv-lang',p[1]);}catch(e){}return p[1];}try{k=localStorage.getItem('cv-lang');}catch(e){}if(k==='en'||k==='nl')return k;var t=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'nl'],z='';for(var i=0;i<t.length;i++)if(/^nl/i.test(t[i]))return'nl';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}return/^en/i.test(t[0])&&/Brussels|Amsterdam/.test(z)?'nl':'en';})();})();</script>
   <link rel="stylesheet" href="/fonts/fonts.css?v=3" />
-  <link rel="stylesheet" href="/style.css?v=478" />
+  <link rel="stylesheet" href="/style.css?v=479" />
   <style>
     .nf { min-height: 100vh; display: grid; align-content: center; padding-block: 48px; }
     .nf-code { font-family: var(--font-head); font-weight: 800; font-size: clamp(6rem, 22vw, 14rem); line-height: .85; color: var(--g-acc); }

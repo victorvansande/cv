@@ -206,6 +206,20 @@
       : n + (n === 1 ? ' project getoond' : ' projecten getoond');
   }
 
+  /* Volle rijen (24 dec 2026): de eerste kaarten staan groot, per twee, de rest per drie. Zoveel
+     grote als nodig om nergens een gat te laten, bij elk aantal: 13 is 4 groot en 9 klein, een
+     filter met 2 is 2 groot, een met 3 is één rij van drie. .sluit is voor tussen 761 en 900 px,
+     waar alles per twee staat (style.css, "Raster van kaarten"). */
+  function verdeel() {
+    var zicht = Array.prototype.filter.call(kaarten, function (k) { return !k.hidden; }), n = zicht.length;
+    var groot = n % 3 === 1 ? 4 : n % 3 === 2 ? 2 : n > 9 ? 6 : 0;
+    zicht.forEach(function (k, i) {
+      k.classList.toggle('groot', i < groot);
+      k.classList.toggle('sluit', n % 2 === 1 && i === n - 1);
+    });
+  }
+  if (kaarten.length) verdeel();
+
   function filter(f) {
     actief = f;
     var i = 0;
@@ -219,6 +233,7 @@
         k.classList.add('in');
       }
     });
+    verdeel();
     knoppen.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === f)); });
     inhoud.forEach(function (a) {
       var k = document.querySelector(a.getAttribute('href'));
@@ -235,7 +250,9 @@
   inhoud.forEach(function (a) {
     a.addEventListener('click', function () {
       var k = document.querySelector(a.getAttribute('href'));
-      if (k && k.hidden) { filter('alles'); zetAdres('filter', null); }
+      if (!k || !k.hidden) return;
+      filter('alles'); zetAdres('filter', null);
+      kaarten.forEach(function (x) { x.classList.remove('in'); }); // schuift de kaart nog in, dan komt de sprong 14 px te laag uit
     });
   });
 

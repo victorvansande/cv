@@ -369,10 +369,14 @@ het ontwerp en over de stappen bij een wijziging.
   had de hero geen duidelijke volgende stap. Het cv staat op gsm sinds dezelfde dag ook als
   icoon in de menubalk (Victors akkoord), en in de instellingen en bij Contact. Zet er geen
   tweede knop naast.
-- **Over mij: tools gelijk met de talen** (dec 2026, Victors vraag): in de brede
-  weergave zakken de tools naar onderen (`.over-rechts`, flex met `margin-top:
-  auto`), zodat de onderkant van de trefwoorden gelijk ligt met de blokjes van
-  Frans ernaast; de 44 px tussen vaardigheden en tools blijft het minimum.
+- **Over mij: tools gelijk met de talen** (dec 2026, Victors vraag): naast elkaar eindigen de
+  twee kolommen op dezelfde lijn, de laatste tool op de hoogte van de blokjes van Frans. Is de
+  linkse kolom de langste, dan zakken de tools; is het de rechtse, dan krijgen de drie talen
+  elk evenveel extra lucht. Tussen vaardigheden en tools blijft minstens 32 px.
+- **Tools als lijst met lijnen, ook op de pc** (24 dec 2026, Victors akkoord op een voorbeeld):
+  twee kolommen zoals de vaardigheden erboven. Eerst waren het vakjes van ongelijke breedte op
+  twee rafelige rijen, met een gat erboven. Op gsm stond ze al zo. In de PDF's blijven het
+  vakjes op drie volle rijen (zie hieronder): voor een lijst is de zijkolom te vol.
 - **Correcte informatie als drijfveer** (dec 2026, Victors vraag): de interesse
   achter het onderwerp van de masterproef (correct geïnformeerd zijn,
   misinformatie herkennen en tegengaan) staat als vierde kaart onder "Wat me
@@ -526,6 +530,15 @@ het ontwerp en over de stappen bij een wijziging.
   Weather. De kaart van het cv sluit de lijst af als nummer 12, in de brede vorm (zo blijft
   het raster van twee kolommen vol), en begint met "Ook deze site maakte ik zelf." (zijn
   vraag: dat er duidelijk bij zetten).
+- **De hub: vier projecten groot, de rest per drie** (24 dec 2026, Victors keuze A uit twee
+  voorbeelden). Op een pc van 1440 × 900 ging de pagina van 6,6 naar 4,4 schermen. Eerst
+  stonden dertien grote kaarten onder elkaar, per twee, met om de zoveel een brede. Nu
+  openen Orbit, Kwick Weather, My True Colors en Aligno groot, en volgen de andere negen in
+  een raster van drie, met een kleinere titel en uitleg. Geen enkele rij heeft een gat, ook
+  niet na een filter of met een project erbij: main.js kiest hoeveel kaarten groot staan. Het
+  cv blijft de laatste kaart, nu even groot als de rest. Tussen 761 en 900 px staat alles
+  per twee, en sluit het cv over de volle breedte af. Niet gekozen: B, één groot project en
+  twaalf in een raster (4 schermen).
 - **De hub op dit domein** (dec 2026, Victors vraag: "geen twee aparte sites"). Uit
   drie voorstellen (uitklappen in Portfolio, een venster over de site, een eigen
   pagina op het domein) koos Victor de eigen pagina: `victorvansande.be/hub/`, met
@@ -1117,6 +1130,8 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
 ### Trefwoorden toevoegen
 
 - In een `.tags`-lijst als `<span>`, zonder hekje en zonder eigen animatie.
+- Een tool bij Over mij is een `<li>` in `.list-2.tools`, liefst per twee, zodat de laatste rij
+  vol is.
 
 ## 7. Controleren voor publicatie
 

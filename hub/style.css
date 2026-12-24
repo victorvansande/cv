@@ -297,28 +297,24 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 }
 .filters button[aria-pressed="true"] .f-n { color: color-mix(in oklab, var(--bg) 60%, var(--ink)); }
 
-/* ---------- Raster van kaarten ---------- */
+/* ---------- Raster van kaarten ----------
+   Sinds 24 dec 2026 (Victors keuze A uit twee voorbeelden) staan de eerste projecten groot,
+   twee naast elkaar (.groot), en de rest per drie: 4,4 schermen in plaats van 6,6 op een pc.
+   Tussen 761 en 900 px zijn drie kaarten naast elkaar te smal: daar staan ze allemaal per
+   twee, en sluit de laatste bij een oneven aantal over de volle breedte af (.sluit).
+   main.js verdeelt ze zo dat elke rij vol is, ook na een filter. */
 .raster {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(36px, 4vw, 56px) var(--kolom);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 40px var(--kolom);
   padding-bottom: clamp(64px, 9vw, 120px);
 }
 .kaart {
   --acc: var(--a);
-  position: relative;
-  display: flex; flex-direction: column; gap: 20px;
+  position: relative; grid-column: span 3;
+  display: flex; flex-direction: column; gap: 16px;
   min-width: 0;
 }
 :root[data-mode="light"] .kaart { --acc: var(--a-l); }
-
-.kaart.breed {
-  grid-column: 1 / -1;
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--kolom);
-  align-items: end;
-}
-.kaart.breed .k-beeld { grid-column: 1 / span 7; }
-.kaart.breed .k-tekst { grid-column: 8 / -1; padding-bottom: 4px; }
-.kaart.breed .k-titel { font-size: clamp(2.5rem, 4.4vw, 4rem); }
 
 .k-beeld {
   margin: 0; position: relative; overflow: hidden;
@@ -383,6 +379,16 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .k-pijl {
   display: inline-block; margin-left: 6px; color: var(--acc);
   transition: transform .35s var(--ease);
+}
+
+/* De kaarten na de grote: per drie, met een kleinere titel en uitleg. Die maat wisselt bij een
+   filter en mag nooit overvloeien: de regel voor minder beweging (elke overgang .01 ms) deed
+   dat een beeld lang wel, en een sprong uit de inhoud mikte dan te laag. */
+.k-titel, .k-titel *, .k-uitleg, .k-uitleg * { transition-property: none; }
+@media (min-width: 901px) {
+  .kaart:not(.groot) { grid-column: span 2; }
+  .kaart:not(.groot) .k-titel { margin-bottom: 8px; font-size: clamp(1.6rem, 2.2vw, 2rem); }
+  .kaart:not(.groot) .k-uitleg { margin-bottom: 12px; font-size: var(--t-ui); line-height: 1.55; }
 }
 
 /* Hover: enkel met een muis; zonder muis staat alles gewoon in rust. */
@@ -469,7 +475,6 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
   transition: translate .9s var(--ease);
 }
 .k-gsm .gsm-scherm img { transform: none; }
-.kaart.breed .k-gsm .gsm { width: 24%; }
 @media (hover: hover) and (pointer: fine) {
   .kaart:hover .k-gsm .gsm { translate: -50% -4%; }
   .kaart:hover .k-gsm .gsm-scherm img { transform: none; }
@@ -603,16 +608,16 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
   .lead { grid-column: 1 / span 9; }
   .inhoud, .filters { grid-column: 1 / -1; }
   .inhoud ol { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); }
-  .kaart.breed .k-beeld { grid-column: 1 / span 6; }
-  .kaart.breed .k-tekst { grid-column: 7 / -1; }
+}
+/* twee naast elkaar: de laatste bij een oneven aantal (zie "Raster van kaarten") */
+@media (max-width: 900px) {
+  .kaart.sluit { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--kolom); align-items: end; }
 }
 @media (max-width: 760px) {
   .lead { grid-column: 1 / -1; }
   .inhoud ol { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); column-gap: 16px; }
   .inhoud a { font-size: var(--t-ui); padding: 6px 0; }
-  .raster { grid-template-columns: 1fr; }
-  .kaart.breed { display: flex; align-items: stretch; } /* anders volgde de breedte het beeld, en stond alles rechts */
-  .kaart.breed .k-titel { font-size: clamp(2.125rem, 9vw, 2.75rem); }
+  .kaart, .kaart.sluit { grid-column: 1 / -1; display: flex; align-items: stretch; }
   .filters { flex-wrap: nowrap; overflow-x: auto; margin: 28px calc(-1 * var(--gutter)) 0; padding-left: var(--gutter); padding-right: var(--gutter); scrollbar-width: none; }
   .filters::-webkit-scrollbar { display: none; }
   .filters button { flex: none; }
@@ -827,7 +832,7 @@ picture > source { display: none; }
   .vouw[hidden] { visibility: visible; } /* vindbaar met zoeken op de pagina */
   .open > .vouw, .open > :is(.k-tekst, .case-t) > .vouw { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .4s var(--ease), visibility 0s; }
   .open > .vouw > div, .open > :is(.k-tekst, .case-t) > .vouw > div { opacity: 1; transition: opacity .3s ease .08s; }
-  .k-uitleg { margin: 12px 0; }
+  :root.js .kaart .k-uitleg { margin: 12px 0; font-size: inherit; line-height: inherit; }
   .k-voet { margin: 0; padding: 0 0 8px; border: 0; }
   .k-open {
     display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none;

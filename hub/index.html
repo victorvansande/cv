@@ -29,7 +29,7 @@
   <link rel="preload" href="fonts/big-shoulders-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="style.css?v=31" />
+  <link rel="stylesheet" href="style.css?v=32" />
 
   <!-- De overgang van en naar het cv (overgang.js, gedeeld): geen defer, want ze moet
        luisteren voor het eerste beeld. De titel hoort dan al in de pagina te staan. -->
@@ -143,9 +143,11 @@
     <section id="projecten" class="raster" aria-label="Projecten" data-en-aria="Projects">
 
       <!-- Elke kaart: één link over de hele kaart (::after van .k-link). Geen link naar de
-           broncode (Victors vraag, dec 2026). Het accent per kaart komt uit het project zelf. -->
+           broncode (Victors vraag, dec 2026). Het accent per kaart komt uit het project zelf.
+           .groot en .sluit bepalen de maat van een kaart: main.js verdeelt ze opnieuw bij elke
+           filter ("Volle rijen"), hier staan ze zoals ze met alle projecten uitkomen. -->
 
-      <article id="p-orbit" class="kaart" data-cat="app" style="--a:#f0566e; --a-l:#b3283c">
+      <article id="p-orbit" class="kaart groot" data-cat="app" style="--a:#f0566e; --a-l:#b3283c">
         <figure class="k-beeld">
           <picture><source type="image/webp" srcset="assets/shots/orbit-600.webp 600w, assets/shots/orbit-1200.webp 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, 50vw" /><img src="assets/shots/orbit-1200.jpg" srcset="assets/shots/orbit-600.jpg 600w, assets/shots/orbit-1200.jpg 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, 50vw" width="1200" height="750" alt="Orbit: taken als kometen rond een rode kern, met de lijst van taken links." data-en-alt="Orbit: tasks as comets around a red core, with the task list on the left." /></picture>
         </figure>
@@ -157,7 +159,7 @@
         </div>
       </article>
 
-      <article id="p-kwick" class="kaart" data-cat="app" style="--a:#9a8cff; --a-l:#4f3fd1">
+      <article id="p-kwick" class="kaart groot" data-cat="app" style="--a:#9a8cff; --a-l:#4f3fd1">
         <figure class="k-beeld">
           <picture><source type="image/webp" srcset="assets/shots/kwick-600.webp 600w, assets/shots/kwick-1200.webp 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, 50vw" /><img src="assets/shots/kwick-1200.jpg" srcset="assets/shots/kwick-600.jpg 600w, assets/shots/kwick-1200.jpg 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, 50vw" width="1200" height="750" alt="Kwick Weather: het weer in Antwerpen, met kaarten voor nu, neerslag, wind en gevoelstemperatuur." data-en-alt="Kwick Weather: the weather in Antwerp, with cards for now, precipitation, wind and feels-like temperature." /></picture>
         </figure>
@@ -169,7 +171,7 @@
         </div>
       </article>
 
-      <article id="p-color" class="kaart" data-cat="app" style="--a:#f07fb0; --a-l:#a8306a">
+      <article id="p-color" class="kaart groot" data-cat="app" style="--a:#f07fb0; --a-l:#a8306a">
         <figure class="k-beeld">
           <picture><source type="image/webp" srcset="assets/shots/color-600.webp 600w, assets/shots/color-1200.webp 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, 50vw" /><img src="assets/shots/color-1200.jpg" srcset="assets/shots/color-600.jpg 600w, assets/shots/color-1200.jpg 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="My True Colors: de eerste stap, een raster van kleurfamilies zoals rood, bordeaux, roze en oranje." data-en-alt="My True Colors: the first step, a grid of colour families such as red, burgundy, pink and orange." /></picture>
         </figure>
@@ -181,7 +183,7 @@
         </div>
       </article>
 
-      <article id="p-aligno" class="kaart" data-cat="app gsm" data-gsm="https://victorvansande.github.io/aligno/" data-qr="aligno" style="--a:#6cc3b5; --a-l:#1f7a6d">
+      <article id="p-aligno" class="kaart groot" data-cat="app gsm" data-gsm="https://victorvansande.github.io/aligno/" data-qr="aligno" style="--a:#6cc3b5; --a-l:#1f7a6d">
         <figure class="k-beeld k-gsm">
           <div class="gsm" style="--sb:#fafafb">
             <div class="gsm-scherm">
@@ -199,14 +201,14 @@
         </div>
       </article>
 
-      <article id="p-thesis" class="kaart breed" data-cat="werk" style="--a:#e0574c; --a-l:#b3302a">
+      <article id="p-thesis" class="kaart" data-cat="werk" style="--a:#e0574c; --a-l:#b3302a">
         <figure class="k-beeld">
-          <picture><source type="image/webp" srcset="assets/shots/thesis-600.webp 600w, assets/shots/thesis-1200.webp 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, 60vw" /><img src="assets/shots/thesis-1200.jpg" srcset="assets/shots/thesis-600.jpg 600w, assets/shots/thesis-1200.jpg 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, 60vw" width="1200" height="750" loading="lazy" alt="De visualisatie van de masterproef: de titel De Macht van Misleiding met de kernbevindingen eronder." data-en-alt="The visualisation of the master’s thesis: the title De Macht van Misleiding with the key findings below." /></picture>
+          <picture><source type="image/webp" srcset="assets/shots/thesis-600.webp 600w, assets/shots/thesis-1200.webp 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, 50vw" /><img src="assets/shots/thesis-1200.jpg" srcset="assets/shots/thesis-600.jpg 600w, assets/shots/thesis-1200.jpg 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="De visualisatie van de masterproef: de titel De Macht van Misleiding met de kernbevindingen eronder." data-en-alt="The visualisation of the master’s thesis: the title De Macht van Misleiding with the key findings below." /></picture>
         </figure>
         <div class="k-tekst">
           <p class="k-meta"><span class="k-nr">05</span><span data-en="Master’s thesis · Data · In Dutch">Masterproef · Data</span></p>
           <h2 class="k-titel"><a class="k-link" href="thesis/">De Macht van Misleiding</a></h2>
-          <p class="k-uitleg" data-en="My master’s thesis as a visualisation: a quantitative analysis of epistemic trust, media trust and conspiracy thinking among 241 Flemish respondents. The strongest relation in the study is the one between media trust and conspiracy thinking (r = −.54).">Mijn masterproef als visualisatie: een kwantitatieve analyse van epistemisch vertrouwen, mediavertrouwen en complotdenken bij 241 Vlamingen. Het sterkste verband in de studie is dat tussen mediavertrouwen en complotdenken (r = −.54).</p>
+          <p class="k-uitleg" data-en="My master’s thesis as a visualisation: a quantitative analysis of epistemic trust, media trust and conspiracy thinking among 241 Flemish respondents. The strongest relation in the study is the one between media trust and conspiracy thinking (r = −.54).">Mijn masterproef als visualisatie: een kwantitatieve analyse van epistemisch vertrouwen, mediavertrouwen en complotdenken bij 241 Vlamingen. Het sterkste verband in de studie is dat tussen mediavertrouwen en complotdenken (r = −.54).</p>
           <p class="k-voet"><span class="k-adres" data-en="View the visualisation">Bekijk de visualisatie<span class="k-pijl" aria-hidden="true">→</span></span></p>
         </div>
       </article>
@@ -248,7 +250,7 @@
       </article>
 
       <!-- Breed (dec 2026): met dertien projecten bleef er anders een gat in het raster van twee kolommen. -->
-      <article id="p-fitness" class="kaart breed" data-cat="app gsm" data-gsm="fitness/" data-qr="fitness" style="--a:#f0906a; --a-l:#a8492b">
+      <article id="p-fitness" class="kaart" data-cat="app gsm" data-gsm="fitness/" data-qr="fitness" style="--a:#f0906a; --a-l:#a8492b">
         <figure class="k-beeld k-gsm">
           <div class="gsm" style="--sb:#fbf2e3">
             <div class="gsm-scherm">
@@ -316,9 +318,9 @@
 
       <!-- Het cv staat als laatste (Victors vraag, 21 dec 2026): wie hier komt, kent het al.
            Als brede kaart sluit het ook het raster van twee kolommen af. -->
-      <article id="p-cv" class="kaart breed" data-cat="werk" style="--a:#e0a870; --a-l:#975d22">
+      <article id="p-cv" class="kaart sluit" data-cat="werk" style="--a:#e0a870; --a-l:#975d22">
         <figure class="k-beeld">
-          <picture><source type="image/webp" srcset="assets/shots/cv-600.webp 600w, assets/shots/cv-1200.webp 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, 60vw" /><img src="assets/shots/cv-1200.jpg" srcset="assets/shots/cv-600.jpg 600w, assets/shots/cv-1200.jpg 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, 60vw" width="1200" height="750" loading="lazy" alt="De openingspagina van het cv: de naam met het portret bij een zonsverduistering." data-en-alt="The opening page of the CV: the name with the portrait beside a solar eclipse." /></picture>
+          <picture><source type="image/webp" srcset="assets/shots/cv-600.webp 600w, assets/shots/cv-1200.webp 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, (max-width: 900px) 60vw, 50vw" /><img src="assets/shots/cv-1200.jpg" srcset="assets/shots/cv-600.jpg 600w, assets/shots/cv-1200.jpg 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, (max-width: 900px) 60vw, 50vw" width="1200" height="750" loading="lazy" alt="De openingspagina van het cv: de naam met het portret bij een zonsverduistering." data-en-alt="The opening page of the CV: the name with the portrait beside a solar eclipse." /></picture>
         </figure>
         <div class="k-tekst">
           <p class="k-meta"><span class="k-nr">13</span><span data-en="Website · NL and EN">Site · NL en EN</span></p>
@@ -366,6 +368,6 @@
     <p class="voet-klein" data-en="Last updated Dec 2026.">Laatst bijgewerkt dec 2026.</p>
   </footer>
 
-  <script src="main.js?v=18" defer></script>
+  <script src="main.js?v=19" defer></script>
 </body>
 </html>

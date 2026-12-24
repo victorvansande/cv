@@ -9,7 +9,6 @@ const wortel = path.join(__dirname, "..");
 const VRIJ = [
   ["#contact.sec > .wrap", "de laatste rij van KSA houdt zelf ruimte over"],
   [".row-date {", "3 px: de datum op de basislijn van de titel ernaast"],
-  [".over-rechts {", "zoveel lucht staat er onder de blokjes van Frans"],
   [".findings li {", "plaats voor het pictogram"],
   ["padding: 0 13px", "icoon van 18 in een knop van 44"],
   ["250px 0", "hoogte van de sikkel in de hero"],

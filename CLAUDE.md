@@ -476,7 +476,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `assets/peek/`, zie ONTWERP.md), en in de compacte weergave als rondje `.stack-hoek`
   op de kaart Portfolio (`stack_werk` en `stack_hub`). Het aantal staat groot in `.luik-n` (14 stukken,
   13 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen
-  (ook op de pagina zelf, zie `portfolio/README.md` en `hub/README.md`).
+  (ook op de pagina zelf, zie `portfolio/README.md` en `hub/README.md`). Op de hub staan de
+  eerste projecten groot en de rest per drie; `verdeel()` in `hub/main.js` kiest hoeveel, zodat
+  elke rij vol is, ook na een filter (24 dec 2026, Victors keuze A).
   De kaarten zijn doorschijnend en hun getal, pijltje en vlak achter de waaier volgen
   het accent van het hoofdstuk in beeld (`--luik-acc`, gezet waar ook `--c-zon` gezet
   wordt): ze staan nog in beeld als Ervaring al begint (dec 2026, Victors vraag).
@@ -793,7 +795,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   taalnaam eronder, en zes blokjes voor A1 tot C2 (`.taal-lat` met zes `<i>`,
   de behaalde met klasse `aan`): de behaalde vullen zich van een diepe naar een
   heldere tint van het accent, de rest staat er enkel als omtrek (variant B4,
-  Victors keuze uit een reeks voorstellen; de dunne lat vond hij saai).
+  Victors keuze uit een reeks voorstellen; de dunne lat vond hij saai). De tools ernaast zijn
+  sinds 24 dec 2026 een lijst met lijnen zoals de vaardigheden (`.list-2.tools`, geen `.tags`
+  meer). Vanaf 901 px eindigen beide kolommen op dezelfde lijn: de laatste rij van `.langs` heeft
+  onderaan even veel ruimte als een regel van de lijst, zie de css bij `.over-rechts`.
 - **Mega subtiele effecten** (sinds nov 2026, Victors keuze; css onder "Mega
   subtiel" onderaan `style.css`): een lijntje onder het menu dat naar het actieve
   hoofdstuk glijdt (`.nav-lijn`, gezet door main.js op de klasse `active`, ook als

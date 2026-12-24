@@ -50,11 +50,13 @@ in `data-en`), `style.css` en `main.js` (taal, licht en donker, filters).
 | 13 | Cv en portfolio | victorvansande.be (`../`) | cv |
 
 Het cv staat als laatste (Victors vraag, 21 dec 2026: "mega irrelevant om eerst te zetten"), met erbij
-dat hij ook die site zelf maakte. Als brede kaart sluit het het raster van twee kolommen af: de
-andere twaalf zijn tien halve kaarten en twee brede (de masterproef en, sinds 22 dec 2026, de Fitness
-hub: als halve kaart naast de slaaptracker liet ze een gat). Een nieuw project komt dus voor
-het cv; hou de halve kaarten per twee, anders blijft er een gat. Komt er nog een bij, maak dan van de
-Fitness hub een halve kaart.
+dat hij ook die site zelf maakte. Een nieuw project komt dus voor het cv.
+
+De eerste vier projecten staan groot, per twee, de andere per drie (24 dec 2026, Victors keuze, zie
+`../ONTWERP.md`). `verdeel()` in main.js zet daarvoor de klassen `.groot` en `.sluit`, telkens zo dat
+elke rij vol is: bij 13 projecten 4 groot en 9 klein, bij 14 worden dat er 2 en 12, bij 15 dan 6 en 9.
+Dit gebeurt ook na elke filter. In `index.html` staan die klassen zoals ze met alle projecten
+uitkomen, voor wie geen script heeft: pas ze aan als er een project bijkomt.
 
 `thesis/index.html` is een kopie van `visualisatie/macht-van-misleiding.html` uit
 de repo Thesis, die zelf geen GitHub Pages heeft. Enkel de kop is aangepast
@@ -157,7 +159,7 @@ verborgen (`:root:not(.js)`): ze doen dan niets, en alle kaarten staan er.
 1. Screenshot op 1440 × 900 of 1280 × 800 (16:10), bovenaan de pagina, pas als
    alle animaties stilstaan. Twee webp-versies in
    `assets/shots/`: `<naam>-1200.webp` en `<naam>-600.webp`, kwaliteit 80.
-2. Een `<article class="kaart">` in `index.html`, met `data-cat` (app, gsm, jeugdwerk,
+2. Een `<article class="kaart">` in `index.html` (en de klassen `groot` en `sluit` zoals hierboven), met `data-cat` (app, gsm, jeugdwerk,
    evenement, werk), een accent `--a` (donker) en `--a-l` (licht, donker genoeg
    voor 4,5:1 op `#f6f1ea`), en de Engelse tekst in `data-en` en `data-en-alt`.
    Is het project enkel in het Nederlands, dan eindigt de Engelse regel boven de titel

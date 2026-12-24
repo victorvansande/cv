@@ -899,13 +899,20 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   border-radius: var(--r-xs); cursor: default;
 }
 @media (hover: hover) { .tags span:hover { color: var(--g-ink); border-color: color-mix(in oklab, var(--g-acc) 55%, var(--g-line)); } }
-.tags-wide { margin-top: 16px; }
-/* Over mij: de tools zakken naar onderen, zodat hun onderkant gelijk ligt met die
-   van de talen ernaast (Victors vraag, dec 2026); de 44 px tussen vaardigheden en
-   tools blijft het minimum. Enkel als de twee kolommen naast elkaar staan. */
+/* Over mij: talen links, vaardigheden en tools rechts eindigen op dezelfde lijn (Victors
+   vraag, dec 2026). Sinds de tools ook een lijst met lijnen zijn (24 dec 2026, zijn akkoord op
+   een voorbeeld), is nu eens de linkse kolom de langste en dan weer de rechtse. Is het de
+   rechtse, dan verdelen de drie talen de rest: twee delen voor een rij met lucht boven en
+   onder, een deel voor de laatste, zodat die lucht overal even groot blijft. Is het de
+   linkse, dan zakken de tools. Enkel als de twee kolommen naast elkaar staan, en niet
+   in de tabjes van een liggende gsm (.over-tabs, gsm.js). */
 @media (min-width: 901px) {
-  .over-rechts { display: flex; flex-direction: column; padding-bottom: 18px; } /* zoveel lucht staat er onder de blokjes van Frans */
-  .over-rechts > .list-2 { margin-bottom: 44px; }
+  .paneel:not(.over-tabs) > :is(.prose, .over-rechts) { display: flex; flex-direction: column; }
+  .paneel:not(.over-tabs) .langs { flex: 1; display: flex; flex-direction: column; }
+  .paneel:not(.over-tabs) .langs div { flex: 2 0 auto; }
+  .paneel:not(.over-tabs) .langs div:last-child { flex-grow: 1; align-items: flex-end; }
+  .over-rechts > .list-2 { margin-bottom: 32px; }
+  .over-rechts > .tools { margin-bottom: 0; }
   .over-rechts > .label-gap { margin-top: auto; }
 }
 
@@ -2801,13 +2808,13 @@ img.foto-weg { visibility: hidden; }
   .over-tabs .tab-vak > * { display: grid; grid-auto-rows: 1fr; margin: 0; border: 0; }
   .over-tabs .langs div { padding: 8px 0; }
   .over-tabs .list-2 { grid-template-columns: minmax(0, 1fr); }
-  .over-tabs .tab-vak > .tags { grid-template-columns: minmax(0, 1fr) max-content; gap: 0; }
-  .over-tabs :is(.list-2 li, .tags span) {
-    display: flex; align-items: center; min-height: 34px; padding: 4px 0; border: 0; border-bottom: 1px solid var(--g-line); border-radius: 0;
+  .over-tabs .tools { grid-template-columns: minmax(0, 1fr) max-content; gap: 0; }
+  .over-tabs .list-2 li {
+    display: flex; align-items: center; min-height: 34px; padding: 4px 0;
     font-size: var(--t-knop); line-height: 1.35; color: var(--g-ink);
   }
-  .over-tabs .tags span:nth-child(odd) { padding-right: 16px; }
-  .over-tabs :is(.langs div, .list-2 li):last-child, .over-tabs .tags span:nth-last-child(-n+2) { border-bottom: 0; }
+  .over-tabs .tools li:nth-child(odd) { padding-right: 16px; }
+  .over-tabs :is(.langs div, .list-2 li):last-child, .over-tabs .tools li:nth-last-child(-n+2) { border-bottom: 0; }
 
   /* ---- 4. Vegen ----
      De drie troeven bij Portfolio en de kaartjes van Wat me drijft naast elkaar. De volgende
