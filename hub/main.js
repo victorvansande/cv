@@ -273,6 +273,15 @@
     var merk = document.querySelector('.merk');
     if (merk) merk.focus({ preventScroll: true });
   });
+  /* Een tik tijdens het uitglijden van de pagina geeft op een iPhone geen klik: de knop
+     reageert daarom ook op het loslaten van de vinger (24 dec 2026, zoals op het cv). */
+  var raak = null;
+  knop.addEventListener('touchstart', function (e) { var t = e.touches[0]; raak = [t.clientX, t.clientY]; }, { passive: true });
+  knop.addEventListener('touchend', function (e) {
+    var t = e.changedTouches[0];
+    if (!raak || !knop.classList.contains('zichtbaar') || Math.hypot(t.clientX - raak[0], t.clientY - raak[1]) > 12) { raak = null; return; }
+    raak = null; e.preventDefault(); knop.click();
+  });
 })();
 
 /* Webp die toch niet laadt (dec 2026, op Victors iPhone gezien: de waaiers toonden

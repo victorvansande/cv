@@ -227,6 +227,11 @@ het ontwerp en over de stappen bij een wijziging.
   hij liet de keuze aan mij): een knop "← Mijn cv" zoals de taalkeuze, niet de tekstlink
   "← Terug naar cv", want een kader leest meteen als iets om op te klikken. De naam linkte
   al naar het cv, maar dat ziet niet iedereen.
+- **Naar boven tijdens het uitglijden** (24 dec 2026, Victors vraag): op een iPhone stopt een tik
+  tijdens het uitglijden van de pagina enkel het scrollen, zonder klik. De knop reageert daarom ook
+  op het loslaten van de vinger (cv en hub).
+- **LinkedIn op gsm in hetzelfde tabblad** (24 dec 2026, op Victors iPhone gezien): met een nieuw
+  tabblad nam de app de link over en bleef er een leeg tabblad achter. Op de pc blijft het nieuwe tabblad.
 - **Het portret als afdruk** (24 dec 2026, Victors vraag: groter bekijken, maar geen foto over het
   hele scherm): een klik op de pil laat het portret uit de pil groeien tot een vierkante afdruk op
   fotopapier (lichte rand, onderaan breder, met de naam), die 2° scheef landt bij de naam, een

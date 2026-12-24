@@ -1065,6 +1065,17 @@
       const merk = document.querySelector(".nav a");
       if (merk) merk.focus({ preventScroll: true });
     });
+    /* Op een iPhone telt een tik tijdens het uitglijden van de pagina enkel als "stop
+       met scrollen": er volgt geen klik (24 dec 2026, Victors vraag). Daarom reageert de
+       knop ook op het loslaten van de vinger zelf, als die niet verschoof; de klik die
+       daarna eventueel nog volgt, valt weg (preventDefault op touchend). */
+    let raak = null;
+    naarBoven.addEventListener("touchstart", (e) => { const t = e.touches[0]; raak = [t.clientX, t.clientY]; }, { passive: true });
+    naarBoven.addEventListener("touchend", (e) => {
+      const t = e.changedTouches[0];
+      if (!raak || !naarBoven.classList.contains("zichtbaar") || Math.hypot(t.clientX - raak[0], t.clientY - raak[1]) > 12) { raak = null; return; }
+      raak = null; e.preventDefault(); naarBoven.click();
+    });
   }
 
   /* ---- Welke sectie is in beeld: het menu-item onderlijnen ----
@@ -1589,3 +1600,14 @@ addEventListener("error", (e) => {
   });
 })();
 
+
+/* ---------- Links naar een app op gsm ----------
+   (24 dec 2026, op Victors iPhone gezien) Een link naar LinkedIn met target="_blank" opent
+   op een gsm eerst een nieuw, leeg tabblad, waarna de LinkedIn-app de link overneemt: wie
+   terugkeert, staat in dat lege tabblad. Zonder nieuw tabblad geeft Safari de link meteen
+   door aan de app en blijft de site staan. Op de pc blijft het nieuwe tabblad. Ook voor de
+   kopie op de achterkant van de compacte kaart: één luisteraar voor de hele pagina. */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[target="_blank"][href*="linkedin.com"]');
+  if (a && matchMedia("(pointer: coarse)").matches) a.removeAttribute("target");
+}, true);
