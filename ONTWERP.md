@@ -1207,9 +1207,9 @@ later niet opnieuw voorgesteld.
     maand wisselden ze om de 7 s vanzelf, zie hoofdstuk 1), en links en rechts daarvan
     een heel subtiel pijltje (`.ess-pijl`, gedempt, zonder kader; Victors vraag).
     Subtiel, maar wel 3:1 tegen de grond, zoals elke knop (audit dec 2026: eerst
-    2,7 voor de pijltjes en 1,9 voor de streepjes in licht). Onder de streepjes
-    even veel ruimte tot de foto van Portfolio als bij elke andere overgang (76 px,
-    eerst 92; Victors opmerking dec 2026).
+    2,7 voor de pijltjes en 1,9 voor de streepjes in licht). Onder het citaat
+    ongeveer even veel ruimte tot de foto van Portfolio als bij elke andere
+    overgang (72 px op gsm, 86 op de pc; eerst 92, Victors opmerking dec 2026).
     Gekozen op wat een werkgever het meest zegt, afwisselend per persoon: Janssens
     (aanpakken, snel leren), De Vries (maturiteit en interpersoonlijke
     vaardigheden), De Bruijn (creatief en kritisch), De Vries (onderzoek, complexe
@@ -1217,7 +1217,14 @@ later niet opnieuw voorgesteld.
     Vries (analytisch met warmte). Elk letterlijk, met hele zinnen. De zin over
     onderzoek liet Claude eerst weg (drie regels, dus meer lucht onder de kortere
     citaten); Victor wou hem er toch bij. De citaten liggen op elkaar in één
-    rastercel, zodat de hoogte vastligt en niets eronder verspringt. Stil bij hover,
+    rastercel. Eerst lag de hoogte vast op die van het langste, zodat de knoppen
+    eronder niet versprongen; onder een kort citaat bleef op gsm zo'n 70 px leeg,
+    wat Victor er onafgewerkt vond (24 dec 2026). Sinds zijn keuze A staan de
+    streepjes en pijltjes boven het citaat (het pijltje links op de lijn in het
+    accent) en volgt de hoogte zacht het getoonde citaat (`--ess-h`, main.js). De
+    knoppen staan zo altijd stil; enkel wat eronder staat schuift na een klik mee.
+    Afgewezen: vaste hoogte met het citaat verticaal in het midden (B), want de
+    lege ruimte blijft dan, enkel verdeeld. Stil bij hover,
     toetsenbordfocus, buiten beeld en bij minder beweging; geen pauzeknop en geen
     aria-live (zie het lint).
   - *De originele diplomascans blijven in de repo* op GitHub (Victors keuze), ook al

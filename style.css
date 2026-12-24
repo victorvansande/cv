@@ -681,9 +681,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* Citaten onder de feiten (review B5): zoals de citaten in de
    referentievensters een lijn in het accent links, hier wat groter en in de
    inktkleur, met de naam eronder. Sinds dec 2026 (Victors vraag) wisselen er
-   zes om de 7 s (main.js, "Citaten die wisselen"): ze liggen in één rastercel
-   op elkaar, zodat de hoogte die van het langste is en niets verspringt, en
-   vloeien in elkaar over. Een verborgen citaat staat op visibility: hidden, dus
+   zes (main.js, "Citaten om door te bladeren"): ze liggen in één rastercel
+   op elkaar en vloeien in elkaar over. Een verborgen citaat staat op visibility: hidden, dus
    een schermlezer leest enkel het getoonde. Eronder één streepje per citaat: het
    getoonde vult zich in het accent tot het volgende komt, en dat vullen staat
    stil zolang de wissel stilstaat (hover, focus, buiten beeld). */
@@ -693,13 +692,15 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .ess-citaat blockquote p { font-size: var(--t-kop); line-height: 1.5; color: var(--g-ink); font-style: italic; }
 .ess-citaat figcaption { margin-top: 8px; padding-left: calc(16px + 2px); font-size: var(--t-ui); color: var(--g-dim); }
 .ess-citaat figcaption b { font-weight: 600; color: var(--g-soft); }
-.ess-citaten.wisselt { display: grid; }
-.ess-citaten.wisselt > .ess-citaat { grid-area: 1 / 1; opacity: 0; visibility: hidden; translate: 0 6px; transition: opacity .5s ease, translate .5s ease, visibility 0s .5s; }
+/* Sinds 24 dec 2026 (Victors keuze A): de streepjes staan boven het citaat en de
+   hoogte volgt het getoonde citaat (main.js zet --ess-h). Eerst lag de hoogte vast op
+   die van het langste, zodat de knoppen eronder niet versprongen, maar onder een kort
+   citaat bleef op gsm zo'n 70 px leeg. Boven het citaat staan de knoppen altijd stil. */
+.ess-citaten.wisselt { display: grid; grid-template-rows: auto var(--ess-h, auto); transition: grid-template-rows .45s var(--ease-glij); }
+.ess-citaten.wisselt > .ess-citaat { grid-area: 2 / 1; align-self: start; opacity: 0; visibility: hidden; translate: 0 6px; transition: opacity .5s ease, translate .5s ease, visibility 0s .5s; }
 .ess-citaten.wisselt > .ess-citaat.aan { opacity: 1; visibility: visible; translate: none; transition: opacity .6s ease .2s, translate .7s var(--ease-glij) .2s, visibility 0s; }
-/* onder de streepjes even veel ruimte tot de volgende foto als bij elke andere
-   overgang (zo'n 76 px; eerst 92, Victors opmerking dec 2026), en erboven niets
-   extra: de citaten staan op elkaar, dus onder een korter citaat is er al wat lucht */
-.ess-stippen { grid-area: 2 / 1; display: flex; align-items: center; margin: 0 0 -24px 8px; }
+/* boven het citaat, het pijltje links op de lijn in het accent */
+.ess-stippen { grid-area: 1 / 1; display: flex; align-items: center; margin: -6px 0 12px -10px; }
 /* de pijltjes: klein en zonder kader; sinds de citaten niet meer vanzelf wisselen
    (dec 2026) iets duidelijker, want ze zijn nu de enige aanwijzing dat er meer staat */
 .ess-pijl { position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--g-soft); cursor: pointer; transition: color .2s; }
@@ -724,6 +725,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .ess-citaten.wisselt > .ess-citaat, .ess-citaten.wisselt > .ess-citaat.aan { transition: none; translate: none; }
 }
 :root[data-motion="reduce"] .ess-citaten.wisselt > .ess-citaat { transition: none; translate: none; }
+@media (prefers-reduced-motion: reduce) { .ess-citaten.wisselt { transition: none; } }
+:root[data-motion="reduce"] .ess-citaten.wisselt { transition: none; }
 
 /* ---------- Sectiekop ---------- */
 .sec-head {

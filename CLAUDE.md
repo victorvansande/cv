@@ -127,8 +127,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   krijgt de titel de focus (`autofocus`), niet het kruisje.
   Onder "In één oogopslag" staan sinds dec 2026 zes citaten om
   door te bladeren (`.ess-citaten`, main.js "Citaten om door te bladeren", Victors
-  vraag; eerst één, review B5), met streepjes en twee pijltjes (`.ess-pijl`), en nooit
-  vanzelf (eerst om de 7 s): zinnen
+  vraag; eerst één, review B5), met streepjes en twee pijltjes (`.ess-pijl`) boven het
+  citaat, en nooit vanzelf (eerst om de 7 s). De hoogte volgt het getoonde citaat
+  (`--ess-h`, 24 dec 2026, Victors keuze A; eerst bleef onder een kort citaat een
+  leeg vlak): zinnen
   van Janssens, De Vries en De Bruijn, letterlijk, met eigen
   vertaalsleutels (`ess_citaat`, `ess_citaat2` tot `6`, `ess_citaat_wie`,
   `_vries`, `_bruijn`). Wie een citaat in een venster aanpast, past dit mee aan.

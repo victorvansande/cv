@@ -1669,7 +1669,7 @@
 
   /* ---- Citaten om door te bladeren (dec 2026, Victors vraag) ----
      Onder "In één oogopslag" staan zes citaten uit de referenties, letterlijk, met
-     streepjes en twee pijltjes. Ze wisselen enkel als iemand klikt: eerst kwam om de
+     streepjes en twee pijltjes erboven. Ze wisselen enkel als iemand klikt: eerst kwam om de
      7 s vanzelf het volgende, maar tekst die verdwijnt terwijl je leest, leidt af
      (Victors akkoord, dec 2026). Zonder script staat enkel het eerste er (hidden). */
   (() => {
@@ -1704,14 +1704,23 @@
     };
     rij.prepend(pijl("Vorig citaat", "m15 18-6-6 6-6", -1));
     rij.append(pijl("Volgend citaat", "m9 18 6-6-6-6", 1));
-    doos.appendChild(rij);
+    doos.prepend(rij);
     let nu = 0;
+    // de hoogte volgt het getoonde citaat (24 dec 2026, Victors keuze A); de knoppen
+    // staan erboven, dus die verspringen niet. Een verborgen doos (hoogte 0) meet niet.
+    const hoogte = () => {
+      const h = citaten[nu].offsetHeight;
+      if (h) doos.style.setProperty("--ess-h", h + "px");
+    };
     const toon = (i) => {
       nu = (i + citaten.length) % citaten.length;
       citaten.forEach((c, j) => c.classList.toggle("aan", j === nu));
       knoppen.forEach((b, j) => b.setAttribute("aria-current", j === nu ? "true" : "false"));
+      hoogte();
     };
     toon(0);
+    // lettertypes, taal, tekstgrootte of een andere breedte veranderen de hoogte
+    if ("ResizeObserver" in window) { const ro = new ResizeObserver(hoogte); citaten.forEach((c) => ro.observe(c)); }
   })();
 
   // alles is gebouwd: wie aankomt, krijgt de pagina nu al te zien, zonder op de letters te wachten
