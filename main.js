@@ -758,6 +758,8 @@
       if (a.closest(".print-noot")) a.textContent = "victorvansande.be/" + a.getAttribute("href");
     });
     document.documentElement.classList.remove("wacht-taal"); // zie de kop van index.html
+    // na de opening de klasse weghalen, zodat een wissel van weergave haar niet opnieuw afspeelt
+    if (document.documentElement.classList.contains("intro")) setTimeout(() => document.documentElement.classList.remove("intro"), 1300);
     // het voorproefvenster vertaalt zijn eigen ingevulde zinnen mee
     window.dispatchEvent(new Event("cv-layout"));
   };

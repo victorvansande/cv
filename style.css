@@ -2598,3 +2598,21 @@ img.foto-weg { visibility: hidden; }
   .ess-stip::before { background: GrayText; forced-color-adjust: none; }
   .ess-stip[aria-current="true"]::before { background: Highlight; }
 }
+
+/* ---------- Ontwikkelen: de opening ----------
+   (24 dec 2026, Victors vraag: "iets heel kort, heel strak, heel stijlvol") De pagina verschijnt
+   zoals een foto in het bad: de herofoto komt in 0,9 s uit het donker, de naam stelt scherp en
+   de tekst ernaast komt erna 6 px omhoog, in leesvolgorde. Eén keer per bezoek, zie de kop van
+   index.html. Geen verschuiving op de naam: de pil ernaast wordt op de letters gemeten. Wie in het
+   Engels leest, ziet het pas als de tekst vertaald is (.wacht-taal). */
+@keyframes ontwikkel { from { opacity: 0; filter: brightness(.35) contrast(1.15); } }
+@keyframes scherp { from { opacity: 0; filter: blur(10px); } }
+@keyframes opkomst { from { opacity: 0; translate: 0 6px; } }
+:root.intro .hb-beeld { animation: ontwikkel .9s var(--ease-glij) both; }
+:root.intro .hero-name .grad-text { animation: scherp .7s var(--ease-glij) .12s both; }
+:root.intro .hero > .hero-onder { animation: opkomst .5s var(--ease) .34s both; }
+:root.intro .hero-side > * { animation: opkomst .5s var(--ease) both; }
+:root.intro .hero-side > :nth-child(1) { animation-delay: .4s; }
+:root.intro .hero-side > :nth-child(2) { animation-delay: .46s; }
+:root.intro .hero-side > :nth-child(n+3) { animation-delay: .52s; }
+:root.intro.wacht-taal :is(.hb-beeld, .hero-name .grad-text, .hero > .hero-onder, .hero-side > *) { animation-play-state: paused; }

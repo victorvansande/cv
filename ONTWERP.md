@@ -212,6 +212,13 @@ het ontwerp en over de stappen bij een wijziging.
   er meteen, de naam is gewone tekst in de inktkleur, Special Elite is niet meer
   nodig. De typemachine niet opnieuw voorstellen als intro of als effect op de naam,
   tenzij Victor erom vraagt.
+- **Opening "Ontwikkelen"** (24 dec 2026, Victors vraag: "iets heel kort, heel strak, heel stijlvol,
+  maar toch op zijn minst iets"): een bewuste uitzondering op "niets beweegt uit zichzelf". De
+  herofoto komt in 0,9 s uit het donker zoals een afdruk in het bad, de naam stelt scherp (van wazig,
+  zonder te verschuiven, want de pil wordt op de letters gemeten) en de tekst ernaast komt 6 px omhoog
+  in leesvolgorde. Klaar na 0,9 s, leesbaar vanaf de eerste tienden. Eén keer per bezoek
+  (`cv-intro` in sessionStorage), niet bij minder beweging, een link naar een sectie of een gedeelde
+  weergave. Het is de vierde opening na de Drukproef, de showreel en het vel papier: die waren te lang.
 - **De portfolio krijgt een eigen pagina** (21 dec 2026, Victors vraag en akkoord op een
   voorbeeld): de draaiende ring onderaan Portfolio vond hij verouderd en "niet logisch om
   op die manier documenten weer te geven", terwijl de hub wel soepel opent. Ze toonde één
