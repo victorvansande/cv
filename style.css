@@ -17,8 +17,7 @@
 :root {
   /* Eén schaal voor alle hoeken, afgestemd op de grootte van het element:
      xs voor trefwoorden en labels, s voor knoppen, m voor kleine beelden en
-     zwevende knoppen, l voor de grote foto's en galerijkaarten, xl voor de
-     kaarten van de compacte weergave. Het portret volgt zijn eigen hoogte
+     zwevende knoppen, l voor de grote foto's en galerijkaarten. Het portret volgt zijn eigen hoogte
      (--pr, 14 %), wat op de pc op ongeveer l uitkomt. */
   --r-xs: 4px; --r-s: 6px; --r-m: 10px; --r-l: 12px; --r-xl: 16px;
 }
@@ -50,8 +49,8 @@
   --kolom: 24px;
   /* Vier curves voor alle beweging: gewone beweging, hover, glijden (grote vlakken,
      open en dicht) en het verschuiven van een kleur. Een eigen curve hebben enkel de
-     eclips, de menuknop, het tandwiel, de draai en de hoekknoppen van een compacte
-     kaart, en een venster dat sluit (de lijst staat in tools/ontwerp.js). */
+     eclips, de menuknop, het tandwiel en een venster dat sluit (de lijst staat in
+     tools/ontwerp.js). */
   --ease: cubic-bezier(.2, .7, .2, 1);
   --ease-hover: cubic-bezier(.2, 0, 0, 1);
   --ease-glij: cubic-bezier(.32, .72, 0, 1);
@@ -142,7 +141,7 @@
 /* ---------- Basis ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 /* Wat verborgen is, blijft verborgen, ook als een klasse zelf een display zet (24 dec 2026;
-   dezelfde regel in hub/style.css): zo bleef de tekst op een compacte kaart half staan. */
+   dezelfde regel in hub/style.css). */
 [hidden]:not([hidden="until-found"]) { display: none !important; }
 /* ingeklapte tekst die de browser wel doorzoekt (overgang.js, vindbaar): bij een treffer meteen
    open. De browser verbergt de inhoud zelf, want met visibility vindt hij ze niet. */
@@ -626,27 +625,8 @@ ul { padding: 0; list-style: none; }
 .hero-zoek { margin-top: 16px; font-size: var(--t-basis); color: var(--g-soft); max-width: 46ch; }
 .hero-zoek b { color: var(--g-ink); font-weight: 600; }
 .hero-meta { margin-top: 16px; font-size: var(--t-knop); color: var(--g-dim); }
-/* "Weinig tijd? Lees de compacte versie": een stille tekstlink onder de
-   knoppen, geen derde knop. Bij hover schuift het pijltje iets op en wordt de
-   lijn eronder het accent. */
-.kort-knop {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; padding: 0;
-  background: none; border: 0; font: inherit; font-size: var(--t-ui); color: var(--g-soft); cursor: pointer;
-}
-.kort-knop > span:first-child { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--g-soft) 40%, transparent); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color .3s var(--ease-hover), color .3s; }
-.kort-pijl { transition: transform .3s var(--ease-hover); }
-@media (hover: hover) {
-  .kort-knop:hover > span:first-child { color: var(--g-ink); text-decoration-color: var(--g-acc); transition-duration: .14s; }
-  .kort-knop:hover .kort-pijl { transform: translateX(2px); transition-duration: .14s; }
-}
-.kort-knop:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px; border-radius: var(--r-xs); }
-/* zonder script verborgen: de display van .kort-knop won anders van hidden */
-.kort-knop[hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) { .kort-pijl { transition: none; } }
-:root[data-motion="reduce"] .kort-pijl { transition: none; }
-/* Links naar een andere website in de tekst (gekkoo.be, ksaherentals.be): dezelfde
-   hover als "Weinig tijd? Lees de compacte versie" (Victors vraag, nov 2026). In
-   rust een halfdoorzichtige onderlijn, bij hover helderder met de onderlijn in het
+/* Links naar een andere website in de tekst (gekkoo.be, ksaherentals.be): overal dezelfde
+   hover (Victors vraag, nov 2026). In rust een halfdoorzichtige onderlijn, bij hover helderder met de onderlijn in het
    accent, en het pijltje schuift 2 px mee in zijn eigen richting (schuin omhoog). */
 a.web-link {
   text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
@@ -724,8 +704,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    (dec 2026) iets duidelijker, want ze zijn nu de enige aanwijzing dat er meer staat */
 .ess-pijl { position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--g-soft); cursor: pointer; transition: color .2s; }
 .ess-pijl:hover { color: var(--g-ink); }
-/* Vorige en volgende schuiven bij hover 2 px in hun richting, zoals de pijlen van de compacte
-   weergave (24 dec 2026). */
+/* Vorige en volgende schuiven bij hover 2 px in hun richting (24 dec 2026). */
 .ess-pijl svg, .lb-pijl svg { transition: translate .25s var(--ease); }
 @media (hover: hover) {
   .ess-pijl:first-child:hover svg, .lb-vorige:hover svg { translate: -2px 0; }
@@ -745,11 +724,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .ess-citaten.wisselt > .ess-citaat, .ess-citaten.wisselt > .ess-citaat.aan { transition: none; translate: none; }
 }
 :root[data-motion="reduce"] .ess-citaten.wisselt > .ess-citaat { transition: none; translate: none; }
-/* op de achterkant van de eerste compacte kaart staan ze gewoon onder elkaar */
-.stack-back-inhoud .ess-citaten { display: block; margin-top: 16px; }
-.stack-back-inhoud .ess-citaten > .ess-citaat { display: block; opacity: 1; visibility: visible; translate: none; }
-.stack-back-inhoud .ess-citaat + .ess-citaat { margin-top: 16px; }
-.stack-back-inhoud .ess-stippen { display: none; }
 
 /* ---------- Sectiekop ---------- */
 .sec-head {
@@ -1104,309 +1078,11 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .design-cap-t { display: block; font-weight: 600; }
 .design-cap-s { display: block; color: var(--g-dim); margin-top: 2px; }
 
-/* ---------- Compacte weergave ----------
-   stapel.js zet de kaarten in beweging; hier enkel de opbouw. Elke kaart
-   draagt een palet .g-*, dus ook de lichte versie werkt vanzelf. */
-.stack { display: none; }
-/* --stap: hoeveel je scrolt voor één kaart. Op de pc een schermhoogte, op een
-   aanraakscherm minder (verderop, "Vegen op gsm en tablet"). */
-.stack { --stap: var(--scherm, 100vh); }
-:root[data-view="compact"] .stack { display: block; height: calc((var(--n, 8) - 1) * var(--stap) + var(--scherm, 100vh) - 60px); }
-/* Geen losse footer onder de stapel: de inhoud ervan verschijnt op de laatste
-   kaart in de stapel zelf (.stack-voet). */
-
-:root[data-view="compact"] .footer { display: none; }
-:root[data-view="compact"] main > .sec { display: none; }
-/* Vastklikken: op elke kaartpositie staat een onzichtbaar snap-punt
-   (.stack-snap, gemaakt in stapel.js), één schermhoogte uit elkaar, net zoals
-   stapel.js de scrollruimte per kaart rekent. Zo eindigt elke scrollbeweging
-   met één kaart scherp in focus in plaats van halverwege twee kaarten.
-   Mandatory, want met proximity bleef je bij een halve kaart toch hangen; de
-   footer krijgt ook een snap-punt, anders trekt de stapel je er weer van weg.
-   scroll-padding-top gelijk aan de top van .stack-stage (60 px): de stapel
-   rekent vanaf de lijn waar het podium kleeft. */
-/* stapel.js zet .klikt pas als de stapel klaarstaat: met de snap al aan bij de
-   eerste opbouw koos Chrome de footer als doel en bleef hij daar hangen. */
-:root[data-view="compact"].klikt { scroll-snap-type: y mandatory; scroll-padding-top: 60px; }
-:root[data-view="compact"] .stack { position: relative; }
-.stack-snap { position: absolute; left: 0; width: 1px; height: 1px; top: calc(var(--i) * var(--stap)); scroll-snap-align: start; pointer-events: none; }
-.stack-stage { position: sticky; top: 60px; height: calc(var(--scherm, 100vh) - 60px); overflow: hidden; }
-/* Op de pc staat de kaart wat lager (eerst 5vh): de ruimte erboven en eronder
-   is nu in evenwicht, en de vervaagde kaarten die al voorbij zijn krijgen
-   bovenaan meer plaats (--peek: hoeveel px elke vorige kaart uitsteekt,
-   gelezen door stapel.js). */
-.stack-stage { --peek: 38; }
-.stack-card {
-  position: absolute; left: 50%; top: 12vh;
-  width: min(880px, calc(100vw - 2 * var(--gutter))); height: calc((var(--scherm, 100vh) - 60px) * .72);
-  margin-left: calc(min(880px, calc(100vw - 2 * var(--gutter))) / -2);
-  border-radius: var(--r-xl); transform-origin: 50% 0;
-  will-change: transform;
-}
-.stack-card img { width: 100%; height: 100%; object-fit: cover; }
-/* omdraaien: de kaart zelf is enkel nog het draaipunt; de achtergrond, de
-   ronde hoeken en de schaduw zitten op de twee kanten */
-.stack-card { perspective: 1400px; background: none !important; box-shadow: none; overflow: visible; display: block; }
-.stack-flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, 1.35, .5, 1); }
-.stack-card.gedraaid .stack-flip { transform: rotateY(180deg); }
-/* een klik links naast de kaart draait haar naar links om (stapel.js) */
-.stack-card.gedraaid.links .stack-flip { transform: rotateY(-180deg); }
-.stack-stage.kan-draaien { cursor: pointer; }
-.stack-face {
-  position: absolute; inset: 0; border-radius: var(--r-xl); overflow: hidden;
-  backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  background: var(--g-bg);
-  box-shadow: var(--sch-groot), 0 0 0 1px color-mix(in srgb, var(--g-ink) 8%, transparent);
-}
-/* De rij staat vast op de hoogte van de kaart: anders nam ze de natuurlijke
-   hoogte van een staande foto over (Antwerpen-Centraal, het herfstbos), werd
-   de tekstkolom hoger dan de kaart en vielen de knoppen onderaan weg. */
-.stack-front { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
-.stack-front img { min-height: 0; }
-.stack-back { transform: rotateY(180deg); display: flex; flex-direction: column; padding: clamp(20px, 2.6vw, 32px); gap: 12px; }
-.stack-back-kop { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 16px; row-gap: 4px; }
-.stack-back-kop .label { grid-column: 1 / -1; }
-.stack-back-kop .stack-title, .stack-back-kop .stack-title.stack-title-lang { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
-.stack-back-inhoud { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; font-size: var(--t-ui);
-  scrollbar-width: none; }
-.stack-back-inhoud::-webkit-scrollbar { display: none; }
-.stack-back-inhoud:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 4px; border-radius: var(--r-xs); }
-/* Eigen scrollbalk (stapel.js): de systeembalk is verborgen, want vorm en
-   pijltjes verschillen per besturingssysteem. In de plaats een staande versie
-   van de voortgangsbalk onder de stapel: een fijne lijn met een kapsule in het
-   accent van de kaart, die breder wordt als je erover gaat of sleept. Hij staat
-   in de rechtermarge van de kaart, naast de inhoud. */
-.stack-scroll { position: absolute; right: calc(clamp(20px, 2.6vw, 32px) / 2 - 7px); width: 14px; z-index: 2; cursor: pointer; touch-action: none; }
-.stack-scroll[hidden] { display: none; }
-.stack-scroll::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; border-radius: 2px;
-  background: color-mix(in srgb, var(--g-ink) 16%, transparent); }
-.stack-scroll i { position: absolute; left: 50%; top: 0; width: 4px; margin-left: -2px; border-radius: 4px; background: var(--g-acc);
-  transition: width .2s var(--ease-hover), margin-left .2s var(--ease-hover); }
-@media (hover: hover) { .stack-scroll:hover i { width: 6px; margin-left: -3px; } }
-.stack-scroll.sleept i { width: 6px; margin-left: -3px; }
-/* Dezelfde lijn onder de kop op elke achterkant (dec 2026): die van het eerste blok zelf
-   scrolde mee weg, en bij de masterproef, Over mij en Contact stond er geen, zodat de
-   inhoud daar tegen de titel plakte. */
-.stack-back-inhoud { border-top: 1px solid var(--g-line); }
-.stack-back-inhoud > :first-child { margin-top: 0; border-top: 0; }
-.stack-back-inhoud > :first-child > :first-child { border-top: 0; }
-.stack-back-inhoud > :first-child:is(.numbers, .prose) { padding-top: 16px; }
-.stack-back-inhoud > * + * { margin-top: 16px; }
-/* 150: "sep 2026 – dec 2026" op één regel */
-.stack-back-inhoud .row { grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 12px 0; }
-.stack-back-inhoud .row :is(h3, h4) { font-size: var(--t-basis); }
-.stack-back-inhoud .facts, .stack-back-inhoud .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin-top: 0; padding-top: 0; border: 0; }
-.stack-back-inhoud .cols-3 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-@media (min-width: 701px) { .stack-back-inhoud .facts > :nth-child(2) { border-top: 0; } } /* twee naast elkaar */
-/* contact op de achterkant: label boven de waarde, alles links. Naast elkaar
-   paste het niet in de smallere kaart: op Victors iPhone brak het mailadres af,
-   stond het pijltje op een eigen regel en liep de locatie rechts over twee regels. */
-.stack-back-inhoud .contact-list { row-gap: 0; }
-.stack-back-inhoud .contact-list > div { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 0; }
-.stack-back-inhoud .contact-list dd { text-align: left; font-size: var(--t-groot); }
-.stack-back-inhoud .numbers dt { font-size: 2.2rem; }
-.stack-back-inhoud .tags { display: none; }
-@media (prefers-reduced-motion: reduce) { .stack-flip { transition: none; } }
-:root[data-motion="reduce"] .stack-flip { transition: none; }
-.stack-body { padding: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; min-width: 0; }
-/* regelafstand 1.08 (dec 2026, Victors iPhone): met .92 stonden twee regels zo dicht op
-   elkaar dat de komma van "3 diploma's, 2x met" in de regel eronder viel */
-.stack-title { font-family: var(--font-head); font-weight: 800; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.08; text-transform: uppercase; }
-/* Het portret op de eerste kaart (Victors keuze C, nov 2026). Op de pc vult
-   het de lege ruimte bovenaan het tekstvlak: .stack-naam valt weg
-   (display: contents), het portret gaat vooraan en duwt de rest naar onder.
-   Op gsm staat het klein naast de naam (zie onder 700 px). Hoeken l zoals de
-   andere beelden, de foto zelf is al zwart-wit zoals de pil in de hero. */
-.stack-naam { display: contents; }
-.stack-portret { order: -1; margin-bottom: auto; flex: 0 1 auto; align-self: flex-start; min-height: 0; height: min(225px, 40%); aspect-ratio: 4 / 3; max-width: 100%; border-radius: var(--r-l); overflow: hidden; }
-.stack-card .stack-portret img { position: static; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 41% 32%; display: block; }
-.stack-title .acc-woord { color: var(--g-acc); }
-/* een titel met een lang woord (WETENSCHAPPELIJKE) iets kleiner, anders zit hij krap tegen de rechterrand */
-.stack-title.stack-title-lang { font-size: clamp(1.75rem, 3vw, 2.7rem); }
-.stack-text { color: var(--g-soft); font-size: var(--t-knop); }
-/* beschikbaarheid en regio onder de naam op de eerste kaart, zoals onder de naam in de hero */
-.stack-meta { color: var(--g-dim); font-size: var(--t-klein); letter-spacing: .02em; }
-.stack-meta span { white-space: nowrap; } /* "Herentals–Antwerpen" brak anders af na het streepje */
-.stack-body .btn-row { margin-top: 8px; }
-/* Extra knoppen (cv, mail) staan als rond icoon rechtsboven op de kaart, in
-   het accent van de kaart; het label schuift open bij hover of focus. Het
-   label staat altijd in de html, dus een schermlezer leest het gewoon. */
-.stack-hoek { position: absolute; top: 16px; right: 16px; z-index: 5; display: flex; gap: 8px; transition: opacity .25s ease .35s, visibility 0s linear 0s; }
-/* De knopjes horen enkel bij de voorkant. Met hun glas (backdrop-filter)
-   krijgen ze een eigen laag, en WebKit verborg die niet mee met de voorkant:
-   op de iPhone stonden ze gespiegeld op de achterkant. Daarom vervagen ze
-   zodra de kaart draait, en komen ze pas terug als de voorkant weer in beeld is. */
-.stack-card.gedraaid .stack-hoek, .stack-card.bedekt .stack-hoek { opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility 0s linear .15s; }
-/* bedekt: van een kaart die onder de volgende zit, steekt enkel een randje uit, en daar
-   stond dan een stukje van een rondje in */
-.stack-card.bedekt .stack-hoek { transition-duration: .2s, 0s; }
-/* Geen tik zolang een kaart onderweg is of zich omdraait (stapel.js) */
-.stack-stage.onderweg :is(.stack-card, .stack-ui, .stack-voet), .stack-card.draait { pointer-events: none !important; }
-.stack-hoek a { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.stack-hoek a {
-  display: inline-flex; align-items: center; height: 44px; max-width: 44px; padding: 0 13px; overflow: hidden;
-  border-radius: var(--r-m); color: var(--g-ink); text-decoration: none;
-  font-weight: 600; font-size: var(--t-ui);
-  /* een eenvoudig laagje mat glas, zoals de menubalk: geen rand, geen
-     reflectie, geen schaduw (Victors vraag). Zonder backdrop-filter een bijna
-     dekkende tint. */
-  background: color-mix(in srgb, var(--g-bg) 88%, transparent);
-  transition: max-width .4s var(--ease);
-}
-.stack-hoek a svg { flex-shrink: 0; }
-.stack-hoek a span { white-space: nowrap; margin-left: 0; opacity: 0; transition: opacity .3s, margin-left .3s; }
-.stack-hoek a:focus-visible { max-width: var(--vol, 280px); }
-@media (hover: hover) { .stack-hoek a:hover { max-width: var(--vol, 280px); } }
-.stack-hoek a:focus-visible span { opacity: 1; margin-left: 8px; }
-@media (hover: hover) { .stack-hoek a:hover span { opacity: 1; margin-left: 8px; } }
-.stack-hoek a:focus-visible { outline: 2px solid var(--g-ink); outline-offset: 3px; }
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .stack-hoek a {
-    /* een lichte tint: mat glas maakt het licht erachter iets helderder; met de
-       grondkleur verdween het boven een donkere foto helemaal */
-    background: rgb(255 255 255 / .12);
-    -webkit-backdrop-filter: blur(14px) saturate(2.4) contrast(.6) brightness(.8); backdrop-filter: blur(14px) saturate(2.4) contrast(.6) brightness(.8);
-  }
-  :root[data-mode="light"] .stack-hoek a { background: rgb(255 255 255 / .5); -webkit-backdrop-filter: blur(14px) saturate(2.4) contrast(.55) brightness(1.3); backdrop-filter: blur(14px) saturate(2.4) contrast(.55) brightness(1.3); }
-}
-@media (prefers-reduced-motion: reduce) { .stack-hoek a, .stack-hoek a span { transition: none; } }
-.stack-ui { position: absolute; left: 50%; bottom: var(--ui-onder, 4vh); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; color: var(--g-dim); font-size: var(--t-ui); font-variant-numeric: tabular-nums; z-index: 50; }
-.stack-ui { white-space: nowrap; }
-/* Balk, teller, "Bekijk de volledige versie" en de footer liggen achter de kaarten
-   (dec 2026, Victors vraag): een kaart die bij het vegen van onderen in beeld
-   schuift, gleed eerst onder die regel door, zodat de tekst over haar knoppen
-   stond. In rust laten de kaarten er ruimte voor, dus daar verandert niets.
-   isolation op het podium, zodat z-index -1 binnen het podium blijft. */
-.stack-stage { isolation: isolate; }
-.stack-stage > .stack-ui, .stack-stage > .stack-voet { z-index: -1; }
-.stack-voet { position: absolute; left: 50%; bottom: calc(4vh - 6px); z-index: 50; width: max-content; max-width: calc(100vw - 2 * var(--gutter));
-  transform: translateX(-50%); text-align: center; color: var(--g-dim); font-size: var(--t-klein); line-height: 1.5; opacity: 0; pointer-events: none; }
-.stack-voet p { margin: 0; }
-.stack-voet p > span + span::before { content: "·"; margin: 0 8px; }
-/* "Bekijk de volledige versie": dezelfde stille tekstlink als "Weinig tijd?" in de
-   hero, maar in de maat van de teller (of de footer) waar ze naast staat */
-.stack .vol-knop { position: relative; min-height: 0; margin-top: 0; font-size: inherit; color: inherit; }
-.stack .vol-knop::after { content: ""; position: absolute; inset: -14px -6px; }
-.stack-voet { visibility: hidden; }
-.stack-ui .vol-knop::before { content: ""; width: 1px; height: 1em; margin-right: 6px; background: color-mix(in srgb, var(--g-ink) 18%, transparent); }
-/* Pijlen naar de vorige en volgende kaart (dec 2026, Victors vraag). Eén paar
-   als een gedeelde knop, onderaan op de lijn van de teller en rechts gelijk met de
-   rand van de kaart, zodat het bij de stapel hoort zonder op de kaart te staan.
-   Eerst stond er links en rechts van de kaart een paar: te veel en dubbel (Victor).
-   De chevrons in het accent van de kaart in beeld (--pijl-acc, stapel.js). Net als
-   de teller achter de kaarten (z-index -1), zodat een kaart die inschuift erover
-   gaat. Niet op gsm: daar is de regel van de teller al vol, en vegen ligt voor de hand. */
-.stack-pijlen { display: none; }
-.stack-stage > .stack-pijlen:not([hidden]) {
-  --pijl-acc: var(--g-acc);
-  position: absolute; z-index: -1; display: flex;
-  right: calc(50% - min(880px, calc(100vw - 2 * var(--gutter))) / 2);
-  bottom: calc(var(--ui-onder, 4vh) - 5px);
-  border: 1px solid color-mix(in srgb, var(--g-ink) 16%, transparent); border-radius: var(--r-s);
-}
-@media (max-width: 700px) { .stack-stage > .stack-pijlen:not([hidden]) { display: none; } }
-.stack-pijl {
-  position: relative; display: grid; place-items: center; width: 38px; height: 32px; padding: 0; cursor: pointer;
-  border: 0; background: transparent; color: var(--pijl-acc);
-  transition: background-color .25s, opacity .25s;
-}
-.stack-pijl:first-child { border-radius: calc(var(--r-s) - 1px) 0 0 calc(var(--r-s) - 1px); }
-.stack-pijl:last-child { border-radius: 0 calc(var(--r-s) - 1px) calc(var(--r-s) - 1px) 0; border-left: 1px solid color-mix(in srgb, var(--g-ink) 16%, transparent); }
-/* raakvlak van 44 px zonder zichtbaar verschil */
-.stack-pijl::after { content: ""; position: absolute; inset: -6px 0; }
-.stack-pijl svg { width: 17px; height: 17px; transition: translate .25s var(--ease); }
-@media (hover: hover) {
-  .stack-pijl:hover:not([aria-disabled="true"]) { background: color-mix(in oklab, var(--pijl-acc) 12%, transparent); }
-  .stack-pijl[data-stap="-1"]:hover:not([aria-disabled="true"]) svg { translate: 0 -2px; }
-  .stack-pijl[data-stap="1"]:hover:not([aria-disabled="true"]) svg { translate: 0 2px; }
-}
-.stack-pijl:focus-visible { outline: 2px solid var(--g-ink); outline-offset: 3px; }
-.stack-pijl[aria-disabled="true"] { opacity: .3; cursor: default; }
-@media (prefers-reduced-motion: reduce) { .stack-pijl, .stack-pijl svg { transition: none; } }
-.stack-rail { width: min(140px, 30vw); height: 2px; background: color-mix(in srgb, var(--g-ink) 18%, transparent); }
-/* op de smalste gsm's korter, anders viel het pijltje van "Bekijk de volledige versie" buiten beeld */
-@media (max-width: 400px) { .stack-rail { width: 16vw; } }
-.stack-rail i { display: block; height: 100%; background: var(--g-acc); transform-origin: 0 50%; transform: scaleX(0); }
-@media (max-width: 700px) {
-  .stack-card { top: 7vh; height: calc((var(--scherm, 100vh) - 60px) * .78); }
-  .stack-stage { --peek: 28; }
-  /* Foto boven (40 %), tekst eronder. Met absolute posities en niet met
-     rasterrijen: WebKit (elke browser op een iPhone) rekende height: 100% van
-     de foto tegenover de hele kaart in plaats van tegenover haar rij van 40 %,
-     waardoor de foto onder de tekst doorliep en die onleesbaar werd. Chromium
-     deed het wel goed, dus in een test met enkel Chromium viel het niet op. */
-  .stack-front { display: block; --foto: 40%; }
-  .stack-front img { position: absolute; left: 0; top: 0; width: 100%; height: var(--foto); }
-  .stack-front .stack-body { position: absolute; left: 0; right: 0; top: var(--foto); bottom: 0; }
-  .stack-back-inhoud .facts, .stack-back-inhoud .contact-list { grid-template-columns: minmax(0, 1fr); }
-  .stack-back-inhoud .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  /* "Terug" op de regel van het label, op elke kaart op dezelfde plek; de titel krijgt de
-     volle breedte. Ernaast brak "Een wetenschappelijke blik op mensenwerk" in vier regels. */
-  .stack-back-kop .label { grid-column: 1; grid-row: 1; align-self: center; }
-  .stack-back-kop .stack-terug { grid-column: 2; grid-row: 1; }
-  .stack-back-kop .stack-title { grid-column: 1 / -1; grid-row: 2; }
-  .stack-body { justify-content: flex-start; padding-top: 20px; }
-  .stack-naam { display: flex; align-items: center; gap: 12px; }
-  .stack-portret { order: 0; margin: 0; flex: none; width: 56px; height: 56px; aspect-ratio: auto; border-radius: var(--r-m); }
-  .stack-front .stack-portret img { position: static; width: 100%; height: 100%; }
-  /* de knoppen altijd onderaan, op dezelfde plek in elke kaart, hoe lang de
-     tekst erboven ook is */
-  .stack-body .btn-row { margin-top: auto; }
-  .stack-text { font-size: var(--t-ui); display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
-}
-/* lage gsm (iPhone SE en kleiner): de foto iets lager, anders bleef er onder de
-   titel amper een regel tekst over */
-@media (max-width: 700px) and (max-height: 700px) {
-  .stack-front { --foto: 30%; }
-}
-/* de eerste kaart draagt naast de naam ook het portret, de beschikbaarheid en de
-   zoekzin: daar is de foto lager, anders werd die zin na twee regels afgekapt
-   (nov 2026). De sikkel van de zonsverduistering blijft in beeld. */
-@media (max-width: 700px) {
-  .stack-card:first-of-type .stack-front { --foto: 28%; }
-}
-@media (max-width: 700px) and (max-height: 700px) {
-  .stack-card:first-of-type .stack-front { --foto: 20%; }
-  .stack-card:first-of-type .stack-front .label { display: none; } /* de zoekzin gaat voor */
-}
-
-/* ---------- Vegen op gsm en tablet (dec 2026, Victors iPhone) ----------
-   Safari scrolde de stapel stroef. Hier wat dat licht maakt; de rest staat in
-   stapel.js (raak): geen naloop en geen waas die elk beeld opnieuw getekend wordt. */
-.stack-waas { display: none; }
-@media (hover: none), (pointer: coarse) {
-  /* 62 % van een schermhoogte per kaart: ze komt sneller aan dan je vinger veegt. Eén veeg
-     is altijd één kaart (snap-stop), anders vloog je er met deze kortere weg over. */
-  .stack { --stap: calc(var(--scherm, 100vh) * .62); }
-  .stack-snap { scroll-snap-stop: always; }
-  .stack-waas { display: block; position: absolute; inset: 0; border-radius: var(--r-xl); background: #000; opacity: 0; pointer-events: none; }
-  /* De rondjes effen in de tint van de kaart, geen glas: Safari laat de vervaging weg
-     zolang de kaart beweegt, dus het mailicoon stond er eerst doorzichtig en kreeg pas
-     daarna zijn kleur. */
-  .stack-stage .stack-card .stack-hoek a {
-    -webkit-backdrop-filter: none; backdrop-filter: none;
-    background: color-mix(in srgb, var(--g-bg) 86%, transparent);
-  }
-}
-/* Met een ingeschoven adresbalk is het venster van een iPhone hoger dan de stapel
-   rekent (lvh tegenover svh): de pagina was dan zo'n 90 px te kort, en de laatste kaart
-   bleef even ver onder haar plaats hangen. Elders is dat verschil nul. */
-@supports (height: 100svh) {
-  :root[data-view="compact"] main { padding-bottom: calc(100lvh - 100svh); }
-}
-/* Een eigen, effen grond voor het podium: het kleeft onderaan het scherm, en Safari nam
-   voor de strook rond de adresbalk een staal van wat daar toevallig stond, zoals de
-   schaduw van een kaart die passeerde (een grijze balk). */
-.stack-stage { background: var(--g-bg); }
 /* Het staal voor Safari (main.js, bij zetRand): vast tegen de rand en met een echte
    achtergrondkleur, maar geknipt tot tekst die er niet is, dus er wordt niets getekend. */
 .safari-strook { position: fixed; left: 0; right: 0; height: 12px; z-index: 101; -webkit-background-clip: text; background-clip: text; }
 .safari-strook.boven { top: 0; }
 .safari-strook.onder { bottom: 0; }
-/* De menubalk op de effen grond van de compacte weergave: het glas maakt alles eronder
-   38 % helderder, en dat gaf hier een gelig wit vlak tegen het beige. Met 1.27 valt de
-   balk samen met de pagina; de kaarten schijnen er nog altijd doorheen. */
-:root[data-view="compact"][data-mode="light"] .nav { --glas: blur(14px) saturate(1.9) contrast(.55) brightness(1.27); }
 
 /* ---------- Over mij ---------- */
 .langs div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--g-line); }
@@ -1417,7 +1093,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .langs div { align-items: center; padding: 16px 0; }
 .langs dt { display: flex; flex-direction: column; }
 .taal-groet { font-family: var(--font-head); font-weight: 700; font-size: 1.45rem; line-height: 1; text-transform: uppercase; letter-spacing: .01em; color: var(--g-ink); }
-.langs dt > :not(.taal-groet) { /* niet via data-i18n: de kopie op de compacte kaart mist dat attribuut */ font-weight: 400; font-size: var(--t-klein); color: var(--g-dim); margin-top: 4px; }
+.langs dt > :not(.taal-groet) { font-weight: 400; font-size: var(--t-klein); color: var(--g-dim); margin-top: 4px; }
 /* zes blokjes voor A1 tot C2 (variant B4, Victors keuze): de behaalde vullen
    zich van een diepe naar een heldere tint van het accent, de rest staat er
    enkel als omtrek */
@@ -1500,8 +1176,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .mp-punt { margin: 0 .35em; color: #eb8762; }
 
 /* de knop staat rechtsonder op de foto, ook als die open is. Glas zoals de
-   rondjes op de compacte kaarten (Victors vraag, nov 2026): een eenvoudig
-   laagje mat glas met een lichte witte tint, zonder rand, reflectie of
+   menubalk (Victors vraag, nov 2026): een eenvoudig laagje mat glas met een lichte witte tint, zonder rand, reflectie of
    schaduw, hoeken als een zwevende knop (--r-m). Bij hover geen Grainient
    maar iets helderder glas: het verloop verdrong het glas. */
 .mp-knop[hidden] { display: none; }
@@ -1565,9 +1240,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    (factchecking en mediawijsheid). Het pictogram is een masker, zodat het de
    accentkleur van de sectie volgt, ook in de lichte versie. Gekoppeld aan de
    bevinding en niet aan de volgorde: sinds er een vierde bevinding bij kwam
-   (nov 2026), schoven de pictogrammen anders op. Via een eigen klasse (ic-*),
-   niet via data-i18n: stapel.js haalt dat attribuut weg in de kopie op de
-   achterkant van de compacte kaart, en daar stonden dan effen vierkantjes. */
+   (nov 2026), schoven de pictogrammen anders op. Via een eigen klasse (ic-*). */
 .findings li { padding-left: 32px; }
 .findings li::before {
   content: ""; position: absolute; left: 0; top: 15px; width: 18px; height: 18px; background: var(--g-acc);
@@ -1624,8 +1297,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   /* Variant D (Victors keuze, nov 2026): de naam blijft op twee regels (de
      portretpil hoort naast "Victor") en wordt zo groot dat hij de volle breedte
      vult; de tekst eronder staat in twee kolommen: links de inleiding, rechts
-     de regel eronder, de knoppen en de link naar de compacte versie. Eerst stond
-     de tekst op 8 kolommen en bleef rechts een leeg vlak. */
+     wat Victor zoekt. Eerst stond de tekst op 8 kolommen en bleef rechts een leeg
+     vlak. */
   .hero-name { grid-column: 1 / -1; font-size: calc((100vw - 2 * var(--gutter) - 16px) * .25); } /* 16 px speling voor een scrollbalk; zo vult "VAN SANDE" de breedte zonder af te breken */
   .hero-side {
     grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1635,8 +1308,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .hero-side > :not(.hero-lead) { grid-column: 7 / span 6; }
   /* de doelrollen staan hier bovenaan rechts, op dezelfde hoogte als de inleiding */
   .hero-side > .hero-zoek { margin-top: 2px; }
-  .hero-side > .hero-meta { margin-top: 4px; }
-  .hero-side > .btn-row { margin-top: 16px; }
 }
 /* ---------- Contact in de foto ----------
    Victors keuze A "Avondval" uit drie (nov 2026): de titel, de tekst met de
@@ -1859,8 +1530,8 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
 @media print {
   .print-noot { display: block; margin: 0 0 16px; padding: 8px 12px; border: 1px solid #999; border-radius: var(--r-s); font-size: var(--t-klein); color: #000; }
   .print-noot a { color: #000; font-weight: 600; }
-  .bg-laag, .scrol-schild, .safari-strook, .naar-boven, .balk, .nav-cv, .stack, .lint, .luiken, .org-foto,
-  .btn, .btn-row, .doc-btn, .ref-knop, .ref-citeer, .kort-knop, .mp-knop, .mp-pijl-plek,
+  .bg-laag, .scrol-schild, .safari-strook, .naar-boven, .balk, .nav-cv, .lint, .luiken, .org-foto,
+  .btn, .btn-row, .doc-btn, .ref-knop, .ref-citeer, .mp-knop, .mp-pijl-plek,
   .ess-pijl, .ess-stip, .ess-streepjes, .refbox, .mailkeuze { display: none !important; }
   .paneel.paneel { background: none; padding: 0; border-radius: 0; }
   .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
@@ -1989,30 +1660,28 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
    effen accent. Zelfde opbouw in licht en donker; in licht is het accent al
    diep, dus de tinten liggen er dichter bij. */
 /* Elke klikbare knop in een sectie doet mee: de gewone knoppen, "Bekijk
-   diploma" en "Bekijk brevet", de pijltjes van de galerijen en de ronde knoppen
-   op de compacte kaarten. Niet de trefwoorden (geen knoppen) en niet de
+   diploma" en "Bekijk brevet" en de pijltjes van de galerijen. Niet de trefwoorden (geen knoppen) en niet de
    menubalk (die hoort bij geen sectie). Alles zit in één laag (::before),
    met de korrel als bovenste achtergrond in soft-light: ::after is bij
    .doc-btn en .gal-btn het onzichtbare raakvlak van 44 px, en zonder
    overflow: hidden blijft dat raakvlak werken. De min en de plus bij Tekstgrootte
    doen sinds 24 dec 2026 ook mee (Victors vraag): het paneel hoort bij geen sectie,
    dus ze nemen het accent van het hoofdstuk in beeld, zoals het zonnetje ernaast. */
-.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .zoom-btn {
+.btn, .doc-btn, .gal-btn, .ref-citeer, .zoom-btn {
   position: relative; isolation: isolate;
   --gr-diep: color-mix(in oklab, var(--g-acc) 68%, #000);
   --gr-licht: color-mix(in oklab, var(--g-acc) 70%, #fff);
   /* de drie tinten van het verloop; de hero zet er karmijn en goud in */
   --w-a: var(--gr-diep); --w-b: var(--g-acc); --w-c: var(--gr-licht);
 }
-:root[data-mode="light"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .zoom-btn) {
+:root[data-mode="light"] :is(.btn, .doc-btn, .gal-btn, .ref-citeer, .zoom-btn) {
   --gr-diep: color-mix(in oklab, var(--g-acc) 76%, #000);
   --gr-licht: color-mix(in oklab, var(--g-acc) 82%, #fff);
 }
 /* Eén tempo voor elke knop: snel in (0,14 s, bij hover hieronder), trager uit
-   (0,3 s). De hoekknoppen van de compacte kaarten hebben hun eigen, tragere
-   tempo (verderop), omdat ze ook openschuiven. */
+   (0,3 s). */
 :is(.btn, .doc-btn, .gal-btn, .ref-citeer, .zoom-btn) { transition: background-color .3s var(--ease-hover), color .3s var(--ease-hover), border-color .3s var(--ease-hover); }
-:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .zoom-btn)::before {
+:is(.btn, .doc-btn, .gal-btn, .ref-citeer, .zoom-btn)::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   opacity: 0; transition: opacity .3s var(--ease-hover);
   /* Een stil verloop (dec 2026, Victors vraag om minder beweging): van diep over het
@@ -2025,27 +1694,13 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   background-blend-mode: soft-light, normal;
 }
 @media (hover: hover) {
-  :is(.btn, .doc-btn, .gal-btn:not(:disabled), .stack-hoek a, .ref-citeer, .zoom-btn:not(:disabled)):hover { color: var(--g-bg); border-color: var(--gr-diep); transition-duration: .14s; }
-  :is(.btn, .doc-btn, .gal-btn:not(:disabled), .stack-hoek a, .ref-citeer, .zoom-btn:not(:disabled)):hover::before { opacity: 1; transition-duration: .14s; }
+  :is(.btn, .doc-btn, .gal-btn:not(:disabled), .ref-citeer, .zoom-btn:not(:disabled)):hover { color: var(--g-bg); border-color: var(--gr-diep); transition-duration: .14s; }
+  :is(.btn, .doc-btn, .gal-btn:not(:disabled), .ref-citeer, .zoom-btn:not(:disabled)):hover::before { opacity: 1; transition-duration: .14s; }
 }
 /* De knoppen met een rand van 1 px: het verloop bedekt de rand mee. Binnen de
    rand droeg het de afronding van de buitenkant (6 px in plaats van 5 px), en
    in elke hoek bleef een donker sikkeltje over tussen rand en verloop. */
-:is(.btn, .doc-btn, .gal-btn, .ref-citeer, .zoom-btn)[class]::before { inset: -1px; } /* [class]: anders wint de basisregel, die door .stack-hoek a zwaarder weegt */
-/* De hoekknoppen op de compacte kaarten bewegen in één rustig tempo (Victor
-   vond ze "bruut"): het vlak schuift open, het label komt een tikje later
-   binnen, het verloop vloeit zacht in en drijft niet, en de kleur van het
-   pictogram volgt mee. Dichtgaan zonder vertraging. Staat na het verloop,
-   want die regels zijn even sterk. */
-.stack-stage .stack-hoek a { transition: max-width .55s cubic-bezier(.35, .1, .15, 1), color .4s ease; }
-.stack-stage .stack-hoek a span { transition: opacity .25s ease, margin-left .55s cubic-bezier(.35, .1, .15, 1); }
-.stack-stage .stack-hoek a::before { transition: opacity .45s ease; animation: none; }
-@media (hover: hover) {
-  .stack-stage .stack-hoek a:hover { transition: max-width .55s cubic-bezier(.35, .1, .15, 1), color .4s ease; }
-  .stack-stage .stack-hoek a:hover span { transition: opacity .35s ease .12s, margin-left .55s cubic-bezier(.35, .1, .15, 1); }
-  .stack-stage .stack-hoek a:hover::before { transition: opacity .45s ease; }
-}
-@media (prefers-reduced-motion: reduce) { .stack-stage .stack-hoek a, .stack-stage .stack-hoek a span, .stack-stage .stack-hoek a::before { transition: none !important; } }
+:is(.btn, .doc-btn, .gal-btn, .ref-citeer, .zoom-btn)[class]::before { inset: -1px; }
 
 /* het sterretje vult zich bij hover, in de kleur van de tekst (Victors vraag, nov 2026) */
 @media (hover: hover) { [data-ref].doc-btn:hover .ref-ster path { fill: currentColor; } }
@@ -2055,7 +1710,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
    keuze uit drie, nov 2026). Een analoge harmonie: in OKLCH ligt karmijn op 16°
    en het goud op 65°, beide warm; het rood is dieper (helderheid 0,62 tegenover
    0,77), zodat het goud de hoofdkleur blijft. Het hoort bij het palet van de
-   hero, dus ook de eerste compacte kaart en de 404-pagina krijgen het. Op de
+   hero, dus ook de 404-pagina krijgt het. Op de
    knoppen loopt het verloop van karmijn (links) via een mengtint naar goud
    (rechts); de nummers van "In één oogopslag"
    staan in karmijn. */
@@ -2063,8 +1718,8 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
 :root[data-mode="light"] .g-eclipse { --g-acc2: #a3203a; }
 .g-eclipse .facts dt::before { color: var(--g-acc2); }
 /* het verloop van de hero loopt van karmijn via een mengtint naar goud */
-.g-eclipse :is(.btn, .stack-hoek a) { --w-a: var(--g-acc2); --w-b: color-mix(in oklab, var(--g-acc2) 50%, var(--g-acc)); --w-c: var(--g-acc); }
-@media (hover: hover) { .g-eclipse :is(.btn, .stack-hoek a):hover { border-color: color-mix(in oklab, var(--g-acc2) 80%, #000); } }
+.g-eclipse .btn { --w-a: var(--g-acc2); --w-b: color-mix(in oklab, var(--g-acc2) 50%, var(--g-acc)); --w-c: var(--g-acc); }
+@media (hover: hover) { .g-eclipse .btn:hover { border-color: color-mix(in oklab, var(--g-acc2) 80%, #000); } }
 
 /* ---------- Glas voor alles wat openklapt ----------
    Zoals de menubalk, het uitklapmenu en de instellingen: een laagje mat glas
@@ -2095,8 +1750,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
    main.js (klasse .levend op <html>) zet één vaste laag achter de pagina, die de
    grondkleur van de sectie in beeld aanneemt en tussen twee secties naar de
    volgende mengt, in oklab. De secties zelf worden doorzichtig; zonder script
-   houdt elke sectie haar eigen achtergrond. In de compacte weergave hebben de
-   kaarten hun eigen kleur en staat de laag uit. Hoogte in lvh: op een gsm blijft
+   houdt elke sectie haar eigen achtergrond. Hoogte in lvh: op een gsm blijft
    ze zo ook achter de adresbalk gevuld als die wegschuift. */
 .bg-laag { display: none; }
 :root.levend .bg-laag {
@@ -2106,7 +1760,6 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   background: color-mix(in oklab, var(--bg-a, var(--g-bg)), var(--bg-b, var(--g-bg)) var(--bg-t, 0%));
 }
 :root.levend :is(main > .grade, main > .sec > .grade, footer.grade) { background: transparent; }
-:root[data-view="compact"] .bg-laag { display: none; }
 /* de menubalk tint mee met de achtergrond eronder (even zwaar als de regel voor
    de eclips verderop, die daardoor blijft winnen: tijdens de wissel is de balk
    bijna dekkend) */
@@ -2119,8 +1772,8 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
 .nav::before { --bg-live: inherit; }
 :root.levend .nav { --bg-live: color-mix(in oklab, var(--bg-a, var(--c-bg)), var(--bg-b, var(--c-bg)) var(--bg-t, 0%)); }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  :root.levend:where(:not([data-view="compact"])) .nav::before { background: color-mix(in srgb, var(--bg-live) 40%, transparent); }
-  :root.levend[data-mode="light"]:where(:not([data-view="compact"])) .nav::before { background: color-mix(in srgb, var(--bg-live) 42%, transparent); }
+  :root.levend .nav::before { background: color-mix(in srgb, var(--bg-live) 40%, transparent); }
+  :root.levend[data-mode="light"] .nav::before { background: color-mix(in srgb, var(--bg-live) 42%, transparent); }
 }
 
 /* ---------- Toegankelijkheid zonder zichtbaar verschil (audit) ----------
@@ -2143,7 +1796,7 @@ a, button, summary, label { touch-action: manipulation; }
    telefoonnummer blijven wel te selecteren. Wie een nieuwe knop of bedieningselement
    toevoegt, zet het in deze lijst (ONTWERP.md, "Niet te selecteren"). */
 button, .btn, summary, label, [role="button"], [role="tab"],
-.nav, .balk, .seg, .lg-knop, .settings-pop, .stack-hoek, .stack-ui, .fold-peek, .fold-chev, .luik,
+.nav, .balk, .seg, .lg-knop, .settings-pop, .fold-peek, .fold-chev, .luik,
 .gallery, .gal-ui, .lightbox, .mailkeuze button, .mailkeuze a,
 .taal-groet, .taal-lat, .lint {
   -webkit-user-select: none; user-select: none;
@@ -2154,12 +1807,11 @@ button, .btn, summary, label, [role="button"], [role="tab"],
 /* afbeeldingen met width en height houden hun verhouding vrij (geen
    verspringen bij het laden); :where houdt dit zwakker dan elke andere regel */
 :where(img[width][height]) { height: auto; }
-:root[data-motion="reduce"] .stack-hoek a, :root[data-motion="reduce"] .stack-hoek a span { transition: none; }
 
 /* ---------- Na de audit: kleine zichtbare verfijningen ----------
    (De teller van de oude carrousel stond hier; die is weg sinds het contactblad.) */
 /* titels verdelen hun woorden gelijkmatig over de regels (geen los woord onderaan) */
-h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .stack-title { text-wrap: balance; }
+h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title { text-wrap: balance; }
 /* een tik op gsm licht kort op in het accent van de sectie, in plaats van grijs */
 a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(--g-acc, #e0a870) 22%, transparent); }
 
@@ -2181,8 +1833,8 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 /* ---------- Mobiel (audit) ----------
    Schermhoge delen gebruiken de kleine viewporthoogte (svh): op iOS en
-   Android verandert 100vh mee met de adresbalk, en dan verspringt de stapel
-   in de compacte weergave tijdens het scrollen. */
+   Android verandert 100vh mee met de adresbalk, en dan verspringen ze
+   tijdens het scrollen. */
 @supports (height: 100svh) { :root { --scherm: 100svh; } }
 /* Op een heel smal scherm (iPhone SE, 320 px) was de menubalk breder dan het
    scherm, waardoor de browser de hele pagina uitzoomde. */
@@ -2192,19 +1844,6 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
   .brand { font-size: min(1.02rem, (100vw - 2 * var(--gutter) - 4 * var(--kb) - 3 * var(--kg) - 12px) / 7.55); letter-spacing: .02em; }
 }
 @media (max-width: 350px) { .nav-inner { --kb: 36px; } }
-/* Liggende gsm: het scherm is maar zo'n 390 px hoog. De kaarten van de
-   compacte weergave worden hoger en de tekst korter, anders vielen de knoppen
-   onderaan weg. */
-@media (max-height: 520px) and (orientation: landscape) {
-  .stack-card { top: 2vh; height: calc((var(--scherm, 100vh) - 60px) * .84); }
-  .stack-body { padding: 16px 20px; gap: 8px; }
-  .stack-title { font-size: clamp(1.5rem, 4vw, 2.2rem); }
-  .stack-title.stack-title-lang { font-size: clamp(1.35rem, 3.4vw, 1.9rem); }
-  .stack-text { font-size: var(--t-ui); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .stack-body .btn-row { margin-top: 2px; }
-  .stack-stage { --ui-onder: 1.5vh; }
-}
-
 /* Op gsm lopen de grote foto's van rand tot rand: geen afgeronde hoeken, en
    begin en einde gelijk met het scherm. Het bijschrift blijft uitgelijnd met
    de tekst. */
@@ -2219,11 +1858,10 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 /* Op gsm staan twee knoppen naast elkaar in plaats van onder elkaar (Victors
    vraag, nov 2026: gestapeld oogde onaf). Ze delen de breedte naar hun tekst;
    is die te lang, dan loopt het label over twee regels, gecentreerd, en blijven
-   beide knoppen even hoog. Enkel rijen met meer dan één knop (:has); de
-   compacte kaarten hebben hun eigen, kleinere knoppen en blijven zoals ze zijn. */
+   beide knoppen even hoog. Enkel rijen met meer dan één knop (:has). */
 @media (max-width: 700px) {
-  .btn-row:not(.stack-body .btn-row):has(> .btn:not([hidden]) + .btn) { flex-wrap: nowrap; gap: 8px; }
-  .btn-row:not(.stack-body .btn-row):has(> .btn:not([hidden]) + .btn) > .btn {
+  .btn-row:has(> .btn:not([hidden]) + .btn) { flex-wrap: nowrap; gap: 8px; }
+  .btn-row:has(> .btn:not([hidden]) + .btn) > .btn {
     flex: 1 1 auto; min-width: 0; justify-content: center; text-align: center;
     padding: 8px 12px; line-height: 1.2; font-size: var(--t-ui);
   }
@@ -2424,7 +2062,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 /* Een knop geeft mee als je hem indrukt: heel even 3 % kleiner. Met de losse
    eigenschap scale, zodat het niet botst met een transform die een knop al heeft. */
-:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl, .stack-pijl, .lb-pijl, .lightbox-close):active:not(:disabled):not([aria-disabled="true"]) { scale: .97; }
+:is(.btn, .doc-btn, .gal-btn, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .ess-stip, .ess-pijl, .lb-pijl, .lightbox-close):active:not(:disabled):not([aria-disabled="true"]) { scale: .97; }
 
 /* Mini-eclips in het knopje licht/donker: een zon en een echte maan (21 dec 2026,
    Victors keuze A "echte maan") die er in donker voor schuift en in licht wegschuift
@@ -2454,10 +2092,10 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 @media (prefers-reduced-motion: reduce) {
   .nav-lijn, .mode-toggle .maan, .burger path, .settings-toggle .tandwiel, .settings-toggle .tw-as { transition: none !important; }
-  :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl, .stack-pijl):active { scale: none; }
+  :is(.btn, .doc-btn, .gal-btn, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .ess-stip, .ess-pijl):active { scale: none; }
 }
 :root[data-motion="reduce"] :is(.nav-lijn, .mode-toggle .maan, .burger path, .settings-toggle .tandwiel, .settings-toggle .tw-as) { transition: none !important; }
-:root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl, .stack-pijl):active { scale: none; }
+:root[data-motion="reduce"] :is(.btn, .doc-btn, .gal-btn, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .ess-stip, .ess-pijl):active { scale: none; }
 
 /* ---------- Hero: de openingszin in het verloop van de knoppen ----------
    "Ik schrijf, ontwerp en organiseer." loopt van karmijn naar goud, zoals de knoppen
@@ -2583,7 +2221,6 @@ img.foto-weg { visibility: hidden; }
   .cols-2.paneel, .numbers.paneel { padding: 16px 16px 20px; }
   .org.paneel > .rows { border-top-color: color-mix(in oklab, var(--g-acc) 18%, transparent); }
 }
-/* op de achterkant van de compacte kaarten geen vlak: stapel.js haalt de klasse daar weg */
 /* in licht is het paneel donkerder dan de grond: de gedempte tekst (datums,
    scholen, bijschriften) haalde daar 4,2 tot 4,3 en geen 4,5 (audit dec 2026),
    dus op het paneel een tikje dieper */
@@ -2640,7 +2277,6 @@ img.foto-weg { visibility: hidden; }
 :root.intro .hero-side > * { animation: opkomst .5s var(--ease) both; }
 :root.intro .hero-side > :nth-child(1) { animation-delay: .4s; }
 :root.intro .hero-side > :nth-child(2) { animation-delay: .46s; }
-:root.intro .hero-side > :nth-child(n+3) { animation-delay: .52s; }
 :root.intro.wacht-taal :is(.hb-beeld, .hero-name .grad-text, .hero > .hero-onder, .hero-side > *) { animation-play-state: paused; }
 
 /* ---------- Gsm: zo kort mogelijk ----------
@@ -2653,7 +2289,7 @@ img.foto-weg { visibility: hidden; }
    4. Korte blokken naast elkaar, om te vegen.
    5. Geen inleiding bij een hoofdstuk, lagere foto's, kleinere letters.
    Enkel op het scherm: op papier staat alles open. */
-.balk, .lg-knop, .lg-kort, .seg, .enkel-gsm { display: none; }
+.balk, .lg-knop, .lg-kort, .seg { display: none; }
 /* aankomen vanaf de portfolio of de hub (script in de kop van index.html, main.js) */
 :root.komt-aan :is(main, .footer) { visibility: hidden; }
 /* zolang al de grond van Portfolio (.g-schelde): daar leiden de links van de andere pagina's naartoe */
@@ -2678,15 +2314,12 @@ img.foto-weg { visibility: hidden; }
   }
   body { line-height: 1.55; }
   /* zo blijft wat met het toetsenbord de focus krijgt, boven de balk staan */
-  :root:not([data-view="compact"]) { scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
-  .enkel-gsm { display: inline; }
-  .enkel-breed { display: none; }
+  :root { scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 
   /* ---- 1. De balk met de hoofdstukken ----
      Hetzelfde glas als de menubalk, ook op een eigen laag (::before). 56 px hoog, evenveel
-     als de strook die de hero op de pc vrijlaat. Niet in de compacte weergave: daar staat
-     onderaan de voortgang van de kaarten, en blijft het menu. */
-  :root:not([data-view="compact"]) .balk {
+     als de strook die de hero op de pc vrijlaat. */
+  :root .balk {
     position: fixed; z-index: 96; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
     padding: 0 max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
     border-top: 1px solid rgb(var(--c-edge) / .1); background: var(--c-bar);
@@ -2706,7 +2339,7 @@ img.foto-weg { visibility: hidden; }
   .balk a:active svg { scale: .9; }
   .balk a:focus-visible { outline-offset: -4px; border-radius: var(--r-m); }
   @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-    :root:not([data-view="compact"]) .balk { background: none; }
+    :root .balk { background: none; }
     .balk::before {
       content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
       background: color-mix(in srgb, var(--c-bg) 58%, transparent); -webkit-backdrop-filter: var(--glas); backdrop-filter: var(--glas);
@@ -2718,33 +2351,27 @@ img.foto-weg { visibility: hidden; }
     .balk a { flex-direction: row; gap: 6px; min-height: 44px; }
   }
   body:has(.lightbox.open) .balk { visibility: hidden; }
-  :root:not([data-view="compact"]) :is(.burger, .nav-links, .naar-boven) { display: none; }
+  :root :is(.burger, .nav-links, .naar-boven) { display: none; }
   /* drie knoppen in de menubalk in plaats van vier: de naam kan wat groter */
-  :root:not([data-view="compact"]) .brand { font-size: min(1.2rem, (100vw - 2 * var(--gutter) - 3 * var(--kb) - 2 * var(--kg) - 18px) / 7.85); }
-  :root:not([data-view="compact"]) .tip { --tip-r: calc(2 * (var(--kb) + var(--kg))); }
+  :root .brand { font-size: min(1.2rem, (100vw - 2 * var(--gutter) - 3 * var(--kb) - 2 * var(--kg) - 18px) / 7.85); }
+  :root .tip { --tip-r: calc(2 * (var(--kb) + var(--kg))); }
   /* de voettekst eindigt boven de balk */
   .footer .footer-inner { padding-top: 16px; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
   /* ---- 2. De hero op één scherm ----
      Tussen de menubalk en de balk onderaan. Van de inleiding blijft de openingszin, met de
-     zin over wat Victor zoekt eronder; de link naar de compacte versie staat naast de knop. */
+     zin over wat Victor zoekt eronder. */
   .hb .hb-beeld img { object-position: 50% var(--hb-o, 50%); }
   .hb > .hero { padding-bottom: 16px; row-gap: 12px; }
   .hb > .hero > .hero-onder { margin-top: 0; font-size: var(--t-klein); line-height: 1.5; }
   .hero-onder > span { display: inline-block; } /* breekt enkel tussen rol, beschikbaarheid en regio */
-  .hero-side { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; }
-  .hero-side > :is(.hero-lead, .hero-zoek) { flex-basis: 100%; }
   .lead-rest { display: none; }
   .hero-zoek { margin-top: 6px; line-height: 1.5; }
-  .hero-side .btn-row { margin-top: 16px; }
-  .hero-side .btn { padding: 0 16px; }
-  .hero-side .kort-knop { margin-top: 16px; }
   /* lage schermen (iPhone SE, kleine Android): de naam krimpt mee met de hoogte, zoals op de
      pc, en alles schuift wat dichter; naast een smalle kolom past het bijschrift niet meer */
   @media (max-height: 620px) {
     .hb > .hero > .hero-name { font-size: min((100vw - 2 * var(--gutter)) * .248, 12.4svh); }
     .hb > .hero { row-gap: 8px; padding-bottom: 12px; }
-    .hero-side :is(.btn-row, .kort-knop) { margin-top: 12px; }
   }
   @media (max-width: 380px) { .hb figcaption { display: none; } }
 
@@ -2876,7 +2503,7 @@ img.foto-weg { visibility: hidden; }
    hier schaars: een lagere menubalk, lagere foto's, en naast elkaar wat staand onder elkaar staat. */
 @media screen and (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse) {
   html { scroll-padding-top: 56px; }
-  :root:not([data-view="compact"]) .nav-inner { height: 48px; }
+  :root .nav-inner { height: 48px; }
   /* de hero zoals op de pc: de sikkel bovenaan, de naam links en de tekst rechts */
   .hb .hb-beeld img {
     left: 50%; right: auto; top: var(--hb-y, -16%); bottom: auto; width: auto; height: var(--hb-h, 116%);
@@ -2892,7 +2519,6 @@ img.foto-weg { visibility: hidden; }
   .hb > .hero > .hero-onder { grid-area: 2 / 1; }
   .hb > .hero > .hero-side { grid-area: 1 / 2 / span 2; }
   .hb figcaption { display: none; }
-  .hero-side :is(.btn-row, .kort-knop) { margin-top: 12px; }
   .luiken { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sec .cols-3 > .pillar { flex-basis: min(300px, 74%); }
   .sec .frame:not(.frame-hero, .mp-frame, .ct-frame) img { aspect-ratio: 7 / 2; }

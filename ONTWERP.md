@@ -30,8 +30,8 @@ het ontwerp en over de stappen bij een wijziging.
   hover hun kleur krijgen, de eclips bij licht en donker en de overgang naar de hub. Stel
   geen nieuwe beweging voor die vanzelf start.
 - **Elk detail volgt het hoofdstuk.** Knoppen, het lijntje in de menubalk, de
-  voortgangsbalk en de scrollbalk van de compacte weergave nemen het accent over
-  van het hoofdstuk waartoe ze horen.
+  balk onderaan op gsm en de vensters nemen het accent over van het hoofdstuk
+  waartoe ze horen.
 - **Eerst tonen, dan kiezen.** Bij een keuze over kleur of vorm worden de
   opties naast elkaar op de echte site getoond (screenshots of een proefpagina),
   niet in woorden beschreven.
@@ -57,10 +57,9 @@ het ontwerp en over de stappen bij een wijziging.
   (Victors akkoord). Twee kolommen op gsm, met afbreken (`hyphens`), is geprobeerd
   en afgewezen: op Victors iPhone brak Safari bijna elke regel af ("He-rentals",
   "Mislei-ding") en waren de kolommen te smal om vlot te lezen. Chromium brak er
-  veel minder af, dus dat was hier niet te zien. Victor vroeg of het blok nog nodig was naast de compacte
-  versie, want de site moest compacter. Het blijft: de compacte versie zit achter
-  een link en de meeste bezoekers klikken die nooit, dus voor wie scant is dit de
-  enige samenvatting; het nam op de pc maar 4 % van de pagina in. Weg zijn Huidige
+  veel minder af, dus dat was hier niet te zien. Victor vroeg of het blok nog nodig was, want de site
+  moest compacter. Het blijft: voor wie scant is dit de enige samenvatting (de compacte
+  versie, die er toen nog naast stond, is sinds 24 dec 2026 weg); het nam op de pc maar 4 % van de pagina in. Weg zijn Huidige
   rol (stond al in de regel onder de naam) en Sterk in (een claim zonder bewijs).
   Resultaat: op de pc van 429 naar 306 px, op een iPhone 13 van 988 naar 670 px.
   Daarna kwam er bij Ervaring en Over mij toch weer een korte inleiding (Victors
@@ -96,7 +95,7 @@ het ontwerp en over de stappen bij een wijziging.
   regel per regel getypt, met een stempel per hoofdstuk, op het einde het hele vel).
   De eerste versie duurde 26 s en overliep elk hoofdstuk met titel en zin; Victor
   wou "meer tempo, pit en ritme" en "geen hele recap, daar is de compacte versie
-  voor, gewoon bam bam bam even inleiden". Nu 8 s: de naam, drie werkwoorden op
+  voor, gewoon bam bam bam even inleiden" (die compacte versie bestaat niet meer). Nu 8 s: de naam, drie werkwoorden op
   drie slagen (elk een cirkel erbij), vijf snedes met één woord (Gekkoo, UAntwerpen,
   Onderzoek, Fotografie, KSA) en het slot "Laten we samenwerken" met de knoppen.
   Bij de masterproef stond eerst "Misleiding" (naar de titel), maar los klonk dat
@@ -141,9 +140,6 @@ het ontwerp en over de stappen bij een wijziging.
 - **Taal in de instellingen** (nov 2026, Victors vraag): "Nederlands" en
   "English" bovenaan het instellingenpaneel; enkel licht/donker blijft los in
   de menubalk.
-- **Compacte kaarten lager** (Victors vraag): minder lege ruimte onderaan, en de
-  vervaagde vorige kaarten bovenaan komen meer tot hun recht. De hoekknoppen
-  bewegen rustiger.
 - **Favicon: V met de pil** (nov 2026, Victors keuze F uit zes richtingen): de
   V in de inktkleur met de pil uit de hero, gevuld met karmijn en goud. Niet
   gekozen: het oude "VVS" in de zonsverduistering, V in verloop, de sikkel,
@@ -158,7 +154,7 @@ het ontwerp en over de stappen bij een wijziging.
   de hover van elke knop en tegelijk de rust van de referentieknoppen, dus de
   hover van "Lees de masterproef" zag eruit als de promotorknop ernaast; de
   referenties werden bij hover bovendien vlakker (effen inkt) in plaats van rijker.
-  Nu drie soorten in rust: de hoofdknop gevuld in de inktkleur (enkel hero en
+  Nu drie soorten in rust: de hoofdknop gevuld in de inktkleur (enkel bij
   Contact), de gewone knop met een dunne rand in de inktkleur, en de referentie
   (de drie knoppen en "Toon citaat") met rand en tekst in het accent en het
   sterretje of aanhalingsteken. Bij hover golven ze allemaal. Twee hoogtes (44 en
@@ -168,10 +164,10 @@ het ontwerp en over de stappen bij een wijziging.
   effen in de inktkleur" (nov 2026). Knoppen op een foto zijn glas; de knop op
   de foto van de masterproef houdt bij hover zijn helderder glas (Victors eerdere
   vraag).
-- **Gevulde knoppen enkel in de hero en bij Contact** (dec 2026, Victors vraag):
-  een gevulde `.btn` neemt de inktkleur, en die is in de lichte versie bijna
-  zwart. In de hero en bij Contact blijft het palet altijd donker, dus daar is de
-  vulling licht. "Lees de masterproef" en "Download het volledige document" in het
+- **Gevulde knoppen enkel bij Contact** (dec 2026, Victors vraag; tot 24 dec 2026 ook
+  in de hero, die nu geen knoppen meer heeft): een gevulde `.btn` neemt de inktkleur, en
+  die is in de lichte versie bijna zwart. Bij Contact blijft het palet altijd donker, dus
+  daar is de vulling licht. "Lees de masterproef" en "Download het volledige document" in het
   voorproefvenster waren de enige zwarte knoppen in licht; ze zijn nu `.btn-line`,
   zoals elke andere knop in een sectie.
 - **Pijltje van de masterproef onder de kaart** (dec 2026, Victors vraag): het
@@ -179,8 +175,6 @@ het ontwerp en over de stappen bij een wijziging.
   daar als deel van het label. Nu staat het los, in het midden net onder de kaart:
   zo wijst het aan dat de kaart openklapt, en een klik erop klapt ze ook open. De
   knop blijft. Geen beweging in rust (enkel het lint loopt vanzelf).
-- **Compacte kaarten draaien ook bij een klik op de kaart zelf**, per helft
-  (links naar links, rechts naar rechts). De rondjes rechtsboven zijn glas.
 - **Intro vloeiender** (nov 2026, Victors vraag: "actie A, dan B, dan C"): de
   intro startte al als het vel half weg was, en de stappen overlapten. Sinds dec
   2026 vervangen door de Drukproef (zie hieronder).
@@ -192,7 +186,7 @@ het ontwerp en over de stappen bij een wijziging.
   links naar rechts om naar de letter van de site, en komt de rest van de pagina
   scherp (foto, pil, tekst, menubalk, secties). Zo'n 3,5 s vanaf de eerste
   letter (eerst 2,6 s, zie hieronder), en elke klik, tik, toets of scroll slaat de rest over. Geen intro bij
-  minder beweging, in de compacte weergave, bij een herbezoek in dezelfde sessie
+  minder beweging, bij een herbezoek in dezelfde sessie
   of bij een link naar een sectie. Daarmee vielen ook de keuze licht/donker op
   het vel en het pijltje weg; licht/donker staat in de menubalk. Niet gekozen:
   A "Aanslag" (typen op de plaats, de pagina komt in een lichte trap omhoog),
@@ -217,8 +211,8 @@ het ontwerp en over de stappen bij een wijziging.
   herofoto komt in 0,9 s uit het donker zoals een afdruk in het bad, de naam stelt scherp (van wazig,
   zonder te verschuiven, want de pil wordt op de letters gemeten) en de tekst ernaast komt 6 px omhoog
   in leesvolgorde. Klaar na 0,9 s, leesbaar vanaf de eerste tienden. Eén keer per bezoek
-  (`cv-intro` in sessionStorage), niet bij minder beweging, een link naar een sectie of een gedeelde
-  weergave. Het is de vierde opening na de Drukproef, de showreel en het vel papier: die waren te lang.
+  (`cv-intro` in sessionStorage), niet bij minder beweging, een link naar een sectie of naar een
+  stuk. Het is de vierde opening na de Drukproef, de showreel en het vel papier: die waren te lang.
 - **De portfolio krijgt een eigen pagina** (21 dec 2026, Victors vraag en akkoord op een
   voorbeeld): de draaiende ring onderaan Portfolio vond hij verouderd en "niet logisch om
   op die manier documenten weer te geven", terwijl de hub wel soepel opent. Ze toonde één
@@ -245,9 +239,8 @@ het ontwerp en over de stappen bij een wijziging.
   bij indrukken 3 % in, ook het kruisje van de lichtbak en de knoppen in de balk van hub en portfolio;
   (3) een sluitknop toont bij hover een helderdere rand (het kruisje van de lichtbak deed niets).
   (4) de focusring (Tab) staat overal 3 px van de knop (eerst 0 tot 6 px), behalve waar een vak hem
-  zou wegknippen: de achterkant van een compacte kaart (4 px) en de bladen in het venster van de portfolio (−3 px).
-  De pijltjes bij de citaten en in de lichtbak schuiven bij hover 2 px in hun richting, zoals op de
-  compacte kaarten. Verder krijgt niets een eigen beweging: elke knop veert al bij indrukken, en meer
+  zou wegknippen: de bladen in het venster van de portfolio (−3 px).
+  De pijltjes bij de citaten en in de lichtbak schuiven bij hover 2 px in hun richting. Verder krijgt niets een eigen beweging: elke knop veert al bij indrukken, en meer
   zou de site druk maken.
 - **Naar boven tijdens het uitglijden** (24 dec 2026, Victors vraag): op een iPhone stopt een tik
   tijdens het uitglijden van de pagina enkel het scrollen, zonder klik. De knop reageert daarom ook
@@ -280,9 +273,8 @@ het ontwerp en over de stappen bij een wijziging.
 - **Glas, variant B** (23 dec 2026, Victors keuze uit vier in een demo op de echte site): `--glas`
   vervaagt 14 px in plaats van 20 en verzadigt 2,4 in plaats van 2,1, de menubalk heeft een tint
   van 40 % in plaats van 48. Je herkent de vormen achter het glas, de tekst blijft leesbaar. Alle
-  glas volgt: menu's, vensters, het briefje, de zwevende knoppen en de vier knoppen die nog een
-  eigen, eenvoudiger recept hadden (masterproef, compacte kaarten, venster op de portfolio,
-  showreel). Afgewezen: echt "liquid glass" met breking en kleurschifting (een svg-filter, dat
+  glas volgt: menu's, vensters, het briefje, de zwevende knoppen en de knoppen die nog een
+  eigen, eenvoudiger recept hadden (masterproef, venster op de portfolio, showreel). Afgewezen: echt "liquid glass" met breking en kleurschifting (een svg-filter, dat
   enkel Chromium kent, dus niet op de iPhone, en zwaar bij het scrollen) en een glasrand op elk
   element (las in licht als een wit kader). A, C en D (helderder, met lijn, doorzichtiger en
   zachter) waren de andere varianten.
@@ -350,9 +342,14 @@ het ontwerp en over de stappen bij een wijziging.
   met `data-ref` dragen het korrelige verloop van hun hoofdstuk al in rust, met
   de tekst in de grondkleur; bij hover gaat het drijven. Zo springen ze eruit
   naast de gewone knoppen "Bekijk diploma".
-- **"Weinig tijd? Lees de compacte versie"** (nov 2026, Victors vraag): een
-  stille tekstlink onder de knop in de hero, geen extra knop, zodat die
-  haar gewicht houdt. Zelfde werking als de schakelaar in de instellingen.
+- **Geen compacte versie meer** (24 dec 2026, Victors vraag: "overbodig" en "bloat"). Van nov
+  tot dec 2026 kon je de hele site ook lezen als een stapel van acht kaarten die je omdraaide,
+  naar de Scroll Stack van React Bits Pro, via een link in de hero en een schakelaar in de
+  instellingen. Op gsm is de gewone site intussen zelf kort (zie "Gsm"), en wie weinig tijd
+  heeft, krijgt "In één oogopslag" en de pdf in de menubalk. Er ging ruim 75 KB aan code weg
+  (`stapel.js`, een zevende van de css en een achtste van de html). Oude links met
+  `?weergave=compact` komen gewoon op de volledige site uit. De code staat in de geschiedenis
+  van git, voor de commit die ze verwijdert. Niet opnieuw voorstellen.
 - **Het briefje bij de downloadknop** (22 dec 2026, Victors vraag om een melding die opvalt
   bij het eerste bezoek; zijn keuze A uit drie): "Geen tijd om te scrollen? Mijn cv past ook
   op twee pagina’s, in een gewone pdf." met een echte knop, op glas zoals elk menu. Niet
@@ -366,12 +363,12 @@ het ontwerp en over de stappen bij een wijziging.
   gsm’s, zijn eigen voorstel, zou op elk toestel een beetje fout blijven (een pagina kan die
   hoeken niet uitlezen) en buiten de hoekenschaal vallen. Onder de menubalk raakt het geen
   hoek van het scherm en is het gelijk aan het instellingenpaneel op die plek.
-- **Eén knop in de hero** (22 dec 2026, Victors vraag): "Download/print CV" is er weg, want
-  met het briefje en het icoon in de menubalk erbij was het te veel. "Bekijk mijn portfolio"
-  bleef en is nu de gevulde knop, met de link naar de compacte versie eronder: zonder knop
-  had de hero geen duidelijke volgende stap. Het cv staat op gsm sinds dezelfde dag ook als
-  icoon in de menubalk (Victors akkoord), en in de instellingen en bij Contact. Zet er geen
-  tweede knop naast.
+- **Geen knoppen in de hero** (24 dec 2026, Victors vraag): de naam, de regel eronder, de
+  inleiding en wat hij zoekt, en verder niets. "Download/print CV" ging er op 22 dec 2026 al
+  weg (met het briefje en het icoon in de menubalk was het te veel), "Bekijk mijn portfolio"
+  en de link naar de compacte versie twee dagen later. Portfolio is het eerste hoofdstuk en
+  het eerste item in het menu en in de balk op gsm. Het cv staat als icoon in de menubalk, in
+  de instellingen en bij Contact. Zet er geen knop terug.
 - **Over mij: tools gelijk met de talen** (dec 2026, Victors vraag): naast elkaar eindigen de
   twee kolommen op dezelfde lijn, de laatste tool op de hoogte van de blokjes van Frans. Is de
   linkse kolom de langste, dan zakken de tools; is het de rechtse, dan krijgen de drie talen
@@ -442,13 +439,7 @@ het ontwerp en over de stappen bij een wijziging.
   (het gekozene ingedrukt, het andere erop), en liet ze na het inbouwen weer
   weghalen. Het vel zelf is sinds dec 2026 weg (Drukproef, hierboven).
   Niet gekozen waren getypte aankruisvakjes, een ezelsoor en een afscheurstrook.
-  De compacte versie blijft bereikbaar via "Weinig tijd?" in de hero en de
-  instellingen. Niet opnieuw voorstellen, tenzij Victor er zelf om vraagt.
-- **"Bekijk de volledige versie"** (dec 2026, Victors vraag): de weg terug uit de
-  compacte weergave, als dezelfde stille tekstlink, naast de teller onder de
-  stapel (met een dun streepje ertussen), zodat ze op elke kaart te vinden is. Op
-  de laatste kaart neemt de footer de plaats van de teller in; daar staat ze als
-  derde regel. Ze opent de site bovenaan, zonder de lange scroll terug.
+  De compacte versie zelf is sinds 24 dec 2026 ook weg.
 - **Foto in de hero** staat op `object-position: 50% 64%`: de sikkel zit onder
   het midden van de foto. De hele zon past niet in het kader op de pc zonder in
   te zoomen (Victor wil geen kwaliteitsverlies) of het kader hoger te maken.
@@ -464,8 +455,6 @@ het ontwerp en over de stappen bij een wijziging.
   uit verschillende domeinen en een waaier van zes apps). Een link naar een andere
   site, dus een pijltje ↗ in plaats van de chevron, en een nieuw tabblad. Geen eigen
   sectie: dat zou meer plaats vragen dan Portfolio zelf.
-  In de compacte weergave staat ze als rondje rechtsboven op de kaart Portfolio
-  ("Al mijn sites en apps", een raster van vier vakjes), zoals de cv en de mail.
 - **Portfolio in twee luiken** (dec 2026, Victors keuze A uit drie, "iets kleiner
   en minder ruimte innemend"): de twee regels met een kleine waaier waren
   uitgegroeid. Het patroon was bedoeld voor één verborgen extraatje en droeg nu al
@@ -495,7 +484,7 @@ het ontwerp en over de stappen bij een wijziging.
   eronder ligt zoals de menubalk. De toon volgt de achtergrond in beeld. Op de hub idem. Op gsm staan beide knoppen
   er sinds 24 dec 2026 niet meer: daar is de balk onderaan (zie "Gsm").
 - **"Opleidingen" in het meervoud** (21 dec 2026, Victors vraag: hij heeft er drie).
-  De sectietitel, het menu, de compacte weergave, de showreel en de kop in de PDF's
+  De sectietitel, het menu, de showreel en de kop in de PDF's
   (ook de ATS-versie). Het label "Opleiding" in "In één oogopslag" blijft enkelvoud,
   net als "Ervaring" ernaast: daar is het een soort, geen titel. Engels blijft
   "Education".
@@ -523,8 +512,7 @@ het ontwerp en over de stappen bij een wijziging.
   één paneel, maar dat ordende niets; hij koos A uit drie, enkel de cijfers, het drukste
   deel. Niet gekozen: B, de hele rechterkolom (te hoog en zwaar) en C, enkel de
   bevindingen (die hadden met hun lijnen al orde)) en Over mij (talen, vaardigheden en tools). KSA Herentals en
-  Portfolio blijven zonder: die zijn rustig genoeg. In de compacte weergave en op
-  de achterkant van de kaarten geen paneel, want de kaart is al een vlak. Niet
+  Portfolio blijven zonder: die zijn rustig genoeg. Niet
   gekozen: "Adem" (enkel meer witruimte tussen de rijen; te weinig verschil) en
   "Tijdlijn" (een verticale lijn met punten langs de rollen; voegde net meer
   lijnen toe).
@@ -560,7 +548,7 @@ het ontwerp en over de stappen bij een wijziging.
   licht, 78 % in donker; eerst 74 en 72), zodat ze op elke foto 4,5:1 haalt; de voettekst
   houdt plaats vrij voor "Naar boven"; de hub volgt tekstgrootte, contrast en minder
   beweging van het cv; de intro speelde hoogstens één keer per maand (later die dag helemaal weg) en niet op een trage
-  verbinding; deelbare links naar de compacte versie, een stuk uit de portfolio en een
+  verbinding; deelbare links naar een stuk uit de portfolio en een
   filter op de hub; assistenten mogen de site lezen als iemand erom vraagt; de overgang
   naar de hub. Hoe het werkt, staat in CLAUDE.md.
   Nog niet beslist: de teksten die in januari niet meer kloppen (zie CLAUDE.md), de
@@ -594,10 +582,9 @@ schermen (iPhone 13). Op de pc veranderde niets (vergeleken op vijf breedtes).
   als vakjes naast een pijltje leken ze op knoppen.
 - **Een balk onderaan met de vijf hoofdstukken**, onder de duim, in hetzelfde glas als de
   menubalk en met het hoofdstuk in beeld in zijn eigen accent. Ze vervangt het hamburgermenu
-  én "Naar boven" (een tik op de naam brengt je ook bovenaan). Niet in de compacte weergave.
+  én "Naar boven" (een tik op de naam brengt je ook bovenaan).
 - **De hero past op één scherm**, tussen de twee balken (Victors vraag: "zoals de regel op
-  pc"). Van de inleiding blijft de openingszin met wat hij zoekt, en de compacte versie staat
-  als korte link naast de knop. Op lage schermen (iPhone SE) krimpt de naam mee met de hoogte,
+  pc"). Van de inleiding blijft de openingszin met wat hij zoekt. Op lage schermen (iPhone SE) krimpt de naam mee met de hoogte,
   en de sikkel schuift omhoog zodat ze altijd achter de pil eindigt. Enkel bij tekst op 130 %
   loopt het kader door.
 - **Talen, vaardigheden en tools achter drie tabjes**, in een vlak dat altijd even hoog
@@ -609,7 +596,7 @@ schermen (iPhone 13). Op de pc veranderde niets (vergeleken op vijf breedtes).
 - **Kleinere letters** (zie "Vaste maten"), maar de lopende tekst blijft 15 px.
 - Niet gekozen in dezelfde proef: de middenweg zonder kortere openingen, een app met één
   hoofdstuk per scherm (de site is dan geen pagina meer, en zoeken of afdrukken lijdt
-  daaronder), en de compacte kaarten als startpagina op gsm.
+  daaronder), en de kaarten van de toenmalige compacte versie als startpagina op gsm.
 - **De hub en de portfolio volgen dezelfde aanpak** (24 dec 2026, Victor: "Vergeet de aparte
   portfolio paginas niet he"). De hub ging van 11,8 naar 2,4 schermen, de portfolio van 9,4
   naar 3 (iPhone 13).
@@ -698,10 +685,10 @@ een donkere grond aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:ro
   16° en het goud op 65°, het rood dieper (helderheid 0,62 tegenover 0,77), zodat
   het goud de hoofdkleur blijft. Gekozen uit drie: corona-rood (40°, uit de foto,
   te oranje), granaat (28°) en karmijn (16°, Victors keuze, het dichtst bij zijn
-  rood-roze). Enkel in de heroknoppen (verloop van karmijn naar goud), de nummers
+  rood-roze). Enkel in de openingszin van de hero (verloop van karmijn naar goud), de nummers
   van "In één oogopslag" (eerst ook het kader van de Tech Text op de naam, dat
   in dec 2026 verdween); spaarzaam houden, anders verliest het zijn kracht. Niet
-  in de PDF's, omdat die knoppen en nummers daar niet staan.
+  in de PDF's, omdat die zin en nummers daar niet staan.
 - **Lichte achtergronden een tikkeltje voller** (dec 2026, Victors vraag: de pastel
   vibe was goed, maar mocht iets heviger): in de lichte versie kregen de achtergrond
   (`--g-bg`) en de lijnen (`--g-line`) van elk hoofdstuk 1,4 keer zoveel chroma in
@@ -724,8 +711,7 @@ een donkere grond aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:ro
 - **De balken van de browser verkleuren mee** (21 dec 2026, op Victors iPhone gezien: een
   beige strook onder het groen van Contact, en ook achter het uur). Safari 26 kleurt die
   zones met de achtergrond van `body`; die volgt nu de sectie in beeld, net als de
-  `theme-color` voor oudere iPhones en Chrome op Android. In de compacte weergave blijft
-  het de gewone grond van de pagina.
+  `theme-color` voor oudere iPhones en Chrome op Android.
 - **De schakelaars in het instellingenpaneel staan aan in wijnrood** (dec 2026,
   Victors vraag: het donkere oranje van de opening vond hij minder; `--c-acc`, dat
   enkel in dat paneel dient). Zijn lievelingskleur `#96324e` ligt in OKLCH op 7°,
@@ -761,7 +747,7 @@ een donkere grond aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:ro
 
 | Element | Gedrag | Waarom |
 |---|---|---|
-| Klikbare knoppen (`.btn`, `.doc-btn`, `.gal-btn`, `.stack-hoek a`, `.ref-citeer`, en de min en de plus bij Tekstgrootte) | Grainient bij hover: een korrelig verloop uit tinten van het accent van het hoofdstuk (in de instellingen dat van het hoofdstuk in beeld) loopt zacht in en staat dan stil (dec 2026; eerst golfde het door de knop). Nooit in rust, ook niet bij de referenties | Een knop mag tonen dat hij iets doet; dezelfde reactie overal, zodat de hover van de ene knop nooit op de rust van een andere lijkt |
+| Klikbare knoppen (`.btn`, `.doc-btn`, `.gal-btn`, `.ref-citeer`, en de min en de plus bij Tekstgrootte) | Grainient bij hover: een korrelig verloop uit tinten van het accent van het hoofdstuk (in de instellingen dat van het hoofdstuk in beeld) loopt zacht in en staat dan stil (dec 2026; eerst golfde het door de knop). Nooit in rust, ook niet bij de referenties | Een knop mag tonen dat hij iets doet; dezelfde reactie overal, zodat de hover van de ene knop nooit op de rust van een andere lijkt |
 | Trefwoorden (`.tags span`) | "Stil": tekst naar inktkleur, rand naar 55 % accent, zonder overgang | Labels, geen knoppen; beweging zou een klik beloven |
 | Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
@@ -787,7 +773,6 @@ een donkere grond aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:ro
 | Naam bij hover | Geen effect: gewone tekst in de inktkleur (dec 2026, Victors vraag) | Eerst de "aanslag van de typemachine" (Victors keuze E uit vijf), daarvoor de Tech Text. Beide weg |
 | Knoppen naar de referenties | In rust een rand en tekst in het accent van het hoofdstuk, met een sterretje in lijn voor het woord "Referentie(s)", verticaal op het midden van de kleine letters (2 px lager dan het tekstvak); bij hover dezelfde Grainient als elke knop | Subtiel, maar te herkennen als iets bijzonders |
 | Venster met referenties | Lijst met initialen, naam, functie en contact; bij wie een citaat heeft een knop "Toon citaat" (rand en tekst in het accent, zoals de referentieknoppen) die omklapt naar "Verberg citaat" | Alles te raadplegen zonder extra lengte op de pagina |
-| Compacte kaarten | Klikken vast in focus; klik naast de kaart draait haar om (naar die kant); eigen scrollbalk op de achterkant | Makkelijk scherp krijgen, minder knoppen nodig |
 
 - Knoppen en randen: snel in (140 ms), trager uit (300 tot 320 ms), easing
   `cubic-bezier(.2, 0, 0, 1)`. De gradering van de foto's is bewust traag (0,9 tot 1,2 s).
@@ -803,9 +788,7 @@ een donkere grond aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:ro
   schild zolang er gescrold wordt lost beide op; de traagste 5 % van de beelden ging
   van 23 naar 17 ms, op een trage processor van 11 tot 24 haperende beelden naar 2
   tot 3. Wie stilstaat boven een carrousel, draait die zoals voorheen met het wiel.
-  Niet gedaan: een bibliotheek voor "glad" scrollen (maakt het net onnatuurlijk) en
-  een zachter vastklikken in de compacte weergave (Victor merkte het op de volledige
-  pagina).
+  Niet gedaan: een bibliotheek voor "glad" scrollen (maakt het net onnatuurlijk).
 
 ## 5. Vormen en maten
 
@@ -872,30 +855,6 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
   bovenkant van de hoofdletters op dezelfde hoogte, en waar de tekst korter is,
   de laatste regel op de onderlijn van de titel (Victors vraag, nov 2026).
 
-- **Compacte weergave: titels op regelhoogte 1,08** (Victors vraag, 22 dec 2026; eerst
-  .92). Op twee regels viel de komma van "3 diploma's, 2x" over de regel eronder. Geldt
-  voor elke kaart, voor- en achterkant.
-
-- **Compacte weergave op gsm: één veeg is één kaart** (22 dec 2026, Victor vond het
-  scrollen stroef). De weg tussen twee kaarten is er 62 % van het scherm in plaats van
-  een volledig scherm, de kaart volgt de vinger zonder nabeweging, en de vorige kaarten
-  worden donkerder in plaats van wazig. Op de pc blijft alles zoals het was.
-
-- **Compacte weergave: geen glas voor de rondjes op gsm** (22 dec 2026). Het mailicoon
-  op de laatste kaart stond eerst doorzichtig en kreeg pas daarna zijn kleur; het vlakje is
-  daar nu bijna dekkend, in de tint van de kaart. Op de pc blijft het glas.
-
-- **Compacte weergave: de regel onderaan ligt achter de kaarten** (Victors vraag,
-  dec 2026). Een kaart die bij het vegen inschuift, bedekt de balk, de teller en
-  "Bekijk de volledige versie", in plaats van dat die tekst over haar knoppen staat.
-
-- **Compacte weergave: pijlen naar de vorige en volgende kaart** (Victors vraag,
-  dec 2026: niet enkel scrollen). Eén gedeelde knop met een chevron omhoog en
-  omlaag, onderaan op de lijn van de teller en rechts gelijk met de rand van de
-  kaart, in het accent van de kaart in beeld; aan het begin en het einde is er één
-  gedempt. Afgewezen: een paar links én rechts van de kaart (dubbel, en te los van
-  de rest). Niet op gsm: daar is die regel vol, en vegen ligt voor de hand.
-
 - **CV in de menubalk: enkel het icoon** (Victors keuze B, dec 2026). De knop met
   "CV (PDF)" was lelijk en trok te veel aandacht. Niet gekozen: A (een gewoon
   menu-item "CV ↓") en C (weg uit de menubalk).
@@ -937,7 +896,7 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
 - **Het instellingenpaneel zoomt niet mee** met de tekstgrootte (Victors vraag, nov
   2026): zijn maten staan in px, zodat "-" en "+" bij snel klikken op hun plaats
   blijven. Eerst schoof het plusje 8 à 9 px per stap op.
-- Hoeken volgen één schaal (`--r-xs` 4 tot `--r-xl` 16 px). Geen volledig ronde
+- Hoeken volgen één schaal (`--r-xs` 4 tot `--r-xl` 16 px, die laatste enkel voor de grote vensters). Geen volledig ronde
   pillen, ook het portret niet.
 - Kleine knoppen hebben een onzichtbaar raakvlak van 44 px.
 - **Twee knoppen naast elkaar, ook op gsm** (Victors vraag, nov 2026): onder
@@ -945,7 +904,7 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
   .88rem, opvulling 12 px); een te lang label loopt over twee regels en beide
   knoppen blijven even hoog. Kleiner dan .88rem wordt het te priegelig, dus op
   een heel smal scherm (iPhone SE) of bij lange labels ("Citaat van mijn
-  promotor") liever twee regels. De compacte kaarten hebben hun eigen knoppen.
+  promotor") liever twee regels.
 - Geen streep onder het laatste item van een lijst, behalve waar die streep een
   functie heeft (het lijntje onder Contact in de menubalk).
 - **Broodtekst in Familjen Grotesk** (Victors keuze, nov 2026, uit elf kandidaten in
@@ -966,16 +925,6 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
   hoofdletters 65 % tegenover 75 %). Daarom zijn enkel de kleinste teksten (onder
   0,9rem) 6 % groter gezet; de lopende tekst bleef gelijk, want minder plaats vond
   Victor goed.
-- **Portret op de eerste compacte kaart** (Victors keuze C uit drie, nov 2026): op
-  de pc vult het de lege ruimte bovenaan het tekstvlak (4:3, hoeken l), op gsm
-  staat het klein (56 px, hoeken m) naast de naam. Niet gekozen: A (de pil naast
-  "Victor" zoals in de hero; op de kaart te klein) en B (een portret op de naad
-  tussen foto en tekst; dekte een stuk van de zonsverduistering af).
-- **Op elke compacte kaart één woord in de themakleur** (Victors vraag, nov 2026),
-  zoals al bij Portfolio ("overlopen"), Over mij en Contact: Victor, Gekkoo,
-  onderscheiding, Misleiding en KSA (`.stack-title .acc-woord`). De titels van de
-  kaarten hebben daarvoor eigen vertaalsleutels (`stack_gekkoo`, `stack_edu`,
-  `stack_thesis`), zodat de gedeelde sleutels elders geen kleur krijgen.
 - **Referentieknop van Gekkoo naast de naam** (Victors vraag, nov 2026): op
   dezelfde lijn als "GEKKOO", rechts uitgelijnd op de rand van de foto eronder,
   zoals "Bekijk brevet". Zo hoort de referentie zichtbaar bij de werkgever en
@@ -1003,8 +952,7 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
   melkwitte sluier gaf (Victor vond het te fel). Nu een donkere waas in beide
   versies, met lichte titel (keuze A uit drie; niet gekozen: de grond die links
   overloopt in de foto, en donker glas enkel achter de tekst).
-  De knop op de foto is glas zoals de rondjes op de compacte kaarten (Victors
-  vraag): de Grainient verdrong er het glas, dus bij hover wordt het glas enkel
+  De knop op de foto is glas zoals de menubalk (Victors vraag): de Grainient verdrong er het glas, dus bij hover wordt het glas enkel
   iets helderder. Een bewuste uitzondering op "elke knop krijgt de Grainient".
 - **Naam in de hero vult ook op gsm en tablet de volle breedte** (Victors
   vraag, nov 2026), zoals al op de halve vensters (variant D): "VAN SANDE" is een
@@ -1020,22 +968,6 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
   schoof (Victors keuze uit drie; niet gekozen: "Zijde", drie zwervende vlekken). In rust
   draagt geen enkele knop het verloop, ook de referentieknoppen niet. De lichte vlek die
   de cursor volgde, is in nov 2026 weggehaald: bijna onzichtbaar (review E3).
-- **Compacte weergave enkel voor één bezoek** (Victors vraag, nov 2026): de keuze
-  staat in sessionStorage, niet meer in localStorage. Wie de compacte versie ooit
-  koos, kwam anders bij elk volgend bezoek (ook via een gedeelde link) zonder vel
-  in de compacte weergave terecht.
-- **De voorkant van de compacte kaarten draagt de essentie** (nov 2026, Victors
-  akkoord): wie enkel de compacte versie leest, draait de kaarten doorgaans niet
-  om. Daarom staat op de eerste kaart wat Victor zoekt (`hero_zoek`) en vanaf
-  wanneer (`.stack-meta`, zoals onder de naam in de hero); eerst stonden daar enkel
-  zijn manier van werken en de fotografie, en de beschikbaarheid pas op de laatste
-  kaart. Gekkoo noemt ook de vorige rol met content en grafisch design (die past
-  het best bij de doelrollen), Opleiding de master aan UAntwerpen, de masterproef
-  haar sterkste bevinding, en KSA de cijfers (20 jongvolwassenen, 10.000+
-  bezoekers, de website) in plaats van een algemene zin over jeugdwerk. Eigen
-  sleutels `stack_*_p`; de teksten op de site zelf blijven ongewijzigd. Op gsm is
-  de foto van de eerste kaart lager (28 %, op lage schermen 20 % en zonder de
-  label erboven), anders werd de zoekzin na twee regels afgekapt.
 - **Tellers van de masterproef op gsm** (Victors vraag, nov 2026): geen twee
   gelijke kolommen meer (de tweede begon op de helft van het scherm, niet links en
   niet gecentreerd), maar een groepje links met een dun lijntje ertussen.
@@ -1045,8 +977,6 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
 - Onder 900 px geen lijn boven "Stages & studentenjobs" (Victors vraag, nov 2026):
   het label staat daar boven de rijen, met al een lijn eronder.
 - Koppen slaan geen niveau over: h1 de naam, h2 de hoofdstukken, h3 daaronder.
-- Scrollbalken in eigen ontwerp: een fijne lijn met een kapsule in het accent,
-  zonder pijltjes (achterkant van de compacte kaarten).
 
 ## 6. Stappenlijsten bij een wijziging
 
@@ -1055,8 +985,7 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
 1. **Bestanden.** Origineel op 1600 px breed, zonder metadata (geen GPS), in
    `assets/photos/`. Een webp van 1080 px met dezelfde naam in `assets/photos/m/`
    (enkel voor gsm).
-2. **Op de site** (`index.html`): de foto bovenaan het hoofdstuk (`.frame`), de
-   kaart in de compacte weergave (`#compact`), en als de foto ook in de
+2. **Op de site** (`index.html`): de foto bovenaan het hoofdstuk (`.frame`), en als de foto ook in de
    fotogalerij of de waaier staat ook daar (`.fold-peek`, `.diploma-thumb`).
    Pas de bron (`src`, `srcset`, `data-full`) en de `width`/`height` aan.
    Kijk of de uitsnede nog klopt (`object-position`).
@@ -1081,19 +1010,18 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
 3. PDF's: `--a-*` in `cv-print.html` en `cv-print-en.html`, daarna beide opnieuw
    genereren (2 bladen). De ATS-versie gebruikt enkel het goud van de hero
    (`--acc`, gelijk aan `--a-eclipse`), voor de koppen, de rol en de beschikbaarheid.
-4. Volgt vanzelf: de compacte kaart, de overgang tussen hoofdstukken, het lijntje
-   in de menubalk, de voortgangsbalk, de Grainient van de knoppen.
+4. Volgt vanzelf: de overgang tussen hoofdstukken, het lijntje in de menubalk, de
+   balk onderaan op gsm, de Grainient van de knoppen.
 5. Hoofdstuk 3 van dit bestand bijwerken, met de reden en wat afgewezen is.
 
 ### Een hoofdstuk toevoegen, verplaatsen of hernoemen
 
-1. `index.html`: het blok zelf, het menu (`.nav-links`) als het daarin hoort, en
-   de kaart in `#compact` op dezelfde plaats in de volgorde.
-2. `stapel.js`: de achterkant van de kaart (`ACHTER`).
-3. Vertalingen: elke zichtbare tekst een sleutel in `index.html` en `i18n.js`.
-4. Een nieuw palet: zie hierboven, met een lichte tegenhanger.
-5. PDF's (alle drie) als de volgorde of inhoud van het cv verandert.
-6. Hoofdstuk 2 van dit bestand en de volgorde in CLAUDE.md bijwerken.
+1. `index.html`: het blok zelf, het menu (`.nav-links`) en de balk op gsm
+   (`nav.balk`) als het daarin hoort.
+2. Vertalingen: elke zichtbare tekst een sleutel in `index.html` en `i18n.js`.
+3. Een nieuw palet: zie hierboven, met een lichte tegenhanger.
+4. PDF's (alle drie) als de volgorde of inhoud van het cv verandert.
+5. Hoofdstuk 2 van dit bestand en de volgorde in CLAUDE.md bijwerken.
 
 ### De inhoud van het cv aanpassen (teksten, data, functies)
 
@@ -1101,14 +1029,13 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
    schrijfstijl. Feiten en cijfers ongewijzigd laten tenzij Victor ze aanpast.
 2. Een datum: ook `data-periode` op de `.row-when` (de duur wordt berekend). Een rol
    met een einddatum: het getal van de maand, niet `/nu`.
-3. De kaart in de compacte weergave als die tekst daar ook staat.
-4. Alle drie de PDF's en, bij naam of rol, de linkafbeelding.
+3. Alle drie de PDF's en, bij naam of rol, de linkafbeelding.
 
 ### Een knop toevoegen
 
 - De regel: in rust zie je wat voor knop het is, bij hover kleurt hij (Grainient).
-  Kies een van de drie soorten: `.btn-line` (gewoon), een gevulde `.btn` enkel in
-  de hero of bij Contact (in licht is die elders zwart), of een referentie
+  Kies een van de drie soorten: `.btn-line` (gewoon), een gevulde `.btn` enkel
+  bij Contact (in licht is die elders zwart), of een referentie
   (`data-ref`, rand en tekst in het accent). Nooit het verloop in rust, nooit een
   hover die een andere soort knop nabootst.
 - Hoogte 44 px, of 36 px voor een kleine knop (zoals "Bekijk diploma"). Een
@@ -1140,7 +1067,7 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
 
 1. Cache-versie ophogen (`?v=N` in `index.html`, ook in `404.html` voor `style.css`).
 2. Beide talen, licht en donker, op 1280 en 375 px: geen overloop, geen consolefouten.
-3. Gsm-profielen in Playwright (iPhone SE en iPhone 13), ook de compacte weergave.
+3. Gsm-profielen in Playwright (iPhone SE en iPhone 13).
    De cloud heeft enkel Chromium: vraag Victor bij opmaak voor de gsm om het op
    zijn iPhone na te kijken.
 4. PDF's opnieuw gemaakt? Dan 2 bladen en blad 1 volledig.
@@ -1251,8 +1178,7 @@ later niet opnieuw voorgesteld.
     aanpakken. Hij integreert en leert zeer snel nieuwe materie."). Gekozen omdat ze
     van zijn huidige leidinggevende komen (voor een werkgever weegt dat het zwaarst)
     en concreet gedrag beschrijven. Opgemaakt zoals de citaten in de vensters: een
-    lijn in het accent links, cursief, de naam eronder. Ook op de achterkant van de
-    eerste compacte kaart.
+    lijn in het accent links, cursief, de naam eronder.
   - *Zes citaten die wisselen* (dec 2026, Victors vraag, de keuze liet hij aan
     Claude): zacht overvloeiend, met een klikbaar streepje per citaat (tot later die
     maand wisselden ze om de 7 s vanzelf, zie hoofdstuk 1), en links en rechts daarvan
@@ -1270,8 +1196,7 @@ later niet opnieuw voorgesteld.
     citaten); Victor wou hem er toch bij. De citaten liggen op elkaar in één
     rastercel, zodat de hoogte vastligt en niets eronder verspringt. Stil bij hover,
     toetsenbordfocus, buiten beeld en bij minder beweging; geen pauzeknop en geen
-    aria-live (zie het lint). Op de compacte kaart staan ze onder elkaar.
-  - *De compacte weergave blijft* (D1), ook al herhaalt ze letterlijk de inleidingen.
+    aria-live (zie het lint).
   - *De originele diplomascans blijven in de repo* op GitHub (Victors keuze), ook al
     is die publiek.
   - *Geen zin over wat elke opleiding aan de volgende meegaf* (C7, Victor: skip).
@@ -1342,8 +1267,7 @@ later niet opnieuw voorgesteld.
   - *KSA duidt Over mij aan, met een kleur die over het lijntje loopt* (Victors
     vraag, dec 2026): bij KSA Herentals stond niets onderlijnd in het menu. KSA gaat
     nog steeds over Victor zelf, dus het lijntje blijft onder "Over mij" maar neemt
-    het herfstaccent van KSA over (`data-nav="over-mij"` op `#ksa`, ook in de compacte
-    weergave). De kleurwissel was een harde overgang van 0,32 s; nu schuift het
+    het herfstaccent van KSA over (`data-nav="over-mij"` op `#ksa`). De kleurwissel was een harde overgang van 0,32 s; nu schuift het
     nieuwe accent met een zachte rand over het oude (0,9 s, gemengd in oklab), mee in
     de richting van het scrollen. Zo zie je dat je een nieuw hoofdstuk binnengaat,
     ook als het lijntje zelf op zijn plaats blijft.

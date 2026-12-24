@@ -37,7 +37,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   die tonen bezoekers zonder script en de lokale server, waar Jekyll niet draait.
   `bijgewerkt.json` mag nooit in `exclude:` van `_config.yml` komen.
 - **Cache-versie ophogen** bij elke wijziging aan `style.css`, `main.js`,
-  `i18n.js` of een ander script (`stapel.js`, `lint.js`, `gsm.js`, `overgang.js`; die laatste ook in `hub/index.html` en `portfolio/index.html`): de `?v=N` in de kop van `index.html` (bij de stylesheet en de
+  `i18n.js` of een ander script (`lint.js`, `gsm.js`, `overgang.js`; die laatste ook in `hub/index.html` en `portfolio/index.html`): de `?v=N` in de kop van `index.html` (bij de stylesheet en de
   scripts). `portfolio/` laadt ook `hub/style.css` en `hub/main.js`: wijzigt er daar een, hoog dan de versie op in beide pagina's. Anders zien
   bezoekers de oude versie.
 - **Alle tekst in Victors eigen schrijfstijl**: de site, beide cv's en de
@@ -109,7 +109,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   Gekkoo (Sara Janssens, naast de naam, rechts uitgelijnd: `.org-titel`), "Referenties (5)" bij de master (de vijf professoren van
   UAntwerpen) en "Citaat van mijn promotor" naast "Lees de masterproef" (eerst stond
   een klein knopje midden in de regel met de promotor, wat de regel brak). De vensters
-  staan buiten `<main>` (ook bereikbaar vanuit de compacte weergave) en dragen zelf
+  staan buiten `<main>` en dragen zelf
   het palet van hun hoofdstuk. De drie knoppen (en "Toon citaat" in de vensters)
   zijn een eigen soort knop: in rust een rand en tekst in het accent van het
   hoofdstuk, met het sterretje of het aanhalingsteken; bij hover golven ze zoals
@@ -132,7 +132,6 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   van Janssens, De Vries en De Bruijn, letterlijk, met eigen
   vertaalsleutels (`ess_citaat`, `ess_citaat2` tot `6`, `ess_citaat_wie`,
   `_vries`, `_bruijn`). Wie een citaat in een venster aanpast, past dit mee aan.
-  `stapel.js` kopieert ze naar de achterkant van de eerste kaart, daar onder elkaar.
   De archiefversie `v1/index.html` bevat nog een oude, uitgecommentarieerde
   sectie met vier referenties; v1 staat sinds nov 2026 niet meer op de site.
 - Nooit e-mails of berichten versturen zonder uitdrukkelijke toestemming.
@@ -159,13 +158,15 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   een test `locale: "nl-BE"` en `timezoneId: "Europe/Brussels"` mee, zoals `tools/shot.js`.
 - **Deelbare adressen** (dec 2026, Victors akkoord): het adres volgt wat je bekijkt,
   met `zetAdres(naam, waarde)` in main.js (en een eigen versie in `hub/main.js`),
-  via `replaceState`. `?weergave=compact` (de compacte versie), op de portfoliopagina
+  via `replaceState`: op het cv `?lang=en`, op de portfoliopagina
   `?stuk=<naam>` (een stuk, open in zijn venster; de naam is `data-stuk` op de link,
   bv. `struddy-pitch` of `poster-kokerjuffer`), en op de hub
   `?filter=<app|gsm|jeugdwerk|evenement|werk>`. Te combineren met `&lang=en`. Hernoem een
   `data-stuk` niet zonder reden, want dan breken gedeelde links. Links van voor de
   portfoliopagina (`victorvansande.be/?stuk=...`) blijven werken: een script vooraan in
-  de kop van `index.html` stuurt ze door naar `portfolio/`.
+  de kop van `index.html` stuurt ze door naar `portfolio/`. Er was tot 24 dec 2026 ook een
+  compacte weergave (`?weergave=compact`): weg op Victors vraag, oude links openen gewoon de
+  site (zie ONTWERP.md, "Geen compacte versie meer").
 - **Vertalingen.** Nederlands staat inline in `index.html` met `data-i18n="sleutel"`.
   Engels staat in `window.I18N.en` in `i18n.js`, als template literals. Elke
   nieuwe zichtbare tekst krijgt dus een sleutel in beide bestanden, ook
@@ -190,7 +191,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   in letters opgesplitst werd: zo staat de pil op dezelfde plaats. Geen effect bij
   hover: de "aanslag van de typemachine" en eerder de Tech Text zijn weg (zie
   ONTWERP.md). Elke klikbare knop in een sectie (`.btn`,
-  `.doc-btn` "Bekijk diploma/brevet" en de referentieknoppen, `.stack-hoek a`, `.ref-citeer` in de referentievensters, en sinds 24 dec 2026 ook de min en de plus bij Tekstgrootte, `.zoom-btn`)
+  `.doc-btn` "Bekijk diploma/brevet" en de referentieknoppen, `.ref-citeer` in de referentievensters, en sinds 24 dec 2026 ook de min en de plus bij Tekstgrootte, `.zoom-btn`)
   krijgt bij hover een korrelig verloop ("Grainient", css onder die naam; de vaste
   regel sinds dec 2026: in rust zie je wat voor knop het is, bij hover kleurt hij; het
   verloop loopt zacht in en staat dan stil, eerst golfde het door de knop), enkel
@@ -263,7 +264,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   is op Victors vraag weg: te modern naast de rest); de knop `.mp-knop`
   op de foto laat ze groeien en vouwt `.mp-vouw` open (main.js, "Masterproef
   uitklappen"; klasse `.mp-dicht` op `#masterproef`). Een link naar `#masterproef`
-  (ook "Lees verder" in de compacte weergave) opent ze; zonder script staat alles
+  opent ze; zonder script staat alles
   open. De titel op de strook is een aria-hidden kopie met dezelfde sleutels.
   Hoogtes meten met `offsetHeight`, nooit `getBoundingClientRect`: de foto staat
   bij hover 2 % ingezoomd, en dan schokte ze na de animatie terug. Het verloop
@@ -273,7 +274,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   (`--mp-ease`) en in main.js gelijk houden. Sluiten van onderaan: eerst terug
   naar de foto scrollen (`scrollend`), dan pas dicht. De twee labels van de knop
   liggen op elkaar (`.mp-k-tekst`), zodat hij niet van breedte verspringt.
-  De knop is glas zoals de rondjes op de compacte kaarten (Victors vraag): geen
+  De knop is glas zoals de menubalk (Victors vraag): geen
   rand, geen Grainient, bij hover iets helderder glas (`.mp-frame .mp-beeld
   .mp-knop`, dat gewicht is nodig tegen de algemene hoverregel van de knoppen).
   Het pijltje zit sinds dec 2026 niet meer in de knop maar staat los, gecentreerd
@@ -293,12 +294,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   ondertitel (of het eerste tekstelement) op die van de titel, en is de tekst
   korter, de laatste regel op de onderlijn van de titel (een paar pixels te lang:
   de marge krimpt, tot 4 px). Gemeten met een meetpunt op de baseline en het canvas
-  voor de hoogte van een hoofdletter. **Meet nooit een verborgen element**: in de
-  compacte weergave staan de secties op `display: none`, een meting gaf daar 0 en
-  na de terugkeer stond de tekst 64 px te hoog (nov 2026, op de site gezien; bij
-  het verkleinen van het venster herstelde het zich, want dan werd opnieuw
-  gemeten). `koppen()` slaat daarom de compacte weergave over en draait opnieuw
-  bij elke wissel van `data-view`. Elke nieuwe meting volgt die regel. Ook de
+  voor de hoogte van een hoofdletter. **Meet nooit een verborgen element**: zo'n meting
+  geeft 0, en de tekst stond daardoor eens 64 px te hoog (nov 2026). Elke nieuwe meting
+  volgt die regel. Ook de
   hero lijnt zo uit: de bovenkant van de hoofdletters van de eerste regel van de inleiding ("Ik schrijf, ontwerp en organiseer.")
   op die van "VICTOR" (`heroLijn`, gemeten met offsetTop, dat transformaties
   negeert), en ook het slot van Contact: de eerste regel rechts op "STUUR" (`contactLijn`, enkel als ze naast elkaar staan, boven 1180 px). Naast een titel mag de tekst 70 tekens breed zijn. De grote foto's
@@ -308,7 +306,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   .sec-sub`, Wat me drijft) staat in de titelletter, kleiner dan de sectietitel.
   Hoeken volgen één schaal (`--r-xs` 4, `--r-s` 6, `--r-m` 10, `--r-l` 12,
   `--r-xl` 16 px, bovenaan `style.css`): trefwoorden xs, knoppen s, kleine beelden
-  en zwevende knoppen m (ook de zwevende menu's: het instellingenpaneel en het mailmenu), grote foto's en galerijkaarten l, compacte kaarten xl. Bewuste
+  en zwevende knoppen m (ook de zwevende menu's: het instellingenpaneel en het mailmenu), grote foto's en galerijkaarten l, grote vensters xl. Bewuste
   uitzonderingen: de schakelaars (pil), de printer en zijn gleuf, de meetlat. Geen
   volledig ronde pillen (ook het portret is een afgeronde rechthoek, hoeken 14 %
   van de hoogte via `--pr`; ook in de PDF's en de linkafbeelding).
@@ -346,98 +344,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   groepswerk en dragen het label `.groep` (ook in het venster): dat label komt enkel
   waar het document of Victor het zegt. Bouw, tekst en stappen om een stuk toe te
   voegen: `portfolio/README.md` (niet op de site).
-- **Compacte weergave** (`stapel.js`, eigen bouw naar de Scroll Stack van React
-  Bits Pro): de hele site als stapel kaarten, één per onderdeel, met de foto en
-  het palet van dat onderdeel. De eerste kaart draagt ook het portret (`.stack-portret`
-  in `.stack-naam`: op de pc `display: contents` en bovenaan het tekstvlak, op gsm
-  klein naast de naam). Aan via de instellingen (`data-view="compact"` op
-  `<html>`, onthouden onder `cv-weergave` in sessionStorage, dus enkel voor dat
-  bezoek: een nieuw bezoek start altijd met de volledige site, Victors
-  vraag nov 2026; de kop wist een oude keuze in localStorage), of via de tekstlink "Weinig tijd? Lees
-  de compacte versie" onder de knop in de hero (`.kort-knop`, `data-naar-compact`,
-  `hero_kort`; zonder script verborgen). De kaarten staan als gewone html in
-  `#compact` en hergebruiken bestaande vertaalsleutels, behalve de teksten met de essentie (`stack_gekkoo_p`, `stack_edu_p`, `stack_thesis_p`, `stack_ksa_p`; de eerste kaart toont `hero_zoek` en de beschikbaarheid, zie ONTWERP.md); wie een onderdeel
-  toevoegt of hernoemt, past ook de kaart aan. "Lees verder" zet de gewone
-  weergave terug en springt naar de sectie. Extra knoppen (cv, mail) staan als rond
-  icoon rechtsboven in het accent van de kaart (`.stack-hoek`), met een label
-  dat openschuift bij hover. Elke kaart is om te draaien
-  ("Draai om"); de achterkant is een kopie van de echte inhoud van dat
-  onderdeel (`ACHTER` in `stapel.js`), opnieuw gekopieerd na een taalwissel. De kopie verliest haar `id`'s en `data-i18n`-attributen: hang dus nooit opmaak aan `[data-i18n=...]` of een id binnen wat gekopieerd wordt, maar aan een klasse (zo stonden de pictogrammen van de bevindingen van de masterproef er eerst als effen vierkantjes; nu `.ic-find1` enz.).   De kaart staat op de pc op 12vh van de bovenrand (op gsm 7vh), zodat de ruimte
-  erboven en eronder in evenwicht is en de vervaagde vorige kaarten bovenaan
-  plaats krijgen; hoeveel elke vorige kaart uitsteekt staat in `--peek` op
-  `.stack-stage` (38 px op de pc, 28 op gsm), gelezen door `stapel.js`. De
-  hoekknoppen schuiven bij hover open tot precies de breedte van hun label
-  (`--vol`, gemeten in `stapel.js`), in één rustig tempo: label een tikje later,
-  verloop zacht en zonder drijven (Victor vond de eerste versie "bruut").
-  De kaarten klikken vast in focus: `stapel.js` zet per kaart een onzichtbaar
-  snap-punt (`.stack-snap`, één schermhoogte uit elkaar, met `scroll-padding-top`
-  60 px); `scroll-snap-type: y mandatory` staat pas aan zodra de klasse
-  `klikt` op `<html>` staat (een beeld na het aanzetten), anders koos Chrome bij
-  het laden een verkeerd doel en bleef hij daar hangen. Het menu volgt de kaart in beeld (`zetNav` in `stapel.js`: het hoofdstuk van haar "Lees verder", de masterproef onder Opleiding, de eerste kaart en KSA zonder item); `main.js` kiest in de compacte weergave niet, anders won altijd Contact (nov 2026 gezien en hersteld). De voortgang rekent
-  vanaf de lijn waar het podium kleeft (`plak()`, de top van `.stack-stage`,
-  60 px), niet vanaf de bovenrand van het scherm.
-  **Op gsm en tablet** (22 dec 2026, Victor vond het vegen stroef op zijn iPhone;
-  `raak` in `stapel.js`, css onder "Vegen op gsm en tablet"): een kaart is daar 62 % van
-  de schermhoogte scrollen (`--stap` op `.stack`; op de pc een volledig scherm) met
-  `scroll-snap-stop: always`, dus één veeg is één kaart; ze volgt de vinger zonder
-  nabeweging, en in plaats van een `filter` op de foto's (blur en helderheid, duur in
-  WebKit) ligt er een zwarte waas over de vorige kaarten (`.stack-waas`). De rondjes
-  rechtsboven zijn er bijna dekkend in plaats van glas: Safari tekende het glas pas na
-  de draai, dus ze stonden eerst doorzichtig. Meet nooit opnieuw bij elke `resize`: iOS
-  stuurt die ook als de adresbalk inschuift (`bijMaat`).
-  **Geen tik tussen twee kaarten** (`.onderweg` op `.stack-stage`, en `.draait` op een
-  kaart die omdraait): een kaart die nog inschuift, liet een tik door naar de knop van
-  de kaart eronder, en zo belandde Victor op de portfolio. "Lees verder" springt sinds dan
-  ook meteen naar zijn sectie (`behavior: "instant"`): met de zachte scroll van de site
-  gleed je langs de andere, en wie het scherm intussen aanraakte, bleef daar hangen.
-  Op de achterkant verliest de kopie de klasse `paneel` (een vlak op een kaart die zelf al
-  een vlak is, las als een vlek), en opent ze met één lijn onder de kop.
-  Pijlen naar de vorige en volgende kaart (dec 2026, Victors vraag): één gedeelde
-  knop (`.stack-pijlen`) onderaan op de lijn van de teller, rechts gelijk met de
-  rand van de kaart, achter de kaarten zoals de teller; niet onder 700 px. In het
-  accent van de kaart in beeld (`--pijl-acc`, `zetPijlen` in `stapel.js`), met
-  `naarKaart(i)`, die ook het menu gebruikt. Een eerste versie met een paar links
-  én rechts van de kaart vond Victor dubbel. De hoogte van die regel staat in
-  `--ui-onder` op `.stack-stage`.
-  De weg terug naar de volledige site (dec 2026, Victors vraag): de tekstlink
-  "Bekijk de volledige versie" (`.vol-knop`, `data-naar-volledig`, `stack_vol`)
-  staat naast de teller in `.stack-ui` en nog eens als derde regel in
-  `.stack-voet`; `stapel.js` maakt enkel de zichtbare van de twee bedienbaar
-  (`visibility`), en springt zonder scrollanimatie naar boven.
-  Geen gewone footer in de compacte weergave: de inhoud staat als `.stack-voet`
-  in het podium en vloeit op weg naar de laatste kaart over met de
-  voortgangsbalk, op dezelfde plek. Wie de footer aanpast, past ook die aan.
-  Balk, teller en footer liggen achter de kaarten (`z-index: -1`, `isolation` op
-  `.stack-stage`; dec 2026, Victors vraag): een kaart die bij het vegen van onderen
-  inschuift, gleed eerst onder die regel door. In rust laten de kaarten er ruimte voor.
-  Op gsm (onder 700 px) staat de foto bovenaan (`--foto`: 40 %, op lage schermen
-  30 %) en de tekst eronder, met absolute posities: met rasterrijen liet WebKit
-  de foto over de hele kaart lopen, onder de tekst. `pasTekst()` in `stapel.js`
-  kapt de tekst af op hele regels (line-clamp) en verbergt ze als er geen
-  volledige regel past. De knoppen staan in elke kaart op dezelfde plek onderaan (op
-  gsm `margin-top: auto` op `.btn-row`; op de pc staat alles onderaan uitgelijnd
-  en is de rasterrij vastgezet op de kaarthoogte, anders rekte een staande foto
-  de kaart op en vielen de knoppen weg). De voortgangsbalk onder de stapel neemt de kleur
-  van de kaart in beeld over en mengt tussen twee kaarten hun accenten in oklab
-  (`accenten` in `stapel.js`, opnieuw gelezen bij een wissel tussen licht en donker).
-  De achterkant heeft een eigen scrollbalk (`.stack-scroll`, `maakBalk()` in
-  `stapel.js`): de systeembalk is verborgen, in de plaats een lijn met een
-  kapsule in het accent, te slepen, een klik op de lijn springt een scherm
-  verder. Een klik op de kaart, of ernaast op haar hoogte, draait haar om en
-  terug: in de linkerhelft (of links ernaast) naar links (klasse `links`), in
-  de rechterhelft naar rechts. Niet op een link, knop of de scrollbalk, en niet
-  als je net tekst selecteerde. De rondjes rechtsboven (`.stack-hoek`) zijn
-  glas zoals de menubalk,
-  zodat de kleuren van de foto erdoor schijnen: een eenvoudig laagje mat glas
-  (blur en saturate met een lichte witte tint), zonder rand, reflectie of
-  schaduw (Victors vraag; een eerste versie met lichtrand vond hij te druk).
-  Op de pc staan ze boven het effen tekstvlak, op gsm boven de foto. Ze horen
-  enkel bij de voorkant: zodra de kaart gedraaid is, vervagen ze (`.gedraaid
-  .stack-hoek`). Door hun glas krijgen ze een eigen laag, en WebKit verborg die
-  niet mee met de voorkant: op de iPhone stonden ze gespiegeld op de achterkant.
 - **Showreel** (`portfolio/reel.js`, sinds dec 2026, Victors keuze A "Ritme" uit drie
-  voorstellen, met zijn vraag om "meer tempo, pit en ritme": geen samenvatting,
-  daar is de compacte versie voor, maar een inleiding van 8 s), in
+  voorstellen, met zijn vraag om "meer tempo, pit en ritme": geen samenvatting
+  maar een inleiding van 8 s), in
   `<dialog id="showreel">` over het hele scherm. Een stuk op de portfoliopagina
   ("Mijn cv in 8 seconden", deelbaar als `portfolio/?stuk=showreel`), niet meer de intro
   (Victors akkoord, dec 2026). `portfolio/main.js` haalt `reel.js` pas op bij een klik;
@@ -473,8 +382,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   links `a.luik.luik-werk` naar `portfolio/`, rechts `a.luik.luik-hub` naar `hub/`, elk met een pijltje → en
   zonder nieuw tabblad; sleutels
   `designs_toggle_open`, `designs_toggle_sub`, `hub_titel` en `hub_sub`, waaiers uit
-  `assets/peek/`, zie ONTWERP.md), en in de compacte weergave als rondje `.stack-hoek`
-  op de kaart Portfolio (`stack_werk` en `stack_hub`). Het aantal staat groot in `.luik-n` (14 stukken,
+  `assets/peek/`, zie ONTWERP.md). Het aantal staat groot in `.luik-n` (14 stukken,
   13 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen
   (ook op de pagina zelf, zie `portfolio/README.md` en `hub/README.md`). Op de hub staan de
   eerste projecten groot en de rest per drie; `verdeel()` in `hub/main.js` kiest hoeveel, zodat
@@ -506,9 +414,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
     In een icoon krijgt enkel het hoofdvlak `class="vul"`. Een tik zet het hoofdstuk meteen
     vast (`onderweg` in main.js) tot de pagina er is.
   `heroVul` laat de hero op gsm precies tussen de twee balken passen (`--hb-p`, `--hb-o`). De
-  hamburger bestaat daar enkel nog in de compacte weergave (en overal van 701 tot 900 px).
-  `stapel.js` haalt de knoppen en omhulsels weer uit zijn kopie voor de achterkant van de
-  kaarten: een nieuw omhulsel in `gsm.js` moet ook daar weg. `viewport-fit=cover` staat aan
+  hamburger bestaat enkel nog van 701 tot 900 px. `viewport-fit=cover` staat aan
   voor de ruimte onder de balk (`env(safe-area-inset-bottom)`); daarom rekent `--gutter` met
   de inkeping van een liggende iPhone.
   **De hub en de portfolio** volgen hetzelfde (24 dec 2026, Victors vraag): een balk onderaan met
@@ -532,7 +438,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - **Verborgen is verborgen** (24 dec 2026): `[hidden]:not([hidden="until-found"]) { display: none !important; }` staat bovenaan
   `style.css` en `hub/style.css`. Een klasse met een eigen `display` toonde een verborgen onderdeel
   anders toch (de brede kaarten bij elke filter van de hub, een lege knop in het venster van een
-  poster, een halve regel op een compacte kaart).
+  poster).
 - **Lint onder Contact** (`lint.js`, sinds nov 2026, eigen bouw naar de TextLoop
   van React Bits): "Laten we samenwerken" op een golvende band in het accent
   van Contact, met de tekst in de grondkleur, over de volle breedte onderaan
@@ -548,8 +454,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   liep door `#contact` heen en liet een strook in de kleur van de pagina staan.
   De enige beweging die blijft lopen zonder dat iemand iets doet.
 - **Mailkeuze** (main.js, "Mailkeuze", sinds nov 2026): elke `mailto:`-link op de
-  site (knop bij Contact, het e-mailadres, het lint, de rondjes op de compacte
-  kaarten, de referentievensters) opent een klein menu `.mailkeuze` met Gmail en
+  site (knop bij Contact, het e-mailadres, het lint, de referentievensters) opent een klein menu `.mailkeuze` met Gmail en
   Outlook (nieuw tabblad), het eigen mailprogramma en "Kopieer adres". Reden: op
   Victors pc opende mailto gewoon Edge. Eén luisteraar voor de hele pagina, dus
   nieuwe mailto-links doen vanzelf mee. Het menu neemt de `--g-*`-kleuren over
@@ -568,8 +473,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   op twee regels (de portretpil hoort naast "Victor") en zo groot dat hij de
   volle breedte vult (`font-size` berekend uit `100vw - 2 * --gutter`, met 16 px
   speling voor een scrollbalk, anders brak "VAN SANDE" af op 901 px), en de
-  tekst eronder in twee kolommen: links de inleiding, rechts de regel eronder,
-  de knoppen en de link naar de compacte versie. Eerst stond de tekst op 8
+  tekst eronder in twee kolommen: links de inleiding, rechts wat Victor
+  zoekt. Eerst stond de tekst op 8
   kolommen en bleef rechts een leeg vlak. Contact staat nog op 8 kolommen.
   Onder 900 px vult de naam ook de volle breedte (nov 2026), met dezelfde
   berekening; op een touchscherm zonder de 16 px speling (`pointer: coarse`).
@@ -588,11 +493,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   kleurt daarmee de strook achter het uur en die onder de adresbalk, en die bleven anders
   beige. Achter het uur volstaat dat niet, want daar kleeft de menubalk: van een vast
   element onthoudt Safari de kleur tot er een bijkomt of weggaat. Daarom legt main.js op
-  iPhone en iPad een onzichtbaar strookje bovenaan (`.safari-strook`, in de compacte
-  weergave ook onderaan) in de tint van de menubalk, en vervangt het bij elke nieuwe
+  iPhone en iPad een onzichtbaar strookje bovenaan (`.safari-strook`, op gsm
+  ook onderaan, onder de balk) in de tint van de menubalk, en vervangt het bij elke nieuwe
   kleur (`verfStrook`, 22 dec 2026). Geen WebKit in de cloud: enkel op een echte iPhone
   na te kijken. `theme-color` springt mee per sectie, voor oudere iPhones en Chrome op Android. Zonder script houdt elke
-  sectie haar vaste achtergrond; in de compacte weergave staat de laag uit. Wie een
+  sectie haar vaste achtergrond. Wie een
   sectie toevoegt, geeft ze een `.grade` met palet op die plaats, dan doet ze vanzelf mee.
 - **Het briefje bij de downloadknop** (22 dec 2026, Victors keuze A uit drie; `.tip` in
   `.nav-right`, css en main.js onder die naam, sleutels `tip_kop`, `tip_tekst`,
@@ -602,8 +507,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   sluit het vroeger. Eén klok (`tik`, elke seconde) telt enkel de tijd dat het te zien is:
   ze wacht in een ander tabblad, onder een venster, het instellingenpaneel of het uitklapmenu
   (op dezelfde plek, dus daar is het briefje zolang verborgen) en bij hover of focus. Onthouden onder
-  `cv-tip` in localStorage na 5 s in beeld; wis die sleutel om het opnieuw te zien. Het komt
-  niet zolang de compacte weergave openstaat. Het vouwt op elk scherm uit het icoon in de
+  `cv-tip` in localStorage na 5 s in beeld; wis die sleutel om het opnieuw te zien. Het vouwt op elk scherm uit het icoon in de
   menubalk. Op gsm schoof het eerst van onderen in, maar daar botsten zijn hoeken van 10 px
   met de veel rondere hoeken van Victors iPhone: zet geen kaartje meer in de hoeken van het
   scherm. Het verticale bijschrift van de herofoto wijkt er zolang (`.wijkt`).
@@ -612,11 +516,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   het icoon tot de rechterrand (twee knoppen, drie waar de hamburger staat, elk `--kb` breed met
   `--kg` ertussen, gezet op `.nav-inner`): komt er een knop bij, pas dat dan aan.
   `tools/shot.js` en `tools/witruimte.js` zetten `cv-tip`, zodat het niet op elke
-  screenshot staat. In de hero staat sindsdien één knop, "Bekijk mijn portfolio"
-  (Victors vraag: met "Download/print CV" erbij was het te veel).
+  screenshot staat. De hero heeft sinds 24 dec 2026 geen enkele knop
+  of link meer (Victors vraag, zie ONTWERP.md): zet er geen terug.
 - **CV (PDF) in de menubalk** (`.nav-cv`, dec 2026, Victors vraag): sinds zijn keuze B
   enkel het downloadicoon in een knop zoals het zonnetje (de tekst voor schermlezers en als
-  tooltip), sinds 22 dec 2026 ook op gsm en tablet (Victors akkoord). Met vier knoppen (nu nog van 701 tot 900 px en in de compacte weergave) is de balk daar vol:
+  tooltip), sinds 22 dec 2026 ook op gsm en tablet (Victors akkoord). Met vier knoppen (nu nog van 701 tot 900 px) is de balk daar vol:
   de naam krimpt mee met de breedte (`.brand`, een `min()` onder 560 en 380 px, gemeten van
   320 tot 900 px en bij tekst van 80 tot 130 %). Het icoon wisselt mee met de taal
   zoals elke link naar de PDF; main.js geeft het
@@ -649,10 +553,10 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   diploma's (`.rows.paneel`), de zes kerncijfers van de masterproef
   (`.numbers.paneel`, sinds 23 dec 2026, Victors keuze A) en talen, vaardigheden en tools bij Over mij
   (`.cols-2.paneel`). Wordt een ander blok te druk, geef het dan ook die klasse
-  (zie ONTWERP.md). In de compacte weergave valt het vlak weg.
+  (zie ONTWERP.md).
 - **Naar boven** (dec 2026, Victors vraag): een knop rechtsonder (`.naar-boven`,
   main.js "Naar boven", sleutel `naar_boven`), pas zichtbaar na anderhalve
-  schermhoogte en niet in de compacte weergave; op gsm (tot 700 px) niet meer sinds de balk
+  schermhoogte; op gsm (tot 700 px) niet meer sinds de balk
   met de hoofdstukken onderaan. De voettekst
   houdt boven 700 px rechts plaats vrij (`padding-right`), want helemaal onderaan
   zweeft de knop op haar hoogte. Donker
@@ -712,7 +616,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   40 % (licht 42, hub 41), enkel een dunne lijn onderaan), met de bijna dekkende balk als terugval.
   Uitgesprokener sinds dec 2026 (Victors vraag), en op 23 dec 2026 variant B uit een demo op de
   echte site: minder vervaging en meer verzadiging, zodat je vormen herkent. De zwevende knoppen,
-  de knop op de masterproef, de rondjes op de compacte kaarten, het venster op de portfolio en de
+  de knop op de masterproef, het venster op de portfolio en de
   knoppen van de showreel volgen dezelfde stap (14 px, saturate 2,4); hetzelfde recept geldt voor elk menu
   en venster dat openklapt. Links staat de naam met het pilletje erachter (`.merk-pil`,
   het logo, zie "Vaste maten" in ONTWERP.md), ook in de voettekst, op de hub en de 404.
@@ -731,11 +635,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   na de cirkel nog eens terug, wat de wissel onaf deed lijken.
 - **Hero in de foto** (nov 2026, Victors keuze: zoals Contact, "Avondval"): de
   foto over de volle breedte, de donkere grond stijgt van onderen op, en de naam met
-  de pil (links) en de inleiding met de knoppen (rechts) staan onderaan in de foto.
+  de pil (links) en de inleiding (rechts) staan onderaan in de foto.
   Sinds 23 dec 2026 is het kader schermvullend (Victors keuze B; de staat ervoor is
   commit `51249e7`, zie ONTWERP.md): van rand tot rand, minstens het scherm onder de
   menubalk min 56 px (`--hb-min`), het bijschrift linksboven in de foto. `heroVul` in
-  main.js (in `koppen()`, dus nooit in de compacte weergave) meet dat met een vast
+  main.js (in `koppen()`) meet dat met een vast
   element van 100svh en zet op de pc `--hb-h`/`--hb-y` (de foto schaalt met het kader,
   de sikkel eindigt 44 px boven de tekst) en daaronder `--hb-p` (de foto bovenaan groeit
   tot het kader vol is). Tussen 901 en 1180 px krijgt een liggend venster
@@ -801,8 +705,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   onderaan even veel ruimte als een regel van de lijst, zie de css bij `.over-rechts`.
 - **Mega subtiele effecten** (sinds nov 2026, Victors keuze; css onder "Mega
   subtiel" onderaan `style.css`): een lijntje onder het menu dat naar het actieve
-  hoofdstuk glijdt (`.nav-lijn`, gezet door main.js op de klasse `active`, ook als
-  stapel.js het menu stuurt; enkel boven 900 px; een nieuw accent loopt er als inkt
+  hoofdstuk glijdt (`.nav-lijn`, gezet door main.js op de klasse `active`; enkel boven 900 px; een nieuw accent loopt er als inkt
   over het oude, 0,9 s in oklab, in de richting waarin je scrolt, via `--nav-p` en
   `--nav-oud`; KSA Herentals heeft geen eigen item en duidt met `data-nav="over-mij"`
   Over mij aan, in het accent van KSA, dec 2026), knoppen die bij indrukken 3 %
@@ -841,12 +744,12 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   naam). De selector
   is `.hero > .hero-onder`: de algemene `.hero-meta` staat verderop en won anders.
 - De openingszin van de hero (`hero_role` in `.hero-lead`) loopt van karmijn naar
-  goud zoals de heroknoppen (Victors keuze, nov 2026), een gewone inline span met
+  goud (Victors keuze, nov 2026), een gewone inline span met
   `background-clip: text`, geen inline-block letters (WebKit).
 - **Links naar een andere website** in de tekst (gekkoo.be, ksaherentals.be en,
   sinds dec 2026, ksa.be bij de beschrijving van KSA; sinds nov 2026, Victors vraag) krijgen `class="web-link"` en het pijltje een eigen
   `<span class="web-pijl" aria-hidden="true">↗</span>`, in `index.html` én in
-  `i18n.js`: dezelfde hover als "Weinig tijd? Lees de compacte versie" (onderlijn
+  `i18n.js`: overal dezelfde hover (onderlijn
   naar het accent, tekst helderder, pijltje schuift 2 px schuin mee). De link breekt niet
   (`white-space: nowrap`), anders stond het pijltje alleen op de volgende regel.
 - **Trefwoorden** (`.tags span`) staan zonder hekje. Bij hover enkel een
@@ -899,8 +802,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   zijn hier vrij betrouwbaar: test elke wijziging ook daarop, in licht en donker,
   op overloop, fouten en tikken. `tools/shot.js` doet die profielen nu mee.
 - **Enkel Chromium in de cloud, geen WebKit.** Elke browser op een iPhone draait
-  op WebKit, en dat rekent soms anders. Zo liep de foto van de compacte kaarten
-  op de iPhone onder de tekst door, terwijl Chromium het goed toonde. Test elke
+  op WebKit, en dat rekent soms anders. Zo liep een foto op een kaart
+  op de iPhone eens onder de tekst door, terwijl Chromium het goed toonde. Test elke
   wijziging ook met een gsm-profiel (`devices['iPhone SE']` en `['iPhone 13']`
   in Playwright), in licht en donker, en vermijd constructies die WebKit anders
   leest: een percentage-hoogte binnen een rasterrij, zeker in een absoluut
@@ -967,7 +870,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 - **Favicon en app-icoon** (sinds nov 2026, vernieuwd op Victors keuze F): een
   V in Big Shoulders Display 800 in de inktkleur (#ece8e2), met ernaast de pil uit
   de hero (afgeronde rechthoek, even hoog als de V, hoeken 14 % van de hoogte),
-  gevuld met het verloop van de heroknoppen (karmijn naar goud), op bijna zwart
+  gevuld met het verloop van de openingszin in de hero (karmijn naar goud), op bijna zwart
   (#0c0a0a). De V staat als pad in de svg (geen webfont nodig). Bronnen:
   `assets/icons/favicon.svg` (afgeronde tegel) en `assets/icons/icon-full.svg`
   (vierkant, inhoud op 80 % zodat Android er een cirkel uit kan knippen). De png's
@@ -986,10 +889,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
 **Op 1 januari 2027** klopt een deel van de tekst niet meer: Victors rol bij Gekkoo
 loopt tot en met 31 december 2026 (zijn vraag van 21 dec 2026: dat vermelden). Vraag hem
 dan wat er komt, en pas samen aan (Nederlands en Engels): de regel onder de naam
-(`tldr_role_val`, `hero_eyebrow`), "Huidige werkgever" (`job_eyebrow`, ook op de compacte
-kaart), "mijn huidige werkgever" bij de citaten en in het venster met de referentie
+(`tldr_role_val`, `hero_eyebrow`), "Huidige werkgever" (`job_eyebrow`), "mijn huidige werkgever" bij de citaten en in het venster met de referentie
 (`ess_citaat_wie`, `ref_gk_intro`), de tekst van de rol en de inleiding van Ervaring in de
-tegenwoordige tijd (`gekkoo_role1_p`, `stack_gekkoo_p`, `exp_lead`), "Vanaf januari 2027"
+tegenwoordige tijd (`gekkoo_role1_p`, `exp_lead`), "Vanaf januari 2027"
 bij Contact (`contact_final_lead`), de kop van de drie PDF's en de linkafbeelding, en de regel op het
 slotbeeld van de showreel (`portfolio/index.html`, `.reel-sub`).
 In de kop van de twee gestileerde PDF's staat de einddatum niet: met de datum erbij

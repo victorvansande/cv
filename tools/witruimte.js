@@ -5,7 +5,7 @@
 // Gebruik: zet eerst `python3 -m http.server 4322` aan, dan
 //   NODE_PATH=$(npm root -g) node tools/witruimte.js [drempel in px, standaard 56]
 // Het toont elke afstand vanaf de drempel, op 1280 en 390 px breed, met wat erboven
-// en eronder staat. De compacte weergave, het lint en ingeklapte galerijen tellen niet mee.
+// en eronder staat. Het lint en ingeklapte galerijen tellen niet mee.
 const { chromium } = require("playwright");
 const drempel = Number(process.argv[2]) || 56;
 const url = process.env.URL || "http://localhost:4322/";
@@ -38,12 +38,12 @@ const url = process.env.URL || "http://localhost:4322/";
       while ((n = tw.nextNode())) {
         if (!n.textContent.trim()) continue;
         const el = n.parentElement;
-        if (el.closest("#compact, .lint, svg, [aria-hidden=true], .vel, details:not([open]) > :not(summary)") || !zichtbaar(el)) continue;
+        if (el.closest(".lint, svg, [aria-hidden=true], .vel, details:not([open]) > :not(summary)") || !zichtbaar(el)) continue;
         const r = document.createRange(); r.selectNodeContents(n);
         for (const b of r.getClientRects()) if (b.height > 0 && b.width > 0) vakken.push({ t: b.top + scrollY, b: b.bottom + scrollY, l: naam(el) });
       }
       document.querySelectorAll("main img, main .lint svg, main .peek-kaart, main .ess-stippen, footer p").forEach((im) => {
-        if (im.closest("#compact, .gallery") || !zichtbaar(im)) return;
+        if (im.closest(".gallery") || !zichtbaar(im)) return;
         const b = im.getBoundingClientRect();
         if (b.height > 0 && b.width > 0) vakken.push({ t: b.top + scrollY, b: b.bottom + scrollY, l: ((im.closest("[id]") || {}).id || "") + " | [" + (im.tagName === "IMG" ? "foto " + (im.getAttribute("src") || "").split("/").pop() : im.tagName.toLowerCase()) + "]" });
       });

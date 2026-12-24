@@ -1,7 +1,7 @@
 /* ============================================================
    Showreel (dec 2026, Victors keuze A "Ritme" uit drie voorstellen in een
-   proefbank, met "meer tempo, pit en ritme": geen samenvatting van het cv,
-   daar is de compacte versie voor, maar een korte inleiding van zo'n 8 s).
+   proefbank, met "meer tempo, pit en ritme": geen samenvatting van het cv
+   maar een korte inleiding van zo'n 8 s).
    Niet gekozen: B "Filmrol" (een strook film met de foto's van de hoofdstukken)
    en C "Drukproef" (het cv getypt, met een stempel per hoofdstuk).
 

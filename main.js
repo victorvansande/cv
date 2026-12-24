@@ -185,13 +185,8 @@
     const verschil = (basislijn(titel) - kapHoogte(titel)) - (basislijn(lead) - kapHoogte(lead));
     zij.style.marginTop = verschil.toFixed(1) + "px";
   };
-  /* Enkel meten wat zichtbaar is: in de compacte weergave staan de secties
-     op display: none, en een meting gaf dan 0. Wie daarna terugkeerde naar de
-     gewone weergave, kreeg overal een marge van -64 px (de tekst stond hoog
-     boven de titel). Daarom niets doen zolang de secties verborgen zijn, en
-     opnieuw meten zodra de weergave wisselt. */
+  // Meet nooit iets dat verborgen is: zo'n meting geeft 0, en de tekst komt dan te hoog.
   const koppen = () => {
-    if (wortel.dataset.view === "compact") return;
     pasTitels(); lijnKoppen(); heroLijn(); heroVul(); contactLijn();
   };
   /* Wie via een link naar een sectie komt, of op gsm vanaf de portfolio of de hub: pas tonen
@@ -202,7 +197,7 @@
   ["touchstart", "wheel", "keydown", "mousedown"].forEach((s) => addEventListener(s, () => { zelf = true; }, { once: true, passive: true }));
   const komAan = () => {
     const [nav] = performance.getEntriesByType("navigation");
-    const doel = !zelf && (!nav || nav.type === "navigate") && wortel.dataset.view !== "compact" && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    const doel = !zelf && (!nav || nav.type === "navigate") && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (doel) doel.scrollIntoView({ behavior: "instant", block: "start" });
     wortel.classList.remove("komt-aan");
   };
@@ -210,7 +205,6 @@
   letters.then(koppen).then(komAan);
   addEventListener("resize", koppen);
   addEventListener("cv-layout", koppen);
-  new MutationObserver(() => requestAnimationFrame(koppen)).observe(wortel, { attributes: true, attributeFilter: ["data-view"] });
 
   /* ---- Portret in een pil naast de naam ----
      Rechts van "Victor" staat een pil met het portret, even hoog als de
@@ -303,7 +297,6 @@
     const ZOOM = 1;                         // zo ver mogelijk uitgezoomd: de foto vult net de breedte van de pil
     const meet = document.createElement("canvas").getContext("2d");
     const zet = () => {
-      if (wortel.dataset.view === "compact") { pil.classList.remove("toon"); return; }
       const cs = getComputedStyle(h1);
       meet.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
       const m = meet.measureText("VICTOR");
@@ -347,8 +340,8 @@
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(plan);
     addEventListener("resize", plan);
     addEventListener("cv-layout", plan);
-    // enkel op klasse en weergave reageren, niet op elke wijziging in de style van <html>
-    new MutationObserver(plan).observe(wortel, { attributes: true, attributeFilter: ["class", "data-view"] });
+    // enkel op de klasse reageren, niet op elke wijziging in de style van <html>
+    new MutationObserver(plan).observe(wortel, { attributes: true, attributeFilter: ["class"] });
   })();
 
   /* (De lichte vlek die op de knoppen de cursor volgde, is weg: Victors vraag,
@@ -366,12 +359,10 @@
     let fRaf = null;
     /* Eerst alle foto's meten, dan pas schrijven, en enkel een waarde die
        verandert: meten en schrijven door elkaar dwong de browser per foto de
-       opmaak opnieuw te berekenen. In de compacte weergave zijn deze foto's
-       verborgen, dan doet dit niets. */
+       opmaak opnieuw te berekenen. */
     const vorigF = new WeakMap();
     const focus = () => {
       fRaf = null;
-      if (wortel.dataset.view === "compact") return;
       const h = innerHeight, mid = h / 2;
       const metingen = [...inBeeld].map((img) => [img, img.getBoundingClientRect()]);
       metingen.forEach(([img, r]) => {
@@ -381,7 +372,7 @@
         if (vorigF.get(img) !== f) { vorigF.set(img, f); img.style.setProperty("--f", f); }
       });
     };
-    const planFocus = () => { if (fRaf === null && wortel.dataset.view !== "compact") fRaf = requestAnimationFrame(focus); };
+    const planFocus = () => { if (fRaf === null) fRaf = requestAnimationFrame(focus); };
     const io = new IntersectionObserver((items) => {
       items.forEach((it) => {
         if (it.isIntersecting) inBeeld.add(it.target);
@@ -397,9 +388,8 @@
   /* ---- Referenties ----
      Een knop met data-ref opent het venster met die id (een <dialog>, dus
      focus, Escape en schermlezers zitten ingebouwd). Eén luisteraar voor de
-     hele pagina, zodat ook de kopie van een knop op de achterkant van een
-     compacte kaart werkt. Een klik op de waas sluit; "Toon citaat" klapt het
-     citaat open en dicht. */
+     hele pagina. Een klik op de waas sluit; "Toon citaat" klapt het citaat open
+     en dicht. */
   document.addEventListener("click", (e) => {
     const knop = e.target.closest && e.target.closest("[data-ref]");
     if (!knop) return;
@@ -589,7 +579,7 @@
        bleef het beige staan, ook bij het groen van Contact (dec 2026, Victors iPhone).
        Daarom krijgt body dezelfde mengkleur, rechtstreeks en niet via een eigenschap
        die alles erft. Oudere iPhones en Chrome op Android lezen theme-color: die springt
-       één keer per sectie. In de compacte weergave gelden de gewone kleuren. */
+       één keer per sectie. */
     const thema = document.querySelector('meta[name="theme-color"]');
     const zetRand = (grond, hex) => {
       document.body.style.backgroundColor = grond;
@@ -603,8 +593,8 @@
        Daarom ligt er een onzichtbaar strookje bovenaan met een echte achtergrondkleur,
        dat bij elke andere kleur vervangen wordt door een nieuw, hoogstens acht keer per
        seconde. Het krijgt de tint van de menubalk in rust: hetzelfde glas (--glas),
-       uitgerekend op de grond van de pagina. In de compacte weergave ook onderaan, want
-       daar kleeft het podium, en op gsm onder de balk met de hoofdstukken. Dat strookje ligt
+       uitgerekend op de grond van de pagina. Op gsm ligt er ook een onderaan, onder de balk
+       met de hoofdstukken. Dat strookje ligt
        over de onderkant van de balk: een tik erop gaat door naar de link eronder. Enkel op
        iPhone en iPad; hier niet te testen. */
     const appel = /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent) && navigator.maxTouchPoints > 0;
@@ -640,7 +630,7 @@
       staal.fillRect(0, 0, 1, 1);
       const rgb = [...staal.getImageData(0, 0, 1, 1).data].slice(0, 3);
       legStrook("boven", nav ? alsGlas(rgb) : rgb);
-      legStrook("onder", wortel.dataset.view === "compact" ? rgb : gsm.matches && nav ? alsGlas(rgb) : null);
+      legStrook("onder", gsm.matches && nav ? alsGlas(rgb) : null);
     };
     let vorig = "";
     const zet = (a, b, t) => {
@@ -656,10 +646,6 @@
       }
     };
     const kleur = () => {
-      if (wortel.dataset.view === "compact") {
-        if (vorig !== "compact") { vorig = "compact"; zetRand("", getComputedStyle(wortel).getPropertyValue("--c-bg").trim()); }
-        return;
-      }
       const midden = innerHeight * 0.5, Z = Math.min(innerHeight * 0.5, 420);
       // de bovenkant van elk blok tegenover het midden van het scherm
       // een kort blok (de ingeklapte masterproef, 360 px) krijgt een kortere
@@ -682,9 +668,8 @@
     addEventListener("cv-layout", plan);
     // ook als een blok open- of dichtklapt zonder dat er gescrold wordt (24 dec 2026)
     if (window.ResizeObserver) new ResizeObserver(plan).observe(document.body);
-    // na een wissel tussen licht en donker veranderen alle kleuren, en bij de
-    // terugkeer uit de compacte weergave staan de secties weer op hun plaats
-    new MutationObserver(() => { leesKleuren(); vorig = ""; plan(); }).observe(wortel, { attributes: true, attributeFilter: ["data-mode", "data-view"] });
+    // na een wissel tussen licht en donker veranderen alle kleuren
+    new MutationObserver(() => { leesKleuren(); vorig = ""; plan(); }).observe(wortel, { attributes: true, attributeFilter: ["data-mode"] });
     leesKleuren();
     wortel.classList.add("levend");
     kleur();
@@ -772,11 +757,11 @@
 
   /* ---- Deelbare adressen (dec 2026, Victors akkoord) ----
      Het adres in de balk volgt wat je bekijkt, zodat je het zo kunt doorsturen:
-     ?lang=en (Engels) en ?weergave=compact (stapel.js). Een stuk uit de portfolio
-     (?stuk=...) staat op portfolio/, en de kop van index.html stuurt oude links
-     daarheen door. Diezelfde kop leest de andere twee. replaceState, geen pushState: de knop Terug van de browser blijft naar de
-     vorige pagina gaan. */
-  const zetAdres = window.zetAdres = (naam, waarde) => {
+     ?lang=en (Engels, gelezen in de kop van index.html). Een stuk uit de portfolio
+     (?stuk=...) staat op portfolio/; diezelfde kop stuurt oude links daarheen door.
+     replaceState, geen pushState: de knop Terug van de browser blijft naar de vorige
+     pagina gaan. */
+  const zetAdres = (naam, waarde) => {
     try {
       const u = new URL(location.href);
       if (waarde == null) u.searchParams.delete(naam); else u.searchParams.set(naam, waarde);
@@ -807,7 +792,7 @@
       if (a.closest(".print-noot")) a.textContent = "victorvansande.be/" + a.getAttribute("href");
     });
     document.documentElement.classList.remove("wacht-taal"); // zie de kop van index.html
-    // na de opening de klasse weghalen, zodat een wissel van weergave haar niet opnieuw afspeelt
+    // na de opening de klasse weghalen: ze speelt één keer
     if (document.documentElement.classList.contains("intro")) setTimeout(() => document.documentElement.classList.remove("intro"), 1300);
     // het voorproefvenster vertaalt zijn eigen ingevulde zinnen mee
     window.dispatchEvent(new Event("cv-layout"));
@@ -851,8 +836,7 @@
      te zien is: niet in een ander tabblad, niet onder een venster of een open menu,
      en niet zolang iemand het aanwijst of er met Tab in staat.
      Onthouden onder cv-tip na 5 s in beeld: wie meteen doorklikt naar een andere pagina,
-     krijgt het nog eens. Het komt niet als de compacte weergave openstaat (de eerste kaart
-     heeft zelf een downloadknop) en neemt de focus niet. Laat de browser niets bewaren, dan
+     krijgt het nog eens. Het neemt de focus niet. Laat de browser niets bewaren, dan
      komt het niet: anders kwam het bij elk bezoek terug. Voor een test: cv-tip wissen. */
   const tip = document.querySelector(".tip");
   let tipOud = true;
@@ -882,7 +866,7 @@
     const tik = () => {
       if (bedekt()) return;
       if (!open) {
-        if (wortel.dataset.view === "compact" || ++sec < WACHT) return;
+        if (++sec < WACHT) return;
         sec = 0;
         tip.hidden = false;
         toon(true);
@@ -1101,8 +1085,7 @@
 
   /* ---- Naar boven ----
      Een knop rechtsonder (dec 2026, Victors vraag): pas zichtbaar als je meer dan
-     anderhalve schermhoogte gescrold bent, en niet in de compacte weergave (die
-     heeft haar eigen balk onderaan). Zolang hij verborgen is, kan hij geen focus
+     anderhalve schermhoogte gescrold bent. Zolang hij verborgen is, kan hij geen focus
      krijgen en leest een schermlezer hem niet. Na de sprong krijgt de naam in de
      menubalk de focus, zodat wie met het toetsenbord werkt ook boven staat. */
   const naarBoven = document.querySelector(".naar-boven");
@@ -1124,7 +1107,7 @@
          (24 dec 2026, Victors vraag: rustiger dan een pijltje dat wegvliegt). */
       if (scrollY > vorigeY + 2 || scrollY <= innerHeight * 1.5) klikWeg = false;
       vorigeY = scrollY;
-      const aan = !klikWeg && wortel.dataset.view !== "compact" && scrollY > innerHeight * 1.5;
+      const aan = !klikWeg && scrollY > innerHeight * 1.5;
       if (aan === toon) return;
       toon = aan;
       naarBoven.classList.toggle("zichtbaar", aan);
@@ -1134,7 +1117,6 @@
     let bovenRaf = 0;
     addEventListener("scroll", () => { if (!bovenRaf) bovenRaf = requestAnimationFrame(() => { bovenRaf = 0; zetBoven(); }); }, { passive: true });
     addEventListener("resize", zetBoven);
-    new MutationObserver(zetBoven).observe(wortel, { attributes: true, attributeFilter: ["data-view"] });
     zetBoven();
     naarBoven.addEventListener("click", (e) => {
       e.preventDefault();
@@ -1158,7 +1140,7 @@
      wat er onder die lijn overblijft. */
   const secs = [...document.querySelectorAll(".sec[id]")];
   const navAs = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-  // dezelfde hoofdstukken in de balk onderaan op gsm (in de compacte weergave staat ze er niet)
+  // dezelfde hoofdstukken in de balk onderaan op gsm
   const balk = document.querySelector(".balk"), balkAs = balk ? [...balk.querySelectorAll("a")] : [];
   if (secs.length && navAs.length) {
     let current = "", onderweg = null;
@@ -1185,10 +1167,9 @@
       }
     };
     const navLijst = document.querySelector(".nav-links");
-    // één keer per beeld (scroll vuurt vaker), en niet in de compacte weergave:
-    // daar zijn de secties verborgen en stuurt stapel.js het menu
+    // één keer per beeld (scroll vuurt vaker)
     let kiesRaf = 0;
-    const planKies = () => { if (!kiesRaf && wortel.dataset.view !== "compact") kiesRaf = requestAnimationFrame(() => { kiesRaf = 0; kies(); }); };
+    const planKies = () => { if (!kiesRaf) kiesRaf = requestAnimationFrame(() => { kiesRaf = 0; kies(); }); };
     addEventListener("scroll", planKies, { passive: true });
     addEventListener("resize", planKies);
     if (window.ResizeObserver) new ResizeObserver(planKies).observe(document.body); // een blok dat open- of dichtklapt
@@ -1200,23 +1181,19 @@
     const erIs = () => { clearTimeout(rustKlok); if (onderweg) { onderweg = null; planKies(); } };
     [...navAs, ...balkAs].forEach((a) => a.addEventListener("click", (e) => {
       const doel = !e.ctrlKey && !e.metaKey && !e.shiftKey && document.getElementById((a.getAttribute("href") || "").slice(1));
-      if (!doel || wortel.dataset.view === "compact") return;
+      if (!doel) return;
       onderweg = doel; kies();
       clearTimeout(rustKlok); rustKlok = setTimeout(erIs, 400);
     }));
     addEventListener("scroll", () => { if (onderweg) { clearTimeout(rustKlok); rustKlok = setTimeout(erIs, 200); } }, { passive: true });
     ["wheel", "touchmove"].forEach((s) => addEventListener(s, erIs, { passive: true }));
     // na een wissel tussen licht en donker verandert elk accent: opnieuw kiezen
-    // in de compacte weergave niet: daar wint anders altijd de laatste sectie
-    // (Contact), want verborgen secties staan allemaal op top 0. Bij de terugkeer
-    // naar de volledige site opnieuw kiezen.
-    const kiesHier = () => { current = ""; if (wortel.dataset.view !== "compact") kies(); };
-    new MutationObserver(kiesHier).observe(wortel, { attributes: true, attributeFilter: ["data-mode", "data-view"] });
+    const kiesHier = () => { current = ""; kies(); };
+    new MutationObserver(kiesHier).observe(wortel, { attributes: true, attributeFilter: ["data-mode"] });
     kiesHier();
     /* Glijdend lijntje (Victors keuze, nov 2026): op de pc staat onder het menu één
        lijntje dat naar het actieve hoofdstuk glijdt (0,32 s), in plaats van een
-       onderlijn die van link naar link springt. Het volgt de klasse active, dus ook
-       als stapel.js het menu stuurt; opnieuw gemeten na een taalwissel (andere
+       onderlijn die van link naar link springt. Het volgt de klasse active; opnieuw gemeten na een taalwissel (andere
        breedtes) en zodra de lettertypes er zijn. Css onder "Mega subtiel". */
     const navStreep = document.createElement("span");
     navStreep.className = "nav-lijn"; navStreep.setAttribute("aria-hidden", "true");
@@ -1293,8 +1270,7 @@
      dan valt die weg en laadt de jpg; anders dezelfde jpg opnieuw. Lukt ook dat
      niet, dan verdwijnt het kader stil (.foto-weg op de figure). Bij de hero, de
      masterproef en Contact staat er tekst in het kader: daar verdwijnt enkel de
-     foto, en blijft de grond van de sectie. Niet in de compacte weergave: de
-     achterkant van de kaarten is een kopie, die volgt na cv-layout vanzelf. */
+     foto, en blijft de grond van de sectie. */
   const fotoWeg = (im) => {
     im.classList.remove("laadt");
     const fig = im.closest("figure");
@@ -1303,7 +1279,6 @@
     window.dispatchEvent(new Event("cv-layout"));
   };
   document.querySelectorAll("main .frame img, main .org-foto img").forEach((im) => {
-    if (im.closest("#compact")) return;
     let pogingen = 0;
     const fout = () => {
       if (pogingen++ > 0) { fotoWeg(im); return; }
@@ -1606,8 +1581,7 @@
      groeien tot haar volle hoogte en vouwt de inhoud eronder open; de css doet
      de inhoud (rasterrij van 0fr naar 1fr), hier enkel de hoogte van de foto,
      want een aspect-ratio laat zich niet overgaan. Wie via een link naar
-     #masterproef komt (het adres, of "Lees verder" in de compacte weergave),
-     krijgt ze meteen open. Zonder script staat alles open. */
+     #masterproef komt, krijgt ze meteen open. Zonder script staat alles open. */
   (() => {
     const sec = document.getElementById("masterproef");
     const knop = sec && sec.querySelector(".mp-knop");
@@ -1666,7 +1640,6 @@
     if (pijl) { pijl.hidden = false; pijl.addEventListener("click", () => wissel(sec.classList.contains("mp-dicht"))); }
     const openNaarLink = () => { if (location.hash === "#masterproef") zet(true); };
     addEventListener("hashchange", openNaarLink);
-    /* capture: vóór stapel.js, dat bij "Lees verder" zelf naar de sectie springt */
     document.addEventListener("click", (e) => {
       const a = e.target.closest && e.target.closest('a[href="#masterproef"]');
       if (a) zet(true);
@@ -1782,8 +1755,7 @@ addEventListener("error", (e) => {
    (24 dec 2026, op Victors iPhone gezien) Een link naar LinkedIn met target="_blank" opent
    op een gsm eerst een nieuw, leeg tabblad, waarna de LinkedIn-app de link overneemt: wie
    terugkeert, staat in dat lege tabblad. Zonder nieuw tabblad geeft Safari de link meteen
-   door aan de app en blijft de site staan. Op de pc blijft het nieuwe tabblad. Ook voor de
-   kopie op de achterkant van de compacte kaart: één luisteraar voor de hele pagina. */
+   door aan de app en blijft de site staan. Op de pc blijft het nieuwe tabblad. */
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[target="_blank"][href*="linkedin.com"]');
   if (a && matchMedia("(pointer: coarse)").matches) a.removeAttribute("target");

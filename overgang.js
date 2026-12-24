@@ -55,7 +55,7 @@
   var anker = null, breedte = innerWidth, plan = 0, los = true;
   function onthoud() {
     plan = 0;
-    if (innerWidth !== breedte || d.dataset.view === "compact") return;
+    if (innerWidth !== breedte) return;
     var lijn = innerHeight / 3, el = scrollY > 40 && document.elementFromPoint(innerWidth / 2, lijn);
     var r = el && el.closest("main, footer") && el.getBoundingClientRect();
     anker = r && r.height ? { el: el, deel: (lijn - r.top) / r.height } : null;
