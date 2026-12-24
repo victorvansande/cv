@@ -1175,8 +1175,20 @@
     let lbTerug = null;
     const isEnLb = () => document.documentElement.lang === "en";
     const lbCap = lb.querySelector(".lb-cap");
-    const open = (src, alt, cap) => {
+    /* Bladeren door de fotogalerij (24 dec 2026): reeks is de lijst van foto's waaruit
+       je opende, pos de plaats erin; bij de diploma's is er geen reeks en geen pijltjes. */
+    const lbVorige = lb.querySelector(".lb-vorige"), lbVolgende = lb.querySelector(".lb-volgende");
+    let reeks = null, pos = 0;
+    const toonUit = (t) => {
+      const img = t.querySelector("img");
+      open(t.dataset.full || (img && (img.currentSrc || img.src)), t.dataset.alt || (img && img.alt), t.parentNode.querySelector(".design-cap"), true);
+    };
+    const blader = (r) => { if (!reeks) return; pos = (pos + r + reeks.length) % reeks.length; toonUit(reeks[pos]); };
+    const open = (src, alt, cap, blijf) => {
       lbImg.src = src; lbImg.alt = alt || "";
+      [lbVorige, lbVolgende].forEach((p) => { p.hidden = !reeks; });
+      lbVorige.setAttribute("aria-label", isEnLb() ? "Previous photo" : "Vorige foto");
+      lbVolgende.setAttribute("aria-label", isEnLb() ? "Next photo" : "Volgende foto");
       if (lbCap) {
         lbCap.hidden = !cap;
         lbCap.innerHTML = "";
@@ -1188,6 +1200,7 @@
       }
       lb.setAttribute("aria-label", alt || (isEnLb() ? "Image" : "Afbeelding"));
       lbSluit.setAttribute("aria-label", isEnLb() ? "Close" : "Sluiten");
+      if (blijf) return;
       lbTerug = document.activeElement;
       lb.classList.add("open"); document.body.style.overflow = "hidden";
       lbSluit.focus({ preventScroll: true });
@@ -1197,16 +1210,42 @@
       lb.classList.remove("open"); document.body.style.overflow = "";
       if (lbTerug && lbTerug.focus) lbTerug.focus({ preventScroll: true });
     };
-    lb.addEventListener("keydown", (e) => { if (e.key === "Tab") { e.preventDefault(); lbSluit.focus(); } });
+    lb.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") { // de focus blijft in de lichtbak: kruisje en, bij foto's, de pijltjes
+        e.preventDefault();
+        const k = [lbSluit, lbVorige, lbVolgende].filter((x) => !x.hidden);
+        const i = k.indexOf(document.activeElement);
+        k[(i + (e.shiftKey ? -1 : 1) + k.length) % k.length].focus();
+      }
+    });
+    lbVorige.addEventListener("click", () => blader(-1));
+    lbVolgende.addEventListener("click", () => blader(1));
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open") || !reeks) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); blader(-1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); blader(1); }
+    });
+    let veeg = null; // vegen op gsm en tablet
+    lb.addEventListener("touchstart", (e) => { veeg = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+    lb.addEventListener("touchend", (e) => {
+      if (!veeg || !reeks) return;
+      const dx = e.changedTouches[0].clientX - veeg[0], dy = e.changedTouches[0].clientY - veeg[1];
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) blader(dx < 0 ? 1 : -1);
+      veeg = null;
+    }, { passive: true });
     // .doc-btn is de kleine knop bij de diplomas: die heeft geen voorbeeldbeeld,
     // dus komen pad en omschrijving daar uit data-attributen.
     // Enkel knoppen met een beeld (data-full): de knoppen van de referenties
     // dragen ook .doc-btn voor hun uiterlijk, maar openen een eigen venster.
     document.querySelectorAll(".diploma-thumb, .doc-btn[data-full]").forEach((t) => {
       const img = t.querySelector("img");
-      t.addEventListener("click", () =>
+      t.addEventListener("click", () => {
+        const gal = t.closest(".gallery-photos");
+        reeks = gal ? [...gal.querySelectorAll(".diploma-thumb")] : null;
+        pos = reeks ? reeks.indexOf(t) : 0;
         open(t.dataset.full || (img && img.src), t.dataset.alt || (img && img.alt),
-          t.closest(".gallery-photos") && t.parentNode.querySelector(".design-cap")));
+          gal && t.parentNode.querySelector(".design-cap"));
+      });
     });
     lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest(".lightbox-close")) close(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });

@@ -1714,6 +1714,21 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .lightbox:has(.lb-cap:not([hidden])) { padding-bottom: 76px; }
 .lb-cap { position: absolute; left: 24px; right: 24px; bottom: 22px; margin: 0; text-align: center; font-size: var(--t-ui); line-height: 1.4; color: rgb(244 239 233 / .72); }
 .lb-cap b { color: #f4efe9; font-weight: 600; }
+/* Pijltjes om door de foto's te bladeren (24 dec 2026, Victors vraag): enkel voor de
+   fotogalerij, niet voor de diploma's. Ook met de pijltoetsen en door te vegen (main.js). */
+.lb-pijl { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-s); background: none; color: rgb(244 239 233 / .55); cursor: pointer; transition: color .2s, background .2s; }
+.lb-vorige { left: 12px; }
+.lb-volgende { right: 12px; }
+.lb-pijl[hidden] { display: none; }
+body:has(.lightbox.open) .naar-boven { visibility: hidden; }
+@media (hover: hover) { .lb-pijl:hover { color: #f4efe9; background: rgb(255 255 255 / .08); } }
+.lb-pijl:focus-visible { outline: 2px solid rgb(244 239 233 / .7); outline-offset: 2px; color: #f4efe9; }
+.lightbox:has(.lb-pijl:not([hidden])) { padding-left: 64px; padding-right: 64px; }
+@media (max-width: 700px) {
+  .lightbox:has(.lb-pijl:not([hidden])) { padding-left: 16px; padding-right: 16px; }
+  .lb-pijl { top: auto; bottom: 12px; translate: none; }
+  .lightbox:has(.lb-pijl:not([hidden])) .lb-cap { left: 60px; right: 60px; }
+}
 .lightbox-close {
   position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: var(--r-s);
   background: transparent; border: 1px solid rgba(255, 255, 255, .3); color: #fff; font-size: 1.6rem; cursor: pointer;
@@ -2350,7 +2365,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 /* Een knop geeft mee als je hem indrukt: heel even 3 % kleiner. Met de losse
    eigenschap scale, zodat het niet botst met een transform die een knop al heeft. */
-:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl, .stack-pijl, .kopieer-nr):active:not(:disabled):not([aria-disabled="true"]) { scale: .97; }
+:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl, .stack-pijl, .kopieer-nr, .lb-pijl):active:not(:disabled):not([aria-disabled="true"]) { scale: .97; }
 
 /* Mini-eclips in het knopje licht/donker: een zon en een echte maan (21 dec 2026,
    Victors keuze A "echte maan") die er in donker voor schuift en in licht wegschuift
