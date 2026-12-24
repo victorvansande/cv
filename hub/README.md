@@ -45,7 +45,7 @@ in `data-en`), `style.css` en `main.js` (taal, licht en donker, filters).
 | 08 | Fitness hub (gsm, demo) | `fitness/` op deze site | fitness |
 | 09 | GekkooPedia | gekkoo.victorvansande.workers.dev | gekkoopedia |
 | 10 | KSA Herentals | www.ksaherentals.be | (geen repo) |
-| 11 | Gekkoo for Color | victorvansande.github.io/splash | splash |
+| 11 | Kleurenroof (in het spel zelf "Gekkoo for Color") | victorvansande.github.io/splash | splash |
 | 12 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
 | 13 | Cv en portfolio | victorvansande.be (`../`) | cv |
 
@@ -101,7 +101,7 @@ namen van wie hem kreeg (Victors vraag). Orbit zonder het uitlegvenster van het
 eerste bezoek ("Naar mijn taken" aangeklikt), Aligno op het laatste beeld van het
 huis op de startpagina ("Month 8", dat even blijft staan). Werden projecten
 bijgewerkt, fotografeer ze dan opnieuw (het cv op 24 dec 2026; op 16 dec 2026 Orbit, Aligno,
-de masterproef, Gekkoo for Color en de Bierfeesten).
+de masterproef, de Kleurenroof en de Bierfeesten).
 
 Bewust niet opgenomen (Victors keuze, dec 2026): het streepkarton van KSA
 (streep), Operatie Erfpacht en de Gekkoo-steunpuzzel (puzzel). Ook niet: de kopieën van GekkooPedia (website,
