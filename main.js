@@ -219,29 +219,27 @@
       const kaart = document.createElement("div"); kaart.className = "afdruk"; kaart.setAttribute("aria-hidden", "true");
       kaart.innerHTML = '<img src="assets/victor-profiel.jpg" alt="" /><span class="afdruk-onder" translate="no">Victor Van Sande</span>';
       const im = kaart.firstChild;
-      Object.assign(kaart.style, { left: cx - w / 2 + "px", top: cy - h / 2 + "px", width: w + "px", height: h + "px" });
-      Object.assign(im.style, { position: "absolute", left: rand + "px", top: rand + "px", width: z + "px", height: z + "px", objectPosition: "41% 33%" });
+      /* Geen schaal maar echte maten (24 dec 2026): met scale(x, y) werd de kaart op weg naar de
+         brede pil ongelijk geschaald en het hoofd plat geduwd. Nu veranderen plaats en maat van de
+         kaart, en snijdt object-fit de foto altijd in haar eigen verhouding bij. */
+      const L = cx - w / 2, T = cy - h / 2;
+      const opPil = (q) => ({ left: q.left + "px", top: q.top + "px", width: q.width + "px", height: q.height + "px", borderRadius: getComputedStyle(pil).borderRadius, rotate: "0deg" });
+      const open = { left: L + "px", top: T + "px", width: w + "px", height: h + "px", borderRadius: "4px", rotate: "-2deg" };
+      const vol = { padding: "0px" }, papier = { padding: `${rand}px ${rand}px ${onder}px` };
+      Object.assign(kaart.style, open, papier, { boxSizing: "border-box" });
+      im.style.objectPosition = "41% 33%";
       document.body.append(laag, kaart);
-      // van de pil naar de afdruk: schaal en plaats via transform, de hoeken en het papier lopen mee
-      const sx = r.width / w, sy = r.height / h, dx = r.left - (cx - w / 2), dy = r.top - (cy - h / 2);
-      const van = { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, borderRadius: getComputedStyle(pil).borderRadius };
-      const naar = { transform: "translate(0, 0) scale(1) rotate(-2deg)", borderRadius: "4px" };
-      kaart.style.transformOrigin = "0 0";
-      const duur = stil ? 0 : 520, ease = "cubic-bezier(.32, .72, 0, 1)";
-      kaart.animate([van, naar], { duration: duur, easing: ease, fill: "forwards" });
-      im.animate([{ left: "0px", top: "0px", width: w + "px", height: h + "px" }, { left: rand + "px", top: rand + "px", width: z + "px", height: z + "px" }], { duration: duur, easing: ease });
+      const duur = stil ? 0 : 480, ease = "cubic-bezier(.32, .72, 0, 1)";
+      kaart.animate([{ ...opPil(r), ...vol }, { ...open, ...papier }], { duration: duur, easing: ease });
       pil.style.visibility = "hidden";
       requestAnimationFrame(() => { laag.classList.add("aan"); kaart.classList.add("aan"); });
       let dicht = false;
       const sluit = () => {
         if (dicht) return; dicht = true;
         removeEventListener("scroll", sluit); document.removeEventListener("keydown", toets);
-        const r2 = pil.getBoundingClientRect();
-        const terug = { transform: `translate(${r2.left - (cx - w / 2)}px, ${r2.top - (cy - h / 2)}px) scale(${r2.width / w}, ${r2.height / h})`, borderRadius: getComputedStyle(pil).borderRadius };
-        laag.classList.remove("aan"); kaart.classList.remove("aan");
-        const d2 = stil ? 0 : 380;
-        im.animate([{ left: rand + "px", top: rand + "px", width: z + "px", height: z + "px" }, { left: "0px", top: "0px", width: w + "px", height: h + "px" }], { duration: d2, easing: ease, fill: "forwards" });
-        kaart.animate([naar, terug], { duration: d2, easing: ease, fill: "forwards" }).finished.then(() => {
+        laag.classList.remove("aan"); kaart.classList.remove("aan"); kaart.classList.add("sluit");
+        const d2 = stil ? 0 : 340, uit = "cubic-bezier(.4, 0, .2, 1)";
+        kaart.animate([{ ...open, ...papier }, { ...opPil(pil.getBoundingClientRect()), ...vol }], { duration: d2, easing: uit, fill: "forwards" }).finished.then(() => {
           pil.style.visibility = ""; kaart.remove(); laag.remove();
         });
       };

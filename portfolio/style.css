@@ -30,6 +30,9 @@
   border-top: 1px solid var(--line); text-decoration: none; color: var(--soft); transition: color .2s ease;
 }
 .springt a:hover { color: var(--ink); }
+.springt i { display: inline-block; transition: translate .2s ease; }
+@media (hover: hover) { .springt a:hover i { translate: 0 2px; } }
+@media (prefers-reduced-motion: reduce) { .springt i { transition: none; } }
 .springt b { font: 800 1.35rem/1 var(--f-titel); color: var(--acc); }
 .springt i { font-style: normal; color: var(--acc); }
 

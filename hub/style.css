@@ -163,6 +163,15 @@ button { font: inherit; color: inherit; }
   transition: text-decoration-color .2s ease;
 }
 .ander-link:hover { text-decoration-color: var(--ink); }
+/* Eén regel voor de hele site (24 dec 2026): het pijltje van een link schuift bij hover 2 px in
+   zijn richting, en elke knop veert bij indrukken 3 % in. */
+.ander-link > span[aria-hidden], .gv-knop > span[aria-hidden] { display: inline-block; transition: translate .2s var(--ease); }
+@media (hover: hover) {
+  .ander-link:hover > span[aria-hidden] { translate: 2px 0; }
+  .gv-knop:hover > span[aria-hidden] { translate: 2px -2px; }
+}
+:is(.naar-cv, .modus, .taal button, .gv-sluit):active { scale: .97; }
+@media (prefers-reduced-motion: reduce) { .ander-link > span[aria-hidden], .gv-knop > span[aria-hidden] { transition: none; } }
 @media (max-width: 700px) { .naar-ander { display: none; } .ander-link { display: inline-block; } }
 .modus {
   width: 40px; height: 36px; padding: 0; display: grid; place-items: center;
@@ -665,7 +674,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 }
 .terug-pijl { color: var(--knop-licht); font-size: 1rem; transition: transform .25s var(--ease); }
 .terug:hover { border-color: color-mix(in srgb, var(--knop-licht) 60%, transparent); }
-.terug:hover .terug-pijl { transform: translateX(-3px); }
+.terug:hover .terug-pijl { transform: translateX(-2px); }
 .terug:active { scale: .97; }
 
 /* Naar boven: rechtsonder, hetzelfde glas en dezelfde hoeken, pas zichtbaar na
@@ -688,13 +697,13 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .naar-boven.zichtbaar { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
 .nb-pijl { color: var(--knop-licht); font-size: 1rem; transition: transform .25s var(--ease); }
 .naar-boven:hover { border-color: color-mix(in srgb, var(--knop-licht) 60%, transparent); }
-.naar-boven:hover .nb-pijl { transform: translateY(-3px); }
+.naar-boven:hover .nb-pijl { transform: translateY(-2px); }
 
 /* Bij een klik vliegt het pijltje naar boven weg en komt er van onderen een nieuw in, zoals het
    pijltje van de downloadknop in de menubalk (24 dec 2026, Victors vraag). main.js zet .stijgt. */
 .nb-pijl { display: inline-block; }
 .naar-boven.stijgt .nb-pijl { animation: nb-stijg .62s var(--ease); }
-@keyframes nb-stijg { 0% { transform: translateY(-3px); } 38% { transform: translateY(-12px); opacity: 0; } 39% { transform: translateY(10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes nb-stijg { 0% { transform: translateY(-2px); } 38% { transform: translateY(-12px); opacity: 0; } 39% { transform: translateY(10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .naar-boven.stijgt .nb-pijl { animation: none; } }
 :root[data-motion="reduce"] .naar-boven.stijgt .nb-pijl { animation: none; }
 .naar-boven:active { scale: .97; }

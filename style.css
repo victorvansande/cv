@@ -609,6 +609,7 @@ ul { padding: 0; list-style: none; }
 .afdruk img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .afdruk-onder { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; padding: 0 12px 8px; font-size: var(--t-label); line-height: 1; color: #6b625a; opacity: 0; transition: opacity .3s .25s; }
 .afdruk.aan .afdruk-onder { opacity: 1; }
+.afdruk.sluit .afdruk-onder { transition: opacity .1s; }
 @media print { .afdruk, .afdruk-laag { display: none; } }
 .hero-lead { text-wrap: pretty; font-size: var(--t-kop); color: var(--g-soft); max-width: 46ch; }
 .hero-lead [data-i18n="hero_role"] { color: var(--g-ink); font-weight: 600; }
@@ -627,7 +628,7 @@ ul { padding: 0; list-style: none; }
 .kort-pijl { transition: transform .3s var(--ease-hover); }
 @media (hover: hover) {
   .kort-knop:hover > span:first-child { color: var(--g-ink); text-decoration-color: var(--g-acc); transition-duration: .14s; }
-  .kort-knop:hover .kort-pijl { transform: translateX(3px); transition-duration: .14s; }
+  .kort-knop:hover .kort-pijl { transform: translateX(2px); transition-duration: .14s; }
 }
 .kort-knop:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px; border-radius: var(--r-xs); }
 /* zonder script verborgen: de display van .kort-knop won anders van hidden */
@@ -1021,7 +1022,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .luiken .luik:hover strong { color: var(--g-acc); }
   .luiken .luik:hover .luik-k { margin-left: -16px; transform: rotate(calc((var(--i) - 2) * 9deg)) translateY(calc(abs(var(--i) - 2) * 9px - 5px)); }
   .luiken .luik:hover .luik-k:first-child { margin-left: 0; }
-  .luik:hover .fold-pijl { transform: translateX(3px); }
+  .luik:hover .fold-pijl { transform: translateX(2px); }
 }
 @media (prefers-reduced-motion: reduce) { .luik-k, .fold-pijl { transition: none; } }
 /* op halve vensters overlappen de stukken meer, anders valt de waaier buiten de kaart */
@@ -1758,8 +1759,9 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   background: #121010; border: 1px solid rgba(255, 255, 255, .3); color: #fff; cursor: pointer;
   /* een getekend kruisje (24 dec 2026): het teken × stond niet zuiver in het midden. Effen
      grond: anders schemerde de menuknop eronder door, net naast het kader. */
-  display: grid; place-items: center; padding: 0;
+  display: grid; place-items: center; padding: 0; transition: border-color .2s;
 }
+@media (hover: hover) { .lightbox-close:hover { border-color: rgba(255, 255, 255, .7); } }
 
 
 /* ---------- Responsief ---------- */
@@ -2392,7 +2394,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 
 /* Een knop geeft mee als je hem indrukt: heel even 3 % kleiner. Met de losse
    eigenschap scale, zodat het niet botst met een transform die een knop al heeft. */
-:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl, .stack-pijl, .lb-pijl):active:not(:disabled):not([aria-disabled="true"]) { scale: .97; }
+:is(.btn, .doc-btn, .gal-btn, .stack-hoek a, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .kort-knop, .ess-stip, .ess-pijl, .stack-pijl, .lb-pijl, .lightbox-close):active:not(:disabled):not([aria-disabled="true"]) { scale: .97; }
 
 /* Mini-eclips in het knopje licht/donker: een zon en een echte maan (21 dec 2026,
    Victors keuze A "echte maan") die er in donker voor schuift en in licht wegschuift
@@ -2508,14 +2510,14 @@ img.foto-weg { visibility: hidden; }
 .nb-pijl { color: var(--nb-licht); font-size: var(--t-basis); transition: transform .25s var(--ease-glij), color .9s var(--ease-kleur); }
 @media (hover: hover) {
   .naar-boven:hover { border-color: color-mix(in srgb, var(--nb-licht) 60%, transparent); }
-  .naar-boven:hover .nb-pijl { transform: translateY(-3px); }
+  .naar-boven:hover .nb-pijl { transform: translateY(-2px); }
 }
 
 /* Bij een klik vliegt het pijltje naar boven weg en komt er van onderen een nieuw in, zoals het
    pijltje van de downloadknop in de menubalk (24 dec 2026, Victors vraag). main.js zet .stijgt. */
 .nb-pijl { display: inline-block; }
 .naar-boven.stijgt .nb-pijl { animation: nb-stijg .62s var(--ease); }
-@keyframes nb-stijg { 0% { transform: translateY(-3px); } 38% { transform: translateY(-12px); opacity: 0; } 39% { transform: translateY(10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes nb-stijg { 0% { transform: translateY(-2px); } 38% { transform: translateY(-12px); opacity: 0; } 39% { transform: translateY(10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .naar-boven.stijgt .nb-pijl { animation: none; } }
 :root[data-motion="reduce"] .naar-boven.stijgt .nb-pijl { animation: none; }
 .naar-boven:active { scale: .97; }
