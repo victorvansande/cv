@@ -689,6 +689,14 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .nb-pijl { color: var(--knop-licht); font-size: 1rem; transition: transform .25s var(--ease); }
 .naar-boven:hover { border-color: color-mix(in srgb, var(--knop-licht) 60%, transparent); }
 .naar-boven:hover .nb-pijl { transform: translateY(-3px); }
+
+/* Bij een klik vliegt het pijltje naar boven weg en komt er van onderen een nieuw in, zoals het
+   pijltje van de downloadknop in de menubalk (24 dec 2026, Victors vraag). main.js zet .stijgt. */
+.nb-pijl { display: inline-block; }
+.naar-boven.stijgt .nb-pijl { animation: nb-stijg .62s var(--ease); }
+@keyframes nb-stijg { 0% { transform: translateY(-3px); } 38% { transform: translateY(-12px); opacity: 0; } 39% { transform: translateY(10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .naar-boven.stijgt .nb-pijl { animation: none; } }
+:root[data-motion="reduce"] .naar-boven.stijgt .nb-pijl { animation: none; }
 .naar-boven:active { scale: .97; }
 @media (max-width: 700px) {
   .naar-boven { padding: 0; width: 44px; justify-content: center; }

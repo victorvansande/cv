@@ -713,6 +713,14 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    (dec 2026) iets duidelijker, want ze zijn nu de enige aanwijzing dat er meer staat */
 .ess-pijl { position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--g-soft); cursor: pointer; transition: color .2s; }
 .ess-pijl:hover { color: var(--g-ink); }
+/* Vorige en volgende schuiven bij hover 2 px in hun richting, zoals de pijlen van de compacte
+   weergave (24 dec 2026). */
+.ess-pijl svg, .lb-pijl svg { transition: translate .25s var(--ease); }
+@media (hover: hover) {
+  .ess-pijl:first-child:hover svg, .lb-vorige:hover svg { translate: -2px 0; }
+  .ess-pijl:last-child:hover svg, .lb-volgende:hover svg { translate: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ess-pijl svg, .lb-pijl svg { transition: none; } }
 .ess-pijl::after { content: ""; position: absolute; inset: -10px -2px; }
 .ess-stip { position: relative; width: 28px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .ess-stip::before { content: ""; position: absolute; left: 4px; right: 4px; top: 11px; height: 2px; border-radius: 1px;
@@ -2502,6 +2510,14 @@ img.foto-weg { visibility: hidden; }
   .naar-boven:hover { border-color: color-mix(in srgb, var(--nb-licht) 60%, transparent); }
   .naar-boven:hover .nb-pijl { transform: translateY(-3px); }
 }
+
+/* Bij een klik vliegt het pijltje naar boven weg en komt er van onderen een nieuw in, zoals het
+   pijltje van de downloadknop in de menubalk (24 dec 2026, Victors vraag). main.js zet .stijgt. */
+.nb-pijl { display: inline-block; }
+.naar-boven.stijgt .nb-pijl { animation: nb-stijg .62s var(--ease); }
+@keyframes nb-stijg { 0% { transform: translateY(-3px); } 38% { transform: translateY(-12px); opacity: 0; } 39% { transform: translateY(10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .naar-boven.stijgt .nb-pijl { animation: none; } }
+:root[data-motion="reduce"] .naar-boven.stijgt .nb-pijl { animation: none; }
 .naar-boven:active { scale: .97; }
 .naar-boven:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 3px; }
 @media (max-width: 700px) {

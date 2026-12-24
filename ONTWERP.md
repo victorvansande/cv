@@ -230,6 +230,11 @@ het ontwerp en over de stappen bij een wijziging.
 - **Het downloadknopje beweegt zoals de rest van de menubalk** (24 dec 2026, Victors vraag): bij
   hover zakt het pijltje, bij een klik valt het in het bakje, dat even meeveert, en schuift er een
   nieuw pijltje van boven in (0,62 s).
+  "Naar boven" (cv en hub) doet hetzelfde in de andere richting: het pijltje vliegt omhoog weg en
+  een nieuw komt van onderen in.
+  De pijltjes bij de citaten en in de lichtbak schuiven bij hover 2 px in hun richting, zoals op de
+  compacte kaarten. Verder krijgt niets een eigen beweging: elke knop veert al bij indrukken, en meer
+  zou de site druk maken.
 - **Naar boven tijdens het uitglijden** (24 dec 2026, Victors vraag): op een iPhone stopt een tik
   tijdens het uitglijden van de pagina enkel het scrollen, zonder klik. De knop reageert daarom ook
   op het loslaten van de vinger (cv en hub).

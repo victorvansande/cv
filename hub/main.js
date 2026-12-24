@@ -269,6 +269,8 @@
   zet();
   knop.addEventListener('click', function (e) {
     e.preventDefault();
+    knop.classList.remove('stijgt'); void knop.offsetWidth; knop.classList.add('stijgt');
+    setTimeout(function () { knop.classList.remove('stijgt'); }, 700);
     window.scrollTo({ top: 0, behavior: document.documentElement.dataset.motion === 'reduce' || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     var merk = document.querySelector('.merk');
     if (merk) merk.focus({ preventScroll: true });

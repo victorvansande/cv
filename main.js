@@ -1061,6 +1061,8 @@
     zetBoven();
     naarBoven.addEventListener("click", (e) => {
       e.preventDefault();
+      naarBoven.classList.remove("stijgt"); void naarBoven.offsetWidth; naarBoven.classList.add("stijgt");
+      setTimeout(() => naarBoven.classList.remove("stijgt"), 700);
       scrollTo({ top: 0, behavior: geenBeweging() ? "auto" : "smooth" });
       const merk = document.querySelector(".nav a");
       if (merk) merk.focus({ preventScroll: true });
