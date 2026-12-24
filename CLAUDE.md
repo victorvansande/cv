@@ -190,7 +190,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   in letters opgesplitst werd: zo staat de pil op dezelfde plaats. Geen effect bij
   hover: de "aanslag van de typemachine" en eerder de Tech Text zijn weg (zie
   ONTWERP.md). Elke klikbare knop in een sectie (`.btn`,
-  `.doc-btn` "Bekijk diploma/brevet" en de referentieknoppen, `.stack-hoek a`, `.ref-citeer` in de referentievensters)
+  `.doc-btn` "Bekijk diploma/brevet" en de referentieknoppen, `.stack-hoek a`, `.ref-citeer` in de referentievensters, en sinds 24 dec 2026 ook de min en de plus bij Tekstgrootte, `.zoom-btn`)
   krijgt bij hover een korrelig verloop ("Grainient", css onder die naam; de vaste
   regel sinds dec 2026: in rust zie je wat voor knop het is, bij hover kleurt hij; het
   verloop loopt zacht in en staat dan stil, eerst golfde het door de knop), enkel
