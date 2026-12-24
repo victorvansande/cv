@@ -1183,7 +1183,30 @@
       const img = t.querySelector("img");
       open(t.dataset.full || (img && (img.currentSrc || img.src)), t.dataset.alt || (img && img.alt), t.parentNode.querySelector(".design-cap"), true);
     };
-    const blader = (r) => { if (!reeks) return; pos = (pos + r + reeks.length) % reeks.length; toonUit(reeks[pos]); };
+    /* Overgang tussen twee foto's (24 dec 2026, Victor vond de harde wissel hakkelig): de
+       oude schuift 12 px weg en vervaagt, de nieuwe wordt eerst volledig geladen en komt
+       dan 12 px van de andere kant in, met het bijschrift mee. Klein en kort, geen schuifbaan.
+       Bij minder beweging enkel de wissel. */
+    let bezig = 0;
+    const blader = (r) => {
+      if (!reeks) return;
+      pos = (pos + r + reeks.length) % reeks.length;
+      const t = reeks[pos], im = t.querySelector("img");
+      const src = t.dataset.full || (im && (im.currentSrc || im.src));
+      const stil = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduce";
+      if (stil || !lbImg.animate) { toonUit(t); return; }
+      const mijn = ++bezig, d = r > 0 ? 1 : -1, ease = "cubic-bezier(.32, .72, 0, 1)";
+      const delen = [lbImg, lbCap].filter(Boolean);
+      const uit = delen.map((el) => el.animate([{ opacity: 1, translate: "0 0" }, { opacity: 0, translate: (el === lbImg ? -12 * d : 0) + "px 0" }], { duration: 140, easing: "ease-in", fill: "forwards" }));
+      const nieuw = new Image(); nieuw.src = src;
+      const klaar = nieuw.decode ? nieuw.decode().catch(() => {}) : Promise.resolve();
+      Promise.all([klaar, uit[0].finished.catch(() => {})]).then(() => {
+        if (mijn !== bezig) return; // intussen al verder gebladerd
+        toonUit(t);
+        uit.forEach((a) => a.cancel());
+        delen.forEach((el) => el.animate([{ opacity: 0, translate: (el === lbImg ? 12 * d : 0) + "px 0" }, { opacity: 1, translate: "0 0" }], { duration: 300, easing: ease }));
+      });
+    };
     const open = (src, alt, cap, blijf) => {
       lbImg.src = src; lbImg.alt = alt || "";
       [lbVorige, lbVolgende].forEach((p) => { p.hidden = !reeks; });

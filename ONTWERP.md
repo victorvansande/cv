@@ -229,7 +229,9 @@ het ontwerp en over de stappen bij een wijziging.
   al naar het cv, maar dat ziet niet iedereen.
 - **Bladeren in de lichtbak** (24 dec 2026, Victors vraag): een geopende foto uit de fotogalerij
   heeft links en rechts een stil pijltje (op gsm onderaan, naast het bijschrift), en volgt ook de
-  pijltoetsen en een veeg. De lijst loopt rond. De diploma's openen zonder pijltjes.
+  pijltoetsen en een veeg. De lijst loopt rond. De diploma's openen zonder pijltjes. Bij het bladeren schuift de foto 12 px weg en
+  vervaagt (0,14 s), en de volgende komt pas als ze geladen is van de andere kant in (0,3 s): een
+  harde wissel oogde hakkelig (Victors vraag).
 - **Geen knop om het gsm-nummer te kopiëren** (24 dec 2026): een dag geprobeerd, eerst rechts
   en dan links van het nummer, en op Victors vraag weer weggehaald.
 - **Vier onderdelen uit React Bits** (23 dec 2026, Victors keuze na een demo op de site): de
