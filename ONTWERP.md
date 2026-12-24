@@ -230,8 +230,8 @@ het ontwerp en over de stappen bij een wijziging.
 - **Het downloadknopje beweegt zoals de rest van de menubalk** (24 dec 2026, Victors vraag): bij
   hover zakt het pijltje, bij een klik valt het in het bakje, dat even meeveert, en schuift er een
   nieuw pijltje van boven in (0,62 s).
-  "Naar boven" (cv en hub) doet hetzelfde in de andere richting: het pijltje vliegt omhoog weg en
-  een nieuw komt van onderen in.
+  "Naar boven" (cv en hub): het pijltje vliegt omhoog weg en blijft weg tot de knop verdwijnt (een
+  nieuw pijltje van onderen kwam pas als je al boven stond, Victors opmerking).
 - **Eén regelset voor knoppen en pijltjes** (24 dec 2026, Victors vraag om gelijk te trekken): (1) een
   pijltje in een link of knop schuift bij hover 2 px in zijn richting (eerst 2 of 3 px, en op de hub en
   de portfolio deden "Ook gemaakt →", "↓" en "Open in een nieuw tabblad ↗" niets); (2) elke knop veert
@@ -252,7 +252,8 @@ het ontwerp en over de stappen bij een wijziging.
   fotopapier (lichte rand, onderaan breder, met de naam), die 2° scheef landt bij de naam, een
   knipoog naar zijn analoge fotografie. Een klik, Escape of scrollen laat het terugkrimpen. Hoogstens
   300 px: het portret is 400 px groot. Kaart en foto veranderen van maat in plaats van te schalen
-  (eerst plette scale(x, y) het hoofd bij het terugkrimpen), en de naam verdwijnt meteen bij het sluiten. Geen plaats of jaartal onder de foto: die zijn niet gekend.
+  (eerst plette scale(x, y) het hoofd bij het terugkrimpen), en de naam verdwijnt meteen bij het sluiten. De foto
+  gaat onderweg naar de uitsnede van de pil, anders sprong ze bij de wissel naar beneden. Geen plaats of jaartal onder de foto: die zijn niet gekend.
 - **Bladeren in de lichtbak** (24 dec 2026, Victors vraag): een geopende foto uit de fotogalerij
   heeft links en rechts een stil pijltje (op gsm onderaan, naast het bijschrift), en volgt ook de
   pijltoetsen en een veeg. De lijst loopt rond. De diploma's openen zonder pijltjes. Bij het bladeren schuift de foto 12 px weg en

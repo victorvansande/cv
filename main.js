@@ -223,6 +223,13 @@
          brede pil ongelijk geschaald en het hoofd plat geduwd. Nu veranderen plaats en maat van de
          kaart, en snijdt object-fit de foto altijd in haar eigen verhouding bij. */
       const L = cx - w / 2, T = cy - h / 2;
+      /* Dezelfde uitsnede als de pil (24 dec 2026): de pil zet het hoofd hoger dan 41 % 33 %, en
+         op het moment van de wissel sprong de foto anders zo'n 18 px naar beneden. */
+      const uitsnede = () => {
+        const pi = pil.querySelector("img"), pw = pil.clientWidth, ph = pil.clientHeight;
+        const fx = pi.offsetWidth - pw, fy = pi.offsetHeight - ph;
+        return (fx > 0.5 ? (-pi.offsetLeft / fx) * 100 : 50).toFixed(1) + "% " + (fy > 0.5 ? (-pi.offsetTop / fy) * 100 : 50).toFixed(1) + "%";
+      };
       const opPil = (q) => ({ left: q.left + "px", top: q.top + "px", width: q.width + "px", height: q.height + "px", borderRadius: getComputedStyle(pil).borderRadius, rotate: "0deg" });
       const open = { left: L + "px", top: T + "px", width: w + "px", height: h + "px", borderRadius: "4px", rotate: "-2deg" };
       const vol = { padding: "0px" }, papier = { padding: `${rand}px ${rand}px ${onder}px` };
@@ -231,6 +238,7 @@
       document.body.append(laag, kaart);
       const duur = stil ? 0 : 480, ease = "cubic-bezier(.32, .72, 0, 1)";
       kaart.animate([{ ...opPil(r), ...vol }, { ...open, ...papier }], { duration: duur, easing: ease });
+      im.animate([{ objectPosition: uitsnede() }, { objectPosition: "41% 33%" }], { duration: duur, easing: ease });
       pil.style.visibility = "hidden";
       requestAnimationFrame(() => { laag.classList.add("aan"); kaart.classList.add("aan"); });
       let dicht = false;
@@ -239,6 +247,7 @@
         removeEventListener("scroll", sluit); document.removeEventListener("keydown", toets);
         laag.classList.remove("aan"); kaart.classList.remove("aan"); kaart.classList.add("sluit");
         const d2 = stil ? 0 : 340, uit = "cubic-bezier(.4, 0, .2, 1)";
+        im.animate([{ objectPosition: "41% 33%" }, { objectPosition: uitsnede() }], { duration: d2, easing: uit, fill: "forwards" });
         kaart.animate([{ ...open, ...papier }, { ...opPil(pil.getBoundingClientRect()), ...vol }], { duration: d2, easing: uit, fill: "forwards" }).finished.then(() => {
           pil.style.visibility = ""; kaart.remove(); laag.remove();
         });
@@ -1049,6 +1058,7 @@
       if (aan === toon) return;
       toon = aan;
       naarBoven.classList.toggle("zichtbaar", aan);
+      if (!aan) setTimeout(() => { if (!toon) naarBoven.classList.remove("stijgt"); }, 450);
       naarBoven.toggleAttribute("aria-hidden", !aan);
       naarBoven.tabIndex = aan ? 0 : -1;
     };
@@ -1059,8 +1069,10 @@
     zetBoven();
     naarBoven.addEventListener("click", (e) => {
       e.preventDefault();
-      naarBoven.classList.remove("stijgt"); void naarBoven.offsetWidth; naarBoven.classList.add("stijgt");
-      setTimeout(() => naarBoven.classList.remove("stijgt"), 700);
+      // het pijltje vliegt mee naar boven en blijft weg tot de knop verdwijnt (zetBoven); stopt
+      // iemand halverwege, dan komt het na 3 s terug
+      naarBoven.classList.add("stijgt");
+      clearTimeout(naarBoven._stijg); naarBoven._stijg = setTimeout(() => naarBoven.classList.remove("stijgt"), 3000);
       scrollTo({ top: 0, behavior: geenBeweging() ? "auto" : "smooth" });
       const merk = document.querySelector(".nav a");
       if (merk) merk.focus({ preventScroll: true });

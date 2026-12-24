@@ -2516,8 +2516,8 @@ img.foto-weg { visibility: hidden; }
 /* Bij een klik vliegt het pijltje naar boven weg en komt er van onderen een nieuw in, zoals het
    pijltje van de downloadknop in de menubalk (24 dec 2026, Victors vraag). main.js zet .stijgt. */
 .nb-pijl { display: inline-block; }
-.naar-boven.stijgt .nb-pijl { animation: nb-stijg .62s var(--ease); }
-@keyframes nb-stijg { 0% { transform: translateY(-2px); } 38% { transform: translateY(-12px); opacity: 0; } 39% { transform: translateY(10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.naar-boven.stijgt .nb-pijl { animation: nb-stijg .4s var(--ease) forwards; }
+@keyframes nb-stijg { 0% { transform: translateY(-2px); } 100% { transform: translateY(-14px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .naar-boven.stijgt .nb-pijl { animation: none; } }
 :root[data-motion="reduce"] .naar-boven.stijgt .nb-pijl { animation: none; }
 .naar-boven:active { scale: .97; }
