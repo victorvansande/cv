@@ -864,19 +864,18 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    naast en een lange niet, en stond de knop telkens elders (Victors vraag) */
 @media (max-width: 700px) { .row-foot .honour { flex-basis: 100%; } }
 
-/* Trefwoorden: halfvette woorden op een regel, met het pilletje uit het logo ertussen in het
-   accent van het hoofdstuk (24 dec 2026, Victors keuze B uit drie; eerst omrande vakjes van
-   ongelijke breedte, waardoor de rijen rafelden). Het zijn labels, geen knoppen: geen rand en
-   geen hover. Elk woord draagt zijn pilletje voor zich, in --x ruimte; de hele regel schuift die
-   ruimte naar links en wordt daar afgeknipt, zodat er nooit een pilletje aan het begin van een
-   regel staat, hoe de woorden ook breken. Een woord breekt niet (inline-block), en balance
-   houdt de regels even lang. */
-p.tags { --x: 1.05em; margin: 12px 0 0 calc(var(--x) * -1); clip-path: inset(0 0 0 var(--x)); font-size: var(--t-ui); line-height: 1.7; font-weight: 600; color: var(--g-ink); text-wrap: balance; }
+/* Trefwoorden: halfvette woorden op een regel, elk met het pilletje uit het logo ervoor in het
+   accent van het hoofdstuk (24 dec 2026, Victors keuze 1 uit zes; eerst omrande vakjes, daarna
+   het pilletje enkel tussen twee woorden, maar dan viel het weg waar de regel brak). Het zijn
+   labels, geen knoppen: geen rand en geen hover. Een woord breekt niet (inline-block), en
+   balance houdt de regels even lang. */
+p.tags { margin: 12px -.85em 0 0; font-size: var(--t-ui); line-height: 1.7; font-weight: 600; color: var(--g-ink); text-wrap: balance; }
 p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
-.tags span { display: inline-block; }
-/* op de basislijn en zo hoog als een hoofdletter, zoals .merk-pil; links minder marge, want daar
-   staat ook nog de spatie. De twee marges en de breedte zijn samen --x. */
-.tags span::before { content: ""; display: inline-block; width: .29em; height: .65em; margin: 0 .48em 0 .28em; border-radius: .1em; background: var(--g-acc); }
+/* de ruimte na een woord is dubbel zo groot als die na zijn pilletje: zo zie je wat samenhoort.
+   Na het laatste woord telt ze niet mee (de negatieve marge van de regel), anders brak die te vroeg */
+.tags span { display: inline-block; margin-right: .85em; }
+/* op de basislijn en zo hoog als een hoofdletter, zoals .merk-pil */
+.tags span::before { content: ""; display: inline-block; width: .29em; height: .65em; margin-right: .5em; border-radius: .1em; background: var(--g-acc); }
 /* Over mij: talen links, vaardigheden en tools rechts eindigen op dezelfde lijn (Victors
    vraag, dec 2026). Sinds de tools ook een lijst met lijnen zijn (24 dec 2026, zijn akkoord op
    een voorbeeld), is nu eens de linkse kolom de langste en dan weer de rechtse. Is het de
@@ -1113,7 +1112,7 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 /* ---------- Masterproef ---------- */
 .thesis { padding-top: 40px; }
 /* Het accent maakt hier het onderscheid tussen de onderdelen: de cijfers, de
-   streepjes bij de bevindingen, de namen van de promotoren en de pilletjes tussen de
+   streepjes bij de bevindingen, de namen van de promotoren en de pilletjes voor de
    trefwoorden. De knop blijft zoals elders. */
 .thesis .numbers dt { color: var(--g-acc); }
 /* de titel van de masterproef in het accent, zoals het label erboven (Victors vraag, nov 2026) */
@@ -2411,6 +2410,7 @@ img.foto-weg { visibility: hidden; }
   /* de trefwoorden worden de samenvatting, voor de rest: met dezelfde pilletjes, maar niet vet,
      want de titel van de rij staat er vlak boven */
   .lg-kort, .lg .tags { display: block; margin-top: 2px; padding-right: 36px; font-size: var(--t-ui); font-weight: 400; text-wrap: wrap; line-height: 1.5; color: var(--g-dim); }
+  .lg .tags { padding-right: 0; } /* het pijltje staat naast de titel, een regel hoger */
   .lg .lg-vak > .lg-kort { margin-top: 2px; }
   .lg .lg-kort .honour { font-size: inherit; }
   .lg .lg-vouw .honour { display: none; }

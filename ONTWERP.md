@@ -377,9 +377,15 @@ het ontwerp en over de stappen bij een wijziging.
   twee kolommen zoals de vaardigheden erboven. Eerst waren het vakjes van ongelijke breedte op
   twee rafelige rijen, met een gat erboven. Op gsm stond ze al zo. In de PDF's blijven het
   vakjes op drie volle rijen (zie hieronder): voor een lijst is de zijkolom te vol.
-- **Trefwoorden als regel met pilletjes** (24 dec 2026, Victors keuze B uit drie, met de vraag
-  om het "ineens gelijk" te trekken op de pc): halfvette woorden in de gewone letter, met het
-  pilletje uit het logo ertussen in het accent van het hoofdstuk (`.tags`). Bij Gekkoo, de
+- **Trefwoorden als regel met pilletjes** (24 dec 2026, in twee stappen, met de vraag
+  om het "ineens gelijk" te trekken op de pc): halfvette woorden in de gewone letter, elk met het
+  pilletje uit het logo ervoor in het accent van het hoofdstuk (`.tags`). Eerst stond het enkel
+  tussen twee woorden (keuze B uit drie), maar waar de regel brak, viel het weg en leken twee
+  woorden bij elkaar te horen. Victor was "80% overtuigd", vergeleek zes varianten op een kopie
+  van de site en koos het pilletje vooraan ("exact wat ik wou"). Niet gekozen: een middenpunt
+  zoals in de bijschriften, een zin met komma's, zachte vlakken zonder rand, onder de datum in de
+  lege kolom op de pc, en geen trefwoorden. Een merkstift achter elk woord viel af voor het tonen
+  (leest als een onderstreepte link). Bij Gekkoo, de
   masterproef en KSA, op pc en gsm; in de ingeklapte rijen op gsm niet vet, want daar staat de
   titel er vlak boven. Eerst waren het omrande vakjes van ongelijke breedte, die onaf oogden
   ("Deze blokjes komen niet mooi uit"): de rijen rafelden. Een gewone lijst wou hij niet. Niet
@@ -592,7 +598,7 @@ schermen (iPhone 13). Op de pc veranderde niets (vergeleken op vijf breedtes).
 
 - **Eerst de kern, de rest na een tik.** Elke functie en opleiding is een rij met periode,
   titel en trefwoorden, met een pijltje zoals bij de fotogalerij. Stages en certificaten
-  zitten achter één regel. De trefwoorden zijn daar gewone tekst met het pilletje ertussen
+  zitten achter één regel. De trefwoorden zijn daar gewone tekst met het pilletje ervoor
   (eerst een punt): als vakjes naast een pijltje leken ze op knoppen.
 - **Een balk onderaan met de vijf hoofdstukken**, onder de duim, in hetzelfde glas als de
   menubalk en met het hoofdstuk in beeld in zijn eigen accent. Ze vervangt het hamburgermenu
@@ -1076,7 +1082,7 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
 
 - In een `<p class="tags">` als `<span>`, met een spatie tussen de spans (anders plakken de
   woorden aan elkaar bij kopiëren en voor wie de tekst machinaal leest), zonder hekje en zonder
-  eigen animatie. Het pilletje ertussen komt vanzelf en staat nooit aan het begin van een regel.
+  eigen animatie. Het pilletje voor elk woord komt vanzelf.
 - Een tool bij Over mij is een `<li>` in `.list-2.tools`, liefst per twee, zodat de laatste rij
   vol is.
 

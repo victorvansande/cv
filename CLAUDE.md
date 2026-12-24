@@ -756,12 +756,11 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `i18n.js`: overal dezelfde hover (onderlijn
   naar het accent, tekst helderder, pijltje schuift 2 px schuin mee). De link breekt niet
   (`white-space: nowrap`), anders stond het pijltje alleen op de volgende regel.
-- **Trefwoorden** (`p.tags`, sinds 24 dec 2026 Victors keuze B): halfvette woorden op een
-  regel met het pilletje uit het logo ertussen, in het accent van het hoofdstuk; zonder hekje,
-  rand of hover, want het zijn labels en geen knoppen. Het pilletje is `::before` van elk woord:
-  de regel schuift `--x` naar links en wordt daar afgeknipt (`clip-path`), zodat er nooit een
-  pilletje aan het begin van een regel staat. Zet een spatie tussen de spans (die telt mee in de
-  marge van het pilletje). Een regel bij hoog contrast en bij afdrukken staat in die blokken.
+- **Trefwoorden** (`p.tags`, sinds 24 dec 2026, Victors keuze 1 uit zes): halfvette woorden op een
+  regel, elk met het pilletje uit het logo ervoor (`::before`), in het accent van het hoofdstuk;
+  zonder hekje, rand of hover, want het zijn labels en geen knoppen. Zet een spatie tussen de
+  spans, anders plakken de woorden aan elkaar bij kopiëren. Een regel bij hoog contrast en bij
+  afdrukken staat in die blokken.
 - **Beschrijvingen voor schermlezers**: de Engelse alt-teksten staan per
   bestandsnaam in `I18N.enAlt`, de Engelse labels van knoppen zonder tekst in
   `I18N.enAria` (onderaan `i18n.js`); `vertaalLabels()` in `main.js` zet ze bij
