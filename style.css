@@ -1666,7 +1666,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .contact-list a::after { content: "\2192"; display: inline-block; margin-left: .35em; color: var(--g-acc); transition: transform .25s var(--ease); }
 /* Kopieer het gsm-nummer (23 dec 2026, Victors keuze): wie aan een pc zit, kan met tel:
    niets. Het icoon wordt bij het kopiëren het vinkje van het mailmenu (main.js, "Kopieer nummer"). */
-.kopieer-nr { position: relative; display: inline-grid; place-items: center; width: 28px; height: 28px; margin-left: 8px; vertical-align: middle; padding: 0; border: 1px solid rgb(var(--c-edge) / .25); border-radius: var(--r-s); background: none; color: var(--g-acc); cursor: pointer; transition: border-color .2s, color .2s; }
+.kopieer-nr { position: relative; display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 12px; vertical-align: middle; padding: 0; border: 1px solid rgb(var(--c-edge) / .25); border-radius: var(--r-s); background: none; color: var(--g-acc); cursor: pointer; transition: border-color .2s, color .2s; }
 .kopieer-nr::after { content: ""; position: absolute; inset: -8px; }
 @media (hover: hover) { .kopieer-nr:hover { border-color: var(--g-acc); } }
 .kopieer-nr:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 2px; }

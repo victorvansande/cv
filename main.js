@@ -1483,7 +1483,7 @@ addEventListener("error", (e) => {
    en toont twee seconden het vinkje van het mailmenu. */
 document.addEventListener("click", (e) => {
   const k = e.target.closest(".kopieer-nr"); if (!k) return;
-  const a = k.previousElementSibling, nr = a ? a.textContent.trim() : "";
+  const a = k.nextElementSibling, nr = a ? a.textContent.trim() : "";
   const en = document.documentElement.lang === "en";
   const klaar = () => {
     const oud = k.innerHTML;
