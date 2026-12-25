@@ -1461,7 +1461,7 @@
         inh.style.marginTop = "";
         const zicht = Math.max(0, Math.min(vak.bottom, innerHeight) - d.getBoundingClientRect().top);
         anim = speel(inh, { marginTop: [marge(zicht), marge(naar)] }, duur);
-        speel(sum, { opacity: [0, 1] }, 300, { delay: 140, easing: "ease-out" });
+        speel(sum, { opacity: [0, 1] }, 320, { delay: 240, easing: "ease-out" }); // pas als de foto's weg zijn, anders staan ze door elkaar
       } else {
         d.style.overflow = "hidden";
         anim = speel(d, { height: [Math.max(naar, Math.min(van, innerHeight - vak.top)) + "px", naar + "px"] }, duur);
