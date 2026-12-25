@@ -100,7 +100,7 @@
 .g-herfst   { --g-bg: #17180f; --g-ink: #f1e9dc; --g-soft: #d5c9b5; --g-dim: #a59880; --g-line: #3f3723; --g-acc: #e4a55b; }
 .g-centraal { --g-bg: #0f191c; --g-ink: #e7eff0; --g-soft: #c0cfd1; --g-dim: #8ea0a3; --g-line: #263a3e; --g-acc: #7fb8b8; }
 .g-gracht   { --g-bg: #0f1a18; --g-ink: #ebf2ef; --g-soft: #c4d0cb; --g-dim: #91a39c; --g-line: #263834; --g-acc: #f08aa0; }
-.g-urbex    { --g-bg: #131621; --g-ink: #ebedf3; --g-soft: #c5cad6; --g-dim: #939aab; --g-line: #2a3041; --g-acc: #eb8762; }
+.g-urbex    { --g-bg: #131621; --g-ink: #ebedf3; --g-soft: #c5cad6; --g-dim: #939aab; --g-line: #2a3041; --g-acc: #e8663c; }
 .g-veld     { --g-bg: #112014; --g-ink: #eef1e9; --g-soft: #c9d2c4; --g-dim: #97a493; --g-line: #273d2c; --g-acc: #f0d4ac; }
 
 /* ---------- Lichte versie ----------
@@ -1162,15 +1162,19 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
   /* een donkere waas in beide versies (Victors keuze A, nov 2026): het is een
      avondfoto, en in licht gaf het verloop in de grondkleur een melkwitte sluier
      over de foto. Titel en label staan daarom altijd licht. */
-  background: linear-gradient(90deg, rgb(10 12 20 / .82) 0%, rgb(10 12 20 / .5) 50%, rgb(10 12 20 / .1) 100%);
+  /* de tweede waas, van boven naar onder, kwam erbij met het diepere steenrood (25 dec 2026):
+     zonder haalde het label op gsm maar 4:1. Ze stopt waar de strook stopt. */
+  background:
+    linear-gradient(180deg, rgb(10 12 20 / .3) 0, rgb(10 12 20 / .3) calc(var(--mp-band) * .5), rgb(10 12 20 / 0) var(--mp-band)),
+    linear-gradient(90deg, rgb(10 12 20 / .82) 0%, rgb(10 12 20 / .5) 50%, rgb(10 12 20 / .1) 100%);
   transition: opacity .3s ease, visibility 0s linear .3s; }
 /* bij het sluiten komt de titel pas terug als de foto bijna een strook is */
 .mp-dicht .mp-kop { opacity: 1; visibility: visible; transition: opacity .45s ease .3s, visibility 0s; }
 /* bij het openen schuift de tekst wat omhoog en vervaagt; bij het sluiten omgekeerd */
-.mp-kop .label { color: #eb8762; }
+.mp-kop .label { color: #e8663c; }
 /* de titel op de strook in het accent (Victors vraag, nov 2026), in beide versies
    de heldere tint: de strook is altijd donker */
-.mp-kop .mp-titel { color: #eb8762; }
+.mp-kop .mp-titel { color: #e8663c; }
 .mp-kop-in { height: calc(var(--mp-band) + 1px); display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(24px, 4vw, 48px) 24px; }
 .mp-kop-in > * { transition: transform .45s var(--mp-ease, ease); }
 .mp-kop-in > * { transform: translateY(-10px); }
@@ -1180,7 +1184,7 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
    stond hier de titel nog eens gespiegeld in het water, traag rimpelend, maar
    dat effect was te modern naast de rest van de site (Victor, nov 2026). */
 .mp-onder { margin-top: 12px; font-size: var(--t-basis); color: rgb(235 237 243 / .72); letter-spacing: .01em; }
-.mp-punt { margin: 0 .35em; color: #eb8762; }
+.mp-punt { margin: 0 .35em; color: #e8663c; }
 
 /* de knop staat rechtsonder op de foto, ook als die open is. Glas zoals de
    menubalk (Victors vraag, nov 2026): een eenvoudig laagje mat glas met een lichte witte tint, zonder rand, reflectie of

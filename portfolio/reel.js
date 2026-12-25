@@ -39,7 +39,7 @@
     schelde:  { bg: "#161923", ink: "#e8edf2", soft: "#bfc8d1", dim: "#8d98a4", acc: "#a7bccd" },
     theater:  { bg: "#25070d", ink: "#f5e4e2", soft: "#dcbfbc", dim: "#b08f8b", acc: "#f56167" },
     centraal: { bg: "#0f191c", ink: "#e7eff0", soft: "#c0cfd1", dim: "#8ea0a3", acc: "#7fb8b8" },
-    urbex:    { bg: "#131621", ink: "#ebedf3", soft: "#c5cad6", dim: "#939aab", acc: "#eb8762" },
+    urbex:    { bg: "#131621", ink: "#ebedf3", soft: "#c5cad6", dim: "#939aab", acc: "#e8663c" },
     gracht:   { bg: "#0f1a18", ink: "#ebf2ef", soft: "#c4d0cb", dim: "#91a39c", acc: "#f08aa0" },
     herfst:   { bg: "#17180f", ink: "#f1e9dc", soft: "#d5c9b5", dim: "#a59880", acc: "#e4a55b" },
     veld:     { bg: "#112014", ink: "#eef1e9", soft: "#c9d2c4", dim: "#97a493", acc: "#f0d4ac" }

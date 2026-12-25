@@ -690,7 +690,7 @@ een donkere grond aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:ro
 | Portfolio | `g-schelde` | antwerpen-skyline-schelde | `#a7bccd` staalblauw | `#3a546a` | `#3a546a` |
 | Ervaring (Gekkoo) | `g-theater` | theaterzaal-rood-licht | `#f56167` rood | `#ab2833` | `#ab2833` |
 | Opleiding | `g-centraal` | antwerpen-centraal-vensters | `#7fb8b8` petrol | `#2c6a6c` | `#2c6a6c` |
-| Masterproef | `g-urbex` | mas-spiegeling | `#eb8762` terracotta | `#a74221` | `#a74221` |
+| Masterproef | `g-urbex` | mas-spiegeling | `#e8663c` steenrood | `#a74221` | `#a74221` |
 | Over mij | `g-gracht` | amsterdam-grachtenpanden-film | `#f08aa0` roze | `#b23a5a` | geen |
 | KSA Herentals | `g-herfst` | herfstbos-contrast | `#e4a55b` amber | `#925614` | `#925614` |
 | Contact | `g-veld` | drone-zonsondergang-kampeerveld | `#f0d4ac` crème | `#506e28` groen | geen |
@@ -968,7 +968,12 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
   foto zelf. Geen gespiegelde of rimpelende tekst meer voorstellen.
   Opengeklapt staat de titel van de masterproef (`.thesis .sec-sub`) in het accent,
   zoals het label erboven (Victors vraag, nov 2026), en ook de titel op de
-  ingeklapte strook (altijd de heldere tint #eb8762: de strook is in beide versies donker).
+  ingeklapte strook (altijd de heldere tint #e8663c: de strook is in beide versies donker).
+  Die tint was tot 25 dec 2026 een lichter terracotta (#eb8762), dat Victor "net niet mooi" vond:
+  het las als zalmroze naast de diepe baksteen in de foto. Nu een dieper steenrood (zijn keuze A uit
+  drie; niet gekozen: het gele lamplicht uit de ramen, en een witte titel met enkel het label in
+  steenrood). Omdat het donkerder is, ligt er een tweede, zachte waas over de strook, zodat het
+  label leesbaar blijft. Het accent in de lichte versie en in de PDF's bleef #a74221.
   In licht lag er eerst een verloop in de lichte grondkleur over de strook, wat een
   melkwitte sluier gaf (Victor vond het te fel). Nu een donkere waas in beide
   versies, met lichte titel (keuze A uit drie; niet gekozen: de grond die links

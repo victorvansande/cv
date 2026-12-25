@@ -221,7 +221,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `.g-*` bovenaan `style.css` (achtergrond = donkerste tint, accent = heldere
   tint). De masterproef is een eigen blok binnen Opleiding, met het gespiegelde MAS op
   zijn zij (een knipoog naar misinformatie), een avondblauwe achtergrond uit de
-  lucht en een terracotta accent uit de baksteen (`.g-urbex`, de naam is gebleven). Over mij opent met de Amsterdamse grachtenpanden op film (`.g-gracht`). Opleiding (`.g-centraal`) is petrol: geen ander hoofdstuk zit tussen groen
+  lucht en een steenrood accent uit de baksteen (`.g-urbex`, de naam is gebleven). Over mij opent met de Amsterdamse grachtenpanden op film (`.g-gracht`). Opleiding (`.g-centraal`) is petrol: geen ander hoofdstuk zit tussen groen
   en blauw, en het staat tegenover het goudlicht in de foto van Antwerpen-Centraal
   (in de PDF's `--a-centraal`). Violet en een gedempt grijslila (heide) zijn
   geprobeerd en botsten met de rustige, warme tinten van de rest. De
