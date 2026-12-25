@@ -545,8 +545,9 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   met de wissel licht/donker. De css staat dubbel, in `style.css` en `hub/style.css`
   ("Van het cv naar de hub"): samen aanpassen. "Terug naar mijn cv" scrolt meteen naar
   Portfolio, want met de zachte scroll van de site zag je haar in de cirkel van boven
-  naar beneden glijden. Op gsm enkel vanaf een luik: via de balk onderaan wisselt de pagina meteen
-  (24 dec 2026). Niets bij minder beweging; Firefox
+  naar beneden glijden. Op gsm bij elke tik op een
+  link, ook in de balk onderaan, maar dan zonder het getal (25 dec 2026, Victors vraag); met
+  de veeg terug van het toestel niet. Niets bij minder beweging; Firefox
   opent gewoon de pagina. In WebKit is de menubalk zolang bijna dekkend (`.overgang-dek`),
   zoals bij de eclips; hier niet te testen.
 - **Windows met hoog contrast** (`forced-colors`, dec 2026): de browser vervangt daar

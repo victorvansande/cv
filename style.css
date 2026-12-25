@@ -2025,8 +2025,11 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 :root.overgang::view-transition-group(aantal) { animation-duration: .7s; animation-timing-function: var(--ease-glij); }
 :root.overgang::view-transition-old(aantal),
 :root.overgang::view-transition-new(aantal) { animation-duration: .4s; }
-/* WebKit: glas zonder vervaging in het beeld, zoals bij de wissel licht/donker hierboven */
-:root.overgang-dek :is(.nav.nav, .balk.balk)::before { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); transition: none; }
+/* WebKit: glas zonder vervaging in het beeld, zoals bij de wissel licht/donker hierboven, maar in
+   de tint van het hoofdstuk in beeld: met die van de pagina waren de balken eerst crème */
+:root.overgang-dek :is(.nav.nav, .balk.balk)::before { background-color: color-mix(in srgb, var(--bg-live, var(--c-bg)) 94%, transparent); transition: none; }
+:root.levend.overgang-dek .balk { --bg-live: color-mix(in srgb, var(--c-bg) 58%, color-mix(in oklab, var(--bg-a, var(--c-bg)), var(--bg-b, var(--c-bg)) var(--bg-t, 0%))); } /* de tint van het glas (58 %) over de pagina */
+.balk::before { --bg-live: inherit; }
 
 /* ---------- Mega subtiel (Victors keuze uit voorstellen op video, nov 2026) ----------
    Kleine bewegingen die enkel iets bevestigen: waar je bent, dat je klikte, wat er

@@ -590,6 +590,7 @@
     // grond onder de foto van Contact. De luiken en de panelen zijn doorschijnend.
     const mee = [laag, nav, document.querySelector(".naar-boven")];
     const grondOnder = document.querySelector(".ct-inhoud .contact"); // enkel op gsm, zie "Contact in de foto" in style.css
+    const onderaan = document.querySelector(".balk"); // enkel voor zijn tint tijdens de overgang naar een andere pagina (WebKit, style.css)
     const gsm = matchMedia(KORT); // daar kleeft de balk met de hoofdstukken onderaan
     /* Safari op de iPhone (vanaf versie 26) kleurt de strook achter het uur en die
        onder de adresbalk met de achtergrond van <body>, niet met de vaste laag: daar
@@ -659,7 +660,7 @@
       zetRand(t === 0 ? a : t === 1 ? b : `color-mix(in oklab, ${a}, ${b} ${(t * 100).toFixed(1)}%)`, t < 0.5 ? a : b);
       const grond = t < 0.5 ? a : b;
       if (grond !== vlakGrond) { vlakGrond = grond; vlakken.forEach((v) => v.style.setProperty("--vlak-grond", grond)); }
-      for (const el of gsm.matches ? [...mee, grondOnder] : mee) {
+      for (const el of gsm.matches ? [...mee, grondOnder, onderaan] : mee) {
         if (!el) continue;
         el.style.setProperty("--bg-a", a);
         el.style.setProperty("--bg-b", b);

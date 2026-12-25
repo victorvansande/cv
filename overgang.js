@@ -15,9 +15,10 @@
    ondersteuning (Firefox) opent gewoon de pagina. Niets bij minder beweging, ook niet
    als die in de instellingen van het cv aan staat.
 
-   Op gsm enkel vanaf een luik op het cv. De balk onderaan wisselt meteen, zoals in een app:
-   met de eclips vanuit de knop, het getal dat door het beeld vloog en het glas dat zolang
-   dekkend werd, oogde dat schokkerig (24 dec 2026, Victors vraag). */
+   Op gsm bij elke tik op een link, ook in de balk onderaan: dan opent de eclips vanuit die
+   knop, zonder het getal, want dat vloog door het beeld (25 dec 2026, Victors vraag; een dag
+   lang wisselde de balk meteen). Wie met een veeg teruggaat, ziet enkel de beweging van het
+   toestel zelf. */
 (function () {
   var d = document.documentElement;
   // rechtstreeks naar een sectie: meteen op haar plaats. De site scrolt zacht, en dan gleed de
@@ -96,7 +97,7 @@
   });
 
   if (!("onpagereveal" in window)) return;
-  var KLUIS = "vvs-overgang", klik = null, kant = null, luik = false;
+  var KLUIS = "vvs-overgang", klik = null, kant = null, luik = false, tik = false;
   var gsm = matchMedia("(max-width: 700px), (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)");
   // zoals bij de wissel licht/donker: WebKit laat de vervaging van glas weg in het beeld
   var webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent);
@@ -124,15 +125,16 @@
   addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a");
     if (!a) return;
+    tik = true;
     luik = a.classList.contains("luik");
     if (e.clientX || e.clientY) klik = [e.clientX, e.clientY];
   }, true);
 
   addEventListener("pageswap", function (e) {
     if (!e.viewTransition) return;
-    if (rustig() || (gsm.matches && !luik)) { e.viewTransition.skipTransition(); return; }
+    if (rustig() || (gsm.matches && !tik)) { e.viewTransition.skipTransition(); return; }
     kant = e.activation && e.activation.entry ? map(e.activation.entry.url) : null;
-    var el = cijfer(), r = el && el.getBoundingClientRect();
+    var el = gsm.matches && !luik ? null : cijfer(), r = el && el.getBoundingClientRect();
     var punt = r ? [r.left + r.width / 2, r.top + r.height / 2] : klik || [innerWidth / 2, innerHeight / 2];
     if (el) el.style.viewTransitionName = "aantal";
     d.classList.toggle("overgang-dek", webkit);
@@ -141,7 +143,7 @@
 
   // terug uit het geheugen van de browser (de knop Terug): de pagina staat er nog zoals
   // ze vertrok, dus eerst opruimen
-  addEventListener("pageshow", function (e) { if (e.persisted) { luik = false; opruimen(); } });
+  addEventListener("pageshow", function (e) { if (e.persisted) { luik = tik = false; opruimen(); } });
 
   addEventListener("pagereveal", function (e) {
     var t = e.viewTransition;
