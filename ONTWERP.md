@@ -1016,8 +1016,8 @@ zegt wat ervan afwijkt, en bewuste uitzonderingen staan daar met hun reden.
    Pas de bron (`src`, `srcset`, `data-full`) en de `width`/`height` aan.
    Kijk of de uitsnede nog klopt (`object-position`).
 3. **Beschrijving.** Nederlandse `alt` in `index.html`, Engelse in `I18N.enAlt` in
-   `i18n.js` (op bestandsnaam). Het bijschrift (`figcaption`) heeft een sleutel in
-   beide talen.
+   `i18n.js` (op bestandsnaam). Enkel in de fotogalerij hoort er een bijschrift bij, met
+   een sleutel in beide talen; onder de grote foto's staat er geen (25 dec 2026).
 4. **Palet.** Een andere foto betekent doorgaans andere kleuren. Haal achtergrond
    en accent uit de nieuwe foto (stappenlijst hieronder) en toets ze aan de tabel
    in hoofdstuk 3.
@@ -1142,7 +1142,7 @@ later niet opnieuw voorgesteld.
   24 venstermaten): Victor wou dat het zwarte kader met de naam op elk scherm de volle
   ruimte inneemt. Het loopt nu van rand tot rand, zonder hoeken, en is minstens zo hoog
   als het scherm onder de menubalk min 56 px, zodat "In één oogopslag" nog net
-  verschijnt en je ziet dat er meer komt. Het bijschrift staat linksboven in de foto. Op
+  verschijnt en je ziet dat er meer komt. Op
   de pc schaalt de foto met de hoogte, nooit zo groot dat de sikkel achter de tekst
   schuift; op een laag scherm krimpt de naam mee, op twee regels. Op tablet groeit de
   foto bovenaan tot het kader vol is. Op gsm veranderde toen niets, want de inleiding was
@@ -1319,13 +1319,12 @@ later niet opnieuw voorgesteld.
     Daarbij bleek de foto op gsm ongeveer drie keer ingezoomd (ze vulde het hele blok,
     zo'n 900 px hoog, en je zag maar 32 % van de breedte; Victors opmerking). Nu staat
     ze op gsm op haar eigen verhouding over de volle breedte, in licht en donker.
-  - *Bijschrift van de hero op gsm verticaal in de foto* (Victors keuze B uit drie,
-    nov 2026): onder 700 px stond het bijschrift als een losse strook tussen de
-    menubalk en de foto. Nu staat het klein langs de rechterrand in de foto, van
-    onder naar boven te lezen, zoals een fotovermelding in een tijdschrift, en sluit
-    de foto meteen aan op de menubalk. Niet gekozen: A (bovenaan links in de foto,
-    nog altijd vlak onder de menubalk) en C (rechts onderaan, concurreert met de
-    naam en de pil). Op de pc en tablet blijft het boven de foto.
+  - *Geen bijschriften onder de foto's* (Victors vraag, 25 dec 2026: "wie heeft er
+    boodschap aan?"). Onder elke grote foto, bij Gekkoo en in de hero stond een regel zoals
+    "Luchtfoto · Antwerpse Schelde" (op gsm in de hero verticaal langs de rand). Die zei niets
+    over Victor en stond tussen de foto en de titel in. De beschrijving voor schermlezers
+    (`alt`) blijft, en in de fotogalerij en de lichtbak blijft het bijschrift ook: daar gaat
+    het net om de foto's. Niet opnieuw voorstellen.
   - *Drie zachte overgangen* (Victors keuze "alle 3", nov 2026): het
     instellingenpaneel en het uitklapmenu op gsm vagen open en dicht (0,2 s), de
     lichtbak vaagt in en uit (0,22 s) en foto's die nog moeten laden vagen in

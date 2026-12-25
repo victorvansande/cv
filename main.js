@@ -869,8 +869,6 @@
     const toon = (aan) => {
       open = aan;
       icoon.classList.toggle("tip-aan", aan);
-      const bijschrift = document.querySelector(".frame-hero figcaption");
-      if (bijschrift) bijschrift.classList.toggle("wijkt", aan);
     };
     const bedekt = () => document.hidden || document.querySelector(".settings-pop.open, .nav-links.open, dialog[open], .lightbox.open, .mailkeuze");
     const onthou = () => { try { localStorage.setItem("cv-tip", "1"); } catch (e) {} };

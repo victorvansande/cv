@@ -317,10 +317,6 @@ ul { padding: 0; list-style: none; }
 /* onder een open menu op dezelfde plek: even weg en daarna terug, de klok in main.js wacht */
 .nav:has(.settings-pop.open, .nav-links.open) .tip { visibility: hidden; }
 @media (max-width: 900px) { .tip { --tip-r: calc(3 * (var(--kb) + var(--kg))); } } /* op gsm komt de menuknop erbij */
-/* op gsm staat het bijschrift van de herofoto verticaal langs de rand, net onder het briefje
-   door: dat wijkt zolang, anders piepten er halve letters naast uit */
-.frame-hero figcaption { transition: opacity .3s linear; }
-@media (max-width: 700px) { .frame-hero figcaption.wijkt { opacity: 0; } }
 .tip::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--r-m);
   background: var(--c-pop); border: 1px solid rgb(var(--c-edge) / .16); box-shadow: var(--sch-zweef);
@@ -540,9 +536,10 @@ ul { padding: 0; list-style: none; }
     --gr: saturate(calc(.78 + .22 * var(--f, 0))) contrast(calc(.92 + .08 * var(--f, 0))) brightness(calc(1.03 - .03 * var(--f, 0)));
   }
 }
-.frame figcaption {
-  margin-top: 8px; font-size: var(--t-klein); letter-spacing: .06em; color: var(--g-dim);
-}
+/* Geen bijschriften meer onder de foto's (25 dec 2026, Victors vraag); hier de lucht
+   tussen de foto en de titel van het hoofdstuk die daarmee wegviel. */
+.sec .frame:not(.frame-hero, .mp-frame, .ct-frame) { margin-bottom: 8px; }
+.sec .frame.mp-frame { margin-bottom: 12px; } /* plaats voor het pijltje onder de kaart */
 /* tussen twee secties: genoeg lucht om te ademen, maar geen lege vlakte
    (eerder 88 + 64 px tot de volgende foto) */
 /* Witruimte (nov 2026, Victors vraag: hier en daar net te veel): tussen twee
@@ -791,7 +788,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* "auto 4 / 3": de eigen verhouding van de foto, en 4:3 zolang ze nog niet binnen is.
    Met enkel "auto" was ze tot dan 0 px hoog en schoof de tekst eronder op (audit dec 2026) */
 .org-foto .diploma-thumb img { display: block; width: 100%; height: auto; aspect-ratio: auto 4 / 3; border-radius: var(--r-m); }
-.org-foto figcaption { margin-top: 8px; font-size: var(--t-klein); letter-spacing: .06em; color: var(--g-dim); }
 .org > .rows { grid-column: 5 / span 8; }
 /* Eén lijn bovenaan over beide kolommen, en links even veel ruimte als in een
    rij: zo starten het label en de eerste datum op dezelfde hoogte. Eerder
@@ -1208,10 +1204,10 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 /* .mp-frame ervoor: de algemene hoverregel van de knoppen (verderop) is even zwaar */
 @media (hover: hover) { .mp-frame .mp-beeld .mp-knop:hover { color: var(--g-ink); } }
 .mp-beeld .mp-knop:focus-visible { outline: 2px solid var(--g-ink); outline-offset: 3px; }
-/* Het pijltje staat net onder de kaart, in het midden, op de hoogte van het
-   bijschrift (Victors vraag, dec 2026; eerst zat het in de knop): het wijst aan
+/* Het pijltje staat net onder de kaart, in het midden
+   (Victors vraag, dec 2026; eerst zat het in de knop): het wijst aan
    dat de kaart openklapt en klapt ze zelf ook open. Een plek zonder hoogte, zodat
-   het bijschrift niet zakt. Opengeklapt wijst het omhoog. Geen beweging in rust;
+   niets eronder zakt. Opengeklapt wijst het omhoog. Geen beweging in rust;
    bij hover zakt het 2 px en kleurt het in het accent. */
 .mp-pijl-plek { position: relative; height: 0; }
 .mp-pijl { position: absolute; left: 50%; top: 2px; translate: -50% 0; width: 44px; height: 36px; padding: 0;
@@ -1342,7 +1338,6 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(to top, #112014 0%, rgb(17 32 20 / .94) 30%, rgb(17 32 20 / .55) 52%, rgb(17 32 20 / 0) 72%);
 }
-.ct-frame figcaption { margin: 0 0 8px; } /* boven de foto, niet eronder */
 .ct-inhoud { padding: 0 clamp(24px, 3.2vw, 44px) 12px; }
 .ct-inhoud .contact { padding-top: 0; }
 .ct-inhoud .contact-list { margin-top: 36px; }
@@ -1857,12 +1852,11 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
 }
 @media (max-width: 350px) { .nav-inner { --kb: 36px; } }
 /* Op gsm lopen de grote foto's van rand tot rand: geen afgeronde hoeken, en
-   begin en einde gelijk met het scherm. Het bijschrift blijft uitgelijnd met
-   de tekst. */
+   begin en einde gelijk met het scherm. */
 @media (max-width: 700px) {
   .frame { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
   .frame img { --fr: 0px; border-radius: 0; }
-  .frame figcaption { padding: 0 var(--gutter); }
+  .sec .frame:not(.frame-hero, .mp-frame, .ct-frame) { margin-bottom: 20px; }
   /* de eerste foto (zonsverduistering) sluit meteen aan op de menubalk */
   #home > .wrap { padding-top: 0; }
 }
@@ -1894,7 +1888,7 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
    foto ("Sikkel rechts"); Victor wou het zoals Contact. Samen met Contact staan
    zo de opening en het einde van de site in hun foto, de secties ertussen niet
    (dat herhaalde zich te veel en maakte de lichte versie donker).
-   De figure staat op display: contents: het bijschrift, het beeld (.hb-beeld)
+   De figure staat op display: contents: het beeld (.hb-beeld)
    en de tekst (.hero) liggen zo in één raster. De naam staat niet in de figure
    zelf. Zoals bij Contact blijft de foto in licht donker: in het beeld en de
    tekst gelden altijd de donkere kleuren van het palet eclipse. */
@@ -1908,11 +1902,6 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
    kolom: enkel het beeld krijgt de negatieve marges. #home knipt wat onder de
    scrollbalk valt, anders kon je opzij scrollen. */
 #home { overflow-x: clip; }
-/* het bijschrift staat linksboven in de foto, op de lijn van de kolom (op gsm verticaal, zie verder) */
-.hb figcaption {
-  grid-row: 2; grid-column: 1; align-self: start; position: relative; z-index: 2; pointer-events: none;
-  margin: 20px 0 0; color: rgb(239 233 226 / .62);
-}
 .hb-beeld, .hb > .hero {
   --g-bg: #131111; --g-ink: #efe9e2; --g-soft: #c9c1b8; --g-dim: #9a9087; --g-line: #3d3022; --g-acc: #e0a870; --g-acc2: #d75363;
   --grad-ink: linear-gradient(var(--g-ink), var(--g-ink));
@@ -1975,19 +1964,6 @@ a, button, summary, label { -webkit-tap-highlight-color: color-mix(in srgb, var(
   .hb-beeld::after { background: linear-gradient(to bottom, rgb(19 17 17 / 0) 0, rgb(19 17 17 / 0) calc(var(--hb-p, 330px) * .45), var(--g-bg) var(--hb-p, 330px)); }
   .hb > .hero { padding: calc(var(--hb-p, 330px) * .76) 0 32px; }
   .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter) - 16px) * .25); }
-  /* Het bijschrift staat hier verticaal langs de rechterrand in de foto, van onder
-     naar boven te lezen (Victors keuze B uit drie, nov 2026): boven de foto stond het
-     als een losse strook tussen de menubalk en het beeld, nu sluit de foto meteen
-     aan. Altijd licht, want de foto blijft ook in licht donker. De losse eigenschap
-     rotate, niet transform: zo botst het nooit met een animatie op transform. */
-  .hb figcaption {
-    grid-row: 2; grid-column: 1; align-self: start; justify-self: end;
-    position: relative; z-index: 2; pointer-events: none;
-    margin: 16px calc(14px - var(--gutter)) 0 0; padding: 0;
-    writing-mode: vertical-rl; rotate: 180deg;
-    font-size: var(--t-label); letter-spacing: .06em;
-    color: rgb(239 233 226 / .7); text-shadow: 0 1px 10px rgb(0 0 0 / .7);
-  }
 }
 @media (max-width: 700px) and (pointer: coarse) {
   .hb > .hero > .hero-name { font-size: calc((100vw - 2 * var(--gutter)) * .248); }
@@ -2389,12 +2365,11 @@ img.foto-weg { visibility: hidden; }
   .lead-rest { display: none; }
   .hero-zoek { margin-top: 6px; line-height: 1.5; }
   /* lage schermen (iPhone SE, kleine Android): de naam krimpt mee met de hoogte, zoals op de
-     pc, en alles schuift wat dichter; naast een smalle kolom past het bijschrift niet meer */
+     pc, en alles schuift wat dichter */
   @media (max-height: 620px) {
     .hb > .hero > .hero-name { font-size: min((100vw - 2 * var(--gutter)) * .248, 12.4svh); }
     .hb > .hero { row-gap: 8px; padding-bottom: 12px; }
   }
-  @media (max-width: 380px) { .hb figcaption { display: none; } }
 
   /* ---- 3. Lagen ---- */
   .lg { position: relative; }
@@ -2539,9 +2514,9 @@ img.foto-weg { visibility: hidden; }
   .hb > .hero > .hero-name { grid-area: 1 / 1; font-size: min(10vw, 22svh); }
   .hb > .hero > .hero-onder { grid-area: 2 / 1; }
   .hb > .hero > .hero-side { grid-area: 1 / 2 / span 2; }
-  .hb figcaption { display: none; }
   .luiken { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sec .cols-3 > .pillar { flex-basis: min(300px, 74%); }
+  .sec .frame:not(.frame-hero, .mp-frame, .ct-frame) { margin-bottom: 20px; }
   .sec .frame:not(.frame-hero, .mp-frame, .ct-frame) img { aspect-ratio: 7 / 2; }
   .org-foto .diploma-thumb img { aspect-ratio: 3 / 1; }
   .mp-frame { --mp-band: 212px; }

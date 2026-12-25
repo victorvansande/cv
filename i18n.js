@@ -130,7 +130,6 @@ window.I18N = {
     photo_regenboog_bos_s: `Above the pines after a shower`,
     photo_kauwstok_t: `Animals · Chew stick`,
     photo_kauwstok_s: `Black and white, in profile`,
-    photo_fonds_t: `Event · Fundraising in youth work`,
 
     /* about */
     over_h2: `A scientific view of <span class="acc-woord">working with people</span>`,

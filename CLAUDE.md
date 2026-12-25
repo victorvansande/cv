@@ -280,7 +280,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   rand, geen Grainient, bij hover iets helderder glas (`.mp-frame .mp-beeld
   .mp-knop`, dat gewicht is nodig tegen de algemene hoverregel van de knoppen).
   Het pijltje zit sinds dec 2026 niet meer in de knop maar staat los, gecentreerd
-  net onder de kaart op de hoogte van het bijschrift (`.mp-pijl` in een
+  net onder de kaart (`.mp-pijl` in een
   `.mp-pijl-plek` zonder hoogte, Victors vraag): het wijst aan dat de kaart
   openklapt en doet hetzelfde als de knop; opengeklapt wijst het omhoog. Voor
   schermlezers en het toetsenbord blijft de knop de bediening (het pijltje is
@@ -516,7 +516,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   `cv-tip` in localStorage na 5 s in beeld; wis die sleutel om het opnieuw te zien. Het vouwt op elk scherm uit het icoon in de
   menubalk. Op gsm schoof het eerst van onderen in, maar daar botsten zijn hoeken van 10 px
   met de veel rondere hoeken van Victors iPhone: zet geen kaartje meer in de hoeken van het
-  scherm. Het verticale bijschrift van de herofoto wijkt er zolang (`.wijkt`).
+  scherm.
   Het glas zit op `::before` en die laag groeit met `inset`, niet met een `clip-path`:
   Safari knipt een vervaagde achtergrond niet altijd mee. `--tip-r` is de afstand van
   het icoon tot de rechterrand (twee knoppen, drie waar de hamburger staat, elk `--kb` breed met
@@ -644,7 +644,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   de pil (links) en de inleiding (rechts) staan onderaan in de foto.
   Sinds 23 dec 2026 is het kader schermvullend (Victors keuze B; de staat ervoor is
   commit `51249e7`, zie ONTWERP.md): van rand tot rand, minstens het scherm onder de
-  menubalk min 56 px (`--hb-min`), het bijschrift linksboven in de foto. `heroVul` in
+  menubalk min 56 px (`--hb-min`). `heroVul` in
   main.js (in `koppen()`) meet dat met een vast
   element van 100svh en zet op de pc `--hb-h`/`--hb-y` (de foto schaalt met het kader,
   de sikkel eindigt 44 px boven de tekst) en daaronder `--hb-p` (de foto bovenaan groeit
@@ -653,19 +653,17 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   voorwaarde staat in style.css en in `heroVul`, samen aanpassen. Zijkanten en
   onderkant vervagen met een mask. Eerst stond de
   tekst links naast de foto ("Sikkel rechts"); Victor wou het zoals Contact. Opbouw: `.hb` is een raster
-  met `figure.frame-hero` op `display: contents` (bijschrift in rij 1, `.hb-beeld`
+  met `figure.frame-hero` op `display: contents` (`.hb-beeld`
   met de foto in rij 2) en `.hero` in dezelfde cel als het beeld. De naam staat
   niet in de figure (een figure op `display: contents` heeft geen vak). Onder 1181 px staat de foto bovenaan en de tekst
-  eronder. Onder 700 px, waar de foto van rand tot rand loopt, staat het bijschrift
-  niet boven de foto maar verticaal langs de rechterrand erin, van onder naar boven
-  (Victors keuze B uit drie, nov 2026), zodat de foto meteen op de menubalk aansluit.
-  Gedraaid met de losse eigenschap `rotate`. In het beeld en de tekst gelden altijd de donkere `--g-*` van eclipse,
+  eronder. **Geen bijschriften onder de grote foto's** (25 dec 2026, Victors vraag), ook niet in
+  de hero, bij Gekkoo en bij Contact; enkel in de fotogalerij en de lichtbak. In het beeld en de tekst gelden altijd de donkere `--g-*` van eclipse,
   ook `--grad-ink` en `--g-acc2`, zodat de naam ook in licht licht blijft. Enkel de
   opening en het einde staan in hun foto; elke sectie zo is geprobeerd en afgewezen
   (zie ONTWERP.md).
 - **Contact in de foto** (nov 2026, Victors keuze A "Avondval" uit drie): de
   titel, de tekst met de knoppen en de gegevens staan onderaan in de dronefoto
-  (`figure.frame.ct-frame > figcaption + .ct-foto > picture + .ct-inhoud`; het bijschrift staat boven de foto, eronder stond het verloren boven het lint).
+  (`figure.frame.ct-frame > .ct-foto > picture + .ct-inhoud`).
   Een verloop in de donkere grondkleur van veld stijgt van onderen op tot ongeveer
   halverwege (`.ct-foto::before`); bovenaan houdt `padding-top` de zonsondergang vrij,
   de inhoud bepaalt de rest van de hoogte. De foto blijft ook in licht donker: binnen
