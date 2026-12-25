@@ -657,21 +657,19 @@ uitzonderingen staan daar met hun reden.
 
 ### Portfolio, de portfoliopagina en de hub
 
-- **Portfolio op twee lage kaarten, "Puntenreeks"** (25 dec 2026, Victors keuze 2 uit vijf lage
-  voorstellen): twee vlakken naast elkaar (`.luiken`, `.luik`), elk met de titel in de titelletter,
-  het aantal, een korte uitleg en rechts drie vormen uit punten. Links het ontwerpwerk
-  (`portfolio/`), altijd donker zoals de showreel waar de vormen uit komen (zonsverduistering,
-  volgspot, afstudeerhoed). Rechts de sites en apps (`hub/`) op een licht vlak, met drie projecten
-  in dezelfde punten: weer, kleur en bonsai. **De hoogte staat vast**: 168 px op elke breedte vanaf
-  701 px, op gsm twee stroken van 72 px. De versie ervoor (H "Eén voorwerp", met de showreel en
-  Kwick als stuk uit de onderrand) vond Victor veel te hoog: in een venster onder 1180 px zakte het
-  beeld onder de tekst en werden de kaarten 480 px. Kijk bij kaarten dus altijd ook de hoogte na,
-  tussen 901 en 1180 px. Niet gekozen uit de lage reeks: H in een lagere vorm, een halve kaart met
-  een uitsnede, de twee samen op één kaart en een close-up van lichtpunten. Eerder niet gekozen:
-  cijfers als venster, een strook, lamellen, een mozaïek in één tint, een schuin vlak, enkel
-  letters, een groot donker beeld, het getal in punten, "Half blad, half scherm", een lijntekening,
-  "Drie stapels" en een "Inhoudstafel" (botst met D4). Daarvoor stond er een waaier van vijf
-  kaartjes, die Victor verouderd vond.
+- **Portfolio op twee lage kaarten, enkel tekst** (25 dec 2026, Victors vraag): twee vlakken naast
+  elkaar (`.luiken`, `.luik`), elk met de titel in de titelletter, het aantal, een korte uitleg en
+  rechts een pijltje. Links het ontwerpwerk (`portfolio/`), altijd donker; rechts de sites en apps
+  (`hub/`) op een licht vlak. **Laag houden**: 114 tot 134 px vanaf 701 px, op gsm twee stroken van
+  64 px zonder de uitleg. Hoe het zover kwam: H "Eén voorwerp", met de showreel en Kwick als stuk
+  uit de onderrand, vond Victor veel te hoog (in een venster onder 1180 px werden de kaarten
+  480 px), en van "Puntenreeks", drie vormen uit punten per kaart, wou hij de punten niet. Kijk bij
+  kaarten dus altijd ook de hoogte na, tussen 901 en 1180 px. Niet gekozen uit de lage reeks: H in
+  een lagere vorm, een halve kaart met een uitsnede, de twee samen op één kaart en een close-up van
+  lichtpunten. Eerder niet gekozen: cijfers als venster, een strook, lamellen, een mozaïek in één
+  tint, een schuin vlak, enkel letters, een groot donker beeld, het getal in punten, "Half blad,
+  half scherm", een lijntekening, "Drie stapels" en een "Inhoudstafel" (botst met D4). Daarvoor
+  stond er een waaier van vijf kaartjes, die Victor verouderd vond.
 - **Portfolio blijft ingeklapt** (D4, nov 2026): het voorstel om de galerij standaard open te
   zetten is afgewezen. Sinds dec 2026 staat het werk op een eigen pagina, dus ook dan neemt het op
   het cv geen plaats in.
