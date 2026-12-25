@@ -582,8 +582,10 @@ ul { padding: 0; list-style: none; }
    over beide rijen. */
 .hero-name { grid-row: 1; }
 .hero > .hero-onder { grid-column: 1 / span 7; grid-row: 2; align-self: start; margin-top: -14px; }
-/* rol, beschikbaarheid en regio elk op een eigen regel, zonder puntjes ertussen (25 dec 2026) */
-.hero-onder > span { display: block; }
+/* de rol op een eigen regel, beschikbaarheid en regio naast elkaar, met ruimte in plaats van een
+   puntje ertussen (25 dec 2026). Past het niet, dan gaat de regio in haar geheel naar de volgende regel */
+.hero-onder { display: flex; flex-wrap: wrap; column-gap: 20px; }
+.hero-onder > :first-child { flex-basis: 100%; }
 /* de tekst rechts loopt over beide rijen; zijn extra hoogte gaat naar de onderste
    rij, anders groeide ook de rij van de naam en zakte deze regel van de naam weg */
 @media (min-width: 1181px), (min-width: 901px) and (orientation: landscape) { .hb > .hero { grid-template-rows: auto 1fr; } }
