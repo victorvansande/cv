@@ -1,33 +1,88 @@
-/* Wat het cv, de hub en de portfolio delen. Eerst vier kleine dingen (meteen op de plaats van
-   het adres, ingeklapte tekst vindbaar, je gsm draaien, de andere pagina's vooraf ophalen),
-   daarna de overgang ertussen:
+/* ============================================================
+   Victor Van Sande  ·  wat het cv, de hub en de portfolio delen
+   ------------------------------------------------------------
+   In deze volgorde:
+   1. gedeelde hulpjes (window.gedeeld), voor de andere scripts
+   2. webp die niet laadt
+   3. meteen op de plaats van het adres (#sectie)
+   4. ingeklapte tekst vindbaar (window.vindbaar)
+   5. je gsm draaien
+   6. de andere pagina's vooraf ophalen
+   7. de overgang tussen de drie pagina's
 
-   Van het cv naar de hub of de portfolio en terug (dec 2026, Victors akkoord)
-   De nieuwe pagina opent als een eclips vanuit het getal op haar luik (de "13" van de hub,
-   de "14" van de portfolio), en dat getal groeit in dezelfde beweging uit tot het getal
-   in de titel van die pagina (en terug).
-   Dat is een view transition tussen twee pagina's: de browser houdt een beeld van de
-   oude pagina vast en toont de nieuwe erdoorheen. De css staat in style.css en in
-   hub/style.css (dat ook de portfolio laadt), telkens onder "Van het cv naar de hub".
-
-   Staat als gewoon script in de kop van de drie pagina's (niet defer): pagereveal komt
-   net voor het eerste beeld, dus dan moet er al iemand luisteren. Een browser zonder
-   ondersteuning (Firefox) opent gewoon de pagina. Niets bij minder beweging, ook niet
-   als die in de instellingen van het cv aan staat.
-
-   Op gsm bij elke tik op een link, ook in de balk onderaan: dan opent de eclips vanuit die
-   knop, zonder het getal, want dat vloog door het beeld (25 dec 2026, Victors vraag; een dag
-   lang wisselde de balk meteen). Wie met een veeg teruggaat, ziet enkel de beweging van het
-   toestel zelf. */
+   Staat als gewoon script in de kop van de drie pagina's (niet defer): de overgang moet
+   luisteren voor het eerste beeld, en de andere scripts rekenen erop dat dit er al is.
+   ============================================================ */
 (function () {
+  "use strict";
   var d = document.documentElement;
-  // rechtstreeks naar een sectie: meteen op haar plaats. De site scrolt zacht, en dan gleed de
-  // pagina na het openen nog zichtbaar van boven naar beneden
+
+  /* ---- 1. Gedeelde hulpjes ---- */
+  var LIGGEND = "(min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)";
+  var gedeeld = window.gedeeld = {
+    /* De korte versie: smalle schermen, en een gsm die ligt (breed maar laag, met een vinger).
+       Dezelfde voorwaarde staat in de drie stylesheets ("Gsm") en in de kop van index.html
+       (daar inline, want dat script loopt voor dit): samen aanpassen. */
+    LIGGEND: LIGGEND,
+    KORT: "(max-width: 700px), " + LIGGEND,
+    // WebKit: Safari en elke browser op een iPhone (CriOS, FxiOS, EdgiOS noemen zich geen Chrome)
+    webkit: /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent),
+    // minder beweging: van het toestel, of gekozen in de instellingen van de site
+    geenBeweging: function () { return d.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches; },
+    /* Deelbare adressen (dec 2026, Victors akkoord): het adres volgt wat je bekijkt (?lang=en,
+       ?filter=app, ?stuk=poster-kokerjuffer), zodat je precies dat kunt doorsturen. null haalt
+       het weg. replaceState, geen pushState: de knop Terug van de browser blijft naar de
+       vorige pagina gaan. */
+    zetAdres: function (naam, waarde) {
+      try {
+        var u = new URL(location.href);
+        if (waarde == null) u.searchParams.delete(naam); else u.searchParams.set(naam, waarde);
+        if (u.href !== location.href) history.replaceState(history.state, "", u);
+      } catch (e) {}
+    },
+    /* Op een iPhone telt een tik tijdens het uitglijden van de pagina enkel als "stop met
+       scrollen": er volgt geen klik (24 dec 2026, Victors vraag). Een knop die vastzweeft
+       ("Naar boven", de balk onderaan) reageert daarom ook op het loslaten van de vinger, als
+       die niet verschoof; de klik die daarna eventueel nog volgt, valt weg (preventDefault op
+       touchend). Lang indrukken telt niet: dan opent de browser zijn eigen menu bij de link.
+       mag(): mag de knop nu reageren? */
+    tikMeteen: function (knop, mag) {
+      var raak = null;
+      knop.addEventListener("touchstart", function (e) { var t = e.touches[0]; raak = [t.clientX, t.clientY, e.timeStamp]; }, { passive: true });
+      knop.addEventListener("touchend", function (e) {
+        var t = e.changedTouches[0], van = raak;
+        raak = null;
+        if (!van || (mag && !mag()) || e.timeStamp - van[2] > 500 || Math.hypot(t.clientX - van[0], t.clientY - van[1]) > 12) return;
+        e.preventDefault(); knop.click();
+      });
+    }
+  };
+
+  /* ---- 2. Webp die toch niet laadt ----
+     (dec 2026, op Victors iPhone gezien: de waaiers toonden een kapot icoon; zo gaat het in de
+     Lockdown-modus van iOS en in sommige ingebouwde browsers, die webp weigeren of half
+     ondersteunen.) Elke webp staat in een <picture> met een jpg in de img; faalt de webp toch,
+     dan vallen de webp-bronnen weg en laadt de jpg. Eén luisteraar in de capture-fase voor de
+     hele pagina. */
+  addEventListener("error", function (e) {
+    var im = e.target;
+    if (!(im instanceof HTMLImageElement) || !/\.webp(\?|$)/.test(im.currentSrc || "")) return;
+    var p = im.parentElement;
+    if (p && p.tagName === "PICTURE") p.querySelectorAll('source[type="image/webp"]').forEach(function (s) { s.remove(); });
+    var src = im.getAttribute("src");
+    if (src) { im.removeAttribute("src"); im.setAttribute("src", src.replace(/\.webp/, ".jpg")); }
+  }, true);
+
+  /* ---- 3. Meteen op de plaats van het adres ----
+     Rechtstreeks naar een sectie: de site scrolt zacht, en dan gleed de pagina na het openen
+     nog zichtbaar van boven naar beneden. */
   if (location.hash) {
     d.style.scrollBehavior = "auto";
     addEventListener("load", function () { setTimeout(function () { d.style.scrollBehavior = ""; }, 200); });
   }
-  /* Ingeklapte tekst vindbaar met "Zoeken op deze pagina" (24 dec 2026, Victors akkoord).
+
+  /* ---- 4. Ingeklapte tekst vindbaar met "Zoeken op deze pagina" ----
+     (24 dec 2026, Victors akkoord.)
      Wat dicht is, krijgt hidden="until-found": de browser doorzoekt het dan toch, en klapt het
      via beforematch open op de plaats van de treffer. Voor schermlezers en het toetsenbord
      blijft het verborgen. Kent de browser dat niet, dan doet dit niets en verbergt de css het
@@ -50,7 +105,8 @@
     };
   };
 
-  /* Je gsm draaien (24 dec 2026): wat je las, blijft in beeld. De browsers doen dat zelf ook,
+  /* ---- 5. Je gsm draaien ----
+     (24 dec 2026.) Wat je las, blijft in beeld. De browsers doen dat zelf ook,
      maar rekenen voor de scripts de hero en de foto's opnieuw gemeten hebben. Onthouden wordt
      het element op een derde van het scherm, en hoe ver dat al voorbij was. */
   var anker = null, breedte = innerWidth, plan = 0, los = true;
@@ -77,8 +133,8 @@
     });
   }
 
-  /* De andere twee pagina's alvast ophalen zodra deze klaar is, met hun stijl en scripts:
-     Safari kent geen prefetch, een gewone fetch vult dezelfde cache. Niet bij databesparing. */
+  /* ---- 6. De andere twee pagina's alvast ophalen ----
+     Zodra deze klaar is, met hun stijl en scripts: Safari kent geen prefetch, een gewone fetch vult dezelfde cache. Niet bij databesparing. */
   addEventListener("load", function () {
     if (navigator.connection && navigator.connection.saveData) return;
     setTimeout(function () {
@@ -96,13 +152,23 @@
     }, 1200);
   });
 
+  /* ---- 7. De overgang tussen de drie pagina's ----
+     (dec 2026, Victors akkoord.) De nieuwe pagina opent als een eclips vanuit het getal op haar
+     luik (de "13" van de hub, de "14" van de portfolio), en dat getal groeit in dezelfde
+     beweging uit tot het getal in de titel van die pagina (en terug). Dat is een view transition
+     tussen twee pagina's: de browser houdt een beeld van de oude pagina vast en toont de nieuwe
+     erdoorheen. De css staat in style.css en in hub/style.css (dat ook de portfolio laadt),
+     telkens onder "Van het cv naar de hub". Een browser zonder ondersteuning (Firefox) opent
+     gewoon de pagina. Niets bij minder beweging.
+
+     Op gsm bij elke tik op een link, ook in de balk onderaan: dan opent de eclips vanuit die
+     knop, zonder het getal, want dat vloog door het beeld (25 dec 2026, Victors vraag). Wie met
+     een veeg teruggaat, ziet enkel de beweging van het toestel zelf. */
   if (!("onpagereveal" in window)) return;
   var KLUIS = "vvs-overgang", klik = null, kant = null, luik = false, tik = false;
-  var gsm = matchMedia("(max-width: 700px), (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)");
-  // zoals bij de wissel licht/donker: WebKit laat de vervaging van glas weg in het beeld
-  var webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent);
+  var gsm = matchMedia(gedeeld.KORT);
 
-  function rustig() { return d.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  // .overgang-dek: zoals bij de wissel licht/donker laat WebKit de vervaging van glas weg in het beeld
   function opruimen() {
     var el = cijfer(true);
     if (el) el.style.viewTransitionName = "";
@@ -132,12 +198,12 @@
 
   addEventListener("pageswap", function (e) {
     if (!e.viewTransition) return;
-    if (rustig() || (gsm.matches && !tik)) { e.viewTransition.skipTransition(); return; }
+    if (gedeeld.geenBeweging() || (gsm.matches && !tik)) { e.viewTransition.skipTransition(); return; }
     kant = e.activation && e.activation.entry ? map(e.activation.entry.url) : null;
     var el = gsm.matches && !luik ? null : cijfer(), r = el && el.getBoundingClientRect();
     var punt = r ? [r.left + r.width / 2, r.top + r.height / 2] : klik || [innerWidth / 2, innerHeight / 2];
     if (el) el.style.viewTransitionName = "aantal";
-    d.classList.toggle("overgang-dek", webkit);
+    d.classList.toggle("overgang-dek", gedeeld.webkit);
     try { sessionStorage.setItem(KLUIS, JSON.stringify({ x: punt[0], y: punt[1], n: !!el, van: map(location.href) })); } catch (f) {}
   });
 
@@ -148,7 +214,7 @@
   addEventListener("pagereveal", function (e) {
     var t = e.viewTransition;
     if (!t) return;
-    if (rustig()) { t.skipTransition(); return; }
+    if (gedeeld.geenBeweging()) { t.skipTransition(); return; }
     var van = null;
     try { van = JSON.parse(sessionStorage.getItem(KLUIS)); sessionStorage.removeItem(KLUIS); } catch (f) {}
     van = van || { x: innerWidth / 2, y: innerHeight / 2 };
@@ -156,7 +222,7 @@
     d.style.setProperty("--vx", van.x.toFixed(1) + "px");
     d.style.setProperty("--vy", van.y.toFixed(1) + "px");
     d.classList.add("overgang");
-    d.classList.toggle("overgang-dek", webkit);
+    d.classList.toggle("overgang-dek", gedeeld.webkit);
     /* "Terug naar mijn cv" leidt naar #portfolio. De site scrolt zacht (scroll-behavior),
        en dan zag je haar in de open cirkel van boven naar Portfolio glijden: hier meteen */
     var doel = location.hash && document.getElementById(location.hash.slice(1));
