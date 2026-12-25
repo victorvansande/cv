@@ -31,7 +31,7 @@
   if (!dlg || typeof dlg.showModal !== "function") return;
 
   const wortel = document.documentElement;
-  const rustig = () => matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
+  const { geenBeweging, zetAdres } = window.gedeeld; // ../overgang.js
 
   // de donkere paletten van style.css (.g-*); houd ze gelijk met daar
   const P = {
@@ -251,7 +251,7 @@
     dlg.style.setProperty("--acc", B.acc);
     // camerastoot op elke slag
     let slag = 0; for (const s of SLAGEN) if (s <= t) slag = s;
-    const stoot = rustig() ? 0 : .035 * (1 - eo(seg(t, slag, slag + .32)));
+    const stoot = geenBeweging() ? 0 : .035 * (1 - eo(seg(t, slag, slag + .32)));
     const kader = `scale(${1 + stoot})`;
     buhne.style.transform = kader;
 
@@ -327,17 +327,17 @@
     wortel.classList.add("reel-open");
     dlg.classList.remove("sluit");
     dlg.showModal();
-    if (window.zetAdres) window.zetAdres("stuk", "showreel");
+    zetAdres("stuk", "showreel");
     maat();
     // minder beweging: meteen het slotbeeld, stil; "Opnieuw" speelt hem af
-    T = rustig() ? EIND : 0; spelen = !rustig(); vorig = null; zetKnop();
+    T = geenBeweging() ? EIND : 0; spelen = !geenBeweging(); vorig = null; zetKnop();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(lus);
   }
   // zacht dicht, zoals de vensters met de referenties
   function sluit() {
     if (!dlg.open || dlg.classList.contains("sluit")) return;
     spelen = false;
-    if (rustig()) { dlg.close(); return; }
+    if (geenBeweging()) { dlg.close(); return; }
     dlg.classList.add("sluit");
     setTimeout(() => dlg.close(), 240);
   }
@@ -348,7 +348,7 @@
     spelen = false;
     dlg.classList.remove("sluit");
     wortel.classList.remove("reel-open");
-    if (window.zetAdres) window.zetAdres("stuk", null);
+    zetAdres("stuk", null);
   });
   speelKnop.addEventListener("click", () => {
     if (T >= EIND) T = 0;

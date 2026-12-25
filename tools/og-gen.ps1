@@ -1,9 +1,9 @@
-# Regenereert assets/og-image.jpg uit assets/og-source.html.
+# Regenereert assets/og-image.jpg uit bronnen/og-cv.html.
 # Render op 2x pixeldichtheid via headless Edge, daarna hoogwaardig terugschalen naar 1200x630.
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $assets = Join-Path $root "assets"
-$src = Join-Path $assets "og-source.html"
+$src = Join-Path $root "bronnen\og-cv.html"
 $tmpPng = Join-Path $assets "og-image-2x.png"
 $outJpg = Join-Path $assets "og-image.jpg"
 $edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"

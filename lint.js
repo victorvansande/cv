@@ -1,4 +1,7 @@
-/* Lint onder Contact: "Laten we samenwerken" op een golvende band in het
+/* ============================================================
+   Victor Van Sande - CV website  ·  lint onder Contact
+   ------------------------------------------------------------
+   "Laten we samenwerken" op een golvende band in het
    accent van Contact, die traag over de volle breedte loopt (eigen bouw naar
    de TextLoop van React Bits, variant "Lint" uit de voorstellen). Tekst langs
    een pad in svg; de band is een dikke lijn langs hetzelfde pad. De kleuren
@@ -11,21 +14,22 @@
    Te slepen (het lint volgt de vinger en loopt na het loslaten met die vaart
    verder, tot het terug op zijn eigen tempo zit); staat stil zolang de muis
    erop rust. Na het slepen opent een klik geen mail. Bij minder beweging staat
-   het stil (wel te slepen). Het rekent enkel als het in beeld is. */
+   het stil (wel te slepen). Het rekent enkel als het in beeld is.
+   ============================================================ */
 (() => {
+  "use strict";
   const host = document.querySelector(".lint");
   if (!host) return;
   const NS = "http://www.w3.org/2000/svg";
   const txtEl = host.querySelector(".lint-txt");
   const wortel = document.documentElement;
   const mq = matchMedia("(prefers-reduced-motion: reduce)");
-  const rustig = () => mq.matches || wortel.dataset.motion === "reduce";
+  const rustig = window.gedeeld.geenBeweging;
   const mk = (tag, at = {}) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
 
   const SNELHEID = 38; // px per seconde langs het pad
   const svg = mk("svg", { class: "lint-svg", "aria-hidden": "true", focusable: "false" });
   host.appendChild(svg);
-
 
   // Een golf als reeks korte lijnstukjes, wat ruimer dan het scherm zodat
   // de band aan beide kanten buiten beeld begint.
@@ -44,8 +48,15 @@
      (✦), dat hem te hard aan AI deed denken. Een vorm in svg en geen teken, zodat
      ze overal gelijk staat; de tekst laat er een witruimte voor, en zet() legt de
      pil op het pad, mee gedraaid met de golf. */
-  const pil = (h) => { const H = h * .62, B = H * .64, R = H * .14; return '<rect class="lint-pil" x="' + (-B / 2) + '" y="' + (-H / 2) + '" width="' + B + '" height="' + H + '" rx="' + R + '"/>'; };
-  let W = 0, tekst = "", tp = null, L = 1, off = 0, v = SNELHEID, vC = 0, padEl = null, padL = 0, vormen = [];
+  const pil = (h) => {
+    const H = h * .62, B = H * .64, R = H * .14;
+    return '<rect class="lint-pil" x="' + (-B / 2) + '" y="' + (-H / 2) + '" width="' + B + '" height="' + H + '" rx="' + R + '"/>';
+  };
+  let W = 0, tekst = "";                          // breedte en tekst waarvoor het lint gebouwd is
+  let padEl = null, padL = 0;                     // het pad en zijn lengte
+  let woorden = null, vormen = [];                // de herhalingen: textPath en pil
+  let L = 1, pilPlek = 0;                         // lengte van één herhaling, en de plaats van de pil daarin
+  let off = 0, v = SNELHEID;                      // verschuiving en huidige vaart
   const bouw = (forceer) => {
     const w = host.clientWidth, t = (txtEl.textContent || "").trim().toUpperCase();
     if (!w || (!forceer && w === W && t === tekst)) return;
@@ -68,24 +79,24 @@
     meet.textContent = tekst; svg.appendChild(meet);
     const tl = meet.getComputedTextLength() || tekst.length * 22 * s; meet.remove();
     const gat = 88 * s;
-    L = tl + gat; vC = tl + gat / 2;
+    L = tl + gat; pilPlek = tl + gat / 2;
     padEl = pad; padL = pad.getTotalLength();
     const n = Math.ceil(padL / L) + 2;
-    tp = []; vormen = [];
+    woorden = []; vormen = [];
     for (let k = 0; k < n; k++) {
       const tx = mk("text", { class: "lint-tekst", "font-size": 44 * s, "letter-spacing": 0.6, dy: "0.36em" });
       const t = mk("textPath", { href: "#lint-pad" }); t.textContent = tekst;
-      tx.appendChild(t); svg.appendChild(tx); tp.push(t);
+      tx.appendChild(t); svg.appendChild(tx); woorden.push(t);
       const g = mk("g", { class: "lint-vorm" }); g.innerHTML = pil(44 * s); svg.appendChild(g); vormen.push(g);
     }
     zet();
   };
   const zet = () => {
-    if (!tp) return;
+    if (!woorden) return;
     const o = ((off % L) + L) % L;
-    tp.forEach((t, k) => t.setAttribute("startOffset", (o - L + k * L).toFixed(2)));
+    woorden.forEach((t, k) => t.setAttribute("startOffset", (o - L + k * L).toFixed(2)));
     vormen.forEach((g, k) => {
-      const p = o - L + k * L + vC;
+      const p = o - L + k * L + pilPlek;
       if (p < 0 || p > padL - 1) { g.setAttribute("visibility", "hidden"); return; }
       const a = padEl.getPointAtLength(p), b = padEl.getPointAtLength(p + 1);
       const r = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
@@ -139,7 +150,9 @@
   new ResizeObserver(() => bouw()).observe(host);
   // pas als de letter binnen is kloppen de maten: anders stond de pil, gemeten in
   // de terugvalletter, na het laden midden in de tekst
-  if (document.fonts) { document.fonts.ready.then(() => bouw(true)); document.fonts.addEventListener?.("loadingdone", () => bouw(true)); }
+  if (document.fonts) {
+    document.fonts.ready.then(() => bouw(true));
+    document.fonts.addEventListener?.("loadingdone", () => bouw(true));
+  } else bouw(true);
   addEventListener("cv-layout", () => bouw());
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => bouw(true));
 })();

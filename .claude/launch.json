@@ -16,7 +16,7 @@
     {
       "name": "cv-windows",
       "runtimeExecutable": "powershell",
-      "runtimeArgs": ["-ExecutionPolicy", "Bypass", "-File", "serve.ps1"],
+      "runtimeArgs": ["-ExecutionPolicy", "Bypass", "-File", "tools/serve.ps1"],
       "port": 5180
     }
   ]

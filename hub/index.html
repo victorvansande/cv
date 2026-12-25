@@ -19,17 +19,17 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" href="assets/icons/favicon.svg?v=1" type="image/svg+xml" />
-  <link rel="icon" href="assets/icons/favicon-32.png?v=1" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=1" />
+  <link rel="icon" href="../assets/icons/favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="icon" href="../assets/icons/favicon-32.png?v=2" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png?v=2" />
 
   <!-- Ook 700 (de tellertjes in de filters): met de terugvalletter brak die rij op
        768 px op twee regels en sprong de pagina 48 px (audit dec 2026). -->
-  <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/big-shoulders-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="style.css?v=32" />
+  <link rel="preload" href="../fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/big-shoulders-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../fonts/fonts.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=33" />
 
   <!-- De overgang van en naar het cv (overgang.js, gedeeld): geen defer, want ze moet
        luisteren voor het eerste beeld. De titel hoort dan al in de pagina te staan. -->
@@ -249,7 +249,6 @@
         </div>
       </article>
 
-      <!-- Breed (dec 2026): met dertien projecten bleef er anders een gat in het raster van twee kolommen. -->
       <article id="p-fitness" class="kaart" data-cat="app gsm" data-gsm="fitness/" data-qr="fitness" style="--a:#f0906a; --a-l:#a8492b">
         <figure class="k-beeld k-gsm">
           <div class="gsm" style="--sb:#fbf2e3">
@@ -316,8 +315,7 @@
         </div>
       </article>
 
-      <!-- Het cv staat als laatste (Victors vraag, 21 dec 2026): wie hier komt, kent het al.
-           Als brede kaart sluit het ook het raster van twee kolommen af. -->
+      <!-- Het cv staat als laatste (Victors vraag, 21 dec 2026): wie hier komt, kent het al. -->
       <article id="p-cv" class="kaart sluit" data-cat="werk" style="--a:#e0a870; --a-l:#975d22">
         <figure class="k-beeld">
           <picture><source type="image/webp" srcset="assets/shots/cv-600.webp 600w, assets/shots/cv-1200.webp 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, (max-width: 900px) 60vw, 50vw" /><img src="assets/shots/cv-1200.jpg" srcset="assets/shots/cv-600.jpg 600w, assets/shots/cv-1200.jpg 1200w" sizes="(max-width: 700px) 96px, (max-width: 760px) 100vw, (max-width: 900px) 60vw, 50vw" width="1200" height="750" loading="lazy" alt="De openingspagina van het cv: de naam met het portret bij een zonsverduistering." data-en-alt="The opening page of the CV: the name with the portrait beside a solar eclipse." /></picture>
@@ -368,6 +366,6 @@
     <p class="voet-klein" data-en="Last updated Dec 2026.">Laatst bijgewerkt dec 2026.</p>
   </footer>
 
-  <script src="main.js?v=19" defer></script>
+  <script src="main.js?v=20" defer></script>
 </body>
 </html>

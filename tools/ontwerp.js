@@ -15,6 +15,7 @@ const VRIJ = [
   ["calc(", "berekend"],
   ["cubic-bezier(.3, 1", "veer: het tandwiel"],
   [".a11y-row .sw", "veer en schaduw van de schakelaars, naar SquishSwitch van React Bits"],
+  ["0 1px 2px rgb(0 0 0 / .2)", "de knop van diezelfde schakelaars"], ["cubic-bezier(.34, 1.56", "de veer van die knop"],
   ["cubic-bezier(.2, .7, 0, 1)", "de hero die op haar plaats zakt"],
   ["cubic-bezier(.65, 0", "de eclips"], ["cubic-bezier(.55, 0", "de menuknop"], ["cubic-bezier(.4, 0, 1", "een venster dat sluit"],
   ["cqw", "het gsm-kader op de hub"],
@@ -47,10 +48,10 @@ for (const f of ["style.css", "hub/style.css", "portfolio/style.css"]) {
 }
 // een schuin kernwoord als accent in een kop of ondertitel (gewoon schuin in de tekst mag)
 const KOP = /<(h[1-6])\b[^>]*>(?:(?!<\/\1>).)*<(em|i|cite)\b[^>]*>\s*[^\s<]|class="[^"]*\bsec-sub\b[^"]*"[^>]*>(?:(?!<\/p>).)*<(em|i|cite)\b[^>]*>\s*[^\s<]|^\s*\w+_(h2|titel|title)\w*: `[^`]*<(em|i|cite)\b/;
-for (const f of ["index.html", "i18n.js", "hub/index.html", "portfolio/index.html", "404.html", "cv-print.html", "cv-print-en.html", "cv-print-ats.html"])
+for (const f of ["index.html", "i18n.js", "hub/index.html", "portfolio/index.html", "404.html", "bronnen/cv-print.html", "bronnen/cv-print-en.html", "bronnen/cv-print-ats.html"])
   fs.readFileSync(path.join(wortel, f), "utf8").split("\n").forEach((r, i) => { if (KOP.test(r)) meld(f, i + 1, "schuin woord in een kop of ondertitel: nooit als accent", r); });
 // rechte apostrofs in tekst die een bezoeker ziet
-for (const f of ["index.html", "hub/index.html", "portfolio/index.html", "404.html", "cv-print.html", "cv-print-en.html"]) {
+for (const f of ["index.html", "hub/index.html", "portfolio/index.html", "404.html", "bronnen/cv-print.html", "bronnen/cv-print-en.html"]) {
   const t = fs.readFileSync(path.join(wortel, f), "utf8").replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>/g, (c) => c.replace(/[^\n]/g, " "));
   t.split("\n").forEach((r, i) => { if (/\w'\w/.test(r.replace(/<[^>]*>/g, "")) || /(?:alt|aria-label|title|data-en[\w-]*)="[^"]*\w'\w/.test(r)) meld(f, i + 1, "rechte apostrof: gebruik ’", r); });
 }

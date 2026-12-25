@@ -1,12 +1,37 @@
 /* ============================================================
    Victor Van Sande - CV website  ·  interacties
    ------------------------------------------------------------
-   Bewust weinig: de taalwissel, de
-   instellingen, de lichtbak en het voorproefvenster. Alles staat open in
-   de html, dus de pagina is ook zonder javascript volledig leesbaar.
+   Alles staat open in de html, dus de pagina is ook zonder javascript volledig
+   leesbaar. Wat hier staat, voegt enkel iets toe. In deze volgorde:
+   - gedeelde hulpjes
+   - menu, titels die hun kolom vullen, de hero (hoogte, portret in een pil)
+   - referenties, mailkeuze, de achtergrond die verkleurt
+   - taal, adressen, instellingen, het briefje bij de downloadknop
+   - duur bij periodes, "Laatst bijgewerkt", licht en donker
+   - naar boven, het hoofdstuk in beeld, foto's die nog laden of niet laden
+   - lichtbak, fotogalerij, masterproef, citaten
+   - labels bij de icoonknoppen, links naar een app, de downloadknop
+   Wat enkel op gsm geldt, staat in gsm.js; wat het cv met de hub en de portfolio
+   deelt, in overgang.js; het lint onder Contact in lint.js.
    ============================================================ */
 (() => {
   "use strict";
+
+  /* ---- Gedeelde hulpjes ---- */
+  const wortel = document.documentElement;
+  const isEn = () => wortel.lang === "en";
+  // uitleg bij elk in overgang.js, dat ook de hub en de portfolio laden
+  const { LIGGEND, KORT, webkit, geenBeweging, zetAdres, tikMeteen } = window.gedeeld;
+  // klaar zodra de lettertypes er zijn: wie letters meet, wacht hierop. Een functie, want de
+  // browser begint een nieuwe belofte zodra er nog een lettertype geladen wordt
+  const letters = () => document.fonts ? document.fonts.ready : Promise.resolve();
+  // localStorage kan geblokkeerd zijn (privévenster, instellingen): dan blijft het bij dit bezoek
+  const lees = (sleutel) => { try { return localStorage.getItem(sleutel); } catch (e) { return null; } };
+  const bewaar = (sleutel, waarde) => { try { localStorage.setItem(sleutel, waarde); } catch (e) {} };
+  const navBalk = document.querySelector(".nav");
+  const navHoogte = () => (navBalk ? navBalk.offsetHeight : 0);
+  // de uitloop van grote vlakken, gelijk aan --ease-glij in style.css
+  const GLIJ = "cubic-bezier(.32, .72, 0, 1)";
 
   /* ---- Mobiel menu ---- */
   const burger = document.querySelector(".burger");
@@ -26,13 +51,6 @@
       a.addEventListener("click", () => zetMenu(false)));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") zetMenu(false); });
   }
-
-  const wortel = document.documentElement;
-  /* De korte versie: smalle schermen, en een gsm die ligt (breed maar laag, met een vinger).
-     Dezelfde voorwaarden staan in style.css ("Gsm"), gsm.js en hub/main.js. */
-  const LIGGEND = "(min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)";
-  const KORT = "(max-width: 700px), " + LIGGEND;
-  const geenBeweging = () => matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
 
   /* ---- Sectietitels die hun kolom vullen ----
      Elke titel krijgt precies de lettergrootte waarbij hij 36 px voor de tekst ernaast
@@ -57,14 +75,15 @@
      letters zelf: een onzichtbaar meetpunt geeft de onderlijn (baseline) van
      een regel, het canvas de hoogte van een hoofdletter. Enkel als titel en
      tekst naast elkaar staan; anders blijft de gewone opmaak. */
-  const meetLijn = (el, aanBegin) => {
+  const meetPunt = (el, aanBegin, meet) => {
     const p = document.createElement("span");
     p.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
     if (aanBegin) el.insertBefore(p, el.firstChild); else el.appendChild(p);
-    const y = p.getBoundingClientRect().bottom;
+    const y = meet(p);
     p.remove();
     return y;
   };
+  const meetLijn = (el, aanBegin) => meetPunt(el, aanBegin, (p) => p.getBoundingClientRect().bottom);
   const kapHoogte = (el) => {
     const cs = getComputedStyle(el);
     const c = kapHoogte.c || (kapHoogte.c = document.createElement("canvas").getContext("2d"));
@@ -92,39 +111,35 @@
       else if (tekort < -1 && marge + tekort >= 4) laatste.style.marginTop = (marge + tekort).toFixed(1) + "px";
     }
   });
-  /* ---- Hero: de tekst ernaast bovenaan uitgelijnd op de naam ----
-     Zoals bij de sectietitels: de bovenkant van de hoofdletters van de eerste
-     regel ("Communicatiewetenschapper.") op die van "VICTOR". Gemeten met
-     offsetTop, dat transformaties negeert, zodat een animatie de meting
-     nooit verstoort.
-     Enkel als de tekst naast de naam staat (niet op gsm of in halve vensters). */
+  /* ---- Hero en Contact: de tekst ernaast bovenaan uitgelijnd op de titel ----
+     Zoals bij de sectietitels: de bovenkant van de hoofdletters van de eerste regel
+     rechts ("Ik schrijf, ontwerp en organiseer." en "Ik sta open…") op die van "VICTOR"
+     en van de titel van Contact. Gemeten met offsetTop, dat transformaties negeert, zodat
+     een animatie de meting nooit verstoort. Enkel als de twee naast elkaar staan (niet op
+     gsm of in halve vensters). */
   const absY = (el) => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
-  const basislijn = (el) => {
-    const p = document.createElement("span");
-    p.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-    el.insertBefore(p, el.firstChild);
-    const y = absY(p); p.remove();
-    return y;
+  const kapLijn = (el) => meetPunt(el, true, absY) - kapHoogte(el);
+  const lijnNaast = (titel, zij, lead) => {
+    if (!titel || !zij || !lead || zij === titel) return;
+    zij.style.alignSelf = ""; zij.style.marginTop = ""; titel.style.alignSelf = "";
+    if (zij.offsetLeft < titel.offsetLeft + titel.offsetWidth * 0.5) return; // onder elkaar
+    // beide bovenaan in hun rij: met de titel onderaan (align-items: end) groeide
+    // de rij mee met de marge en zakte de titel evenveel
+    zij.style.alignSelf = "start"; titel.style.alignSelf = "start";
+    zij.style.marginTop = (kapLijn(titel) - kapLijn(lead)).toFixed(1) + "px";
   };
-  const heroLijn = () => {
-    const naam = document.querySelector(".hero-name"), zij = document.querySelector(".hero-side");
-    const lead = zij && zij.querySelector(".hero-lead");
-    if (!naam || !lead) return;
-    zij.style.alignSelf = ""; zij.style.marginTop = ""; naam.style.alignSelf = "";
-    if (zij.offsetLeft < naam.offsetLeft + naam.offsetWidth * 0.5) return; // onder elkaar
-    // beide bovenaan in hun rij: met de naam onderaan (align-items: end) groeide
-    // de rij mee met de marge en zakte de naam evenveel
-    zij.style.alignSelf = "start"; naam.style.alignSelf = "start";
-    const verschil = (basislijn(naam) - kapHoogte(naam)) - (basislijn(lead) - kapHoogte(lead));
-    zij.style.marginTop = verschil.toFixed(1) + "px";
+  const heroLijn = () => lijnNaast(document.querySelector(".hero-name"), document.querySelector(".hero-side"), document.querySelector(".hero-side .hero-lead"));
+  const contactLijn = () => {
+    const zij = document.querySelector(".contact > :last-child");
+    lijnNaast(document.querySelector(".contact-title"), zij, zij && zij.querySelector(".sec-lead"));
   };
   /* ---- Hero schermvullend ----
      (23 dec 2026, Victors keuze B; de staat ervoor is commit 51249e7.) Het zwarte
      kader is minstens zo hoog als het scherm onder de menubalk min een strook van
      56 px, zodat "In één oogopslag" nog net verschijnt. Het scherm meet een vast
      element van 100svh: op iOS springt innerHeight mee met de adresbalk.
-     Boven 1180 px (en in een liggend venster vanaf 901 px, zie style.css) schaalt de foto met het kader, maar nooit zo groot dat de
-     onderkant van de sikkel (52 % van de fotohoogte, gerekend vanaf de bovenrand
+     Boven 1180 px (en in een liggend venster vanaf 901 px, zie style.css) schaalt de foto
+     met het kader, maar nooit zo groot dat de onderkant van de sikkel (52 % van de fotohoogte, gerekend vanaf de bovenrand
      van het kader) dichter dan 44 px bij de naam en de tekst komt. Daaronder
      staat de foto bovenaan en groeit ze tot het kader vol is (--hb-p); de css
      rekent daarmee de opvulling boven de naam (r keer de fotohoogte).
@@ -158,8 +173,7 @@
     const hb = document.querySelector(".hb"), beeld = hb && hb.querySelector(".hb-beeld");
     const hero = hb && hb.querySelector(".hero"), img = beeld && beeld.querySelector("img");
     if (!img || !hero) return;
-    const nav = document.querySelector(".nav");
-    const kader = Math.max(0, hbPeil.offsetHeight - (nav ? nav.offsetHeight : 0) - meetBalk());
+    const kader = Math.max(0, hbPeil.offsetHeight - navHoogte() - meetBalk());
     hb.style.setProperty("--hb-min", kader + "px");
     ["--hb-p", "--hb-h", "--hb-y", "--hb-o"].forEach((k) => hb.style.removeProperty(k));
     const tekst = hero.offsetHeight - parseFloat(getComputedStyle(hero).paddingTop);
@@ -180,23 +194,8 @@
     const P0 = img.offsetHeight, P = (kader - tekst) / r;
     if (P > P0 + 1) hb.style.setProperty("--hb-p", Math.round(P) + "px");
   };
-  /* Contact lijnt zoals de hero: de bovenkant van de hoofdletters van de
-     eerste regel rechts ("Ik sta open…") op die van de titel. Enkel als ze
-     naast elkaar staan (boven 1180 px); daaronder staan ze onder elkaar. */
-  const contactLijn = () => {
-    const titel = document.querySelector(".contact-title"), zij = document.querySelector(".contact > :last-child");
-    const lead = zij && zij.querySelector(".sec-lead");
-    if (!titel || !lead || zij === titel) return;
-    zij.style.alignSelf = ""; zij.style.marginTop = ""; titel.style.alignSelf = "";
-    if (zij.offsetLeft < titel.offsetLeft + titel.offsetWidth * 0.5) return; // onder elkaar
-    zij.style.alignSelf = "start"; titel.style.alignSelf = "start";
-    const verschil = (basislijn(titel) - kapHoogte(titel)) - (basislijn(lead) - kapHoogte(lead));
-    zij.style.marginTop = verschil.toFixed(1) + "px";
-  };
   // Meet nooit iets dat verborgen is: zo'n meting geeft 0, en de tekst komt dan te hoog.
-  const koppen = () => {
-    pasTitels(); lijnKoppen(); heroLijn(); heroVul(); contactLijn();
-  };
+  const koppen = () => { pasTitels(); lijnKoppen(); heroLijn(); heroVul(); contactLijn(); };
   /* Wie via een link naar een sectie komt, of op gsm vanaf de portfolio of de hub: pas tonen
      als alles op zijn plaats staat (.komt-aan, script in de kop). Het meten hierboven maakt
      de hero hoger of lager, dus daarna nog eens naar de sectie, tenzij je zelf al scrolde.
@@ -209,8 +208,7 @@
     if (doel) doel.scrollIntoView({ behavior: "instant", block: "start" });
     wortel.classList.remove("komt-aan");
   };
-  const letters = document.fonts ? document.fonts.ready : Promise.resolve();
-  letters.then(koppen).then(komAan);
+  letters().then(koppen).then(komAan);
   addEventListener("resize", koppen);
   addEventListener("cv-layout", koppen);
   // de plaats voor het thuisstreepje kwam later: bovenaan meteen, en verderop pas als Safari klaar is met schuiven
@@ -257,7 +255,7 @@
        afdruk blijft daarom hoogstens 300 px, scherp genoeg en zo bedoeld (Victors vraag). */
     pil.addEventListener("click", () => {
       if (document.querySelector(".afdruk")) return;
-      const stil = matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
+      const stil = geenBeweging();
       const r = pil.getBoundingClientRect();
       const rand = 10, onder = 30;                       // rand van het papier, onderaan iets breder
       const z = Math.round(Math.min(300, innerWidth * 0.7, (innerHeight - 120) * 0.75));
@@ -289,9 +287,9 @@
       Object.assign(kaart.style, open, papier, { boxSizing: "border-box", position: "absolute" });
       im.style.objectPosition = "41% 33%";
       document.body.append(laag, kaart);
-      const duur = stil ? 0 : 480, ease = "cubic-bezier(.32, .72, 0, 1)";
-      kaart.animate([{ ...opPil(r), ...vol }, { ...open, ...papier }], { duration: duur, easing: ease });
-      im.animate([{ objectPosition: uitsnede() }, { objectPosition: "41% 33%" }], { duration: duur, easing: ease });
+      const duur = stil ? 0 : 480;
+      kaart.animate([{ ...opPil(r), ...vol }, { ...open, ...papier }], { duration: duur, easing: GLIJ });
+      im.animate([{ objectPosition: uitsnede() }, { objectPosition: "41% 33%" }], { duration: duur, easing: GLIJ });
       pil.style.visibility = "hidden";
       requestAnimationFrame(() => { laag.classList.add("aan"); kaart.classList.add("aan"); });
       let dicht = false;
@@ -311,18 +309,16 @@
       document.addEventListener("keydown", toets);
     });
     const KOPX = 0.41, KOP = 0.33;          // plaats van het hoofd in de foto (0 tot 1)
-    const ZOOM = 1;                         // zo ver mogelijk uitgezoomd: de foto vult net de breedte van de pil
     const meet = document.createElement("canvas").getContext("2d");
     const zet = () => {
       const cs = getComputedStyle(h1);
       meet.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
       const m = meet.measureText("VICTOR");
       const kap = m.actualBoundingBoxAscent, asc = m.fontBoundingBoxAscent;
-      // enkel de tekst van de naam zelf meten, niet de verborgen tekst voor schermlezers
       const regels = [], rects = [];
       const tw = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
       for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-        if (!n.textContent.trim() || n.parentElement.closest(".sr-tekst")) continue;
+        if (!n.textContent.trim()) continue;
         const r = document.createRange(); r.selectNodeContents(n);
         rects.push(...r.getClientRects());
       }
@@ -345,8 +341,9 @@
       pil.style.height = hoog.toFixed(1) + "px";
       // de hoeken groeien mee met de hoogte, zodat ze op elk scherm even zacht ogen
       pil.style.setProperty("--pr", (hoog * 0.14).toFixed(1) + "px");
-      // het hoofd zo centraal als de foto toelaat, zonder dat er rand zichtbaar wordt
-      const z = Math.max(breed, hoog) * ZOOM;
+      // de foto vult net de breedte van de pil (zo ver mogelijk uitgezoomd), met het hoofd
+      // zo centraal als ze toelaat, zonder dat er rand zichtbaar wordt
+      const z = Math.max(breed, hoog);
       const kl = (v, min) => Math.min(0, Math.max(min, v));
       img.style.width = img.style.height = z.toFixed(1) + "px";
       img.style.left = kl(breed / 2 - KOPX * z, breed - z).toFixed(1) + "px";
@@ -354,15 +351,12 @@
       pil.classList.add("toon");
     };
     const plan = () => requestAnimationFrame(zet);
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(plan);
+    letters().then(plan);
     addEventListener("resize", plan);
     addEventListener("cv-layout", plan);
     // enkel op de klasse reageren, niet op elke wijziging in de style van <html>
     new MutationObserver(plan).observe(wortel, { attributes: true, attributeFilter: ["class"] });
   })();
-
-  /* (De lichte vlek die op de knoppen de cursor volgde, is weg: Victors vraag,
-     nov 2026. Het korrelige verloop zelf zit volledig in css.) */
 
   /* ---- Foto's op een touchscherm: kleur in het midden ----
      Zonder muis is er geen hover, en bleven de grote foto's gedempt. Hier
@@ -459,7 +453,7 @@
     const open = (a, x) => {
       sluit(false);
       const adres = decodeURIComponent(a.getAttribute("href").replace(/^mailto:/i, "").split("?")[0]);
-      const t = T[document.documentElement.lang === "en" ? "en" : "nl"];
+      const t = T[isEn() ? "en" : "nl"];
       const enc = encodeURIComponent(adres);
       menu = document.createElement("div");
       menu.className = "mailkeuze";
@@ -531,21 +525,16 @@
   })();
 
   /* ---- Tijdens het scrollen reageert de pagina niet op de muis (dec 2026) ----
-     Victor vond het scrollen soms vreemd: plots sneller, of het stokte. Gemeten:
-     scrol je met het wiel terwijl de muis stil op de pagina staat, dan schuiven
-     foto's, waaiers en carrousels onder de cursor door. Elke foto zoomt dan in
-     (hover), een waaier waaiert open, en een opengeklapte carrousel vangt het wiel
-     (wielStappen in de vroegere galerij.js, tot dec 2026): de pagina stopte plots en ging pas verder als de
-     carrousel voorbij was. Zolang er gescrold wordt, ligt daarom een onzichtbaar
-     schild over de pagina (.scrol-schild, onder de menubalk): het wiel blijft bij
-     de pagina, er start geen hover en de browser hoeft niets opnieuw te tekenen.
-     160 ms na de laatste beweging verdwijnt het; wie stilstaat boven een carrousel
-     en dan het wiel draait, draait de carrousel zoals voorheen. Eerst stond hier
-     een klasse op <html> met pointer-events: none op de inhoud: dat herrekende bij
-     elk begin van het scrollen de stijl van de hele pagina, en het schild meet
-     beter (de traagste 5 % van de beelden 17 ms in plaats van 23). Niet zolang een
-     muisknop ingedrukt is (tekst selecteren terwijl de pagina meescrolt, de
-     scrollbalk slepen), en enkel met een muis. */
+     Victor vond het scrollen soms vreemd: plots sneller, of het stokte. Gemeten: scrol je
+     met het wiel terwijl de muis stil op de pagina staat, dan schuiven foto's en waaiers
+     onder de cursor door, zoomt elke foto in en waaiert elke waaier open. Zolang er
+     gescrold wordt, ligt daarom een onzichtbaar schild over de pagina (.scrol-schild, onder
+     de menubalk): er start geen hover en de browser hoeft niets opnieuw te tekenen. 160 ms
+     na de laatste beweging verdwijnt het. Eerst stond hier een klasse op <html> met
+     pointer-events: none op de inhoud: dat herrekende bij elk begin van het scrollen de
+     stijl van de hele pagina, en het schild meet beter (de traagste 5 % van de beelden
+     17 ms in plaats van 23). Niet zolang een muisknop ingedrukt is (tekst selecteren
+     terwijl de pagina meescrolt, de scrollbalk slepen), en enkel met een muis. */
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     let scrolTik = 0, aan = false, knopIn = false;
     const schild = document.createElement("div");
@@ -569,8 +558,7 @@
      oklab (de css doet het mengen met color-mix). De menging loopt over een halve
      schermhoogte (hoogstens 420 px), gecentreerd op het moment dat de grens het
      midden van het scherm passeert, met een smoothstep zodat begin en einde zacht
-     zijn. Scrol je terug, dan loopt de kleur mee terug. Dit vervangt vloei(), het
-     verloop bovenaan elke sectie. Alle lichte (en alle donkere) achtergronden zijn
+     zijn. Scrol je terug, dan loopt de kleur mee terug. Alle lichte (en alle donkere) achtergronden zijn
      even helder, dus de tekst blijft overal even leesbaar, ook in een mengtint.
      Enkel de laag en de menubalk krijgen de kleuren (--bg-a, --bg-b, --bg-t): een
      eigenschap op <html> zou bij elk beeld de stijl van de hele pagina herrekenen.
@@ -583,12 +571,11 @@
     const laag = document.createElement("div");
     laag.className = "bg-laag"; laag.setAttribute("aria-hidden", "true");
     document.body.prepend(laag);
-    const nav = document.querySelector(".nav");
     let kleuren = [];
     const leesKleuren = () => { kleuren = blokken.map((b) => getComputedStyle(b).getPropertyValue("--g-bg").trim()); };
     // wie mee verkleurt: de laag zelf, het glas van de menubalk, "Naar boven" en de
     // grond onder de foto van Contact. De luiken en de panelen zijn doorschijnend.
-    const mee = [laag, nav, document.querySelector(".naar-boven")];
+    const mee = [laag, navBalk, document.querySelector(".naar-boven")];
     const grondOnder = document.querySelector(".ct-inhoud .contact"); // enkel op gsm, zie "Contact in de foto" in style.css
     const onderaan = document.querySelector(".balk"); // enkel voor zijn tint tijdens de overgang naar een andere pagina (WebKit, style.css)
     const gsm = matchMedia(KORT); // daar kleeft de balk met de hoofdstukken onderaan
@@ -615,12 +602,12 @@
        met de hoofdstukken. Dat strookje ligt
        over de onderkant van de balk: een tik erop gaat door naar de link eronder. Enkel op
        iPhone en iPad; hier niet te testen. */
-    const appel = /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent) && navigator.maxTouchPoints > 0;
+    const appel = webkit && navigator.maxTouchPoints > 0;
     const staal = appel && Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
     const stroken = {};
     let strookWacht = 0;
     const alsGlas = (rgb) => {
-      const g = getComputedStyle(nav).getPropertyValue("--glas");
+      const g = getComputedStyle(navBalk).getPropertyValue("--glas");
       const [s, c, h] = ["saturate", "contrast", "brightness"].map((n) => parseFloat((g.match(new RegExp(n + "\\(([\\d.]+)")) || [0, 1])[1]));
       const knip = (v) => Math.min(1, Math.max(0, v)), p = rgb.map((v) => v / 255);
       const grijs = 0.213 * p[0] + 0.715 * p[1] + 0.072 * p[2], deel = wortel.dataset.mode === "light" ? 0.5 : 0.48;
@@ -647,8 +634,8 @@
       staal.fillStyle = getComputedStyle(document.body).backgroundColor;
       staal.fillRect(0, 0, 1, 1);
       const rgb = [...staal.getImageData(0, 0, 1, 1).data].slice(0, 3);
-      legStrook("boven", nav ? alsGlas(rgb) : rgb);
-      legStrook("onder", gsm.matches && nav ? alsGlas(rgb) : null);
+      legStrook("boven", navBalk ? alsGlas(rgb) : rgb);
+      legStrook("onder", gsm.matches && navBalk ? alsGlas(rgb) : null);
     };
     let vorig = "", vlakGrond = "";
     // de panelen: een diepere tint van de grond in beeld (css onder "Paneel"), één keer per hoofdstuk
@@ -695,7 +682,7 @@
     leesKleuren();
     wortel.classList.add("levend");
     kleur();
-    if (document.fonts) document.fonts.ready.then(plan);
+    letters().then(plan);
   })();
 
   /* ---- Cijfers in de schrijfwijze van de taal ----
@@ -703,13 +690,12 @@
      (10.000 en 10,000; 4,5 en 4.5) en een achtervoegsel ("33 %" en "33%"). Tot dec 2026
      klapten de cijfers bij het in beeld komen om als een vertrekbord. Dat is weg
      (Victors vraag: de site mag geen "animatie-ding" zijn), zie ONTWERP.md. */
-  const telTaal = () => (document.documentElement.lang === "en" ? "en" : "nl");
   const hertelGetallen = () => document.querySelectorAll("[data-count]").forEach((el) => {
-    el.textContent = parseFloat(el.dataset.count).toLocaleString(telTaal())
-      + ((telTaal() === "en" && el.dataset.suffixEn !== undefined ? el.dataset.suffixEn : el.dataset.suffix) || "");
+    el.textContent = parseFloat(el.dataset.count).toLocaleString(isEn() ? "en" : "nl")
+      + ((isEn() && el.dataset.suffixEn !== undefined ? el.dataset.suffixEn : el.dataset.suffix) || "");
   });
 
-  /* ---- Language switch (NL / EN) ---- */
+  /* ---- Taalwissel ---- */
   const I18N = (window.I18N && window.I18N.en) || {};
   // de taalkeuze staat in de instellingen: twee knoppen, Nederlands en English
   const taalKnoppen = document.querySelectorAll(".taal-keuze [data-lang]");
@@ -735,7 +721,7 @@
      (per bestand, uit I18N.enAlt), de data-alt van de diplomaknoppen, en de
      aria-labels van knoppen zonder zichtbare tekst (uit I18N.enAria). Het
      Nederlands wordt één keer bewaard, zodat terugschakelen het exact herstelt.
-     Ook knoppen die later gebouwd worden (galerijen) krijgen dit mee, want
+     Ook knoppen die dit script zelf bouwt (de citaten) krijgen dit mee, want
      dit loopt bij elke wissel opnieuw over de hele pagina. */
   const vertaalLabels = (en) => {
     const altEn = (window.I18N && window.I18N.enAlt) || {}, ariaEn = (window.I18N && window.I18N.enAria) || {};
@@ -751,19 +737,10 @@
       if (e) b.dataset.alt = en ? e : b.dataset.nlDataAlt;
     });
     document.querySelectorAll("[aria-label]").forEach((el) => {
-      if (el.classList.contains("mode-toggle")) return;  // die zetten hun eigen label
-      if (el.dataset.nlAria === undefined) {
-        // een knop die in het Engels gebouwd werd (galerij bij een Engelse start): terug naar zijn Nederlandse sleutel
-        let nl = el.getAttribute("aria-label");
-        const terug = Object.keys(ariaEn).find((k) => ariaEn[k] === nl);
-        if (terug) nl = terug;
-        const foto = /^Photo (\d+)$/.exec(nl);
-        if (foto) nl = "Foto " + foto[1];
-        el.dataset.nlAria = nl;
-      }
-      const nl = el.dataset.nlAria, foto = /^Foto (\d+)$/.exec(nl);
-      const e = ariaEn[nl] || (foto ? "Photo " + foto[1] : null);
-      if (e) el.setAttribute("aria-label", en ? e : nl);
+      if (el.classList.contains("mode-toggle")) return;  // die zet zijn eigen label
+      if (el.dataset.nlAria === undefined) el.dataset.nlAria = el.getAttribute("aria-label");
+      const e = ariaEn[el.dataset.nlAria];
+      if (e) el.setAttribute("aria-label", en ? e : el.dataset.nlAria);
     });
     // de tooltips (title) van de knoppen in de menubalk, uit dezelfde lijst
     document.querySelectorAll("[title]").forEach((el) => {
@@ -771,38 +748,22 @@
       const e = ariaEn[el.dataset.nlTitle];
       if (e) el.setAttribute("title", en ? e : el.dataset.nlTitle);
     });
-    document.querySelectorAll('[aria-roledescription="carrousel"], [aria-roledescription="carousel"]').forEach((el) =>
-      el.setAttribute("aria-roledescription", en ? "carousel" : "carrousel"));
   };
-  // de galerijen bouwen hun knoppen pas na deze code: één keer opnieuw zodra alles staat
-  addEventListener("load", () => vertaalLabels(document.documentElement.lang === "en"));
+  // de citaten bouwen hun knoppen pas na deze code: één keer opnieuw zodra alles staat
+  addEventListener("load", () => vertaalLabels(isEn()));
 
-  /* ---- Deelbare adressen (dec 2026, Victors akkoord) ----
-     Het adres in de balk volgt wat je bekijkt, zodat je het zo kunt doorsturen:
-     ?lang=en (Engels, gelezen in de kop van index.html). Een stuk uit de portfolio
-     (?stuk=...) staat op portfolio/; diezelfde kop stuurt oude links daarheen door.
-     replaceState, geen pushState: de knop Terug van de browser blijft naar de vorige
-     pagina gaan. */
-  const zetAdres = (naam, waarde) => {
-    try {
-      const u = new URL(location.href);
-      if (waarde == null) u.searchParams.delete(naam); else u.searchParams.set(naam, waarde);
-      if (u.href !== location.href) history.replaceState(history.state, "", u);
-    } catch (e) {}
-  };
-
-  // bewaar: enkel als de bezoeker zelf koos. Een taal die uit de browser volgt, wordt
+  // eigen: enkel als de bezoeker zelf koos. Een taal die uit de browser volgt, wordt
   // niet onthouden, anders lijkt ze bij het volgende bezoek een keuze (dec 2026).
-  const applyLang = (lang, bewaar) => {
+  const applyLang = (lang, eigen) => {
     const en = lang === "en";
-    document.documentElement.lang = en ? "en" : "nl";
+    wortel.lang = en ? "en" : "nl";
     zetKop(en);
     i18nEls.forEach((el) => {
       const key = el.dataset.i18n;
       el.innerHTML = (en && I18N[key] != null) ? I18N[key] : el.dataset.nlHtml;
     });
-    if (bewaar) {
-      try { localStorage.setItem("cv-lang", lang); } catch (e) {}
+    if (eigen) {
+      bewaar("cv-lang", lang);
       zetAdres("lang", en ? "en" : null);
     }
     taalKnoppen.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.lang === "en") === en)));
@@ -813,10 +774,10 @@
       a.setAttribute("href", en ? "assets/cv-victor-van-sande-en.pdf" : "assets/cv-victor-van-sande.pdf");
       if (a.closest(".print-noot")) a.textContent = "victorvansande.be/" + a.getAttribute("href");
     });
-    document.documentElement.classList.remove("wacht-taal"); // zie de kop van index.html
+    wortel.classList.remove("wacht-taal"); // zie de kop van index.html
     // na de opening de klasse weghalen: ze speelt één keer
-    if (document.documentElement.classList.contains("intro")) setTimeout(() => document.documentElement.classList.remove("intro"), 1300);
-    // het voorproefvenster vertaalt zijn eigen ingevulde zinnen mee
+    if (wortel.classList.contains("intro")) setTimeout(() => wortel.classList.remove("intro"), 1300);
+    // wie iets meet of zelf tekst bouwt, begint opnieuw
     window.dispatchEvent(new Event("cv-layout"));
   };
   /* Zachte taalwissel (Victors keuze, nov 2026): de tekst vloeit in 0,22 s over
@@ -824,7 +785,7 @@
      onder "Mega subtiel"). Zonder view transitions of bij minder beweging meteen. */
   let taalBezig = false;
   taalKnoppen.forEach((b) => b.addEventListener("click", () => {
-    if ((b.dataset.lang === "en") === (document.documentElement.lang === "en") || taalBezig) return;
+    if ((b.dataset.lang === "en") === isEn() || taalBezig) return;
     if (!document.startViewTransition || geenBeweging()) { applyLang(b.dataset.lang, true); return; }
     taalBezig = true;
     wortel.classList.add("taalwissel");
@@ -832,9 +793,9 @@
     t.finished.finally(() => { wortel.classList.remove("taalwissel"); taalBezig = false; });
   }));
   // de kop van index.html koos de taal al: het adres, de eerdere keuze of de browser
-  applyLang(document.documentElement.lang === "en" ? "en" : "nl");
+  applyLang(isEn() ? "en" : "nl");
 
-  /* ---- Settings menu (mode · language · theme · accessibility in one popover) ---- */
+  /* ---- Instellingen: het paneel openen en sluiten ---- */
   const setBtn = document.querySelector(".settings-toggle");
   const setPop = document.querySelector(".settings-pop");
   if (setBtn && setPop) {
@@ -861,9 +822,9 @@
      krijgt het nog eens. Het neemt de focus niet. Laat de browser niets bewaren, dan
      komt het niet: anders kwam het bij elk bezoek terug. Voor een test: cv-tip wissen. */
   const tip = document.querySelector(".tip");
-  let tipOud = true;
-  try { tipOud = localStorage.getItem("cv-tip") !== null; } catch (e) {}
-  if (tip && !tipOud) {
+  let tipNieuw = false;
+  try { tipNieuw = localStorage.getItem("cv-tip") === null; } catch (e) {}
+  if (tip && tipNieuw) {
     const icoon = document.querySelector(".nav-cv"), muis = matchMedia("(hover: hover)");
     const WACHT = 2, BLIJFT = 15, ONTHOUD = 5;
     let open = false, klaar = false, sec = 0, klok = 0;
@@ -872,7 +833,7 @@
       icoon.classList.toggle("tip-aan", aan);
     };
     const bedekt = () => document.hidden || document.querySelector(".settings-pop.open, .nav-links.open, dialog[open], .lightbox.open, .mailkeuze");
-    const onthou = () => { try { localStorage.setItem("cv-tip", "1"); } catch (e) {} };
+    const onthou = () => bewaar("cv-tip", "1");
     const sluit = () => {
       klaar = true;
       clearInterval(klok);
@@ -909,7 +870,7 @@
       onthou();
       sluit();
     }, true);
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (!klaar) klok = setInterval(tik, 1000); });
+    letters().then(() => { if (!klaar) klok = setInterval(tik, 1000); });
   }
 
   /* ---- Tekstgrootte ----
@@ -923,60 +884,41 @@
   const zoomVal = document.querySelector(".zoom-val");
   if (zoomOut && zoomIn && zoomVal) {
     const STAPPEN = [80, 90, 100, 110, 120, 130];
-    let huidig = 100;
-    try {
-      const opgeslagen = parseInt(localStorage.getItem("cv-zoom"), 10);
-      if (STAPPEN.includes(opgeslagen)) huidig = opgeslagen;
-    } catch (e) {}
-    const pas = (z, bewaar) => {
+    const opgeslagen = parseInt(lees("cv-zoom"), 10);
+    let huidig = STAPPEN.includes(opgeslagen) ? opgeslagen : 100;
+    const pas = (z) => {
       huidig = z;
       // 100% blijft de standaard van de browser, dus dan zetten we niets vast
-      if (z === 100) document.documentElement.style.removeProperty("font-size");
-      else document.documentElement.style.fontSize = z + "%";
+      if (z === 100) wortel.style.removeProperty("font-size");
+      else wortel.style.fontSize = z + "%";
       zoomVal.textContent = z + "%";
       zoomOut.disabled = z === STAPPEN[0];
       zoomIn.disabled = z === STAPPEN[STAPPEN.length - 1];
-      if (bewaar) { try { localStorage.setItem("cv-zoom", String(z)); } catch (e) {} }
       // alles in de balk schaalt mee, dus die moet opnieuw nameten of hij past
       window.dispatchEvent(new Event("cv-layout"));
     };
     const stap = (richting) => {
-      const i = STAPPEN.indexOf(huidig);
-      const volgende = STAPPEN[i + richting];
-      if (volgende) pas(volgende, true);
+      const volgende = STAPPEN[STAPPEN.indexOf(huidig) + richting];
+      if (volgende) { bewaar("cv-zoom", String(volgende)); pas(volgende); }
     };
     zoomOut.addEventListener("click", () => stap(-1));
     zoomIn.addEventListener("click", () => stap(1));
-    pas(huidig, false);
+    pas(huidig);
   }
 
-  /* ---- Accessibility preferences (reduce motion / high contrast) ---- */
-  const motionCb = document.querySelector(".a11y-motion");
-  const contrastCb = document.querySelector(".a11y-contrast");
-  if (motionCb && contrastCb) {
-    const getLS = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-    const setLS = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-    const applyMotion = (on) => {
-      if (on) document.documentElement.dataset.motion = "reduce";
-      else document.documentElement.removeAttribute("data-motion");
-      motionCb.checked = on;
+  /* ---- Toegankelijkheid: minder beweging en hoger contrast ----
+     Elke schakelaar zet een data-attribuut op <html>, dat de css leest. */
+  const schakelaar = (knop, sleutel, naam, aan) => {
+    if (!knop) return;
+    const pas = (ja) => {
+      if (ja) wortel.dataset[naam] = aan; else delete wortel.dataset[naam];
+      knop.checked = ja;
     };
-    const applyContrast = (on) => {
-      if (on) document.documentElement.dataset.contrast = "high";
-      else document.documentElement.removeAttribute("data-contrast");
-      contrastCb.checked = on;
-    };
-    applyMotion(getLS("cv-motion") === "reduce");
-    applyContrast(getLS("cv-contrast") === "high");
-    motionCb.addEventListener("change", () => {
-      applyMotion(motionCb.checked);
-      setLS("cv-motion", motionCb.checked ? "reduce" : "no");
-    });
-    contrastCb.addEventListener("change", () => {
-      applyContrast(contrastCb.checked);
-      setLS("cv-contrast", contrastCb.checked ? "high" : "no");
-    });
-  }
+    pas(lees(sleutel) === aan);
+    knop.addEventListener("change", () => { pas(knop.checked); bewaar(sleutel, knop.checked ? aan : "no"); });
+  };
+  schakelaar(document.querySelector(".a11y-motion"), "cv-motion", "motion", "reduce");
+  schakelaar(document.querySelector(".a11y-contrast"), "cv-contrast", "contrast", "high");
 
   /* ---- Duur bij elke periode ----
      Uit data-periode="2019-09/2026-09" (of "/nu" voor wat nog loopt). Het
@@ -986,7 +928,7 @@
      De duur komt naast de datum en niet erin: de vertaling vervangt de inhoud
      van de datum bij elke taalwissel. */
   const zetDuur = () => {
-    const en = document.documentElement.lang === "en";
+    const en = isEn();
     const nu = new Date();
     document.querySelectorAll(".row-when[data-periode]").forEach((el) => {
       const [van, tot] = el.dataset.periode.split("/");
@@ -1028,7 +970,7 @@
   };
   const zetBijgewerkt = () => {
     if (!bijgewerkt) return;
-    const tekst = MND[wortel.lang === "en" ? "en" : "nl"][bijgewerkt.m - 1] + " " + bijgewerkt.j;
+    const tekst = MND[isEn() ? "en" : "nl"][bijgewerkt.m - 1] + " " + bijgewerkt.j;
     document.querySelectorAll('[data-i18n="footer_updated"]').forEach((el) => { if (el.textContent !== tekst) el.textContent = tekst; });
   };
   fetch("bijgewerkt.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d) => {
@@ -1047,16 +989,14 @@
   if (modeBtn) {
     const themaKleur = document.querySelector('meta[name="theme-color"]');
     const zetLabel = () => {
-      const licht = document.documentElement.dataset.mode === "light";
-      const en = document.documentElement.lang === "en";
+      const licht = wortel.dataset.mode === "light", en = isEn();
       modeBtn.setAttribute("aria-pressed", String(licht));
       modeBtn.setAttribute("aria-label", licht ? (en ? "Dark version" : "Donkere versie") : (en ? "Light version" : "Lichte versie"));
     };
     const zetModus = (licht) => {
-      if (licht) document.documentElement.dataset.mode = "light";
-      else document.documentElement.removeAttribute("data-mode");
+      if (licht) wortel.dataset.mode = "light"; else delete wortel.dataset.mode;
       if (themaKleur) themaKleur.content = licht ? "#f6f1ea" : "#131111";
-      try { localStorage.setItem("cv-modus", licht ? "light" : "dark"); } catch (e) {}
+      bewaar("cv-modus", licht ? "light" : "dark");
       zetLabel();
     };
     /* Wissel "Eclips" (Victors keuze uit drie voorstellen, nov 2026): de nieuwe
@@ -1067,8 +1007,6 @@
        waarvan de straal (--vr) hier van 0 tot de verste hoek groeit. Zonder view
        transitions of bij minder beweging wisselt alles meteen, zoals vroeger. */
     let wisselBezig = false;
-    // WebKit: Safari en elke browser op een iPhone (CriOS, FxiOS, EdgiOS noemen zich geen Chrome)
-    const webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent);
     modeBtn.addEventListener("click", () => {
       const licht = wortel.dataset.mode !== "light";
       if (!document.startViewTransition || geenBeweging()) { zetModus(licht); return; }
@@ -1109,17 +1047,6 @@
      krijgen en leest een schermlezer hem niet. Na de sprong krijgt de naam in de
      menubalk de focus, zodat wie met het toetsenbord werkt ook boven staat. */
   const naarBoven = document.querySelector(".naar-boven");
-  const tikMeteen = (knop, mag = () => true) => {
-    let raak = null;
-    knop.addEventListener("touchstart", (e) => { const t = e.touches[0]; raak = [t.clientX, t.clientY, e.timeStamp]; }, { passive: true });
-    knop.addEventListener("touchend", (e) => {
-      const t = e.changedTouches[0], van = raak;
-      raak = null;
-      // lang indrukken telt niet: dan opent de browser zijn eigen menu bij de link
-      if (!van || !mag() || e.timeStamp - van[2] > 500 || Math.hypot(t.clientX - van[0], t.clientY - van[1]) > 12) return;
-      e.preventDefault(); knop.click();
-    });
-  };
   if (naarBoven) {
     let toon = null, klikWeg = false, vorigeY = scrollY;
     const zetBoven = () => {
@@ -1142,18 +1069,11 @@
       e.preventDefault();
       klikWeg = true; zetBoven();
       scrollTo({ top: 0, behavior: geenBeweging() ? "auto" : "smooth" });
-      const merk = document.querySelector(".nav a");
+      const merk = navBalk && navBalk.querySelector("a");
       if (merk) merk.focus({ preventScroll: true });
     });
-    /* Op een iPhone telt een tik tijdens het uitglijden van de pagina enkel als "stop
-       met scrollen": er volgt geen klik (24 dec 2026, Victors vraag). Daarom reageert de
-       knop ook op het loslaten van de vinger zelf, als die niet verschoof; de klik die
-       daarna eventueel nog volgt, valt weg (preventDefault op touchend). De balk onderaan
-       op gsm doet hetzelfde. */
     tikMeteen(naarBoven, () => naarBoven.classList.contains("zichtbaar"));
   }
-  document.querySelectorAll(".balk a").forEach((a) => tikMeteen(a));
-
   /* ---- Welke sectie is in beeld: het menu-item onderlijnen ----
      De sectie waar een leeslijn iets boven het midden van het scherm door
      loopt. Onderaan gekomen wint de laatste sectie, ook als ze korter is dan
@@ -1163,12 +1083,13 @@
   // dezelfde hoofdstukken in de balk onderaan op gsm
   const balk = document.querySelector(".balk"), balkAs = balk ? [...balk.querySelectorAll("a")] : [];
   if (secs.length && navAs.length) {
+    const navLijst = document.querySelector(".nav-links");
     let current = "", onderweg = null;
     const kies = () => {
       const lijn = window.innerHeight * 0.42;
       let gekozen = null;
       for (const s of secs) if (s.getBoundingClientRect().top <= lijn) gekozen = s;
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) gekozen = secs[secs.length - 1];
+      if (window.innerHeight + window.scrollY >= wortel.scrollHeight - 2) gekozen = secs[secs.length - 1];
       if (onderweg) gekozen = onderweg;
       const id = gekozen ? gekozen.id : "";
       if (id === current) return;
@@ -1186,7 +1107,6 @@
         if (palet) navLijst.style.setProperty("--nav-acc", getComputedStyle(palet).getPropertyValue("--g-acc").trim());
       }
     };
-    const navLijst = document.querySelector(".nav-links");
     // één keer per beeld (scroll vuurt vaker)
     let kiesRaf = 0;
     const planKies = () => { if (!kiesRaf) kiesRaf = requestAnimationFrame(() => { kiesRaf = 0; kies(); }); };
@@ -1213,8 +1133,9 @@
     kiesHier();
     /* Glijdend lijntje (Victors keuze, nov 2026): op de pc staat onder het menu één
        lijntje dat naar het actieve hoofdstuk glijdt (0,32 s), in plaats van een
-       onderlijn die van link naar link springt. Het volgt de klasse active; opnieuw gemeten na een taalwissel (andere
-       breedtes) en zodra de lettertypes er zijn. Css onder "Mega subtiel". */
+       onderlijn die van link naar link springt. Het volgt de klasse active; opnieuw
+       gemeten na een taalwissel (andere breedtes) en zodra de lettertypes er zijn. Css
+       onder "Mega subtiel". */
     const navStreep = document.createElement("span");
     navStreep.className = "nav-lijn"; navStreep.setAttribute("aria-hidden", "true");
     navLijst.appendChild(navStreep);
@@ -1232,23 +1153,20 @@
        je scrolt (naar onder van links naar rechts), gemengd in oklab, 0,9 s. Ook
        als het lijntje tegelijk naar een ander item glijdt. Css onder "Mega subtiel":
        --nav-oud en --nav-p (geregistreerd), --nav-r de richting. */
-    const navCv = document.querySelector(".nav-cv");
+    /* Wie het accent van het hoofdstuk in beeld overneemt: het zonnetje in de knop
+       licht/donker (dec 2026, Victors vraag; in de hero goud), de luiken onderaan Portfolio
+       (die staan nog in beeld als Ervaring al begint), het downloadicoon, de balk op gsm en
+       de min en de plus bij Tekstgrootte, voor hun verloop bij hover. */
+    const volgers = [
+      [modeBtn, "--c-zon"], [document.querySelector(".luiken"), "--luik-acc"], [document.querySelector(".nav-cv"), "--nav-acc"],
+      [balk, "--nav-acc"], [document.querySelector(".zoom-ctl"), "--nav-acc"],
+    ].filter(([el]) => el);
     let navKleur = "", navY = scrollY, navLoop = null;
     new MutationObserver(() => {
       const k = navLijst.style.getPropertyValue("--nav-acc").trim();
       if (!k || k === navKleur) return;
       const oud = navKleur; navKleur = k;
-      /* het zonnetje in de knop licht/donker kleurt mee (dec 2026, Victors vraag):
-         het accent van het hoofdstuk in beeld, in de hero dus goud zoals voorheen */
-      if (modeBtn) modeBtn.style.setProperty("--c-zon", k);
-      // de luiken onderaan Portfolio staan nog in beeld als Ervaring al begint
-      const luiken = document.querySelector(".luiken");
-      if (luiken) luiken.style.setProperty("--luik-acc", k);
-      if (navCv) navCv.style.setProperty("--nav-acc", k);
-      if (balk) balk.style.setProperty("--nav-acc", k);
-      // de min en de plus bij Tekstgrootte, voor hun verloop bij hover
-      const maat = document.querySelector(".zoom-ctl");
-      if (maat) maat.style.setProperty("--nav-acc", k);
+      volgers.forEach(([el, naam]) => el.style.setProperty(naam, k));
       const terug = scrollY < navY; navY = scrollY;
       if (!oud || geenBeweging() || !navStreep.animate) return;
       if (navLoop) navLoop.cancel();
@@ -1260,7 +1178,7 @@
     }).observe(navLijst, { attributes: true, attributeFilter: ["style"] });
     addEventListener("resize", zetStreep);
     addEventListener("cv-layout", zetStreep);
-    if (document.fonts) document.fonts.ready.then(zetStreep);
+    letters().then(zetStreep);
     zetStreep();
   }
 
@@ -1314,7 +1232,7 @@
     if (im.complete && !im.naturalWidth && im.currentSrc) fout();
   });
 
-  /* ---- Diploma lightbox ---- */
+  /* ---- Lichtbak: diploma's en foto's groot ---- */
   const lb = document.querySelector(".lightbox");
   if (lb) {
     const lbImg = lb.querySelector("img");
@@ -1325,7 +1243,6 @@
     lb.setAttribute("role", "dialog");
     lb.setAttribute("aria-modal", "true");
     let lbTerug = null;
-    const isEnLb = () => document.documentElement.lang === "en";
     const lbCap = lb.querySelector(".lb-cap");
     /* Bladeren door de fotogalerij (24 dec 2026): reeks is de lijst van foto's waaruit
        je opende, pos de plaats erin; bij de diploma's is er geen reeks en geen pijltjes. */
@@ -1345,9 +1262,8 @@
       pos = (pos + r + reeks.length) % reeks.length;
       const t = reeks[pos], im = t.querySelector("img");
       const src = t.dataset.full || (im && (im.currentSrc || im.src));
-      const stil = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduce";
-      if (stil || !lbImg.animate) { toonUit(t); return; }
-      const mijn = ++bezig, d = r > 0 ? 1 : -1, ease = "cubic-bezier(.32, .72, 0, 1)";
+      if (geenBeweging() || !lbImg.animate) { toonUit(t); return; }
+      const mijn = ++bezig, d = r > 0 ? 1 : -1;
       const delen = [lbImg, lbCap].filter(Boolean);
       const uit = delen.map((el) => el.animate([{ opacity: 1, translate: "0 0" }, { opacity: 0, translate: (el === lbImg ? -12 * d : 0) + "px 0" }], { duration: 140, easing: "ease-in", fill: "forwards" }));
       const nieuw = new Image(); nieuw.src = src;
@@ -1356,14 +1272,14 @@
         if (mijn !== bezig) return; // intussen al verder gebladerd
         toonUit(t);
         uit.forEach((a) => a.cancel());
-        delen.forEach((el) => el.animate([{ opacity: 0, translate: (el === lbImg ? 12 * d : 0) + "px 0" }, { opacity: 1, translate: "0 0" }], { duration: 300, easing: ease }));
+        delen.forEach((el) => el.animate([{ opacity: 0, translate: (el === lbImg ? 12 * d : 0) + "px 0" }, { opacity: 1, translate: "0 0" }], { duration: 300, easing: GLIJ }));
       });
     };
     const open = (src, alt, cap, blijf) => {
       lbImg.src = src; lbImg.alt = alt || "";
       [lbVorige, lbVolgende].forEach((p) => { p.hidden = !reeks; });
-      lbVorige.setAttribute("aria-label", isEnLb() ? "Previous photo" : "Vorige foto");
-      lbVolgende.setAttribute("aria-label", isEnLb() ? "Next photo" : "Volgende foto");
+      lbVorige.setAttribute("aria-label", isEn() ? "Previous photo" : "Vorige foto");
+      lbVolgende.setAttribute("aria-label", isEn() ? "Next photo" : "Volgende foto");
       if (lbCap) {
         lbCap.hidden = !cap;
         lbCap.innerHTML = "";
@@ -1373,8 +1289,8 @@
           lbCap.append(b, o ? " · " + o.textContent : "");
         }
       }
-      lb.setAttribute("aria-label", alt || (isEnLb() ? "Image" : "Afbeelding"));
-      lbSluit.setAttribute("aria-label", isEnLb() ? "Close" : "Sluiten");
+      lb.setAttribute("aria-label", alt || (isEn() ? "Image" : "Afbeelding"));
+      lbSluit.setAttribute("aria-label", isEn() ? "Close" : "Sluiten");
       if (blijf) return;
       lbTerug = document.activeElement;
       lb.classList.add("open"); document.body.style.overflow = "hidden";
@@ -1408,7 +1324,7 @@
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) blader(dx < 0 ? 1 : -1);
       veeg = null;
     }, { passive: true });
-    // .doc-btn is de kleine knop bij de diplomas: die heeft geen voorbeeldbeeld,
+    // .doc-btn is de kleine knop bij de diploma's: die heeft geen voorbeeldbeeld,
     // dus komen pad en omschrijving daar uit data-attributen.
     // Enkel knoppen met een beeld (data-full): de knoppen van de referenties
     // dragen ook .doc-btn voor hun uiterlijk, maar openen een eigen venster.
@@ -1429,8 +1345,7 @@
   /* ---- Fotogalerij als contactblad (23 dec 2026, Victors keuze A) ----
      Elke foto krijgt haar eigen verhouding (--r, uit width en height in de html),
      de css legt ze in rijen van gelijke hoogte. Eerst staan er drie rijen (op gsm
-     vier), met een knop voor de rest: zo blijft de pagina even lang als vroeger met
-     de carrousel. Welke foto's buiten die rijen vallen, kan enkel gemeten worden
+     vier), met een knop voor de rest, zodat de pagina niet te lang wordt. Welke foto's buiten die rijen vallen, kan enkel gemeten worden
      terwijl de galerij open en zichtbaar is: bij het openklappen (vorm(), vanuit
      het uitklappen hieronder) en bij een andere breedte. In de lichtbak staat het
      bijschrift onder de foto, want in het contactblad toont het enkel bij hover.
@@ -1451,8 +1366,7 @@
     /* De rijen (24 dec 2026, Victors vraag: "geen foto die er zo wat verloren staat").
        Elke rij vult de volle breedte, ook de laatste, hoeveel foto's er ook zijn: het
        script kiest de verdeling waarbij de rijhoogtes samen het dichtst bij --gal-h
-       blijven (elke mogelijke laatste rij, met de beste verdeling ervoor). Vroeger liet
-       het de browser de rijen vullen en bleef op het einde over wat overbleef. Eén, twee
+       blijven (elke mogelijke laatste rij, met de beste verdeling ervoor). Eén, twee
        of drie foto's worden hoogstens dubbel zo hoog als een gewone rij. */
     const verdeel = (breedte, doel, gat) => {
       const r = items.map((it) => +it.style.getPropertyValue("--r") || 1.333), best = [{ kost: 0 }];
@@ -1517,7 +1431,6 @@
      dan verder: de foto's schuiven omhoog en vervagen, wat eronder staat glijdt mee
      rechtstreeks naar zijn plaats, en de kop komt op. Eén eigenschap, dus foto's, knop en
      het volgende hoofdstuk bewegen altijd gelijk. */
-  const rustigMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
   document.querySelectorAll("details.fold").forEach((d) => {
     const sum = d.querySelector(":scope > summary"), peek = d.querySelector(".fold-peek"), inh = d.querySelector(":scope > .gallery");
     if (!sum || !inh) return;
@@ -1570,14 +1483,14 @@
     // de knop "Galerij sluiten" onder de foto's; staat de kop nog in beeld, dan klapt ze gewoon op haar plaats dicht
     d.__sluit = () => {
       if (!d.open || d.classList.contains("fold-sluit")) return;
-      const naarKop = sum.getBoundingClientRect().top < (document.querySelector(".nav") || { offsetHeight: 0 }).offsetHeight;
+      const naarKop = sum.getBoundingClientRect().top < navHoogte();
       sum.focus({ preventScroll: true });
-      if (!rustigMotion() && d.animate) { sluit(naarKop); return; }
+      if (!geenBeweging() && d.animate) { sluit(naarKop); return; }
       d.open = false;
       if (naarKop) d.scrollIntoView({ behavior: "instant", block: "start" });
     };
     sum.addEventListener("click", (e) => {
-      if (rustigMotion() || !d.animate) return;
+      if (geenBeweging() || !d.animate) return;
       e.preventDefault();
       if (d.open && !d.classList.contains("fold-sluit")) { sluit(false); return; }
       const van = anim ? d.getBoundingClientRect().height : d.offsetHeight;
@@ -1608,7 +1521,6 @@
     const vouw = sec && sec.querySelector(".mp-vouw");
     const img = sec && sec.querySelector(".mp-frame img");
     if (!sec || !knop || !vouw || !img) return;
-    const rustig = () => matchMedia("(prefers-reduced-motion: reduce)").matches || wortel.dataset.motion === "reduce";
     // dicht: niet te bereiken met het toetsenbord, wel te vinden met zoeken op de pagina (overgang.js)
     const zoekt = "onbeforematch" in wortel && !!window.vindbaar;
     const meld = zoekt ? window.vindbaar(vouw, () => zet(true), 500) : () => {};
@@ -1618,12 +1530,10 @@
       knop.setAttribute("aria-expanded", String(open));
       vouw.toggleAttribute("inert", !open && !zoekt);
     };
-    /* zelfde tempo en uitloop als de css (.mp-vouw): openen 700 ms, sluiten 500 ms */
-    const EASE = "cubic-bezier(.32, .72, 0, 1)";
     let bezig = false;
     const wissel = (open) => {
       if (bezig || open === !sec.classList.contains("mp-dicht")) return;
-      const rust = rustig();
+      const rust = geenBeweging();
       const doe = () => {
         /* offsetHeight, geen getBoundingClientRect: met de muis op de knop staat
            de foto in haar hoverzoom (2 % groter), en dan eindigde de animatie
@@ -1633,15 +1543,14 @@
         if (rust || !img.animate) return;
         const naar = img.offsetHeight;
         bezig = true;
-        const a = img.animate([{ height: van + "px" }, { height: naar + "px" }], { duration: open ? 700 : 500, easing: EASE });
+        // zelfde tempo en uitloop als de css (.mp-vouw): openen 700 ms, sluiten 500 ms
+        const a = img.animate([{ height: van + "px" }, { height: naar + "px" }], { duration: open ? 700 : 500, easing: GLIJ });
         a.onfinish = a.oncancel = () => { bezig = false; };
       };
       /* Dichtklappen van onderaan: eerst rustig terug naar de foto, dan pas
          dicht. Tegelijk liep het scrollen en het krimpen door elkaar, en schoof
          de pagina onder je door. */
-      const top = sec.getBoundingClientRect().top;
-      const balk = (document.querySelector(".nav") || { offsetHeight: 0 }).offsetHeight;
-      if (!open && top < balk) {
+      if (!open && sec.getBoundingClientRect().top < navHoogte()) {
         bezig = true;
         let klaar = false;
         const verder = () => { if (klaar) return; klaar = true; removeEventListener("scrollend", verder); bezig = false; doe(); };
@@ -1722,79 +1631,65 @@
     if ("ResizeObserver" in window) { const ro = new ResizeObserver(hoogte); citaten.forEach((c) => ro.observe(c)); }
   })();
 
+  /* ---- Labels bij de icoonknoppen en de taalkeuze die rekt ----
+     Naar WarmTooltip en RubberSegment van React Bits (23 dec 2026, Victors keuze na een demo).
+     Het label staat in het glas van de site, onder de knop. Het eerste wacht 450 ms; wie
+     binnen 600 ms naar de knop ernaast schuift, krijgt het meteen en het schuift mee. Op gsm
+     verschijnt het bij lang drukken. De tekst komt uit aria-label, dat de taal al volgt; de
+     title van de knop gaat weg, anders toonde de browser er nog een tweede. */
+  {
+    const lab = document.createElement("div"); lab.className = "knop-label"; lab.setAttribute("aria-hidden", "true");
+    document.body.appendChild(lab);
+    let wacht, koel, warm = false;
+    const naam = (k) => {
+      if (k.classList.contains("nav-cv")) return "CV (PDF)";
+      if (k.classList.contains("settings-toggle")) return isEn() ? "Settings" : "Instellingen";
+      return k.getAttribute("aria-label") || "";
+    };
+    const toon = (k) => {
+      if (k.getAttribute("aria-expanded") === "true" || wortel.classList.contains("eclips")) return;
+      const r = k.getBoundingClientRect(); lab.textContent = naam(k);
+      const w = lab.offsetWidth; lab.style.top = r.bottom + 8 + "px";
+      lab.style.left = Math.min(innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2)) + "px";
+      lab.classList.toggle("warm", warm); lab.classList.add("aan"); warm = true;
+    };
+    const weg = () => { clearTimeout(wacht); lab.classList.remove("aan"); clearTimeout(koel); koel = setTimeout(() => (warm = false), 600); };
+    document.querySelectorAll(".nav-cv, .mode-toggle, .settings-toggle").forEach((k) => {
+      k.removeAttribute("title");
+      const nu = () => { clearTimeout(koel); clearTimeout(wacht); wacht = setTimeout(() => toon(k), warm ? 0 : 450); };
+      k.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") nu(); });
+      k.addEventListener("focus", () => { if (k.matches(":focus-visible")) nu(); });
+      ["pointerleave", "blur", "click"].forEach((t) => k.addEventListener(t, weg));
+      let lang;
+      k.addEventListener("touchstart", () => { lang = setTimeout(() => { warm = false; toon(k); setTimeout(weg, 1400); }, 500); }, { passive: true });
+      ["touchend", "touchmove"].forEach((t) => k.addEventListener(t, () => clearTimeout(lang), { passive: true }));
+    });
+    addEventListener("scroll", () => { if (lab.classList.contains("aan")) weg(); }, { passive: true });
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest(".taal-keuze button"); if (!b) return;
+      const g = b.parentNode; g.classList.add("rek"); setTimeout(() => g.classList.remove("rek"), 180);
+    });
+  }
+
+  /* ---- Links naar een app op gsm ----
+     (24 dec 2026, op Victors iPhone gezien) Een link naar LinkedIn met target="_blank" opent
+     op een gsm eerst een nieuw, leeg tabblad, waarna de LinkedIn-app de link overneemt: wie
+     terugkeert, staat in dat lege tabblad. Zonder nieuw tabblad geeft Safari de link meteen
+     door aan de app en blijft de site staan. Op de pc blijft het nieuwe tabblad. */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[target="_blank"][href*="linkedin.com"]');
+    if (a && matchMedia("(pointer: coarse)").matches) a.removeAttribute("target");
+  }, true);
+
+  /* ---- Downloadknop in de menubalk ----
+     Bij een klik valt het pijltje in het bakje (css onder "Downloaden", 24 dec 2026). */
+  document.querySelectorAll(".nav-cv").forEach((k) => {
+    k.addEventListener("click", () => {
+      k.classList.remove("valt"); void k.offsetWidth; k.classList.add("valt");
+      setTimeout(() => k.classList.remove("valt"), 700);
+    });
+  });
+
   // alles is gebouwd: wie aankomt, krijgt de pagina nu al te zien, zonder op de letters te wachten
   if (wortel.classList.contains("komt-aan")) { koppen(); komAan(); }
 })();
-
-/* Webp die toch niet laadt (dec 2026, op Victors iPhone gezien: de waaiers toonden
-   een kapot icoon; zo gaat het in de Lockdown-modus van iOS en in sommige
-   ingebouwde browsers, die webp weigeren of half ondersteunen). Elke webp staat in
-   een <picture> met een jpg in de img; faalt de webp toch, dan vallen de webp-
-   bronnen weg en laadt de jpg. Eén luisteraar in de capture-fase voor de hele pagina. */
-addEventListener("error", (e) => {
-  const im = e.target;
-  if (!(im instanceof HTMLImageElement) || !/\.webp(\?|$)/.test(im.currentSrc || "")) return;
-  const p = im.parentElement;
-  if (p && p.tagName === "PICTURE") p.querySelectorAll('source[type="image/webp"]').forEach((s) => s.remove());
-  const src = im.getAttribute("src"); if (src) { im.removeAttribute("src"); im.setAttribute("src", src.replace(/\.webp/, ".jpg")); }
-}, true);
-
-/* ---------- Labels bij de icoonknoppen en de taalkeuze die rekt ----------
-   Naar WarmTooltip en RubberSegment van React Bits (23 dec 2026, Victors keuze na een demo).
-   Het label staat in het glas van de site, onder de knop. Het eerste wacht 450 ms; wie
-   binnen 600 ms naar de knop ernaast schuift, krijgt het meteen en het schuift mee. Op gsm
-   verschijnt het bij lang drukken. De tekst komt uit aria-label, dat de taal al volgt; de
-   title van de knop gaat weg, anders toonde de browser er nog een tweede. */
-(() => {
-  const lab = document.createElement("div"); lab.className = "knop-label"; lab.setAttribute("aria-hidden", "true");
-  document.body.appendChild(lab);
-  let wacht, koel, warm = false;
-  const naam = (k) => {
-    if (k.classList.contains("nav-cv")) return "CV (PDF)";
-    if (k.classList.contains("settings-toggle")) return document.documentElement.lang === "en" ? "Settings" : "Instellingen";
-    return k.getAttribute("aria-label") || "";
-  };
-  const toon = (k) => {
-    if (k.getAttribute("aria-expanded") === "true" || document.documentElement.classList.contains("eclips")) return;
-    const r = k.getBoundingClientRect(); lab.textContent = naam(k);
-    const w = lab.offsetWidth; lab.style.top = r.bottom + 8 + "px";
-    lab.style.left = Math.min(innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2)) + "px";
-    lab.classList.toggle("warm", warm); lab.classList.add("aan"); warm = true;
-  };
-  const weg = () => { clearTimeout(wacht); lab.classList.remove("aan"); clearTimeout(koel); koel = setTimeout(() => (warm = false), 600); };
-  document.querySelectorAll(".nav-cv, .mode-toggle, .settings-toggle").forEach((k) => {
-    k.removeAttribute("title");
-    const nu = () => { clearTimeout(koel); clearTimeout(wacht); wacht = setTimeout(() => toon(k), warm ? 0 : 450); };
-    k.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") nu(); });
-    k.addEventListener("focus", () => { if (k.matches(":focus-visible")) nu(); });
-    ["pointerleave", "blur", "click"].forEach((t) => k.addEventListener(t, weg));
-    let lang;
-    k.addEventListener("touchstart", () => { lang = setTimeout(() => { warm = false; toon(k); setTimeout(weg, 1400); }, 500); }, { passive: true });
-    ["touchend", "touchmove"].forEach((t) => k.addEventListener(t, () => clearTimeout(lang), { passive: true }));
-  });
-  addEventListener("scroll", () => { if (lab.classList.contains("aan")) weg(); }, { passive: true });
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest(".taal-keuze button"); if (!b) return;
-    const g = b.parentNode; g.classList.add("rek"); setTimeout(() => g.classList.remove("rek"), 180);
-  });
-})();
-
-
-/* ---------- Links naar een app op gsm ----------
-   (24 dec 2026, op Victors iPhone gezien) Een link naar LinkedIn met target="_blank" opent
-   op een gsm eerst een nieuw, leeg tabblad, waarna de LinkedIn-app de link overneemt: wie
-   terugkeert, staat in dat lege tabblad. Zonder nieuw tabblad geeft Safari de link meteen
-   door aan de app en blijft de site staan. Op de pc blijft het nieuwe tabblad. */
-document.addEventListener("click", (e) => {
-  const a = e.target.closest('a[target="_blank"][href*="linkedin.com"]');
-  if (a && matchMedia("(pointer: coarse)").matches) a.removeAttribute("target");
-}, true);
-
-/* ---------- Downloadknop in de menubalk ----------
-   Bij een klik valt het pijltje in het bakje (css onder "Downloaden", 24 dec 2026). */
-document.querySelectorAll(".nav-cv").forEach((k) => {
-  k.addEventListener("click", () => {
-    k.classList.remove("valt"); void k.offsetWidth; k.classList.add("valt");
-    setTimeout(() => k.classList.remove("valt"), 700);
-  });
-});

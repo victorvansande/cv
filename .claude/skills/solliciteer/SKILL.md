@@ -23,7 +23,7 @@ Communicatie met Victor gebeurt in het Nederlands.
   geheugennotities over sollicitaties, als die er zijn.
 - Haal Victors profiel enkel uit de repo:
   - `index.html`: de site, met de referenties en hun citaten in de `<dialog class="refbox">`;
-  - `cv-print.html` en `cv-print-en.html`.
+  - `bronnen/cv-print.html` en `bronnen/cv-print-en.html`.
   Tekst uit html haal je zo:
   `python3 -c "import re,html,sys;s=open(sys.argv[1],encoding='utf8').read();s=re.sub(r'(?s)<(script|style|svg|head)[^>]*>.*?</\1>','',s);print('\n'.join(l.strip() for l in html.unescape(re.sub(r'<[^>]+>','\n',s)).splitlines() if l.strip()))" index.html`
 - Zoek het bedrijf op: eerst hun eigen site (via de agent web-fetch of WebFetch),
@@ -115,8 +115,8 @@ verontschuldigen en niet verbloemen.
 
 ## 4. Aangepast cv
 
-Kopieer `cv-print.html` (bij een Engelstalige vacature `cv-print-en.html`) naar
-de werkmap. Zet `<base href="file:///<repo>/">` vlak voor de eerste `<link>` in de
+Kopieer `bronnen/cv-print.html` (bij een Engelstalige vacature
+`bronnen/cv-print-en.html`) naar de werkmap. Zet `<base href="file:///<repo>/bronnen/">` vlak voor de eerste `<link>` in de
 kop, zodat lettertypes en foto's laden.
 
 **Wat je aanpast**, enkel met wat op de site staat:
@@ -139,7 +139,7 @@ kop, zodat lettertypes en foto's laden.
 site staan. De masterproef komt niet als apart luik terug (Victors keuze).
 
 **ATS-versie.** Verloopt de sollicitatie via een portaal of scansoftware, maak dan
-ook de ATS-versie uit `cv-print-ats.html`, met dezelfde inhoudelijke aanpassingen.
+ook de ATS-versie uit `bronnen/cv-print-ats.html`, met dezelfde inhoudelijke aanpassingen.
 
 ## 5. Begeleidende mail
 

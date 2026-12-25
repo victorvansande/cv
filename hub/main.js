@@ -8,17 +8,8 @@
 (function () {
   'use strict';
   var d = document.documentElement;
-  // minder beweging: van het toestel, of gekozen in de instellingen van het cv
-  function rustig() { return d.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches; }
-  function overgang(fn) { if (!rustig() && 'startViewTransition' in document) document.startViewTransition(fn); else fn(); }
-  // het adres volgt de taal en de filter, zodat je precies die weergave kunt doorsturen
-  function zetAdres(naam, waarde) {
-    try {
-      var u = new URL(location.href);
-      if (waarde === null) u.searchParams.delete(naam); else u.searchParams.set(naam, waarde);
-      if (u.href !== location.href) history.replaceState(history.state, '', u);
-    } catch (e) {}
-  }
+  var gedeeld = window.gedeeld, zetAdres = gedeeld.zetAdres; // ../overgang.js
+  function overgang(fn) { if (!gedeeld.geenBeweging() && 'startViewTransition' in document) document.startViewTransition(fn); else fn(); }
 
   /* ---------- Taal ---------- */
   var taal = 'nl';
@@ -68,7 +59,7 @@
 
   /* ---------- Licht en donker ---------- */
   var modusKnop = document.querySelector('.modus');
-  var smalScherm = matchMedia('(max-width: 700px), (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)');
+  var smal = matchMedia(gedeeld.KORT);
   var themaKleur = document.querySelector('meta[name="theme-color"]');
   function zetThemaKleur() {
     // de grond van de pagina zelf: de hub en de portfolio hebben elk hun eigen palet
@@ -80,7 +71,7 @@
      met de tint van het glas, zodat die randen bij het wisselen tussen de pagina's niet van
      kleur verspringen (24 dec 2026). Telkens een nieuw element, want enkel dan kijkt Safari
      opnieuw. Hier niet te testen. */
-  var appel = /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent) && navigator.maxTouchPoints > 0;
+  var appel = gedeeld.webkit && navigator.maxTouchPoints > 0;
   function legStroken() {
     if (!appel) return;
     document.querySelectorAll('.safari-strook').forEach(function (s) { s.remove(); });
@@ -92,7 +83,7 @@
     var grijs = 0.213 * p[0] + 0.715 * p[1] + 0.072 * p[2];
     var door = p.map(function (v) { return knip(knip((knip(grijs + (v - grijs) * maal('saturate')) - 0.5) * maal('contrast') + 0.5) * maal('brightness')); });
     [['boven', 0.41], ['onder', 0.58]].forEach(function (s) { // de tint van .balk en .onderbalk
-      if (s[0] === 'onder' && !smalScherm.matches) return;
+      if (s[0] === 'onder' && !smal.matches) return;
       var el = document.createElement('div');
       el.className = 'safari-strook ' + s[0];
       el.setAttribute('aria-hidden', 'true');
@@ -100,7 +91,7 @@
       document.body.appendChild(el);
     });
   }
-  smalScherm.addEventListener('change', legStroken);
+  smal.addEventListener('change', legStroken);
   zetThemaKleur();
   modusKnop.addEventListener('click', function () {
     var nieuw = d.getAttribute('data-mode') === 'light' ? 'dark' : 'light';
@@ -169,7 +160,7 @@
         if (huidige) huidige.querySelector('.k-link').focus({ preventScroll: true });
         huidige = null;
       };
-      if (rustig()) return weg();
+      if (gedeeld.geenBeweging()) return weg();
       venster.classList.add('sluit');
       setTimeout(weg, 220);
     }
@@ -263,6 +254,7 @@
       zetAdres('filter', b.dataset.filter === 'alles' ? null : b.dataset.filter);
     });
   });
+
   /* ---------- Kortere versie op gsm ----------
      Tot 700 px is elke kaart een rij met het beeld klein, de soort en de titel; de uitleg en
      de link klappen open na een tik (24 dec 2026, dezelfde lagen als op het cv, gsm.js daar).
@@ -270,7 +262,7 @@
      draagt er één het adres: op gsm de actie, want daar opent de titel de rij. Een <a> zonder
      href is geen link, ook niet voor het toetsenbord en schermlezers. Boven 700 px tellen de
      knop en de omhulsels niet mee (style.css). Zonder dit script is de hele rij een link. */
-  var smal = smalScherm, gebouwd = false, melden = [];
+  var gebouwd = false, melden = [];
   function el(naam, klasse) { var e = document.createElement(naam); e.className = klasse; return e; }
   function bouwRijen() {
     gebouwd = true;
@@ -289,7 +281,7 @@
       k.prepend(knop);
       k.classList.add('rij');
       function zet(open) { k.classList.toggle('open', open); knop.setAttribute('aria-expanded', String(open)); }
-      var meld = window.vindbaar ? window.vindbaar(vouw, function () { zet(true); }, 320) : function () {}; // te vinden met zoeken op de pagina (../overgang.js)
+      var meld = window.vindbaar(vouw, function () { zet(true); }, 320); // te vinden met zoeken op de pagina (../overgang.js)
       melden.push(function () { meld(!smal.matches || k.classList.contains('open')); });
       knop.addEventListener('click', function () { var open = !k.classList.contains('open'); meld(open, true); zet(open); });
     });
@@ -335,34 +327,12 @@
     zetBijgewerkt();
   }).catch(function () {});
   document.addEventListener('hub-taal', zetBijgewerkt);
-})();
 
-/* Naar boven (dec 2026, Victors vraag): rechtsonder, pas zichtbaar als je meer dan
-   anderhalve schermhoogte gescrold bent. Zolang hij verborgen is, krijgt hij geen
-   focus en leest een schermlezer hem niet. Na de sprong krijgt het merk de focus.
-   Op gsm staat hij er niet: daar brengt de balk onderaan je naar boven, met een tik op
-   de pagina waar je bent. */
-(function () {
-  var knop = document.querySelector('.naar-boven');
-  function omhoog() {
-    window.scrollTo({ top: 0, behavior: document.documentElement.dataset.motion === 'reduce' || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }
-  /* Een tik tijdens het uitglijden van de pagina geeft op een iPhone geen klik: een knop
-     die vastzweeft, reageert daarom ook op het loslaten van de vinger (24 dec 2026, zoals op
-     het cv). Lang indrukken telt niet: dan opent de browser zijn eigen menu bij de link. */
-  function tikMeteen(k, mag) {
-    var raak = null;
-    k.addEventListener('touchstart', function (e) { var t = e.touches[0]; raak = [t.clientX, t.clientY, e.timeStamp]; }, { passive: true });
-    k.addEventListener('touchend', function (e) {
-      var t = e.changedTouches[0], van = raak;
-      raak = null;
-      if (!van || (mag && !mag()) || e.timeStamp - van[2] > 500 || Math.hypot(t.clientX - van[0], t.clientY - van[1]) > 12) return;
-      e.preventDefault(); k.click();
-    });
-  }
+  /* ---------- Balk onderaan op gsm ---------- */
+  function omhoog() { scrollTo({ top: 0, behavior: gedeeld.geenBeweging() ? 'auto' : 'smooth' }); }
   var stappen = history.length, zetTerug = null;
   document.querySelectorAll('.onderbalk a').forEach(function (a) {
-    tikMeteen(a);
+    gedeeld.tikMeteen(a);
     if (a.hasAttribute('aria-current')) { a.addEventListener('click', function (e) { e.preventDefault(); omhoog(); }); return; }
     /* Wisselen zoals in een app (24 dec 2026, Victors vraag: "niet schokkerig"). De knop kleurt
        meteen, nog voor de andere pagina er is. Kwam je daar net vandaan, dan ga je gewoon terug:
@@ -380,6 +350,12 @@
   });
   window.addEventListener('pageshow', function (e) { if (e.persisted && zetTerug) zetTerug(); });
 
+  /* ---------- Naar boven ----------
+     (dec 2026, Victors vraag) Rechtsonder, pas zichtbaar als je meer dan anderhalve
+     schermhoogte gescrold bent. Zolang hij verborgen is, krijgt hij geen focus en leest een
+     schermlezer hem niet. Na de sprong krijgt het merk de focus. Op gsm staat hij er niet:
+     daar brengt de balk onderaan je naar boven, met een tik op de pagina waar je bent. */
+  var knop = document.querySelector('.naar-boven');
   if (!knop) return;
   var toon = null, raf = 0, klikWeg = false, vorigeY = window.scrollY;
   function zet() {
@@ -405,18 +381,5 @@
     var merk = document.querySelector('.merk');
     if (merk) merk.focus({ preventScroll: true });
   });
-  tikMeteen(knop, function () { return knop.classList.contains('zichtbaar'); });
+  gedeeld.tikMeteen(knop, function () { return knop.classList.contains('zichtbaar'); });
 })();
-
-/* Webp die toch niet laadt (dec 2026, op Victors iPhone gezien: de waaiers toonden
-   een kapot icoon; zo gaat het in de Lockdown-modus van iOS en in sommige
-   ingebouwde browsers, die webp weigeren of half ondersteunen). Elke webp staat in
-   een <picture> met een jpg in de img; faalt de webp toch, dan vallen de webp-
-   bronnen weg en laadt de jpg. Eén luisteraar in de capture-fase voor de hele pagina. */
-addEventListener("error", (e) => {
-  const im = e.target;
-  if (!(im instanceof HTMLImageElement) || !/\.webp(\?|$)/.test(im.currentSrc || "")) return;
-  const p = im.parentElement;
-  if (p && p.tagName === "PICTURE") p.querySelectorAll('source[type="image/webp"]').forEach((s) => s.remove());
-  const src = im.getAttribute("src"); if (src) { im.removeAttribute("src"); im.setAttribute("src", src.replace(/\.webp/, ".jpg")); }
-}, true);

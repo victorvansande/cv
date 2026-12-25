@@ -7,7 +7,7 @@
 <!-- Linkafbeelding (1200x630) in de stijl van de site: bijna zwart, de naam
      groot in Big Shoulders met de pil met het portret, en de zonsverduistering
      uit de hero die rechts uit het donker opkomt. Wordt met tools/og.js
-     (cloud) of og-gen.ps1 (Windows) naar og-image.jpg gezet. -->
+     (cloud) of og-gen.ps1 (Windows) naar assets/og-image.jpg gezet. -->
 <link rel="stylesheet" href="../fonts/fonts.css" />
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -16,7 +16,7 @@
   /* de zonsverduistering rechts, die naar links in het zwart overvloeit */
   .foto {
     position: absolute; top: 0; right: 0; width: 640px; height: 630px;
-    background: url(photos/zonsverduistering.jpg) 50% 45% / cover no-repeat;
+    background: url(../assets/photos/zonsverduistering.jpg) 50% 45% / cover no-repeat;
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 55%);
     mask-image: linear-gradient(90deg, transparent 0, #000 55%);
     opacity: .9;
@@ -46,7 +46,7 @@
   <div class="korrel"></div>
   <div class="stage">
     <p class="label">Online cv</p>
-    <h1><span class="r1">Victor</span><br><span class="r2">Van Sande</span><span class="pil"><img src="victor-profiel.jpg" alt=""></span></h1>
+    <h1><span class="r1">Victor</span><br><span class="r2">Van Sande</span><span class="pil"><img src="../assets/victor-profiel.jpg" alt=""></span></h1>
     <p class="rol"><b>Communicatie, content en events</b> · Fondsenwerver bij Gekkoo</p>
     <p class="url">victorvansande.be</p>
   </div>

@@ -30,7 +30,6 @@
      samen aanpassen. Zie ONTWERP.md, "Vaste maten". */
   --t-label: .78rem; --t-klein: .83rem; --t-ui: .9rem; --t-knop: .94rem;
   --t-basis: 1rem; --t-groot: 1.06rem; --t-kop: 1.15rem;
-  --regel: 70ch;
   --ease: cubic-bezier(.32, .72, 0, 1);
   --glas: blur(14px) saturate(2.4) contrast(.62) brightness(.72); /* variant B, zoals het cv (23 dec 2026) */
 

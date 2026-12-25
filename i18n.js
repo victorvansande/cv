@@ -155,7 +155,7 @@ window.I18N = {
     lang_fr_lvl: `A2 · secondary-school basics`,
 
     /* interests */
-    int_h2: `What <span class="grad-text">drives me</span>`,
+    int_h2: `What drives me`,
     int_lead: `What I do outside work is rarely unrelated to it.`,
     int_photo_h: `Photography &amp; film`,
     int_photo_p: `Photography and editing, mostly architecture, nature and astrophotography.`,
@@ -409,10 +409,7 @@ window.I18N.enAria = {
   "Talen, vaardigheden en tools": "Languages, skills and tools",
   "Licht / donker": "Light / dark",
   "Instellingen": "Settings",
-  "Lichte versie": "Light version",
-  "Donkere versie": "Dark version",
   "Instellingen / Settings": "Settings / Instellingen",
-  "Instellingen": "Settings",
   "Kleiner": "Smaller",
   "Groter": "Larger",
   "Menu": "Menu",
@@ -426,6 +423,4 @@ window.I18N.enAria = {
   "Citaat 6": "Quote 6",
   "Vorig citaat": "Previous quote",
   "Volgend citaat": "Next quote",
-  "Vorige": "Previous",
-  "Volgende": "Next",
 };

@@ -17,10 +17,10 @@
    ============================================================ */
 (() => {
   "use strict";
-  const smal = matchMedia("(max-width: 700px), (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)");
+  const smal = matchMedia(window.gedeeld.KORT);
   const een = (s, w = document) => w.querySelector(s);
   const alle = (s, w = document) => [...w.querySelectorAll(s)];
-  const vindbaar = window.vindbaar || (() => () => {}); // overgang.js: ingeklapte tekst blijft te vinden met zoeken
+  const vindbaar = window.vindbaar; // overgang.js: ingeklapte tekst blijft te vinden met zoeken
   let klaar = false, nr = 0;
   // [kopie, bron]: teksten die een andere tekst op de pagina volgen, ook na een taalwissel
   const volgt = [];

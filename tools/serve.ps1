@@ -1,5 +1,7 @@
+# Kleine lokale server voor Windows: de site op http://localhost:5180/
+# Gebruik (in de root van de repo): powershell -ExecutionPolicy Bypass -File tools/serve.ps1
 $port = 5180
-$root = $PSScriptRoot
+$root = Split-Path -Parent $PSScriptRoot
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:$port/")
 $listener.Start()

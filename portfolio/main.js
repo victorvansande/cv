@@ -7,17 +7,7 @@
   const d = document.documentElement;
   const script = document.currentScript;
   const en = () => d.lang === "en";
-  const rustig = () => d.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* Het adres volgt het stuk dat open staat, zodat je precies dat stuk kunt doorsturen.
-     Ook reel.js gebruikt dit. */
-  const zetAdres = window.zetAdres = (naam, waarde) => {
-    try {
-      const u = new URL(location.href);
-      if (waarde === null) u.searchParams.delete(naam); else u.searchParams.set(naam, waarde);
-      if (u.href !== location.href) history.replaceState(history.state, "", u);
-    } catch (e) {}
-  };
+  const { geenBeweging, zetAdres } = window.gedeeld; // ../overgang.js
 
   /* ---- Het venster ----
      Een document opende vroeger rechtstreeks de PDF, en een browser haalt die dan meteen
@@ -78,7 +68,7 @@
   };
   const dicht = () => {
     if (!v.open || v.classList.contains("sluit")) return;
-    if (rustig()) { v.close(); return; }
+    if (geenBeweging()) { v.close(); return; }
     v.classList.add("sluit");
     setTimeout(() => v.close(), 200);
   };
@@ -120,11 +110,11 @@
   }));
 
   /* Doel, aanpak en resultaat van een case staan op gsm achter een tik. */
-  const kort = matchMedia("(max-width: 700px), (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)");
+  const kort = matchMedia(window.gedeeld.KORT);
   document.querySelectorAll(".case-knop").forEach((k) => {
     const geval = k.closest(".case"), open = () => geval.classList.contains("open");
     const zet = (o) => { geval.classList.toggle("open", o); k.setAttribute("aria-expanded", String(o)); };
-    const meld = window.vindbaar ? window.vindbaar(geval.querySelector(".vouw"), () => zet(true), 320) : () => {}; // te vinden met zoeken op de pagina (../overgang.js)
+    const meld = window.vindbaar(geval.querySelector(".vouw"), () => zet(true), 320); // te vinden met zoeken op de pagina (../overgang.js)
     const vorm = () => meld(!kort.matches || open());
     vorm();
     kort.addEventListener("change", vorm);

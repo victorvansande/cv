@@ -29,7 +29,7 @@ t = t.replace(/<meta name="description"[^>]*>/, () => `<meta name="description" 
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">`);
 vervang("connect-src 'self' https://api.github.com;", "connect-src 'none';");
-t = t.replace(/<meta name="apple-mobile-web-app-title"[^>]*>\n<link rel="manifest"[^>]*>\n<link rel="icon"[^>]*>\n<link rel="apple-touch-icon"[^>]*>/, '<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">');
+t = t.replace(/<meta name="apple-mobile-web-app-title"[^>]*>\n<link rel="manifest"[^>]*>\n<link rel="icon"[^>]*>\n<link rel="apple-touch-icon"[^>]*>/, '<link rel="icon" href="../../assets/icons/favicon.svg?v=2" type="image/svg+xml">');
 if (/manifest|icons\/icon-/.test(t)) throw new Error('de kop van de app is veranderd: kijk de vervangingen na');
 vervang('<header class="nav">', '<nav aria-label="Hub"><a class="naar-hub" href="../">← <span>Alle projecten</span></a></nav>\n<header class="nav">');
 vervang('<a href="https://victorvansande.be/">', '<a href="../../" target="_top">');
