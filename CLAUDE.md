@@ -747,6 +747,7 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   verdeelde het raster de extra hoogte van de tekst rechts ook over de rij van de
   naam). De selector
   is `.hero > .hero-onder`: de algemene `.hero-meta` staat verderop en won anders.
+  Drie losse regels zonder data en zonder puntjes (25 dec 2026, Victors vraag).
 - De openingszin van de hero (`hero_role` in `.hero-lead`) loopt van karmijn naar
   goud (Victors keuze, nov 2026), een gewone inline span met
   `background-clip: text`, geen inline-block letters (WebKit).

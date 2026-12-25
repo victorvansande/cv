@@ -30,7 +30,7 @@ window.I18N = {
        toelichting bij deze wijziging - het origineel staat in index.html. */
 
     /* hero */
-    hero_eyebrow: `Available full-time from January 2027`,
+    hero_eyebrow: `Available full-time`,
     hero_role: `I write, design and organise.`,
     hero_zoek: `I am looking for a role as a <b>communications or PR officer</b>, <b>content creator</b> or <b>event coordinator</b>, preferably in culture, media or at an agency.`,
     lint_txt: `Let’s work together`,
@@ -300,7 +300,7 @@ window.I18N = {
     tldr_edu_lbl: `Education`,
     tldr_edu_val: `3 degrees, 2 with distinction`,
     tldr_edu_sub: `Master in Communication Studies, University of Antwerp`,
-    tldr_role_val: `Fundraiser at Gekkoo until 31 December`,
+    tldr_role_val: `Fundraiser at Gekkoo`,
     tldr_ksa_lbl: `Leadership`,
     tldr_ksa_val: `10+ years at KSA Herentals`,
     tldr_ksa_sub: `Head leader, events drawing 10,000+ visitors in total`,

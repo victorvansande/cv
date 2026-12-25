@@ -582,8 +582,8 @@ ul { padding: 0; list-style: none; }
    over beide rijen. */
 .hero-name { grid-row: 1; }
 .hero > .hero-onder { grid-column: 1 / span 7; grid-row: 2; align-self: start; margin-top: -14px; }
-/* de regio breekt nooit na het streepje: als het niet past, gaat ze in haar geheel naar de volgende regel */
-.hero-meta [data-i18n="tldr_avail_sub"] { white-space: nowrap; } /* dichter bij de naam dan de rij-afstand van 28 px */
+/* rol, beschikbaarheid en regio elk op een eigen regel, zonder puntjes ertussen (25 dec 2026) */
+.hero-onder > span { display: block; }
 /* de tekst rechts loopt over beide rijen; zijn extra hoogte gaat naar de onderste
    rij, anders groeide ook de rij van de naam en zakte deze regel van de naam weg */
 @media (min-width: 1181px), (min-width: 901px) and (orientation: landscape) { .hb > .hero { grid-template-rows: auto 1fr; } }
@@ -2361,7 +2361,6 @@ img.foto-weg { visibility: hidden; }
   .hb .hb-beeld img { object-position: 50% var(--hb-o, 50%); }
   .hb > .hero { padding-bottom: 16px; row-gap: 12px; }
   .hb > .hero > .hero-onder { margin-top: 0; font-size: var(--t-klein); line-height: 1.5; }
-  .hero-onder > span { display: inline-block; } /* breekt enkel tussen rol, beschikbaarheid en regio */
   .lead-rest { display: none; }
   .hero-zoek { margin-top: 6px; line-height: 1.5; }
   /* lage schermen (iPhone SE, kleine Android): de naam krimpt mee met de hoogte, zoals op de
