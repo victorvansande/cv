@@ -652,16 +652,18 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   Paden zijn relatief (het cv is `../`). De oude repo `victorvansande/hub` stuurt
   `victorvansande.github.io/hub/` (ook `sleeper/` en `thesis/`) hierheen door: pas de hub hier
   aan, niet daar. Op het cv staat ze als rechtse kaart van de twee luiken onderaan Portfolio
-  (`.luiken`, Victors keuze A: links `a.luik.luik-werk` naar `portfolio/`, rechts
-  `a.luik.luik-hub` naar `hub/`, elk met een pijltje → en zonder nieuw tabblad; sleutels
-  `designs_toggle_open`, `designs_toggle_sub`, `hub_titel` en `hub_sub`, waaiers uit
-  `assets/peek/`, zie ONTWERP.md). Het aantal staat groot in `.luik-n` (14 stukken, 13 projecten):
-  komt er een stuk of een project bij, dan dat getal mee aanpassen (ook op de pagina zelf, zie
-  `portfolio/README.md` en `hub/README.md`). Op de hub staan de eerste projecten groot en de rest
+  (`.luiken`, sinds 25 dec 2026 Victors keuze H: links `a.luik.luik-werk` naar `portfolio/`, rechts
+  `a.luik.luik-hub` naar `hub/`, elk een effen vlak met één stuk dat uit de onderrand komt, een
+  pijltje → en geen nieuw tabblad; sleutels `designs_toggle_open`, `designs_toggle_sub`,
+  `hub_titel` en `hub_sub`, zie ONTWERP.md). De twee beelden zijn `assets/peek/luik-showreel` (het
+  beginbeeld van de showreel op 400 px breed, zonder knoppen) en `luik-kwick` (de weerapp op
+  390 × 797, met vaste gegevens voor Antwerpen), elk als webp en jpg. Het aantal staat in `.luik-n`
+  (14 stukken, 13 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen (ook
+  op de pagina zelf, zie `portfolio/README.md` en `hub/README.md`). Op de hub staan de eerste projecten groot en de rest
   per drie; `verdeel()` in `hub/main.js` kiest hoeveel, zodat elke rij vol is, ook na een filter
-  (24 dec 2026, Victors keuze A). De kaarten zijn doorschijnend en hun getal, pijltje en vlak
-  achter de waaier volgen het accent van het hoofdstuk in beeld (`--luik-acc`, gezet waar ook
-  `--c-zon` gezet wordt): ze staan nog in beeld als Ervaring al begint (dec 2026, Victors vraag).
+  (24 dec 2026, Victors keuze A). Het linkse vlak volgt het accent van
+  het hoofdstuk in beeld (`--luik-acc`, gezet waar ook `--c-zon` gezet wordt) en het rechtse is
+  doorschijnend: ze staan nog in beeld als Ervaring al begint (dec 2026, Victors vraag).
 - **Portfoliopagina** (dec 2026, Victors akkoord op een voorbeeld): het ontwerp- en projectwerk
   staat op een eigen pagina, `portfolio/`, live op `victorvansande.be/portfolio/`. Bovenaan het
   ontwerpwerk, groot en nooit bijgesneden; daaronder de papers en presentaties als lijst, met één

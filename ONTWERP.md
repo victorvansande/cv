@@ -152,7 +152,7 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
   inkt (de luiken, de lijnen, `.paneel` in donker), het volgt het hoofdstuk in beeld (`.paneel` in
   licht, met `--vlak-grond`), of het rekent met `--bg-a`, `--bg-b` en `--bg-t`. Wat nog in beeld
   staat als het volgende hoofdstuk begint en een accent draagt (het getal, het pijltje en het vlak
-  achter de waaier op de luiken), volgt het accent van het hoofdstuk in beeld (`--luik-acc`), in
+  achter het ontwerpwerk op de luiken), volgt het accent van het hoofdstuk in beeld (`--luik-acc`), in
   0,9 s.
 - **De balken van de browser verkleuren mee** (21 dec 2026, op Victors iPhone gezien: een beige
   strook onder het groen van Contact, en ook achter het uur). Safari 26 kleurt die zones met de
@@ -659,19 +659,21 @@ uitzonderingen staan daar met hun reden.
 
 ### Portfolio, de portfoliopagina en de hub
 
-- **Portfolio in twee luiken** (dec 2026, Victors keuze A uit drie, "iets kleiner en minder ruimte
-  innemend"): twee kaarten naast elkaar (`.luiken`, `.luik`) met bovenaan een waaier van vijf
-  stukken op een vlak in het accent, en eronder het aantal in de titelletter, een korte titel en
-  een zin. Links het ontwerpwerk, rechts de hub (Victor wou die "ergens waar het past zonder veel
-  plek in te nemen, maar in zijn kracht"; een eigen sectie zou meer plaats vragen dan Portfolio
-  zelf). Sinds 21 dec 2026 zijn beide een link naar een eigen pagina (`portfolio/` en `hub/`).
-  Onder 900 px staan ze onder elkaar, op halve vensters overlappen de stukken meer. Het aantal
-  staat in `.luik-n` in `index.html`: wie een stuk of een app toevoegt, past dat getal aan. Eerst
-  waren het twee regels met een kleine waaier, een patroon dat bedoeld was voor één verborgen
-  extraatje en ondertussen al het werk droeg achter kaartjes van 64 px. Niet gekozen: "Drie
-  stapels" (Beeld, Woord, Code, elk met een raster met titels) en een "Inhoudstafel" (drie
-  kolommen met alle titels en een voorbeeld bij hover; staat open, botst met D4). De fotogalerij
-  bij Over mij houdt haar regel met de kleine waaier.
+- **Portfolio in twee luiken** (25 dec 2026, Victors keuze H "Eén voorwerp" uit elf voorstellen in
+  twee rondes): twee effen vlakken naast elkaar (`.luiken`, `.luik`), elk met de titel in de
+  titelletter, het aantal erbij zoals bij de titel van de pagina zelf, en één stuk dat recht uit de
+  onderrand komt. Links het ontwerpwerk (`portfolio/`) op het accent van het hoofdstuk in beeld,
+  rechts de sites en apps (`hub/`) op een licht vlak. Eerst stond er een waaier van vijf kaartjes,
+  en die vond Victor verouderd. De stukken zijn bewust gekozen ("kies dan de beste designs"): het
+  beginbeeld van de showreel en de weerapp Kwick, allebei donker en uit lichtpunten opgebouwd, dus
+  ze horen bij elkaar. De infographic en de bonsaiapp uit het voorstel vielen af, want de uitsnede
+  knipte de titel van de infographic doormidden. Bij hover komt het stuk 14 px omhoog. Tot 1180 px
+  staat het onder de tekst, op gsm staan de twee naast elkaar zonder uitleg (zo'n 230 px hoog, eerst
+  465). Niet gekozen in ronde 1 (veel stukken samen): cijfers als venster, een strook, lamellen,
+  een mozaïek in één tint, een schuin vlak en enkel letters. In ronde 2 (één sterk beeld): een groot
+  donker beeld, het getal in punten, "Half blad, half scherm" en een lijntekening. Eerder al niet:
+  "Drie stapels" en een "Inhoudstafel" (botst met D4). De fotogalerij bij Over mij houdt haar regel
+  met de kleine waaier (Victors keuze, zelfde dag).
 - **Portfolio blijft ingeklapt** (D4, nov 2026): het voorstel om de galerij standaard open te
   zetten is afgewezen. Sinds dec 2026 staat het werk op een eigen pagina, dus ook dan neemt het op
   het cv geen plaats in.

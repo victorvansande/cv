@@ -962,77 +962,45 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 @media print { .fold > summary .fold-peek, .fold-chev { display: none; } }
 
 /* ---------- Twee luiken: ontwerpwerk en de hub ----------
-   (dec 2026, Victors keuze A uit drie, "iets kleiner"): twee kaarten naast elkaar, elk
-   met een waaier, het aantal in de titelletter en een korte zin. Allebei een link naar
-   een eigen pagina; het raster rekt ze even hoog. */
-.luiken { display: grid; grid-template-columns: 1fr 1fr; gap: 16px var(--kolom); margin-top: 36px; }
-.luiken .luik {
-  display: flex; flex-direction: column; min-width: 0; color: inherit; text-decoration: none;
-  border: 1px solid color-mix(in srgb, var(--g-ink) 14%, transparent); border-radius: var(--r-l); overflow: hidden;
-  /* Doorschijnend en geen eigen kleur: zo verkleurt de kaart mee met de achtergrond
-     (dec 2026, Victors vraag: ze bleef blauw terwijl de rest al rood was). Het getal,
-     het pijltje en het vlak achter de waaier volgen het accent van het hoofdstuk in
-     beeld (--luik-acc, main.js bij --nav-acc). */
-  background: color-mix(in srgb, var(--g-ink) 4%, transparent);
+   (25 dec 2026, Victors keuze H uit elf voorstellen; eerst een waaier van vijf kaartjes.)
+   Twee effen vlakken met elk één stuk dat recht uit de onderrand komt: het beginbeeld van de showreel,
+   en de weerapp Kwick in een gsm.
+   Allebei een link naar een eigen pagina; het raster rekt ze even hoog. */
+.luiken { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px var(--kolom); margin-top: 36px; }
+.luik {
+  position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 360px; overflow: hidden;
+  color: var(--g-ink); text-decoration: none; border-radius: var(--r-l);
+  /* Links het accent van het hoofdstuk in beeld (--luik-acc, main.js bij --nav-acc): zo kleurt
+     de kaart mee als Ervaring al begint. Rechts doorschijnend, dus dat gaat vanzelf. */
+  background: color-mix(in srgb, var(--g-ink) 9%, transparent);
 }
-:root[data-mode="light"] .luiken .luik { background: rgb(255 255 255 / .38); }
-.luik-beeld {
-  height: 184px; flex: none; display: flex; align-items: center; justify-content: center;
-  background: color-mix(in srgb, var(--luik-acc, var(--g-acc)) 10%, transparent); transition: background-color .9s var(--ease-kleur);
-}
-/* de waaier: vijf stukken, het middelste rechtop, de buitenste iets lager */
-.luik-k {
-  flex: none; margin-left: -38px;
-  transform: rotate(calc((var(--i) - 2) * 7deg)) translateY(calc(abs(var(--i) - 2) * 7px));
-  transform-origin: 50% 110%;
-  transition: transform .45s var(--ease), margin .45s var(--ease);
-}
-.luik-k:first-child { margin-left: 0; }
-.luik-k img {
-  display: block; width: 98px; height: 138px; object-fit: cover; object-position: top;
-  border-radius: var(--r-m); background: #fff;
-  outline: 1px solid color-mix(in srgb, var(--g-ink) 12%, transparent); outline-offset: -1px;
-  box-shadow: var(--sch-klein);
-}
-.luik-txt {
-  flex: 1 1 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: start; align-content: start;
-  gap: 4px 16px; padding: 16px 20px 20px;
-}
-/* getal en pijltje bovenaan, op de hoogte van de titel (dec 2026): onderaan stonden ze
-   20 px uit elkaar, want de ene uitleg telt twee regels en de andere één */
-.luik-n { grid-row: 1 / span 2; font: 800 2.9rem/.8 var(--font-head); color: var(--luik-acc, var(--g-acc)); transition: color .9s var(--ease-kleur); }
-.luik-txt strong { font-weight: 600; font-size: var(--t-basis); line-height: 1.3; }
-.luik-s { grid-column: 2 / -1; font-size: var(--t-ui); line-height: 1.4; color: var(--g-dim); text-wrap: pretty; }
-.luik-txt .fold-pijl { grid-column: 3; grid-row: 1; align-self: center; }
-/* een pijltje naar een andere pagina van deze site: het schuift mee naar rechts */
-.fold-pijl {
-  flex: none; width: 22px; text-align: center; margin-right: 2px;
-  color: var(--luik-acc, var(--g-acc)); font-size: var(--t-groot); line-height: 1;
-  transition: transform .35s var(--ease), color .9s var(--ease-kleur);
-}
+:root[data-mode="light"] .luik { background: rgb(255 255 255 / .8); }
+:root .luik.luik-werk { background: var(--luik-acc, var(--g-acc)); color: var(--g-bg); transition: background-color .9s var(--ease-kleur); }
+.luik-txt { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; padding: 24px; }
+.luik-txt strong { font: 800 2.5rem/.95 var(--font-head); text-transform: uppercase; }
+/* het getal hoog naast de titel, zoals bij de titel van de pagina waar het naartoe groeit */
+.luik-n { justify-self: start; font: 800 1.15rem/1 var(--font-head); }
+.luik-pijl { font-size: 1.4rem; line-height: 1.4; transition: transform .35s var(--ease); }
+.luik-s { grid-column: 1 / -1; max-width: min(27ch, 87% - 226px); font-size: var(--t-ui); line-height: 1.4; text-wrap: pretty; } /* nooit onder het beeld, ook bij grotere tekst */
+.luik-beeld { position: absolute; inset: 104px 13% 0 auto; width: 228px; }
+.luik-stuk { display: block; box-shadow: var(--sch-zweef); transition: transform .7s var(--ease); }
+.luik-stuk img { display: block; width: 100%; }
+.luik-gsm { width: 200px; margin-left: auto; padding: 6px; border-radius: 26px; background: #0d0f13; }
+.luik-gsm img { border-radius: 20px; }
 .luik:focus-visible { outline-offset: 3px; }
 @media (hover: hover) {
-  .luiken .luik:hover strong { color: var(--g-acc); }
-  .luiken .luik:hover .luik-k { margin-left: -16px; transform: rotate(calc((var(--i) - 2) * 9deg)) translateY(calc(abs(var(--i) - 2) * 9px - 5px)); }
-  .luiken .luik:hover .luik-k:first-child { margin-left: 0; }
-  .luik:hover .fold-pijl { transform: translateX(2px); }
+  .luik:hover .luik-stuk { transform: translateY(-14px); }
+  .luik:hover .luik-pijl { transform: translateX(3px); }
 }
-@media (prefers-reduced-motion: reduce) { .luik-k, .fold-pijl { transition: none; } }
-/* op halve vensters overlappen de stukken meer, anders valt de waaier buiten de kaart */
+@media (prefers-reduced-motion: reduce) { .luik-stuk, .luik-pijl { transition: none; } }
+/* smaller: het stuk staat onder de tekst in plaats van ernaast */
 @media (max-width: 1180px) {
-  .luik-k { margin-left: -52px; }
-  .luiken .luik:hover .luik-k { margin-left: -40px; }
+  .luik { min-height: 0; }
+  .luik-s { max-width: 27ch; }
+  .luik-beeld { position: static; flex: none; width: auto; height: 256px; margin-top: auto; }
+  .luik-stuk { width: 228px; margin: 0 auto; }
+  .luik-gsm { width: 200px; }
 }
-/* onder elkaar zodra twee kaarten te smal worden */
-@media (max-width: 900px) {
-  .luiken { grid-template-columns: minmax(0, 1fr); }
-  .luik-beeld { height: 158px; }
-  .luik-k { margin-left: -40px; }
-  .luik-k img { width: 82px; height: 116px; }
-  .luik-n { font-size: 2.5rem; }
-  .luik-txt { gap: 4px 12px; padding: 16px; }
-}
-@media print { .luik-beeld, .fold-pijl { display: none; } }
 
 /* ---------- Fotogalerij ---------- */
 .gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 16px; margin-top: 16px; }
@@ -2191,6 +2159,7 @@ img.foto-weg { visibility: hidden; }
    wat enkel met een vlak aangeeft of het aan of gekozen is, verdwijnt (dec 2026). Hier
    krijgen die onderdelen een rand of een systeemkleur. */
 @media (forced-colors: active) {
+  .luik { border: 1px solid; } /* de twee vlakken vallen hier weg */
   .a11y-row .sw { border: 1px solid ButtonText; box-sizing: border-box; }
   .a11y-row .sw::after { left: 2px; top: 2px; background: ButtonText; forced-color-adjust: none; }
   .a11y-row input:checked + .sw { background: Highlight; border-color: Highlight; forced-color-adjust: none; }
@@ -2425,11 +2394,17 @@ img.foto-weg { visibility: hidden; }
   .facts dd.sub { margin-top: 2px; }
   .ess-citaten { padding-top: 16px; }
   .ess-citaat blockquote p { font-size: var(--t-groot); }
+  /* naast elkaar, zonder de uitleg: het getal en het pijltje op een eigen regel */
   .luiken { gap: 12px; margin-top: 20px; }
-  .luik-beeld { height: 128px; }
-  .luik-k img { width: 68px; height: 96px; }
-  .luik-k { margin-left: -34px; }
-  .luik-txt { padding: 12px 16px; }
+  .luik-txt { grid-template-columns: 1fr auto; gap: 6px; padding: 16px 12px; }
+  .luik-txt strong { grid-column: 1 / -1; font-size: min(1.6rem, 6.5vw); }
+  .luik-n { align-self: center; }
+  .luik-pijl { line-height: 1; }
+  .luik-s { display: none; }
+  .luik-beeld { height: 148px; }
+  .luik-stuk { width: 122px; }
+  .luik-gsm { width: 108px; padding: 4px; border-radius: 18px; }
+  .luik-gsm img { border-radius: 14px; }
   .sec .sub-block:not(.lg-blok) { margin-top: 28px; }
   .ct-inhoud .contact-list { margin-top: 24px; }
   .contact-list > div { padding: 12px 0; }
@@ -2460,7 +2435,6 @@ img.foto-weg { visibility: hidden; }
   .hb > .hero > .hero-name { grid-area: 1 / 1; font-size: min(10vw, 22svh); }
   .hb > .hero > .hero-onder { grid-area: 2 / 1; }
   .hb > .hero > .hero-side { grid-area: 1 / 2 / span 2; }
-  .luiken { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sec .cols-3 > .pillar { flex-basis: min(300px, 74%); }
   .sec .frame:not(.frame-hero, .mp-frame, .ct-frame) { margin-bottom: 20px; }
   .sec .frame:not(.frame-hero, .mp-frame, .ct-frame) img { aspect-ratio: 7 / 2; }
