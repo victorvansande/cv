@@ -1344,10 +1344,11 @@ later niet opnieuw voorgesteld.
     Op gsm en halve vensters staat ze onder de naam, voor de rest. Niet gekozen: A
     (naam lijnt onderaan uit met de tekst), B (knoppen onder de naam), D (gegevens
     en knoppen onder de naam; liet rechts een gat).
-    Sinds 25 dec 2026 staat op elk scherm de rol op een eigen regel, met beschikbaarheid en regio
-    naast elkaar eronder (Victors vraag; enkele uren stonden ze alle drie onder elkaar), zonder
-    data en met het pilletje uit het logo ertussen in plaats van een puntje: "tot en met 31 december" en "vanaf januari 2027" zijn
-    hier weg en staan nog bij Ervaring, bij Contact en in de PDF's. Dezelfde dag niet gekozen
+    Sinds 25 dec 2026 staan op elk scherm beschikbaarheid en regio naast elkaar, met het pilletje
+    uit het logo ertussen in plaats van een puntje, en de rol op een eigen regel eronder, zonder
+    data (Victors vraag). De rol stond eerst bovenaan, maar dan was de tweede regel langer dan de
+    eerste; nu sluit de langste aan op de breedte van de naam.
+    "Tot en met 31 december" en "vanaf januari 2027" zijn hier weg en staan nog bij Ervaring, bij Contact en in de PDF's. Dezelfde dag niet gekozen
     voor de hero ("laat maar"): een opgekuiste foto van de zon (dezelfde stand, als boog boven
     de naam, of met een warme gloed in de grond) en de tekst uitgevuld of als blok even breed
     als de naam.

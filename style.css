@@ -582,13 +582,13 @@ ul { padding: 0; list-style: none; }
    over beide rijen. */
 .hero-name { grid-row: 1; }
 .hero > .hero-onder { grid-column: 1 / span 7; grid-row: 2; align-self: start; margin-top: -14px; }
-/* de rol op een eigen regel, beschikbaarheid en regio naast elkaar, met het pilletje uit het logo
-   ertussen (25 dec 2026). Past het niet, dan gaat de regio in haar geheel naar de volgende regel:
+/* beschikbaarheid en regio naast elkaar, met het pilletje uit het logo ertussen, en de rol eronder:
+   de langste regel sluit aan op de naam (25 dec 2026). Past het niet, dan gaat de regio in haar geheel naar de volgende regel:
    het pilletje valt dan links buiten het vak, en de clip-path laat het weg */
 .hero-onder { display: flex; flex-wrap: wrap; column-gap: 1.7em; clip-path: inset(0); }
-.hero-onder > :first-child { flex-basis: 100%; }
-.hero-onder > :last-child { position: relative; }
-.hero-onder > :last-child::before {
+.hero-onder > :last-child { flex-basis: 100%; }
+.hero-onder > :nth-child(2) { position: relative; }
+.hero-onder > :nth-child(2)::before {
   content: ""; position: absolute; right: calc(100% + .7em); top: calc(50% + .03em); translate: 0 -50%;
   width: .3em; height: .7em; border-radius: .1em;
   background: linear-gradient(90deg, var(--g-acc2), var(--g-acc));
@@ -1551,7 +1551,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   .paneel.paneel { background: none; padding: 0; border-radius: 0; }
   .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
   .contact { break-inside: avoid; }
-  .tags span::before, .hero-onder > :last-child::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
+  .tags span::before, .hero-onder > :nth-child(2)::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
   .row, .org-head, .contact-list > div, .langs > *, .thesis-find li { break-inside: avoid; }
   .sec-head, h2, h3, h4 { break-after: avoid; }
   a { color: inherit; }
@@ -2268,7 +2268,7 @@ img.foto-weg { visibility: hidden; }
   .taal-lat i.aan { background: CanvasText; border-color: CanvasText; forced-color-adjust: none; }
   .ess-stip::before { background: GrayText; forced-color-adjust: none; }
   .ess-stip[aria-current="true"]::before { background: Highlight; }
-  .tags span::before, .hero-onder > :last-child::before { background: CanvasText; forced-color-adjust: none; }
+  .tags span::before, .hero-onder > :nth-child(2)::before { background: CanvasText; forced-color-adjust: none; }
 }
 
 /* ---------- Ontwikkelen: de opening ----------

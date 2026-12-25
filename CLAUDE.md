@@ -748,8 +748,8 @@ soort wijziging) staat in [ONTWERP.md](ONTWERP.md).
   verdeelde het raster de extra hoogte van de tekst rechts ook over de rij van de
   naam). De selector
   is `.hero > .hero-onder`: de algemene `.hero-meta` staat verderop en won anders.
-  De rol op een eigen regel, beschikbaarheid en regio naast elkaar, zonder data en met
-  het pilletje uit het logo ertussen (25 dec 2026, Victors vraag).
+  Beschikbaarheid en regio naast elkaar met het pilletje uit het logo ertussen, de rol op
+  een eigen regel eronder (de langste regel eerst), zonder data (25 dec 2026, Victors vraag).
 - De openingszin van de hero (`hero_role` in `.hero-lead`) loopt van karmijn naar
   goud (Victors keuze, nov 2026), een gewone inline span met
   `background-clip: text`, geen inline-block letters (WebKit).
