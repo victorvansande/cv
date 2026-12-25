@@ -1398,7 +1398,7 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 .lint-pil { fill: var(--g-bg); }
 
 /* ---------- Voettekst ---------- */
-.footer .footer-inner { display: flex; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 32px; border-top: 1px solid var(--g-line); font-size: var(--t-ui); color: var(--g-dim); }
+.footer .footer-inner { display: flex; justify-content: space-between; gap: 4px 32px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 32px; border-top: 1px solid var(--g-line); font-size: var(--t-ui); color: var(--g-dim); }
 /* de knop "Naar boven" zweeft hier op de hoogte van deze regel: laat er plaats voor,
    anders lag hij over de naamsvermelding (dec 2026) */
 @media (min-width: 701px) { .footer .footer-inner { padding-right: calc(var(--gutter) + 9.4rem); } }
