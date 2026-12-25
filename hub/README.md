@@ -1,35 +1,34 @@
 # Projecten · Victor Van Sande
 
-Eén pagina die alle sites en apps van Victor Van Sande bundelt, elk met een
-korte uitleg, een voorbeeldbeeld en een link naar de site. Geen links naar de
-broncode (Victors vraag, dec 2026). Onderaan elke kaart staat een korte actie
-("Open de app", "Bezoek de site", "Probeer de demo") en nooit het adres zelf: de
-adressen op github.io en workers.dev verraden dat het om repo's gaat (Victors
-vraag, dec 2026). Sinds dec 2026 een pagina van het cv (Victors keuze: één site
-in plaats van twee): live op `https://victorvansande.be/hub/`, de map `hub/` van
-de repo `cv`. De repo `hub` stuurt `victorvansande.github.io/hub/` hierheen door.
-Taal en licht of donker delen de keuze met het cv (`cv-lang`, `cv-modus`), en de
-hub start zoals het cv licht. Sinds 21 dec 2026 volgt ze ook de tekstgrootte, het hogere
-contrast en minder beweging uit de instellingen van het cv (`cv-zoom`, `cv-contrast`,
-`cv-motion`); daarom staan alle lettermaten in rem. De taal zonder keuze volgt de browser,
-met dezelfde functie als het cv (zie `CLAUDE.md`, "Welke taal een bezoeker krijgt").
+Eén pagina die alle sites en apps van Victor Van Sande bundelt, elk met een korte uitleg, een
+voorbeeldbeeld en een link naar de site. Geen links naar de broncode (Victors vraag, dec 2026).
+Onderaan elke kaart staat een korte actie ("Open de app", "Bezoek de site", "Probeer de demo") en
+nooit het adres zelf: de adressen op github.io en workers.dev verraden dat het om repo's gaat
+(Victors vraag, dec 2026). Sinds dec 2026 een pagina van het cv (Victors keuze: één site in plaats
+van twee): live op `https://victorvansande.be/hub/`, de map `hub/` van de repo `cv`. De repo `hub`
+stuurt `victorvansande.github.io/hub/` hierheen door. Taal en licht of donker delen de keuze met
+het cv (`cv-lang`, `cv-modus`), en de hub start zoals het cv licht. Sinds 21 dec 2026 volgt ze ook
+de tekstgrootte, het hogere contrast en minder beweging uit de instellingen van het cv (`cv-zoom`,
+`cv-contrast`, `cv-motion`); daarom staan alle lettermaten in rem. De taal zonder keuze volgt de
+browser, met dezelfde functie als het cv (zie `CLAUDE.md`, "Welke taal een bezoeker krijgt").
 
-Een filter is te delen: `?filter=evenement` (of `app`, `gsm`, `jeugdwerk`, `werk`), ook
-samen met `&lang=en`. De maand in de voettekst komt uit `../bijgewerkt.json`, zoals op het
-cv. De overgang van en naar het cv zit in `../overgang.js`. De werkafspraken van het cv
-(`CLAUDE.md`) gelden ook hier.
+Een filter is te delen: `?filter=evenement` (of `app`, `gsm`, `jeugdwerk`, `werk`), ook samen met
+`&lang=en`. De maand in de voettekst komt uit `../bijgewerkt.json`, zoals op het cv. De overgang
+van en naar het cv zit in `../overgang.js`. De werkafspraken van het cv (`CLAUDE.md`) gelden ook
+hier.
 
-De vormgeving volgt de vaste maten van het cv (dec 2026, zie "Vaste maten" in
-`../ONTWERP.md`): hetzelfde raster, dezelfde lettergroottes, labels, menubalk, knoppen,
-curves en hetzelfde glas. Pas ze samen aan; `node tools/ontwerp.js` kijkt ze na.
+De vormgeving volgt de vaste maten van het cv (dec 2026, zie "Vaste maten" in `../ONTWERP.md`):
+hetzelfde raster, dezelfde lettergroottes, labels, menubalk, knoppen, curves en hetzelfde glas.
+Pas ze samen aan; `node tools/ontwerp.js` kijkt ze na.
 
-De portfoliopagina (`../portfolio/`, dec 2026) laadt `style.css`, `main.js` en de
-lettertypes van deze map mee. Kijk bij een wijziging hier dus ook daar, en hoog de
-cache-versie op in beide `index.html`-bestanden. Wat enkel op de hub bestaat (de filters,
-het gsm-venster), moet in `main.js` kunnen ontbreken.
+De portfoliopagina (`../portfolio/`, dec 2026) laadt `style.css` en `main.js` van deze map mee.
+Kijk bij een wijziging hier dus ook daar, en hoog de cache-versie op in beide
+`index.html`-bestanden. Wat enkel op de hub bestaat (de filters, het gsm-venster), moet in
+`main.js` kunnen ontbreken.
 
-Geen framework en geen build: `index.html` (inhoud, Nederlands inline en Engels
-in `data-en`), `style.css` en `main.js` (taal, licht en donker, filters).
+Geen framework en geen build: `index.html` (inhoud, Nederlands inline en Engels in `data-en`),
+`style.css` en `main.js` (taal, licht en donker, filters). Uit de root komen `../overgang.js` (de
+gedeelde hulpjes en de overgang), `../fonts/` en `../assets/icons/`.
 
 ## Wat erin staat
 
@@ -49,147 +48,133 @@ in `data-en`), `style.css` en `main.js` (taal, licht en donker, filters).
 | 12 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
 | 13 | Cv en portfolio | victorvansande.be (`../`) | cv |
 
-Het cv staat als laatste (Victors vraag, 21 dec 2026: "mega irrelevant om eerst te zetten"), met erbij
-dat hij ook die site zelf maakte. Een nieuw project komt dus voor het cv.
+Het cv staat als laatste (Victors vraag, 21 dec 2026: "mega irrelevant om eerst te zetten"), met
+erbij dat hij ook die site zelf maakte. Een nieuw project komt dus voor het cv.
 
-De eerste vier projecten staan groot, per twee, de andere per drie (24 dec 2026, Victors keuze, zie
-`../ONTWERP.md`). `verdeel()` in main.js zet daarvoor de klassen `.groot` en `.sluit`, telkens zo dat
-elke rij vol is: bij 13 projecten 4 groot en 9 klein, bij 14 worden dat er 2 en 12, bij 15 dan 6 en 9.
-Dit gebeurt ook na elke filter. In `index.html` staan die klassen zoals ze met alle projecten
-uitkomen, voor wie geen script heeft: pas ze aan als er een project bijkomt.
+De eerste vier projecten staan groot, per twee, de andere per drie (24 dec 2026, Victors keuze,
+zie `../ONTWERP.md`). `verdeel()` in main.js zet daarvoor de klassen `.groot` en `.sluit`, telkens
+zo dat elke rij vol is: bij 13 projecten 4 groot en 9 klein, bij 14 worden dat er 2 en 12, bij 15
+dan 6 en 9. Dit gebeurt ook na elke filter. In `index.html` staan die klassen zoals ze met alle
+projecten uitkomen, voor wie geen script heeft: pas ze aan als er een project bijkomt.
 
-`thesis/index.html` is een kopie van `visualisatie/macht-van-misleiding.html` uit
-de repo Thesis, die zelf geen GitHub Pages heeft. Enkel de kop is aangepast
-(tekenset, viewport, noindex) en de lettertypes (Archivo en IBM Plex Mono) staan
-zelf gehost in `thesis/fonts/` in plaats van bij Google Fonts. Wie de visualisatie in Thesis aanpast, kopieert
-ze hier opnieuw.
+`thesis/index.html` is een kopie van `visualisatie/macht-van-misleiding.html` uit de repo Thesis,
+die zelf geen GitHub Pages heeft. Enkel de kop is aangepast (tekenset, viewport, noindex) en de
+lettertypes (Archivo en IBM Plex Mono) staan zelf gehost in `thesis/fonts/` in plaats van bij
+Google Fonts. Wie de visualisatie in Thesis aanpast, kopieert ze hier opnieuw.
 
-`sleeper/index.html` is een demo van de slaaptracker (Victors vraag, dec 2026; sinds 21 dec 2026 heet ze ook in de demo zelf "slaaptracker", eerst stond daar het logo van de echte app, "slaap van victor"):
-dezelfde pagina als de echte, met 30 nachten verzonnen gegevens (14 november tot
-13 december 2026, gemaakt met een eenvoudig model, geen echte metingen). De echte
-pagina staat versleuteld in de repo sleeper en blijft daar; de hub verwijst er
-niet naar. Verschillen met de echte: eigen sleutels in `localStorage`
-(`demo-slaap-...`), geen link "Wachtwoord vergeten", Figtree zelf gehost in
-`sleeper/fonts/`, een label "demo" naast de naam en een zin in de voettekst die
-zegt dat de gegevens verzonnen zijn. Echte gegevens horen nooit in deze repo.
+`sleeper/index.html` is een demo van de slaaptracker (Victors vraag, dec 2026; sinds 21 dec 2026
+heet ze ook in de demo zelf "slaaptracker", eerst stond daar het logo van de echte app, "slaap van
+victor"): dezelfde pagina als de echte, met 30 nachten verzonnen gegevens (14 november tot 13
+december 2026, gemaakt met een eenvoudig model, geen echte metingen). De echte pagina staat
+versleuteld in de repo sleeper en blijft daar; de hub verwijst er niet naar. Verschillen met de
+echte: eigen sleutels in `localStorage` (`demo-slaap-...`), geen link "Wachtwoord vergeten",
+Figtree zelf gehost in `sleeper/fonts/`, een label "demo" naast de naam en een zin in de voettekst
+die zegt dat de gegevens verzonnen zijn. Echte gegevens horen nooit in deze repo.
 
-De lijntjes op het startscherm ("Kort") hebben sinds 22 dec 2026 houvast (Victors
-vraag: zonder referentie, begin- of eindpunt zeiden ze te weinig, en ze moesten
-minimalistisch blijven): een open punt bij de eerste week met de waarde en de datum
-eronder, een vol punt bij de laatste week, en een stippellijn op de waarde waarmee je
-vergelijkt. Diezelfde stippellijn staat als sleutel in de zin erboven (`.stip`, dus geen
-aparte legende). Geen assen: de grote grafieken verderop hebben die al. `spark()`
-krijgt daarvoor `ref` en `f` (de notatie) mee vanuit `kortSignals()`. In de repo sleeper
-doet de schil rond de versleutelde pagina hetzelfde na het openen (`LIJNEN` in
-`index.html` daar); wie de pagina opnieuw maakt vanuit de bron, neemt de code van hier
-over.
+De lijntjes op het startscherm ("Kort") hebben sinds 22 dec 2026 houvast (Victors vraag: zonder
+referentie, begin- of eindpunt zeiden ze te weinig, en ze moesten minimalistisch blijven): een
+open punt bij de eerste week met de waarde en de datum eronder, een vol punt bij de laatste week,
+en een stippellijn op de waarde waarmee je vergelijkt. Diezelfde stippellijn staat als sleutel in
+de zin erboven (`.stip`, dus geen aparte legende). Geen assen: de grote grafieken verderop hebben
+die al. `spark()` krijgt daarvoor `ref` en `f` (de notatie) mee vanuit `kortSignals()`. In de repo
+sleeper doet de schil rond de versleutelde pagina hetzelfde na het openen (`LIJNEN` in
+`index.html` daar); wie de pagina opnieuw maakt vanuit de bron, neemt de code van hier over.
 
 `fitness/` is een demo van de Fitness hub (Victors vraag, 22 dec 2026): dezelfde code als de app
 in de repo `fitness`, met vijftien weken verzonnen gegevens die telkens vanaf vandaag gerekend
-worden (`fitness/js/demo.js`), dus ze veroudert niet. Pas ze nooit hier aan: wijzig de app en draai
-`node tools/fitness-demo.js <map van de app>`. Dat script zet `data-voorproef` op `<html>` (de app
-leest en bewaart dan niets, en koppelen met GitHub kan niet), verbiedt elke verbinding
-(`connect-src 'none'`), laat het manifest, de service worker en de QR-code weg, en voegt de weg terug
-naar de hub toe. De demo bevat ook geen klacht of aandachtspunten: die in de app leken eerst op
-Victors eigen profiel, en gezondheidsgegevens horen nooit in deze repo.
+worden (`fitness/js/demo.js`), dus ze veroudert niet. Pas ze nooit hier aan: wijzig de app en
+draai `node tools/fitness-demo.js <map van de app>`. Dat script zet `data-voorproef` op `<html>`
+(de app leest en bewaart dan niets, en koppelen met GitHub kan niet), verbiedt elke verbinding
+(`connect-src 'none'`), laat het manifest, de service worker en de QR-code weg, en voegt de weg
+terug naar de hub toe. De demo bevat ook geen klacht of aandachtspunten: die in de app leken eerst
+op Victors eigen profiel, en gezondheidsgegevens horen nooit in deze repo.
 
-Screenshots tonen altijd een rustige toestand: na het laden van animaties, met
-algemene inhoud. Kwick staat op Antwerpen (niet de eigen woonplaats) zonder
-weerwaarschuwing, de Bierfeesten in hun demo (`?demo`) na een halve minuut, de
-Bonsai-almanak op het scherm van vandaag met een verzonnen bonsai (Kiko), zonder de
-namen van wie hem kreeg (Victors vraag). Orbit zonder het uitlegvenster van het
-eerste bezoek ("Naar mijn taken" aangeklikt), Aligno op het laatste beeld van het
-huis op de startpagina ("Month 8", dat even blijft staan). Werden projecten
-bijgewerkt, fotografeer ze dan opnieuw (het cv op 24 dec 2026; op 16 dec 2026 Orbit, Aligno,
-de masterproef, de Kleurenroof en de Bierfeesten).
+Screenshots tonen altijd een rustige toestand: na het laden van animaties, met algemene inhoud.
+Kwick staat op Antwerpen (niet de eigen woonplaats) zonder weerwaarschuwing, de Bierfeesten in hun
+demo (`?demo`) na een halve minuut, de Bonsai-almanak op het scherm van vandaag met een verzonnen
+bonsai (Kiko), zonder de namen van wie hem kreeg (Victors vraag). Orbit zonder het uitlegvenster
+van het eerste bezoek ("Naar mijn taken" aangeklikt), Aligno op het laatste beeld van het huis op
+de startpagina ("Month 8", dat even blijft staan). Werden projecten bijgewerkt, fotografeer ze dan
+opnieuw (het cv op 24 dec 2026; op 16 dec 2026 Orbit, Aligno, de masterproef, de Kleurenroof en de
+Bierfeesten).
 
-Bewust niet opgenomen (Victors keuze, dec 2026): het streepkarton van KSA
-(streep), Operatie Erfpacht en de Gekkoo-steunpuzzel (puzzel). Ook niet: de kopieën van GekkooPedia (website,
+Bewust niet opgenomen (Victors keuze, dec 2026): het streepkarton van KSA (streep), Operatie
+Erfpacht en de Gekkoo-steunpuzzel (puzzel). Ook niet: de kopieën van GekkooPedia (website,
 gekkooessen) en de lege repo's essen en gekkoo-website.
 
 ## Apps voor de gsm
 
-Projecten die voor een gsm gemaakt zijn (Victors vraag, dec 2026: Aligno, de
-Bonsai-almanak, de slaaptracker en de Fitness hub) staan in de
-kaart in een gsm-kader (`.k-gsm` met `.gsm`), met een screenshot op 390 × 797
-(het scherm van een gsm onder de statusbalk). Hun kaart draagt `data-gsm` (het
-adres) en `data-qr` (de naam van `assets/qr-<naam>.svg`). Op een computer (muis
-en minstens 761 px breed) opent een klik het venster `.gsm-venster`: de app live
-in een iframe van 390 px breed in een gsm op ware grootte, die enkel krimpt als
-het venster te laag is, met ernaast een QR-code en een link naar een nieuw
-tabblad. Op een gsm of tablet opent de link gewoon de site. De statusbalk neemt
-de kleur van de bovenkant van de app over: `--sb` (en `--sb-d`, `--sbt-d` voor
-een app die in donker anders oogt, zoals Bonsai) in de `style` van de `.gsm` in
-de kaart.
+Projecten die voor een gsm gemaakt zijn (Victors vraag, dec 2026: Aligno, de Bonsai-almanak, de
+slaaptracker en de Fitness hub) staan in de kaart in een gsm-kader (`.k-gsm` met `.gsm`), met een
+screenshot op 390 × 797 (het scherm van een gsm onder de statusbalk). Hun kaart draagt `data-gsm`
+(het adres) en `data-qr` (de naam van `assets/qr-<naam>.svg`). Op een computer (muis en minstens
+761 px breed) opent een klik het venster `.gsm-venster`: de app live in een iframe van 390 px
+breed in een gsm op ware grootte, die enkel krimpt als het venster te laag is, met ernaast een
+QR-code en een link naar een nieuw tabblad. Op een gsm of tablet opent de link gewoon de site. De
+statusbalk neemt de kleur van de bovenkant van de app over: `--sb` (en `--sb-d`, `--sbt-d` voor
+een app die in donker anders oogt, zoals Bonsai) in de `style` van de `.gsm` in de kaart.
 
-Het kader is css, met alle maten in `cqw` van het toestel (412 × 868). De
-behuizing staat op `.gsm::before`, omdat een element zijn eigen `cqw` niet kan
-gebruiken. De QR-codes zijn gemaakt met het npm-pakket `qrcode` en nagelezen met
-`jsqr`.
+Het kader is css, met alle maten in `cqw` van het toestel (412 × 868). De behuizing staat op
+`.gsm::before`, omdat een element zijn eigen `cqw` niet kan gebruiken. De QR-codes zijn gemaakt
+met het npm-pakket `qrcode` en nagelezen met `jsqr`.
 
 ## Terug naar het cv en naar boven
 
 Twee vaste knoppen onderaan, boven 700 px (dec 2026, Victors vraag): links "Terug naar mijn cv"
-(`.terug`, altijd zichtbaar, naar `../#portfolio`, waar de link naar de hub staat) en rechts "Naar boven" (`.naar-boven`,
-pas zichtbaar na anderhalve schermhoogte; main.js
-onderaan). Donker glas met lichte tekst zoals op het cv, hoeken `--r-m`. De voettekst
-heeft onderaan 96 px extra ruimte, anders lag de linkse knop over de naam. Het cv
-heeft dezelfde knop "Naar boven".
+(`.terug`, altijd zichtbaar, naar `../#portfolio`, waar de link naar de hub staat) en rechts "Naar
+boven" (`.naar-boven`, pas zichtbaar na anderhalve schermhoogte; main.js onderaan). Donker glas
+met lichte tekst zoals op het cv, hoeken `--r-m`. De voettekst heeft onderaan 96 px extra ruimte,
+anders lag de linkse knop over de naam. Het cv heeft dezelfde knop "Naar boven".
 
-De drie demo's hebben een weg terug naar de hub, "← Alle projecten" (`.naar-hub`,
-naar `../`): op `sleeper/` en `fitness/` een vaste pil linksonder in de kleuren van de demo (op `fitness/` valt ze op gsm weg tijdens een training, want daar staat dan "Eindig training"), op
-`thesis/` een link boven de kopregel (een vaste pil lag daar over de cijfers). Ze
-verdwijnen bij het afdrukken. Een nieuwe demo krijgt er ook een. In de gsm op de hub valt
-de pil weg (een scriptje eronder): daar opende ze de hub nog eens in het toestel.
+De drie demo's hebben een weg terug naar de hub, "← Alle projecten" (`.naar-hub`, naar `../`): op
+`sleeper/` en `fitness/` een vaste pil linksonder in de kleuren van de demo (op `fitness/` valt ze
+op gsm weg tijdens een training, want daar staat dan "Eindig training"), op `thesis/` een link
+boven de kopregel (een vaste pil lag daar over de cijfers). Ze verdwijnen bij het afdrukken. Een
+nieuwe demo krijgt er ook een. In de gsm op de hub valt de pil weg (een scriptje eronder): daar
+opende ze de hub nog eens in het toestel.
 
 ## Inhoud
 
-Onder de titel staat naast de inleiding een inhoudstafel (`nav.inhoud`) met alle
-projecten, het nummer in het accent van het project (Victors vraag om meer
-overzicht, dec 2026). Elke kaart heeft een id (`p-<naam>`) waar die links naar
-springen. Valt een project buiten de gekozen filter, dan staat het gedempt
-(`.uit`); een klik erop zet de filter eerst terug op Alles.
-Lange namen breken af op een nieuwe regel, nooit met puntjes. Tussen 1101 en
-1360 px krijgt de inleiding 6 kolommen en de tafel de rest, anders werden de
-namen afgekapt. Zonder script zijn de filters en de knoppen rechts in de balk
-verborgen (`:root:not(.js)`): ze doen dan niets, en alle kaarten staan er.
+Onder de titel staat naast de inleiding een inhoudstafel (`nav.inhoud`) met alle projecten, het
+nummer in het accent van het project (Victors vraag om meer overzicht, dec 2026). Elke kaart heeft
+een id (`p-<naam>`) waar die links naar springen. Valt een project buiten de gekozen filter, dan
+staat het gedempt (`.uit`); een klik erop zet de filter eerst terug op Alles. Lange namen breken
+af op een nieuwe regel, nooit met puntjes. Tussen 1101 en 1360 px krijgt de inleiding 6 kolommen
+en de tafel de rest, anders werden de namen afgekapt. Zonder script zijn de filters en de knoppen
+rechts in de balk verborgen (`:root:not(.js)`): ze doen dan niets, en alle kaarten staan er.
 
 ## Een project toevoegen
 
-1. Screenshot op 1440 × 900 of 1280 × 800 (16:10), bovenaan de pagina, pas als
-   alle animaties stilstaan. Twee webp-versies in
-   `assets/shots/`: `<naam>-1200.webp` en `<naam>-600.webp`, kwaliteit 80.
-2. Een `<article class="kaart">` in `index.html` (en de klassen `groot` en `sluit` zoals hierboven), met `data-cat` (app, gsm, jeugdwerk,
-   evenement, werk), een accent `--a` (donker) en `--a-l` (licht, donker genoeg
-   voor 4,5:1 op `#f6f1ea`), en de Engelse tekst in `data-en` en `data-en-alt`.
-   Is het project enkel in het Nederlands, dan eindigt de Engelse regel boven de titel
-   (`.k-meta`) op "· In Dutch" (dec 2026, audit): wie in het Engels leest, weet dan
-   wat hij aantreft. Het Nederlands krijgt geen label.
-3. Het nummer van de volgende kaarten, de tellers bij de filters en het getal bij
-   de titel (`.titel-aantal`, ook in `assets/og-source.html`) ophogen, en een regel
-   in de inhoudstafel (`nav.inhoud`) met hetzelfde accent en een id `p-<naam>` op
-   de kaart. Bij meer dan veertien projecten ook het aantal rijen van de tafel in
-   `style.css` aanpassen (`grid-template-rows`, op drie breedtes). Ook het getal op de
-   hubkaart van het cv (`.luik-n` in `../index.html`).
+1. Screenshot op 1440 × 900 of 1280 × 800 (16:10), bovenaan de pagina, pas als alle animaties
+   stilstaan. Twee webp-versies in `assets/shots/`: `<naam>-1200.webp` en `<naam>-600.webp`,
+   kwaliteit 80.
+2. Een `<article class="kaart">` in `index.html` (en de klassen `groot` en `sluit` zoals
+   hierboven), met `data-cat` (app, gsm, jeugdwerk, evenement, werk), een accent `--a` (donker) en
+   `--a-l` (licht, donker genoeg voor 4,5:1 op `#f6f1ea`), en de Engelse tekst in `data-en` en
+   `data-en-alt`. Is het project enkel in het Nederlands, dan eindigt de Engelse regel boven de
+   titel (`.k-meta`) op "· In Dutch" (dec 2026, audit): wie in het Engels leest, weet dan wat hij
+   aantreft. Het Nederlands krijgt geen label.
+3. Het nummer van de volgende kaarten, de tellers bij de filters en het getal bij de titel
+   (`.titel-aantal`, ook in `../bronnen/og-hub.html`) ophogen, en een regel in de inhoudstafel
+   (`nav.inhoud`) met hetzelfde accent en een id `p-<naam>` op de kaart. Bij meer dan veertien
+   projecten ook het aantal rijen van de tafel in `style.css` aanpassen (`grid-template-rows`, op
+   drie breedtes). Ook het getal op de hubkaart van het cv (`.luik-n` in `../index.html`).
 4. Cache-versie `?v=N` bij `style.css` en `main.js` ophogen als die wijzigen.
 
 ## Linkafbeelding
 
-`assets/og-image.jpg` komt uit `assets/og-source.html`: serveer de map
-(`python3 -m http.server 4600`) en maak met Playwright een screenshot van
-1200 × 630 als jpeg, nadat `document.fonts.ready` klaar is.
+`assets/og-image.jpg` komt uit `../bronnen/og-hub.html`, met `node tools/og.js hub`.
 
-De demo's van de slaaptracker en de Fitness hub en de masterproef hebben elk een eigen linkafbeelding
-(`assets/og-sleeper.jpg`, `assets/og-fitness.jpg`, `assets/og-thesis.jpg`, dec 2026): een screenshot van de
-bovenkant van de pagina op 1200 × 630, in licht en zonder beweging, als jpeg
-(kwaliteit 86). Verandert de bovenkant, maak ze dan opnieuw.
+De demo's van de slaaptracker en de Fitness hub en de masterproef hebben elk een eigen
+linkafbeelding (`assets/og-sleeper.jpg`, `assets/og-fitness.jpg`, `assets/og-thesis.jpg`, dec
+2026): een screenshot van de bovenkant van de pagina op 1200 × 630, in licht en zonder beweging,
+als jpeg (kwaliteit 86). Verandert de bovenkant, maak ze dan opnieuw.
 
 ## Lettertypes
 
-Big Shoulders Display en Familjen Grotesk, zelf gehost uit de pakketten van
-Fontsource (SIL OFL 1.1, licenties in `fonts/`), dezelfde als op het cv. De demo
-van Slaap en van de Fitness hub (Figtree) en de masterproef (Archivo, IBM Plex Mono) hebben hun eigen
-map `fonts/`. Geen enkele pagina laadt iets van Google Fonts.
+Big Shoulders Display en Familjen Grotesk, uit `../fonts/`, samen met het cv. De demo van Slaap en
+van de Fitness hub (Figtree) en de masterproef (Archivo, IBM Plex Mono) hebben hun eigen map
+`fonts/`. Geen enkele pagina laadt iets van Google Fonts.
 
 ## De naam in de menubalk
 
@@ -209,27 +194,28 @@ een knop bij in de menubalk, meet dan opnieuw op 320 en 360 px.
 ## Wisselen tussen de hub en de portfolio
 
 Sinds 23 dec 2026 verwijzen de twee pagina's naar elkaar: boven 700 px als tweede knop in de
-menubalk (`.naar-ander`, naast "Mijn cv": "Sites en apps →" op de portfolio, "Ontwerpwerk →"
-op de hub), daaronder in de balk onderaan.
+menubalk (`.naar-ander`, naast "Mijn cv": "Sites en apps →" op de portfolio, "Ontwerpwerk →" op de
+hub), daaronder in de balk onderaan.
 
 ## Gsm
 
-Tot 700 px en op een liggende gsm krijgen de hub en de portfolio dezelfde korte opmaak als het cv (24 dec 2026; het
-waarom staat in `../ONTWERP.md`, "Gsm: zo kort mogelijk"). De regels staan onderaan `style.css`
-hier, onder dezelfde naam, en voor de stukken in `../portfolio/style.css`.
+Tot 700 px en op een liggende gsm krijgen de hub en de portfolio dezelfde korte opmaak als het cv
+(24 dec 2026; het waarom staat in `../ONTWERP.md`, "Gsm: zo kort mogelijk"). De regels staan
+onderaan `style.css` hier, onder dezelfde naam, en voor de stukken in `../portfolio/style.css`.
 
-- **De balk onderaan** (`nav.onderbalk`) staat als gewone html in beide pagina's, met dezelfde drie
-  links: samen aanpassen. `aria-current="page"` staat op de pagina zelf; een tik daarop brengt je
-  naar boven (main.js). De klasse heet niet `.balk`, want zo heet hier de menubalk bovenaan.
-  Een tik op een andere pagina kleurt haar knop meteen, en gaat terug in de geschiedenis als je daar
-  net vandaan kwam: dan staat ze er zoals je ze achterliet.
+- **De balk onderaan** (`nav.onderbalk`) staat als gewone html in beide pagina's, met dezelfde
+  drie links: samen aanpassen. `aria-current="page"` staat op de pagina zelf; een tik daarop
+  brengt je naar boven (main.js). De klasse heet niet `.balk`, want zo heet hier de menubalk
+  bovenaan. Een tik op een andere pagina kleurt haar knop meteen, en gaat terug in de geschiedenis
+  als je daar net vandaan kwam: dan staat ze er zoals je ze achterliet.
 - **De rijen op de hub** maakt main.js ("Kortere versie op gsm"): een knop over de rij (`.k-knop`)
-  en een omhulsel rond uitleg en voet (`.vouw`). Een nieuwe kaart doet vanzelf mee. Elke kaart heeft
-  dan twee links, de titel en de actie ("Open de app"), en telkens draagt er één het adres: op gsm de
-  actie, daarboven de titel.
+  en een omhulsel rond uitleg en voet (`.vouw`). Een nieuwe kaart doet vanzelf mee. Elke kaart
+  heeft dan twee links, de titel en de actie ("Open de app"), en telkens draagt er één het adres:
+  op gsm de actie, daarboven de titel.
 - Wat ingeklapt is, blijft vindbaar met zoeken op de pagina (`vindbaar` in `../overgang.js`).
-- Op iPhone en iPad legt main.js een onzichtbaar strookje boven- en onderaan (`legStroken`), waarmee
-  Safari de randen van het scherm kleurt, zoals op het cv.
+- Op iPhone en iPad legt main.js een onzichtbaar strookje boven- en onderaan (`legStroken`),
+  waarmee Safari de randen van het scherm kleurt, zoals op het cv.
 - Wie de tweede zin van een inleiding wijzigt: die staat in `.lead-rest` en valt op gsm weg.
 - Een onderdeel met `hidden` blijft verborgen, ook als zijn klasse een `display` zet (de regel
-  `[hidden]` bovenaan; `until-found` is de uitzondering). Eerst bleven de brede kaarten bij elke filter staan.
+  `[hidden]` bovenaan; `until-found` is de uitzondering). Eerst bleven de brede kaarten bij elke
+  filter staan.
