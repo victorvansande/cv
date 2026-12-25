@@ -354,7 +354,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 - **Scrollen zonder hover** (dec 2026, Victor vond het scrollen soms vreemd: plots sneller of
   stokkend): zolang de pagina scrolt, legt main.js een onzichtbaar schild over de inhoud
   (`.scrol-schild`, z-index 90, onder de menubalk), en 160 ms na de laatste beweging haalt het dat
-  weg. Zo starten er geen hovers op foto's en waaiers die onder een stilstaande cursor door
+  weg. Zo starten er geen hovers op foto's die onder een stilstaande cursor door
   schuiven. Enkel met een muis, niet zolang een muisknop ingedrukt is (tekst selecteren). Geen
   klasse op `<html>` met pointer-events: dat herrekende bij elk begin van het scrollen de hele
   stijl en mat slechter. Geen bibliotheek die het scrollen overneemt (Lenis en dergelijke): die
@@ -468,10 +468,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   webp-versie van 1080 px in `assets/photos/m/` die enkel op gsm laadt (`<picture>` met
   `media="(max-width: 700px)"`; de pc krijgt het origineel, behalve de kleine foto bij Gekkoo,
   `.org-foto`, die ook op de pc de webp laadt). `picture` staat op `display: contents`, de
-  `source` op `display: none`. De zes kaartjes van de waaier (`.peek-kaart`) laden een eigen
-  miniatuur uit `assets/peek/` (webp, korte zijde 300 px, kwaliteit 82), niet het origineel: dat
-  scheelde 830 KB bij de eerste lading (audit dec 2026). Wie een kaartje vervangt, maakt er zo'n
-  miniatuur bij. Weigert een browser webp (Lockdown-modus, sommige ingebouwde browsers), dan zet
+  `source` op `display: none`. Weigert een browser webp (Lockdown-modus, sommige ingebouwde browsers), dan zet
   `overgang.js` de jpg in de plaats: elke webp staat dus in een `<picture>` met een jpg in de
   `img`.
 - **Laadt een foto niet**, dan volgt één nieuwe poging en anders verdwijnt het kader (`.foto-weg`
@@ -497,12 +494,17 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   samen, zodat elke rij tot de rand loopt en er nooit een losse foto overblijft (24 dec 2026), en
   geeft elke foto haar breedte (`--b`). Het bijschrift staat bij hover in de foto en in de
   lichtbak eronder (`.lb-cap`). Komt er een foto bij, pas dan ook het getal in `photos_alle` en
-  `photos_toggle_sub` aan. Zonder script staan alle foto's er.
-- **Open- en dichtklappen van de galerij** (`<details class="fold">`, met als voorproef een waaier
-  van zes kaartjes, `.peek-kaart` met `--i`) glijdt (main.js, "Uitklappen van de fotogalerij"):
+  in `.fold-n` aan. Zonder script staan alle foto's er.
+- **Open- en dichtklappen van de galerij** (`<details class="fold">`) glijdt (main.js, "Uitklappen van de fotogalerij"):
   420 ms open, 560 ms dicht. Sluiten loopt enkel over het stuk dat in beeld staat: met "Galerij
   sluiten" springt de pagina in hetzelfde beeld naar de kop en houdt een negatieve marge de foto's
   op hun plaats, die dan verder loopt.
+- **"Eén dag"** (`.fold-beeld` in de `summary`, 25 dec 2026, Victors keuze 5 uit vijf; eerst een
+  waaier van zes kaartjes): vijf foto's op één horizon, met de titel erin; het blijft staan als de
+  galerij opengaat. `python3 tools/dag.py` maakt `assets/peek/dag.*` (pc) en `dag-gsm.*` (tot
+  700 px), telkens webp en jpg. De horizon staat daar per beeld vast, zodat hij boven de titel
+  blijft: wie de hoogte van het vak of de lettergrootte wijzigt, kijkt dat na. De donkere laag
+  (`summary::before`) staat in rem en groeit mee met de tekstgrootte.
 - **De masterproef staat eerst ingeklapt** (nov 2026, Victors keuze "Spiegeling"): een strook van
   de foto (`--mp-band`) met de titel en de kerncijfers (`.mp-onder`). De knop `.mp-knop` op de
   foto laat ze groeien en vouwt `.mp-vouw` open (main.js, "Masterproef uitklappen"; klasse

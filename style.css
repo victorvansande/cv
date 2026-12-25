@@ -64,9 +64,8 @@
   --ease-hover: cubic-bezier(.2, 0, 0, 1);
   --ease-glij: cubic-bezier(.32, .72, 0, 1);
   --ease-kleur: cubic-bezier(.45, .05, .25, 1);
-  /* Drie schaduwen: kleine kaartjes in een waaier, zwevende menu's, en grote vlakken
+  /* Twee schaduwen: zwevende menu's, en grote vlakken
      (kaart, venster, lichtbak) */
-  --sch-klein: 0 8px 20px -6px rgb(0 0 0 / .45);
   --sch-zweef: 0 24px 48px -16px rgb(0 0 0 / .6);
   --sch-groot: 0 32px 72px -28px rgb(0 0 0 / .75);
   /* Eén glas voor alles wat over de site zweeft (menubalk, menu's, vensters, "Naar
@@ -897,69 +896,46 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 }
 
 /* ---------- Uitklapbare galerij ----------
-   Een rustige regel: links de uitleg, rechts een waaier van kleine beelden als
-   voorproef en een pijltje. Het open- en dichtglijden zit in main.js ("Uitklappen van de
-   fotogalerij"). */
-.fold { margin-top: 36px; border-top: 1px solid var(--g-line); }
-.fold-photos { margin-top: 0; }
+   "Eén dag" (25 dec 2026, Victors keuze uit vijf; eerst een waaier van zes kaartjes): vijf
+   foto's uit de galerij lopen in elkaar over op één horizon, van ochtendmist naar sterren
+   (gemaakt met tools/dag.py). De titel staat onderaan in het beeld. Dat blijft staan en de
+   foto's klappen eronder open; het glijden zit in main.js ("Uitklappen van de fotogalerij").
+   De kleuren liggen vast, want het beeld is in licht en donker hetzelfde. */
 .fold > summary {
-  position: relative; display: flex; align-items: center; gap: 24px; padding: 16px 0;
-  cursor: pointer; list-style: none;
+  position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; gap: 24px;
+  min-height: clamp(204px, 23vw, 276px); padding: 24px; border-radius: var(--r-l);
+  color: #f3efe9; background: #14110f; cursor: pointer; list-style: none;
 }
 .fold > summary::-webkit-details-marker { display: none; }
-.fold-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.fold-txt strong { font-weight: 600; font-size: var(--t-basis); line-height: 1.35; }
-.fold-txt span { font-size: var(--t-ui); color: var(--g-dim); }
-/* Voorproef als waaier: zes stukken die elkaar overlappen en licht gedraaid
-   liggen, zoals foto's die je op tafel uitspreidt. Bij hover waaieren ze iets
-   verder open. --i is de plaats in de waaier (0 tot 5). */
-.fold-peek { display: flex; flex: none; padding: 6px 4px; margin-right: 6px; }
-.peek-kaart {
-  display: block; flex: none; margin-left: -26px;
-  transform: rotate(calc((var(--i) - 2.5) * 3deg)); transform-origin: 50% 120%;
-  transition: transform .45s var(--ease), margin .45s var(--ease);
-}
-.peek-kaart:first-child { margin-left: 0; }
-.fold-peek img {
-  display: block; width: 64px; height: 86px; object-fit: cover; border-radius: var(--r-s);
-  outline: 1px solid color-mix(in srgb, var(--g-ink) 14%, transparent); outline-offset: -1px;
-  box-shadow: -6px 2px 14px -6px rgba(0, 0, 0, .6);
-}
-.fold-photos .fold-peek img { width: 76px; height: 76px; }
-@media (hover: hover) {
-  .fold > summary:hover .peek-kaart { margin-left: -14px; transform: rotate(calc((var(--i) - 2.5) * 4.5deg)) translateY(-3px); }
-  .fold > summary:hover .peek-kaart:first-child { margin-left: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .peek-kaart { transition: none; } }
-.fold[open] .fold-peek { display: none; }
-/* tijdens het open- en dichtklappen (main.js) ligt de waaier los op zijn plaats */
-.fold.fold-anim[open] .fold-peek { display: flex; position: absolute; pointer-events: none; }
-.fold.fold-anim > summary { align-content: flex-start; } /* op gsm loopt de kop over twee regels: de tekst blijft bovenaan */
-.fold.fold-sluit[open] .fold-chev { transform: rotate(45deg); margin-bottom: 4px; }
-.fold.fold-sluit > :is(.gallery, .gal-meer) { pointer-events: none; }
+/* in rem, zodat de donkere overgang met de tekst mee groeit */
+.fold > summary::before { content: ""; position: absolute; inset: auto 0 0; height: 10rem; z-index: -1; background: linear-gradient(transparent, rgb(8 7 7 / .72) 62%); }
+.fold-beeld { position: absolute; inset: 0; z-index: -2; }
+.fold-beeld img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transition: transform 1.2s var(--ease); }
+.fold-txt { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+.fold-txt strong { font: 800 2.5rem/.95 var(--font-head); text-transform: uppercase; }
+.fold-n { font: 800 1.15rem/1 var(--font-head); }
+.fold-s { grid-column: 1 / -1; font-size: var(--t-ui); line-height: 1.4; text-wrap: pretty; }
 .fold-chev {
-  flex: none; width: 10px; height: 10px; margin: 0 6px 4px 4px;
-  border-right: 1.5px solid var(--g-acc); border-bottom: 1.5px solid var(--g-acc);
-  transform: rotate(45deg); transition: transform .2s var(--ease);
+  flex: none; width: 10px; height: 10px; margin: 0 4px 6px;
+  border-right: 2px solid; border-bottom: 2px solid;
+  transform: rotate(45deg); transition: transform .35s var(--ease);
 }
-.fold[open] .fold-chev { transform: rotate(-135deg); margin-bottom: -4px; }
-@media (hover: hover) { .fold > summary:hover .fold-txt strong { color: var(--g-acc); } }
+.fold[open]:not(.fold-sluit) .fold-chev { transform: translateY(5px) rotate(-135deg); }
+@media (max-width: 1000px) {
+  .fold > summary { padding: 16px; }
+  .fold-txt { gap: 6px; }
+  .fold-txt strong { font-size: 2rem; }
+}
+@media (hover: hover) { .fold > summary:hover .fold-beeld img { transform: scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .fold > summary:hover .fold-beeld img { transform: none; } .fold-chev { transition: none; } }
+:root[data-motion="reduce"] .fold > summary:hover .fold-beeld img { transform: none; }
 .fold > summary:focus-visible { outline-offset: 3px; }
-.fold > .gallery { margin-top: 4px; padding-bottom: 28px; }
-@media (max-width: 560px) {
-  .fold > summary { flex-wrap: wrap; gap: 12px; }
-  .fold-txt { flex-basis: calc(100% - 40px); }
-  .fold-peek { order: 3; }
+.fold > .gallery { margin-top: 12px; padding-bottom: 28px; }
+.fold.fold-sluit > :is(.gallery, .gal-meer) { pointer-events: none; }
+@media print {
+  .fold-beeld, .fold > summary::before, .fold-chev { display: none; }
+  .fold > summary { min-height: 0; padding: 12px 0; color: inherit; background: none; }
 }
-/* Op de smalste schermen (iPhone SE, 320 px) was de waaier van de
-   fotogalerij 334 px breed: de pagina werd breder dan het scherm en schoof
-   opzij. Kleinere kaartjes die iets meer overlappen passen wel. */
-@media (max-width: 380px) {
-  .fold-photos .fold-peek img { width: 60px; height: 60px; }
-  .fold-photos .peek-kaart { margin-left: -24px; }
-  .fold-photos .peek-kaart:first-child { margin-left: 0; }
-}
-@media print { .fold > summary .fold-peek, .fold-chev { display: none; } }
 
 /* ---------- Twee luiken: ontwerpwerk en de hub ----------
    (25 dec 2026, Victors keuze H uit elf voorstellen; eerst een waaier van vijf kaartjes.)
@@ -1687,7 +1663,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
 /* ---------- Tijdens het scrollen geen hover (main.js, .scrol-schild) ----------
    Zolang de pagina scrolt, ligt een onzichtbaar schild over de inhoud: het wiel
    gaat niet naar wat toevallig onder de cursor door schuift, en er start geen hover
-   op foto's of waaiers.
+   op foto's.
    Onder de menubalk (z-index 100), die blijft bedienbaar. */
 .scrol-schild { display: none; position: fixed; inset: 0; z-index: 90; }
 
@@ -1741,7 +1717,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
    telefoonnummer blijven wel te selecteren. Wie een nieuwe knop of bedieningselement
    toevoegt, zet het in deze lijst (ONTWERP.md, "Niet te selecteren"). */
 button, .btn, summary, label,
-.nav, .balk, .seg, .lg-knop, .settings-pop, .fold-peek, .fold-chev, .luik,
+.nav, .balk, .seg, .lg-knop, .settings-pop, .luik,
 .gallery, .lightbox, .mailkeuze button, .mailkeuze a,
 .taal-groet, .taal-lat, .lint {
   -webkit-user-select: none; user-select: none;
@@ -2017,8 +1993,8 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title { text-wrap: balance; }
    bij het laden .foto-in. Met een animatie en niet met een transition, zodat de
    overgangen van de gradering en de zoom niet overschreven worden. Al geladen
    foto's tonen meteen. */
-.frame img.laadt, .org-foto img.laadt { opacity: 0; }
-.frame img.foto-in, .org-foto img.foto-in { animation: foto-in .45s var(--ease-hover) both; }
+.frame img.laadt, .org-foto img.laadt, .fold-beeld img.laadt { opacity: 0; }
+.frame img.foto-in, .org-foto img.foto-in, .fold-beeld img.foto-in { animation: foto-in .45s var(--ease-hover) both; }
 @keyframes foto-in { from { opacity: 0; } }
 /* Foto's die ook na een tweede poging niet laden (main.js, "Foto's die niet laden"):
    het kader verdwijnt, of waar er tekst in staat (hero, masterproef, Contact) enkel
@@ -2028,12 +2004,12 @@ img.foto-weg { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .settings-pop, .settings-pop.open, .nav-links, .nav-links.open, .lightbox, .lightbox.open { transition: none; transform: none; }
-  .frame img.laadt, .org-foto img.laadt { opacity: 1; }
-  .frame img.foto-in, .org-foto img.foto-in { animation: none; }
+  .frame img.laadt, .org-foto img.laadt, .fold-beeld img.laadt { opacity: 1; }
+  .frame img.foto-in, .org-foto img.foto-in, .fold-beeld img.foto-in { animation: none; }
 }
 :root[data-motion="reduce"] :is(.settings-pop, .nav-links, .lightbox) { transition: none !important; transform: none !important; }
-:root[data-motion="reduce"] :is(.frame, .org-foto) img.laadt { opacity: 1; }
-:root[data-motion="reduce"] :is(.frame, .org-foto) img.foto-in { animation: none; }
+:root[data-motion="reduce"] :is(.frame, .org-foto, .fold-beeld) img.laadt { opacity: 1; }
+:root[data-motion="reduce"] :is(.frame, .org-foto, .fold-beeld) img.foto-in { animation: none; }
 
 /* ---------- Naar boven ----------
    Rechtsonder, pas na anderhalve schermhoogte (main.js "Naar boven"; dec 2026,
@@ -2159,7 +2135,8 @@ img.foto-weg { visibility: hidden; }
    wat enkel met een vlak aangeeft of het aan of gekozen is, verdwijnt (dec 2026). Hier
    krijgen die onderdelen een rand of een systeemkleur. */
 @media (forced-colors: active) {
-  .luik { border: 1px solid; } /* de twee vlakken vallen hier weg */
+  .fold-chev { padding: 4px; background: Canvas; }
+  .luik, .fold > summary { border: 1px solid; } /* de vlakken vallen hier weg */
   .a11y-row .sw { border: 1px solid ButtonText; box-sizing: border-box; }
   .a11y-row .sw::after { left: 2px; top: 2px; background: ButtonText; forced-color-adjust: none; }
   .a11y-row input:checked + .sw { background: Highlight; border-color: Highlight; forced-color-adjust: none; }
@@ -2405,6 +2382,7 @@ img.foto-weg { visibility: hidden; }
   .luik-stuk { width: 122px; }
   .luik-gsm { width: 108px; padding: 4px; border-radius: 18px; }
   .luik-gsm img { border-radius: 14px; }
+  .fold > summary { gap: 16px; min-height: 224px; }
   .sec .sub-block:not(.lg-blok) { margin-top: 28px; }
   .ct-inhoud .contact-list { margin-top: 24px; }
   .contact-list > div { padding: 12px 0; }

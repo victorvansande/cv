@@ -526,8 +526,8 @@
 
   /* ---- Tijdens het scrollen reageert de pagina niet op de muis (dec 2026) ----
      Victor vond het scrollen soms vreemd: plots sneller, of het stokte. Gemeten: scrol je
-     met het wiel terwijl de muis stil op de pagina staat, dan schuiven foto's en waaiers
-     onder de cursor door, zoomt elke foto in en waaiert elke waaier open. Zolang er
+     met het wiel terwijl de muis stil op de pagina staat, dan schuiven foto's
+     onder de cursor door en zoomt elke foto in. Zolang er
      gescrold wordt, ligt daarom een onzichtbaar schild over de pagina (.scrol-schild, onder
      de menubalk): er start geen hover en de browser hoeft niets opnieuw te tekenen. 160 ms
      na de laatste beweging verdwijnt het. Eerst stond hier een klasse op <html> met
@@ -1183,13 +1183,13 @@
   }
 
   /* ---- Foto's die nog laden, vervagen in beeld ----
-     Enkel de grote foto's (en de kleine bij Gekkoo) met loading="lazy" die nog niet
+     Enkel de grote foto's (met die bij Gekkoo en boven de galerij) met loading="lazy" die nog niet
      binnen zijn: die krijgen .laadt (onzichtbaar) en bij het laden .foto-in, een
      korte animatie (css onder "Foto's die nog moeten laden"). Wat al in de cache
      zat, staat er meteen. Mislukt het laden, dan neemt "Foto's die niet laden"
      hieronder het over (een nieuwe poging laadt dan alsnog met .foto-in). */
   if (!geenBeweging()) {
-    document.querySelectorAll('main .frame img[loading="lazy"], main .org-foto img[loading="lazy"]').forEach((im) => {
+    document.querySelectorAll('main .frame img[loading="lazy"], main .org-foto img[loading="lazy"], main .fold-beeld img').forEach((im) => {
       if (im.complete && im.naturalWidth) return;
       im.classList.add("laadt");
       const klaar = () => {
@@ -1207,7 +1207,7 @@
      een fout één nieuwe poging: kwam de foto uit een <source> (de webp op gsm),
      dan valt die weg en laadt de jpg; anders dezelfde jpg opnieuw. Lukt ook dat
      niet, dan verdwijnt het kader stil (.foto-weg op de figure). Bij de hero, de
-     masterproef en Contact staat er tekst in het kader: daar verdwijnt enkel de
+     masterproef, Contact en de galerij staat er tekst in het kader: daar verdwijnt enkel de
      foto, en blijft de grond van de sectie. */
   const fotoWeg = (im) => {
     im.classList.remove("laadt");
@@ -1216,7 +1216,7 @@
     else im.classList.add("foto-weg");
     window.dispatchEvent(new Event("cv-layout"));
   };
-  document.querySelectorAll("main .frame img, main .org-foto img").forEach((im) => {
+  document.querySelectorAll("main .frame img, main .org-foto img, main .fold-beeld img").forEach((im) => {
     let pogingen = 0;
     const fout = () => {
       if (pogingen++ > 0) { fotoWeg(im); return; }
@@ -1416,10 +1416,8 @@
 
   /* ---- Uitklappen van de fotogalerij ----
      Een <details> springt open en dicht. Hier glijdt hij: de hoogte loopt
-     vloeiend naar de nieuwe maat, de galerij komt een paar pixels omhoog en
-     fadet in, en de waaier van kaartjes schuift samen en vervaagt in plaats
-     van in één beeld te verdwijnen. De waaier ligt tijdens de overgang los
-     (absoluut) op zijn oude plaats, anders verspringt de kopregel.
+     vloeiend naar de nieuwe maat, en de galerij komt een paar pixels omhoog en
+     fadet in. Het beeld met de titel erboven blijft staan.
 
      Dichtklappen (24 dec 2026, Victor vond het stroef) is één beweging, over enkel het
      stuk dat in beeld staat. Eerst liep de volle hoogte terug, tot 2200 px in 0,3 s: het
@@ -1432,21 +1430,15 @@
      rechtstreeks naar zijn plaats, en de kop komt op. Eén eigenschap, dus foto's, knop en
      het volgende hoofdstuk bewegen altijd gelijk. */
   document.querySelectorAll("details.fold").forEach((d) => {
-    const sum = d.querySelector(":scope > summary"), peek = d.querySelector(".fold-peek"), inh = d.querySelector(":scope > .gallery");
+    const sum = d.querySelector(":scope > summary"), inh = d.querySelector(":scope > .gallery");
     if (!sum || !inh) return;
     const onder = d.querySelector(":scope > .gal-meer");
     const EASE = "cubic-bezier(.2, .8, .2, 1)", ZACHT = "cubic-bezier(.45, .05, .25, 1)"; // ZACHT: --ease-kleur, met een zachte start
     let anim = null;
-    const zetPeek = () => {
-      if (!peek) return;
-      const s = sum.getBoundingClientRect(), r = peek.getBoundingClientRect();
-      peek.style.left = (r.left - s.left) + "px"; peek.style.top = (r.top - s.top) + "px";
-    };
     const klaar = () => {
-      d.classList.remove("fold-anim", "fold-sluit"); d.style.height = d.style.overflow = "";
-      sum.style.minHeight = wortel.style.overflowAnchor = "";
-      if (peek) peek.style.left = peek.style.top = "";
-      [d, peek, inh, onder, sum].forEach((el) => { if (el) el.getAnimations().forEach((a) => a.cancel()); });
+      d.classList.remove("fold-sluit"); d.style.height = d.style.overflow = "";
+      wortel.style.overflowAnchor = "";
+      [d, inh, onder, sum].forEach((el) => { if (el) el.getAnimations().forEach((a) => a.cancel()); });
       anim = null;
     };
     d.addEventListener("toggle", () => { if (d.open && d.__vorm && !anim) d.__vorm(); });
@@ -1454,14 +1446,13 @@
     const sluit = (naarKop) => {
       const van = anim ? d.getBoundingClientRect().height : d.offsetHeight;
       if (anim) { anim.onfinish = null; anim.cancel(); klaar(); }
-      const vak = d.getBoundingClientRect(), kopVan = sum.offsetHeight;
-      d.open = false; zetPeek();
-      const naar = d.offsetHeight, kopNaar = sum.offsetHeight; // dicht is de kop hoger, want dan ligt de waaier erin
-      d.open = true;                                           // de inhoud blijft tot het einde staan
-      d.classList.add("fold-anim", "fold-sluit");
+      const vak = d.getBoundingClientRect();
+      d.open = false;
+      const naar = d.offsetHeight;
+      d.open = true; // de inhoud blijft tot het einde staan
+      d.classList.add("fold-sluit");
       const duur = 560;
       if (naarKop) {
-        sum.style.minHeight = kopNaar + "px";
         const vol = d.offsetHeight, basis = parseFloat(getComputedStyle(inh).marginTop) || 0;
         const marge = (hoogte) => basis - (vol - hoogte) + "px";
         wortel.style.overflowAnchor = "none"; // anders schuift de browser zelf nog eens bij
@@ -1474,10 +1465,8 @@
       } else {
         d.style.overflow = "hidden";
         anim = speel(d, { height: [Math.max(naar, Math.min(van, innerHeight - vak.top)) + "px", naar + "px"] }, duur);
-        speel(sum, { minHeight: [kopVan + "px", kopNaar + "px"] }, duur);
       }
       [inh, onder].forEach((el) => speel(el, { opacity: [1, 0] }, 260, { easing: "ease-out" }));
-      speel(peek, { opacity: [0, 1], transform: ["scale(.92) translateX(16px)", "none"] }, duur);
       anim.onfinish = () => { d.open = false; klaar(); };
     };
     // de knop "Galerij sluiten" onder de foto's; staat de kop nog in beeld, dan klapt ze gewoon op haar plaats dicht
@@ -1495,15 +1484,12 @@
       if (d.open && !d.classList.contains("fold-sluit")) { sluit(false); return; }
       const van = anim ? d.getBoundingClientRect().height : d.offsetHeight;
       if (anim) { anim.onfinish = null; anim.cancel(); klaar(); }
-      d.open = false; zetPeek(); const kopVan = sum.offsetHeight; d.open = true; // de waaier is enkel te meten als het blok dicht is
+      d.open = true;
       if (d.__vorm) d.__vorm();                // het contactblad kiest zijn rijen voor de hoogte gemeten wordt
-      d.classList.add("fold-anim");
-      const naar = d.offsetHeight, kopNaar = sum.offsetHeight, duur = 420;
+      const naar = d.offsetHeight, duur = 420;
       d.style.overflow = "hidden";
       anim = d.animate({ height: [van + "px", naar + "px"] }, { duration: duur, easing: EASE });
-      sum.animate({ minHeight: [kopVan + "px", kopNaar + "px"] }, { duration: duur, easing: EASE });
       inh.animate({ opacity: [0, 1], transform: ["translateY(10px)", "none"] }, { duration: duur, easing: EASE, fill: "both" });
-      if (peek) peek.animate({ opacity: [1, 0], transform: ["none", "scale(.92) translateX(16px)"] }, { duration: 220, easing: EASE, fill: "both" });
       anim.onfinish = klaar;
     });
   });

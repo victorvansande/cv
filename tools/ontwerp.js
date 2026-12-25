@@ -19,9 +19,8 @@ const VRIJ = [
   ["cubic-bezier(.2, .7, 0, 1)", "de hero die op haar plaats zakt"],
   ["cubic-bezier(.65, 0", "de eclips"], ["cubic-bezier(.55, 0", "de menuknop"], ["cubic-bezier(.4, 0, 1", "een venster dat sluit"],
   ["cqw", "het gsm-kader op de hub"], [".luik-gsm", "het gsm-kader op de kaart van de hub"], [".luik-txt strong", "titelletter"], [".luik-pijl {", "groot pijltje naast de titel"],
-  ["-6px 2px 14px", "schaduw opzij: in de fotowaaier ligt elk kaartje op het vorige"],
   ["font-family: var(--font-head)", "titelletter"], ["var(--f-titel)", "titelletter"],
-  [".brand {", "titelletter"], [".merk {", "titelletter"], [".luik-n", "titelletter"], [".numbers dt", "titelletter"], [".facts dt::before", "titelletter"], [".taal-groet", "titelletter"], [".q {", "titelletter"],
+  [".brand {", "titelletter"], [".merk {", "titelletter"], [".luik-n", "titelletter"], [".fold-n", "titelletter"], [".fold-txt strong", "titelletter"], [".numbers dt", "titelletter"], [".facts dt::before", "titelletter"], [".taal-groet", "titelletter"], [".q {", "titelletter"],
   ["-apple-system, 'SF Pro", "het gsm-kader op de hub"],
   [".lb-", "lichtbak"], ["font-size: 1.6rem", "kruisje van de lichtbak"], ["border-radius: 10px", "schakelaar: een pil"],
 ];
@@ -43,7 +42,7 @@ for (const f of ["style.css", "hub/style.css", "portfolio/style.css"]) {
         if (+g[1] % 4 && ![1, 2, 6].includes(+g[1]) && !(+g[1] === 30 && /padding-top: 30px/.test(r))) meld(f, n, `tussenruimte ${g[1]}px is geen stap van 4`, r);
     if (/font-style:\s*(italic|oblique)/.test(r) && /(sec-sub|title|titel|kop|naam|acc-woord|\bh[1-6])\b[^{]*\{/.test(r)) meld(f, n, "schuin woord in een kop of ondertitel: nooit als accent", r);
     for (const m of r.matchAll(/cubic-bezier\([^)]*\)/g)) meld(f, n, `losse curve ${m[0]}: gebruik een van de vier`, r);
-    if (/box-shadow:(?!\s*(none|var|inset|0 0 0 |$))/.test(r)) meld(f, n, "losse schaduw: gebruik --sch-klein, --sch-zweef of --sch-groot", r);
+    if (/box-shadow:(?!\s*(none|var|inset|0 0 0 |$))/.test(r)) meld(f, n, "losse schaduw: gebruik --sch-zweef of --sch-groot", r);
   });
 }
 // een schuin kernwoord als accent in een kop of ondertitel (gewoon schuin in de tekst mag)

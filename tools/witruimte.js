@@ -42,7 +42,7 @@ const url = process.env.URL || "http://localhost:4322/";
         const r = document.createRange(); r.selectNodeContents(n);
         for (const b of r.getClientRects()) if (b.height > 0 && b.width > 0) vakken.push({ t: b.top + scrollY, b: b.bottom + scrollY, l: naam(el) });
       }
-      document.querySelectorAll("main img, main .lint svg, main .peek-kaart, main .ess-stippen, footer p").forEach((im) => {
+      document.querySelectorAll("main img, main .lint svg, main .ess-stippen, footer p").forEach((im) => {
         if (im.closest(".gallery") || !zichtbaar(im)) return;
         const b = im.getBoundingClientRect();
         if (b.height > 0 && b.width > 0) vakken.push({ t: b.top + scrollY, b: b.bottom + scrollY, l: ((im.closest("[id]") || {}).id || "") + " | [" + (im.tagName === "IMG" ? "foto " + (im.getAttribute("src") || "").split("/").pop() : im.tagName.toLowerCase()) + "]" });

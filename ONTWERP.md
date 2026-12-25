@@ -304,8 +304,7 @@ uitzonderingen staan daar met hun reden.
 - **Icoonknoppen in de menubalk:** 40 × 36 px met een icoon van 18 px, op cv en hub.
 - **Vier curves:** `--ease` (gewoon), `--ease-hover`, `--ease-glij` (grote vlakken, open en
   dicht), `--ease-kleur` (een kleur die verschuift).
-- **Drie schaduwen:** `--sch-klein` (kaartjes in een waaier), `--sch-zweef` (menu's),
-  `--sch-groot` (kaart, venster, lichtbak). De menubalk en "Naar boven" hebben er geen.
+- **Twee schaduwen:** `--sch-zweef` (menu's) en `--sch-groot` (kaart, venster, lichtbak). De menubalk en "Naar boven" hebben er geen.
 - **Eén glas** (`--glas`) voor alles wat over de site zweeft: 14 px vervaging, `saturate(2.4)`, en
   `contrast` en `brightness` die het beeld eerst naar de grond toe trekken, zodat de tekst
   leesbaar blijft. De tint van de menubalk is 40 %. Zie "Glas" hieronder. In licht is de menutekst
@@ -672,8 +671,7 @@ uitzonderingen staan daar met hun reden.
   465). Niet gekozen in ronde 1 (veel stukken samen): cijfers als venster, een strook, lamellen,
   een mozaïek in één tint, een schuin vlak en enkel letters. In ronde 2 (één sterk beeld): een groot
   donker beeld, het getal in punten, "Half blad, half scherm" en een lijntekening. Eerder al niet:
-  "Drie stapels" en een "Inhoudstafel" (botst met D4). De fotogalerij bij Over mij houdt haar regel
-  met de kleine waaier (Victors keuze, zelfde dag).
+  "Drie stapels" en een "Inhoudstafel" (botst met D4).
 - **Portfolio blijft ingeklapt** (D4, nov 2026): het voorstel om de galerij standaard open te
   zetten is afgewezen. Sinds dec 2026 staat het werk op een eigen pagina, dus ook dan neemt het op
   het cv geen plaats in.
@@ -874,6 +872,15 @@ uitzonderingen staan daar met hun reden.
   (Victor vond de eerste versie stroef): de foto's vervagen en schuiven omhoog, wat eronder staat
   glijdt rechtstreeks naar zijn plaats en de achtergrond verkleurt mee. Eerst scrolde de pagina
   door alle foto's naar boven, stond ze even stil, en viel de galerij dan in 0,1 s dicht.
+- **De fotogalerij opent onder "Eén dag"** (25 dec 2026, Victors keuze 5 uit vijf voorstellen):
+  vijf van zijn foto's lopen in elkaar over op één horizon, van ochtendmist over het strand, een
+  zonsondergang en de maansikkel naar de sterren, met "Fotografie", het aantal en de onderwerpen
+  onderaan in het beeld. Het vervangt de regel met een waaier van zes kaartjes, die naast de nieuwe
+  luiken verouderd oogde. Het beeld blijft staan als de galerij eronder opengaat. De horizon ligt
+  net boven de titel, op gsm hoger dan op de pc, en de donkere overgang groeit mee met de
+  tekstgrootte. In licht en donker hetzelfde beeld. Niet gekozen: een halve kaart (effen vlak naast
+  één foto), "Scherpstellen" (de dalmatiër die scherp wordt), een diafragma dat opengaat en een
+  strook die groeit zoals de masterproef.
 - **Bladeren in de lichtbak** (24 dec 2026, Victors vraag): een geopende foto uit de fotogalerij
   heeft links en rechts een stil pijltje (op gsm onderaan, naast het bijschrift), en volgt ook de
   pijltoetsen en een veeg. De lijst loopt rond. De diploma's openen zonder pijltjes. Bij het
@@ -1099,7 +1106,8 @@ de pc veranderde niets (vergeleken op vijf breedtes).
 1. **Bestanden.** Origineel op 1600 px breed, zonder metadata (geen GPS), in `assets/photos/`. Een
    webp van 1080 px met dezelfde naam in `assets/photos/m/` (enkel voor gsm).
 2. **Op de site** (`index.html`): de foto bovenaan het hoofdstuk (`.frame`), en als de foto ook in
-   de fotogalerij of de waaier staat ook daar (`.fold-peek`, `.diploma-thumb`). Pas de bron
+   de fotogalerij staat ook daar (`.diploma-thumb`), en staat ze in "Eén dag", draai dan
+   `tools/dag.py`. Pas de bron
    (`src`, `srcset`, `data-full`) en de `width`/`height` aan. Kijk of de uitsnede nog klopt
    (`object-position`).
 3. **Beschrijving.** Nederlandse `alt` in `index.html`, Engelse in `I18N.enAlt` in `i18n.js` (op
