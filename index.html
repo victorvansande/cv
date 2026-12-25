@@ -41,13 +41,13 @@
   <!-- Oude adressen van secties (#werk heet sinds nov 2026 #portfolio, #over heet
        #over-mij): een gedeelde link met het oude adres komt zo nog op de juiste plek -->
   <script>(function(){var m={"#werk":"#portfolio","#over":"#over-mij"};if(m[location.hash])history.replaceState(null,"",m[location.hash]);addEventListener("hashchange",function(){if(m[location.hash])location.replace(m[location.hash]);});})();</script>
-  <link rel="stylesheet" href="style.css?v=498" />
+  <link rel="stylesheet" href="style.css?v=499" />
   <!-- de overgang van en naar de hub en de portfolio: geen defer, want ze moet luisteren voor het eerste beeld -->
   <script src="overgang.js?v=7"></script>
-  <script src="i18n.js?v=156" defer></script>
+  <script src="i18n.js?v=157" defer></script>
   <!-- voor main.js: de vertaling en de duur gaan ook over wat dit script inklapt -->
   <script src="gsm.js?v=4" defer></script>
-  <script src="main.js?v=206" defer></script>
+  <script src="main.js?v=207" defer></script>
   <script src="lint.js?v=8" defer></script>
   <!-- Voorkeuren al in de kop toepassen, zodat de pagina niet zichtbaar
        verspringt: minder beweging, contrast, tekstgrootte, licht of donker, en de taal.
@@ -254,19 +254,16 @@
         <div class="pillar"><h3 data-i18n="card_lead_h">Leiderschap &amp; organisatie</h3><p data-i18n="card_lead_p">Ik gaf ruim tien jaar leiding in een jeugdbeweging, waarvan zeven jaar als hoofdleider van een ploeg van gemiddeld twintig leiders. Daarbij organiseerde ik ook tientallen evenementen.</p></div>
       </div>
 
-      <!-- Portfolio in twee luiken (25 dec 2026, Victors keuze H uit elf, eerst een waaier van
-           kaartjes): links het ontwerpwerk, rechts de sites en apps. Elk een effen vlak waar één
-           stuk uit de onderrand komt: de showreel en de weerapp Kwick, allebei uit punten. Allebei een link naar een eigen
-           pagina van deze site, dus een pijltje en geen nieuw tabblad. Uit het getal opent de
-           overgang (overgang.js). -->
+      <!-- Portfolio op twee lage kaarten (25 dec 2026, Victors keuze "Puntenreeks" uit vijf; de vorige,
+           met één stuk per kaart, waren te hoog). Allebei een link naar een eigen pagina. -->
       <div class="luiken">
         <a class="luik luik-werk" href="portfolio/">
-          <span class="luik-txt"><strong data-i18n="designs_toggle_open">Ontwerpwerk</strong><span class="luik-n">14</span><span class="luik-pijl" aria-hidden="true">→</span><span class="luik-s" data-i18n="designs_toggle_sub">Infographics, een brochure, een showreel, presentaties en papers</span></span>
-          <span class="luik-beeld" aria-hidden="true"><span class="luik-stuk"><picture><source type="image/webp" srcset="assets/peek/luik-showreel.webp" /><img loading="lazy" decoding="async" width="560" height="700" src="assets/peek/luik-showreel.jpg" alt="" /></picture></span></span>
+          <span class="luik-txt"><strong data-i18n="designs_toggle_open">Ontwerpwerk</strong><span class="luik-n">14</span><span class="luik-s" data-i18n="designs_toggle_sub">Infographics, een brochure, een showreel, presentaties en papers</span><span class="luik-pijl" aria-hidden="true">→</span></span>
+          <img class="luik-punten" loading="lazy" decoding="async" width="315" height="95" src="assets/peek/punten-werk.svg" alt="" />
         </a>
         <a class="luik luik-hub" href="hub/">
-          <span class="luik-txt"><strong data-i18n="hub_titel">Sites en apps</strong><span class="luik-n">13</span><span class="luik-pijl" aria-hidden="true">→</span><span class="luik-s" data-i18n="hub_sub">Gebouwd naast mijn werk, zoals een weerapp, een kleurenstudie, een slaaptracker en de site van KSA Herentals</span></span>
-          <span class="luik-beeld" aria-hidden="true"><span class="luik-stuk luik-gsm"><picture><source type="image/webp" srcset="assets/peek/luik-kwick.webp" /><img loading="lazy" decoding="async" width="440" height="899" src="assets/peek/luik-kwick.jpg" alt="" /></picture></span></span>
+          <span class="luik-txt"><strong data-i18n="hub_titel">Sites en apps</strong><span class="luik-n">13</span><span class="luik-s" data-i18n="hub_sub">Een weerapp, een kleurenstudie, een bonsai-almanak en meer</span><span class="luik-pijl" aria-hidden="true">→</span></span>
+          <img class="luik-punten" loading="lazy" decoding="async" width="315" height="95" src="assets/peek/punten-apps.svg" alt="" />
         </a>
       </div>
     </div>

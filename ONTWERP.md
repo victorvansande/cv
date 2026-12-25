@@ -149,11 +149,10 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
 - **Alles in beeld verkleurt mee** (dec 2026, Victors vraag: de luiken onderaan Portfolio bleven
   blauw terwijl de rest al rood was). De achtergrond is één laag die van kleur verandert, dus een
   vlak erop krijgt nooit een eigen effen kleur uit `--g-bg`: het is doorschijnend zwart, wit of
-  inkt (de luiken, de lijnen, `.paneel` in donker), het volgt het hoofdstuk in beeld (`.paneel` in
+  inkt (de kaart van de hub, de lijnen, `.paneel` in donker), het volgt het hoofdstuk in beeld (`.paneel` in
   licht, met `--vlak-grond`), of het rekent met `--bg-a`, `--bg-b` en `--bg-t`. Wat nog in beeld
-  staat als het volgende hoofdstuk begint en een accent draagt (het getal, het pijltje en het vlak
-  achter het ontwerpwerk op de luiken), volgt het accent van het hoofdstuk in beeld (`--luik-acc`), in
-  0,9 s.
+  staat als het volgende hoofdstuk begint, draagt geen accent van zijn eigen hoofdstuk: de kaart van
+  het ontwerpwerk is neutraal donker (sinds 25 dec 2026).
 - **De balken van de browser verkleuren mee** (21 dec 2026, op Victors iPhone gezien: een beige
   strook onder het groen van Contact, en ook achter het uur). Safari 26 kleurt die zones met de
   achtergrond van `body`; die volgt nu de sectie in beeld, net als de `theme-color` voor oudere
@@ -658,20 +657,21 @@ uitzonderingen staan daar met hun reden.
 
 ### Portfolio, de portfoliopagina en de hub
 
-- **Portfolio in twee luiken** (25 dec 2026, Victors keuze H "Eén voorwerp" uit elf voorstellen in
-  twee rondes): twee effen vlakken naast elkaar (`.luiken`, `.luik`), elk met de titel in de
-  titelletter, het aantal erbij zoals bij de titel van de pagina zelf, en één stuk dat recht uit de
-  onderrand komt. Links het ontwerpwerk (`portfolio/`) op het accent van het hoofdstuk in beeld,
-  rechts de sites en apps (`hub/`) op een licht vlak. Eerst stond er een waaier van vijf kaartjes,
-  en die vond Victor verouderd. De stukken zijn bewust gekozen ("kies dan de beste designs"): het
-  beginbeeld van de showreel en de weerapp Kwick, allebei donker en uit lichtpunten opgebouwd, dus
-  ze horen bij elkaar. De infographic en de bonsaiapp uit het voorstel vielen af, want de uitsnede
-  knipte de titel van de infographic doormidden. Bij hover komt het stuk 14 px omhoog. Tot 1180 px
-  staat het onder de tekst, op gsm staan de twee naast elkaar zonder uitleg (zo'n 230 px hoog, eerst
-  465). Niet gekozen in ronde 1 (veel stukken samen): cijfers als venster, een strook, lamellen,
-  een mozaïek in één tint, een schuin vlak en enkel letters. In ronde 2 (één sterk beeld): een groot
-  donker beeld, het getal in punten, "Half blad, half scherm" en een lijntekening. Eerder al niet:
-  "Drie stapels" en een "Inhoudstafel" (botst met D4).
+- **Portfolio op twee lage kaarten, "Puntenreeks"** (25 dec 2026, Victors keuze 2 uit vijf lage
+  voorstellen): twee vlakken naast elkaar (`.luiken`, `.luik`), elk met de titel in de titelletter,
+  het aantal, een korte uitleg en rechts drie vormen uit punten. Links het ontwerpwerk
+  (`portfolio/`), altijd donker zoals de showreel waar de vormen uit komen (zonsverduistering,
+  volgspot, afstudeerhoed). Rechts de sites en apps (`hub/`) op een licht vlak, met drie projecten
+  in dezelfde punten: weer, kleur en bonsai. **De hoogte staat vast**: 168 px op elke breedte vanaf
+  701 px, op gsm twee stroken van 72 px. De versie ervoor (H "Eén voorwerp", met de showreel en
+  Kwick als stuk uit de onderrand) vond Victor veel te hoog: in een venster onder 1180 px zakte het
+  beeld onder de tekst en werden de kaarten 480 px. Kijk bij kaarten dus altijd ook de hoogte na,
+  tussen 901 en 1180 px. Niet gekozen uit de lage reeks: H in een lagere vorm, een halve kaart met
+  een uitsnede, de twee samen op één kaart en een close-up van lichtpunten. Eerder niet gekozen:
+  cijfers als venster, een strook, lamellen, een mozaïek in één tint, een schuin vlak, enkel
+  letters, een groot donker beeld, het getal in punten, "Half blad, half scherm", een lijntekening,
+  "Drie stapels" en een "Inhoudstafel" (botst met D4). Daarvoor stond er een waaier van vijf
+  kaartjes, die Victor verouderd vond.
 - **Portfolio blijft ingeklapt** (D4, nov 2026): het voorstel om de galerij standaard open te
   zetten is afgewezen. Sinds dec 2026 staat het werk op een eigen pagina, dus ook dan neemt het op
   het cv geen plaats in.

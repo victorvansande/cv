@@ -51,7 +51,7 @@ window.I18N = {
     designs_toggle_open: `Design work`,
     designs_toggle_sub: `Infographics, a brochure, a showreel, presentations and papers`,
     hub_titel: `Sites and apps`,
-    hub_sub: `Built alongside my work, such as a weather app, a colour study, a sleep tracker and the KSA Herentals website`,
+    hub_sub: `A weather app, a colour study, a bonsai almanac and more`,
     photos_toggle_open: `Photography`,
     photos_alle: `Show all 37 photos`,
     photos_dicht: `Close gallery`,

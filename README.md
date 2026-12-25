@@ -71,6 +71,7 @@ De scripts in JavaScript draaien met Playwright (`NODE_PATH=$(npm root -g) node 
 | `ontwerp.js` | Kijkt na of de stijl de vaste maten volgt (zonder Playwright) |
 | `witruimte.js` | Meet de afstanden tussen wat zichtbaar is |
 | `dag.py` | Maakt het beeld boven de fotogalerij uit vijf foto's (Python met Pillow en numpy) |
+| `punten.js` | Tekent de vormen uit punten op de twee portfoliokaarten (zonder Playwright) |
 | `fitness-demo.js <map>` | Maakt de demo van de Fitness hub opnieuw uit de echte app |
 | `serve.ps1`, `og-gen.ps1`, `icon-gen.ps1` | Voor Windows: de lokale server, de linkafbeelding en de iconen |
 

@@ -574,7 +574,7 @@
     let kleuren = [];
     const leesKleuren = () => { kleuren = blokken.map((b) => getComputedStyle(b).getPropertyValue("--g-bg").trim()); };
     // wie mee verkleurt: de laag zelf, het glas van de menubalk, "Naar boven" en de
-    // grond onder de foto van Contact. De luiken en de panelen zijn doorschijnend.
+    // grond onder de foto van Contact. De panelen zijn doorschijnend.
     const mee = [laag, navBalk, document.querySelector(".naar-boven")];
     const grondOnder = document.querySelector(".ct-inhoud .contact"); // enkel op gsm, zie "Contact in de foto" in style.css
     const onderaan = document.querySelector(".balk"); // enkel voor zijn tint tijdens de overgang naar een andere pagina (WebKit, style.css)
@@ -1154,11 +1154,10 @@
        als het lijntje tegelijk naar een ander item glijdt. Css onder "Mega subtiel":
        --nav-oud en --nav-p (geregistreerd), --nav-r de richting. */
     /* Wie het accent van het hoofdstuk in beeld overneemt: het zonnetje in de knop
-       licht/donker (dec 2026, Victors vraag; in de hero goud), de luiken onderaan Portfolio
-       (die staan nog in beeld als Ervaring al begint), het downloadicoon, de balk op gsm en
-       de min en de plus bij Tekstgrootte, voor hun verloop bij hover. */
+       licht/donker (dec 2026, Victors vraag; in de hero goud), het downloadicoon, de balk op
+       gsm en de min en de plus bij Tekstgrootte, voor hun verloop bij hover. */
     const volgers = [
-      [modeBtn, "--c-zon"], [document.querySelector(".luiken"), "--luik-acc"], [document.querySelector(".nav-cv"), "--nav-acc"],
+      [modeBtn, "--c-zon"], [document.querySelector(".nav-cv"), "--nav-acc"],
       [balk, "--nav-acc"], [document.querySelector(".zoom-ctl"), "--nav-acc"],
     ].filter(([el]) => el);
     let navKleur = "", navY = scrollY, navLoop = null;
