@@ -578,19 +578,12 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
   max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto;
   /* onderaan ruimte voor de knop "Terug naar mijn cv", die anders over de naam lag */
   padding: 28px var(--gutter) calc(96px + env(safe-area-inset-bottom));
-  display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 12px 32px;
+  display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 12px 32px;
   border-top: 1px solid var(--line);
   font-size: var(--t-klein); color: var(--dim);
 }
 .voet p { margin: 0; }
 .voet-naam { font: 800 1.125rem/1 var(--f-titel); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
-.voet-links { display: flex; gap: 20px; margin: 0; padding: 0; list-style: none; }
-.voet-links a {
-  text-decoration: none; color: var(--soft); padding: 8px 0;
-  background: linear-gradient(var(--goud), var(--goud)) 0 calc(100% - 6px) / 0 1px no-repeat;
-  transition: color .2s ease, background-size .3s var(--ease);
-}
-.voet-links a:hover { color: var(--ink); background-size: 100% 1px; }
 
 /* ---------- Kleinere schermen ---------- */
 /* marges en naam zoals het cv op dezelfde breedtes */
@@ -794,7 +787,6 @@ picture > source { display: none; }
   .boventitel, .lead-rest, .inhoud { display: none; }
   .lead { margin-top: 16px; font-size: var(--t-groot); line-height: 1.5; }
   .filters { margin-top: 16px; padding-top: 0; border-top: 0; }
-  .voet-links a { padding-block: 12px; } /* raakvlak van 44 px */
   .voet { gap: 4px; padding: 20px var(--gutter) calc(76px + env(safe-area-inset-bottom)); }
 
   /* ---- 3. De projecten als rijen ----

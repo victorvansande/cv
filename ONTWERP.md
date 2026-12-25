@@ -342,18 +342,21 @@ uitzonderingen staan daar met hun reden.
   van de titel (Victors vraag, nov 2026).
 - **Witruimte** (Victors vraag, nov 2026: afstand is goed, maar hier en daar net te extreem).
   Gemeten op wat zichtbaar is (tekst en beeld), niet op de vakken:
-  - tussen twee hoofdstukken (einde inhoud tot de foto van het volgende) rond 80 px op de pc en 64
-    op gsm (eerst 105 tot 135, daarna 100 en 80; dec 2026 nog eens krapper, Victors vraag: na het
-    laatste item staat geen streep, en in de lichte versie zie je de grens tussen twee
-    hoofdstukken nauwelijks, dus las 100 px als een leeg vlak). Ook van de streepjes onder de
-    citaten van "In één oogopslag" tot de foto van Portfolio. De masterproef is een blok binnen
-    Opleiding en volgt het ritme hieronder (rond 65 px, eerst 102), ook al is ze in de opbouw een
-    eigen `section.grade`;
+  - tussen twee hoofdstukken (einde inhoud tot de foto van het volgende) rond 80 px op de pc en 42
+    tot 55 op gsm (eerst 105 tot 135, daarna 100 en 80; dec 2026 nog eens krapper, Victors vraag:
+    na het laatste item staat geen streep, en in de lichte versie zie je de grens tussen twee
+    hoofdstukken nauwelijks, dus las 100 px als een leeg vlak). Ook van het citaat onder "In één
+    oogopslag" tot de foto van Portfolio: op gsm bleef daar 74 px leeg, wat Victor veel te veel
+    vond (25 dec 2026), nu 42. De masterproef is een blok binnen Opleiding en volgt het ritme
+    hieronder (rond 65 px, eerst 102), ook al is ze in de opbouw een eigen `section.grade`;
   - tussen blokken binnen een hoofdstuk rond 60 à 70 px (eerst tot 80);
   - tussen de hero en "In één oogopslag" rond 85 px op de pc (eerst 123);
   - tussen een label of kop en zijn inhoud 12 tot 24 px; rijen in een lijst houden hun eigen
     opvulling. Nameten met `tools/witruimte.js` (zie CLAUDE.md). Een nieuw blok volgt dit ritme;
     kleiner dan dit niet, want Victor houdt niet van elementen die te dicht staan.
+- **De voettekst van de hub en de portfolio heeft geen links** (25 dec 2026, Victors vraag): "Cv"
+  stond daar op gsm alleen op een regel, en de menubalk en de balk onderaan brengen je er al.
+  Enkel de naam met het logo en "Laatst bijgewerkt".
 - Geen streep onder het laatste item van een lijst, behalve waar die streep een functie heeft (het
   lijntje onder Contact in de menubalk).
 - **Niet te selecteren** (Victors vraag, nov 2026, vaste regel): knoppen en andere bediening

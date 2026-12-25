@@ -2411,6 +2411,7 @@ img.foto-weg { visibility: hidden; }
   .sec-head { padding-top: 16px; margin-bottom: 16px; row-gap: 8px; }
   .sec-head .sec-lead { display: none; }
   .sec > .wrap, .sec > .grade > .wrap, section.grade > .wrap { padding-bottom: 20px; }
+  #home > .wrap { padding-bottom: 20px; } /* eerst 52: 74 px leeg tussen het citaat en de foto van Portfolio, elders 42 tot 55 */
   .sec .frame:not(.frame-hero, .mp-frame, .ct-frame) img { aspect-ratio: 5 / 2; }
   .org-foto .diploma-thumb img { aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 22%; }
   .org-foto { margin-top: 12px; }
