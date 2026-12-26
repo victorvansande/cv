@@ -440,8 +440,9 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   zelf, even hoog als de hoofdletters, en eindigt waar "Sande" eindigt. main.js meet de letters,
   dus geen kerning (`font-kerning: none`). Laadt de foto niet (gezien op een iPhone in de browser
   van Messenger), dan volgt één nieuwe poging en anders verdwijnt de pil (klasse `weg`). Een klik
-  toont het portret als afdruk (main.js, "Portret als afdruk"). Het bestand is 400 × 400, en op
-  een groot scherm staat het nu 415 px breed: met een groter origineel van Victor wordt het scherper.
+  toont het portret als afdruk (main.js, "Portret als afdruk"). Het bestand is
+  800 × 800 (Victors eigen foto, 26 dec 2026; eerst 400 × 400), met de schouder rechts erin: zo wil
+  hij de uitsnede. Vervang je het, hoog dan `?v=` in main.js op en maak de PDF's en `og.js` opnieuw.
 - **Rol, beschikbaarheid en regio** (`.hero-onder`, na de h1): op gsm en tablet onder de naam, op de
   pc de derde kolom, op een laag scherm onder een dunne lijn rechts. De selector is `.hero >
   .hero-onder`: de algemene `.hero-meta` staat verderop en won anders. Zonder data (Victors vraag).

@@ -564,7 +564,7 @@ uitzonderingen staan daar met hun reden.
   hele scherm): een klik op de pil laat het portret uit de pil groeien tot een vierkante afdruk op
   fotopapier (lichte rand, onderaan breder, met de naam), die 2° scheef landt bij de naam, een
   knipoog naar zijn analoge fotografie. Een klik, Escape of scrollen laat het terugkrimpen.
-  Hoogstens 300 px: het portret is 400 px groot. Kaart en foto veranderen van maat in plaats van
+  Hoogstens 300 px: iets groter, geen foto in het groot. Kaart en foto veranderen van maat in plaats van
   te schalen (eerst plette scale(x, y) het hoofd bij het terugkrimpen), en de naam verdwijnt
   meteen bij het sluiten. De foto gaat onderweg naar de uitsnede van de pil, anders sprong ze bij
   de wissel naar beneden. Ze staat op de pagina, niet op het scherm, zodat ze ook bij snel

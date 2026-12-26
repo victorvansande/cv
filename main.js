@@ -251,7 +251,7 @@
     const pil = document.createElement("span");
     pil.className = "hero-pil";
     pil.setAttribute("aria-hidden", "true");
-    pil.innerHTML = '<img src="assets/victor-profiel.jpg" alt="" width="400" height="400" decoding="async" />';
+    pil.innerHTML = '<img src="assets/victor-profiel.jpg?v=2" alt="" width="800" height="800" decoding="async" />';
     /* De pil staat in de naam zelf, niet ernaast in de hero: zo beweegt ze
        altijd mee met de naam. */
     h1.appendChild(pil);
@@ -262,14 +262,14 @@
        helemaal (de klasse weg) in plaats van een leeg kader te tonen. */
     let pogingen = 0;
     img.addEventListener("error", () => {
-      if (pogingen++ === 0) { setTimeout(() => { img.src = "assets/victor-profiel.jpg?p=2"; }, 400); return; }
+      if (pogingen++ === 0) { setTimeout(() => { img.src = "assets/victor-profiel.jpg?v=2&p=2"; }, 400); return; }
       pil.classList.add("weg");
     });
     /* ---- Portret als afdruk ----
        Het portret groeit uit de pil tot een vierkante afdruk met een lichte rand (zoals
        fotopapier) en landt 2° scheef, in de buurt van de pil maar binnen het scherm. Een
-       klik, Escape of scrollen laat het terug in de pil krimpen. Het bestand is 400 px: de
-       afdruk blijft daarom hoogstens 300 px, scherp genoeg en zo bedoeld (Victors vraag). */
+       klik, Escape of scrollen laat het terug in de pil krimpen. De
+       afdruk blijft hoogstens 300 px: iets groter, geen foto in het groot (Victors vraag). */
     pil.addEventListener("click", () => {
       if (document.querySelector(".afdruk")) return;
       const stil = geenBeweging();
@@ -281,7 +281,7 @@
       const cy = Math.min(innerHeight - h / 2 - 16, Math.max(h / 2 + 76, r.top + r.height / 2));
       const laag = document.createElement("div"); laag.className = "afdruk-laag";
       const kaart = document.createElement("div"); kaart.className = "afdruk"; kaart.setAttribute("aria-hidden", "true");
-      kaart.innerHTML = '<img src="assets/victor-profiel.jpg" alt="" /><span class="afdruk-onder" translate="no">Victor Van Sande</span>';
+      kaart.innerHTML = '<img src="assets/victor-profiel.jpg?v=2" alt="" /><span class="afdruk-onder" translate="no">Victor Van Sande</span>';
       const im = kaart.firstChild;
       /* Geen schaal maar echte maten (24 dec 2026): met scale(x, y) werd de kaart op weg naar de
          brede pil ongelijk geschaald en het hoofd plat geduwd. Nu veranderen plaats en maat van de
