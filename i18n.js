@@ -192,7 +192,7 @@ window.I18N = {
     thesis_title: `The Power of Deception`,
     thesis_sub: `A quantitative analysis of epistemic trust, media trust and conspiracy thinking among Flemish people. The study examines how different forms of (dis)trust relate to susceptibility to conspiracy theories in a post-truth society. The topic grew out of an interest I have had for a long time: being correctly informed, and recognising and countering misinformation.`,
     stat_respondents: `respondents`,
-    stat_age: `years, Flanders`,
+    stat_age: `age range of the Flemish respondents`,
     stat_r2: `of the variation in conspiracy thinking explained by (mis)trust`,
     stat_r: `correlation (r) between media trust and conspiracy thinking, the strongest`,
     stat_sociaal: `average agreement that social media help spread misinformation`,
