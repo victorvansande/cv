@@ -522,7 +522,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   rol waar ze bij horen, die elk een `<dialog class="refbox">` openen (`data-ref`, script in
   `main.js` onder "Referenties"): "Referentie" bij Gekkoo (Sara Janssens, naast de naam, rechts
   uitgelijnd: `.org-titel`), "Referenties (5)" bij de master (de vijf professoren van UAntwerpen)
-  en "Citaat van mijn promotor" naast "Lees de masterproef". De vensters staan buiten `<main>` en
+  en "Citaat van mijn promotor" naast "Lees de masterproef" (sinds 26 dec 2026 onder de linkse kolom,
+  Victors vraag; onder elkaar, tot 900 px, helemaal onderaan). De vensters staan buiten `<main>` en
   dragen zelf het palet van hun hoofdstuk. De drie knoppen (en "Toon citaat" in de vensters) zijn
   een eigen soort knop: in rust een rand en tekst in het accent van het hoofdstuk, met het
   sterretje of het aanhalingsteken; bij hover kleuren ze zoals elke knop (dec 2026, Victors keuze
