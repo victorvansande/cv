@@ -445,7 +445,9 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   van Messenger), dan volgt één nieuwe poging en anders verdwijnt de pil (klasse `weg`). Een klik
   laat de pil zelf groeien (main.js, "De pil vergroten"). Het bestand is
   800 × 800 (Victors eigen foto, 26 dec 2026; eerst 400 × 400), met de schouder rechts erin: zo wil
-  hij de uitsnede. Vervang je het, hoog dan `?v=` in main.js op en maak de PDF's en `og.js` opnieuw.
+  hij de uitsnede. In de pil laadt een webp van 480 of 800 px (`assets/photos/m/victor-profiel-*`,
+  zo'n 65 KB lichter), pas bij het vergroten de volledige jpg. Vervang je het, maak dan ook die twee
+  webp's opnieuw, hoog `?v=` in main.js op en maak de PDF's en `og.js` opnieuw.
 - **Rol, beschikbaarheid en regio** (`.hero-onder`, na de h1): op gsm en tablet onder de naam, op de
   pc de derde kolom, op een laag scherm onder een dunne lijn rechts. De selector is `.hero >
   .hero-onder`: de algemene `.hero-meta` staat verderop en won anders. Zonder data (Victors vraag).
@@ -462,8 +464,11 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 
 - **Nieuwe foto's** gaan op 1600 pixels en zonder metadata (geen GPS) in `assets/photos/`, met een
   webp-versie van 1080 px in `assets/photos/m/` die enkel op gsm laadt (`<picture>` met
-  `media="(max-width: 700px)"`; de pc krijgt het origineel, behalve de kleine foto bij Gekkoo,
-  `.org-foto`, die ook op de pc de webp laadt). `picture` staat op `display: contents`, de
+  `media="(max-width: 700px)"`; de pc krijgt het origineel). Uitzonderingen sinds het
+  snelheidsrapport van 26 dec 2026: de kleine foto bij Gekkoo (`.org-foto`, webp van 640 of 1080
+  px), Antwerpen-Centraal (`antwerpen-centraal-vensters.webp`, ook op de pc; de lichtbak toont het
+  origineel) en de portretpil (zie "Hero"). Vergelijk een nieuwe webp altijd op 200 % met het
+  origineel: Victor wil geen zichtbaar verlies. `picture` staat op `display: contents`, de
   `source` op `display: none`. Weigert een browser webp (Lockdown-modus, sommige ingebouwde browsers), dan zet
   `overgang.js` de jpg in de plaats: elke webp staat dus in een `<picture>` met een jpg in de
   `img`.

@@ -251,11 +251,12 @@
     const pil = document.createElement("span");
     pil.className = "hero-pil";
     pil.setAttribute("aria-hidden", "true");
-    pil.innerHTML = '<img src="assets/victor-profiel.jpg?v=2" alt="" width="800" height="800" decoding="async" />';
+    // een lichtere webp voor in de pil; vergroot laadt de kopie de volledige jpg (zie "De pil vergroten")
+    pil.innerHTML = '<picture><source type="image/webp" srcset="assets/photos/m/victor-profiel-480.webp 480w, assets/photos/m/victor-profiel-800.webp 800w" sizes="(max-width: 700px) 33vw, 416px" /><img src="assets/victor-profiel.jpg?v=2" alt="" width="800" height="800" decoding="async" /></picture>';
     /* De pil staat in de naam zelf, niet ernaast in de hero: zo beweegt ze
        altijd mee met de naam. */
     h1.appendChild(pil);
-    const img = pil.firstChild;
+    const img = pil.querySelector("img");
     /* Op een iPhone (in de browser van Messenger) bleef de foto eens weg: dan
        stond er een leeg kader met het vraagteken van een kapotte afbeelding.
        Bij een fout één nieuwe poging; lukt ook die niet, dan verdwijnt de pil
@@ -290,6 +291,8 @@
       const laag = document.createElement("div"); laag.className = "pil-laag";
       const groot = document.createElement("div"); groot.className = "pil-groot"; groot.setAttribute("aria-hidden", "true");
       const im = pi.cloneNode();
+      // de foto van de pil blijft eronder staan tot de volledige jpg er is
+      im.style.background = `url("${pi.currentSrc}") 0 0 / 100% 100%`;
       Object.assign(im.style, { width: pi.offsetWidth * k + "px", height: pi.offsetHeight * k + "px", left: parseFloat(pi.style.left) * k + "px", top: parseFloat(pi.style.top) * k + "px" });
       groot.append(im);
       const px = L + scrollX, py = T + scrollY;
