@@ -795,15 +795,28 @@
   /* Zachte taalwissel (Victors keuze, nov 2026): de tekst vloeit in 0,22 s over
      in plaats van hard te verspringen (view transition, klasse .taalwissel; css
      onder "Mega subtiel"). Zonder view transitions of bij minder beweging meteen. */
-  let taalBezig = false;
-  taalKnoppen.forEach((b) => b.addEventListener("click", () => {
-    if ((b.dataset.lang === "en") === isEn() || taalBezig) return;
-    if (!document.startViewTransition || geenBeweging()) { applyLang(b.dataset.lang, true); return; }
-    taalBezig = true;
+  let taalBezig = null, naarEn;
+  // twee standen: een klik waar ook wisselt, ook op de taal die al aanstaat en ook als de
+  // vorige wissel nog loopt (26 dec 2026): die wordt dan afgebroken
+  const taalVak = document.querySelector(".taal-keuze");
+  const wisselTaal = () => {
+    naarEn = taalBezig ? !naarEn : !isEn();
+    const taal = naarEn ? "en" : "nl";
+    if (!document.startViewTransition || geenBeweging()) { applyLang(taal, true); return; }
     wortel.classList.add("taalwissel");
-    const t = document.startViewTransition(() => applyLang(b.dataset.lang, true));
-    t.finished.finally(() => { wortel.classList.remove("taalwissel"); taalBezig = false; });
-  }));
+    const t = taalBezig = document.startViewTransition(() => applyLang(taal, true));
+    t.ready.catch(() => {});
+    t.finished.finally(() => { if (taalBezig === t) { wortel.classList.remove("taalwissel"); taalBezig = null; } });
+  };
+  taalVak?.addEventListener("click", wisselTaal);
+  // tijdens de wissel krijgt <html> elke klik en niet de knop: zonder dit telde een snelle
+  // tweede klik niet, en ging het instellingenpaneel dicht
+  document.addEventListener("click", (e) => {
+    if (!taalBezig || e.target !== wortel) return;
+    e.stopPropagation();
+    const r = taalVak.getBoundingClientRect();
+    if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) wisselTaal();
+  }, true);
   // de kop van index.html koos de taal al: het adres, de eerdere keuze of de browser
   applyLang(isEn() ? "en" : "nl");
 
@@ -1667,8 +1680,8 @@
     });
     addEventListener("scroll", () => { if (lab.classList.contains("aan")) weg(); }, { passive: true });
     document.addEventListener("click", (e) => {
-      const b = e.target.closest(".taal-keuze button"); if (!b) return;
-      const g = b.parentNode; g.classList.add("rek"); setTimeout(() => g.classList.remove("rek"), 180);
+      const g = e.target.closest(".taal-keuze"); if (!g) return;
+      g.classList.add("rek"); setTimeout(() => g.classList.remove("rek"), 180);
     });
   }
 

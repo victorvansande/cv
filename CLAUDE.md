@@ -165,6 +165,12 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   licht/donker staat nog los in de menubalk. De schakelaars in het paneel staan aan in wijnrood,
   Victors lievelingskleur (`--c-acc`, dat enkel daar dient: `#96324e` in licht met een lichte
   knop, `#a6415c` in donker voor 3:1 tegen de grond; dec 2026, zie ONTWERP.md).
+- **Een schakelaar met twee standen wisselt waar je ook klikt** (26 dec 2026, Victors regel voor
+  elke schakelaar): ook op de stand die al aanstaat en in de marge ertussen. De klik hangt dus aan
+  het hele vak (`.taal-keuze`, `.taal`) en niet aan de twee knoppen. Zo ook de rijen in het
+  instellingenpaneel (een `label` over de hele rij), licht/donker en week/maand in de
+  slaapanalyse. Een keuze uit drie of meer (de filters van de hub, de tabjes bij Over mij) is geen
+  schakelaar: daar kies je wat je aantikt.
 - **Welke taal een bezoeker krijgt** (dec 2026, Victors akkoord): eerst `?lang=en` of `?lang=nl`
   in het adres (en dan onthouden), dan zijn eerdere keuze (`cv-lang`), dan de browser. Een browser
   zonder Nederlands krijgt Engels, behalve een Engelse browser in de tijdzone van Brussel of

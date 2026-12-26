@@ -1535,7 +1535,7 @@ function controls() {
     host.innerHTML = '';
     opts.forEach(([v, l]) => {
       const b = document.createElement('button'); b.textContent = l; b.setAttribute('aria-pressed', state[key] === v);
-      b.onclick = () => { state[key] = v; host.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); placeThumbs(); const m = document.querySelector('main'); m.classList.add('busy'); requestAnimationFrame(() => requestAnimationFrame(() => { render(); m.classList.remove('busy'); })); };
+      b.onclick = () => { if (opts.length === 2 && state[key] === v) return host.querySelector('[aria-pressed="false"]').click(); /* twee standen: een klik waar ook wisselt */ state[key] = v; host.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); placeThumbs(); const m = document.querySelector('main'); m.classList.add('busy'); requestAnimationFrame(() => requestAnimationFrame(() => { render(); m.classList.remove('busy'); })); };
       host.appendChild(b);
     });
   };

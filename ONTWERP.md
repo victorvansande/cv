@@ -760,7 +760,8 @@ uitzonderingen staan daar met hun reden.
 - **De showreel is een stuk in de portfolio** (21 dec 2026, Victors akkoord): schrappen vond hij
   jammer, en een losse knop zou niemand aanklikken. In de portfolio klikken mensen wel, omdat ze
   werk willen zien, en de link `?stuk=showreel` kan mee met een sollicitatie. Hij staat op
-  `portfolio/`, als eerste stuk. Eerder was hij de intro van de site (zie hoofdstuk 12).
+  `portfolio/`, als laatste stuk bij Ontwerp en nooit als eerste (Victors vraag, 26 dec 2026: het
+  portfolio opent met echt ontwerpwerk, nu de brochure "Licht uit, oogjes toe?"). Eerder was hij de intro van de site (zie hoofdstuk 12).
 - **Showreel, "Ritme"** (dec 2026, Victors vraag naar aanleiding van een reel waarin twee
   AI-modellen een showreel in code maakten: "zoveel websites hebben zo'n leuke animatie"). Uit
   drie voorstellen in een proefbank (video's op pc en gsm) koos Victor A: een raster van punten

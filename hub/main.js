@@ -9,7 +9,7 @@
   'use strict';
   var d = document.documentElement;
   var gedeeld = window.gedeeld, zetAdres = gedeeld.zetAdres; // ../overgang.js
-  function overgang(fn) { if (!gedeeld.geenBeweging() && 'startViewTransition' in document) document.startViewTransition(fn); else fn(); }
+  function overgang(fn) { if (!gedeeld.geenBeweging() && 'startViewTransition' in document) document.startViewTransition(fn).ready.catch(function () {}); else fn(); }
 
   /* ---------- Taal ---------- */
   var taal = 'nl';
@@ -47,15 +47,23 @@
 
   if (d.getAttribute('data-lang-start') === 'en') zetTaal('en');
 
-  document.querySelectorAll('.taal [data-lang]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var l = b.dataset.lang;
-      if (l === taal) return;
-      try { localStorage.setItem('cv-lang', l); } catch (e) {}
-      zetAdres('lang', l === 'en' ? 'en' : null);
-      overgang(function () { zetTaal(l); meldFilter(); document.dispatchEvent(new Event('hub-taal')); });
+  // twee standen: een klik waar ook wisselt, ook op de taal die al aanstaat (26 dec 2026).
+  // Tijdens de zachte wissel krijgt <html> de klik en niet de knop: zie main.js van het cv.
+  var taalVak = document.querySelector('.taal'), naar = taal;
+  function wisselTaal() {
+    var l = naar = naar === 'en' ? 'nl' : 'en';
+    try { localStorage.setItem('cv-lang', l); } catch (e) {}
+    zetAdres('lang', l === 'en' ? 'en' : null);
+    overgang(function () { zetTaal(l); meldFilter(); document.dispatchEvent(new Event('hub-taal')); });
+  }
+  if (taalVak) {
+    taalVak.addEventListener('click', wisselTaal);
+    document.addEventListener('click', function (e) {
+      if (e.target !== d) return;
+      var r = taalVak.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) wisselTaal();
     });
-  });
+  }
 
   /* ---------- Licht en donker ---------- */
   var modusKnop = document.querySelector('.modus');

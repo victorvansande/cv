@@ -424,7 +424,7 @@ ul { padding: 0; list-style: none; }
 @media (hover: hover) { .a11y-row:hover .sw { scale: 1.05; } }
 /* De taalkeuze, naar RubberSegment van React Bits: twee knoppen naast elkaar, met één vlak
    dat naar de gekozen taal glijdt en even rekt (klasse .rek, main.js) */
-.taal-keuze { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 4px; border: 1px solid rgb(var(--c-edge) / .18); border-radius: var(--r-s); }
+.taal-keuze { position: relative; cursor: pointer; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 4px; border: 1px solid rgb(var(--c-edge) / .18); border-radius: var(--r-s); }
 .taal-keuze::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 6px); border-radius: var(--r-xs); background: rgb(var(--c-edge) / .12); transition: translate .45s cubic-bezier(.34, 1.4, .64, 1), scale .2s; }
 .taal-keuze:has([data-lang="en"][aria-pressed="true"])::before { translate: calc(100% + 4px) 0; }
 .taal-keuze.rek::before { scale: 1.08 .92; }

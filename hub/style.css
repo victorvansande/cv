@@ -119,7 +119,7 @@ button { font: inherit; color: inherit; }
    smaller staat hij in de regel. */
 .merk { position: relative; }
 .merk-pijl {
-  display: inline-block; width: .85em; height: .85em; margin-right: .4em; vertical-align: -.09em; overflow: visible;
+  display: inline-block; width: .85em; height: .85em; margin-right: .4em; vertical-align: -.04em; overflow: visible;
   fill: none; color: var(--goud); stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
   transition: translate .2s var(--ease);
 }
@@ -134,7 +134,7 @@ button { font: inherit; color: inherit; }
 :root[data-mode="light"] .merk-pil { background: linear-gradient(90deg, #c23a50, #d8734d 55%, #dfa050); }
 .balk-rechts { display: flex; align-items: center; gap: 6px; }
 .taal {
-  display: inline-flex; height: 36px; padding: 4px; gap: 2px;
+  cursor: pointer; display: inline-flex; height: 36px; padding: 4px; gap: 2px;
   border: 1px solid var(--line); border-radius: var(--r-s);
 }
 .taal button {

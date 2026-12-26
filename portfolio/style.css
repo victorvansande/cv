@@ -29,6 +29,9 @@
 .titel { font-size: clamp(3.4rem, 17.4vw, 13.4rem); }
 /* de twee delen, met hun aantal: een sprong naar elk */
 .springt { grid-column: 9 / -1; align-self: end; display: grid; }
+/* naast de inleiding: die staat vanaf 1101 px op rij 3 (hub/style.css), en zonder vaste rij
+   schoof dit lijstje onder de letters van de titel (26 dec 2026, Victor zag het) */
+@media (min-width: 1101px) { .springt { grid-row: 3; align-self: start; margin-top: clamp(24px, 2.6vw, 36px); } }
 .springt a {
   display: grid; grid-template-columns: 3ch 1fr auto; gap: 12px; align-items: baseline; padding: 12px 0;
   border-top: 1px solid var(--line); text-decoration: none; color: var(--soft); transition: color .2s ease;
