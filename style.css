@@ -572,15 +572,16 @@ ul { padding: 0; list-style: none; }
 /* De regel met rol, beschikbaarheid en regio: op de pc in de derde kolom onder de naam, op een
    laag scherm rechts onder de tekst, en op gsm en tablet onder de naam ("Hero in de foto"). */
 .hero > .hero-onder { grid-column: 1 / span 7; grid-row: 2; align-self: start; margin-top: -14px; }
-/* beschikbaarheid en regio naast elkaar, met het pilletje uit het logo ertussen, en de rol eronder:
-   de langste regel sluit aan op de naam (25 dec 2026). Past het niet, dan gaat de regio in haar geheel naar de volgende regel:
-   het pilletje valt dan links buiten het vak, en de clip-path laat het weg */
-.hero-onder, .mp-onder, .footer-meta, .talen-kort { display: flex; flex-wrap: wrap; column-gap: 1.7em; clip-path: inset(0); }
-.hero-onder > :last-child { flex-basis: 100%; }
-/* zo ook de kerncijfers op de strook van de masterproef, de talen onder "In één oogopslag" en de
-   voettekst (26 dec 2026, Victors vraag). Nergens anders: het is het logo, en overal valt het niet op */
-:is(.hero-onder, .mp-onder, .footer-meta) > :nth-child(2), .talen-kort > * + * { position: relative; }
-:is(.hero-onder, .mp-onder, .footer-meta) > :nth-child(2)::before, .talen-kort > * + *::before {
+/* drie regels onder elkaar, elk met een lijnicoon zoals bij Contact (Victors keuze A, 26 dec 2026) */
+.ho-regel { display: flex; align-items: center; gap: .65em; }
+.ho-regel .cl-ico { width: 1.18em; height: 1.18em; }
+/* het pilletje uit het logo als scheiding: de kerncijfers op de strook van de masterproef, de talen
+   onder "In één oogopslag" en de voettekst (26 dec 2026, Victors vraag). Nergens anders, anders valt
+   het niet meer op. Past het niet naast elkaar, dan gaat het stuk in zijn geheel naar de volgende
+   regel: het pilletje valt dan links buiten het vak, en de clip-path laat het weg */
+.mp-onder, .footer-meta, .talen-kort { display: flex; flex-wrap: wrap; column-gap: 1.7em; clip-path: inset(0); }
+:is(.mp-onder, .footer-meta) > :nth-child(2), .talen-kort > * + * { position: relative; }
+:is(.mp-onder, .footer-meta) > :nth-child(2)::before, .talen-kort > * + *::before {
   content: ""; position: absolute; right: calc(100% + .7em); top: calc(50% + .03em); translate: 0 -50%;
   width: .3em; height: .7em; border-radius: .1em;
   background: linear-gradient(90deg, var(--g-acc2), var(--g-acc));
@@ -1309,7 +1310,7 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 .contact-list > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--g-line); }
 .contact-list dt { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-klein); color: var(--g-dim); flex-shrink: 0; }
 /* de iconen (Streamline Flex, CC BY 4.0, zie de html) in het accent, zoals de pijltjes */
-.cl-ico { flex-shrink: 0; color: var(--g-acc); }
+.cl-ico { flex-shrink: 0; overflow: visible; color: var(--g-acc); }
 /* op smalle gsm's (iPhone SE, 375 px) brak het mailadres door het icoon af op
    "gmail.co / m": daar iets minder ruimte rond het icoon en een iets kleinere waarde */
 @media (max-width: 400px) {
@@ -1460,7 +1461,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   .paneel.paneel { background: none; padding: 0; border-radius: 0; }
   .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
   .contact { break-inside: avoid; }
-  :is(.tags span, :is(.hero-onder, .mp-onder, .footer-meta) > :nth-child(2), .talen-kort > * + *)::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
+  :is(.tags span, :is(.mp-onder, .footer-meta) > :nth-child(2), .talen-kort > * + *)::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
   .row, .org-head, .contact-list > div, .langs > * { break-inside: avoid; }
   .sec-head, h2, h3, h4 { break-after: avoid; }
   a { color: inherit; }
@@ -1894,9 +1895,7 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title { text-wrap: balance; }
   .hb > .hero > .hero-side { display: contents; }
   .hb > .hero .hero-lead { grid-column: 1 / span 5; grid-row: 2; align-self: start; max-width: none; font-size: var(--t-basis); text-wrap: balance; }
   .hb > .hero .hero-zoek { grid-column: 6 / span 4; grid-row: 2; align-self: start; margin: 0; padding-left: 16px; }
-  .hb > .hero > .hero-onder { grid-column: 10 / span 3; margin: 0; padding-left: 16px; display: block; line-height: 1.7; clip-path: none; }
-  .hero-onder > span { display: block; }
-  .hero-onder > :nth-child(2)::before { display: none; }
+  .hb > .hero > .hero-onder { grid-column: 10 / span 3; margin: 0; padding-left: 16px; line-height: 1.7; }
 }
 /* Een laag scherm (de meeste laptops): daar past de tekst niet onder zo'n naam. Ze staat er
    rechts, met de regel met rol, beschikbaarheid en regio onderaan op één lijn met de naam. */
@@ -1904,14 +1903,13 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title { text-wrap: balance; }
   .hb { --nf: calc((min(var(--wrap), 100vw - 16px) - 2 * var(--gutter)) * .147 - 5px); --nt: calc(var(--kader) - var(--onder) - var(--nf) * 1.72); }
   .hb > .hero { padding-top: clamp(64px, 14svh, 120px); }
   .hb > .hero > .hero-name { grid-column: 1 / span 8; }
-  .hb > .hero > .hero-side { display: block; grid-column: 8 / span 5; grid-row: 1; padding-bottom: 5rem; }
+  .hb > .hero > .hero-side { display: block; grid-column: 8 / span 5; grid-row: 1; padding-bottom: 6.6rem; }
   .hb > .hero .hero-lead { max-width: 46ch; font-size: var(--t-kop); text-wrap: pretty; }
   .hb > .hero .hero-zoek { margin-top: 16px; padding-left: 0; }
   .hb > .hero > .hero-onder {
-    grid-column: 8 / span 5; grid-row: 1; align-self: end; display: flex; line-height: inherit; clip-path: inset(0);
+    grid-column: 8 / span 5; grid-row: 1; align-self: end;
     padding: 12px 0 0; border-top: 1px solid color-mix(in srgb, var(--g-ink) 16%, transparent);
   }
-  .hero-onder > :nth-child(2)::before { display: block; }
 }
 @media (min-width: 901px) and (max-width: 1180px) and (max-height: 779px) and (orientation: landscape) { .hb > .hero .hero-lead { font-size: var(--t-basis); } }
 /* tot 1180 px: de naam vult de breedte, de tekst staat eronder */
@@ -2223,9 +2221,10 @@ img.foto-weg { visibility: hidden; }
   .taal-keuze::before { display: none; }
   .taal-lat i { border-color: GrayText; }
   .taal-lat i.aan { background: CanvasText; border-color: CanvasText; forced-color-adjust: none; }
+  .cl-ico { color: CanvasText; }
   .ess-stip::before { background: GrayText; forced-color-adjust: none; }
   .ess-stip[aria-current="true"]::before { background: Highlight; }
-  :is(.tags span, :is(.hero-onder, .mp-onder, .footer-meta) > :nth-child(2), .talen-kort > * + *)::before { background: CanvasText; forced-color-adjust: none; }
+  :is(.tags span, :is(.mp-onder, .footer-meta) > :nth-child(2), .talen-kort > * + *)::before { background: CanvasText; forced-color-adjust: none; }
 }
 
 /* ---------- Ontwikkelen: de opening ----------
@@ -2484,9 +2483,9 @@ img.foto-weg { visibility: hidden; }
   /* de hero zoals op een lage pc: de naam links op de zon en de tekst rechts */
   .hb { --nf: min(10vw, 22svh); --zon: 4.05; --zon-y: .63; }
   .hb > .hero { grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr); padding: 56px 0 12px; gap: 6px 24px; }
-  .hb > .hero > .hero-name { grid-area: 1 / 1; }
-  .hb > .hero > .hero-onder { grid-area: 2 / 1; padding-top: 0; border-top: 0; }
-  .hb > .hero > .hero-side { grid-area: 1 / 2 / span 2; padding-bottom: 0; }
+  .hb > .hero > .hero-name { grid-area: 1 / 1 / span 2; }
+  .hb > .hero > .hero-onder { grid-area: 2 / 2; align-self: start; padding-top: 4px; border-top: 0; }
+  .hb > .hero > .hero-side { grid-area: 1 / 2; padding-bottom: 0; }
   .sec .cols-3 > .pillar { flex-basis: min(300px, 74%); }
   .sec .frame:not(.frame-hero, .mp-frame, .ct-frame) { margin-bottom: 20px; }
   .sec .frame:not(.frame-hero, .mp-frame, .ct-frame) img { aspect-ratio: 7 / 2; }
@@ -2495,6 +2494,16 @@ img.foto-weg { visibility: hidden; }
   .mp-frame img { aspect-ratio: 7 / 2; }
   .mp-kop-in { justify-content: flex-start; padding-top: 16px; } /* de knop staat eronder, niet over de cijfers */
   .ct-foto { padding-top: 40svh; }
+}
+/* een kleine gsm die ligt (iPhone SE): minder lucht boven de naam, en bij de smalste staan
+   beschikbaarheid, regio en rol onder de naam, want naast de tekst past het niet */
+@media screen and (min-width: 560px) and (max-width: 960px) and (max-height: 345px) and (pointer: coarse) {
+  .hb > .hero { padding-top: 40px; }
+}
+@media screen and (min-width: 560px) and (max-width: 640px) and (max-height: 500px) and (pointer: coarse) {
+  .hb > .hero > .hero-name { grid-area: 1 / 1; }
+  .hb > .hero > .hero-onder { grid-area: 2 / 1; padding-top: 0; }
+  .hb > .hero > .hero-side { grid-area: 1 / 2 / span 2; }
 }
 @media screen and (prefers-reduced-motion: reduce) {
   .lg-vouw, .lg-vouw > div, .lg.open .lg-vouw, .lg.open .lg-vouw > div, .seg::before, .tab-vak.aan, .balk a, .balk .vul,

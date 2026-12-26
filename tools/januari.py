@@ -13,6 +13,9 @@ import re, sys
 W = {
   "index.html": [
     ('data-i18n="tldr_role_val">Fondsenwerver bij Gekkoo<', 'data-i18n="tldr_role_val">In loondienst of freelance<', 1),
+    # het icoon ernaast: van de hand met de munt naar een tas (allebei Streamline Flex)
+    ('<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M10.33 6.835c2.027 0 3.167-1.14 3.167-3.167S12.357.5 10.33.5S7.162 1.64 7.162 3.668c0 2.027 1.14 3.167 3.168 3.167m0-3.78V4.28M.672 6.656l.713-.044a8 8 0 0 1 2.448.227l1.183.298a1.335 1.335 0 0 1-.56 2.608l-1.117-.2l3.938.707l4.078-.968a1.25 1.25 0 0 1 .76 2.376l-3.263 1.325a7 7 0 0 1-4.97.114L.5 11.9"/>',
+     '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.64c-1.475 0-3.017 0-4.31.23a1.55 1.55 0 0 0-1.24 1.2c-.21.97-.21 1.874-.21 3.25s0 2.28.21 3.25a1.55 1.55 0 0 0 1.24 1.199c1.293.23 2.835.23 4.31.23s3.017 0 4.31-.23a1.55 1.55 0 0 0 1.24-1.2c.21-.969.21-1.873.21-3.25c0-1.375 0-2.28-.21-3.249a1.55 1.55 0 0 0-1.24-1.2c-1.293-.23-2.835-.23-4.31-.23m-2.4 0V3a2 2 0 0 1 2-2h.8a2 2 0 0 1 2 2v.64"/><path d="M1.247 7L6.37 8.71a2 2 0 0 0 1.267 0L12.76 7"/></g>', 1),
     ("· teamleider bij Gekkoo, mijn huidige werkgever<", "· mijn teamleider bij Gekkoo<", 2),
     ("Sinds mei 2026 werk ik bij Gekkoo, waar communicatie, content en organisatie samenkomen.",
      "In 2026 werkte ik bij Gekkoo, waar communicatie, content en organisatie samenkwamen.", 1),

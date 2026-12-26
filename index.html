@@ -43,7 +43,7 @@
   <!-- Oude adressen van secties (#werk heet sinds nov 2026 #portfolio, #over heet
        #over-mij): een gedeelde link met het oude adres komt zo nog op de juiste plek -->
   <script>(function(){var m={"#werk":"#portfolio","#over":"#over-mij"};if(m[location.hash])history.replaceState(null,"",m[location.hash]);addEventListener("hashchange",function(){if(m[location.hash])location.replace(m[location.hash]);});})();</script>
-  <link rel="stylesheet" href="style.css?v=513" />
+  <link rel="stylesheet" href="style.css?v=514" />
   <!-- de overgang van en naar de hub en de portfolio: geen defer, want ze moet luisteren voor het eerste beeld -->
   <script src="overgang.js?v=8"></script>
   <script src="i18n.js?v=162" defer></script>
@@ -183,9 +183,13 @@
           <h1 class="hero-name" translate="no"><span class="hero-naam">Victor <br />Van Sande</span></h1>
           <!-- Huidige rol, beschikbaarheid en regio onder de naam (Victors keuze C, nov 2026):
                zo staat er geen leeg vlak meer onder de naam naast de langere tekst rechts.
-               Beschikbaarheid en regio naast elkaar met het pilletje uit het logo ertussen, de
-               rol eronder: de langste regel eerst, zonder data (Victors vraag, 25 dec 2026). -->
-          <p class="hero-meta hero-onder"><span data-i18n="hero_eyebrow">Voltijds beschikbaar</span> <span data-i18n="tldr_avail_sub">Regio Herentals en Antwerpen</span> <span data-i18n="tldr_role_val">Fondsenwerver bij Gekkoo</span></p>
+               Zonder data. Elk met een icoon uit dezelfde reeks als bij Contact (Victors
+               keuze A uit vijf, 26 dec 2026). -->
+          <p class="hero-meta hero-onder">
+            <span class="ho-regel"><svg class="cl-ico" viewBox="0 0 14 14" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M4 6.05h.5m-.5 3h.5m2.25-3h.5m2.25 0h.5m-3.25 3h.5m-6.052 1.475c.161 1.44 1.331 2.582 2.778 2.652c1 .048 2.021.073 3.13.073s2.13-.025 3.13-.073c1.447-.07 2.617-1.212 2.778-2.652c.109-.97.198-1.963.198-2.975s-.09-2.006-.198-2.976c-.161-1.44-1.331-2.582-2.778-2.652c-1-.048-2.021-.073-3.13-.073s-2.13.025-3.13.073c-1.447.07-2.617 1.213-2.778 2.652C1.089 5.544 1 6.537 1 7.55s.09 2.006.198 2.975M4.253.75v2.5M9.75.75v2.5"/></svg><span data-i18n="hero_eyebrow">Voltijds beschikbaar</span></span>
+            <span class="ho-regel"><svg class="cl-ico" viewBox="0 0 14 14" width="16" height="16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11.31 10h.067a1 1 0 0 1 .887.538l1.163 2.23a.5.5 0 0 1-.443.732H1.009a.5.5 0 0 1-.445-.728l1.14-2.228A1 1 0 0 1 2.596 10h.065"/><path d="M7.058.5h-.117a4.66 4.66 0 0 0-4.65 4.33c-.086 1.189.183 2.395.905 3.343c.902 1.185 1.819 2.006 3.267 2.976a.965.965 0 0 0 1.073 0c1.449-.97 2.365-1.79 3.268-2.976c.722-.948.99-2.154.905-3.343A4.66 4.66 0 0 0 7.059.5"/><path d="M7 6.5c.96 0 1.5-.54 1.5-1.5S7.96 3.5 7 3.5S5.5 4.04 5.5 5S6.04 6.5 7 6.5"/></g></svg><span data-i18n="tldr_avail_sub">Regio Herentals en Antwerpen</span></span>
+            <span class="ho-regel"><svg class="cl-ico" viewBox="0 0 14 14" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M10.33 6.835c2.027 0 3.167-1.14 3.167-3.167S12.357.5 10.33.5S7.162 1.64 7.162 3.668c0 2.027 1.14 3.167 3.168 3.167m0-3.78V4.28M.672 6.656l.713-.044a8 8 0 0 1 2.448.227l1.183.298a1.335 1.335 0 0 1-.56 2.608l-1.117-.2l3.938.707l4.078-.968a1.25 1.25 0 0 1 .76 2.376l-3.263 1.325a7 7 0 0 1-4.97.114L.5 11.9"/></svg><span data-i18n="tldr_role_val">Fondsenwerver bij Gekkoo</span></span>
+          </p>
           <div class="hero-side">
             <p class="hero-lead"><span data-i18n="hero_role">Ik schrijf, ontwerp en organiseer.</span> <span class="lead-rest" data-i18n="hero_lead_2">Ik denk analytisch en werk graag met mensen: eerst uitzoeken wie ik wil bereiken, dan beslissen en maken. Een tekst krijgt bij mij vaak meteen zijn beeld, want buiten het werk fotografeer ik ook.</span></p>
             <!-- Doelrollen (review B1, nov 2026): gekozen na een vragenlijst met Victor (zie ONTWERP.md). -->

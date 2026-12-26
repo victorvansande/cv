@@ -81,7 +81,7 @@ De scripts in JavaScript draaien met Playwright (`NODE_PATH=$(npm root -g) node 
 De lettertypes (Big Shoulders Display, Familjen Grotesk) staan onder de SIL Open Font License 1.1;
 de licentieteksten staan in `fonts/`.
 
-De iconen bij de contactgegevens komen uit Streamline Flex (lijnversie) van Streamline
+De iconen in de hero en bij de contactgegevens komen uit Streamline Flex (lijnversie) van Streamline
 (streamlinehq.com), onder de licentie CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ze
 staan ongewijzigd als inline svg in `index.html`.
 

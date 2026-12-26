@@ -327,8 +327,7 @@ uitzonderingen staan daar met hun reden.
   overwogen en niet gebouwd: er is al genoeg beweging, en een naam die je eerst moet onthullen,
   werkt op een cv tegen je.
 - **Het pilletje als scheiding tussen twee feiten op één regel** (26 dec 2026, Victors vraag, eerst
-  een punt): in de hero tussen beschikbaarheid en regio, op de strook van de masterproef tussen de
-  twee kerncijfers, tussen de talen onder "In één oogopslag" en in de voettekst van het cv. Bewust
+  een punt): op de strook van de masterproef tussen de twee kerncijfers, tussen de talen onder "In één oogopslag" en in de voettekst van het cv. Bewust
   nergens anders (Victors akkoord): labels, bijschriften, stages, namen met een functie en de
   kaarten van de hub en de portfolio houden hun punt, anders valt het logo niet meer op. Breekt de regel op een smal scherm, dan valt het pilletje weg en begint het
   tweede feit op een eigen regel.
@@ -545,21 +544,20 @@ uitzonderingen staan daar met hun reden.
   link naar de compacte versie twee dagen later. Portfolio is het eerste hoofdstuk en het eerste
   item in het menu en in de balk op gsm. Het cv staat als icoon in de menubalk en in de
   instellingen. Zet er geen knop terug.
-- **Geen icoontjes voor beschikbaarheid, regio en rol in de hero** (26 dec 2026): Victor vroeg drie
-  voorstellen die niet cliché zijn, en geen ervan overtuigde hem. Afgewezen: schijven (volle zon,
-  twee die overlappen, een munt met een gleuf), rijtjes pillen (volle week, twee steden, oplopend)
-  en silhouetten (deur op een kier, kathedraal, gekko). Ook de tweede reeks
-  overtuigde niet: letters uit zijn naam (V als vinkje, A als pijl, C als euroteken), tekens uit de
-  zoeker van een camera (batterij, scherpstelpunt, belichting) en codes (5/5, 2200, €€€). De regels
-  blijven zonder iconen tot hij er een kiest.
+- **Lijniconen voor beschikbaarheid, regio en rol in de hero** (26 dec 2026, Victors keuze A uit een
+  derde reeks): een kalender, de pin van Contact en een hand met een munt, uit Streamline Flex, in
+  het goud van de hero. Zo opent en sluit de site met één familie iconen. De drie regels staan op
+  elk scherm onder elkaar, dus het pilletje ertussen is hier weg. Afgewezen uit de eerste twee
+  reeksen: schijven, rijtjes pillen, silhouetten, letters uit zijn naam (V als vinkje), tekens uit
+  de zoeker van een camera en codes (5/5, 2200, €€€). Niet gekozen uit de derde: gekleurd glas (B),
+  vetpotlood (C), gouden tegeltjes (D) en mini-foto's (E).
 - **Openingszin in het verloop van de knoppen** (Victors keuze C uit vier, nov 2026): "Ik schrijf,
   ontwerp en organiseer." loopt van karmijn naar goud. Daarmee komt karmijn, dat spaarzaam blijft,
   op één plek meer in de hero. Niet gekozen: A (openingszin in goud), B (de rollen in goud), D
   (beide in goud).
 - **Huidige rol, beschikbaarheid en regio** staan op gsm en tablet onder de naam (Victors keuze C
   uit vier, nov 2026) en op de pc sinds 26 dec 2026 bij de andere tekst: Victor vroeg ze rechts,
-  zodat alles onderaan gelijk eindigt. Naast elkaar staan beschikbaarheid en regio met het
-  pilletje uit het logo ertussen, en de rol op een eigen regel, zonder data (25 dec 2026). "Tot en
+  zodat alles onderaan gelijk eindigt. Drie regels met een icoon, zonder data (zie hierboven). "Tot en
   met 31 december" en "vanaf januari 2027" staan nog bij Ervaring, bij Contact en in de PDF's.
   Op 25 dec niet gekozen voor de hero ("laat maar"):
   een opgekuiste foto van de zon (dezelfde stand, als boog boven de naam, of met een warme gloed
