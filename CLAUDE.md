@@ -381,7 +381,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   is de balk daar vol: de naam krimpt mee met de breedte (`.brand`, een `min()` onder 560 en 380
   px, gemeten van 320 tot 900 px en bij tekst van 80 tot 130 %). Het icoon wisselt mee met de taal
   zoals elke link naar de PDF; main.js geeft het `--nav-acc` door (bij de MutationObserver van het
-  menu, `volgers`), en sinds 26 dec 2026 ook aan de naam, voor zijn kleur bij hover. **Afdrukken**: `.print-noot` bovenaan (enkel op papier, sleutel `print_noot`, de link
+  menu, `volgers`), en sinds 26 dec 2026 ook aan de naam en aan de knop
+  Naar boven, voor hun kleur bij hover. **Afdrukken**: `.print-noot` bovenaan (enkel op papier, sleutel `print_noot`, de link
   wisselt mee met de taal) en een printblok onder "Afdrukken" in `style.css` dat knoppen, panelen,
   galerijen, het lint en de zwevende knoppen verbergt. Wie een nieuw interactief element toevoegt,
   zet het daar mee in de lijst.
@@ -451,10 +452,10 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   goud: een gewone inline span met `background-clip: text`, geen inline-block letters (WebKit). In
   het palet van de hero (`.g-eclipse`) loopt ook het verloop van een knop zo, en staan de nummers
   van "In één oogopslag" in karmijn.
-- **Halve, staande vensters (901 tot 1180 px)**: de hero en het slot van Contact staan daar onder
-  elkaar. De hero volgt variant D (Victors keuze, nov 2026): de naam vult de breedte (met 16 px
+- **Halve, staande vensters (901 tot 1180 px)**: de hero staat daar onder elkaar en volgt variant D (Victors keuze, nov 2026): de naam vult de breedte (met 16 px
   speling voor een scrollbalk, anders loopt "VAN SANDE" eruit op 901 px; op een touchscherm zonder
-  die speling), en de tekst staat eronder in twee kolommen. Contact staat nog op 8 kolommen.
+  die speling), en de tekst staat eronder in twee kolommen.
+  Contact heeft er sinds 26 dec 2026 de opbouw van de pc, met de tekst naast de titel.
 
 ## Foto's, fotogalerij en masterproef
 

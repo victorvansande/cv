@@ -535,6 +535,10 @@ uitzonderingen staan daar met hun reden.
   link naar de compacte versie twee dagen later. Portfolio is het eerste hoofdstuk en het eerste
   item in het menu en in de balk op gsm. Het cv staat als icoon in de menubalk en in de
   instellingen. Zet er geen knop terug.
+- **Geen icoontjes voor beschikbaarheid, regio en rol in de hero** (26 dec 2026): Victor vroeg drie
+  voorstellen die niet cliché zijn, en geen ervan overtuigde hem. Afgewezen: schijven (volle zon,
+  twee die overlappen, een munt met een gleuf), rijtjes pillen (volle week, twee steden, oplopend)
+  en silhouetten (deur op een kier, kathedraal, gekko). De regels blijven zonder iconen.
 - **Openingszin in het verloop van de knoppen** (Victors keuze C uit vier, nov 2026): "Ik schrijf,
   ontwerp en organiseer." loopt van karmijn naar goud. Daarmee komt karmijn, dat spaarzaam blijft,
   op één plek meer in de hero. Niet gekozen: A (openingszin in goud), B (de rollen in goud), D
@@ -657,7 +661,9 @@ uitzonderingen staan daar met hun reden.
   Hoeken van een zwevende knop (`--r-m`), geen volledig ronde pil (de hoekenschaal). Later die dag
   vond Victor dat hij niet opviel: hij was maar 7 % dieper dan de achtergrond. Nu **donker glas in
   de volle toon van het hoofdstuk** met lichte tekst en een licht pijltje, in de donkere versie
-  omgekeerd een lichtere toon; het vervaagt en kleurt wat eronder ligt zoals de menubalk. De toon
+  omgekeerd een lichtere toon; het vervaagt en kleurt wat eronder ligt zoals de menubalk. Bij
+  hover krijgt de tekst op het cv de tint van het hoofdstuk, licht gemaakt (26 dec 2026, Victors
+  vraag): het accent zelf haalde op de donkere knop nog geen 2 op 1, nu overal minstens 4,7. De toon
   volgt de achtergrond in beeld. Op de hub idem. Op gsm staan beide knoppen er sinds 24 dec 2026
   niet meer: daar is de balk onderaan (zie "Gsm").
 - **Zwevende knoppen tegen de rand van de inhoud** (Victors keuze 2, dec 2026, op cv en hub): op
@@ -922,6 +928,10 @@ uitzonderingen staan daar met hun reden.
   ergens anders"): "Stuur me een mail" doet hetzelfde als het mailadres eronder en het lint, en
   "Download/print CV" hetzelfde als het icoon in de menubalk. De tekst staat op de pc sindsdien een
   maat groter, zodat hij de hoogte van de titel beter vult. "Ik antwoord meestal snel" is weg.
+- **Contact: de tekst naast de titel vanaf 901 px** (26 dec 2026, Victors vraag: onder de titel nam
+  hij "veel verticale plaats in voor eigenlijk niet zo belangrijke tekst"). Tot 1180 px stond hij
+  eronder. Op een staande tablet past ernaast niet: daar loopt hij over de volle breedte, op twee
+  regels.
 - **Contact in licht op gsm: de foto vloeit over in licht** (Victors keuze B uit twee, nov 2026):
   op gsm is de foto van Contact maar een strook van 290 px, en alles eronder (titel, tekst,
   knoppen, gegevens) liep in de lichte versie als een effen donkergroen blok door. Dat las als

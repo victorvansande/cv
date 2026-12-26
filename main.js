@@ -1164,11 +1164,12 @@
        --nav-oud en --nav-p (geregistreerd), --nav-r de richting. */
     /* Wie het accent van het hoofdstuk in beeld overneemt: het zonnetje in de knop
        licht/donker (dec 2026, Victors vraag; in de hero goud), het downloadicoon, de balk op
-       gsm, de min en de plus bij Tekstgrootte voor hun verloop bij hover, en de naam bij hover. */
+       gsm, de min en de plus bij Tekstgrootte voor hun verloop bij hover, en de naam en de knop
+       Naar boven bij hover. */
     const volgers = [
       [modeBtn, "--c-zon"], [document.querySelector(".nav-cv"), "--nav-acc"],
       [balk, "--nav-acc"], [document.querySelector(".zoom-ctl"), "--nav-acc"],
-      [document.querySelector(".brand"), "--nav-acc"],
+      [document.querySelector(".brand"), "--nav-acc"], [document.querySelector(".naar-boven"), "--nav-acc"],
     ].filter(([el]) => el);
     let navKleur = "", navY = scrollY, navLoop = null;
     const kleurVolgers = () => {

@@ -1206,15 +1206,8 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
   line-height: .88; text-transform: uppercase;
 }
 .contact-title .acc-woord { color: var(--g-acc); }
-/* Halve vensters (901 tot 1180 px): naast elkaar werd de rechterkolom te smal,
-   haar tekst dus hoog, en de titel ernaast (onderaan uitgelijnd) kreeg een gat
-   erboven. Daarom staan titel en tekst hier onder elkaar, de tekst op de
-   breedte van een leesbare regel. Op gsm stonden ze al onder elkaar. */
-@media (min-width: 901px) and (max-width: 1180px) {
-  .contact { row-gap: 24px; }
-  .contact > :first-child { grid-column: 1 / -1; }
-  .contact > :last-child { grid-column: 1 / span 8; }
-}
+/* Halve vensters (901 tot 1180 px) houden die opbouw (26 dec 2026, Victors vraag): onder de titel
+   nam deze korte tekst te veel hoogte in. */
 /* De hero op een halve, staande vensterbreedte. Een liggend venster van die
    breedte (breder dan hoog, zoals een laptop op 125 % of een iPad liggend) krijgt
    de opbouw van de pc: met de naam over de volle breedte was het kader daar twee
@@ -1264,6 +1257,8 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 .ct-inhoud .sec-lead { margin-top: 0; text-wrap: balance; }
 /* sinds er geen knoppen meer onder staan (26 dec 2026), vult de tekst op de pc de hoogte van de titel */
 @media (min-width: 1181px) { .ct-inhoud .sec-lead { font-size: var(--t-kop); } }
+/* op een staande tablet past ernaast niet: over de volle breedte, dus een regel minder */
+@media (min-width: 701px) and (max-width: 900px) { .ct-inhoud .contact { row-gap: 16px; } .ct-inhoud .sec-lead { max-width: none; } .ct-inhoud .contact-list { margin-top: 24px; } }
 @media (max-width: 700px) {
   /* De foto staat hier op haar eigen verhouding (4:3) over de volle breedte, enkel
      bovenaan. Eerst vulde ze het hele blok (zo'n 900 px hoog) en was ze ongeveer drie
@@ -2102,12 +2097,15 @@ img.foto-weg { visibility: hidden; }
      omgekeerd een lichtere tint, want donker op donker verdwijnt. */
   --nb-diep: color-mix(in oklab, var(--nb-bg), #fff 34%);
   --nb-tint: 62%; --nb-licht: var(--c-ink);
+  /* bij hover de tint van het hoofdstuk (--nav-acc, main.js), licht gemaakt: het accent zelf
+     haalt op deze donkere knop geen 4,5 op 1 (26 dec 2026, Victors vraag; eerst altijd bruin) */
+  --nb-acc: color-mix(in oklab, var(--nav-acc, var(--g-acc)), #fff 66%);
   --nb-glas: blur(14px) saturate(2.4) contrast(.6) brightness(.8);
   border: 1px solid color-mix(in srgb, var(--nb-licht) 24%, transparent); border-radius: var(--r-m);
   background: color-mix(in srgb, var(--nb-diep) 92%, transparent);
   color: var(--nb-licht); font-size: var(--t-ui); font-weight: 500; text-decoration: none;
   opacity: 0; visibility: hidden; translate: 0 10px;
-  transition: opacity .3s ease, translate .4s var(--ease-glij), visibility 0s linear .4s, border-color .2s ease;
+  transition: opacity .3s ease, translate .4s var(--ease-glij), visibility 0s linear .4s, border-color .2s ease, color .2s ease;
 }
 .naar-boven.zichtbaar { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
 :root[data-mode="light"] .naar-boven {
@@ -2119,15 +2117,15 @@ img.foto-weg { visibility: hidden; }
    niet in oklch: bij een bleke grond noemt Chromium de toon "none" en werd de knop bij
    Opleidingen pruimpaars in plaats van petrol */
 @supports (color: oklab(from red l a b)) {
-  .naar-boven { --nb-diep: oklab(from var(--nb-bg) .48 calc(a * 2.4) calc(b * 2.4)); }
+  .naar-boven { --nb-diep: oklab(from var(--nb-bg) .48 calc(a * 2.4) calc(b * 2.4)); --nb-acc: oklab(from var(--nav-acc, var(--g-acc)) .93 calc(a * .75) calc(b * .75)); }
   :root[data-mode="light"] .naar-boven { --nb-diep: oklab(from var(--nb-bg) .27 calc(a * 2.4) calc(b * 2.4)); }
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .naar-boven { background: color-mix(in srgb, var(--nb-diep) var(--nb-tint), transparent); -webkit-backdrop-filter: var(--nb-glas); backdrop-filter: var(--nb-glas); }
 }
-.nb-pijl { color: var(--nb-licht); font-size: var(--t-basis); transition: transform .25s var(--ease-glij), color .9s var(--ease-kleur); }
+.nb-pijl { font-size: var(--t-basis); transition: transform .25s var(--ease-glij); }
 @media (hover: hover) {
-  .naar-boven:hover { border-color: color-mix(in srgb, var(--nb-licht) 60%, transparent); }
+  .naar-boven:hover { color: var(--nb-acc); border-color: color-mix(in srgb, var(--nb-acc) 60%, transparent); }
   .naar-boven:hover .nb-pijl { transform: translateY(-2px); }
 }
 
