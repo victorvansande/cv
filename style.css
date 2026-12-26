@@ -137,7 +137,9 @@
    overlay op beeld, geen achtergrond van de pagina */
 
 /* Hoger contrast: de zachte tinten schuiven op naar de inktkleur. */
-:root[data-contrast="high"] .grade { --g-soft: var(--g-ink); --g-dim: var(--g-soft); }
+/* ook de hero en Contact: die zetten in hun foto hun eigen kleuren */
+:root[data-contrast="high"] :is(.grade, .hb > .hero, .ct-foto),
+:root[data-contrast="high"] .ct-foto .ct-inhoud :is(.contact, .contact-list) { --g-soft: var(--g-ink); --g-dim: var(--g-soft); }
 :root[data-contrast="high"] { --g-soft: var(--g-ink); }
 
 /* ---------- Basis ---------- */
@@ -1867,7 +1869,11 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title { text-wrap: balance; }
 /* hoog contrast (instellingen, Windows) en papier: een gewone, volle naam */
 :root[data-contrast="high"] .hero-naam { color: var(--g-ink); }
 :root[data-contrast="high"] .hero-name::before, :root[data-contrast="high"] .hero-name::after { content: none; }
-:root[data-contrast="high"] .hb-beeld::before { background: #5a2a14; }
+/* de zon houdt boven de naam haar eigen kleur en is gedempt vanaf de letters: met een effen
+   demping over de hele foto werd ze een dof bruin vlak (26 dec 2026, Victor zag het) */
+:root[data-contrast="high"] .hb-beeld::before {
+  background: linear-gradient(to bottom, #fff calc(var(--nt) - var(--nf) * .22), #8a4420 calc(var(--nt) + var(--nf) * .06), #5a2a14 calc(var(--nt) + var(--nf) * .5));
+}
 /* forced-color-adjust: anders legt Windows achter elke regel een vlak, en dat bedekte de tekst onder de naam */
 @media (forced-colors: active) { .hero-name, .hero-naam { color: CanvasText; forced-color-adjust: none; } .hero-name::before, .hero-name::after { content: none; } }
 

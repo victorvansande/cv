@@ -431,7 +431,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   aanpassen. Een liggende gsm heeft een eigen blok.
 - **De zon schuift mee** (`--sy`, main.js onder die naam): 22 % van het scrollen, niet bij minder
   beweging. Ze geldt voor de foto en voor het glas samen.
-- **Zonder glas** (volle letters): hoger contrast, Windows met hoog contrast, afdrukken, en zolang
+- **Zonder glas** (volle letters): hoger contrast (de zon houdt daar boven de naam haar eigen
+  kleur en is gedempt vanaf de letters, 26 dec 2026), Windows met hoog contrast, afdrukken, en zolang
   zon-glas.jpg niet geladen is (de inktkleur is de onderste laag). In het beeld en de tekst gelden
   altijd de donkere `--g-*` van eclipse. **Geen bijschriften onder de grote foto's** (25 dec 2026,
   Victors vraag), enkel in de fotogalerij en de lichtbak. Enkel de opening en het einde staan in
