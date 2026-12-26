@@ -238,7 +238,10 @@ ul { padding: 0; list-style: none; }
 .brand {
   font-family: var(--font-head); font-weight: 800; font-size: 1.35rem;
   letter-spacing: .04em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+  transition: color .3s var(--ease-hover);
 }
+/* bij hover in het accent van het hoofdstuk in beeld (26 dec 2026, Victors vraag; eerst altijd goud) */
+.brand:hover { color: var(--nav-acc, var(--g-acc)); }
 /* Het merkteken van de site: de pil uit de hero (afgeronde rechthoek, even hoog als de
    hoofdletters, hoeken 14 %), met het verloop van karmijn naar goud. Dezelfde vorm als
    in het favicon en in het lint onder Contact (dec 2026, Victors vraag: vaker tonen,
@@ -427,7 +430,9 @@ ul { padding: 0; list-style: none; }
 @media (hover: hover) { .taal-keuze button:hover { color: var(--c-ink); } }
 .taal-keuze button:focus-visible { outline: 2px solid var(--c-acc); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .a11y-row .sw::after, .taal-keuze::before { transition-duration: .01s; } }
-:root[data-motion="reduce"] .a11y-row .sw::after, :root[data-motion="reduce"] .taal-keuze::before { transition-duration: .01s; }
+/* niet bij .sw: "Minder beweging" legde anders net haar eigen bolletje stil, en dat sprong
+   terwijl "Hoger contrast" schoof (26 dec 2026, Victor zag het) */
+:root[data-motion="reduce"] .taal-keuze::before { transition-duration: .01s; }
 .zoom-ctl { display: flex; align-items: center; gap: 8px; --g-acc: var(--nav-acc, var(--c-acc)); --g-bg: var(--c-bg); } /* de kleuren voor het verloop bij hover */
 .zoom-btn { width: 30px; height: 30px; border: 1px solid rgb(var(--c-edge) / .22); background: transparent; cursor: pointer; border-radius: var(--r-s); }
 .zoom-btn:disabled { opacity: .35; cursor: default; }

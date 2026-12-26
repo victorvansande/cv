@@ -114,6 +114,18 @@ button { font: inherit; color: inherit; }
   font: 800 1.35rem/1.6 var(--f-titel); letter-spacing: .04em; text-transform: uppercase;
 }
 
+/* De terugpijl naar het cv, voor de naam (26 dec 2026, Victors vraag), in dezelfde link. Vanaf
+   901 px hangt hij in de kantlijn, zodat de naam op de lijn van de titel eronder blijft staan;
+   smaller staat hij in de regel. */
+.merk { position: relative; }
+.merk-pijl {
+  display: inline-block; width: .85em; height: .85em; margin-right: .4em; vertical-align: -.09em; overflow: visible;
+  fill: none; color: var(--goud); stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+  transition: translate .2s var(--ease);
+}
+@media (min-width: 901px) { .merk { margin-left: -1.25em; } }
+@media (hover: hover) { .merk:hover .merk-pijl { translate: -2px 0; } }
+
 /* Het merkteken, zoals in de menubalk van het cv (style.css, .merk-pil): samen aanpassen. */
 .merk-pil {
   display: inline-block; width: .55em; height: .8em; margin-left: .24em; border-radius: .112em;
@@ -163,7 +175,7 @@ button { font: inherit; color: inherit; }
   .gv-knop:hover > span[aria-hidden] { translate: 2px -2px; }
 }
 :is(.naar-cv, .modus, .taal button, .gv-sluit):active { scale: .97; }
-@media (prefers-reduced-motion: reduce) { .gv-knop > span[aria-hidden] { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gv-knop > span[aria-hidden], .merk-pijl { transition: none; } }
 .modus {
   width: 40px; height: 36px; padding: 0; display: grid; place-items: center;
   border: 1px solid var(--line); border-radius: var(--r-s);
@@ -191,11 +203,6 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--kolom);
   align-items: end;
   padding: clamp(48px, 9vw, 120px) 0 32px;
-}
-.boventitel {
-  grid-column: 1 / -1; margin: 0 0 clamp(16px, 2vw, 24px);
-  font: 600 var(--t-label)/1.6 var(--f-tekst); letter-spacing: .14em; text-transform: uppercase;
-  color: var(--goud);
 }
 .titel {
   grid-column: 1 / -1; margin: 0;
@@ -753,7 +760,7 @@ picture > source { display: none; }
   /* ---- 1. De balken ---- */
   .naar-cv, .terug, .naar-boven { display: none; }
   /* dezelfde grootte als de naam in de menubalk van het cv, zodat hij bij de overgang niet verspringt */
-  .merk { font-size: min(1.2rem, (100vw - 2 * var(--gutter) - 134px) / 7.85); }
+  .merk { font-size: min(1.2rem, (100vw - 2 * var(--gutter) - 134px) / 9.1); }
   .onderbalk {
     position: fixed; z-index: 50; inset: auto 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     padding: 0 max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
@@ -784,7 +791,7 @@ picture > source { display: none; }
 
   /* ---- 2. De inleiding ---- */
   .intro { padding: 28px 0 20px; }
-  .boventitel, .lead-rest, .inhoud { display: none; }
+  .lead-rest, .inhoud { display: none; }
   .lead { margin-top: 16px; font-size: var(--t-groot); line-height: 1.5; }
   .filters { margin-top: 16px; padding-top: 0; border-top: 0; }
   .voet { gap: 4px; padding: 20px var(--gutter) calc(76px + env(safe-area-inset-bottom)); }

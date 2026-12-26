@@ -29,7 +29,7 @@
   <link rel="preload" href="../fonts/big-shoulders-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../fonts/fonts.css?v=3" />
-  <link rel="stylesheet" href="style.css?v=35" />
+  <link rel="stylesheet" href="style.css?v=36" />
 
   <!-- De overgang van en naar het cv (overgang.js, gedeeld): geen defer, want ze moet
        luisteren voor het eerste beeld. De titel hoort dan al in de pagina te staan. -->
@@ -66,8 +66,8 @@
     <!-- Geen aria-label: de naam van de link is de zichtbare naam plus een verborgen
          ", naar het cv" (een label dat de zichtbare tekst niet letterlijk bevat, botst
          met spraakbesturing). -->
-    <a class="merk" href="../">
-      <span translate="no">Victor Van Sande</span><span class="merk-pil" aria-hidden="true"></span><span class="sr-only" data-en=", go to the CV">, naar het cv</span>
+    <a class="merk" href="../#portfolio">
+      <svg class="merk-pijl" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.5M11 5.5 4.5 12l6.5 6.5"/></svg><span translate="no">Victor Van Sande</span><span class="merk-pil" aria-hidden="true"></span><span class="sr-only" data-en=", go to the CV">, naar het cv</span>
     </a>
     <div class="balk-rechts">
       <a class="naar-cv" href="../#portfolio" aria-label="Terug naar mijn cv" data-en-aria="Back to my CV"><span class="naar-cv-pijl" aria-hidden="true">←</span><span class="naar-cv-mijn" data-en="My&nbsp;">Mijn&nbsp;</span><span data-en="CV">cv</span></a>
@@ -100,7 +100,6 @@
 
   <main id="inhoud">
     <section class="intro">
-      <p class="boventitel">Victor Van Sande</p>
       <h1 id="titel" class="titel">
         <span data-en="Projects">Projecten</span><sup class="titel-aantal" aria-hidden="true">13</sup>
       </h1>

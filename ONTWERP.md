@@ -263,7 +263,7 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
   richting van het scrollen. Zo zie je dat je een nieuw hoofdstuk binnengaat, ook als het lijntje
   zelf op zijn plaats blijft.
 - **Vier onderdelen uit React Bits** (23 dec 2026, Victors keuze na een demo op de site): de
-  schakelaars rekken en veren (SquishSwitch), het vlak van de taalkeuze glijdt (RubberSegment),
+  schakelaars rekken en veren (SquishSwitch, ook met "Minder beweging" aan, zodat ze gelijk doen), het vlak van de taalkeuze glijdt (RubberSegment),
   bij "Kopieer adres" tekent zich een vinkje (StatusMark) en de icoonknoppen van de menubalk
   krijgen een label in glas (WarmTooltip). Alles antwoordt op een klik of een hover. Nagebouwd
   zonder React of bibliotheek. Niet gekozen: een geleidelijke vervaging onder de menubalk
@@ -719,7 +719,9 @@ uitzonderingen staan daar met hun reden.
 - **Terug naar het cv in de menubalk van hub en portfolio** (23 dec 2026, Victors vraag; hij liet
   de keuze aan mij): een knop "← Mijn cv" zoals de taalkeuze, niet de tekstlink "← Terug naar cv",
   want een kader leest meteen als iets om op te klikken. De naam linkte al naar het cv, maar dat
-  ziet niet iedereen.
+  ziet niet iedereen. Sinds 26 dec 2026 staat er ook een eenvoudig pijltje voor de naam zelf, in het
+  accent van de pagina, en is het kleine "Victor Van Sande" boven de grote titel weg (Victors vraag):
+  zijn naam stond er twee keer vlak onder elkaar.
 - **De hub: vier projecten groot, de rest per drie** (24 dec 2026, Victors keuze A uit twee
   voorbeelden). Op een pc van 1440 × 900 ging de pagina van 6,6 naar 4,4 schermen. Eerst stonden
   dertien grote kaarten onder elkaar, per twee, met om de zoveel een brede. Nu openen Orbit, Kwick

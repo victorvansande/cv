@@ -381,7 +381,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   is de balk daar vol: de naam krimpt mee met de breedte (`.brand`, een `min()` onder 560 en 380
   px, gemeten van 320 tot 900 px en bij tekst van 80 tot 130 %). Het icoon wisselt mee met de taal
   zoals elke link naar de PDF; main.js geeft het `--nav-acc` door (bij de MutationObserver van het
-  menu). **Afdrukken**: `.print-noot` bovenaan (enkel op papier, sleutel `print_noot`, de link
+  menu, `volgers`), en sinds 26 dec 2026 ook aan de naam, voor zijn kleur bij hover. **Afdrukken**: `.print-noot` bovenaan (enkel op papier, sleutel `print_noot`, de link
   wisselt mee met de taal) en een printblok onder "Afdrukken" in `style.css` dat knoppen, panelen,
   galerijen, het lint en de zwevende knoppen verbergt. Wie een nieuw interactief element toevoegt,
   zet het daar mee in de lijst.

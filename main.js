@@ -1164,13 +1164,14 @@
        --nav-oud en --nav-p (geregistreerd), --nav-r de richting. */
     /* Wie het accent van het hoofdstuk in beeld overneemt: het zonnetje in de knop
        licht/donker (dec 2026, Victors vraag; in de hero goud), het downloadicoon, de balk op
-       gsm en de min en de plus bij Tekstgrootte, voor hun verloop bij hover. */
+       gsm, de min en de plus bij Tekstgrootte voor hun verloop bij hover, en de naam bij hover. */
     const volgers = [
       [modeBtn, "--c-zon"], [document.querySelector(".nav-cv"), "--nav-acc"],
       [balk, "--nav-acc"], [document.querySelector(".zoom-ctl"), "--nav-acc"],
+      [document.querySelector(".brand"), "--nav-acc"],
     ].filter(([el]) => el);
     let navKleur = "", navY = scrollY, navLoop = null;
-    new MutationObserver(() => {
+    const kleurVolgers = () => {
       const k = navLijst.style.getPropertyValue("--nav-acc").trim();
       if (!k || k === navKleur) return;
       const oud = navKleur; navKleur = k;
@@ -1183,7 +1184,9 @@
       navLoop = navStreep.animate({ "--nav-p": ["0%", "124%"] },
         { duration: 900, easing: "cubic-bezier(.45, .05, .25, 1)" });
       navLoop.finished.then(() => { navStreep.style.removeProperty("--nav-oud"); navLoop = null; }).catch(() => {});
-    }).observe(navLijst, { attributes: true, attributeFilter: ["style"] });
+    };
+    new MutationObserver(kleurVolgers).observe(navLijst, { attributes: true, attributeFilter: ["style"] });
+    kleurVolgers(); // ook al bij het laden, niet pas bij het eerste andere hoofdstuk
     addEventListener("resize", zetStreep);
     addEventListener("cv-layout", zetStreep);
     letters().then(zetStreep);

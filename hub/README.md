@@ -188,8 +188,13 @@ regel (`inline-block`), niet als flexbox. Onder 700 px is de marge 22 px, zoals 
 Sinds 23 dec 2026 staat rechts in de menubalk van de hub en de portfolio een knop "← Mijn cv"
 (`.naar-cv`, in `style.css` hier, naar `../#portfolio`), in de vorm van de taalkeuze en het
 zonnetje. De zwevende knop onderaan blijft. Tot 700 px staan beide er niet: daar doet de balk
-onderaan dat (zie "Gsm"). De naam is er zo groot als op het cv (de formule bij `.merk`); komt er
-een knop bij in de menubalk, meet dan opnieuw op 320 en 360 px.
+onderaan dat (zie "Gsm"). De naam is er zo groot als op het cv, op 320 px iets kleiner (de
+formule bij `.merk`); komt er een knop bij in de menubalk, meet dan opnieuw op 320 en 360 px.
+
+Voor de naam staat sinds 26 dec 2026 een pijltje (`.merk-pijl`, Victors vraag), in dezelfde link
+naar `../#portfolio` en ook op gsm. Vanaf 901 px hangt het in de kantlijn, zodat de naam op de lijn
+van de titel blijft. Boven die grote titel staat de naam niet meer (`.boventitel` is weg): ze staat
+al in de menubalk.
 
 ## Wisselen tussen de hub en de portfolio
 
