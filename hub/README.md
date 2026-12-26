@@ -183,6 +183,13 @@ linkafbeelding (`assets/og-sleeper.jpg`, `assets/og-fitness.jpg`, `assets/og-the
 2026): een screenshot van de bovenkant van de pagina op 1200 × 630, in licht en zonder beweging,
 als jpeg (kwaliteit 86). Verandert de bovenkant, maak ze dan opnieuw.
 
+**De respondenten op de pagina van de masterproef** (26 dec 2026, Victors vraag: "een soort lock"):
+grafiek en tekst staan samen stil in het midden van het scherm, en elke draai van een muiswiel of
+veeg is precies één stap. Met een muis of trackpad regelt het script dat (`meetVast` en de luisteraar
+op `wheel` in `hub/thesis/index.html`), met een vinger `scroll-snap`. Past de scène niet op het
+scherm, dan blijft de grafiek gewoon kleven en schuift de tekst voorbij. In de menubalk staat enkel
+het pijltje terug, de download en licht/donker: geen knop naar een andere pagina (zijn vraag).
+
 ## Lettertypes
 
 Big Shoulders Display en Familjen Grotesk, uit `../fonts/`, samen met het cv. De demo's van

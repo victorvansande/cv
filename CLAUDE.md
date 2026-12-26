@@ -373,7 +373,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   schuiven. Enkel met een muis, niet zolang een muisknop ingedrukt is (tekst selecteren). Geen
   klasse op `<html>` met pointer-events: dat herrekende bij elk begin van het scrollen de hele
   stijl en mat slechter. Geen bibliotheek die het scrollen overneemt (Lenis en dergelijke): die
-  maken het scrollen net onnatuurlijk.
+  maken het scrollen net onnatuurlijk. Eén uitzondering, op Victors vraag (26 dec 2026): de grafiek
+  met de respondenten in `hub/thesis/` klikt per stap vast (zie `hub/README.md`).
 
 ## Menubalk, instellingen en zwevende knoppen
 
