@@ -124,7 +124,7 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
 
 | Hoofdstuk | Palet | Foto | Accent donker | Accent licht | PDF |
 |---|---|---|---|---|---|
-| Hero | `g-eclipse` | zonsverduistering | `#e0a870` goud, tweede accent `#d75363` karmijn | `#975d22` (eerst `#9b6026`), karmijn `#a3203a` | `#975d22` |
+| Hero | `g-eclipse` | zonsverduistering | `#e0a870` goud, tweede accent `#d75363` karmijn | `#975d22` (eerst `#9b6026`), karmijn `#a3203a`; grond bijna-wit `#fbf9f6` | `#975d22` |
 | Portfolio | `g-schelde` | antwerpen-skyline-schelde | `#a7bccd` staalblauw | `#3a546a` | `#3a546a` |
 | Ervaring (Gekkoo) | `g-theater` | theaterzaal-rood-licht | `#f56167` rood | `#ab2833` | `#ab2833` |
 | Opleiding | `g-centraal` | antwerpen-centraal-vensters | `#7fb8b8` petrol | `#2c6a6c` | `#2c6a6c` |
@@ -470,6 +470,25 @@ uitzonderingen staan daar met hun reden.
 
 ### Hero
 
+- **De naam in glas, met de zon erdoor** (26 dec 2026, Victors keuze na een werkende demo): hij
+  vond dat de hero sterker kon en koos een heel grote naam, "op voorwaarde dat je mijn letters
+  het glass effect geeft, zodat de zon erdoor kan schijnen". "VICTOR VAN SANDE" vult nu de volle
+  breedte, met het portret ernaast; de zonsverduistering staat erachter en schijnt door halfmat
+  glas. Buiten de letters is de zon gedempt tot een warme gloed, anders vloeiden de sikkel en de
+  letters samen. Op een hoog scherm staat de tekst eronder in drie kolommen (inleiding, wat hij
+  zoekt, beschikbaarheid met regio en rol). Op een laag scherm (tot 779 px hoog, de meeste
+  laptops) past dat niet: daar staat de tekst rechts, met de laatste regel onder een dunne lijn
+  en onderaan gelijk met de naam. Op gsm en tablet bleef de opbouw, met het glas en de zon erbij.
+  Niet gekozen: enkel de regel met de rol naar rechts (1), een naam zo hoog als de tekst in volle
+  letters (2), de naam op één regel met het portret ertussen (3), helder glas (A, "VAN" verdween
+  bijna in het zwart) en melkglas (C, lichter en beter leesbaar, mijn aanrader). Halfmat haalt in
+  het donkerste stuk zo'n 2,2 op 1; "Hoger contrast" in de instellingen geeft een volle naam.
+- **De zon schuift mee** (26 dec 2026, Victors keuze): terwijl je scrolt, zakt ze trager dan de
+  pagina achter de letters. Ze beweegt enkel als de bezoeker scrolt, en niet bij minder beweging.
+- **Bijna-wit onder en boven de hero** (26 dec 2026, Victors keuze): de grond van de hero in
+  licht is `#fbf9f6` in plaats van beige `#fbebd8`. Door het glas werd de menubalk daarvan
+  pastelgeel. Een bewuste uitzondering op "elke sectie haalt haar grond uit haar foto": zo is de
+  zon de enige warme kleur bovenaan. Niet gekozen: strak wit.
 - **Hero in de foto, zoals Contact ("Avondval")** (Victors keuze, nov 2026): de foto over de volle
   breedte, de naam met de pil linksonder en de inleiding rechts (toen nog met knoppen), in de
   grond die van onderen opstijgt. Zo openen en sluiten de site met hetzelfde gebaar. Om de sikkel
@@ -478,24 +497,16 @@ uitzonderingen staan daar met hun reden.
   tekst links ernaast op het zwart); Victor wou de tekst in de foto, niet ernaast. Ook niet
   gekozen: "Enkel de naam".
 - **Hero schermvullend** (23 dec 2026, Victors keuze B uit drie, na een vergelijking in 24
-  venstermaten): Victor wou dat het zwarte kader met de naam op elk scherm de volle ruimte
+  venstermaten; de opbouw binnen het kader is sinds 26 dec 2026 die van de naam in glas):
+  Victor wou dat het zwarte kader met de naam op elk scherm de volle ruimte
   inneemt. Het loopt nu van rand tot rand, zonder hoeken, en is minstens zo hoog als het scherm
   onder de menubalk min 56 px, zodat "In één oogopslag" nog net verschijnt en je ziet dat er meer
-  komt. Op de pc schaalt de foto met de hoogte, nooit zo groot dat de sikkel achter de tekst
-  schuift; op een laag scherm krimpt de naam mee, op twee regels. Op tablet groeit de foto
-  bovenaan tot het kader vol is. Op gsm veranderde toen niets, want de inleiding was langer dan
-  één scherm; sinds 24 dec 2026 past ze er wel op (zie "Gsm"). Tussen 901 en 1180 px houdt een
+  komt. Op gsm past alles tussen de twee balken (zie "Gsm"). Tussen 901 en 1180 px houdt een
   staand venster variant D (de naam vult de breedte), en krijgt een liggend venster de opbouw van
-  de pc (Victors vraag, zelfde dag: op zijn laptop op 125 %, zo'n 984 × 496, was het kader met
-  variant D twee keer zo hoog als het scherm). Op een laag scherm krimpt ook de ruimte boven de
-  naam (tot 150 px). Waar het niet past, loopt het kader door: op een gsm die liggend staat en op
-  heel lage vensters (984 × 496: 150 px). Niet gekozen: A (schermhoog binnen de kolom, met rand en
+  de pc. Waar het niet past, loopt het kader door. Niet gekozen: A (schermhoog binnen de kolom, met rand en
   hoeken) en C (de menubalk als donker glas over de foto: botst met de kleur achter het uur op de
   iPhone). De staat ervoor is commit `51249e7`; terugzetten gaat sinds de opschoning van 25 dec
   2026 met de hand, niet meer met een gewone `git revert`.
-- **Foto in de hero** staat op `object-position: 50% 64%`: de sikkel zit onder het midden van de
-  foto. De hele zon past niet in het kader op de pc zonder in te zoomen (Victor wil geen
-  kwaliteitsverlies) of het kader hoger te maken.
 - **Hero in halve vensters: variant D** (nov 2026): grote naam die de breedte vult, tekst eronder
   in twee kolommen. Niet gekozen: A naast elkaar, B grote naam met tekst op 8 kolommen, C naam
   zoals voorheen met tekst in twee kolommen, E tekstblok rechts onder de naam, F naam op één regel
@@ -522,17 +533,12 @@ uitzonderingen staan daar met hun reden.
   ontwerp en organiseer." loopt van karmijn naar goud. Daarmee komt karmijn, dat spaarzaam blijft,
   op één plek meer in de hero. Niet gekozen: A (openingszin in goud), B (de rollen in goud), D
   (beide in goud).
-- **Huidige rol, beschikbaarheid en regio onder de naam** (Victors keuze C uit vier, nov 2026):
-  sinds de tekst rechts langer werd, bleef onder de naam een groot leeg vlak. Die regel staat nu
-  net onder de naam (op de pc in een eigen rij, de tekst rechts loopt over beide rijen; de
-  onderste rij vangt de extra hoogte op). Op gsm en halve vensters staat ze onder de naam, voor de
-  rest. Niet gekozen: A (naam lijnt onderaan uit met de tekst), B (knoppen onder de naam), D
-  (gegevens en knoppen onder de naam; liet rechts een gat). Sinds 25 dec 2026 staan op elk scherm
-  beschikbaarheid en regio naast elkaar, met het pilletje uit het logo ertussen in plaats van een
-  puntje, en de rol op een eigen regel eronder, zonder data (Victors vraag). De rol stond eerst
-  bovenaan, maar dan was de tweede regel langer dan de eerste; nu sluit de langste aan op de
-  breedte van de naam. "Tot en met 31 december" en "vanaf januari 2027" zijn hier weg en staan nog
-  bij Ervaring, bij Contact en in de PDF's. Dezelfde dag niet gekozen voor de hero ("laat maar"):
+- **Huidige rol, beschikbaarheid en regio** staan op gsm en tablet onder de naam (Victors keuze C
+  uit vier, nov 2026) en op de pc sinds 26 dec 2026 bij de andere tekst: Victor vroeg ze rechts,
+  zodat alles onderaan gelijk eindigt. Naast elkaar staan beschikbaarheid en regio met het
+  pilletje uit het logo ertussen, en de rol op een eigen regel, zonder data (25 dec 2026). "Tot en
+  met 31 december" en "vanaf januari 2027" staan nog bij Ervaring, bij Contact en in de PDF's.
+  Op 25 dec niet gekozen voor de hero ("laat maar"):
   een opgekuiste foto van de zon (dezelfde stand, als boog boven de naam, of met een warme gloed
   in de grond) en de tekst uitgevuld of als blok even breed als de naam.
 - **Doelrollen, eerste versie** (B1, nov 2026): communicatiemedewerker, contentmarketeer of

@@ -414,53 +414,45 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 
 ## Hero
 
-- **Hero in de foto** (nov 2026, Victors keuze: zoals Contact, "Avondval"): de foto over de volle
-  breedte, de donkere grond stijgt van onderen op, en de naam met de pil (links) en de inleiding
-  (rechts) staan onderaan in de foto. Sinds 23 dec 2026 is het kader schermvullend (Victors keuze
-  B; de staat ervoor is commit `51249e7`, zie ONTWERP.md): van rand tot rand, minstens het scherm
-  onder de menubalk min 56 px (`--hb-min`). `heroVul` in main.js (in `koppen()`) meet dat met een
-  vast element van 100svh en zet op de pc `--hb-h`/`--hb-y` (de foto schaalt met het kader, de
-  sikkel eindigt 44 px boven de tekst) en daaronder `--hb-p` (de foto bovenaan groeit tot het
-  kader vol is). Tussen 901 en 1180 px krijgt een liggend venster (`orientation: landscape`) de
-  opbouw van de pc en een staand venster variant D: die voorwaarde staat in style.css en in
-  `heroVul`, samen aanpassen. Zijkanten en onderkant vervagen met een mask. Eerst stond de tekst
-  links naast de foto ("Sikkel rechts"); Victor wou het zoals Contact. Opbouw: `.hb` is een raster
-  met `figure.frame-hero` op `display: contents` (`.hb-beeld` met de foto in rij 2) en `.hero` in
-  dezelfde cel als het beeld. De naam staat niet in de figure (een figure op `display: contents`
-  heeft geen vak). Onder 1181 px staat de foto bovenaan en de tekst eronder. **Geen bijschriften
-  onder de grote foto's** (25 dec 2026, Victors vraag), ook niet in de hero, bij Gekkoo en bij
-  Contact; enkel in de fotogalerij en de lichtbak. In het beeld en de tekst gelden altijd de
-  donkere `--g-*` van eclipse, ook `--g-acc2`, zodat de naam ook in licht licht blijft. Enkel de
-  opening en het einde staan in hun foto; elke sectie zo is geprobeerd en afgewezen (zie
-  ONTWERP.md).
-- **De naam in de hero** (`.hero-naam`) is gewone tekst in de inktkleur, zonder kerning
-  (`font-kerning: none`) en zonder effect bij hover: main.js meet de letters, en zo staat de pil
-  juist. Rechts van "Victor" staat een pil met het portret (`.hero-pil`,
-  `assets/victor-profiel.jpg`), in de h1 zelf, zodat ze altijd met de naam meebeweegt: ze is even
-  hoog als de hoofdletters en eindigt waar "Sande" eindigt. Laadt de foto niet (gezien op een
-  iPhone in de browser van Messenger), dan volgt één nieuwe poging en anders verdwijnt de pil
-  (klasse `weg`). Een klik erop toont het portret als afdruk (main.js, "Portret als afdruk").
-- **Onder de naam in de hero** staat de regel met huidige rol, beschikbaarheid en regio
-  (`.hero-meta.hero-onder`, sinds nov 2026, Victors keuze): buiten `.hero-side`, direct na de h1.
-  Op de pc staat ze in rij 2 van het raster (de naam in rij 1, `.hero-side` over beide rijen,
-  `grid-template-rows: auto 1fr`, anders verdeelde het raster de extra hoogte van de tekst rechts
-  ook over de rij van de naam). De selector is `.hero > .hero-onder`: de algemene `.hero-meta`
-  staat verderop en won anders. Beschikbaarheid en regio naast elkaar met het pilletje uit het
-  logo ertussen, de rol op een eigen regel eronder (de langste regel eerst), zonder data (25 dec
-  2026, Victors vraag).
+- **De naam in glas** (26 dec 2026, Victors keuze "halfmat, bijna wit, zon schuift mee"; redenen en
+  wat afgewezen is in ONTWERP.md). Het kader (`.hb`, een raster met `figure.frame-hero` op
+  `display: contents` en `.hero` in dezelfde cel) loopt van rand tot rand en is minstens het
+  scherm onder de menubalk min 56 px (`--hb-min`). De echte tekst van `.hero-naam` is doorzichtig;
+  `.hero-name::after` toont in dezelfde letters `assets/photos/zon-glas.jpg` (een vervaagde versie
+  van de foto, gemaakt met `tools/zon-glas.sh`) en `::before` de lichtrand. **De naam staat dus ook
+  in `content` in de css**: samen aanpassen. Geen `backdrop-filter`, want dat laat zich niet op
+  letters knippen. Alles rekent in `--nf`, de lettergrootte van de naam, op `.hb`: wijzig die daar
+  en nooit op `.hero-name`, anders lopen de zon in en achter de letters uiteen. De css schat elke
+  maat al, zodat er niets verspringt; `heroVul` in main.js rekent `--nf` (hoog scherm), `--hb-p`
+  (gsm, tablet), `--nt` (waar de naam begint) en `--zon-y` na. Hoe mat het glas is: `--melk`.
+- **De drie opbouwen van de hero**: vanaf 1181 px (of liggend vanaf 901 px) de tekst in drie
+  kolommen onder de naam, en tot 779 px hoog rechts ernaast; daaronder de naam over de breedte met
+  de tekst eronder. Die voorwaarden staan in style.css ("De naam in glas") en in `heroVul`: samen
+  aanpassen. Een liggende gsm heeft een eigen blok.
+- **De zon schuift mee** (`--sy`, main.js onder die naam): 22 % van het scrollen, niet bij minder
+  beweging. Ze geldt voor de foto en voor het glas samen.
+- **Zonder glas** (volle letters): hoger contrast, Windows met hoog contrast, afdrukken, en zolang
+  zon-glas.jpg niet geladen is (de inktkleur is de onderste laag). In het beeld en de tekst gelden
+  altijd de donkere `--g-*` van eclipse. **Geen bijschriften onder de grote foto's** (25 dec 2026,
+  Victors vraag), enkel in de fotogalerij en de lichtbak. Enkel de opening en het einde staan in
+  hun foto; elke sectie zo is geprobeerd en afgewezen (zie ONTWERP.md).
+- **De portretpil** (`.hero-pil`, `assets/victor-profiel.jpg`) staat rechts van "Victor" in de h1
+  zelf, even hoog als de hoofdletters, en eindigt waar "Sande" eindigt. main.js meet de letters,
+  dus geen kerning (`font-kerning: none`). Laadt de foto niet (gezien op een iPhone in de browser
+  van Messenger), dan volgt één nieuwe poging en anders verdwijnt de pil (klasse `weg`). Een klik
+  toont het portret als afdruk (main.js, "Portret als afdruk"). Het bestand is 400 × 400, en op
+  een groot scherm staat het nu 415 px breed: met een groter origineel van Victor wordt het scherper.
+- **Rol, beschikbaarheid en regio** (`.hero-onder`, na de h1): op gsm en tablet onder de naam, op de
+  pc de derde kolom, op een laag scherm onder een dunne lijn rechts. De selector is `.hero >
+  .hero-onder`: de algemene `.hero-meta` staat verderop en won anders. Zonder data (Victors vraag).
 - **De openingszin van de hero** (`hero_role` in `.hero-lead`) loopt van karmijn (`--g-acc2`) naar
   goud: een gewone inline span met `background-clip: text`, geen inline-block letters (WebKit). In
   het palet van de hero (`.g-eclipse`) loopt ook het verloop van een knop zo, en staan de nummers
   van "In één oogopslag" in karmijn.
-- **Halve vensters (901 tot 1180 px)**: de hero en het slot van Contact staan daar onder elkaar
-  (de hero sinds 23 dec 2026 enkel in een staand venster; liggend krijgt ze de opbouw van de pc).
-  De hero volgt variant D (Victors keuze, nov 2026): de naam op twee regels (de portretpil hoort
-  naast "Victor") en zo groot dat hij de volle breedte vult (`font-size` berekend uit `100vw - 2 *
-  --gutter`, met 16 px speling voor een scrollbalk, anders brak "VAN SANDE" af op 901 px), en de
-  tekst eronder in twee kolommen: links de inleiding, rechts wat Victor zoekt. Eerst stond de
-  tekst op 8 kolommen en bleef rechts een leeg vlak. Contact staat nog op 8 kolommen. Onder 900 px
-  vult de naam ook de volle breedte (nov 2026), met dezelfde berekening; op een touchscherm zonder
-  de 16 px speling (`pointer: coarse`).
+- **Halve, staande vensters (901 tot 1180 px)**: de hero en het slot van Contact staan daar onder
+  elkaar. De hero volgt variant D (Victors keuze, nov 2026): de naam vult de breedte (met 16 px
+  speling voor een scrollbalk, anders loopt "VAN SANDE" eruit op 901 px; op een touchscherm zonder
+  die speling), en de tekst staat eronder in twee kolommen. Contact staat nog op 8 kolommen.
 
 ## Foto's, fotogalerij en masterproef
 
@@ -610,7 +602,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
     Safari onder. Wie een menu-item toevoegt of hernoemt, past ook de balk aan. In een icoon
     krijgt enkel het hoofdvlak `class="vul"`. Een tik zet het hoofdstuk meteen vast (`onderweg` in
     main.js) tot de pagina er is.
-  - `heroVul` laat de hero op gsm precies tussen de twee balken passen (`--hb-p`, `--hb-o`).
+  - `heroVul` laat de hero op gsm precies tussen de twee balken passen (`--hb-p`).
     `meetBalk` rekent de plaats voor het thuisstreepje van de iPhone (34 px) enkel mee als er geen
     adresbalk is (`100dvh` gelijk aan `100svh`), en een ResizeObserver meet opnieuw als ze pas na
     het laden komt (24 dec 2026: de laatste regel stond achter de balk). Na te bootsen in

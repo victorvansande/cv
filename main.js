@@ -138,16 +138,13 @@
      kader is minstens zo hoog als het scherm onder de menubalk min een strook van
      56 px, zodat "In één oogopslag" nog net verschijnt. Het scherm meet een vast
      element van 100svh: op iOS springt innerHeight mee met de adresbalk.
-     Boven 1180 px (en in een liggend venster vanaf 901 px, zie style.css) schaalt de foto
-     met het kader, maar nooit zo groot dat de onderkant van de sikkel (52 % van de fotohoogte, gerekend vanaf de bovenrand
-     van het kader) dichter dan 44 px bij de naam en de tekst komt. Daaronder
-     staat de foto bovenaan en groeit ze tot het kader vol is (--hb-p); de css
-     rekent daarmee de opvulling boven de naam (r keer de fotohoogte).
-     Op gsm (tot 700 px) past alles op één scherm, tussen de menubalk en de balk onderaan
-     (24 dec 2026, Victors vraag: "zoals de regel op pc"); die balk is 56 px, evenveel als de
-     strook op de pc. De foto krijgt er de ruimte die de tekst overlaat, ook als dat minder
-     is dan haar gewone hoogte. De sikkel (35 tot 84 % van de fotohoogte) schuift dan mee
-     omhoog (--hb-o), zodat haar punt net achter de pil verdwijnt, zoals op een hoger scherm. */
+     Op de pc staat de naam over de volle breedte; --nf zorgt dat de tekst eronder nog in het
+     kader past. Op een laag scherm (style.css) staat de tekst ernaast en rekent de css alles.
+     Daaronder vult de naam de breedte en krijgt de ruimte erboven wat overblijft (--hb-p; de css
+     rekent daarmee de opvulling, r keer). Op gsm (tot 700 px) past alles op één scherm, tussen de
+     menubalk en de balk onderaan (24 dec 2026, Victors vraag: "zoals de regel op pc"); die balk
+     is 56 px, evenveel als de strook op de pc.
+     De zon rekent in de lettergrootte en moet enkel nog weten waar de naam begint (--nt). */
   const peil = (hoog) => {
     const el = document.createElement("div");
     el.setAttribute("aria-hidden", "true");
@@ -171,29 +168,49 @@
   };
   const heroVul = () => {
     const hb = document.querySelector(".hb"), beeld = hb && hb.querySelector(".hb-beeld");
-    const hero = hb && hb.querySelector(".hero"), img = beeld && beeld.querySelector("img");
-    if (!img || !hero) return;
+    const hero = hb && hb.querySelector(".hero"), zij = hero && hero.querySelector(".hero-side");
+    if (!beeld || !zij) return;
+    const naam = hero.querySelector(".hero-name");
     const kader = Math.max(0, hbPeil.offsetHeight - navHoogte() - meetBalk());
     hb.style.setProperty("--hb-min", kader + "px");
-    ["--hb-p", "--hb-h", "--hb-y", "--hb-o"].forEach((k) => hb.style.removeProperty(k));
+    ["--hb-p", "--nf", "--zon-y"].forEach((k) => hb.style.removeProperty(k));
     const tekst = hero.offsetHeight - parseFloat(getComputedStyle(hero).paddingTop);
-    const ligt = matchMedia(LIGGEND).matches; // een liggende gsm volgt de pc, met minder lucht
-    if (ligt || matchMedia("(min-width: 1181px), (min-width: 901px) and (orientation: landscape)").matches) {
-      const hoog = beeld.offsetHeight, H = Math.min(hoog * 1.16, (hoog - tekst - (ligt ? 20 : 44)) / .52);
-      hb.style.setProperty("--hb-h", Math.round(H) + "px");
-      hb.style.setProperty("--hb-y", Math.round(-.138 * H) + "px");
-      return;
+    const pc = matchMedia(LIGGEND).matches || matchMedia("(min-width: 1181px), (min-width: 901px) and (orientation: landscape)").matches;
+    if (pc) {
+      // de tekst onder de naam: zo groot als de kolom, zolang de tekst en 68 px zon erboven passen
+      if (getComputedStyle(zij).display === "contents") {
+        const onder = Math.max(...[...hero.querySelectorAll(".hero-lead, .hero-zoek, .hero-onder")].map((el) => el.offsetHeight));
+        const rand = parseFloat(getComputedStyle(hero).paddingBottom);
+        hb.style.setProperty("--nf", Math.floor(Math.min(hero.clientWidth * .2555, (kader - onder - 24 - rand - 68) / 1.72)) + "px");
+      } else if (!matchMedia(LIGGEND).matches && zij.offsetHeight + parseFloat(zij.style.marginTop || 0) > naam.offsetHeight + 4) {
+        // smal en laag: de tekst is hoger dan de naam, dus dan liggen ze onderaan gelijk
+        zij.style.marginTop = ""; naam.style.alignSelf = "end";
+      }
+    } else {
+      // de ruimte boven de naam krijgt wat de tekst overlaat, op gsm ook als dat weinig is
+      const r = innerWidth <= 700 ? .76 : innerWidth <= 900 ? .62 : .8;
+      const P = Math.max(innerWidth <= 700 ? 72 : 0, kader - tekst) / r;
+      if (innerWidth <= 700 || P * r > parseFloat(getComputedStyle(hero).paddingTop) + 1) hb.style.setProperty("--hb-p", Math.round(P) + "px");
     }
-    if (innerWidth <= 700) {
-      const boven = Math.max(72, kader - tekst), P = boven / .76, vol = Math.max(P, innerWidth * .75);
-      hb.style.setProperty("--hb-p", Math.round(P) + "px");
-      hb.style.setProperty("--hb-o", Math.round(Math.max(P - vol, Math.min(0, boven + 14 - .84 * vol))) + "px");
-      return;
-    }
-    const r = innerWidth <= 900 ? .62 : .8;
-    const P0 = img.offsetHeight, P = (kader - tekst) / r;
-    if (P > P0 + 1) hb.style.setProperty("--hb-p", Math.round(P) + "px");
+    /* de zon hangt aan de naam: waar hij begint in het kader. Blijft er boven de naam weinig
+       plaats, dan zakt ze wat dieper achter de letters, zodat haar boog onder de menubalk blijft */
+    const nt = naam.getBoundingClientRect().top - beeld.getBoundingClientRect().top;
+    hb.style.setProperty("--nt", nt.toFixed(1) + "px");
+    if (pc) hb.style.setProperty("--zon-y", Math.min(.85, Math.max(.63, 1.01 - (nt - 14) / parseFloat(getComputedStyle(naam).fontSize))).toFixed(3));
   };
+  /* De zon schuift mee (26 dec 2026, Victors keuze): terwijl je scrolt, zakt ze trager dan de
+     pagina, zodat ze achter de glazen letters beweegt. Enkel zolang de hero in beeld is, en
+     niet bij minder beweging. */
+  {
+    const hb = document.querySelector(".hb");
+    let raf = 0, vorig = 0;
+    const schuif = () => {
+      raf = 0;
+      const y = geenBeweging() ? 0 : Math.max(0, Math.min(scrollY, hb.offsetHeight)) * .22;
+      if (y !== vorig) hb.style.setProperty("--sy", (vorig = y).toFixed(1) + "px");
+    };
+    if (hb) addEventListener("scroll", () => { raf = raf || requestAnimationFrame(schuif); }, { passive: true });
+  }
   // Meet nooit iets dat verborgen is: zo'n meting geeft 0, en de tekst komt dan te hoog.
   const koppen = () => { pasTitels(); lijnKoppen(); heroLijn(); heroVul(); contactLijn(); };
   /* Wie via een link naar een sectie komt, of op gsm vanaf de portfolio of de hub: pas tonen
