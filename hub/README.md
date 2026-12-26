@@ -67,8 +67,14 @@ het bestand). Goed om te weten:
 - De knop "Meer details" bij de masterproef op het cv leidt hierheen, en de naam in de menubalk
   terug naar `#masterproef`. De volledige masterproef staat achter "Download de masterproef" in de
   menubalk (op gsm enkel het icoon).
-- Enkel in het Nederlands, dus geen taalkeuze in de balk. Licht of donker, contrast, tekstgrootte en
-  minder beweging volgen het cv.
+- In twee talen (26 dec 2026, Victors vraag). Het Engels staat apart, in `thesis/en.js`: een lijst
+  met links de Nederlandse inhoud van een element en rechts de Engelse. Het script zet daarmee
+  `data-en`, en `../main.js` wisselt zoals op de hub. De grafieken en tooltips vragen hun tekst via
+  `T()` en `thesisEn`. **Wijzigt een Nederlandse zin, pas dan ook de sleutel in `en.js` aan** (en
+  hoog zijn `?v=` op), anders blijft die zin in het Engels Nederlands. De termen volgen het abstract
+  van de thesis (trust, mistrust, conspiracy thinking). Het citaat en de referenties blijven zoals ze
+  zijn, en de PDF is er enkel in het Nederlands. Licht of donker, contrast, tekstgrootte en minder
+  beweging volgen het cv.
 - Vanaf 901 px staat de titel van elk deel links en de tekst rechts, en een grafiek net zo: titel,
   legende en uitleg links, de grafiek rechts. De kleuren van de grafieken (`--neg`, `--pos`,
   `--mark`) staan bij het palet bovenaan de css.

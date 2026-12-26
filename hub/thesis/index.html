@@ -38,6 +38,8 @@ try{if(localStorage.getItem("cv-modus")==="dark")d.setAttribute("data-mode","dar
 if(localStorage.getItem("cv-motion")==="reduce")d.setAttribute("data-motion","reduce");
 if(localStorage.getItem("cv-contrast")==="high")d.setAttribute("data-contrast","high");
 var z=parseInt(localStorage.getItem("cv-zoom"),10);if(z>=80&&z<=130&&z!==100)d.style.fontSize=z+"%";}catch(e){}
+// taal: zoals op de hub en het cv, samen aanpassen. In het Engels blijft de tekst verborgen tot ze vertaald is.
+if ((function(){var p=/[?&]lang=(en|nl)\b/.exec(location.search),k=null;if(p){try{localStorage.setItem('cv-lang',p[1]);}catch(e){}return p[1];}try{k=localStorage.getItem('cv-lang');}catch(e){}if(k==='en'||k==='nl')return k;var t=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'nl'],z='';for(var i=0;i<t.length;i++)if(/^nl/i.test(t[i]))return'nl';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}return/^en/i.test(t[0])&&/Brussels|Amsterdam/.test(z)?'nl':'en';})() === 'en') {d.setAttribute('data-lang-start', 'en');d.classList.add('wacht-taal');setTimeout(function(){d.classList.remove('wacht-taal');},3000);}
 d.classList.add("js");if(!window.gedeeld.geenBeweging())d.classList.add("rdjs");})();
 </script>
 <style>
@@ -45,6 +47,7 @@ d.classList.add("js");if(!window.gedeeld.geenBeweging())d.classList.add("rdjs");
    komen uit ../style.css; hier staan het palet (g-urbex uit style.css van het cv, samen aanpassen)
    en wat enkel deze pagina heeft. Per deel staat de titel links en de tekst ernaast, zoals op het cv.
    Eigen aan deze pagina: gelakte tekst die vrijkomt bij het lezen, en een markeerstift op kerncijfers. */
+:root.wacht-taal :is(main,.balk,.voet){visibility:hidden}
 :root{
   --bg:#131621; --bg-2:#1b2030; --ink:#ebedf3; --soft:#c5cad6; --dim:#939aab; --line:#2a3041;
   --goud:#e8663c; --karmijn:#c94f2c; --verloop:linear-gradient(100deg,#c94f2c,#f0936f); --vlak:rgb(0 0 0 / .18);
@@ -306,6 +309,10 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
   </a>
   <div class="balk-rechts">
     <a class="naar-ander balk-pdf" href="../../assets/thesis-de-macht-van-misleiding.pdf" download title="Download de masterproef (PDF)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Download de masterproef</span></a>
+    <div class="taal" role="group" aria-label="Taal" data-en-aria="Language">
+      <button type="button" data-lang="nl" aria-pressed="true" lang="nl">NL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
     <button type="button" class="modus" aria-label="Wissel licht en donker">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="zon" cx="12" cy="12" r="6"/><circle class="maan" cx="17" cy="9" r="6"/></svg>
     </button>
@@ -655,10 +662,13 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
 const NS="http://www.w3.org/2000/svg";
 const N=241;
 const fmt=(x,d=2)=>{const s=Math.abs(x).toFixed(d).replace(/^0(?=\.)/,"");return (x<0?"−":"")+s;};
-const nl=(x,d=2)=>x.toFixed(d).replace(".",",").replace("-","−");
+const nl=(x,d=2)=>x.toFixed(d).replace(".",en()?".":",").replace("-","−");
 /* APA-notatie voor statistieken: punt als decimaalteken; nl() blijft voor percentages in lopende tekst */
 const nd=(x,d=2)=>x.toFixed(d).replace("-","−");
-function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs){if(k==="text")e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
+/* Engels (en.js): elke tekst in een grafiek en elke tooltip gaat hierlangs */
+const en=()=>document.documentElement.lang==="en"&&!!window.thesisEn;
+const T=s=>en()?window.thesisEn(String(s)):s;
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs){if(k==="text")e.textContent=T(attrs[k]);else e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
 function svgIn(container,w,h){container.innerHTML="";const s=el("svg",{viewBox:`0 0 ${w} ${h}`,width:w,height:h});s.style.width="100%";s.style.height="auto";container.appendChild(s);return s;}
 function fisherCI(r,n=N){const z=Math.atanh(r),se=1/Math.sqrt(n-3),c=1.959964;return [Math.tanh(z-c*se),Math.tanh(z+c*se)];}
 const dl=ms=>`animation-delay:${ms}ms`;
@@ -668,7 +678,7 @@ function hatch(svg,id,col){const d=el("defs",{},svg),p=el("pattern",{id,width:5,
 function sq(s,x,y,size,o){return el("rect",Object.assign({x:x-size/2,y:y-size/2,width:size,height:size},o),s);}
 
 const tip=document.getElementById("tip");
-function showTip(html,x,y){tip.innerHTML=html;tip.style.opacity=1;const r=tip.getBoundingClientRect();let L=x+14,T=y+14;if(L+r.width>innerWidth-8)L=x-r.width-14;if(T+r.height>innerHeight-8)T=y-r.height-14;tip.style.left=Math.max(8,L)+"px";tip.style.top=Math.max(8,T)+"px";}
+function showTip(html,x,y){tip.innerHTML=en()?window.thesisEn.html(html):html;tip.style.opacity=1;const r=tip.getBoundingClientRect();let L=x+14,T=y+14;if(L+r.width>innerWidth-8)L=x-r.width-14;if(T+r.height>innerHeight-8)T=y-r.height-14;tip.style.left=Math.max(8,L)+"px";tip.style.top=Math.max(8,T)+"px";}
 const tipAt=e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(t)showTip(t.getAttribute("data-tip"),e.clientX,e.clientY);else tip.style.opacity=0;};
 document.addEventListener("pointermove",tipAt);document.addEventListener("pointerdown",tipAt);
 addEventListener("scroll",()=>{tip.style.opacity=0;},{passive:true});
@@ -768,7 +778,7 @@ function drawPierre(){
   [["ink","var(--ink)"],["mut","var(--muted)"]].forEach(([k,c])=>{const m=el("marker",{id:"ar-"+k,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"},defs);el("path",{d:"M0,1 L9,5 L0,9 z",fill:c},m);});
   el("text",{x:20,y:16,"font-family":MONO,"font-size":12,"letter-spacing":".09em",fill:"var(--muted)",text:"ANTECEDENTEN"},s);
   el("text",{x:20,y:404,"font-family":MONO,"font-size":12,"letter-spacing":".09em",fill:"var(--muted)",text:"PREDISPOSITIES"},s);
-  const lab=(x,y,t)=>{const w=t.length*6.7+24;el("rect",{x:x-w/2,y:y-14,width:w,height:28,fill:"var(--sheet)",stroke:"var(--rule-2)"},s);el("text",{x,y:y+4.5,"text-anchor":"middle","font-size":12.5,fill:"var(--ink-2)",text:t},s);};
+  const lab=(x,y,t)=>{t=T(t);const w=t.length*6.7+24;el("rect",{x:x-w/2,y:y-14,width:w,height:28,fill:"var(--sheet)",stroke:"var(--rule-2)"},s);el("text",{x,y:y+4.5,"text-anchor":"middle","font-size":12.5,fill:"var(--ink-2)",text:t},s);};
   const top=[["Schending van vertrouwen",120],["Dreiging, trauma, onzekerheid",345],["Racisme, xenofobie",565],["Achterdocht, paranoia",785]];
   const bot=[["Need for closure, controle",120],["Need for uniqueness",345],["Confirmation & attributiebias",565],["Weinig analytisch denken",785]];
   top.forEach(([t,x])=>{const tx=450+(x-450)*.3;el("path",{d:`M${x},62 C${x},100 ${tx},92 ${tx},126`,fill:"none",stroke:"var(--muted)","stroke-width":1,"marker-end":"url(#ar-mut)"},s);lab(x,46,t);});
@@ -829,7 +839,7 @@ function renderDots(force){
     if(p.ex){d.style.fill="var(--bg)";d.style.stroke="var(--muted)";d.style.strokeWidth="1";}
     else{d.style.stroke="none";d.style.fill=st.hl.includes(p.g)?"var(--ink)":"var(--rule-2)";}
   });
-  dotsSvg.setAttribute("aria-label","Eenheidsgrafiek, elk vakje is één respondent: "+st.groups.map(g=>g.label+" "+g.n).join(", "));
+  dotsSvg.setAttribute("aria-label",T("Eenheidsgrafiek, elk vakje is één respondent: ")+st.groups.map(g=>T(g.label)+" "+g.n).join(", "));
   // telkens een nieuwe groep: zo vagen de labels zacht in, na de vakjes
   const vers=id=>{const o=dotsSvg.querySelector(id),n=o.cloneNode(false);o.replaceWith(n);return n;};
   const gb=vers("#gbase"),g=vers("#glabels");
@@ -900,6 +910,7 @@ if("IntersectionObserver" in window){
   const alles=()=>{meetVast();volg();};
   alles();
   addEventListener("load",alles);
+  document.addEventListener("hub-taal",()=>{doel=null;alles();});
   // de tekst erboven kan nog van hoogte veranderen (lettertypes, details): de plaatsen volgen
   if(window.ResizeObserver){let b=0;new ResizeObserver(()=>{cancelAnimationFrame(b);b=requestAnimationFrame(()=>{if(vast){const t=scene.getBoundingClientRect().top+scrollY-parseFloat(scene.style.getPropertyValue("--pt"));plek=kliks.map(k=>Math.round(t+k.offsetTop));}});}).observe(document.body);}
   let br=innerWidth,ho=document.documentElement.clientHeight;
@@ -936,7 +947,7 @@ function intervalPlot(box,rows,o){
   if(o.zones){
     const Z=[[-.8,-.5,"sterk",1],[-.5,-.3,"matig",.65],[-.3,-.1,"zwak",.35],[.1,.3,"zwak",.35],[.3,.5,"matig",.65],[.5,.6,"sterk",1]];
     Z.forEach(([a,b,l,op])=>{const A=Math.max(a,o.lo),B=Math.min(b,o.hi);if(B<=A)return;el("rect",{x:x(A),y:topPad-4,width:x(B)-x(A),height:yb-topPad+8,fill:"var(--cell0)",opacity:op},s);
-      const zw=x(B)-x(A);if(zw>12)el("text",{x:(x(A)+x(B))/2,y:topPad-11,"text-anchor":"middle","font-family":MONO,"font-size":11.5,"letter-spacing":".06em",fill:"var(--muted)",text:zw>46?l.toUpperCase():l[0].toUpperCase()},s);});
+      const zw=x(B)-x(A);if(zw>12)el("text",{x:(x(A)+x(B))/2,y:topPad-11,"text-anchor":"middle","font-family":MONO,"font-size":11.5,"letter-spacing":".06em",fill:"var(--muted)",text:T(l.toUpperCase()).length*8<zw?l.toUpperCase():l[0].toUpperCase()},s);});
   }
   el("line",{x1:x(o.lo),x2:x(o.hi),y1:yb+4,y2:yb+4,stroke:"var(--ink)","stroke-width":1},s);
   o.ticks.forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:t===0?topPad-4:yb+4,y2:yb+9,stroke:"var(--ink)","stroke-width":t===0?1.4:1},s);el("text",{x:x(t),y:H-6,"text-anchor":"middle","font-family":MONO,"font-size":12,fill:"var(--ink-2)",text:t===0?"0":fmt(t,1)},s);});
@@ -1025,9 +1036,9 @@ function updSim(){
   let y=CONST;SIMDEF.forEach(d=>{y+=regBy(d.k).B*simVals[d.k];});
   SIMDEF.forEach(d=>{const r=regBy(d.k),v=simVals[d.k],inp=document.getElementById("sim-"+d.k);document.getElementById("sv-"+d.k).textContent=nd(v);
     inp.style.setProperty("--fill",((v-1)/4*100)+"%");
-    document.getElementById("sf-"+d.k).textContent=Math.abs(v-r.mean)>2*r.sd?"Buiten ±2 SD: extrapolatie":"";});
+    document.getElementById("sf-"+d.k).textContent=Math.abs(v-r.mean)>2*r.sd?T("Buiten ±2 SD: extrapolatie"):"";});
   const yc=Math.max(1,Math.min(5,y));
-  document.getElementById("predv").textContent=nd(yc)+(y<1||y>5?" (afgekapt)":"");
+  document.getElementById("predv").textContent=nd(yc)+(y<1||y>5?T(" (afgekapt)"):"");
   drawPredBar(yc);drawContrib();
 }
 function drawPredBar(y){
@@ -1096,14 +1107,14 @@ function drawSM(){
 function drawGender(){
   const box=document.getElementById("gender");const W=Math.max(300,Math.min(860,widthOf(box)));
   const D=[["Trust",3.76,3.93,.39],["Mistrust",2.86,2.65,.37],["Complotdenken",2.06,2.33,.30]];
-  const narrow=W<480,lw=narrow?100:140,rw=narrow?0:96,rh=52,H=D.length*rh+32;const s=svgIn(box,W,H);
+  const narrow=W<480,lw=narrow?100:en()?158:140,rw=narrow?0:96,rh=52,H=D.length*rh+32;const s=svgIn(box,W,H);
   const lo=1.75,hi=4.1,x=v=>lw+(v-lo)/(hi-lo)*(W-lw-rw-14),yb=D.length*rh+4;
   el("line",{x1:x(lo),x2:x(hi),y1:yb,y2:yb,stroke:"var(--ink)"},s);
   [2,2.5,3,3.5,4].forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:4,y2:yb,stroke:"var(--rule)"},s);el("line",{x1:x(t),x2:x(t),y1:yb,y2:yb+5,stroke:"var(--ink)"},s);el("text",{x:x(t),y:H-6,"text-anchor":"middle","font-family":MONO,"font-size":12,fill:"var(--ink-2)",text:nd(t,1).replace(".0","")},s);});
   D.forEach(([l,m,v,d],i)=>{const y=i*rh+rh/2+4;
     const g=el("g",{class:"hrow","data-tip":`<b>${l}</b><br><span class="mono">man M = ${nd(m)} · vrouw M = ${nd(v)}<br>Cohens d = ${nd(d)} · p &lt; .05</span>`},s);
     el("rect",{class:"band",x:0,y:y-rh/2+3,width:W,height:rh-6,fill:"transparent"},g);
-    el("text",{x:lw-14,y:y+4.5,"text-anchor":"end","font-size":13.5,"font-weight":700,fill:"var(--ink)",text:l},g);
+    el("text",{x:lw-14,y:y+4.5,"text-anchor":"end","font-size":13.5,"font-weight":700,fill:"var(--ink)",text:narrow&&en()&&l==="Complotdenken"?VS.GCB:l},g);
     el("line",{x1:x(m),x2:x(v),y1:y,y2:y,stroke:"var(--ink-2)","stroke-width":2,class:"a-gx",style:dl(i*120)},g);
     sq(g,x(m),y,12,{fill:"var(--sheet)",stroke:"var(--ink-2)","stroke-width":1.8,class:"a-pop",style:dl(200+i*120)});
     sq(g,x(v),y,12,{fill:"var(--ink)",class:"a-pop",style:dl(260+i*120)});
@@ -1128,11 +1139,23 @@ function armReveal(){
 }
 
 function drawAll(){drawMinis();drawPerc();drawAlpha();drawMeans();drawPierre();renderDots(true);drawForest();drawMatrix();drawBeta();drawWaffle();drawNet();drawSM();drawGender();updSim();}
-buildSim();drawAll();armReveal();
+buildSim();drawAll();
+/* Na een taalwissel zijn de zinnen nieuwe elementen: wat al onthuld was, blijft onthuld. */
+const pdf=document.querySelector(".balk-pdf"),pdfTitel=()=>{pdf.title=en()?"Download the thesis (PDF, in Dutch)":"Download de masterproef (PDF)";};
+document.addEventListener("hub-taal",()=>{
+  document.querySelectorAll(".rd").forEach(r=>r.classList.add("open"));document.querySelectorAll(".mk").forEach(m=>m.classList.add("on"));
+  pdfTitel();drawAll();
+});
+// pas als en.js en main.js klaar zijn: in het Engels vervangen die de zinnen waar dit naar kijkt
+document.addEventListener("DOMContentLoaded",()=>{
+  if(en()){drawAll();pdfTitel();}
+  document.documentElement.classList.remove("wacht-taal");armReveal();
+});
 let rt,lastW=innerWidth;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth!==lastW){lastW=innerWidth;drawAll();}},150);});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawAll);
 })();
 </script>
+<script src="en.js?v=1" defer></script>
 <script src="../main.js?v=22" defer></script>
 </body>
 </html>

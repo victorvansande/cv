@@ -174,9 +174,9 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 - **Welke taal een bezoeker krijgt** (dec 2026, Victors akkoord): eerst `?lang=en` of `?lang=nl`
   in het adres (en dan onthouden), dan zijn eerdere keuze (`cv-lang`), dan de browser. Een browser
   zonder Nederlands krijgt Engels, behalve een Engelse browser in de tijdzone van Brussel of
-  Amsterdam: veel Vlamingen hebben hun computer in het Engels. De functie staat vier keer, inline
-  in de kop van `index.html`, `hub/index.html`, `portfolio/index.html` en `404.html`, want ze moet
-  voor de eerste paint klaar zijn: samen aanpassen. `applyLang(lang, bewaar)` bewaart enkel een
+  Amsterdam: veel Vlamingen hebben hun computer in het Engels. De functie staat vijf keer, inline
+  in de kop van `index.html`, `hub/index.html`, `portfolio/index.html`, `hub/thesis/index.html` en
+  `404.html`, want ze moet voor de eerste paint klaar zijn: samen aanpassen. `applyLang(lang, bewaar)` bewaart enkel een
   eigen keuze (`bewaar`), nooit een taal die uit de browser volgt. In het Engels blijft de tekst
   onzichtbaar (`.wacht-taal`, hoogstens 3 s) tot main.js ze vertaald heeft: op een trage gsm stond
   er anders bijna een seconde Nederlands. Playwright start in het Engels en in UTC: geef een test
@@ -196,7 +196,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   `main.js` neemt bij de eerste wissel een momentopname van de Nederlandse innerHTML; daarna roept
   het `hertelGetallen()` aan en stuurt het een `cv-layout`-event (voor wie iets meet of zelf tekst
   bouwt, zoals het lint). De hub en de portfolio vertalen anders: Engels in `data-en`,
-  `data-en-alt`, `data-en-aria` en `data-en-href`, en het event heet daar `hub-taal`.
+  `data-en-alt`, `data-en-aria` en `data-en-href`, en het event heet daar `hub-taal`. Op
+  de pagina van de thesis staat het Engels in `hub/thesis/en.js` (zie `hub/README.md`).
 - **Altijd in beide talen testen**: een `data-i18n` op een element met geneste opmaak (zoals een
   badge) verliest die in het Engels; zet de sleutel dan op een eigen span.
 - **Cijfers** (`data-count`): het eindgetal staat in de html. `hertelGetallen()` in main.js
