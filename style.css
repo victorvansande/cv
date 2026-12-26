@@ -2330,6 +2330,16 @@ img.foto-weg { visibility: hidden; }
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
   }
   .sec .cols-3::-webkit-scrollbar { display: none; }
+  /* Waar nog kaartjes staan, vervaagt de rand (26 dec 2026, Victors vraag; overgang.js zet
+     --meer-l en --meer-r). Links niet breder dan de marge en rechts niet breder dan het stuk
+     dat uitsteekt: de kaart die je leest, blijft helder. Niet bij focus (het masker knipt de
+     focusring weg) en niet bij hoger contrast. */
+  .sec .cols-3 {
+    --rand-l: var(--gutter); --rand-r: min(88px, 23%);
+    --strook: linear-gradient(to right, rgb(0 0 0 / calc(1 - .8 * var(--meer-l, 0))), #000 var(--rand-l), #000 calc(100% - var(--rand-r)), rgb(0 0 0 / calc(1 - .8 * var(--meer-r, 0))));
+    -webkit-mask-image: var(--strook); mask-image: var(--strook);
+  }
+  .sec .cols-3:is(:focus-visible, :has(:focus-visible)), :root[data-contrast="high"] .sec .cols-3 { -webkit-mask-image: none; mask-image: none; }
   .sec .cols-3 > .pillar { flex: 0 0 74%; scroll-snap-align: start; padding: 16px; border: 0; border-radius: var(--r-l); background: rgb(0 0 0 / .18); }
   :root[data-mode="light"] .sec .cols-3 > .pillar { background: var(--vlak, rgb(0 0 0 / .05)); transition: background-color .9s var(--ease-kleur); }
 
@@ -2410,6 +2420,7 @@ img.foto-weg { visibility: hidden; }
 :root[data-motion="reduce"] .lg-blok > .label::after, :root[data-motion="reduce"] .lg-stil > .row-when::after { transition: none !important; }
 /* Windows met hoog contrast: wat gekozen is, krijgt een systeemkleur */
 @media (forced-colors: active) {
+  .sec .cols-3 { -webkit-mask-image: none; mask-image: none; }
   .balk { background: Canvas; }
   .balk a[aria-current] { color: Highlight; }
   .seg::before { display: none; }

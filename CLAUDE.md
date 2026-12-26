@@ -623,6 +623,11 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   die openklappen, op de portfolio een strook om te vegen en korte rijen. Uitleg in
   `hub/README.md`, "Gsm". Lettermaten, balk en gebaren staan dus dubbel, in `style.css` en
   `hub/style.css`: samen aanpassen.
+- **Stroken om te vegen** (26 dec 2026, Victors vraag): `.sec .cols-3` op het cv, `.wand` op de
+  portfolio en `.filters` op de hub vervagen aan de kant waar nog iets staat. `overgang.js` zet
+  `--meer-l` en `--meer-r` (0 tot 1), het masker staat in `style.css` en onderaan `hub/style.css`:
+  samen aanpassen. Een nieuwe strook komt in die lijst in `overgang.js` en in die css. Het masker
+  valt weg bij focus, want het knipt de focusring af.
 - **Aankomen op gsm** (24 dec 2026): wie van de hub, de portfolio of een link naar een sectie
   komt, krijgt de inhoud van het cv pas te zien als ze op haar plaats staat (`.komt-aan`, script
   in de kop van `index.html`, `komAan` in main.js, hoogstens 1,5 s). Eerst zag je de hero, die

@@ -837,3 +837,19 @@ picture > source { display: none; }
   :root { scroll-padding-top: 56px; }
   .balk { min-height: 49px; }
 }
+
+/* ---------- Vegen: de rand vervaagt ----------
+   (26 dec 2026, Victors vraag.) Waar in een strook nog iets staat, vervaagt de rand: de
+   filters op de hub en het ontwerpwerk op de portfolio. Zoals op het cv (style.css daar,
+   "Vegen"): samen aanpassen. overgang.js zet --meer-l en --meer-r, en die zijn 0 waar niets te
+   vegen valt. Niet bij focus en niet bij hoger contrast. */
+@media screen and (max-width: 760px), screen and (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse) {
+  .wand, .filters {
+    --rand-l: var(--gutter); --rand-r: min(72px, 19%);
+    --strook: linear-gradient(to right, rgb(0 0 0 / calc(1 - .8 * var(--meer-l, 0))), #000 var(--rand-l), #000 calc(100% - var(--rand-r)), rgb(0 0 0 / calc(1 - .8 * var(--meer-r, 0))));
+    -webkit-mask-image: var(--strook); mask-image: var(--strook);
+  }
+  .filters { --rand-r: 48px; }
+  :is(.wand, .filters):has(:focus-visible), :root[data-contrast="high"] :is(.wand, .filters) { -webkit-mask-image: none; mask-image: none; }
+}
+@media (forced-colors: active) { .wand, .filters { -webkit-mask-image: none; mask-image: none; } }

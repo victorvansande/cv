@@ -988,7 +988,11 @@ de pc veranderde niets (vergeleken op vijf breedtes).
 - **Talen, vaardigheden en tools achter drie tabjes**, in een vlak dat altijd even hoog blijft.
   Vaardigheden en tools zijn lijsten met lijnen, zoals op de pc. In de proef waren het losse
   vakjes van ongelijke breedte: "Vaardigheden blokjes zien er ook wat onafgewerkt uit".
-- **Vegen** door de drie troeven en Wat me drijft. De volgende kaart steekt altijd uit.
+- **Vegen** door de drie troeven en Wat me drijft. De volgende kaart steekt altijd uit, en wat
+  uitsteekt vervaagt naar de rand toe (26 dec 2026, Victors vraag: subtiel laten zien dat je kunt
+  scrollen). De rand komt helder op als je het einde nadert, en links vervaagt enkel de marge: de
+  kaart die je leest, blijft altijd volledig helder. Hetzelfde bij het ontwerpwerk op de portfolio
+  en bij de filters op de hub. Niet bij hoger contrast.
 - **Geen inleiding onder een hoofdstuktitel, en lagere foto's** (5 op 2). Lagere foto's waren
   eerder afgewezen; op gsm koos Victor ze nu zelf, want daar kost elke foto een half scherm.
 - **Kleinere letters** (zie "Vaste maten"), maar de lopende tekst blijft 15 px.

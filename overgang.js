@@ -2,7 +2,7 @@
    Victor Van Sande  ·  wat het cv, de hub en de portfolio delen
    ------------------------------------------------------------
    In deze volgorde:
-   1. gedeelde hulpjes (window.gedeeld), voor de andere scripts
+   1. gedeelde hulpjes (window.gedeeld), voor de andere scripts, en de stroken om te vegen
    2. webp die niet laadt
    3. meteen op de plaats van het adres (#sectie)
    4. ingeklapte tekst vindbaar (window.vindbaar)
@@ -57,6 +57,25 @@
       });
     }
   };
+
+  /* Stroken om te vegen (26 dec 2026, Victors vraag): aan de kant waar nog iets staat,
+     vervaagt de rand, en die komt helder op naarmate je het einde nadert. Hier enkel hoeveel
+     er links en rechts nog is (0 tot 1); het masker staat in style.css en hub/style.css
+     ("Vegen") en geldt enkel waar het echt stroken zijn. */
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".sec .cols-3, .wand, .filters").forEach(function (s) {
+      var meet = function () {
+        var links = s.scrollLeft, rechts = s.scrollWidth - s.clientWidth - links;
+        s.style.setProperty("--meer-l", Math.min(1, Math.max(0, links / 48)).toFixed(2));
+        s.style.setProperty("--meer-r", Math.min(1, Math.max(0, rechts / 48)).toFixed(2));
+      };
+      s.addEventListener("scroll", meet, { passive: true });
+      if (window.ResizeObserver) {
+        var kijk = new ResizeObserver(meet);
+        [s].concat([].slice.call(s.children)).forEach(function (e) { kijk.observe(e); });
+      } else meet();
+    });
+  });
 
   /* ---- 2. Webp die toch niet laadt ----
      (dec 2026, op Victors iPhone gezien: de waaiers toonden een kapot icoon; zo gaat het in de
