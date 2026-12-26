@@ -400,7 +400,7 @@ uitzonderingen staan daar met hun reden.
 
 - **Knoppen: in rust zie je wat voor knop het is, bij hover kleurt hij** (dec 2026, Victors keuze
   A uit twee). Victor vond de knoppen willekeurig: de Grainient was de hover van elke knop en
-  tegelijk de rust van de referentieknoppen, dus de hover van "Lees de masterproef" zag eruit als
+  tegelijk de rust van de referentieknoppen, dus de hover van "Meer details" (toen "Lees de masterproef") zag eruit als
   de promotorknop ernaast; de referenties werden bij hover bovendien vlakker (effen inkt) in
   plaats van rijker. Nu drie soorten in rust: de hoofdknop gevuld in de inktkleur (enkel bij
   Contact), de gewone knop met een dunne rand in de inktkleur, en de referentie (de drie knoppen
@@ -414,7 +414,7 @@ uitzonderingen staan daar met hun reden.
 - **Geen gevulde knoppen in een sectie** (dec 2026, Victors vraag): een gevulde `.btn` neemt de
   inktkleur, en die is in de lichte versie bijna zwart. Ze stonden eerst nog in de hero (tot 24
   dec) en bij Contact (tot 26 dec); nu enkel nog in het briefje bij de downloadknop.
-  "Lees de masterproef" en "Download het volledige document" in het voorproefvenster waren de
+  "Meer details" en "Download het volledige document" in het voorproefvenster waren de
   enige zwarte knoppen in licht; ze zijn nu `.btn-line`, zoals elke andere knop in een sectie.
 - **Grainient, een stil verloop** (dec 2026, Victors vraag om minder beweging): bij hover loopt
   het korrelige verloop van diep over het accent naar licht zacht in de knop en blijft dan staan.
@@ -867,11 +867,22 @@ uitzonderingen staan daar met hun reden.
   18–65 was de grens om mee te doen, terwijl de oudste respondent 64 was (masterproef, bij figuur 13). Het label in
   het opengeklapte deel is "Onderzoek · UAntwerpen" (zelfde dag, zijn vraag); op de dichte strook blijft het
   "Masterproef", zodat duidelijk is wat er openklapt.
-  De knop op de foto volgt: "Bekijk het onderzoek" en "Klap het onderzoek dicht". "Lees de masterproef"
-  blijft, want die opent het document zelf. In het opengeklapte deel staan nu eerst vier resultaten (33 %
+  De knop op de foto volgt: "Bekijk het onderzoek" en "Klap het onderzoek dicht". In het opengeklapte deel staan nu eerst vier resultaten (33 %
   verklaarde variantie, r = −.54, 4,5/5 en 4,2/5 uit de bijkomende stellingen) en daarna de
   steekproef als context; wie openklapt, wil meer weten, dus zes cijfers mogen. De dichte strook
   toont 33 % en 241. Op gsm staat elk cijfer op een eigen regel met het label ernaast.
+- **"Meer details" en de thesispagina** (26 dec 2026, Victors vraag): de knop heette "Lees de
+  masterproef" en opende de PDF. Nu leidt ze naar de interactieve pagina (`hub/thesis/`), die mee in
+  de stijl van het cv staat: dezelfde menubalk als de hub en de portfolio, het palet van dit
+  hoofdstuk, de titel links en de tekst rechts. De PDF staat daar in de menubalk. Eigen aan die
+  pagina blijven de gelakte woorden die vrijkomen bij het lezen en de markeerstift, die nu een
+  zachte tint is in plaats van een volle balk.
+- **Begrippen met uitleg** (26 dec 2026, Victors vraag): "post-truth samenleving" heeft een
+  stippellijn in het accent en toont bij hover, een tik of Enter een vakje met de definitie. Het
+  vakje volgt het briefje bij de downloadknop (zelfde glas, hoeken en openvouwen), zodat de site één
+  soort kaartje heeft. **Elke definitie krijgt een bron in APA 7** (zijn vraag), het liefst een die
+  al in de masterproef staat. Spaarzaam: enkel een vakterm die een recruiter niet hoort te kennen en
+  die de zin nodig heeft. Een nieuw begrip komt er pas na zijn akkoord.
 - **Tellers van de masterproef op gsm** (Victors vraag, nov 2026): geen twee gelijke kolommen meer
   (de tweede begon op de helft van het scherm, niet links en niet gecentreerd), maar een groepje
   links met een dun lijntje ertussen.

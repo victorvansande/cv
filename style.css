@@ -20,7 +20,7 @@
      4. Uitklapbare galerij · Twee luiken · Fotogalerij · Over mij · Masterproef ·
         Contact · Voettekst · Lightbox
      5. Responsief · Afdrukken
-     6. Vensters en effecten: Mailkeuze · Referenties · Grainient · Glas · Eén
+     6. Vensters en effecten: Mailkeuze · Begrippen · Referenties · Grainient · Glas · Eén
         achtergrond die verkleurt · Mobiel · Hero in de foto · Eclips · Van het cv naar
         de hub · Mega subtiel · Naar boven · Paneel · Labels
      7. Windows met hoog contrast · Ontwikkelen · Gsm: zo kort mogelijk
@@ -1457,7 +1457,8 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   .print-noot a { color: #000; font-weight: 600; }
   .bg-laag, .scrol-schild, .safari-strook, .naar-boven, .balk, .nav-cv, .lint, .luiken, .org-foto,
   .btn, .btn-row, .doc-btn, .ref-knop, .ref-citeer, .mp-knop, .mp-pijl-plek,
-  .ess-pijl, .ess-stip, .refbox, .mailkeuze { display: none !important; }
+  .ess-pijl, .ess-stip, .refbox, .mailkeuze, .begrip-vak { display: none !important; }
+  .begrip { text-decoration: none; }
   .paneel.paneel { background: none; padding: 0; border-radius: 0; }
   .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
   .contact { break-inside: avoid; }
@@ -1497,6 +1498,52 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .mailkeuze { animation: none; } }
 :root[data-motion="reduce"] .mailkeuze { animation: none; }
 
+/* ---------- Begrippen (main.js) ----------
+   Een vakterm met een stippellijn eronder; de uitleg komt bij hover, een tik of met Enter
+   (26 dec 2026, Victors vraag). Het vakje is het broertje van het briefje bij de downloadknop:
+   hetzelfde glas en dezelfde hoeken, en het vouwt op dezelfde manier open, uit het woord. */
+.heeft-begrip { position: relative; }
+.begrip {
+  padding-block: 8px; cursor: help; /* de opvulling vergroot enkel het raakvlak, niet de regel */
+  text-decoration: underline dotted color-mix(in oklab, var(--g-acc) 80%, transparent) 2px; text-underline-offset: 4px;
+  transition: color .2s ease, text-decoration-color .2s ease; -webkit-tap-highlight-color: transparent;
+}
+.begrip[aria-expanded="true"] { color: var(--g-ink); text-decoration-color: var(--g-acc); }
+@media (hover: hover) { .begrip:hover { color: var(--g-ink); text-decoration-color: var(--g-acc); } }
+.begrip:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 0; border-radius: var(--r-xs); }
+.begrip-vak {
+  /* main.js: plaats (--x, --y) en waar het woord staat (--wx, --wb), voor het openvouwen */
+  position: absolute; z-index: 5; left: var(--x, 0); top: var(--y, 0); width: min(360px, 100%); padding: 20px;
+  color: var(--g-ink); font-size: var(--t-ui); line-height: 1.45; text-align: left;
+}
+.begrip-vak::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--r-m);
+  background: color-mix(in oklab, var(--g-bg), #fff 9%); border: 1px solid color-mix(in srgb, var(--g-ink) 16%, transparent); box-shadow: var(--sch-zweef);
+}
+:root[data-mode="light"] .begrip-vak::before { background: color-mix(in oklab, var(--g-bg), #fff 45%); }
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .begrip-vak::before { background: color-mix(in srgb, color-mix(in oklab, var(--g-bg), #fff 9%) 84%, transparent); -webkit-backdrop-filter: var(--glas); backdrop-filter: var(--glas); }
+  :root[data-mode="light"] .begrip-vak::before { background: color-mix(in srgb, color-mix(in oklab, var(--g-bg), #fff 45%) 84%, transparent); }
+}
+/* een brug tussen het woord en het vakje, zodat het niet dichtgaat als de muis oversteekt */
+.begrip-vak::after { content: ""; position: absolute; inset: -14px 0 100%; }
+.begrip-vak.boven::after { inset: 100% 0 -14px; }
+.begrip-vak p { margin: 0; text-wrap: pretty; }
+.begrip-vak .begrip-kop { margin-bottom: 4px; font-size: var(--t-kop); font-weight: 600; line-height: 1.3; }
+.begrip-vak .begrip-bron { margin-top: 12px; color: var(--g-soft); font-size: var(--t-klein); overflow-wrap: anywhere; }
+.begrip-bron a { color: inherit; text-underline-offset: 3px; }
+@media (hover: hover) { .begrip-bron a:hover { color: var(--g-ink); text-decoration-color: var(--g-acc); } }
+.begrip-vak::before { animation: begrip-vouw .42s var(--ease-glij) backwards; }
+.begrip-vak > * { animation: tip-in .3s var(--ease-hover) .16s backwards; }
+.begrip-vak.sluit::before { animation: tip-weg .2s linear forwards; }
+.begrip-vak.sluit > * { animation: tip-weg .12s linear forwards; }
+@keyframes begrip-vouw { 0% { inset: 0 calc(100% - var(--wx) - var(--wb)) calc(100% - 8px) var(--wx); opacity: 0; } 30% { opacity: 1; } }
+.begrip-vak.boven::before { animation-name: begrip-vouw-op; }
+.begrip-vak.boven.sluit::before { animation-name: tip-weg; }
+@keyframes begrip-vouw-op { 0% { inset: calc(100% - 8px) calc(100% - var(--wx) - var(--wb)) 0 var(--wx); opacity: 0; } 30% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .begrip-vak.begrip-vak, .begrip-vak.begrip-vak::before, .begrip-vak.begrip-vak > * { animation: none; } }
+:root[data-motion="reduce"] :is(.begrip-vak.begrip-vak, .begrip-vak.begrip-vak > *), :root[data-motion="reduce"] .begrip-vak.begrip-vak::before { animation: none; }
+
 /* ---------- Referenties (vensters achter een knop) ----------
    Op Victors vraag geen eigen sectie: een knop bij de rol waar de referentie
    bij hoort opent een venster (<dialog>) in het palet van dat hoofdstuk, met
@@ -1518,10 +1565,10 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
    sterretje of het aanhalingsteken. Bij hover golven ze zoals elke knop (dec
    2026, Victors keuze A: "in rust zie je wat voor knop het is, bij hover kleurt
    hij"). Eerst droegen ze de golf al in rust en werden ze bij hover effen in de
-   inktkleur: de hover van "Lees de masterproef" zag er dan uit als de
+   inktkleur: de hover van "Meer details" zag er dan uit als de
    promotorknop ernaast in rust. */
 [data-ref]:is(.btn, .doc-btn) { background: transparent; color: var(--g-acc); border-color: color-mix(in oklab, var(--g-acc) 70%, transparent); }
-/* bij de masterproef: een omlijnde knop naast "Lees de masterproef", met het
+/* bij de masterproef: een omlijnde knop naast "Meer details", met het
    aanhalingsteken van de citaatknoppen. Eerder stond er een klein blokje
    midden in de regel met de promotor, wat de regel brak. */
 .ref-promotor-knop { gap: 8px; }

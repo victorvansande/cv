@@ -36,9 +36,9 @@ dat niet ook al op de site zelf te vinden is.
   komen.
 - **Cache-versie ophogen** bij elke wijziging aan een stylesheet of script: de `?v=N` in **elke**
   pagina die het bestand laadt, anders zien bezoekers de oude versie. `style.css` staat ook in
-  `404.html`, `overgang.js` in `index.html`, `hub/index.html` en `portfolio/index.html`, en
-  `hub/style.css` en `hub/main.js` ook in `portfolio/index.html`. `git grep "main.js?v"` toont
-  waar een versie staat.
+  `404.html`, `overgang.js` in `index.html`, `hub/index.html`, `portfolio/index.html` en
+  `hub/thesis/index.html`, en `hub/style.css` en `hub/main.js` ook in `portfolio/index.html` en
+  `hub/thesis/index.html`. `git grep "main.js?v"` toont waar een versie staat.
 - **Een bestand dat op de site staat, hernoemen of verwijderen in twee stappen.** GitHub Pages en
   de browser houden een pagina zo'n tien minuten bij. Zet dus eerst het nieuwe bestand en de
   nieuwe verwijzing live, en verwijder het oude pas een kwartier later, in een eigen commit.
@@ -546,7 +546,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   rol waar ze bij horen, die elk een `<dialog class="refbox">` openen (`data-ref`, script in
   `main.js` onder "Referenties"): "Referentie" bij Gekkoo (Sara Janssens, naast de naam, rechts
   uitgelijnd: `.org-titel`), "Referenties (5)" bij de master (de vijf professoren van UAntwerpen)
-  en "Citaat van mijn promotor" naast "Lees de masterproef" (sinds 26 dec 2026 onder de linkse kolom,
+  en "Citaat van mijn promotor" naast "Meer details" (sinds 26 dec 2026 onder de linkse kolom,
   Victors vraag; onder elkaar, tot 900 px, helemaal onderaan). De vensters staan buiten `<main>` en
   dragen zelf het palet van hun hoofdstuk. De drie knoppen (en "Toon citaat" in de vensters) zijn
   een eigen soort knop: in rust een rand en tekst in het accent van het hoofdstuk, met het
@@ -567,6 +567,15 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   letterlijk, met eigen vertaalsleutels (`ess_citaat`, `ess_citaat2` tot `6`, `ess_citaat_wie`,
   `_vries`, `_bruijn`). Wie een citaat in een venster aanpast, past dit mee aan.
 
+
+- **Begrippen met uitleg** (26 dec 2026, Victors vraag; `.begrip` en `.begrip-vak`, main.js
+  "Begrippen"): een onderlijnde vakterm met een vakje dat opent bij hover, een tik of Enter. Het woord
+  is een span met `role="button"` in de vertaalde tekst (dus ook in `i18n.js`), het vakje staat in de
+  html vlak na de alinea, in een ouder met `.heeft-begrip`. Elke definitie heeft een bron in APA 7,
+  in de tekst en voluit eronder, en de bron moet na te kijken zijn: verzin of schat er nooit een. Een
+  nieuw begrip enkel na Victors akkoord.
+- **"Meer details"** bij de masterproef leidt naar `hub/thesis/` (zelfde dag); de PDF staat daar in
+  de menubalk. Zie `hub/README.md`.
 
 ## Contact
 

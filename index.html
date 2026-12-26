@@ -43,14 +43,14 @@
   <!-- Oude adressen van secties (#werk heet sinds nov 2026 #portfolio, #over heet
        #over-mij): een gedeelde link met het oude adres komt zo nog op de juiste plek -->
   <script>(function(){var m={"#werk":"#portfolio","#over":"#over-mij"};if(m[location.hash])history.replaceState(null,"",m[location.hash]);addEventListener("hashchange",function(){if(m[location.hash])location.replace(m[location.hash]);});})();</script>
-  <link rel="stylesheet" href="style.css?v=516" />
+  <link rel="stylesheet" href="style.css?v=517" />
   <!-- de overgang van en naar de hub en de portfolio: geen defer, want ze moet luisteren voor het eerste beeld -->
   <script src="overgang.js?v=8"></script>
-  <script src="i18n.js?v=162" defer></script>
+  <script src="i18n.js?v=163" defer></script>
   <!-- voor main.js: de vertaling en de duur gaan ook over wat dit script inklapt -->
   <script src="afbreken.js?v=1" defer></script>
   <script src="gsm.js?v=4" defer></script>
-  <script src="main.js?v=214" defer></script>
+  <script src="main.js?v=215" defer></script>
   <script src="lint.js?v=8" defer></script>
   <!-- Voorkeuren al in de kop toepassen, zodat de pagina niet zichtbaar
        verspringt: minder beweging, contrast, tekstgrootte, licht of donker, en de taal.
@@ -420,9 +420,17 @@
       <div class="thesis">
         <p class="label" data-i18n="thesis_tag_open">Onderzoek · UAntwerpen</p>
         <div class="cols-2 thesis-grid">
-          <div>
+          <div class="heeft-begrip">
             <h3 class="sec-sub" id="thesis-titel" data-i18n="thesis_title">De Macht van Misleiding</h3>
-            <p class="sec-lead" data-i18n="thesis_sub">Een kwantitatieve analyse van epistemisch vertrouwen, mediavertrouwen en complotdenken bij Vlamingen. De studie gaat na hoe verschillende vormen van (wan)vertrouwen samenhangen met de vatbaarheid voor complottheorieën in een post-truth samenleving. Het onderwerp komt voort uit een interesse die al langer meegaat: correct geïnformeerd zijn, en misinformatie herkennen en tegengaan.</p>
+            <p class="sec-lead" data-i18n="thesis_sub">Een kwantitatieve analyse van epistemisch vertrouwen, mediavertrouwen en complotdenken bij Vlamingen. De studie gaat na hoe verschillende vormen van (wan)vertrouwen samenhangen met de vatbaarheid voor complottheorieën in een <span class="begrip" role="button" tabindex="0" aria-expanded="false" aria-controls="begrip-posttruth">post-truth samenleving</span>. Het onderwerp komt voort uit een interesse die al langer meegaat: correct geïnformeerd zijn, en misinformatie herkennen en tegengaan.</p>
+            <!-- Uitleg bij een onderlijnd begrip (26 dec 2026, Victors vraag), in de vorm van het
+                 briefje bij de downloadknop. main.js ("Begrippen") zet het bij het woord. Elke
+                 definitie heeft een bron in APA 7; bronvermeldingen zijn in beide talen gelijk. -->
+            <div class="begrip-vak" id="begrip-posttruth" role="group" aria-labelledby="begrip-posttruth-kop" hidden>
+              <p class="begrip-kop" id="begrip-posttruth-kop" data-i18n="begrip_pt_kop">Post-truth samenleving</p>
+              <p data-i18n="begrip_pt">Een samenleving waarin mensen hun eigen werkelijkheid kiezen, en waarin bestaande overtuigingen en vooroordelen zwaarder wegen dan feiten en objectief bewijs (Lewandowsky et al., 2017, p. 361).</p>
+              <p class="begrip-bron" lang="en">Lewandowsky, S., Ecker, U. K. H., &amp; Cook, J. (2017). Beyond misinformation: Understanding and coping with the “post-truth” era. <i>Journal of Applied Research in Memory and Cognition, 6</i>(4), 353–369. <a href="https://doi.org/10.1016/j.jarmac.2017.07.008" target="_blank" rel="noopener">https://doi.org/10.1016/<wbr>j.jarmac.2017.07.008</a></p>
+            </div>
             <ul class="findings">
               <li class="ic-find1" data-i18n="find1">Wie de media en de overheid minder vertrouwt, denkt doorgaans sterker in complotten. Dit bleek de sterkste voorspeller.</li>
               <li class="ic-find1b" data-i18n="find1b">Ook algemeen wantrouwen hangt samen met meer complotdenken, los van het mediavertrouwen.</li>
@@ -445,7 +453,7 @@
             <p class="thesis-meta"><span data-i18n="thesis_meta_prom">Promotor <b>Prof. dr. Philippe De Vries</b></span><br><span data-i18n="thesis_meta_lezer">Tweede lezer <b>Prof. dr. Karolien Poels</b></span></p>
             <p class="tags"><span data-i18n="kw_misinfo">Misinformatie</span> <span data-i18n="kw_conspiracy">Complotdenken</span> <span data-i18n="kw_posttruth">Post-truth</span> <span data-i18n="kw_epistemic">Epistemisch vertrouwen</span> <span data-i18n="kw_medialit">Mediawijsheid</span></p>
           </div>
-          <div class="btn-row"><a href="assets/thesis-de-macht-van-misleiding.pdf" target="_blank" rel="noopener" class="btn btn-line"><span data-i18n="thesis_btn_read">Lees de masterproef</span></a><button type="button" class="btn btn-line ref-promotor-knop" data-ref="ref-promotor"><span class="q" aria-hidden="true">“</span><span data-i18n="ref_promotor_btn">Citaat van mijn promotor</span></button></div>
+          <div class="btn-row"><a href="hub/thesis/" class="btn btn-line"><span data-i18n="thesis_btn_read">Meer details</span></a><button type="button" class="btn btn-line ref-promotor-knop" data-ref="ref-promotor"><span class="q" aria-hidden="true">“</span><span data-i18n="ref_promotor_btn">Citaat van mijn promotor</span></button></div>
         </div>
       </div>
       </div></div>

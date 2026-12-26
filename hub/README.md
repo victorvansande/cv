@@ -57,12 +57,23 @@ zo dat elke rij vol is: bij 13 projecten 4 groot en 9 klein, bij 14 worden dat e
 dan 6 en 9. Dit gebeurt ook na elke filter. In `index.html` staan die klassen zoals ze met alle
 projecten uitkomen, voor wie geen script heeft: pas ze aan als er een project bijkomt.
 
-`thesis/index.html` is een kopie van `visualisatie/macht-van-misleiding.html` uit de repo Thesis,
-die zelf geen GitHub Pages heeft. Enkel de kop is aangepast (tekenset, viewport, noindex) en de
-lettertypes (Archivo en IBM Plex Mono) staan zelf gehost in `thesis/fonts/` in plaats van bij
-Google Fonts. Wie de visualisatie in Thesis aanpast, kopieert ze hier opnieuw, maar
-sinds 26 dec 2026 staan er hier vijf verbeteringen in de tekst die in Thesis nog ontbreken (zie het
-commentaar bovenaan het bestand).
+`thesis/index.html` begon als kopie van `visualisatie/macht-van-misleiding.html` uit de repo Thesis,
+maar staat sinds 26 dec 2026 los daarvan (Victors vraag): **kopieer ze niet opnieuw**. De pagina is
+nu in de stijl van het cv, met de menubalk, de balk op gsm, de voettekst en het script van de hub
+(`../style.css`, `../main.js`), het palet van de masterproef (`g-urbex`) en de lettertypes van de
+site. In de tekst staan vijf verbeteringen die in Thesis nog ontbreken (zie het commentaar bovenaan
+het bestand). Goed om te weten:
+
+- De knop "Meer details" bij de masterproef op het cv leidt hierheen, en de naam in de menubalk
+  terug naar `#masterproef`. De volledige masterproef staat achter "Download de masterproef" in de
+  menubalk (op gsm enkel het icoon).
+- Enkel in het Nederlands, dus geen taalkeuze in de balk. Licht of donker, contrast, tekstgrootte en
+  minder beweging volgen het cv.
+- Vanaf 901 px staat de titel van elk deel links en de tekst rechts, en een grafiek net zo: titel,
+  legende en uitleg links, de grafiek rechts. De kleuren van de grafieken (`--neg`, `--pos`,
+  `--mark`) staan bij het palet bovenaan de css.
+- De grafiek van de steekproef blijft staan terwijl je scrolt. Op gsm en tablet staat ze boven de
+  tekst en is ze lager (`hoogteVak`), zodat de stap eronder leesbaar blijft.
 
 `sleeper/index.html` is een demo van de slaaptracker (Victors vraag, dec 2026; sinds 21 dec 2026
 heet ze ook in de demo zelf "slaaptracker", eerst stond daar het logo van de echte app, "slaap van
@@ -128,10 +139,10 @@ boven" (`.naar-boven`, pas zichtbaar na anderhalve schermhoogte; main.js onderaa
 met lichte tekst zoals op het cv, hoeken `--r-m`. De voettekst heeft onderaan 96 px extra ruimte,
 anders lag de linkse knop over de naam. Het cv heeft dezelfde knop "Naar boven".
 
-De drie demo's hebben een weg terug naar de hub, "← Alle projecten" (`.naar-hub`, naar `../`): op
-`sleeper/` en `fitness/` een vaste pil linksonder in de kleuren van de demo (op `fitness/` valt ze
-op gsm weg tijdens een training, want daar staat dan "Eindig training"), op `thesis/` een link
-boven de kopregel (een vaste pil lag daar over de cijfers). Ze verdwijnen bij het afdrukken. Een
+De demo's `sleeper/` en `fitness/` hebben een weg terug naar de hub, "← Alle projecten" (`.naar-hub`, naar `../`): een
+vaste pil linksonder in de kleuren van de demo (op `fitness/` valt ze op gsm weg tijdens een
+training, want daar staat dan "Eindig training"). `thesis/` heeft sinds 26 dec 2026 de menubalk van
+de hub. De pillen verdwijnen bij het afdrukken. Een
 nieuwe demo krijgt er ook een. In de gsm op de hub valt de pil weg (een scriptje eronder): daar
 opende ze de hub nog eens in het toestel.
 

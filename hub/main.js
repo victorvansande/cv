@@ -7,7 +7,7 @@
    (filters, gsm-venster), moet dus kunnen ontbreken. */
 (function () {
   'use strict';
-  var d = document.documentElement;
+  var d = document.documentElement, hier = document.currentScript.src; // ook thesis/ laadt dit bestand, een map dieper
   var gedeeld = window.gedeeld, zetAdres = gedeeld.zetAdres; // ../overgang.js
   function overgang(fn) { if (!gedeeld.geenBeweging() && 'startViewTransition' in document) document.startViewTransition(fn).ready.catch(function () {}); else fn(); }
 
@@ -328,7 +328,7 @@
     if (!el || !maand) return;
     el.textContent = (taal === 'en' ? 'Last updated ' : 'Laatst bijgewerkt ') + MND[taal][maand.m - 1] + ' ' + maand.j + '.';
   }
-  fetch('../bijgewerkt.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (b) {
+  fetch(new URL('../bijgewerkt.json', hier), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (b) {
     var m = b && /^(\d{4})-(\d{2})$/.exec(b.maand || '');
     if (!m) return;
     maand = { j: +m[1], m: +m[2] };
@@ -348,9 +348,9 @@
        er sindsdien geen stap bijkwam, anders bleef je op deze pagina. */
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      var hier = document.querySelector('.onderbalk [aria-current]');
-      hier.removeAttribute('aria-current'); a.setAttribute('aria-current', 'page');
-      zetTerug = function () { a.removeAttribute('aria-current'); hier.setAttribute('aria-current', 'page'); zetTerug = null; };
+      var nu = document.querySelector('.onderbalk [aria-current]'); // op thesis/ is er geen
+      if (nu) nu.removeAttribute('aria-current'); a.setAttribute('aria-current', 'page');
+      zetTerug = function () { a.removeAttribute('aria-current'); if (nu) nu.setAttribute('aria-current', 'page'); zetTerug = null; };
       setTimeout(function () { if (zetTerug) zetTerug(); }, 4000); // de pagina kwam niet, bijvoorbeeld zonder netwerk
       var weg = function (u) { return u.split(/[?#]/)[0]; };
       if (stappen > 1 && history.length === stappen && weg(document.referrer) === weg(a.href)) { e.preventDefault(); history.back(); }
