@@ -562,7 +562,7 @@ uitzonderingen staan daar met hun reden.
   instellingen. Zet er geen knop terug.
 - **Lijniconen voor beschikbaarheid, regio en rol in de hero** (26 dec 2026, Victors keuze A uit een
   derde reeks): een kalender, de pin van Contact en een hand met een munt, uit Streamline Flex, in
-  het goud van de hero. Zo opent en sluit de site met één familie iconen. De drie regels staan op
+  het goud van de hero. Zo opent en sluit de site met één familie iconen. De regels staan op
   elk scherm onder elkaar, dus het pilletje ertussen is hier weg. Afgewezen uit de eerste twee
   reeksen: schijven, rijtjes pillen, silhouetten, letters uit zijn naam (V als vinkje), tekens uit
   de zoeker van een camera en codes (5/5, 2200, €€€). Niet gekozen uit de derde: gekleurd glas (B),

@@ -76,7 +76,13 @@ het bestand). Goed om te weten:
   zijn, en de PDF is er enkel in het Nederlands. Licht of donker, contrast, tekstgrootte en minder
   beweging volgen het cv.
 - Vanaf 901 px staat de titel van elk deel links en de tekst rechts, en een grafiek net zo: titel,
-  legende en uitleg links, de grafiek rechts. De kleuren van de grafieken (`--neg`, `--pos`,
+  legende en uitleg links, de grafiek rechts. **Alles rechts begint op dezelfde lijn** (kolom 6 van
+  12), ook de tweede van twee grafieken, het rekenblad en de beperkingen, en de labels in een grafiek
+  beginnen links op die lijn (26 dec 2026, Victors vraag).
+- Wat een grafiek al toont, staat niet nog eens in een tabel of bijschrift: de tabellen bij Fig. 1 en
+  11, de formule van het rekenblad en de foutenmarge zijn daarom weg (zelfde dag, Victors vraag om te
+  schrappen wat te gedetailleerd is). Zet ze niet terug.
+- De kleuren van de grafieken (`--neg`, `--pos`,
   `--mark`) staan bij het palet bovenaan de css.
 - De grafiek van de steekproef blijft staan terwijl je scrolt. Op gsm en tablet staat ze boven de
   tekst en is ze lager (`hoogteVak`), zodat de stap eronder leesbaar blijft.

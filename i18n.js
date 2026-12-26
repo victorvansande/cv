@@ -31,6 +31,7 @@ window.I18N = {
 
     /* hero */
     hero_eyebrow: `Available full-time`,
+    hero_master: `Master in Communication Studies`,
     hero_role: `I write, design and organise.`,
     hero_zoek: `<span class="hero-kop">I am looking for a role as</span> a <b>communications or PR officer</b>, <b>content creator</b> or <b>event coordinator</b>, preferably in culture, media or at an agency.`,
     lint_txt: `Let’s work together`,

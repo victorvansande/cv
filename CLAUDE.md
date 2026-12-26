@@ -468,7 +468,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   hij de uitsnede. In de pil laadt een webp van 480 of 800 px (`assets/photos/m/victor-profiel-*`,
   zo'n 65 KB lichter), pas bij het vergroten de volledige jpg. Vervang je het, maak dan ook die twee
   webp's opnieuw, hoog `?v=` in main.js op en maak de PDF's en `og.js` opnieuw.
-- **Beschikbaarheid, regio en rol** (`.hero-onder`, na de h1): drie regels (`.ho-regel`) met een
+- **Beschikbaarheid, regio, rol en master** (`.hero-onder`, na de h1): vier regels (`.ho-regel`;
+  de master sinds 26 dec 2026, Victors vraag om een derde punt onder "Voltijds beschikbaar") met een
   lijnicoon uit Streamline Flex, zoals bij Contact (Victors keuze A, 26 dec 2026). Op gsm en tablet
   onder de naam, op de pc de derde kolom, op een laag scherm rechts, op een
   liggende gsm onder de tekst. De vertaalsleutel staat op de span binnenin, niet op `.ho-regel`,

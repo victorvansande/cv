@@ -1952,10 +1952,10 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title { text-wrap: balance; }
 /* Een hoog scherm: elke kolom begint onder een letter van VAN SANDE, de V, de S en de D. De maten
    zijn dus keren --nf. Op een smal venster schuift de derde wat op, zodat haar regels heel blijven. */
 @media (min-width: 1181px) and (min-height: 780px), (min-width: 901px) and (min-height: 780px) and (orientation: landscape) {
-  .hb > .hero { grid-template-columns: calc(var(--nf) * 1.669) min(var(--nf) * 1.42, 100% - var(--nf) * 1.669 - 14.5rem) minmax(0, 1fr); column-gap: 0; }
+  .hb > .hero { grid-template-columns: calc(var(--nf) * 1.669) min(var(--nf) * 1.42, 100% - var(--nf) * 1.669 - 16.4rem) minmax(0, 1fr); column-gap: 0; }
   .hb > .hero .hero-lead { grid-area: 2 / 1; align-self: start; padding-right: calc(var(--nf) * .14); }
   .hb > .hero .hero-zoek { grid-area: 2 / 2; align-self: start; padding-right: calc(var(--nf) * .16); }
-  .hb > .hero > .hero-onder { grid-area: 2 / 3; }
+  .hb > .hero > .hero-onder { grid-area: 2 / 3; white-space: nowrap; }
   .hero-kop, .hero-onder { --hk: min(1.7rem, var(--nf) * .086); }
   .hero-onder .ho-regel:first-child { margin-bottom: 8px; color: var(--g-ink); font: 800 var(--hk)/1.1 var(--font-head); letter-spacing: .01em; text-transform: uppercase; }
   .hero-onder .ho-regel:first-child .cl-ico { display: none; }
@@ -1966,7 +1966,7 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title { text-wrap: balance; }
   .hb { --nf: calc((min(var(--wrap), 100vw - 16px) - 2 * var(--gutter)) * .147 - 5px); --nt: calc(var(--kader) - var(--onder) - var(--nf) * 1.72); }
   .hb > .hero { padding-top: clamp(64px, 14svh, 120px); }
   .hb > .hero > .hero-name { grid-column: 1 / span 8; }
-  .hb > .hero > .hero-side { display: block; grid-column: 8 / span 5; grid-row: 1; padding-bottom: 6.6rem; }
+  .hb > .hero > .hero-side { display: block; grid-column: 8 / span 5; grid-row: 1; padding-bottom: 8.2rem; }
   .hb > .hero .hero-lead { max-width: 46ch; font-size: var(--t-kop); text-wrap: pretty; }
   .hb > .hero .hero-zoek { margin-top: 16px; max-width: 46ch; text-wrap: pretty; }
   .hb > .hero > .hero-onder {
