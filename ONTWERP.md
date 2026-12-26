@@ -319,6 +319,10 @@ uitzonderingen staan daar met hun reden.
   van cv en hub, en na "404". Het staat stil. Een pil die openschuift en de naam onthult, is
   overwogen en niet gebouwd: er is al genoeg beweging, en een naam die je eerst moet onthullen,
   werkt op een cv tegen je.
+- **Het pilletje als scheiding tussen twee feiten op één regel** (26 dec 2026, Victors vraag, eerst
+  een punt): in de hero tussen beschikbaarheid en regio, en op de strook van de masterproef tussen
+  de twee kerncijfers. Breekt de regel op een smal scherm, dan valt het pilletje weg en begint het
+  tweede feit op een eigen regel.
 - **Nooit het kernwoord schuin als accent** (21 dec 2026, Victors vraag: "een echte ai-tell. Zo
   een woord in het schuin zetten. Doe dit nooit. Zonder oogt bovendien ook strakker"). Eerst had
   elke ondertitel één schuin woord ("Ruim tien jaar engagement"); nu staan ze in één stijl. Gewone

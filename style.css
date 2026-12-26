@@ -567,10 +567,11 @@ ul { padding: 0; list-style: none; }
 /* beschikbaarheid en regio naast elkaar, met het pilletje uit het logo ertussen, en de rol eronder:
    de langste regel sluit aan op de naam (25 dec 2026). Past het niet, dan gaat de regio in haar geheel naar de volgende regel:
    het pilletje valt dan links buiten het vak, en de clip-path laat het weg */
-.hero-onder { display: flex; flex-wrap: wrap; column-gap: 1.7em; clip-path: inset(0); }
+.hero-onder, .mp-onder { display: flex; flex-wrap: wrap; column-gap: 1.7em; clip-path: inset(0); }
 .hero-onder > :last-child { flex-basis: 100%; }
-.hero-onder > :nth-child(2) { position: relative; }
-.hero-onder > :nth-child(2)::before {
+/* de kerncijfers op de strook van de masterproef gaan net zo (26 dec 2026, Victors vraag) */
+.hero-onder > :nth-child(2), .mp-onder > :nth-child(2) { position: relative; }
+.hero-onder > :nth-child(2)::before, .mp-onder > :nth-child(2)::before {
   content: ""; position: absolute; right: calc(100% + .7em); top: calc(50% + .03em); translate: 0 -50%;
   width: .3em; height: .7em; border-radius: .1em;
   background: linear-gradient(90deg, var(--g-acc2), var(--g-acc));
@@ -1094,7 +1095,7 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
    stond hier de titel nog eens gespiegeld in het water, traag rimpelend, maar
    dat effect was te modern naast de rest van de site (Victor, nov 2026). */
 .mp-onder { margin-top: 12px; font-size: var(--t-basis); color: rgb(235 237 243 / .72); letter-spacing: .01em; }
-.mp-punt { margin: 0 .35em; color: #e8663c; }
+.mp-onder > :nth-child(2)::before { background: #e8663c; } /* in het accent, zoals bij de trefwoorden */
 
 /* de knop staat rechtsonder op de foto, ook als die open is. Glas zoals de
    menubalk (Victors vraag, nov 2026): een eenvoudig laagje mat glas met een lichte witte tint, zonder rand, reflectie of
@@ -1439,7 +1440,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   .paneel.paneel { background: none; padding: 0; border-radius: 0; }
   .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
   .contact { break-inside: avoid; }
-  .tags span::before, .hero-onder > :nth-child(2)::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
+  :is(.tags span, .hero-onder > :nth-child(2), .mp-onder > :nth-child(2))::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
   .row, .org-head, .contact-list > div, .langs > * { break-inside: avoid; }
   .sec-head, h2, h3, h4 { break-after: avoid; }
   a { color: inherit; }
@@ -2197,7 +2198,7 @@ img.foto-weg { visibility: hidden; }
   .taal-lat i.aan { background: CanvasText; border-color: CanvasText; forced-color-adjust: none; }
   .ess-stip::before { background: GrayText; forced-color-adjust: none; }
   .ess-stip[aria-current="true"]::before { background: Highlight; }
-  .tags span::before, .hero-onder > :nth-child(2)::before { background: CanvasText; forced-color-adjust: none; }
+  :is(.tags span, .hero-onder > :nth-child(2), .mp-onder > :nth-child(2))::before { background: CanvasText; forced-color-adjust: none; }
 }
 
 /* ---------- Ontwikkelen: de opening ----------
