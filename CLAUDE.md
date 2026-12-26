@@ -293,7 +293,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   `.tags` meer). Vanaf 901 px eindigen beide kolommen op dezelfde lijn: de laatste rij van
   `.langs` heeft onderaan even veel ruimte als een regel van de lijst, zie de css bij
   `.over-rechts`.
-- **Koppen**: geen niveau overslaan. Onder een sectietitel (h2) staan de rijen van Opleiding en
+- **Koppen**: geen niveau overslaan, en geen kop voor de h1: de opschriften in het instellingenpaneel
+  zijn gewone regels (`.set-kop`, 26 dec 2026). Tekst enkel voor schermlezers krijgt de klasse `.vh`. Onder een sectietitel (h2) staan de rijen van Opleiding en
   KSA als h3; enkel bij Gekkoo, waar de organisatie al een h3 is, zijn de rollen h4. De css (`.row
   :is(h3, h4)`) geeft ze dezelfde opmaak.
 - **Strepen**: geen lijn onder het laatste item van een opsomming (css onderaan "Geen streep na
@@ -817,9 +818,13 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 
 ## Openstaande punten
 
-**Op 1 januari 2027** klopt een deel van de tekst niet meer: Victors rol bij Gekkoo loopt tot en
-met 31 december 2026 (zijn vraag van 21 dec 2026: dat vermelden). Vraag hem dan wat er komt, en
-pas samen aan (Nederlands en Engels): de regel onder de naam (`tldr_role_val`, `hero_eyebrow`),
+**Klaar voor 1 januari 2027** (26 dec 2026, Victors akkoord): `python3 tools/januari.py` past alles
+hieronder in één keer aan (eerst met `--proef`); daarna de PDF's en de linkafbeelding opnieuw maken,
+nakijken, en het script en dit stuk verwijderen. Heeft Victor intussen een nieuwe job, dan eerst de
+teksten in het script aanpassen. Wie voor die tijd een van die teksten wijzigt, past het script mee
+aan. Waarover het gaat: Victors rol bij Gekkoo loopt tot en
+met 31 december 2026 (zijn vraag van 21 dec 2026: dat vermelden). Samen aan te
+passen (Nederlands en Engels): de regel onder de naam (`tldr_role_val`, `hero_eyebrow`),
 "Huidige werkgever" (`job_eyebrow`), "mijn huidige werkgever" bij de citaten en in het venster met
 de referentie (`ess_citaat_wie`, `ref_gk_intro`), de tekst van de rol en de inleiding van Ervaring
 in de tegenwoordige tijd (`gekkoo_role1_p`, `exp_lead`), "Vanaf januari 2027" bij Contact

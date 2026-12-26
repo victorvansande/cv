@@ -60,7 +60,9 @@ projecten uitkomen, voor wie geen script heeft: pas ze aan als er een project bi
 `thesis/index.html` is een kopie van `visualisatie/macht-van-misleiding.html` uit de repo Thesis,
 die zelf geen GitHub Pages heeft. Enkel de kop is aangepast (tekenset, viewport, noindex) en de
 lettertypes (Archivo en IBM Plex Mono) staan zelf gehost in `thesis/fonts/` in plaats van bij
-Google Fonts. Wie de visualisatie in Thesis aanpast, kopieert ze hier opnieuw.
+Google Fonts. Wie de visualisatie in Thesis aanpast, kopieert ze hier opnieuw, maar
+sinds 26 dec 2026 staan er hier vijf verbeteringen in de tekst die in Thesis nog ontbreken (zie het
+commentaar bovenaan het bestand).
 
 `sleeper/index.html` is een demo van de slaaptracker (Victors vraag, dec 2026; sinds 21 dec 2026
 heet ze ook in de demo zelf "slaaptracker", eerst stond daar het logo van de echte app, "slaap van

@@ -46,7 +46,7 @@ window.I18N = {
     card_design_h: `Design &amp; digital content`,
     card_design_p: `Web design, visual identity, photography and film. I work an idea out into images myself, and often into the interface those images end up in, such as this site and <a class="web-link" href="https://ksaherentals.be" target="_blank" rel="noopener">ksaherentals.be&nbsp;<span class="web-pijl" aria-hidden="true">↗</span></a>.`,
     card_lead_h: `Leadership &amp; organisation`,
-    card_lead_p: `I spent over ten years in a leadership role in a youth movement, seven of them as head leader of a team of around twenty leaders. Along the way I also organised dozens of events.`,
+    card_lead_p: `I spent ten years in a leadership role in a youth movement, seven of them as head leader of a team of around twenty leaders. Along the way I also organised dozens of events.`,
     designs_toggle_open: `Design work`,
     designs_toggle_sub: `Infographics, a brochure, a showreel, presentations and papers`,
     hub_titel: `Sites and apps`,

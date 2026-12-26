@@ -848,8 +848,9 @@ uitzonderingen staan daar met hun reden.
   klik erop klapt ze ook open. De knop blijft. Geen beweging in rust (enkel het lint loopt
   vanzelf).
 - **Cijfers van de masterproef** (dec 2026, Victors vraag): "241 respondenten" en "18–65 jaar"
-  zeiden niets over de resultaten. Bij 18–65 staat sinds 26 dec 2026 "leeftijd van de Vlaamse
-  respondenten": met "jaar, Vlaanderen" was niet duidelijk over wie het ging (Victors vraag). Het label in
+  zeiden niets over de resultaten. Sinds 26 dec 2026 staat er 18–64 met "leeftijd van de
+  Vlaamse respondenten": met "jaar, Vlaanderen" was niet duidelijk over wie het ging (Victors vraag), en
+  18–65 was de grens om mee te doen, terwijl de oudste respondent 64 was (masterproef, bij figuur 13). Het label in
   het opengeklapte deel is "Onderzoek · UAntwerpen" (zelfde dag, zijn vraag); op de dichte strook blijft het
   "Masterproef", zodat duidelijk is wat er openklapt.
   De knop op de foto volgt: "Bekijk het onderzoek" en "Klap het onderzoek dicht". "Lees de masterproef"

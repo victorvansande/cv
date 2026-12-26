@@ -288,7 +288,7 @@ ul { padding: 0; list-style: none; }
   text-decoration: none; color: var(--c-ink); transition: border-color .2s;
 }
 :root[data-mode="light"] .nav-cv { --nav-ico: color-mix(in oklab, var(--nav-acc, var(--c-ink)) 80%, #000); }
-.nav-cv span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nav-cv span, .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nav-cv svg { color: var(--nav-ico, var(--nav-acc, currentColor)); transition: color .9s var(--ease-kleur); }
 /* Downloaden (24 dec 2026, Victors vraag: zoals de andere knoppen in de menubalk). Bij hover zakt
    enkel het pijltje een tikje; bij een klik valt het in het bakje, het bakje veert even mee en een
@@ -391,11 +391,12 @@ ul { padding: 0; list-style: none; }
 /* Tekst in het paneel in --c-soft en niet gedempter (dec 2026): op glas over de donkere
    hero haalde een gedempte tint in licht maar 2,1 tot 3,5:1. Samen met een iets dichter
    glas (82 % licht, 78 % donker) blijft het op elke foto boven 4,5:1. */
-.settings-pop h4 {
+/* geen kop (h4) maar een gewone regel: het paneel staat voor de h1 (26 dec 2026) */
+.settings-pop .set-kop {
   font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
   color: var(--c-soft); margin: 0 0 8px;
 }
-.settings-pop h4:not(:first-child) { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgb(var(--c-edge) / .1); }
+.settings-pop .set-kop:not(:first-child) { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgb(var(--c-edge) / .1); }
 .a11y-row, .zoom-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 14.4px; cursor: pointer; }
 .a11y-row input { position: absolute; opacity: 0; pointer-events: none; }
 /* De schakelaars, naar SquishSwitch van React Bits (23 dec 2026, Victors keuze na een demo op
