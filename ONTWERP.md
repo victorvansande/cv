@@ -663,7 +663,7 @@ uitzonderingen staan daar met hun reden.
 - **Zwevende knoppen tegen de rand van de inhoud** (Victors keuze 2, dec 2026, op cv en hub): op
   een groot scherm stonden ze tegen de rand van het scherm, ver buiten het blikveld. Ze dragen ook
   een tint dieper dan de achtergrond, in dezelfde kleur, zodat ze iets meer opvallen. Niet
-  gekozen: "Mijn cv" in de menubalk van de hub (1) en oplichten bij terug scrollen (3).
+  gekozen: "Mijn cv" in de menubalk van de hub (1, later toch even gebouwd) en oplichten bij terug scrollen (3).
 - **Naar boven tijdens het uitglijden** (24 dec 2026, Victors vraag): op een iPhone stopt een tik
   tijdens het uitglijden van de pagina enkel het scrollen, zonder klik. De knop reageert daarom
   ook op het loslaten van de vinger (cv en hub).
@@ -714,14 +714,14 @@ uitzonderingen staan daar met hun reden.
   onder); de streep onder de intro scheidt de kaarten. En "Open de app" staat bij twee kaarten
   naast elkaar op dezelfde hoogte.
 - **Hub en portfolio verwijzen naar elkaar** (23 dec 2026, Victors vraag en akkoord op een
-  voorbeeld): op de pc een tweede knop in de menubalk, op gsm een link onder de inleiding. Een
+  voorbeeld): op de pc een knop in de menubalk, op gsm een link onder de inleiding. Een
   vijfde knop in de balk op gsm duwde het zonnetje uit beeld.
-- **Terug naar het cv in de menubalk van hub en portfolio** (23 dec 2026, Victors vraag; hij liet
-  de keuze aan mij): een knop "← Mijn cv" zoals de taalkeuze, niet de tekstlink "← Terug naar cv",
-  want een kader leest meteen als iets om op te klikken. De naam linkte al naar het cv, maar dat
-  ziet niet iedereen. Sinds 26 dec 2026 staat er ook een eenvoudig pijltje voor de naam zelf, in het
-  accent van de pagina, en is het kleine "Victor Van Sande" boven de grote titel weg (Victors vraag):
-  zijn naam stond er twee keer vlak onder elkaar.
+- **Terug naar het cv in de menubalk van hub en portfolio** (26 dec 2026, Victors vraag): een
+  eenvoudig pijltje voor de naam zelf, in het accent van de pagina. De naam linkte al naar het cv,
+  maar dat ziet niet iedereen. Tot dan stond rechts een knop "← Mijn cv" (sinds 23 dec): die is
+  weg, want twee terugpijlen in één balk zeiden hetzelfde (Victors akkoord). Ook is het kleine
+  "Victor Van Sande" boven de grote titel weg (Victors vraag): zijn naam stond er twee keer vlak
+  onder elkaar.
 - **De hub: vier projecten groot, de rest per drie** (24 dec 2026, Victors keuze A uit twee
   voorbeelden). Op een pc van 1440 × 900 ging de pagina van 6,6 naar 4,4 schermen. Eerst stonden
   dertien grote kaarten onder elkaar, per twee, met om de zoveel een brede. Nu openen Orbit, Kwick

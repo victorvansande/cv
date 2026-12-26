@@ -148,24 +148,20 @@ button { font: inherit; color: inherit; }
 .taal button:hover { color: var(--ink); }
 .taal button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 
-/* Terug naar het cv, in de menubalk (23 dec 2026, Victors vraag): de naam linkt er ook
-   naartoe, maar dat ziet niet iedereen. Dezelfde vorm als de taalkeuze en het zonnetje.
-   Op gsm staat het cv sinds 24 dec 2026 in de balk onderaan ("Gsm", onderaan dit bestand). */
-.naar-cv {
+/* Wisselen tussen de hub en de portfolio (23 dec 2026, Victors vraag): boven 700 px een knop in
+   de balk, in de vorm van de taalkeuze en het zonnetje, op gsm in de balk onderaan ("Gsm",
+   onderaan dit bestand). Ernaast stond tot 26 dec 2026 "← Mijn cv": het pijltje voor de naam
+   doet hetzelfde. */
+.naar-ander {
   position: relative; display: inline-flex; align-items: center; height: 36px; padding: 0 12px;
   border: 1px solid var(--line); border-radius: var(--r-s); margin-right: 4px;
   font: 500 var(--t-ui)/1 var(--f-tekst); color: var(--ink); text-decoration: none; white-space: nowrap;
   transition: border-color .2s ease;
 }
-.naar-cv::after { content: ""; position: absolute; inset: -5px -3px; } /* raakvlak van 44 px */
-.naar-cv:hover { border-color: var(--dim); }
-.naar-cv-pijl { margin-right: 6px; transition: translate .2s ease; } /* geen gap: tussen "Mijn" en "cv" staat al een spatie */
-.naar-cv:hover .naar-cv-pijl { translate: -2px 0; }
-/* de tekst 1 px hoger: een regel wordt gecentreerd met ruimte voor stokken en staarten,
-   en "cv" heeft er geen, dus stond het 1,4 px te laag in zijn kader (Victor zag het) */
-.naar-cv > span { position: relative; top: -1px; }
-/* Wisselen tussen de hub en de portfolio (23 dec 2026, Victors vraag): boven 700 px een
-   tweede knop in de balk, op gsm in de balk onderaan. */
+.naar-ander::after { content: ""; position: absolute; inset: -5px -3px; } /* raakvlak van 44 px */
+.naar-ander:hover { border-color: var(--dim); }
+/* de tekst 1 px hoger: een regel wordt gecentreerd met ruimte voor stokken en staarten */
+.naar-ander > span { position: relative; top: -1px; }
 .naar-ander-pijl { margin-left: 6px; transition: translate .2s ease; }
 .naar-ander:hover .naar-ander-pijl { translate: 2px 0; }
 /* Eén regel voor de hele site (24 dec 2026): het pijltje van een link schuift bij hover 2 px in
@@ -174,7 +170,7 @@ button { font: inherit; color: inherit; }
 @media (hover: hover) {
   .gv-knop:hover > span[aria-hidden] { translate: 2px -2px; }
 }
-:is(.naar-cv, .modus, .taal button, .gv-sluit):active { scale: .97; }
+:is(.naar-ander, .modus, .taal button, .gv-sluit):active { scale: .97; }
 @media (prefers-reduced-motion: reduce) { .gv-knop > span[aria-hidden], .merk-pijl { transition: none; } }
 .modus {
   width: 40px; height: 36px; padding: 0; display: grid; place-items: center;
@@ -758,7 +754,7 @@ picture > source { display: none; }
   body { line-height: 1.55; }
 
   /* ---- 1. De balken ---- */
-  .naar-cv, .terug, .naar-boven { display: none; }
+  .naar-ander, .terug, .naar-boven { display: none; }
   /* dezelfde grootte als de naam in de menubalk van het cv, zodat hij bij de overgang niet verspringt */
   .merk { font-size: min(1.2rem, (100vw - 2 * var(--gutter) - 134px) / 9.1); }
   .onderbalk {
