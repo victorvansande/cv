@@ -673,7 +673,9 @@ uitzonderingen staan daar met hun reden.
   lichtpunten. Eerder niet gekozen: cijfers als venster, een strook, lamellen, een mozaïek in één
   tint, een schuin vlak, enkel letters, een groot donker beeld, het getal in punten, "Half blad,
   half scherm", een lijntekening, "Drie stapels" en een "Inhoudstafel" (botst met D4). Daarvoor
-  stond er een waaier van vijf kaartjes, die Victor verouderd vond.
+  stond er een waaier van vijf kaartjes, die Victor verouderd vond. **Bij hover** kleurt de hele
+  kaart met de Grainient, zoals elke andere knop, en schuift het pijltje 8 px op (26 dec 2026,
+  Victors vraag: met enkel een pijltje dat 3 px verschoof, zag hij op de donkere kaart bijna niets).
 - **Portfolio blijft ingeklapt** (D4, nov 2026): het voorstel om de galerij standaard open te
   zetten is afgewezen. Sinds dec 2026 staat het werk op een eigen pagina, dus ook dan neemt het op
   het cv geen plaats in.

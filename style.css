@@ -961,7 +961,9 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 .luik-s { grid-area: 2 / 1 / 3 / 3; font-size: var(--t-ui); line-height: 1.4; text-wrap: pretty; }
 .luik-pijl { grid-area: 1 / 3 / 3 / 4; align-self: center; margin-left: 16px; font-size: 1.4rem; line-height: 1; transition: transform .35s var(--ease); }
 .luik:focus-visible { outline-offset: 3px; }
-@media (hover: hover) { .luik:hover .luik-pijl { transform: translateX(3px); } }
+/* bij hover de Grainient van elke knop (verderop) en een pijltje dat duidelijk opschuift: eerst
+   verschoof enkel het pijltje 3 px, en dat zag Victor op de donkere kaart niet (26 dec 2026) */
+@media (hover: hover) { .luik:hover .luik-pijl { transform: translateX(8px); } }
 @media (prefers-reduced-motion: reduce) { .luik-pijl { transition: none; } }
 @media (max-width: 1000px) { .luik { padding: 16px; } .luik-txt strong { font-size: 2rem; } }
 
@@ -1578,7 +1580,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
    overflow: hidden blijft dat raakvlak werken. De min en de plus bij Tekstgrootte
    doen sinds 24 dec 2026 ook mee (Victors vraag): het paneel hoort bij geen sectie,
    dus ze nemen het accent van het hoofdstuk in beeld, zoals het zonnetje ernaast. */
-.btn, .doc-btn, .ref-citeer, .zoom-btn {
+.btn, .doc-btn, .ref-citeer, .zoom-btn, .luik {
   position: relative; isolation: isolate;
   --gr-diep: color-mix(in oklab, var(--g-acc) 68%, #000);
   --gr-licht: color-mix(in oklab, var(--g-acc) 70%, #fff);
@@ -1587,11 +1589,11 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   /* Eén tempo voor elke knop: snel in (0,14 s, bij hover hieronder), trager uit (0,3 s). */
   transition: background-color .3s var(--ease-hover), color .3s var(--ease-hover), border-color .3s var(--ease-hover);
 }
-:root[data-mode="light"] :is(.btn, .doc-btn, .ref-citeer, .zoom-btn) {
+:root[data-mode="light"] :is(.btn, .doc-btn, .ref-citeer, .zoom-btn, .luik) {
   --gr-diep: color-mix(in oklab, var(--g-acc) 76%, #000);
   --gr-licht: color-mix(in oklab, var(--g-acc) 82%, #fff);
 }
-:is(.btn, .doc-btn, .ref-citeer, .zoom-btn)::before {
+:is(.btn, .doc-btn, .ref-citeer, .zoom-btn, .luik)::before {
   /* Het verloop bedekt de rand van 1 px mee. Binnen de rand droeg het de afronding van de
      buitenkant (6 px in plaats van 5 px), en in elke hoek bleef een donker sikkeltje over. */
   content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none;
@@ -1606,9 +1608,11 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   background-blend-mode: soft-light, normal;
 }
 @media (hover: hover) {
-  :is(.btn, .doc-btn, .ref-citeer, .zoom-btn:not(:disabled)):hover { color: var(--g-bg); border-color: var(--gr-diep); transition-duration: .14s; }
-  :is(.btn, .doc-btn, .ref-citeer, .zoom-btn:not(:disabled)):hover::before { opacity: 1; transition-duration: .14s; }
+  :is(.btn, .doc-btn, .ref-citeer, .zoom-btn:not(:disabled), .luik):hover { color: var(--g-bg); border-color: var(--gr-diep); transition-duration: .14s; }
+  :is(.btn, .doc-btn, .ref-citeer, .zoom-btn:not(:disabled), .luik):hover::before { opacity: 1; transition-duration: .14s; }
 }
+.luik::before { inset: 0; } /* geen rand om te bedekken */
+:root:not([data-mode="light"]) .luik { --w-a: color-mix(in oklab, var(--g-acc) 80%, #000); } /* lichter, voor de kleine uitleg erop */
 
 /* het sterretje vult zich bij hover, in de kleur van de tekst (Victors vraag, nov 2026) */
 @media (hover: hover) { [data-ref].doc-btn:hover .ref-ster path { fill: currentColor; } }
@@ -2124,6 +2128,7 @@ img.foto-weg { visibility: hidden; }
 @media (forced-colors: active) {
   .fold-chev { padding: 4px; background: Canvas; }
   .luik, .fold > summary { border: 1px solid; } /* de vlakken vallen hier weg */
+  .luik::before { display: none; }
   .a11y-row .sw { border: 1px solid ButtonText; box-sizing: border-box; }
   .a11y-row .sw::after { left: 2px; top: 2px; background: ButtonText; forced-color-adjust: none; }
   .a11y-row input:checked + .sw { background: Highlight; border-color: Highlight; forced-color-adjust: none; }

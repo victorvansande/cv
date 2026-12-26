@@ -306,8 +306,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   tellers, geen citaten die vanzelf wisselen, geen golf in de knoppen. Zie ONTWERP.md, hoofdstuk 1
   en 4.
 - **Knoppen: het korrelige verloop bij hover** ("Grainient", css onder die naam). Elke klikbare
-  knop in een sectie (`.btn`, `.doc-btn`, de referentieknoppen, `.ref-citeer`, en de min en de
-  plus bij Tekstgrootte, `.zoom-btn`) krijgt bij hover een verloop uit tinten van het accent van
+  knop in een sectie (`.btn`, `.doc-btn`, de referentieknoppen, `.ref-citeer`, de twee kaarten
+  onderaan Portfolio, `.luik`, en de min en de plus bij Tekstgrootte, `.zoom-btn`) krijgt bij hover een verloop uit tinten van het accent van
   zijn sectie (`--gr-diep`, `--g-acc`, `--gr-licht`, gemengd in oklab), met grijze korrel als
   bovenste laag in soft-light, alles in één `::before` (de `::after` van `.doc-btn` is haar
   raakvlak van 44 px). Het loopt zacht in en staat dan stil. Bij knoppen met een rand van 1 px
