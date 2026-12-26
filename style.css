@@ -1849,22 +1849,22 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title { text-wrap: balance; }
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(to bottom, rgb(19 17 17 / 0) calc(var(--nt) + var(--nf) * .8), var(--g-bg) calc(var(--nt) + var(--nf) * 1.85));
 }
-/* De letters: ::before is de fijne lichtrand, ::after het glas. De echte tekst staat er
-   doorzichtig onder, dus selecteren, zoeken en voorlezen blijven werken. De inktkleur als
+/* De letters: ::after is het glas, met een fijne lichtrand erop. De echte tekst staat er
+   doorzichtig onder, dus selecteren, zoeken en voorlezen blijven werken. De rand ligt óp het glas
+   en is dus overal iets lichter dan de letter. Eerst lag hij er los onder, in ::before: rond de
+   heldere letters werd dat een donkerder, halfdoorzichtig zoompje, en de naam leek daar onscherp
+   (26 dec 2026, Victor zag het). De inktkleur als
    onderste laag toont een gewone, lichte naam zolang de foto van het glas er niet is. */
 .hero-naam { color: transparent; }
 .hero-naam::selection { color: var(--g-ink); }
-.hero-name::before, .hero-name::after {
+.hero-name::after {
   content: "VICTOR\A VAN SANDE"; content: "VICTOR\A VAN SANDE" / ""; white-space: pre;
   position: absolute; inset: 0; pointer-events: none; color: transparent;
   -webkit-background-clip: text; background-clip: text;
 }
-.hero-name::before {
-  -webkit-text-stroke: .0095em transparent;
-  background-image: linear-gradient(155deg, rgb(255 250 240 / .8) 0%, rgb(255 240 220 / .28) 38%, rgb(255 240 220 / .16) 60%, rgb(255 246 232 / .6) 100%);
-}
 .hero-name::after {
   --zg: calc(var(--zh) * 1.05); --melk: rgb(239 233 226 / .27); /* hoe mat het glas is */
+  -webkit-text-stroke: .006em rgb(255 248 236 / .32);
   background-color: var(--g-ink); background-repeat: no-repeat;
   background-image: linear-gradient(var(--melk), var(--melk)), url("assets/photos/zon-glas.jpg?v=1");
   background-size: auto, calc(var(--zg) * 4 / 3) var(--zg);
@@ -1872,14 +1872,14 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title { text-wrap: balance; }
 }
 /* hoog contrast (instellingen, Windows) en papier: een gewone, volle naam */
 :root[data-contrast="high"] .hero-naam { color: var(--g-ink); }
-:root[data-contrast="high"] .hero-name::before, :root[data-contrast="high"] .hero-name::after { content: none; }
+:root[data-contrast="high"] .hero-name::after { content: none; }
 /* de zon houdt boven de naam haar eigen kleur en is gedempt vanaf de letters: met een effen
    demping over de hele foto werd ze een dof bruin vlak (26 dec 2026, Victor zag het) */
 :root[data-contrast="high"] .hb-beeld::before {
   background: linear-gradient(to bottom, #fff calc(var(--nt) - var(--nf) * .22), #8a4420 calc(var(--nt) + var(--nf) * .06), #5a2a14 calc(var(--nt) + var(--nf) * .5));
 }
 /* forced-color-adjust: anders legt Windows achter elke regel een vlak, en dat bedekte de tekst onder de naam */
-@media (forced-colors: active) { .hero-name, .hero-naam { color: CanvasText; forced-color-adjust: none; } .hero-name::before, .hero-name::after { content: none; } }
+@media (forced-colors: active) { .hero-name, .hero-naam { color: CanvasText; forced-color-adjust: none; } .hero-name::after { content: none; } }
 
 .hb > .hero {
   grid-row: 2; grid-column: 1; z-index: 1; align-self: end;
@@ -1940,7 +1940,7 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title { text-wrap: balance; }
 }
 @media print {
   .hb-beeld { display: none; } .hb > .hero { width: auto; padding: 0; color: #000; --g-ink: #000; --g-soft: #222; --g-dim: #555; }
-  .hero-naam { color: #000; } .hero-name::before, .hero-name::after { content: none; }
+  .hero-naam { color: #000; } .hero-name::after { content: none; }
 }
 
 /* ---------- Wissel licht en donker: "Eclips" ----------

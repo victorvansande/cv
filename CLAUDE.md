@@ -117,8 +117,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 | `v1/` | het archief, niet op de site |
 
 - **De scripts, in laadvolgorde.** `overgang.js` staat als gewoon script in de kop en is gedeeld
-  met de hub en de portfolio; daarna, met `defer`: `i18n.js` (Engelse teksten), `gsm.js` (de korte
-  versie), `main.js` en `lint.js`. Elk begint met een inhoudstafel of een korte uitleg.
+  met de hub en de portfolio; daarna, met `defer`: `i18n.js` (Engelse teksten), `afbreken.js`
+  (lange woorden, ook op de hub en de portfolio), `gsm.js` (de korte versie), `main.js` en `lint.js`. Elk begint met een inhoudstafel of een korte uitleg.
 - **Wat meer dan één pagina nodig heeft, staat in `window.gedeeld`** (`overgang.js`, sinds 25 dec
   2026): `KORT` en `LIGGEND` (de voorwaarde voor gsm), `webkit`, `geenBeweging()`, `zetAdres()` en
   `tikMeteen()`. Eerst stonden die drie of vier keer uitgeschreven. Zet een nieuwe hulp die ook de
@@ -207,6 +207,13 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   `I18N.enAlt`, de Engelse labels van knoppen zonder tekst in `I18N.enAria` (onderaan `i18n.js`);
   `vertaalLabels()` in `main.js` zet ze bij een taalwissel. Wie een foto of icoonknop toevoegt,
   vult die lijsten aan.
+- **Lange woorden afbreken** (`afbreken.js`, 26 dec 2026, Victors vraag om een gouden middenweg):
+  een samenstelling van minstens twaalf letters breekt op haar naad (event-coördinator), enkel als
+  de regel erboven anders een gat van een zesde of meer laat en de alinea er rustiger van wordt.
+  Nooit `hyphens: auto`. Een nieuw lang woord in een tekst komt in de lijst `NADEN` (en `?v=` van
+  `afbreken.js` omhoog op drie pagina's); wat er niet in staat, blijft heel. Het zachte koppelteken
+  staat enkel in de pagina, nooit in de html of `i18n.js`. In de PDF's breekt niets af, want een
+  systeem voor sollicitaties leest een gebroken woord als twee.
 - **Links naar een andere website** in de tekst (gekkoo.be, ksaherentals.be en, sinds dec 2026,
   ksa.be bij de beschrijving van KSA; sinds nov 2026, Victors vraag) krijgen `class="web-link"` en
   het pijltje een eigen `<span class="web-pijl" aria-hidden="true">↗</span>`, in `index.html` én
@@ -421,7 +428,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   `display: contents` en `.hero` in dezelfde cel) loopt van rand tot rand en is minstens het
   scherm onder de menubalk min 56 px (`--hb-min`). De echte tekst van `.hero-naam` is doorzichtig;
   `.hero-name::after` toont in dezelfde letters `assets/photos/zon-glas.jpg` (een vervaagde versie
-  van de foto, gemaakt met `tools/zon-glas.sh`) en `::before` de lichtrand. **De naam staat dus ook
+  van de foto, gemaakt met `tools/zon-glas.sh`) met een fijne lichtrand op het glas
+  (`-webkit-text-stroke`; los achter de letter gaf die een onscherp zoompje). **De naam staat dus ook
   in `content` in de css**: samen aanpassen. Geen `backdrop-filter`, want dat laat zich niet op
   letters knippen. Alles rekent in `--nf`, de lettergrootte van de naam, op `.hb`: wijzig die daar
   en nooit op `.hero-name`, anders lopen de zon in en achter de letters uiteen. De css schat elke

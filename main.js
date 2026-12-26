@@ -212,7 +212,7 @@
     if (hb) addEventListener("scroll", () => { raf = raf || requestAnimationFrame(schuif); }, { passive: true });
   }
   // Meet nooit iets dat verborgen is: zo'n meting geeft 0, en de tekst komt dan te hoog.
-  const koppen = () => { pasTitels(); lijnKoppen(); heroLijn(); heroVul(); contactLijn(); };
+  const koppen = () => { if (window.afbreken) window.afbreken(); pasTitels(); lijnKoppen(); heroLijn(); heroVul(); contactLijn(); };
   /* Wie via een link naar een sectie komt, of op gsm vanaf de portfolio of de hub: pas tonen
      als alles op zijn plaats staat (.komt-aan, script in de kop). Het meten hierboven maakt
      de hero hoger of lager, dus daarna nog eens naar de sectie, tenzij je zelf al scrolde.

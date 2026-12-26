@@ -299,6 +299,13 @@ uitzonderingen staan daar met hun reden.
   accent, zonder punt op het einde.
 - **Regels hoogstens 70ch** (`--regel`, zo'n 85 tekens). Een kort inleidend zinnetje krijgt
   `text-wrap: balance`, zodat er geen woord alleen op de tweede regel staat.
+- **Woorden blijven heel, behalve als er een gat valt** (26 dec 2026, Victors vraag: te veel
+  afbreken is "slordig, overbodig en lelijk", maar "eventcoördinator" mocht breken "om die rare
+  leegte te vullen"). Een woord breekt enkel op de naad van een samenstelling, vanaf twaalf
+  letters, als de regel anders voor een zesde of meer leeg blijft, en nooit twee regels na elkaar.
+  In een titel nooit. Op een gsm zijn dat een handvol woorden op de hele pagina, op een brede pc
+  meestal geen. In het Engels bijna nooit, want daar zijn samenstellingen losse woorden. Zie
+  `afbreken.js`.
 - **Eén raster:** 24 px tussen kolommen (`--kolom`). Op de pc begint de tekst van elke rij
   (Opleidingen, KSA, stages, certificaten) op dezelfde lijn, een derde van de breedte; ook Gekkoo
   en de drie troeven bij Portfolio volgen die derden.
@@ -489,6 +496,9 @@ uitzonderingen staan daar met hun reden.
   letters (2), de naam op één regel met het portret ertussen (3), helder glas (A, "VAN" verdween
   bijna in het zwart) en melkglas (C, lichter en beter leesbaar, mijn aanrader). Halfmat haalt in
   het donkerste stuk zo'n 2,2 op 1; "Hoger contrast" in de instellingen geeft een volle naam.
+- **De rand van de letters ligt op het glas** (26 dec 2026): Victor zag dat delen van zijn naam
+  "ongefocust" leken. De lichtrand lag los achter de letter en was rond de heldere letters (C, O,
+  R, N) donkerder dan de letter zelf. Nu is ze overal iets lichter dan het glas, en dunner.
 - **De zon schuift mee** (26 dec 2026, Victors keuze): terwijl je scrolt, zakt ze trager dan de
   pagina achter de letters. Ze beweegt enkel als de bezoeker scrolt, en niet bij minder beweging.
 - **Bijna-wit onder en boven de hero** (26 dec 2026, Victors keuze): de grond van de hero in

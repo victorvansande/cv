@@ -18,6 +18,7 @@ Live: <https://victorvansande.be/>, <https://victorvansande.be/portfolio/> en
 | `style.css` | De stijl van het cv, met bovenaan een inhoudstafel |
 | `overgang.js` | Wat de drie pagina's delen: hulpjes voor de andere scripts, de overgang ertussen, ingeklapte tekst vindbaar houden |
 | `main.js` | De interacties van het cv, met bovenaan een inhoudstafel |
+| `afbreken.js` | Breekt een lang woord af op zijn naad, enkel waar de regel anders een gat laat |
 | `gsm.js` | De kortere versie op gsm: rijen die openklappen en de tabjes bij Over mij |
 | `lint.js` | De lopende band onder Contact |
 | `i18n.js` | De Engelse teksten (Nederlands staat in `index.html`) |
