@@ -265,64 +265,55 @@
       if (pogingen++ === 0) { setTimeout(() => { img.src = "assets/victor-profiel.jpg?v=2&p=2"; }, 400); return; }
       pil.classList.add("weg");
     });
-    /* ---- Portret als afdruk ----
-       Het portret groeit uit de pil tot een vierkante afdruk met een lichte rand (zoals
-       fotopapier) en landt 2° scheef, in de buurt van de pil maar binnen het scherm. Een
-       klik, Escape of scrollen laat het terug in de pil krimpen. De
-       afdruk blijft hoogstens 300 px: iets groter, geen foto in het groot (Victors vraag). */
+    let onderlijn = 0;                      // de onderkant van "VAN SANDE", vanaf de h1 (zie zet)
+    /* ---- De pil vergroten ----
+       Een klik laat de pil zelf groeien, in dezelfde verhouding en met dezelfde uitsnede en
+       hoeken (26 dec 2026, Victors vraag; eerst werd ze een afdruk op fotopapier). Haar
+       rechterkant blijft op de lijn van de naam. Op gsm vult ze de kolom, op de pc wordt ze
+       hoogstens 640 px breed: iets groter, geen foto in het groot. Een klik, Escape of scrollen
+       laat haar weer krimpen. Een kopie op ware grootte die klein begint en meegroeit met één
+       schaal, dus niets kan vervormen. Ze staat op de pagina en niet op het scherm: wie snel
+       verder scrolt, ziet haar gewoon in de pil landen. */
     pil.addEventListener("click", () => {
-      if (document.querySelector(".afdruk")) return;
-      const stil = geenBeweging();
-      const r = pil.getBoundingClientRect();
-      const rand = 10, onder = 30;                       // rand van het papier, onderaan iets breder
-      const z = Math.round(Math.min(300, innerWidth * 0.7, (innerHeight - 120) * 0.75));
-      const w = z + 2 * rand, h = z + rand + onder;
-      const cx = Math.min(innerWidth - w / 2 - 16, Math.max(w / 2 + 16, r.left + r.width / 2));
-      const cy = Math.min(innerHeight - h / 2 - 16, Math.max(h / 2 + 76, r.top + r.height / 2));
-      const laag = document.createElement("div"); laag.className = "afdruk-laag";
-      const kaart = document.createElement("div"); kaart.className = "afdruk"; kaart.setAttribute("aria-hidden", "true");
-      kaart.innerHTML = '<img src="assets/victor-profiel.jpg?v=2" alt="" /><span class="afdruk-onder" translate="no">Victor Van Sande</span>';
-      const im = kaart.firstChild;
-      /* Geen schaal maar echte maten (24 dec 2026): met scale(x, y) werd de kaart op weg naar de
-         brede pil ongelijk geschaald en het hoofd plat geduwd. Nu veranderen plaats en maat van de
-         kaart, en snijdt object-fit de foto altijd in haar eigen verhouding bij. */
-      const L = cx - w / 2, T = cy - h / 2;
-      /* Dezelfde uitsnede als de pil (24 dec 2026): de pil zet het hoofd hoger dan 41 % 33 %, en
-         op het moment van de wissel sprong de foto anders zo'n 18 px naar beneden. */
-      const uitsnede = () => {
-        const pi = pil.querySelector("img"), pw = pil.clientWidth, ph = pil.clientHeight;
-        const fx = pi.offsetWidth - pw, fy = pi.offsetHeight - ph;
-        return (fx > 0.5 ? (-pi.offsetLeft / fx) * 100 : 50).toFixed(1) + "% " + (fy > 0.5 ? (-pi.offsetTop / fy) * 100 : 50).toFixed(1) + "%";
-      };
-      /* De kaart staat op de pagina, niet op het scherm (24 dec 2026): wie snel verder scrolt
-         terwijl ze terugkrimpt, ziet ze nu mee schuiven en in de pil landen. Eerst vloog ze naar
-         de plek op het scherm waar de pil stond toen het sluiten begon. */
-      const sx0 = scrollX, sy0 = scrollY;
-      const opPil = (q) => ({ left: q.left + scrollX + "px", top: q.top + scrollY + "px", width: q.width + "px", height: q.height + "px", borderRadius: getComputedStyle(pil).borderRadius, rotate: "0deg" });
-      const open = { left: L + sx0 + "px", top: T + sy0 + "px", width: w + "px", height: h + "px", borderRadius: "4px", rotate: "-2deg" };
-      const vol = { padding: "0px" }, papier = { padding: `${rand}px ${rand}px ${onder}px` };
-      Object.assign(kaart.style, open, papier, { boxSizing: "border-box", position: "absolute" });
-      im.style.objectPosition = "41% 33%";
-      document.body.append(laag, kaart);
-      const duur = stil ? 0 : 480;
-      kaart.animate([{ ...opPil(r), ...vol }, { ...open, ...papier }], { duration: duur, easing: GLIJ });
-      im.animate([{ objectPosition: uitsnede() }, { objectPosition: "41% 33%" }], { duration: duur, easing: GLIJ });
+      if (document.querySelector(".pil-groot")) return;
+      const r = pil.getBoundingClientRect(), pi = pil.querySelector("img"), pw = pil.clientWidth;
+      const kolom = hero.getBoundingClientRect(), verh = pw / pil.clientHeight;
+      const boven = navHoogte() + 16;
+      const balk = document.querySelector("nav.balk"), vloer = innerHeight - (balk ? balk.offsetHeight : 0) - 16;
+      const lijn = h1.getBoundingClientRect().top + onderlijn;
+      const w = Math.round(Math.max(r.width, Math.min(640, kolom.width, (Math.min(vloer, lijn) - boven) * verh))), h = w / verh, k = w / pw;
+      // komt ze tot in "VAN SANDE", dan eindigt ze op de onderlijn ervan: anders bleef er een randje letters over
+      let T = r.top + r.height / 2 - h / 2;
+      if (T + h > lijn - r.height / 2) T = lijn - h;
+      T = Math.max(boven, Math.min(vloer - h, T));
+      const L = Math.max(kolom.left, r.right - w);
+      const laag = document.createElement("div"); laag.className = "pil-laag";
+      const groot = document.createElement("div"); groot.className = "pil-groot"; groot.setAttribute("aria-hidden", "true");
+      const im = pi.cloneNode();
+      Object.assign(im.style, { width: pi.offsetWidth * k + "px", height: pi.offsetHeight * k + "px", left: parseFloat(pi.style.left) * k + "px", top: parseFloat(pi.style.top) * k + "px" });
+      groot.append(im);
+      const px = L + scrollX, py = T + scrollY;
+      Object.assign(groot.style, { left: px + "px", top: py + "px", width: w + "px", height: h + "px", borderRadius: h * .14 + "px" });
+      const opPil = (q) => ({ transform: `translate(${q.left + scrollX - px}px, ${q.top + scrollY - py}px) scale(${q.width / w})` });
+      document.body.append(laag, groot);
+      const duur = geenBeweging() ? 0 : 480;
+      groot.animate([opPil(r), { transform: "none" }], { duration: duur, easing: GLIJ });
       pil.style.visibility = "hidden";
-      requestAnimationFrame(() => { laag.classList.add("aan"); kaart.classList.add("aan"); });
+      requestAnimationFrame(() => { laag.classList.add("aan"); groot.classList.add("aan"); });
       let dicht = false;
       const sluit = () => {
         if (dicht) return; dicht = true;
-        removeEventListener("scroll", sluit); document.removeEventListener("keydown", toets);
-        laag.classList.remove("aan"); kaart.classList.remove("aan"); kaart.classList.add("sluit");
-        const d2 = stil ? 0 : 340, uit = "cubic-bezier(.4, 0, .2, 1)";
-        im.animate([{ objectPosition: "41% 33%" }, { objectPosition: uitsnede() }], { duration: d2, easing: uit, fill: "forwards" });
-        kaart.animate([{ ...open, ...papier }, { ...opPil(pil.getBoundingClientRect()), ...vol }], { duration: d2, easing: uit, fill: "forwards" }).finished.then(() => {
-          pil.style.visibility = ""; kaart.remove(); laag.remove();
+        removeEventListener("scroll", sluit); removeEventListener("resize", sluit); document.removeEventListener("keydown", toets);
+        const nu = getComputedStyle(groot).transform;       // ook halverwege het groeien vloeiend terug
+        laag.classList.remove("aan"); groot.classList.remove("aan");
+        groot.animate([{ transform: nu }, opPil(pil.getBoundingClientRect())], { duration: duur && 340, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" }).finished.then(() => {
+          pil.style.visibility = ""; groot.remove(); laag.remove();
         });
       };
       const toets = (e) => { if (e.key === "Escape") sluit(); };
       laag.addEventListener("click", sluit);
       addEventListener("scroll", sluit, { passive: true });
+      addEventListener("resize", sluit);
       document.addEventListener("keydown", toets);
     });
     const KOPX = 0.41, KOP = 0.33;          // plaats van het hoofd in de foto (0 tot 1)
@@ -351,6 +342,7 @@
       const hr = h1.getBoundingClientRect();
       const links = regels[0].right + fs * 0.14, rechts = Math.max(regels[1].right, regels[0].right);
       const breed = rechts - links, hoog = kap;
+      onderlijn = regels[1].top + asc - hr.top;
       if (breed < hoog * 1.3) { pil.classList.remove("toon"); return; }
       pil.style.left = (links - hr.left).toFixed(1) + "px";
       pil.style.top = (regels[0].top + asc - kap - hr.top).toFixed(1) + "px";

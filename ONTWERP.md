@@ -560,15 +560,12 @@ uitzonderingen staan daar met hun reden.
   gekozen: variant A (zakelijker, tekst, beeld en website) en B (met de 10.000+ bezoekers vooraan,
   herhaalde "In één oogopslag"); rollen zonder sectoren, met junior accountmanager, of de
   voorlopige set van voorstel A.
-- **Het portret als afdruk** (24 dec 2026, Victors vraag: groter bekijken, maar geen foto over het
-  hele scherm): een klik op de pil laat het portret uit de pil groeien tot een vierkante afdruk op
-  fotopapier (lichte rand, onderaan breder, met de naam), die 2° scheef landt bij de naam, een
-  knipoog naar zijn analoge fotografie. Een klik, Escape of scrollen laat het terugkrimpen.
-  Hoogstens 300 px: iets groter, geen foto in het groot. Kaart en foto veranderen van maat in plaats van
-  te schalen (eerst plette scale(x, y) het hoofd bij het terugkrimpen), en de naam verdwijnt
-  meteen bij het sluiten. De foto gaat onderweg naar de uitsnede van de pil, anders sprong ze bij
-  de wissel naar beneden. Ze staat op de pagina, niet op het scherm, zodat ze ook bij snel
-  scrollen in de pil landt. Geen plaats of jaartal onder de foto: die zijn niet gekend.
+- **De pil groeit bij een klik** (26 dec 2026, Victors vraag: "gewoon dezelfde pill maar
+  groter"): dezelfde uitsnede, verhouding en hoeken, met de rechterkant op de lijn van de naam. Op
+  gsm vult ze de kolom, op de pc wordt ze hoogstens 640 px breed, want een foto over het hele
+  scherm wou hij niet. De pagina erachter dimt, en een klik, Escape of scrollen laat haar weer
+  krimpen tot ze in de naam past. Vervangt de afdruk op fotopapier van 24 dec 2026 (vierkant,
+  lichte rand met de naam, 2° scheef): Victor vond die verouderd ogen. Niet meer voorstellen.
 
 ### In één oogopslag
 
