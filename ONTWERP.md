@@ -320,8 +320,10 @@ uitzonderingen staan daar met hun reden.
   overwogen en niet gebouwd: er is al genoeg beweging, en een naam die je eerst moet onthullen,
   werkt op een cv tegen je.
 - **Het pilletje als scheiding tussen twee feiten op één regel** (26 dec 2026, Victors vraag, eerst
-  een punt): in de hero tussen beschikbaarheid en regio, en op de strook van de masterproef tussen
-  de twee kerncijfers. Breekt de regel op een smal scherm, dan valt het pilletje weg en begint het
+  een punt): in de hero tussen beschikbaarheid en regio, op de strook van de masterproef tussen de
+  twee kerncijfers, tussen de talen onder "In één oogopslag" en in de voettekst van het cv. Bewust
+  nergens anders (Victors akkoord): labels, bijschriften, stages, namen met een functie en de
+  kaarten van de hub en de portfolio houden hun punt, anders valt het logo niet meer op. Breekt de regel op een smal scherm, dan valt het pilletje weg en begint het
   tweede feit op een eigen regel.
 - **Nooit het kernwoord schuin als accent** (21 dec 2026, Victors vraag: "een echte ai-tell. Zo
   een woord in het schuin zetten. Doe dit nooit. Zonder oogt bovendien ook strakker"). Eerst had
@@ -403,9 +405,9 @@ uitzonderingen staan daar met hun reden.
   al in rust, en daarna werden ze bij hover effen in de inktkleur. Knoppen op een foto zijn glas;
   de knop op de foto van de masterproef houdt bij hover zijn helderder glas (Victors eerdere
   vraag).
-- **Gevulde knoppen enkel bij Contact** (dec 2026, Victors vraag; tot 24 dec 2026 ook in de hero,
-  die nu geen knoppen meer heeft): een gevulde `.btn` neemt de inktkleur, en die is in de lichte
-  versie bijna zwart. Bij Contact blijft het palet altijd donker, dus daar is de vulling licht.
+- **Geen gevulde knoppen in een sectie** (dec 2026, Victors vraag): een gevulde `.btn` neemt de
+  inktkleur, en die is in de lichte versie bijna zwart. Ze stonden eerst nog in de hero (tot 24
+  dec) en bij Contact (tot 26 dec); nu enkel nog in het briefje bij de downloadknop.
   "Lees de masterproef" en "Download het volledige document" in het voorproefvenster waren de
   enige zwarte knoppen in licht; ze zijn nu `.btn-line`, zoals elke andere knop in een sectie.
 - **Grainient, een stil verloop** (dec 2026, Victors vraag om minder beweging): bij hover loopt
@@ -531,8 +533,8 @@ uitzonderingen staan daar met hun reden.
   inleiding en wat hij zoekt, en verder niets. "Download/print CV" ging er op 22 dec 2026 al weg
   (met het briefje en het icoon in de menubalk was het te veel), "Bekijk mijn portfolio" en de
   link naar de compacte versie twee dagen later. Portfolio is het eerste hoofdstuk en het eerste
-  item in het menu en in de balk op gsm. Het cv staat als icoon in de menubalk, in de instellingen
-  en bij Contact. Zet er geen knop terug.
+  item in het menu en in de balk op gsm. Het cv staat als icoon in de menubalk en in de
+  instellingen. Zet er geen knop terug.
 - **Openingszin in het verloop van de knoppen** (Victors keuze C uit vier, nov 2026): "Ik schrijf,
   ontwerp en organiseer." loopt van karmijn naar goud. Daarmee komt karmijn, dat spaarzaam blijft,
   op één plek meer in de hero. Niet gekozen: A (openingszin in goud), B (de rollen in goud), D
@@ -914,6 +916,10 @@ uitzonderingen staan daar met hun reden.
   haalt het bijzondere weg van het glas op de vensters die je zelf opent) en "Horizon" (grote
   titel in het bos en de gegevens als glazen strook langs de onderrand; op gsm te krap). De foto
   blijft in licht donker, zoals de strook van de masterproef.
+- **Geen knoppen bij Contact** (26 dec 2026, Victors vraag: overbodig, "al hun acties staan al
+  ergens anders"): "Stuur me een mail" doet hetzelfde als het mailadres eronder en het lint, en
+  "Download/print CV" hetzelfde als het icoon in de menubalk. De tekst staat op de pc sindsdien een
+  maat groter, zodat hij de hoogte van de titel beter vult. "Ik antwoord meestal snel" is weg.
 - **Contact in licht op gsm: de foto vloeit over in licht** (Victors keuze B uit twee, nov 2026):
   op gsm is de foto van Contact maar een strook van 290 px, en alles eronder (titel, tekst,
   knoppen, gegevens) liep in de lichte versie als een effen donkergroen blok door. Dat las als
@@ -1169,8 +1175,8 @@ de pc veranderde niets (vergeleken op vijf breedtes).
 ### Een knop toevoegen
 
 - De regel: in rust zie je wat voor knop het is, bij hover kleurt hij (Grainient). Kies een van de
-  drie soorten: `.btn-line` (gewoon), een gevulde `.btn` enkel bij Contact (in licht is die elders
-  zwart), of een referentie (`data-ref`, rand en tekst in het accent). Nooit het verloop in rust,
+  drie soorten: `.btn-line` (gewoon), een gevulde `.btn` enkel in het briefje (in licht is die in een
+  sectie zwart), of een referentie (`data-ref`, rand en tekst in het accent). Nooit het verloop in rust,
   nooit een hover die een andere soort knop nabootst.
 - Hoogte 44 px, of 36 px voor een kleine knop (zoals "Bekijk diploma"). Een ander soort knop die
   klikbaar is, komt in de lijst van de Grainient (`style.css`), dan krijgt hij ook het gewone

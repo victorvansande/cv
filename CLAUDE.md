@@ -543,8 +543,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 
 ## Contact
 
-- **Contact in de foto** (nov 2026, Victors keuze A "Avondval" uit drie): de titel, de tekst met
-  de knoppen en de gegevens staan onderaan in de dronefoto (`figure.frame.ct-frame > .ct-foto >
+- **Contact in de foto** (nov 2026, Victors keuze A "Avondval" uit drie): de titel, de tekst
+  en de gegevens staan onderaan in de dronefoto (`figure.frame.ct-frame > .ct-foto >
   picture + .ct-inhoud`). Een verloop in de donkere grondkleur van veld stijgt van onderen op tot
   ongeveer halverwege (`.ct-foto::before`); bovenaan houdt `padding-top` de zonsondergang vrij, de
   inhoud bepaalt de rest van de hoogte. De foto blijft ook in licht donker: binnen `.ct-foto`
@@ -572,8 +572,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   bij minder beweging, en de lus loopt enkel in beeld. Geen pauzeknopje (Victors vraag). Onderaan
   padding in plaats van een marge: een marge liep door `#contact` heen en liet een strook in de
   kleur van de pagina staan. De enige beweging die blijft lopen zonder dat iemand iets doet.
-- **Mailkeuze** (main.js, "Mailkeuze", sinds nov 2026): elke `mailto:`-link op de site (knop bij
-  Contact, het e-mailadres, het lint, de referentievensters) opent een klein menu `.mailkeuze` met
+- **Mailkeuze** (main.js, "Mailkeuze", sinds nov 2026): elke `mailto:`-link op de site (het e-mailadres, het lint, de referentievensters) opent een klein menu `.mailkeuze` met
   Gmail en Outlook (nieuw tabblad), het eigen mailprogramma en "Kopieer adres". Reden: op Victors
   pc opende mailto gewoon Edge. Eén luisteraar voor de hele pagina, dus nieuwe mailto-links doen
   vanzelf mee. Het menu neemt de `--g-*`-kleuren over van de plek waar je klikte en staat in een

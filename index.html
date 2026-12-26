@@ -43,10 +43,10 @@
   <!-- Oude adressen van secties (#werk heet sinds nov 2026 #portfolio, #over heet
        #over-mij): een gedeelde link met het oude adres komt zo nog op de juiste plek -->
   <script>(function(){var m={"#werk":"#portfolio","#over":"#over-mij"};if(m[location.hash])history.replaceState(null,"",m[location.hash]);addEventListener("hashchange",function(){if(m[location.hash])location.replace(m[location.hash]);});})();</script>
-  <link rel="stylesheet" href="style.css?v=506" />
+  <link rel="stylesheet" href="style.css?v=507" />
   <!-- de overgang van en naar de hub en de portfolio: geen defer, want ze moet luisteren voor het eerste beeld -->
   <script src="overgang.js?v=8"></script>
-  <script src="i18n.js?v=158" defer></script>
+  <script src="i18n.js?v=159" defer></script>
   <!-- voor main.js: de vertaling en de duur gaan ook over wat dit script inklapt -->
   <script src="gsm.js?v=4" defer></script>
   <script src="main.js?v=210" defer></script>
@@ -202,7 +202,7 @@
           <div><dt data-i18n="tldr_edu_lbl">Opleiding</dt><dd data-i18n="tldr_edu_val">3 diploma’s, 2x met onderscheiding</dd><dd class="sub" data-i18n="tldr_edu_sub">Master Communicatiewetenschappen, UAntwerpen</dd></div>
           <div><dt data-i18n="tldr_ksa_lbl">Leiderschap</dt><dd data-i18n="tldr_ksa_val">10+ jaar bij KSA Herentals</dd><dd class="sub" data-i18n="tldr_ksa_sub">Hoofdleider, samen 10.000+ bezoekers via evenementen</dd></div>
           <div><dt data-i18n="tldr_thesis_lbl">Masterproef</dt><dd data-i18n="tldr_thesis_val">De Macht van Misleiding</dd><dd class="sub" data-i18n="tldr_thesis_sub">Kwantitatief onderzoek naar vertrouwen en complotdenken, 241 respondenten</dd></div>
-          <div><dt data-i18n="tldr_lang_lbl">Talen</dt><dd data-i18n="tldr_lang_val">NL (moedertaal) · EN (C2) · FR (A2)</dd><dd class="sub" data-i18n="tldr_lang_sub">Voldoende om in een Engelstalige of internationale omgeving te werken</dd></div>
+          <div><dt data-i18n="tldr_lang_lbl">Talen</dt><dd class="talen-kort" data-i18n="tldr_lang_val"><span>NL (moedertaal)</span> <span>EN (C2)</span> <span>FR (A2)</span></dd><dd class="sub" data-i18n="tldr_lang_sub">Voldoende om in een Engelstalige of internationale omgeving te werken</dd></div>
         </dl>
         <!-- Citaten onder de feiten (review B5, nov 2026; sinds dec 2026 zes om door te
              bladeren, main.js "Citaten om door te bladeren"). Elk citaat staat er letterlijk, ingekort met hele zinnen; de volledige
@@ -732,7 +732,7 @@
   <div class="sec grade g-veld" id="contact">
     <div class="wrap">
       <!-- Contact in de foto (Victors keuze A "Avondval" uit drie, nov 2026): de
-           titel, de tekst, de knoppen en de gegevens staan onderaan in de foto,
+           titel, de tekst en de gegevens staan onderaan in de foto,
            waar de grondkleur van Contact van onderen opstijgt; boven blijft de
            zonsondergang vrij. De foto blijft ook in licht donker (style.css,
            "Contact in de foto"). -->
@@ -743,11 +743,7 @@
             <div class="contact">
               <h2 class="contact-title" data-i18n="contact_final_h2">Stuur me gerust een <span class="acc-woord">bericht</span></h2>
               <div>
-                <p class="sec-lead" data-i18n="contact_final_lead">Ik sta open voor vragen, projecten en een vrijblijvende kennismaking. Vanaf januari 2027 ben ik voltijds beschikbaar, in loondienst of freelance, in de regio Herentals en Antwerpen. Ik antwoord meestal snel.</p>
-                <div class="btn-row">
-                  <a href="mailto:victorvansande@gmail.com" class="btn"><span data-i18n="contact_btn_mail">Stuur me een mail</span></a>
-                  <a href="assets/cv-victor-van-sande.pdf" download class="btn btn-line"><span data-i18n="hero_cta_cv">Download/print CV</span></a>
-                </div>
+                <p class="sec-lead" data-i18n="contact_final_lead">Ik sta open voor vragen, projecten en een vrijblijvende kennismaking. Vanaf januari 2027 ben ik voltijds beschikbaar, in loondienst of freelance, in de regio Herentals en Antwerpen.</p>
               </div>
             </div>
             <!-- Iconen: Streamline Flex (lijnversie), door Streamline (streamlinehq.com),
@@ -777,10 +773,10 @@
     <div class="wrap footer-inner">
       <p class="footer-meta">
         <span data-i18n="footer_updated">Dec 2026</span>
-        <span data-i18n="footer_place">Herentals en Antwerpen, België</span>
+        <span data-i18n="footer_place">Herentals/Antwerpen, België</span>
       </p>
       <p class="footer-links">
-        <span data-i18n="colofon">Foto’s en design door Victor Van Sande</span><span class="merk-pil" aria-hidden="true"></span>
+        <span data-i18n="colofon">Foto’s, projecten en design door Victor Van Sande</span><span class="merk-pil" aria-hidden="true"></span>
       </p>
     </div>
   </footer>

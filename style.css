@@ -567,15 +567,20 @@ ul { padding: 0; list-style: none; }
 /* beschikbaarheid en regio naast elkaar, met het pilletje uit het logo ertussen, en de rol eronder:
    de langste regel sluit aan op de naam (25 dec 2026). Past het niet, dan gaat de regio in haar geheel naar de volgende regel:
    het pilletje valt dan links buiten het vak, en de clip-path laat het weg */
-.hero-onder, .mp-onder { display: flex; flex-wrap: wrap; column-gap: 1.7em; clip-path: inset(0); }
+.hero-onder, .mp-onder, .footer-meta, .talen-kort { display: flex; flex-wrap: wrap; column-gap: 1.7em; clip-path: inset(0); }
 .hero-onder > :last-child { flex-basis: 100%; }
-/* de kerncijfers op de strook van de masterproef gaan net zo (26 dec 2026, Victors vraag) */
-.hero-onder > :nth-child(2), .mp-onder > :nth-child(2) { position: relative; }
-.hero-onder > :nth-child(2)::before, .mp-onder > :nth-child(2)::before {
+/* zo ook de kerncijfers op de strook van de masterproef, de talen onder "In één oogopslag" en de
+   voettekst (26 dec 2026, Victors vraag). Nergens anders: het is het logo, en overal valt het niet op */
+:is(.hero-onder, .mp-onder, .footer-meta) > :nth-child(2), .talen-kort > * + * { position: relative; }
+:is(.hero-onder, .mp-onder, .footer-meta) > :nth-child(2)::before, .talen-kort > * + *::before {
   content: ""; position: absolute; right: calc(100% + .7em); top: calc(50% + .03em); translate: 0 -50%;
   width: .3em; height: .7em; border-radius: .1em;
   background: linear-gradient(90deg, var(--g-acc2), var(--g-acc));
 }
+.talen-kort { column-gap: 1.3em; }
+.talen-kort > * + *::before { right: calc(100% + .5em); }
+/* vier smalle vakjes naast elkaar: krapper, zodat de drie talen zo lang mogelijk op één regel staan */
+@media (min-width: 1041px) and (max-width: 1279px) { .talen-kort { column-gap: 1em; } .talen-kort > * + *::before { right: calc(100% + .36em); } }
 /* portret als afgeronde rechthoek naast "Victor" (geen volledige pil, zoals de
    rest van de site); main.js zet plaats, maat en hoekafronding (--pr, 14 % van
    de hoogte) */
@@ -1225,8 +1230,8 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
   .hero-side > .hero-zoek { margin-top: 2px; }
 }
 /* ---------- Contact in de foto ----------
-   Victors keuze A "Avondval" uit drie (nov 2026): de titel, de tekst met de
-   knoppen en de gegevens staan onderaan in de foto. Van onderen stijgt de
+   Victors keuze A "Avondval" uit drie (nov 2026): de titel, de tekst en de
+   gegevens staan onderaan in de foto. Van onderen stijgt de
    grondkleur van Contact op tot ongeveer halverwege, zodat alles in het donkerste
    deel staat; boven blijft de zonsondergang vrij. De foto is hoger dan de andere
    en houdt bovenaan ruimte vrij (padding-top), de inhoud bepaalt de rest van de
@@ -1249,7 +1254,9 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 .ct-inhoud { padding: 0 clamp(24px, 3.2vw, 44px) 12px; }
 .ct-inhoud .contact { padding-top: 0; }
 .ct-inhoud .contact-list { margin-top: 36px; }
-.ct-inhoud .btn-line { border-color: color-mix(in srgb, var(--g-ink) 40%, transparent); }
+.ct-inhoud .sec-lead { margin-top: 0; text-wrap: balance; }
+/* sinds er geen knoppen meer onder staan (26 dec 2026), vult de tekst op de pc de hoogte van de titel */
+@media (min-width: 1181px) { .ct-inhoud .sec-lead { font-size: var(--t-kop); } }
 @media (max-width: 700px) {
   /* De foto staat hier op haar eigen verhouding (4:3) over de volle breedte, enkel
      bovenaan. Eerst vulde ze het hele blok (zo'n 900 px hoog) en was ze ongeveer drie
@@ -1300,6 +1307,8 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
   .contact-list dd { font-size: var(--t-groot); }
 }
 .contact-list dd { margin: 0; font-weight: 500; font-size: var(--t-kop); text-align: right; overflow-wrap: anywhere; }
+/* op een staande tablet viel het pijltje na het mailadres anders alleen op een regel */
+@media (min-width: 701px) and (max-width: 900px) { .contact-list > div { gap: 8px; } .contact-list dd { font-size: var(--t-basis); } }
 .contact-list a { text-decoration: none; }
 .contact-list a::after { content: "\2192"; display: inline-block; margin-left: .35em; color: var(--g-acc); transition: transform .25s var(--ease); }
 .contact-list a:focus-visible::after { transform: translateX(4px); }
@@ -1327,7 +1336,7 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 /* de knop "Naar boven" zweeft hier op de hoogte van deze regel: laat er plaats voor,
    anders lag hij over de naamsvermelding (dec 2026) */
 @media (min-width: 701px) { .footer .footer-inner { padding-right: calc(var(--gutter) + 9.4rem); } }
-.footer-meta span + span::before { content: "·"; margin: 0 8px; }
+.footer-meta > :nth-child(2)::before { background: var(--g-acc); }
 
 /* ---------- Lightbox ---------- */
 .lightbox {
@@ -1440,7 +1449,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   .paneel.paneel { background: none; padding: 0; border-radius: 0; }
   .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
   .contact { break-inside: avoid; }
-  :is(.tags span, .hero-onder > :nth-child(2), .mp-onder > :nth-child(2))::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
+  :is(.tags span, :is(.hero-onder, .mp-onder, .footer-meta) > :nth-child(2), .talen-kort > * + *)::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
   .row, .org-head, .contact-list > div, .langs > * { break-inside: avoid; }
   .sec-head, h2, h3, h4 { break-after: avoid; }
   a { color: inherit; }
@@ -2198,7 +2207,7 @@ img.foto-weg { visibility: hidden; }
   .taal-lat i.aan { background: CanvasText; border-color: CanvasText; forced-color-adjust: none; }
   .ess-stip::before { background: GrayText; forced-color-adjust: none; }
   .ess-stip[aria-current="true"]::before { background: Highlight; }
-  :is(.tags span, .hero-onder > :nth-child(2), .mp-onder > :nth-child(2))::before { background: CanvasText; forced-color-adjust: none; }
+  :is(.tags span, :is(.hero-onder, .mp-onder, .footer-meta) > :nth-child(2), .talen-kort > * + *)::before { background: CanvasText; forced-color-adjust: none; }
 }
 
 /* ---------- Ontwikkelen: de opening ----------

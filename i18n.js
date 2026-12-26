@@ -9,7 +9,7 @@ window.I18N = {
     /* kop van het document; geen data-i18n-knooppunten maar sleutels die
        main.js zelf oppikt bij het wisselen van taal */
     skip_link: `Skip to the content`,
-    colofon: `Photos and design by Victor Van Sande`,
+    colofon: `Photos, projects and design by Victor Van Sande`,
     doc_title: `Victor Van Sande · Communication, content and events`,
     doc_desc: `Portfolio and CV of Victor Van Sande, who holds a master’s in communication studies. Looking for a role as a communications or PR officer, content creator or event coordinator, preferably in culture, media or at an agency.`,
     /* nav */
@@ -36,7 +36,6 @@ window.I18N = {
     lint_txt: `Let’s work together`,
     ess_h: `At a glance`,
     hero_lead_2: `I think analytically and like working with people: first find out who I want to reach, then decide and make. A text often gets its image right away, since I also photograph outside work.`,
-    hero_cta_cv: `Download/print CV`,
 
     /* highlights */
     hl_h2: `Fields that keep <span class="acc-woord">overlapping</span>`,
@@ -310,7 +309,7 @@ window.I18N = {
     tldr_thesis_sub: `Quantitative research on trust and conspiracy thinking, 241 respondents`,
     tldr_avail_sub: `Herentals and Antwerp area`,
     tldr_lang_lbl: `Languages`,
-    tldr_lang_val: `NL (native) · EN (C2) · FR (A2)`,
+    tldr_lang_val: `<span>NL (native)</span> <span>EN (C2)</span> <span>FR (A2)</span>`,
     tldr_lang_sub: `Enough to work in an English-speaking or international environment`,
     /* vertaald citaat (zie ref_janssens_q1): de eerste twee zinnen */
     ess_citaat: `Victor is someone who gets things done. He integrates and learns new material very quickly.`,
@@ -326,10 +325,9 @@ window.I18N = {
 
     /* contact */
     contact_final_h2: `Feel free to send me a <span class="acc-woord">message</span>`,
-    contact_final_lead: `I am open to questions, projects and an informal first meeting. From January 2027 I am available full-time, employed or freelance, in the Herentals and Antwerp area. I usually reply quickly.`,
+    contact_final_lead: `I am open to questions, projects and an informal first meeting. From January 2027 I am available full-time, employed or freelance, in the Herentals and Antwerp area.`,
     /* met landcode: wie de Engelse versie leest, belt misschien van buiten België */
     contact_tel_nr: `+32 479 87 81 52`,
-    contact_btn_mail: `Send me an email`,
     cm_email: `Email`,
     cm_phone: `Phone`,
     cm_location: `Location`,
@@ -337,7 +335,7 @@ window.I18N = {
     cm_linkedin: `LinkedIn`,
 
     /* footer + a11y */
-    footer_place: `Herentals and Antwerp, Belgium`,
+    footer_place: `Herentals/Antwerp, Belgium`,
     footer_updated: `Dec 2026`,
     a11y_title: `Accessibility`,
     a11y_motion: `Reduce motion`,
