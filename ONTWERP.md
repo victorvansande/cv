@@ -849,7 +849,11 @@ uitzonderingen staan daar met hun reden.
   vanzelf).
 - **Cijfers van de masterproef** (dec 2026, Victors vraag): "241 respondenten" en "18–65 jaar"
   zeiden niets over de resultaten. Bij 18–65 staat sinds 26 dec 2026 "leeftijd van de Vlaamse
-  respondenten": met "jaar, Vlaanderen" was niet duidelijk over wie het ging (Victors vraag). In het opengeklapte deel staan nu eerst vier resultaten (33 %
+  respondenten": met "jaar, Vlaanderen" was niet duidelijk over wie het ging (Victors vraag). Het label in
+  het opengeklapte deel is "Onderzoek · UAntwerpen" (zelfde dag, zijn vraag); op de dichte strook blijft het
+  "Masterproef", zodat duidelijk is wat er openklapt.
+  De knop op de foto volgt: "Bekijk het onderzoek" en "Klap het onderzoek dicht". "Lees de masterproef"
+  blijft, want die opent het document zelf. In het opengeklapte deel staan nu eerst vier resultaten (33 %
   verklaarde variantie, r = −.54, 4,5/5 en 4,2/5 uit de bijkomende stellingen) en daarna de
   steekproef als context; wie openklapt, wil meer weten, dus zes cijfers mogen. De dichte strook
   toont 33 % en 241. Op gsm staat elk cijfer op een eigen regel met het label ernaast.
