@@ -28,13 +28,13 @@
   <link rel="stylesheet" href="../fonts/fonts.css?v=3" />
   <!-- De basis (menubalk, titel, zwevende knoppen, voettekst) deelt deze pagina met de hub;
        style.css hiernaast zet er het palet van Portfolio en de stukken bij. -->
-  <link rel="stylesheet" href="../hub/style.css?v=38" />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="../hub/style.css?v=39" />
+  <link rel="stylesheet" href="style.css?v=12" />
 
   <!-- De overgang van en naar het cv (overgang.js, gedeeld): geen defer, want ze moet
        luisteren voor het eerste beeld. De titel hoort dan al in de pagina te staan. -->
   <link rel="expect" href="#titel" blocking="render" />
-  <script src="../overgang.js?v=8"></script>
+  <script src="../overgang.js?v=9"></script>
 
   <!-- Taal en modus staan vast voor de eerste paint, zodat niets verspringt. -->
   <script>
@@ -159,12 +159,17 @@
           <h3 class="naam"><a href="../assets/docs/framing-trump.pdf" data-stuk="framing-trump" data-paginas="25" data-voorproef="5" data-bytes="856095" data-en="How three Flemish media outlets covered Trump’s election victory">Hoe drie Vlaamse media de verkiezingswinst van Trump brachten</a><span class="pijl" aria-hidden="true">→</span></h3>
           <!-- op gsm achter een tik (main.js); op de pc telt het omhulsel niet mee -->
           <button type="button" class="case-knop" aria-expanded="false" aria-controls="case-trump"><span data-en="Goal, approach and result">Doel, aanpak en resultaat</span></button>
-          <div class="vouw" id="case-trump"><div>
+          <div class="vouw" id="case-trump"><div class="heeft-begrip">
           <dl>
             <div><dt data-en="Goal">Doel</dt><dd data-en="Finding out how De Morgen, Doorbraak and Apache frame the 2024 re-election, and what this does to the debate in Flanders.">Nagaan hoe De Morgen, Doorbraak en Apache de herverkiezing van 2024 framen, en wat dit doet met het debat in Vlaanderen.</dd></div>
-            <div><dt data-en="Approach">Aanpak</dt><dd data-en="A critical discourse analysis of 26 articles, published between 4 November and 4 December 2024.">Een kritische discoursanalyse van 26 artikels, verschenen tussen 4 november en 4 december 2024.</dd></div>
+            <div><dt data-en="Approach">Aanpak</dt><dd data-en="A <span class=&quot;begrip&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;begrip-cda&quot;>critical discourse analysis</span> of 26 articles, published between 4 November and 4 December 2024.">Een <span class="begrip" role="button" tabindex="0" aria-expanded="false" aria-controls="begrip-cda">kritische discoursanalyse</span> van 26 artikels, verschenen tussen 4 november en 4 december 2024.</dd></div>
             <div><dt data-en="Result">Resultaat</dt><dd data-en="Doorbraak generally shows Trump as a populist victor against a progressive elite. Apache criticises systemic failures across the political spectrum, while De Morgen stresses global risk and institutional stability.">Doorbraak toont Trump doorgaans als populistische winnaar tegenover een progressieve elite. Apache bekritiseert het falen van het systeem over het hele politieke spectrum, terwijl De Morgen de nadruk legt op wereldwijde risico’s en stabiele instellingen.</dd></div>
           </dl>
+          <div class="begrip-vak" id="begrip-cda" role="group" aria-labelledby="begrip-cda-kop" hidden>
+            <p class="begrip-kop" id="begrip-cda-kop" data-en="Critical discourse analysis">Kritische discoursanalyse</p>
+            <p data-en="Research into how texts and conversations express, maintain, justify or resist social power abuse and inequality, within their social and political context (van Dijk, 2015).">Onderzoek naar de manier waarop teksten en gesprekken sociaal machtsmisbruik en ongelijkheid uitdragen, in stand houden, legitimeren of tegengaan, binnen hun sociale en politieke context (van Dijk, 2015).</p>
+            <p class="begrip-bron" lang="en">van Dijk, T. A. (2015). Critical discourse analysis. In D. Tannen, H. E. Hamilton, &amp; D. Schiffrin (Eds.), <i>The handbook of discourse analysis</i> (2nd ed., pp. 466–485). Wiley Blackwell. <a href="https://doi.org/10.1002/9781118584194.ch22" target="_blank" rel="noopener">https://doi.org/10.1002/<wbr>9781118584194.ch22</a></p>
+          </div>
           </div></div>
         </div>
       </article>

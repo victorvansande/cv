@@ -6,6 +6,8 @@
    cv, samen aanpassen), de stukken en hun venster, en de showreel. */
 
 :root {
+  /* zoals in style.css van het cv, voor het vakje bij een begrip */
+  --sch-zweef: 0 24px 48px -16px rgb(0 0 0 / .6); --ease-glij: cubic-bezier(.32, .72, 0, 1); --ease-hover: cubic-bezier(.2, 0, 0, 1);
   --bg: #161923; --bg-2: #1e2331; --ink: #e8edf2; --soft: #bfc8d1; --dim: #8d98a4; --line: #2e3543;
   --goud: #a7bccd; --karmijn: #7f9bb3; --acc: #a7bccd;
   --verloop: linear-gradient(100deg, #7f9bb3, #c3d3df);
@@ -25,7 +27,7 @@
 :root[data-contrast="high"][data-mode="light"] { --dim: #46505b; --line: #8094a7; }
 
 /* ---------- Intro ---------- */
-.intro { border-bottom: 0; margin-bottom: 0; padding-bottom: clamp(36px, 4vw, 56px); }
+.intro { margin-bottom: 0; padding-bottom: clamp(36px, 4vw, 56px); }
 .titel { font-size: clamp(3.4rem, 17.4vw, 13.4rem); }
 /* de twee delen, met hun aantal: een sprong naar elk */
 .springt { grid-column: 9 / -1; align-self: end; display: grid; }
@@ -33,8 +35,8 @@
    schoof dit lijstje onder de letters van de titel (26 dec 2026, Victor zag het) */
 @media (min-width: 1101px) { .springt { grid-row: 3; align-self: start; margin-top: clamp(24px, 2.6vw, 36px); } }
 .springt a {
-  display: grid; grid-template-columns: 3ch 1fr auto; gap: 12px; align-items: baseline; padding: 12px 0;
-  border-top: 1px solid var(--line); text-decoration: none; color: var(--soft); transition: color .2s ease;
+  display: grid; grid-template-columns: 3ch 1fr auto; gap: 12px; align-items: baseline; padding: 8px 0;
+  text-decoration: none; color: var(--soft); transition: color .2s ease;
 }
 .springt a:hover { color: var(--ink); }
 .springt i { display: inline-block; transition: translate .2s ease; }
@@ -43,7 +45,7 @@
 .springt b { font: 800 1.35rem/1 var(--f-titel); color: var(--acc); }
 .springt i { font-style: normal; color: var(--acc); }
 
-.deel { padding: 32px 0 clamp(56px, 6vw, 76px); border-top: 1px solid var(--line); }
+.deel { padding: 12px 0 clamp(48px, 5vw, 64px); }
 .kop2 {
   margin: 0; font: 800 clamp(2.4rem, 4.4vw, 4rem)/.95 var(--f-titel); text-transform: uppercase;
   color: var(--acc); scroll-margin-top: 92px;
@@ -246,13 +248,63 @@ dialog.reel:focus { outline: none; }
   .rij > .zin { grid-column: 4 / span 8; margin-top: 4px; }
   .rij > .pijl { grid-row: 1; }
 }
+/* ---------- Begrippen (overgang.js) ----------
+   Dezelfde als op het cv (style.css, "Begrippen"), met de kleurnamen van deze pagina: samen
+   aanpassen. Het woord en het vakje liggen boven de link die het hele stuk bedekt (z-index). */
+.heeft-begrip { position: relative; }
+.begrip {
+  position: relative; z-index: 1; padding-block: 8px; cursor: help; /* de opvulling vergroot enkel het raakvlak, niet de regel */
+  text-decoration: underline dotted color-mix(in oklab, var(--acc) 80%, transparent) 2px; text-underline-offset: 4px;
+  transition: color .2s ease, text-decoration-color .2s ease; -webkit-tap-highlight-color: transparent;
+}
+.begrip[aria-expanded="true"] { color: var(--ink); text-decoration-color: var(--acc); }
+@media (hover: hover) { .begrip:hover { color: var(--ink); text-decoration-color: var(--acc); } }
+.begrip:focus-visible { outline: 2px solid var(--acc); outline-offset: 0; border-radius: var(--r-xs); }
+.begrip-vak {
+  /* overgang.js: plaats (--x, --y) en waar het woord staat (--wx, --wb), voor het openvouwen */
+  position: absolute; z-index: 5; left: var(--x, 0); top: var(--y, 0); width: min(360px, 100%); padding: 20px;
+  color: var(--ink); font-size: var(--t-ui); line-height: 1.45; text-align: left;
+}
+.begrip-vak::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--r-m);
+  background: color-mix(in oklab, var(--bg), #fff 9%); border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); box-shadow: var(--sch-zweef);
+}
+:root[data-mode="light"] .begrip-vak::before { background: color-mix(in oklab, var(--bg), #fff 45%); }
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .begrip-vak::before { background: color-mix(in srgb, color-mix(in oklab, var(--bg), #fff 9%) 84%, transparent); -webkit-backdrop-filter: var(--glas); backdrop-filter: var(--glas); }
+  :root[data-mode="light"] .begrip-vak::before { background: color-mix(in srgb, color-mix(in oklab, var(--bg), #fff 45%) 84%, transparent); }
+}
+/* een brug tussen het woord en het vakje, zodat het niet dichtgaat als de muis oversteekt */
+.begrip-vak::after { content: ""; position: absolute; inset: -14px 0 100%; }
+.begrip-vak.boven::after { inset: 100% 0 -14px; }
+.begrip-vak p { margin: 0; text-wrap: pretty; }
+.begrip-vak .begrip-kop { margin-bottom: 4px; font-size: var(--t-kop); font-weight: 600; line-height: 1.3; }
+.begrip-vak .begrip-bron { margin-top: 12px; color: var(--soft); font-size: var(--t-klein); overflow-wrap: anywhere; }
+.begrip-bron a { color: inherit; text-underline-offset: 3px; }
+@media (hover: hover) { .begrip-bron a:hover { color: var(--ink); text-decoration-color: var(--acc); } }
+.begrip-vak::before { animation: begrip-vouw .42s var(--ease-glij) backwards; }
+.begrip-vak > * { animation: begrip-in .3s var(--ease-hover) .16s backwards; }
+.begrip-vak.sluit::before { animation: begrip-weg .2s linear forwards; }
+.begrip-vak.sluit > * { animation: begrip-weg .12s linear forwards; }
+@keyframes begrip-vouw { 0% { inset: 0 calc(100% - var(--wx) - var(--wb)) calc(100% - 8px) var(--wx); opacity: 0; } 30% { opacity: 1; } }
+.begrip-vak.boven::before { animation-name: begrip-vouw-op; }
+.begrip-vak.boven.sluit::before { animation-name: begrip-weg; }
+@keyframes begrip-vouw-op { 0% { inset: calc(100% - 8px) calc(100% - var(--wx) - var(--wb)) 0 var(--wx); opacity: 0; } 30% { opacity: 1; } }
+@keyframes begrip-in { from { opacity: 0; translate: 0 8px; } }
+@keyframes begrip-weg { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .begrip-vak.begrip-vak, .begrip-vak.begrip-vak::before, .begrip-vak.begrip-vak > * { animation: none; } }
+:root[data-motion="reduce"] :is(.begrip-vak.begrip-vak, .begrip-vak.begrip-vak > *), :root[data-motion="reduce"] .begrip-vak.begrip-vak::before { animation: none; }
+/* op gsm knipt het omhulsel dat openklapt, en dan zou de onderkant van het vakje wegvallen */
+.vouw:has(.begrip-vak:not([hidden])), .vouw:has(.begrip-vak:not([hidden])) > div { overflow: visible; }
+@media print { .begrip-vak { display: none !important; } .begrip { text-decoration: none; } }
+
 /* ---------- Gsm: zo kort mogelijk ----------
    (24 dec 2026, zoals het cv en de hub; de balk onderaan en de lettermaten staan in
    hub/style.css.) Van 9,4 naar zo'n 3,5 schermen. */
 @media screen and (max-width: 700px), screen and (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse) {
   .springt { display: none; }
   .intro { padding-bottom: 20px; }
-  .deel { padding: 20px 0 24px; }
+  .deel { padding: 12px 0 24px; }
   .kop2 { font-size: clamp(1.9rem, 9vw, 3rem); }
 
   /* Het ontwerpwerk naast elkaar, om te vegen. Elk stuk staat in zijn geheel op een

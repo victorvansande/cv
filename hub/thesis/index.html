@@ -28,8 +28,8 @@
 <link rel="preload" href="../../fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../fonts/fonts.css?v=3">
 <!-- De basis (menubalk, titel, zwevende knop, voettekst) deelt deze pagina met de hub -->
-<link rel="stylesheet" href="../style.css?v=38">
-<script src="../../overgang.js?v=8"></script>
+<link rel="stylesheet" href="../style.css?v=39">
+<script src="../../overgang.js?v=9"></script>
 <script>
 /* licht of donker, hoger contrast, minder beweging en tekstgrootte: de keuzes van het cv, voor de
    eerste paint. Geen taal: deze pagina bestaat enkel in het Nederlands. */
@@ -99,12 +99,11 @@ h3{font:600 var(--t-kop)/1.3 var(--f-tekst)}
 .hero .titel{display:block;font-size:clamp(3.2rem,13.2vw,10.6rem);line-height:.88;text-wrap:balance}
 .hero .kop-l{margin-bottom:16px}
 .hero .lead{margin-top:clamp(20px,2.4vw,32px);max-width:46ch}
-.front{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;margin:clamp(28px,3.4vw,44px) 0 0;border-top:1px solid var(--line)}
-.front div{padding:12px 0;display:grid;gap:2px;align-content:start;border-bottom:1px solid var(--line)}
-.front div:nth-last-child(-n+3){border-bottom:0}
+.front{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;margin:clamp(28px,3.4vw,44px) 0 0}
+.front div{padding:12px 0;display:grid;gap:2px;align-content:start}
 .front dd{margin:0}
 .front dt{font-size:var(--t-klein);color:var(--dim)}
-@media (max-width:760px){.front{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.front div:nth-last-child(3){border-bottom:1px solid var(--line)}}
+@media (max-width:760px){.front{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}}
 /* de kernbevindingen op een zacht vlak, zoals de kerncijfers van de masterproef op het cv */
 .findings{display:grid;margin-top:32px;padding:20px 24px 8px;border-radius:var(--r-l);background:var(--vlak)}
 .findings .fh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -118,7 +117,6 @@ h3{font:600 var(--t-kop)/1.3 var(--f-tekst)}
 @media (max-width:760px){.frow{grid-template-columns:2rem minmax(0,1fr)}.frow .t,.frow .mini{grid-column:2}.frow .mini{max-width:240px}}
 
 section.chap{padding:32px 0 clamp(48px,5vw,72px);display:grid;gap:28px}
-section.chap,.bronnen{border-top:1px solid var(--line)}
 #context{margin-top:clamp(56px,6vw,88px)}
 .sh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .sh .code,.sh .name{font-weight:600;font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;color:var(--goud)}

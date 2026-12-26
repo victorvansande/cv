@@ -8,7 +8,8 @@
    4. ingeklapte tekst vindbaar (window.vindbaar)
    5. je gsm draaien
    6. de andere pagina's vooraf ophalen
-   7. de overgang tussen de drie pagina's
+   7. begrippen: de uitleg bij een onderlijnde vakterm
+   8. de overgang tussen de drie pagina's
 
    Staat als gewoon script in de kop van de drie pagina's (niet defer): de overgang moet
    luisteren voor het eerste beeld, en de andere scripts rekenen erop dat dit er al is.
@@ -171,7 +172,79 @@
     }, 1200);
   });
 
-  /* ---- 7. De overgang tussen de drie pagina's ----
+  /* ---- 7. Begrippen ----
+     (26 dec 2026, Victors vraag.) Een onderlijnde vakterm (.begrip) toont haar uitleg in het
+     vakje van aria-controls: bij hover, bij een tik of klik, en met Enter of spatie. Op het cv
+     en de portfolio. Eén luisteraar voor de hele pagina, want een taalwissel vervangt de tekst
+     en dus ook het woord. Een klik zet het vakje vast tot je ernaast klikt; hover alleen niet.
+     Escape sluit het altijd. De css staat in style.css en in portfolio/style.css. */
+  (function () {
+    var open = null, vast = false, klok = 0;
+    function sluit() {
+      clearTimeout(klok);
+      if (!open) return;
+      var vak = open.vak;
+      open.woord.setAttribute("aria-expanded", "false");
+      open = null; vast = false;
+      vak.classList.add("sluit");
+      setTimeout(function () { if (!open || open.vak !== vak) { vak.hidden = true; vak.classList.remove("sluit"); } }, gedeeld.geenBeweging() ? 0 : 200);
+    }
+    function toon(woord) {
+      clearTimeout(klok);
+      if (open && open.woord === woord) return;
+      sluit();
+      var vak = document.getElementById(woord.getAttribute("aria-controls"));
+      vak.classList.remove("sluit", "boven");
+      vak.hidden = false;
+      // onder het woord (bij een woord over twee regels onder het laatste stuk), of erboven als
+      // het anders onder de rand of achter de balk van een gsm valt. De menubalk heet op het cv
+      // .nav en elders header.balk, de balk onderaan nav.balk en .onderbalk.
+      var ouder = vak.offsetParent.getBoundingClientRect(), stukken = woord.getClientRects();
+      var w = stukken[stukken.length - 1], top = stukken[0].top;
+      var hoog = function (sel) { var e = document.querySelector(sel); return e ? e.offsetHeight : 0; };
+      var x = Math.max(0, Math.min(w.left - ouder.left - 20, ouder.width - vak.offsetWidth));
+      var boven = w.bottom + vak.offsetHeight > innerHeight - hoog("nav.balk, .onderbalk") - 8 && top - vak.offsetHeight > hoog(".nav, header.balk");
+      vak.classList.toggle("boven", boven);
+      vak.style.setProperty("--x", x + "px");
+      vak.style.setProperty("--y", (boven ? top - vak.offsetHeight - 2 : w.bottom + 2) - ouder.top + "px");
+      vak.style.setProperty("--wx", Math.max(0, w.left - ouder.left - x) + "px");
+      vak.style.setProperty("--wb", w.width + "px");
+      woord.setAttribute("aria-expanded", "true");
+      open = { woord: woord, vak: vak };
+    }
+    function bij(el) { return el && el.closest ? el.closest(".begrip, .begrip-vak") : null; }
+    document.addEventListener("DOMContentLoaded", function () {
+      if (!document.querySelector(".begrip")) return;
+      document.addEventListener("pointerover", function (e) {
+        if (e.pointerType !== "mouse") return;
+        var el = bij(e.target);
+        clearTimeout(klok);
+        if (el && el.matches(".begrip")) klok = setTimeout(function () { toon(el); }, 120);
+        else if (!el && open && !vast) klok = setTimeout(sluit, 220);
+      });
+      document.addEventListener("click", function (e) {
+        var el = bij(e.target);
+        if (!el) return sluit();
+        if (!el.matches(".begrip")) return;
+        if (vast && open.woord === el) return sluit();
+        toon(el);
+        vast = true;
+      }, true);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") return sluit();
+        if ((e.key !== "Enter" && e.key !== " ") || !e.target.matches(".begrip")) return;
+        e.preventDefault();
+        e.target.click();
+      });
+      // wie met Tab verdergaat dan de bron, laat het vakje achter zich
+      document.addEventListener("focusin", function (e) { if (open && vast && !bij(e.target)) sluit(); });
+      addEventListener("resize", sluit);
+      addEventListener("cv-layout", sluit);
+      document.addEventListener("hub-taal", sluit);
+    });
+  })();
+
+  /* ---- 8. De overgang tussen de drie pagina's ----
      (dec 2026, Victors akkoord.) De nieuwe pagina opent als een eclips vanuit het getal op haar
      luik (de "13" van de hub, de "14" van de portfolio), en dat getal groeit in dezelfde
      beweging uit tot het getal in de titel van die pagina (en terug). Dat is een view transition

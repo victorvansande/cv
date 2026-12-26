@@ -5,7 +5,7 @@
    leesbaar. Wat hier staat, voegt enkel iets toe. In deze volgorde:
    - gedeelde hulpjes
    - menu, titels die hun kolom vullen, de hero (hoogte, portret in een pil)
-   - referenties, mailkeuze, begrippen, de achtergrond die verkleurt
+   - referenties, mailkeuze, de achtergrond die verkleurt
    - taal, adressen, instellingen, het briefje bij de downloadknop
    - duur bij periodes, "Laatst bijgewerkt", licht en donker
    - naar boven, het hoofdstuk in beeld, foto's die nog laden of niet laden
@@ -128,7 +128,7 @@
     zij.style.alignSelf = "start"; titel.style.alignSelf = "start";
     zij.style.marginTop = (kapLijn(titel) - kapLijn(lead)).toFixed(1) + "px";
   };
-  const heroLijn = () => lijnNaast(document.querySelector(".hero-name"), document.querySelector(".hero-side"), document.querySelector(".hero-side .hero-lead"));
+  const heroLijn = () => lijnNaast(document.querySelector(".hero-name"), document.querySelector(".hero-side"), document.querySelector(".hero-side .hero-kop"));
   const contactLijn = () => {
     const zij = document.querySelector(".contact > :last-child");
     lijnNaast(document.querySelector(".contact-title"), zij, zij && zij.querySelector(".sec-lead"));
@@ -1644,72 +1644,6 @@
     // lettertypes, taal, tekstgrootte of een andere breedte veranderen de hoogte
     if ("ResizeObserver" in window) { const ro = new ResizeObserver(hoogte); citaten.forEach((c) => ro.observe(c)); }
   })();
-
-  /* ---- Begrippen (26 dec 2026, Victors vraag) ----
-     Een onderlijnde vakterm (.begrip) toont haar uitleg in het vakje van aria-controls: bij
-     hover, bij een tik of klik, en met Enter of spatie. Eén luisteraar voor de hele pagina,
-     want een taalwissel vervangt de tekst en dus ook het woord. Een klik zet het vakje vast
-     tot je ernaast klikt; hover alleen niet. Escape sluit het altijd. */
-  let begrip = null, begripVast = false, begripTijd = 0;
-  const sluitBegrip = () => {
-    clearTimeout(begripTijd);
-    if (!begrip) return;
-    const { woord, vak } = begrip;
-    begrip = null; begripVast = false;
-    woord.setAttribute("aria-expanded", "false");
-    vak.classList.add("sluit");
-    setTimeout(() => { if (!begrip || begrip.vak !== vak) { vak.hidden = true; vak.classList.remove("sluit"); } }, geenBeweging() ? 0 : 200);
-  };
-  const openBegrip = (woord) => {
-    clearTimeout(begripTijd);
-    if (begrip && begrip.woord === woord) return;
-    sluitBegrip();
-    const vak = document.getElementById(woord.getAttribute("aria-controls"));
-    vak.classList.remove("sluit", "boven");
-    vak.hidden = false;
-    // onder het woord (bij een woord over twee regels onder het laatste stuk), of erboven als
-    // het anders onder de rand of achter de balk van een gsm valt
-    const ouder = vak.offsetParent.getBoundingClientRect(), stukken = woord.getClientRects();
-    const w = stukken[stukken.length - 1], balk = document.querySelector(".balk");
-    const onder = innerHeight - (balk ? balk.offsetHeight : 0) - 8;
-    const x = Math.max(0, Math.min(w.left - ouder.left - 20, ouder.width - vak.offsetWidth));
-    const boven = w.bottom + vak.offsetHeight > onder && stukken[0].top - vak.offsetHeight > navHoogte();
-    vak.classList.toggle("boven", boven);
-    vak.style.setProperty("--x", x + "px");
-    vak.style.setProperty("--y", (boven ? stukken[0].top - vak.offsetHeight - 2 : w.bottom + 2) - ouder.top + "px");
-    vak.style.setProperty("--wx", Math.max(0, w.left - ouder.left - x) + "px");
-    vak.style.setProperty("--wb", w.width + "px");
-    woord.setAttribute("aria-expanded", "true");
-    begrip = { woord, vak };
-  };
-  const bijBegrip = (el) => el && el.closest ? el.closest(".begrip, .begrip-vak") : null;
-  if (document.querySelector(".begrip")) {
-    document.addEventListener("pointerover", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const el = bijBegrip(e.target);
-      clearTimeout(begripTijd);
-      if (el && el.matches(".begrip")) begripTijd = setTimeout(() => openBegrip(el), 120);
-      else if (!el && begrip && !begripVast) begripTijd = setTimeout(sluitBegrip, 220);
-    });
-    document.addEventListener("click", (e) => {
-      const el = bijBegrip(e.target);
-      if (!el) return sluitBegrip();
-      if (!el.matches(".begrip")) return;
-      if (begripVast && begrip.woord === el) return sluitBegrip();
-      openBegrip(el);
-      begripVast = true;
-    }, true);
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") return sluitBegrip();
-      if ((e.key !== "Enter" && e.key !== " ") || !e.target.matches(".begrip")) return;
-      e.preventDefault();
-      e.target.click();
-    });
-    // wie met Tab verdergaat dan de bron, laat het vakje achter zich
-    document.addEventListener("focusin", (e) => { if (begrip && begripVast && !bijBegrip(e.target)) sluitBegrip(); });
-    addEventListener("resize", sluitBegrip);
-    addEventListener("cv-layout", sluitBegrip);
-  }
 
   /* ---- Labels bij de icoonknoppen en de taalkeuze die rekt ----
      Naar WarmTooltip en RubberSegment van React Bits (23 dec 2026, Victors keuze na een demo).
