@@ -497,7 +497,9 @@ uitzonderingen staan daar met hun reden.
   het donkerste stuk zo'n 2,2 op 1; "Hoger contrast" in de instellingen geeft een volle naam.
 - **De rand van de letters ligt op het glas** (26 dec 2026): Victor zag dat delen van zijn naam
   "ongefocust" leken. De lichtrand lag los achter de letter en was rond de heldere letters (C, O,
-  R, N) donkerder dan de letter zelf. Nu is ze overal iets lichter dan het glas, en dunner.
+  R, N) donkerder dan de letter zelf. Nu is ze overal iets lichter dan het glas, en dunner. Eerst
+  op 32 %, maar dat gaf op een gewoon scherm hakkels langs de schuine lijnen; op Victors vraag om
+  een middenweg nu 11 %. Zonder rand oogt het glas vlak.
 - **De zon schuift mee** (26 dec 2026, Victors keuze): terwijl je scrolt, zakt ze trager dan de
   pagina achter de letters. Ze beweegt enkel als de bezoeker scrolt, en niet bij minder beweging.
 - **Bijna-wit onder en boven de hero** (26 dec 2026, Victors keuze): de grond van de hero in

@@ -1854,7 +1854,8 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title { text-wrap: balance; }
    doorzichtig onder, dus selecteren, zoeken en voorlezen blijven werken. De rand ligt óp het glas
    en is dus overal iets lichter dan de letter. Eerst lag hij er los onder, in ::before: rond de
    heldere letters werd dat een donkerder, halfdoorzichtig zoompje, en de naam leek daar onscherp
-   (26 dec 2026, Victor zag het). De inktkleur als
+   (26 dec 2026, Victor zag het). Hou hem zwak: op 32 % werd het een aparte, lichte lijn van
+   één pixel, die op een gewoon scherm in trapjes loopt langs de schuine letters. De inktkleur als
    onderste laag toont een gewone, lichte naam zolang de foto van het glas er niet is. */
 .hero-naam { color: transparent; }
 .hero-naam::selection { color: var(--g-ink); }
@@ -1865,7 +1866,7 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title { text-wrap: balance; }
 }
 .hero-name::after {
   --zg: calc(var(--zh) * 1.05); --melk: rgb(239 233 226 / .27); /* hoe mat het glas is */
-  -webkit-text-stroke: .006em rgb(255 248 236 / .32);
+  -webkit-text-stroke: .006em rgb(255 248 236 / .11);
   background-color: var(--g-ink); background-repeat: no-repeat;
   background-image: linear-gradient(var(--melk), var(--melk)), url("assets/photos/zon-glas.jpg?v=1");
   background-size: auto, calc(var(--zg) * 4 / 3) var(--zg);
