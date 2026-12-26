@@ -548,7 +548,10 @@ uitzonderingen staan daar met hun reden.
 - **Geen icoontjes voor beschikbaarheid, regio en rol in de hero** (26 dec 2026): Victor vroeg drie
   voorstellen die niet cliché zijn, en geen ervan overtuigde hem. Afgewezen: schijven (volle zon,
   twee die overlappen, een munt met een gleuf), rijtjes pillen (volle week, twee steden, oplopend)
-  en silhouetten (deur op een kier, kathedraal, gekko). De regels blijven zonder iconen.
+  en silhouetten (deur op een kier, kathedraal, gekko). Ook de tweede reeks
+  overtuigde niet: letters uit zijn naam (V als vinkje, A als pijl, C als euroteken), tekens uit de
+  zoeker van een camera (batterij, scherpstelpunt, belichting) en codes (5/5, 2200, €€€). De regels
+  blijven zonder iconen tot hij er een kiest.
 - **Openingszin in het verloop van de knoppen** (Victors keuze C uit vier, nov 2026): "Ik schrijf,
   ontwerp en organiseer." loopt van karmijn naar goud. Daarmee komt karmijn, dat spaarzaam blijft,
   op één plek meer in de hero. Niet gekozen: A (openingszin in goud), B (de rollen in goud), D
