@@ -371,6 +371,12 @@ uitzonderingen staan daar met hun reden.
 - **De voettekst van de hub en de portfolio heeft geen links** (25 dec 2026, Victors vraag): "Cv"
   stond daar op gsm alleen op een regel, en de menubalk en de balk onderaan brengen je er al.
   Enkel de naam met het logo en "Laatst bijgewerkt".
+- **Lijnen enkel tussen rijen met meer dan één onderdeel** (26 dec 2026, Victors vraag om
+  overbodige lijnen te schrappen): de rijen van Ervaring, Opleidingen, KSA, stages en certificaten,
+  de contactgegevens, de talen en de lijsten op gsm. Waar een label, nummer, icoon of kaart het al
+  opdeelt, geen lijn: het instellingenpaneel, "In één oogopslag", vaardigheden en tools, de
+  bevindingen, de troeven, de kaarten van de hub, de twee delen van de portfolio en de hoofdstukken
+  van de pagina van de masterproef.
 - Geen streep onder het laatste item van een lijst, behalve waar die streep een functie heeft (het
   lijntje onder Contact in de menubalk).
 - **Niet te selecteren** (Victors vraag, nov 2026, vaste regel): knoppen en andere bediening
@@ -489,12 +495,20 @@ uitzonderingen staan daar met hun reden.
   glas. Buiten de letters is de zon gedempt tot een warme gloed, anders vloeiden de sikkel en de
   letters samen. Op een hoog scherm staat de tekst eronder in drie kolommen (inleiding, wat hij
   zoekt, beschikbaarheid met regio en rol). Op een laag scherm (tot 779 px hoog, de meeste
-  laptops) past dat niet: daar staat de tekst rechts, met de laatste regel onder een dunne lijn
-  en onderaan gelijk met de naam. Op gsm en tablet bleef de opbouw, met het glas en de zon erbij.
+  laptops) past dat niet: daar staat de tekst rechts, en onderaan gelijk met de naam. Op gsm en tablet bleef de opbouw, met het glas en de zon erbij.
   Niet gekozen: enkel de regel met de rol naar rechts (1), een naam zo hoog als de tekst in volle
   letters (2), de naam op één regel met het portret ertussen (3), helder glas (A, "VAN" verdween
   bijna in het zwart) en melkglas (C, lichter en beter leesbaar, mijn aanrader). Halfmat haalt in
   het donkerste stuk zo'n 2,2 op 1; "Hoger contrast" in de instellingen geeft een volle naam.
+- **Elke kolom onder de naam opent in de titelletter** (26 dec 2026, Victors keuze C uit vier):
+  "Ik schrijf, ontwerp en organiseer.", "Ik zoek een rol als" en "Voltijds beschikbaar"
+  (`.hero-kop`), en op een hoog scherm staan de kolommen onder de V, de S en de D van de naam. Hij
+  wou de drie teksten stijlvoller opgedeeld, zonder lijnen of kaders. Niet gekozen: een tint per
+  kolom (A), de rollen als lijst (B), één grote zin (D). Op gsm niet: daar vond hij de titelwoorden
+  te bombastisch, dus staan ze in de gewone letter; de grote naam blijft.
+- **Op een lange gsm groeit de zon mee** (26 dec 2026): de hero vult er het scherm, en boven de zon
+  bleef dan een zwart vlak (Victor zag het op zijn iPhone). Ze wordt nu tot een kwart groter en
+  schuift op naarmate er boven de naam meer plaats is (`--zh`, `--zt`), in het glas en erachter samen.
 - **De rand van de letters ligt op het glas** (26 dec 2026): Victor zag dat delen van zijn naam
   "ongefocust" leken. De lichtrand lag los achter de letter en was rond de heldere letters (C, O,
   R, N) donkerder dan de letter zelf. Nu is ze overal iets lichter dan het glas, en dunner. Eerst
@@ -730,7 +744,7 @@ uitzonderingen staan daar met hun reden.
   werd daarom → in plaats van ↗ (↗ staat voor een andere website), en de link opent niet meer in
   een nieuw tabblad. Op de hub zelf schoven de filters op brede schermen in het lege vlak links
   onder de inleiding, onderaan gelijk met de inhoudstafel (Victors opmerking: veel wit links
-  onder); de streep onder de intro scheidt de kaarten. En "Open de app" staat bij twee kaarten
+  onder). En "Open de app" staat bij twee kaarten
   naast elkaar op dezelfde hoogte.
 - **Hub en portfolio verwijzen naar elkaar** (23 dec 2026, Victors vraag en akkoord op een
   voorbeeld): op de pc een knop in de menubalk, op gsm een link onder de inleiding. Een
@@ -882,7 +896,9 @@ uitzonderingen staan daar met hun reden.
   vakje volgt het briefje bij de downloadknop (zelfde glas, hoeken en openvouwen), zodat de site één
   soort kaartje heeft. **Elke definitie krijgt een bron in APA 7** (zijn vraag), het liefst een die
   al in de masterproef staat. Spaarzaam: enkel een vakterm die een recruiter niet hoort te kennen en
-  die de zin nodig heeft. Een nieuw begrip komt er pas na zijn akkoord.
+  die de zin nodig heeft. Ook "epistemisch vertrouwen" (Campbell et
+  al., 2021) en, op de portfolio, "kritische discoursanalyse" (van Dijk, 2015) kregen er een.
+  Een nieuw begrip komt er pas na zijn akkoord.
 - **Tellers van de masterproef op gsm** (Victors vraag, nov 2026): geen twee gelijke kolommen meer
   (de tweede begon op de helft van het scherm, niet links en niet gecentreerd), maar een groepje
   links met een dun lijntje ertussen.
@@ -908,8 +924,8 @@ uitzonderingen staan daar met hun reden.
   kolommen op dezelfde lijn, de laatste tool op de hoogte van de blokjes van Frans. Is de linkse
   kolom de langste, dan zakken de tools; is het de rechtse, dan krijgen de drie talen elk evenveel
   extra lucht. Tussen vaardigheden en tools blijft minstens 32 px.
-- **Tools als lijst met lijnen, ook op de pc** (24 dec 2026, Victors akkoord op een voorbeeld):
-  twee kolommen zoals de vaardigheden erboven. Eerst waren het vakjes van ongelijke breedte op
+- **Tools als lijst, ook op de pc** (24 dec 2026, Victors akkoord op een voorbeeld):
+  twee kolommen zoals de vaardigheden erboven, sinds 26 dec 2026 zonder lijnen. Eerst waren het vakjes van ongelijke breedte op
   twee rafelige rijen, met een gat erboven. Op gsm stond ze al zo. In de PDF's blijven het vakjes
   op drie volle rijen (zie hoofdstuk 8): voor een lijst is de zijkolom te vol.
 - **Fotogalerij als contactblad** (23 dec 2026, Victors keuze A uit drie): de lenticulaire

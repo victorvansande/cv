@@ -185,9 +185,8 @@ als jpeg (kwaliteit 86). Verandert de bovenkant, maak ze dan opnieuw.
 
 ## Lettertypes
 
-Big Shoulders Display en Familjen Grotesk, uit `../fonts/`, samen met het cv. De demo van Slaap en
-van de Fitness hub (Figtree) en de masterproef (Archivo, IBM Plex Mono) hebben hun eigen map
-`fonts/`. Geen enkele pagina laadt iets van Google Fonts.
+Big Shoulders Display en Familjen Grotesk, uit `../fonts/`, samen met het cv. De demo's van
+Slaap en van de Fitness hub (Figtree) hebben hun eigen map `fonts/`. Geen enkele pagina laadt iets van Google Fonts.
 
 ## De naam in de menubalk
 

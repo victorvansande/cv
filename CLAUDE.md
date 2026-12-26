@@ -139,7 +139,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   uit de npm-pakketten van Fontsource (latin en latin-ext), licentie SIL OFL 1.1 in de map.
   Geladen door `index.html`, `hub/index.html` en `portfolio/index.html` (met een preload voor Big
   Shoulders 800 en Familjen 400), `404.html` (pad vanaf de root) en alles in `bronnen/`. Enkel de
-  drie demo's in `hub/` hebben eigen lettertypes. Geen verkeer meer naar Google Fonts. Een nieuw
+  demo's van Slaap en de Fitness hub hebben eigen lettertypes. Geen verkeer meer naar Google Fonts. Een nieuw
   gewicht of lettertype: het bestand uit het Fontsource-pakket in `fonts/` zetten en een
   `@font-face` in `fonts.css` toevoegen (de unicode-range staat in de css van het pakket per
   gewicht).
@@ -302,7 +302,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   voor A1 tot C2 (`.taal-lat` met zes `<i>`, de behaalde met klasse `aan`): de behaalde vullen
   zich van een diepe naar een heldere tint van het accent, de rest staat er enkel als omtrek
   (variant B4, Victors keuze uit een reeks voorstellen; de dunne lat vond hij saai). De tools
-  ernaast zijn sinds 24 dec 2026 een lijst met lijnen zoals de vaardigheden (`.list-2.tools`, geen
+  ernaast zijn sinds 24 dec 2026 een lijst zoals de vaardigheden, zonder lijnen (`.list-2.tools`, geen
   `.tags` meer). Vanaf 901 px eindigen beide kolommen op dezelfde lijn: de laatste rij van
   `.langs` heeft onderaan even veel ruimte als een regel van de lijst, zie de css bij
   `.over-rechts`.
@@ -310,7 +310,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   zijn gewone regels (`.set-kop`, 26 dec 2026). Tekst enkel voor schermlezers krijgt de klasse `.vh`. Onder een sectietitel (h2) staan de rijen van Opleiding en
   KSA als h3; enkel bij Gekkoo, waar de organisatie al een h3 is, zijn de rollen h4. De css (`.row
   :is(h3, h4)`) geeft ze dezelfde opmaak.
-- **Strepen**: geen lijn onder het laatste item van een opsomming (css onderaan "Geen streep na
+- **Strepen**: enkel tussen rijen met meer dan één onderdeel, niet waar een label, nummer, icoon of
+  kaart het al opdeelt (26 dec 2026, zie ONTWERP.md). Geen lijn onder het laatste item van een opsomming (css onderaan "Geen streep na
   het laatste item"); wie een nieuwe lijst met lijnen toevoegt, volgt dat.
 
 ## Beweging en knoppen
@@ -441,6 +442,9 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   en nooit op `.hero-name`, anders lopen de zon in en achter de letters uiteen. De css schat elke
   maat al, zodat er niets verspringt; `heroVul` in main.js rekent `--nf` (hoog scherm), `--hb-p`
   (gsm, tablet), `--nt` (waar de naam begint) en `--zon-y` na. Hoe mat het glas is: `--melk`.
+- **Titelwoorden in de hero** (`.hero-kop`, Victors keuze C): de tekst onder de naam opent in de
+  titelletter, behalve op gsm. `heroLijn` meet erop. Op een lange gsm volgen `--zh` en `--zt` de
+  ruimte boven de naam (maat en plaats van de zon, voor de foto en het glas samen).
 - **De drie opbouwen van de hero**: vanaf 1181 px (of liggend vanaf 901 px) de tekst in drie
   kolommen onder de naam, en tot 779 px hoog rechts ernaast; daaronder de naam over de breedte met
   de tekst eronder. Die voorwaarden staan in style.css ("De naam in glas") en in `heroVul`: samen
@@ -464,7 +468,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   webp's opnieuw, hoog `?v=` in main.js op en maak de PDF's en `og.js` opnieuw.
 - **Beschikbaarheid, regio en rol** (`.hero-onder`, na de h1): drie regels (`.ho-regel`) met een
   lijnicoon uit Streamline Flex, zoals bij Contact (Victors keuze A, 26 dec 2026). Op gsm en tablet
-  onder de naam, op de pc de derde kolom, op een laag scherm onder een dunne lijn rechts, op een
+  onder de naam, op de pc de derde kolom, op een laag scherm rechts, op een
   liggende gsm onder de tekst. De vertaalsleutel staat op de span binnenin, niet op `.ho-regel`,
   anders wist de taalwissel het icoon. De selector is `.hero > .hero-onder`: de algemene
   `.hero-meta` staat verderop en won anders. Zonder data (Victors vraag). In januari wisselt
@@ -568,8 +572,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   `_vries`, `_bruijn`). Wie een citaat in een venster aanpast, past dit mee aan.
 
 
-- **Begrippen met uitleg** (26 dec 2026, Victors vraag; `.begrip` en `.begrip-vak`, main.js
-  "Begrippen"): een onderlijnde vakterm met een vakje dat opent bij hover, een tik of Enter. Het woord
+- **Begrippen met uitleg** (26 dec 2026, Victors vraag; `.begrip` en `.begrip-vak`, script in
+  `overgang.js`, css in `style.css` en `portfolio/style.css`: samen aanpassen): een onderlijnde vakterm met een vakje dat opent bij hover, een tik of Enter. Het woord
   is een span met `role="button"` in de vertaalde tekst (dus ook in `i18n.js`), het vakje staat in de
   html vlak na de alinea, in een ouder met `.heeft-begrip`. Elke definitie heeft een bron in APA 7,
   in de tekst en voluit eronder, en de bron moet na te kijken zijn: verzin of schat er nooit een. Een
