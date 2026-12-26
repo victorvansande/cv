@@ -288,6 +288,7 @@ window.I18N = {
     ksa_role3_date: `Sep 2016 – Sep 2026`,
     ksa_role3_p: `Alongside my role as head leader, I ran weekly activities for members myself, with an eye for story, imagination and group spirit. The two roles ran in parallel by choice.`,
     tag_creativity: `Creativity`,
+    ksa_noot: `I also help run the practical side of our new premises: the renovation, the move, talks with the city and the architect, and the <a class="web-link" href="https://www.ksaherentals.be/locatie/" target="_blank" rel="noopener">blog about the works&nbsp;<span class="web-pijl" aria-hidden="true">↗</span></a>.`,
     stages_kort: `3 internships and 2 student jobs`,
     stages_eyebrow: `Internships &amp; student jobs`,
     stage1_short: `English teacher (internship) · TEFL`,

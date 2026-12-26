@@ -98,6 +98,10 @@ Portfolio, Ervaring (Gekkoo), Opleiding met de masterproef, Over mij, KSA Herent
   "Opleiding" in "In één oogopslag" blijft enkelvoud, net als "Ervaring" ernaast: daar is het een
   soort, geen titel. Engels blijft "Education".
 - KSA staat niet in het menu en heeft een eigen blok (`div.sec#ksa`).
+- **De nieuwe lokalen van KSA zijn een bijzaak** (Victors vraag, 26 dec 2026): dat hij de
+  verbouwing en de verhuis mee regelt, staat in één kleine, gedempte zin onder de drie rollen
+  (`.rows-noot`, sleutel `ksa_noot`; in de PDF's `.noot`), zonder titel, datum of trefwoorden. Een
+  vierde rol was te nadrukkelijk.
 - In de PDF's: Ervaring en Opleidingen op blad 1, Engagement (KSA) op blad 2. In de ATS-versie
   staat KSA onder Vrijwilligerswerk. Het luik Masterproef is uit alle drie de PDF's weg (Victors
   vraag, nov 2026): niemand zet een masterproef apart en zo groot op een cv. Op de site blijft ze

@@ -801,6 +801,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   padding: 20px 0; border-bottom: 1px solid var(--g-line);
 }
 .row-date { font-size: var(--t-ui); color: var(--g-dim); padding-top: 3px; font-variant-numeric: tabular-nums; }
+/* bijzaak onder een lijst: één kleine zin, op de lijn van de tekst (KSA, 26 dec 2026) */
+.rows-noot { margin-left: calc(170px + var(--kolom)); padding-bottom: 20px; max-width: var(--regel); font-size: var(--t-ui); color: var(--g-dim); }
 .row-when .row-date { display: block; }
 /* de duur onder de periode: klein en in de gedempte tint, zodat het een
    bijkomstigheid blijft en de datum zelf het eerst gelezen wordt */
@@ -818,7 +820,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 @media (min-width: 901px) {
   .sec .wrap > .rows > .row, .sec .wrap > .sub-block > .rows > .row { grid-template-columns: calc((100% + var(--kolom)) / 3 - var(--kolom)) minmax(0, 1fr); }
   .sec .org + .sub-block > .rows > .row { grid-template-columns: 170px minmax(0, 1fr); }
+  .rows-noot { margin-left: calc((100% + var(--kolom)) / 3); }
 }
+@media (max-width: 700px) { .rows-noot { margin: 8px 0 0; padding-bottom: 12px; } }
 .row-org { display: block; font-weight: 400; font-size: var(--t-knop); color: var(--g-dim); margin-top: 2px; }
 /* De periode zonder werk staat er enkel ter informatie (Victors vraag): kleiner,
    gedempt en met minder ruimte, zodat ze niet leest als een functie. Geen duur
