@@ -263,7 +263,7 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
   richting van het scrollen. Zo zie je dat je een nieuw hoofdstuk binnengaat, ook als het lijntje
   zelf op zijn plaats blijft.
 - **Vier onderdelen uit React Bits** (23 dec 2026, Victors keuze na een demo op de site): de
-  schakelaars rekken en veren (SquishSwitch, ook met "Minder beweging" aan, zodat ze gelijk doen), het vlak van de taalkeuze glijdt (RubberSegment),
+  schakelaars rekken en veren (SquishSwitch, ook met "Minder beweging" aan, zodat ze gelijk doen), het vlak van de taalkeuze glijdt (RubberSegment; sinds 27 dec 2026 zonder rek, en de tekst wisselt pas als het er is, want samen schokte het op Victors iPhone),
   bij "Kopieer adres" tekent zich een vinkje (StatusMark) en de icoonknoppen van de menubalk
   krijgen een label in glas (WarmTooltip). Alles antwoordt op een klik of een hover. Nagebouwd
   zonder React of bibliotheek. Niet gekozen: een geleidelijke vervaging onder de menubalk
@@ -385,7 +385,8 @@ uitzonderingen staan daar met hun reden.
   de kaarten van de hub, de delen van de portfolio en de hoofdstukken van de thesispagina.
 - **"In één oogopslag" op gsm** (27 dec 2026, Victor vond het rommelig): het nummer hangt links in
   een eigen kolom van 28 px, en label, feit, uitleg en citaat beginnen op dezelfde lijn. Eerst
-  begon elk label elders, want "01" is smaller dan "02".
+  begon elk label elders, want "01" is smaller dan "02". Tussen de talen en het citaat staat geen
+  lijn (zelfde dag, Victors vraag): de streepjes om te bladeren delen het daar al op.
 - Geen streep onder het laatste item van een lijst, behalve waar die streep een functie heeft (het
   lijntje onder Contact in de menubalk).
 - **Niet te selecteren** (Victors vraag, nov 2026, vaste regel): knoppen en andere bediening

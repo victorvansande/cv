@@ -795,14 +795,23 @@
   /* Zachte taalwissel (Victors keuze, nov 2026): de tekst vloeit in 0,22 s over
      in plaats van hard te verspringen (view transition, klasse .taalwissel; css
      onder "Mega subtiel"). Zonder view transitions of bij minder beweging meteen. */
-  let taalBezig = null, naarEn;
+  let taalBezig = null, taalKlok = 0, naarEn;
   // twee standen: een klik waar ook wisselt, ook op de taal die al aanstaat en ook als de
   // vorige wissel nog loopt (26 dec 2026): die wordt dan afgebroken
   const taalVak = document.querySelector(".taal-keuze");
   const wisselTaal = () => {
-    naarEn = taalBezig ? !naarEn : !isEn();
+    naarEn = taalBezig || taalKlok ? !naarEn : !isEn();
+    clearTimeout(taalKlok); taalKlok = 0;
+    if (!document.startViewTransition || geenBeweging()) { applyLang(naarEn ? "en" : "nl", true); return; }
+    // eerst schuift het blokje (0,26 s in de css), dan pas wisselt de tekst: samen schokte het
+    // blokje, want de pagina vertaalt en hermeet dan net alles (27 dec 2026, Victors iPhone)
+    taalKnoppen.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.lang === "en") === naarEn)));
+    taalKlok = setTimeout(vloeiOver, 290);
+  };
+  const vloeiOver = () => {
     const taal = naarEn ? "en" : "nl";
-    if (!document.startViewTransition || geenBeweging()) { applyLang(taal, true); return; }
+    taalKlok = 0;
+    if (naarEn === isEn()) return; // twee keer geklikt: terug bij de taal die er stond
     wortel.classList.add("taalwissel");
     const t = taalBezig = document.startViewTransition(() => applyLang(taal, true));
     t.ready.catch(() => {});
@@ -1679,10 +1688,6 @@
       ["touchend", "touchmove"].forEach((t) => k.addEventListener(t, () => clearTimeout(lang), { passive: true }));
     });
     addEventListener("scroll", () => { if (lab.classList.contains("aan")) weg(); }, { passive: true });
-    document.addEventListener("click", (e) => {
-      const g = e.target.closest(".taal-keuze"); if (!g) return;
-      g.classList.add("rek"); setTimeout(() => g.classList.remove("rek"), 180);
-    });
   }
 
   /* ---- Links naar een app op gsm ----

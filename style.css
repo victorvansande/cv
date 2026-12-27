@@ -427,11 +427,10 @@ ul { padding: 0; list-style: none; }
 .a11y-row:active input:checked + .sw::after { transform: translateX(11px); }
 @media (hover: hover) { .a11y-row:hover .sw { scale: 1.05; } }
 /* De taalkeuze, naar RubberSegment van React Bits: twee knoppen naast elkaar, met één vlak
-   dat naar de gekozen taal glijdt en even rekt (klasse .rek, main.js) */
+   dat naar de gekozen taal glijdt, zonder rek of veer (27 dec 2026) */
 .taal-keuze { position: relative; cursor: pointer; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 4px; border: 1px solid rgb(var(--c-edge) / .18); border-radius: var(--r-s); }
-.taal-keuze::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 6px); border-radius: var(--r-xs); background: rgb(var(--c-edge) / .12); transition: translate .45s cubic-bezier(.34, 1.4, .64, 1), scale .2s; }
+.taal-keuze::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 6px); border-radius: var(--r-xs); background: rgb(var(--c-edge) / .12); transition: translate .26s var(--ease-glij); } /* main.js wacht hierop voor de tekst wisselt */
 .taal-keuze:has([data-lang="en"][aria-pressed="true"])::before { translate: calc(100% + 4px) 0; }
-.taal-keuze.rek::before { scale: 1.08 .92; }
 .taal-keuze button { position: relative; min-height: 36px; padding: 0 8px; border: 0; border-radius: var(--r-xs); background: none; color: var(--c-soft); font: inherit; font-size: 15px; cursor: pointer; transition: background .2s, color .2s; }
 .taal-keuze button[aria-pressed="true"] { color: var(--c-ink); font-weight: 600; }
 @media (hover: hover) { .taal-keuze button:hover { color: var(--c-ink); } }
@@ -2559,7 +2558,7 @@ img.foto-weg { visibility: hidden; }
   .facts dt { display: grid; grid-template-columns: var(--in) minmax(0, 1fr); gap: 0; letter-spacing: .1em; }
   .facts dd { margin: 4px 0 0 var(--in); }
   .facts dd.sub { margin-top: 2px; }
-  .ess-citaten { margin-top: 0; padding-top: 20px; border-top: 1px solid var(--g-line); }
+  .ess-citaten { margin-top: 0; padding-top: 4px; } /* geen lijn boven de streepjes: dat zijn er zelf al (27 dec 2026, Victors vraag) */
   .ess-citaat blockquote { padding-left: calc(var(--in) - 2px); }
   .ess-citaat blockquote p { font-size: var(--t-groot); }
   .ess-citaat figcaption { padding-left: var(--in); }
