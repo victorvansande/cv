@@ -842,7 +842,10 @@ uitzonderingen staan daar met hun reden.
   16 % (`.school`, een masker met een svg uit `assets/logos/`). In hun eigen rood, zwart en oranje
   botsten de drie. Enkel vanaf 901 px, want op gsm en tablet is er geen lege datumkolom. Niet gekozen:
   A (vlak onder de duur, dan bleef eronder een gat) en C zelf (groot, trok meer aandacht dan de
-  tekst). Van KdG enkel de letters: de tekst ernaast was Engels.
+  tekst). Van KdG enkel de letters: de tekst ernaast was Engels. Een klik opent de exacte opleiding
+  van zijn diploma op de site van de school (Victors vraag, zelfde dag), en bij hover komt het logo
+  naar voren (80 %). UAntwerpen heeft de pagina ook in het Engels (`data-href-en`), de andere twee niet.
+  Hernoemt een school haar pagina, dan breekt de link: kijk ze na bij een audit.
 - **Referentieknop van Gekkoo naast de naam** (Victors vraag, nov 2026): op dezelfde lijn als
   "GEKKOO", rechts uitgelijnd op de rand van de foto eronder, zoals "Bekijk brevet". Zo hoort de
   referentie zichtbaar bij de werkgever en niet bij de link gekkoo.be, en valt er een rij weg.

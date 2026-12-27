@@ -782,6 +782,11 @@
     hertelGetallen();
     vertaalLabels(en);
     // wie de site in het Engels leest, downloadt ook het Engelse cv
+    // een pagina elders die ook in het Engels bestaat (de master bij UAntwerpen)
+    document.querySelectorAll("a[data-href-en]").forEach((a) => {
+      if (!a.dataset.hrefNl) a.dataset.hrefNl = a.getAttribute("href");
+      a.setAttribute("href", en ? a.dataset.hrefEn : a.dataset.hrefNl);
+    });
     document.querySelectorAll('a[href$="cv-victor-van-sande.pdf"], a[href$="cv-victor-van-sande-en.pdf"]').forEach((a) => {
       a.setAttribute("href", en ? "assets/cv-victor-van-sande-en.pdf" : "assets/cv-victor-van-sande.pdf");
       if (a.closest(".print-noot")) a.textContent = "victorvansande.be/" + a.getAttribute("href");

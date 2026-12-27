@@ -411,6 +411,9 @@ window.I18N.enAlt = {
   "diploma-uantwerpen-master.png": "Certificate Master in Communication Studies, University of Antwerp"
 };
 window.I18N.enAria = {
+  "Deze opleiding op de site van Universiteit Antwerpen": "This programme on the University of Antwerp website",
+  "Deze opleiding op de site van Karel de Grote Hogeschool": "This programme on the Karel de Grote website (in Dutch)",
+  "Deze opleiding op de site van Thomas More": "This programme on the Thomas More website (in Dutch)",
   "Hoofdmenu": "Main menu",
   "Hoofdstukken": "Chapters",
   "Talen, vaardigheden en tools": "Languages, skills and tools",
