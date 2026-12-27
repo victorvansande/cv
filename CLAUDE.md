@@ -856,7 +856,9 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   hoog als de V, hoeken 14 % van de hoogte), gevuld met het verloop van de openingszin in de hero
   (karmijn naar goud), op bijna zwart (#0c0a0a). De V staat als pad in de svg (geen webfont
   nodig). Bronnen: `assets/icons/favicon.svg` (afgeronde tegel) en `assets/icons/icon-full.svg`
-  (vierkant, inhoud op 80 % zodat Android er een cirkel uit kan knippen). De png's (32, 180, 192,
+  (vierkant, inhoud op 80 % zodat Android er een cirkel uit kan knippen). In de favicon
+  staat het logo sinds 27 dec 2026 groter (Victor liet de keuze aan Claude): 62,5 % van de tegel hoog,
+  met de randen op een raster van 6,25, zodat ze op 16 en 32 px op hele pixels vallen. De png's (32, 180, 192,
   512) zijn in de cloud met Playwright uit die svg's gerenderd, via de lokale server (een lege
   pagina mag geen `file://`-afbeeldingen laden); `tools/icon-gen.ps1` doet hetzelfde op Windows.
   `favicon.ico` in de root (16, 24, 32 en 48 px, uit dezelfde svg) dient voor wat geen `<link>` kan
