@@ -735,6 +735,15 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* Het gekozen streepje in de inktkleur en dubbel zo dik (24 dec 2026, Victor zag op zijn
    iPhone te weinig verschil): in het accent stond het in licht maar 1,5:1 tegen de andere. */
 .ess-stip[aria-current="true"]::before { background: var(--g-ink); top: 10px; height: 4px; border-radius: 2px; }
+/* Zolang de citaten vanzelf wisselen, loopt het gekozen streepje vol tot het volgende (27 dec
+   2026, Victors vraag): main.js zet --vul (0 tot 1) elke halve seconde, de css glijdt ernaartoe.
+   Het begint als een puntje, zodat het gekozen streepje altijd opvalt. Het lege deel is lichter
+   dan de andere streepjes: in licht was er anders te weinig verschil om het te zien vollopen.
+   Wie zelf bladert of minder beweging vraagt, ziet het gewoon vol (geen .telt). */
+.ess-stippen.telt .ess-stip[aria-current="true"]::before {
+  background: linear-gradient(var(--g-ink), var(--g-ink)) 0 0 / calc(4px + (100% - 4px) * var(--vul, 0)) 100% no-repeat color-mix(in oklab, var(--g-ink) 30%, transparent);
+  transition: background-size .5s linear;
+}
 @media (prefers-reduced-motion: reduce) {
   .ess-citaten.wisselt > .ess-citaat, .ess-citaten.wisselt > .ess-citaat.aan { transition: none; translate: none; }
 }
@@ -2348,6 +2357,7 @@ img.foto-weg { visibility: hidden; }
   .cl-ico { color: CanvasText; }
   .ess-stip::before { background: GrayText; forced-color-adjust: none; }
   .ess-stip[aria-current="true"]::before { background: Highlight; }
+  .ess-stippen.telt .ess-stip[aria-current="true"]::before { background: linear-gradient(Highlight, Highlight) 0 0 / calc(4px + (100% - 4px) * var(--vul, 0)) 100% no-repeat GrayText; }
   :is(.tags span, .mp-onder > :nth-child(2), .talen-kort > * + *)::before { background: CanvasText; forced-color-adjust: none; }
 }
 

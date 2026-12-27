@@ -1627,6 +1627,14 @@
     rij.append(pijl("Volgend citaat", "m9 18 6-6-6-6", 1));
     doos.prepend(rij);
     let nu = 0, zelf = false, stil = 0; // stil: hoe lang het huidige citaat al te lezen is, in ms
+    // de leestijd: 3 s en 45 ms per letter, op een halve seconde (de stap van de klok) afgerond
+    const leestijd = () => Math.ceil((3000 + 45 * citaten[nu].querySelector("p").textContent.length) / 500) * 500;
+    // het gekozen streepje loopt vol tot het volgende citaat (27 dec 2026, Victors vraag). De css
+    // glijdt een halve seconde naar elke stand, dus het is precies vol op het moment van de wissel.
+    const vul = () => {
+      rij.classList.toggle("telt", !zelf && !geenBeweging());
+      knoppen[nu].style.setProperty("--vul", Math.min(1, stil / (leestijd() - 500)).toFixed(3));
+    };
     // de hoogte volgt het getoonde citaat (24 dec 2026, Victors keuze A); de knoppen
     // staan erboven, dus die verspringen niet. Een verborgen doos (hoogte 0) meet niet.
     const hoogte = () => {
@@ -1638,6 +1646,7 @@
       stil = 0;
       citaten.forEach((c, j) => c.classList.toggle("aan", j === nu));
       knoppen.forEach((b, j) => b.setAttribute("aria-current", j === nu ? "true" : "false"));
+      vul();
       hoogte();
     };
     const vorig = parseInt(lees("cv-citaat"), 10);
@@ -1645,7 +1654,7 @@
     if (eerst === vorig) eerst = (eerst + 1 + Math.floor(Math.random() * (citaten.length - 1))) % citaten.length;
     bewaar("cv-citaat", eerst);
     toon(eerst);
-    /* Vanzelf verder: 3 s en 45 ms per letter, dus 7 s voor een kort en 11,5 s voor het langste.
+    /* Vanzelf verder na de leestijd, dus 7 s voor een kort en 11,5 s voor het langste.
        Enkel als het hele vlak in beeld staat en niet bovenaan: de hoogte volgt het citaat, en dan
        schuift er enkel een foto mee, geen tekst die iemand leest. Niet bij minder beweging, onder
        een venster of menu, of terwijl de pagina scrolt. */
@@ -1654,12 +1663,14 @@
     addEventListener("scroll", () => { gescrold = performance.now(); }, { passive: true });
     const tik = () => {
       if (zelf) { clearInterval(klok); return; }
-      if (document.hidden || geenBeweging() || doos.matches(":hover, :focus-within")) return;
+      if (geenBeweging()) { vul(); return; } // geen aftelling: het streepje is gewoon vol
+      if (document.hidden || doos.matches(":hover, :focus-within")) return;
       if (document.querySelector('dialog[open], .settings-toggle[aria-expanded="true"], .burger[aria-expanded="true"]')) return;
       const r = doos.getBoundingClientRect();
       if (r.top < navHoogte() || r.bottom > innerHeight - (onderste ? onderste.offsetHeight : 0) || r.top + r.height / 2 < innerHeight / 4) return;
       stil += 500;
-      if (stil >= 3000 + 45 * citaten[nu].querySelector("p").textContent.length && performance.now() - gescrold > 800) toon(nu + 1);
+      if (stil >= leestijd() && performance.now() - gescrold > 800) toon(nu + 1);
+      else vul();
     };
     const klok = setInterval(tik, 500);
     // lettertypes, taal, tekstgrootte of een andere breedte veranderen de hoogte
