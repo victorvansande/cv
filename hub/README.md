@@ -190,9 +190,10 @@ rechts in de balk verborgen (`:root:not(.js)`): ze doen dan niets, en alle kaart
 
 `assets/og-image.jpg` komt uit `../bronnen/og-hub.html`, met `node tools/og.js hub`.
 
-De demo's van de slaaptracker en de Fitness hub en de masterproef hebben elk een eigen
-linkafbeelding (`assets/og-sleeper.jpg`, `assets/og-fitness.jpg`, `assets/og-thesis.jpg`, dec
-2026): een screenshot van de bovenkant van de pagina op 1200 × 630, in licht en zonder beweging,
+De masterproef heeft `assets/og-thesis.jpg`, uit `../bronnen/og-thesis.html` met `node tools/og.js
+thesis` (27 dec 2026: titel en één stip per respondent; eerst een screenshot, waar oude knoppen in
+bleven staan). De demo's van de slaaptracker en de Fitness hub hebben elk een eigen linkafbeelding
+(`assets/og-sleeper.jpg`, `assets/og-fitness.jpg`, dec 2026): een screenshot van de bovenkant van de pagina op 1200 × 630, in licht en zonder beweging,
 als jpeg (kwaliteit 86). Verandert de bovenkant, maak ze dan opnieuw.
 
 **De respondenten op de pagina van de masterproef** (26 dec 2026, Victors vraag: "een soort lock"):

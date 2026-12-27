@@ -2,7 +2,7 @@
 // Via Playwright en niet via chrome --screenshot: die laatste rekent in de
 // nieuwe headless-modus zijn venster mee en snijdt onderaan zo'n 90 pixels af.
 // Op Windows doet tools/og-gen.ps1 hetzelfde voor het cv.
-// Gebruik: NODE_PATH=$(npm root -g) node tools/og.js [cv|hub|portfolio] [uit.jpg]
+// Gebruik: NODE_PATH=$(npm root -g) node tools/og.js [cv|hub|portfolio|thesis] [uit.jpg]
 // Zonder argument: die van het cv.
 const { chromium } = require("playwright");
 const path = require("path");
@@ -11,6 +11,7 @@ const SOORT = {
   cv: { bron: "bronnen/og-cv.html", uit: "assets/og-image.jpg", quality: 90 },
   hub: { bron: "bronnen/og-hub.html", uit: "hub/assets/og-image.jpg", quality: 88 },
   portfolio: { bron: "bronnen/og-portfolio.html", uit: "portfolio/assets/og-image.jpg", quality: 88 },
+  thesis: { bron: "bronnen/og-thesis.html", uit: "hub/assets/og-thesis.jpg", quality: 92 },
 };
 
 (async () => {

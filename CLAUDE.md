@@ -847,9 +847,9 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
     en haar bron staan in `v1/` en horen bij de archiefversie.
   - Elders op Linux: hetzelfde met `chromium` of `google-chrome`. Is er geen browser, laat de PDF
     dan staan en meld aan Victor dat hij ze lokaal opnieuw moet laten genereren.
-- **Linkafbeeldingen**: `NODE_PATH=$(npm root -g) node tools/og.js [cv|hub|portfolio] [uit.jpg]`
-  maakt `og-image.jpg` in `assets/`, `hub/assets/` of `portfolio/assets/` uit
-  `bronnen/og-<naam>.html`. Op Windows doet `tools/og-gen.ps1` dat voor het cv. Niet `chrome
+- **Linkafbeeldingen**: `NODE_PATH=$(npm root -g) node tools/og.js [cv|hub|portfolio|thesis]
+  [uit.jpg]` maakt `og-image.jpg` in `assets/`, `hub/assets/` of `portfolio/assets/` (bij de thesis
+  `hub/assets/og-thesis.jpg`) uit `bronnen/og-<naam>.html`. Op Windows doet `tools/og-gen.ps1` dat voor het cv. Niet `chrome
   --screenshot` gebruiken: dat snijdt onderaan een strook af.
 - **Favicon en app-icoon** (sinds nov 2026, vernieuwd op Victors keuze F): een V in Big Shoulders
   Display 800 in de inktkleur (#ece8e2), met ernaast de pil uit de hero (afgeronde rechthoek, even
@@ -859,6 +859,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   (vierkant, inhoud op 80 % zodat Android er een cirkel uit kan knippen). De png's (32, 180, 192,
   512) zijn in de cloud met Playwright uit die svg's gerenderd, via de lokale server (een lege
   pagina mag geen `file://`-afbeeldingen laden); `tools/icon-gen.ps1` doet hetzelfde op Windows.
+  `favicon.ico` in de root (16, 24, 32 en 48 px, uit dezelfde svg) dient voor wat geen `<link>` kan
+  lezen, zoals het tabblad van een PDF.
   De links dragen `?v=N` (favicons blijven anders lang in de cache): mee ophogen bij een nieuw
   icoon, ook in `404.html`, `manifest.webmanifest`, de hub, de portfolio en de drie demo's, die
   dezelfde bestanden laden.
