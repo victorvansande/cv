@@ -223,7 +223,6 @@ window.I18N = {
     ref_mp_t: `Master’s thesis`,
     ref_mp_intro: `The supervisor of my master’s thesis.`,
     thesis_meta_prom: `Supervisor <b>Prof. Philippe De Vries</b>`,
-    thesis_meta_lezer: `Second reader <b>Prof. Karolien Poels</b>`,
     ref_janssens_role: `Team leader, Gekkoo`,
     ref_janssens_q1: `Victor is someone who gets things done. He integrates and learns new material very quickly. He picks things up easily and takes initiative. Within a team, too, Victor fits in smoothly and in a very pleasant way.`,
     ref_janssens_q2: `Getting started and working together with the team and myself went very smoothly. He analyses the content with ease and communicates very clearly about positive points, challenges and successes.`,
