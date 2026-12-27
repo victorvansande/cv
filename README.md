@@ -85,5 +85,9 @@ De iconen in de hero en bij de contactgegevens komen uit Streamline Flex (lijnve
 (streamlinehq.com), onder de licentie CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ze
 staan ongewijzigd als inline svg in `index.html`.
 
+De logo's in `assets/logos/` zijn van de scholen zelf en dienen enkel als verwijzing bij Opleidingen.
+Bron (27 dec 2026): uantwerpen.be, thomasmore.be en, voor KdG, Wikimedia Commons. Ze zijn herleid tot
+één kleur, verder ongewijzigd (van KdG enkel de letters).
+
 Het tandwiel van de instellingen komt uit Lucide (lucide.dev, licentie ISC, Copyright (c) Lucide
 Contributors), als inline svg in `index.html`.

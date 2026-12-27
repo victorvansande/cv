@@ -838,6 +838,19 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .sec .org + .sub-block > .rows > .row { grid-template-columns: 170px minmax(0, 1fr); }
   .rows-noot { margin-left: calc((100% + var(--kolom)) / 3); }
 }
+/* Het logo van de school links onderaan de rij, op de lijn van "Bekijk diploma" (27 dec 2026,
+   Victors vraag): als masker, dus in het accent van het hoofdstuk, en zo licht als een watermerk.
+   Enkel waar de datum in een eigen kolom staat; de naam van de school staat al in de tekst. */
+.school { display: none; }
+@media screen and (min-width: 901px) {
+  .row-when:has(> .school) { display: flex; flex-direction: column; }
+  .school { display: block; order: 1; margin-top: auto; translate: 0 2px; width: 120px; height: 40px; background: var(--g-acc); opacity: .16; -webkit-mask: var(--logo) left center / auto var(--lh) no-repeat; mask: var(--logo) left center / auto var(--lh) no-repeat; }
+  .school-uantwerpen { --logo: url("assets/logos/uantwerpen.svg"); --lh: 34px; }
+  :root[lang="en"] .school-uantwerpen { --logo: url("assets/logos/uantwerpen-en.svg"); }
+  .school-kdg { --logo: url("assets/logos/kdg.svg"); --lh: 34px; }
+  .school-thomas-more { --logo: url("assets/logos/thomas-more.svg"); --lh: 38px; }
+}
+@media (forced-colors: active) { .school { display: none; } }
 @media (max-width: 700px) { .rows-noot { margin: 8px 0 0; padding-bottom: 12px; } }
 .row-org { display: block; font-weight: 400; font-size: var(--t-knop); color: var(--g-dim); margin-top: 2px; }
 /* De periode zonder werk staat er enkel ter informatie (Victors vraag): kleiner,

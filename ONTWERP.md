@@ -837,6 +837,12 @@ uitzonderingen staan daar met hun reden.
 - **De duur bij een periode in het accent** (dec 2026, Victors vraag): "3 mnd", "7 jaar" en zo
   onder elke datum (`.row-dur`) staan in het accent van hun hoofdstuk in plaats van gedempt grijs.
   Elk accent haalt minstens 4,6 op 1, ook in licht, dus zonder de opacity van eerst.
+- **Schoollogo's bij Opleidingen** (27 dec 2026, Victors keuze B met het lichte van C): links onderaan
+  elke rij, op de lijn van "Bekijk diploma", het logo van de school in het accent van het hoofdstuk op
+  16 % (`.school`, een masker met een svg uit `assets/logos/`). In hun eigen rood, zwart en oranje
+  botsten de drie. Enkel vanaf 901 px, want op gsm en tablet is er geen lege datumkolom. Niet gekozen:
+  A (vlak onder de duur, dan bleef eronder een gat) en C zelf (groot, trok meer aandacht dan de
+  tekst). Van KdG enkel de letters: de tekst ernaast was Engels.
 - **Referentieknop van Gekkoo naast de naam** (Victors vraag, nov 2026): op dezelfde lijn als
   "GEKKOO", rechts uitgelijnd op de rand van de foto eronder, zoals "Bekijk brevet". Zo hoort de
   referentie zichtbaar bij de werkgever en niet bij de link gekkoo.be, en valt er een rij weg.
