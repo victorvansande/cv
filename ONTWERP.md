@@ -844,7 +844,8 @@ uitzonderingen staan daar met hun reden.
   A (vlak onder de duur, dan bleef eronder een gat) en C zelf (groot, trok meer aandacht dan de
   tekst). Van KdG enkel de letters: de tekst ernaast was Engels. Een klik opent de exacte opleiding
   van zijn diploma op de site van de school (Victors vraag, zelfde dag), en bij hover komt het logo
-  naar voren (80 %). Als hint staat het pijltje ↗ van elke link naar buiten ernaast, met dezelfde
+  naar voren (80 %). Thomas More wijst naar Toegepaste Psychologie in het algemeen, niet naar de
+  afstudeerrichting (zijn vraag). Als hint staat het pijltje ↗ van elke link naar buiten ernaast, met dezelfde
   hover (`.web-pijl`, ook zijn vraag). UAntwerpen heeft de pagina ook in het Engels (`data-href-en`), de andere twee niet.
   Hernoemt een school haar pagina, dan breekt de link: kijk ze na bij een audit.
 - **Referentieknop van Gekkoo naast de naam** (Victors vraag, nov 2026): op dezelfde lijn als
