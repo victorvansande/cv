@@ -1471,7 +1471,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   .btn, .btn-row, .doc-btn, .ref-knop, .ref-citeer, .mp-knop, .mp-pijl-plek,
   .ess-pijl, .ess-stip, .refbox, .mailkeuze, .begrip-vak { display: none !important; }
   .begrip { text-decoration: none; }
-  .paneel.paneel { background: none; padding: 0; border-radius: 0; }
+  .paneel.paneel { background: none !important; padding: 0; border-radius: 0; }
   .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
   .contact { break-inside: avoid; }
   :is(.tags span, .mp-onder > :nth-child(2), .talen-kort > * + *)::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
@@ -2241,7 +2241,7 @@ img.foto-weg { visibility: hidden; }
    de lijn erboven. Wat ernaast hoort (de stages, de certificaten, Wat me drijft)
    blijft los op de grond staan. Zo scheidt een vlak de blokken in plaats van nog
    een lijn. Nu: Gekkoo (Ervaring), de drie diploma's (Opleidingen) en talen,
-   vaardigheden en tools (Over mij). Zie ONTWERP.md. */
+   vaardigheden en tools (Over mij), en de citaten in "In één oogopslag". Zie ONTWERP.md. */
 .paneel { background: rgb(0 0 0 / .18); /* doorschijnend: verkleurt mee met de achtergrond */ border-radius: var(--r-l); padding: 8px 28px; }
 .org.paneel, .rows.paneel, .paneel > .rows { border-top: 0; }
 .paneel .row:last-child, .rows.paneel > .row:last-child { border-bottom: 0; }
@@ -2272,6 +2272,28 @@ img.foto-weg { visibility: hidden; }
   .paneel { padding: 4px 16px; }
   .cols-2.paneel, .numbers.paneel { padding: 16px 16px 20px; }
   .org.paneel > .rows { border-top-color: color-mix(in oklab, var(--g-acc) 18%, transparent); }
+}
+/* De citaten onder "In één oogopslag" (27 dec 2026, Victors vraag). Het vlak deelt al op, dus de
+   streep in het accent links van het citaat valt weg; pijltje, citaat en naam staan op één lijn. */
+@media screen { /* op papier valt het vlak weg en blijft de streep */
+  .ess-citaten.paneel { margin-top: 12px; padding: 20px 28px 24px; }
+  .ess-citaten.paneel :is(blockquote, figcaption) { padding-left: 0; border-left: 0; }
+}
+.ess-citaten.paneel blockquote p { text-wrap: balance; } /* geen los woord op de laatste regel */
+@media screen and (max-width: 700px) { .ess-citaten.paneel { margin-top: 8px; padding: 16px 16px 20px var(--in); } } /* de tekst op de lijn van de feiten erboven */
+/* op de pc de streepjes rechts naast het citaat: eronder bleef de rechterhelft van het vlak leeg */
+@media screen and (min-width: 901px) {
+  .ess-citaten.paneel { padding: 24px 28px; }
+  .ess-citaten.paneel.wisselt { grid-template: var(--ess-h, auto) / minmax(0, 1fr) auto; column-gap: 48px; }
+  .ess-citaten.paneel.wisselt > .ess-citaat { grid-area: 1 / 1; }
+  .ess-citaten.paneel > .ess-stippen { grid-area: 1 / 2; align-self: start; margin: 2px -10px 0 0; }
+  .ess-citaten.paneel blockquote { max-width: none; }
+  .ess-citaten.paneel blockquote p { text-wrap: pretty; }
+}
+/* de grond is hier bijna kleurloos: met de gewone menging werd het vlak in licht grijs, dus
+   een vast beetje warmte erbij (sterker vermenigvuldigen vergrootte enkel de afronding) */
+@supports (color: oklab(from red l a b)) {
+  :root[data-mode="light"] .ess-citaten.paneel { --vlak: oklab(from var(--vlak-grond, var(--g-bg)) .66 calc(a * 7 + .008) calc(b * 7 + .026) / .1); }
 }
 /* in licht is het paneel donkerder dan de grond: de gedempte tekst (datums,
    scholen, bijschriften) haalde daar 4,2 tot 4,3 en geen 4,5 (audit dec 2026),

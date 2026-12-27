@@ -490,7 +490,7 @@ uitzonderingen staan daar met hun reden.
   ontbrak. Eerst stond het hele opengeklapte deel op één paneel, maar dat ordende niets; hij koos
   A uit drie, enkel de cijfers, het drukste deel. Niet gekozen: B, de hele rechterkolom (te hoog
   en zwaar) en C, enkel de bevindingen (die hadden met hun lijnen al orde)) en Over mij (talen,
-  vaardigheden en tools). KSA Herentals en Portfolio blijven zonder: die zijn rustig genoeg. Niet
+  vaardigheden en tools). Sinds 27 dec 2026 ook de citaten onder "In één oogopslag". KSA Herentals en Portfolio blijven zonder: die zijn rustig genoeg. Niet
   gekozen: "Adem" (enkel meer witruimte tussen de rijen; te weinig verschil) en "Tijdlijn" (een
   verticale lijn met punten langs de rollen; voegde net meer lijnen toe).
 
@@ -635,8 +635,12 @@ uitzonderingen staan daar met hun reden.
 - **Zes citaten onder "In één oogopslag"** (nov 2026, review B5; Victor liet de keuze aan Claude).
   Eerst stond er één: de eerste twee zinnen van Sara Janssens, omdat ze van zijn huidige
   leidinggevende komen (voor een werkgever weegt dat het zwaarst) en concreet gedrag beschrijven.
-  Opgemaakt zoals de citaten in de vensters: een lijn in het accent links, cursief, de naam
-  eronder. Sinds dec 2026 zijn het er zes (Victors vraag), met een klikbaar streepje per citaat
+  Cursief, met de naam eronder. Sinds 27 dec 2026 staan ze op een paneel (Victors vraag: ze stonden
+  wat los tussen de feiten en de foto), en daarom zonder de lijn in het accent links die de citaten
+  in de vensters wel hebben: het vlak deelt al op. Op gsm begint de tekst op de lijn van de feiten
+  erboven, op de pc staan de streepjes rechts naast het citaat, want eronder bleef de helft van het
+  vlak leeg. In licht krijgt dit vlak wat extra warmte: de grond is er bijna kleurloos, en met de
+  gewone menging werd het grijs. Sinds dec 2026 zijn het er zes (Victors vraag), met een klikbaar streepje per citaat
   (tot later die maand wisselden ze om de 7 s vanzelf) en een heel subtiel pijltje aan weerszijden
   (`.ess-pijl`, gedempt, zonder kader; Victors vraag). Streepjes en pijltjes halen wel 3:1 tegen
   de grond, zoals elke knop (audit dec 2026: eerst 2,7 voor de pijltjes en 1,9 voor de streepjes
@@ -650,8 +654,7 @@ uitzonderingen staan daar met hun reden.
 - **De hoogte volgt het getoonde citaat** (24 dec 2026, Victors keuze A). De citaten liggen op
   elkaar in één rastercel. Eerst lag de hoogte vast op die van het langste, zodat de knoppen
   eronder niet versprongen; onder een kort citaat bleef op gsm zo'n 70 px leeg, wat Victor er
-  onafgewerkt vond. Nu staan de streepjes en pijltjes boven het citaat (het pijltje links op de
-  lijn in het accent) en volgt de hoogte zacht het citaat (`--ess-h`, main.js). De knoppen staan
+  onafgewerkt vond. Nu staan de streepjes en pijltjes boven het citaat (op de pc ernaast) en volgt de hoogte zacht het citaat (`--ess-h`, main.js). De knoppen staan
   zo altijd stil; enkel wat eronder staat schuift na een klik mee. Het gekozen streepje staat in
   de inktkleur en is dubbel zo dik (4 px tegen 2): in het accent verschilde het te weinig van de
   andere (Victors opmerking, 1,5:1 in licht, nu 5:1; in donker 2,2:1, nu 3,8:1). Afgewezen: vaste

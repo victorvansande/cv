@@ -272,7 +272,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   % zwart werd daar vies grijs, 24 dec 2026; op de portfolio dezelfde `--vlak`; hoeken `--r-l`,
   zonder bovenste en onderste lijn): nu Gekkoo (`.org.paneel`), de drie diploma's
   (`.rows.paneel`), de zes kerncijfers van de masterproef (`.numbers.paneel`, sinds 23 dec 2026,
-  Victors keuze A) en talen, vaardigheden en tools bij Over mij (`.cols-2.paneel`). Wordt een
+  Victors keuze A) talen, vaardigheden en tools bij Over mij (`.cols-2.paneel`) en de citaten onder "In één
+  oogopslag" (`.ess-citaten.paneel`, sinds 27 dec 2026). Wordt een
   ander blok te druk, geef het dan ook die klasse (zie ONTWERP.md).
 - **De sectietitels vullen de linkerkolom** (`.sec-head`, 4 van de 12 kolommen). main.js
   (`pasTitels`) kiest per titel de lettergrootte waarbij hij 36 px voor de tekst ernaast eindigt,
@@ -572,7 +573,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   heeft `.refbox-in >` nodig voor het gewicht. Bij het openen krijgt de titel de focus
   (`autofocus`), niet het kruisje. Onder "In één oogopslag" staan sinds dec 2026 zes citaten om
   door te bladeren (`.ess-citaten`, main.js "Citaten om door te bladeren", Victors vraag; eerst
-  één, review B5), met streepjes en twee pijltjes (`.ess-pijl`) boven het citaat, en nooit vanzelf
+  één, review B5), met streepjes en twee pijltjes (`.ess-pijl`) boven het citaat (op de pc rechts ernaast), en nooit vanzelf
   (eerst om de 7 s). De hoogte volgt het getoonde citaat (`--ess-h`, 24 dec 2026, Victors keuze A;
   eerst bleef onder een kort citaat een leeg vlak): zinnen van Janssens, De Vries en De Bruijn,
   letterlijk, met eigen vertaalsleutels (`ess_citaat`, `ess_citaat2` tot `6`, `ess_citaat_wie`,
