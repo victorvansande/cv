@@ -1595,9 +1595,10 @@
      Onder "In één oogopslag" staan zes citaten uit de referenties, letterlijk, met
      streepjes en twee pijltjes. Sinds 27 dec 2026 (Victors vraag) begint elk bezoek bij een
      willekeurig citaat, niet twee keer na elkaar hetzelfde, en komt het volgende vanzelf na de
-     tijd die je nodig hebt om het te lezen. Dat wacht als je er de muis op beweegt, en wie zelf
-     bladert, neemt het over: dan wisselt er niets meer vanzelf. Zonder script staat enkel het
-     eerste er (hidden). */
+     tijd die je nodig hebt om het te lezen. Dat wacht als je er de muis op beweegt. Wie zelf
+     bladert, krijgt het gekozen citaat de volle leestijd, en daarna loopt het gewoon verder
+     (zelfde dag, zijn vraag; eerst stopte het dan). Zonder script staat enkel het eerste er
+     (hidden). */
   (() => {
     const doos = document.querySelector(".essentie .ess-citaten");
     if (!doos) return;
@@ -1614,7 +1615,7 @@
       b.type = "button";
       b.className = "ess-stip";
       b.setAttribute("aria-label", "Citaat " + (i + 1));
-      b.addEventListener("click", () => { zelf = true; toon(i); });
+      b.addEventListener("click", () => kies(i));
       rij.appendChild(b);
       return b;
     });
@@ -1625,19 +1626,19 @@
       b.className = "ess-pijl";
       b.setAttribute("aria-label", label);
       b.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
-      b.addEventListener("click", () => { zelf = true; toon(nu + stap); });
+      b.addEventListener("click", () => kies(nu + stap));
       return b;
     };
     rij.prepend(pijl("Vorig citaat", "m15 18-6-6 6-6", -1));
     rij.append(pijl("Volgend citaat", "m9 18 6-6-6-6", 1));
     doos.prepend(rij);
-    let nu = 0, zelf = false, stil = 0; // stil: hoe lang het huidige citaat al te lezen is, in ms
+    let nu = 0, stil = 0; // stil: hoe lang het huidige citaat al te lezen is, in ms
     // de leestijd: 3 s en 45 ms per letter, op een halve seconde (de stap van de klok) afgerond
     const leestijd = () => Math.ceil((3000 + 45 * citaten[nu].querySelector("p").textContent.length) / 500) * 500;
     // het gekozen streepje loopt vol tot het volgende citaat (27 dec 2026, Victors vraag). De css
     // glijdt een halve seconde naar elke stand, dus het is precies vol op het moment van de wissel.
     const vul = () => {
-      rij.classList.toggle("telt", !zelf && !geenBeweging());
+      rij.classList.toggle("telt", !geenBeweging());
       knoppen[nu].style.setProperty("--vul", Math.min(1, stil / (leestijd() - 500)).toFixed(3));
     };
     // de hoogte volgt het getoonde citaat (24 dec 2026, Victors keuze A); de knoppen
@@ -1663,9 +1664,12 @@
        Enkel als de bovenkant en het midden van het vlak in beeld staan: de hoogte volgt het citaat,
        en dan schuift er vooral een foto mee, geen tekst die iemand leest. Niet bij minder beweging,
        onder een venster of menu, of terwijl de pagina scrolt. Wie de muis op het vlak beweegt, houdt
-       het 5 s tegen. Een muis die er stil op ligt, telt niet: het vlak is op de pc zo breed dat ze er
+       het 5 s tegen, en wie er met het toetsenbord in staat, zolang hij er staat (:focus-visible, want
+       een klik met de muis laat de focus ook op de knop). Een muis die er stil op ligt, telt niet: het vlak is op de pc zo breed dat ze er
        na het scrollen bijna altijd op ligt, en dan wisselde er nooit iets. */
     let gescrold = 0, bewogen = -5000, muisX = -1, muisY = -1;
+    // na een klik telt de leestijd meteen, al bewoog de muis net naar de knop
+    const kies = (i) => { bewogen = -5000; toon(i); };
     doos.addEventListener("pointermove", (e) => {
       // Chromium stuurt ook een pointermove als enkel de pagina onder de muis beweegt
       if (muisX >= 0 && (e.clientX !== muisX || e.clientY !== muisY) && performance.now() - gescrold > 300) bewogen = performance.now();
@@ -1674,9 +1678,8 @@
     const onderste = document.querySelector("nav.balk"); // enkel op gsm te zien, anders hoogte 0
     addEventListener("scroll", () => { gescrold = performance.now(); }, { passive: true });
     const tik = () => {
-      if (zelf) { clearInterval(klok); return; }
       if (geenBeweging()) { vul(); return; } // geen aftelling: het streepje is gewoon vol
-      if (document.hidden || doos.matches(":focus-within") || performance.now() - bewogen < 5000) return;
+      if (document.hidden || doos.querySelector(":focus-visible") || performance.now() - bewogen < 5000) return;
       if (document.querySelector('dialog[open], .settings-toggle[aria-expanded="true"], .burger[aria-expanded="true"]')) return;
       const r = doos.getBoundingClientRect();
       if (r.top < navHoogte() || r.top + r.height / 2 > innerHeight - (onderste ? onderste.offsetHeight : 0)) return;
@@ -1684,7 +1687,7 @@
       if (stil >= leestijd() && performance.now() - gescrold > 800) toon(nu + 1);
       else vul();
     };
-    const klok = setInterval(tik, 500);
+    setInterval(tik, 500);
     // lettertypes, taal, tekstgrootte of een andere breedte veranderen de hoogte
     if ("ResizeObserver" in window) { const ro = new ResizeObserver(hoogte); citaten.forEach((c) => ro.observe(c)); }
   })();

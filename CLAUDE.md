@@ -575,7 +575,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   door te bladeren (`.ess-citaten`, main.js "Citaten om door te bladeren", Victors vraag; eerst
   één, review B5), met streepjes en twee pijltjes (`.ess-pijl`) boven het citaat (op de pc rechts ernaast). Sinds 27 dec 2026
   (Victors vraag) begint elk bezoek bij een willekeurig citaat (`cv-citaat` onthoudt het vorige) en
-  wisselen ze vanzelf na de leestijd, tot iemand zelf bladert; het gekozen streepje loopt intussen vol
+  wisselen ze vanzelf na de leestijd, ook nadat iemand zelf bladerde; het gekozen streepje loopt intussen vol
   (`--vul`, klasse `telt`, zelfde dag); een test die een bepaald citaat nodig
   heeft, klikt eerst op een streepje. De hoogte volgt het getoonde citaat (`--ess-h`, 24 dec 2026, Victors keuze A;
   eerst bleef onder een kort citaat een leeg vlak): zinnen van Janssens, De Vries en De Bruijn,

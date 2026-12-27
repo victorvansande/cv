@@ -739,7 +739,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    2026, Victors vraag): main.js zet --vul (0 tot 1) elke halve seconde, de css glijdt ernaartoe.
    Het begint als een puntje, zodat het gekozen streepje altijd opvalt. Het lege deel is lichter
    dan de andere streepjes: in licht was er anders te weinig verschil om het te zien vollopen.
-   Wie zelf bladert of minder beweging vraagt, ziet het gewoon vol (geen .telt). */
+   Wie minder beweging vraagt, ziet het gewoon vol (geen .telt). */
 .ess-stippen.telt .ess-stip[aria-current="true"]::before {
   background: linear-gradient(var(--g-ink), var(--g-ink)) 0 0 / calc(4px + (100% - 4px) * var(--vul, 0)) 100% no-repeat color-mix(in oklab, var(--g-ink) 30%, transparent);
   transition: background-size .5s linear;
