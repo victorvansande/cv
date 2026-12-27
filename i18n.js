@@ -10,7 +10,7 @@ window.I18N = {
        main.js zelf oppikt bij het wisselen van taal */
     skip_link: `Skip to the content`,
     colofon: `Photos, projects and design by Victor Van Sande`,
-    doc_title: `Victor Van Sande · Communication, content and events`,
+    doc_title: `Victor Van Sande · CV`,
     doc_desc: `Portfolio and CV of Victor Van Sande, who holds a master’s in communication studies. Looking for a role as a communications or PR officer, content creator or event coordinator, preferably in culture, media or at an agency.`,
     /* nav */
     nav_werk: `Portfolio`,
