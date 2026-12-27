@@ -792,40 +792,17 @@
     // wie iets meet of zelf tekst bouwt, begint opnieuw
     window.dispatchEvent(new Event("cv-layout"));
   };
-  /* Zachte taalwissel (Victors keuze, nov 2026): de tekst vloeit in 0,22 s over
-     in plaats van hard te verspringen (view transition, klasse .taalwissel; css
-     onder "Mega subtiel"). Zonder view transitions of bij minder beweging meteen. */
-  let taalBezig = null, taalKlok = 0, naarEn;
+  /* Zachte taalwissel (Victors keuze, nov 2026): de tekst vaagt kort uit en in, via vloei() in
+     overgang.js. Het blokje schuift intussen (0,26 s in de css), en de pagina vertaalt en hermeet
+     pas als het er is: samen schokte het (27 dec 2026, Victors iPhone). */
   // twee standen: een klik waar ook wisselt, ook op de taal die al aanstaat en ook als de
-  // vorige wissel nog loopt (26 dec 2026): die wordt dan afgebroken
-  const taalVak = document.querySelector(".taal-keuze");
-  const wisselTaal = () => {
-    naarEn = taalBezig || taalKlok ? !naarEn : !isEn();
-    clearTimeout(taalKlok); taalKlok = 0;
-    if (!document.startViewTransition || geenBeweging()) { applyLang(naarEn ? "en" : "nl", true); return; }
-    // eerst schuift het blokje (0,26 s in de css), dan pas wisselt de tekst: samen schokte het
-    // blokje, want de pagina vertaalt en hermeet dan net alles (27 dec 2026, Victors iPhone)
-    taalKnoppen.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.lang === "en") === naarEn)));
-    taalKlok = setTimeout(vloeiOver, 290);
-  };
-  const vloeiOver = () => {
-    const taal = naarEn ? "en" : "nl";
-    taalKlok = 0;
-    if (naarEn === isEn()) return; // twee keer geklikt: terug bij de taal die er stond
-    wortel.classList.add("taalwissel");
-    const t = taalBezig = document.startViewTransition(() => applyLang(taal, true));
-    t.ready.catch(() => {});
-    t.finished.finally(() => { if (taalBezig === t) { wortel.classList.remove("taalwissel"); taalBezig = null; } });
-  };
-  taalVak?.addEventListener("click", wisselTaal);
-  // tijdens de wissel krijgt <html> elke klik en niet de knop: zonder dit telde een snelle
-  // tweede klik niet, en ging het instellingenpaneel dicht
-  document.addEventListener("click", (e) => {
-    if (!taalBezig || e.target !== wortel) return;
-    e.stopPropagation();
-    const r = taalVak.getBoundingClientRect();
-    if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) wisselTaal();
-  }, true);
+  // vorige wissel nog loopt (26 dec 2026)
+  let naarEn = isEn();
+  document.querySelector(".taal-keuze")?.addEventListener("click", () => {
+    const en = naarEn = !naarEn;
+    taalKnoppen.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.lang === "en") === en)));
+    window.gedeeld.vloei(() => applyLang(en ? "en" : "nl", true));
+  });
   // de kop van index.html koos de taal al: het adres, de eerdere keuze of de browser
   applyLang(isEn() ? "en" : "nl");
 
@@ -1533,7 +1510,7 @@
 
   /* ---- Masterproef uitklappen ("Spiegeling") ----
      De masterproef staat eerst ingeklapt (Victors keuze, nov 2026): een strook
-     van de foto met de titel en de kerncijfers. De knop laat de foto
+     van de foto met de titel en het resultaat. De knop laat de foto
      groeien tot haar volle hoogte en vouwt de inhoud eronder open; de css doet
      de inhoud (rasterrij van 0fr naar 1fr), hier enkel de hoogte van de foto,
      want een aspect-ratio laat zich niet overgaan. Wie via een link naar
@@ -1590,6 +1567,17 @@
     // het pijltje onder de kaart doet hetzelfde als de knop (Victors vraag, dec 2026)
     const pijl = sec.querySelector(".mp-pijl");
     if (pijl) { pijl.hidden = false; pijl.addEventListener("click", () => wissel(sec.classList.contains("mp-dicht"))); }
+    /* Op gsm staat de knop onder de tekst. Neemt die meer regels in (grotere tekst, een heel smal
+       scherm), dan wordt de strook hoger: eerst schoof de knop eroverheen (27 dec 2026). */
+    const frame = sec.querySelector(".mp-frame"), kop = sec.querySelector(".mp-kop-in"), onder = sec.querySelector(".mp-onder");
+    const pasBand = () => {
+      frame.style.removeProperty("--mp-band");
+      if (knop.offsetLeft > 60) return; // op de pc staat hij rechts, naast de tekst
+      const eigen = parseFloat(getComputedStyle(frame).getPropertyValue("--mp-band"));
+      const nodig = onder.offsetTop + onder.offsetHeight + 16 + knop.offsetHeight + parseFloat(getComputedStyle(knop).bottom);
+      if (nodig > eigen) frame.style.setProperty("--mp-band", Math.ceil(nodig) + "px");
+    };
+    if (window.ResizeObserver) { const oog = new ResizeObserver(pasBand); [...kop.children, knop].forEach((e) => oog.observe(e)); }
     const openNaarLink = () => { if (location.hash === "#masterproef") zet(true); };
     addEventListener("hashchange", openNaarLink);
     document.addEventListener("click", (e) => {
