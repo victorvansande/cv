@@ -1590,7 +1590,7 @@
      Onder "In één oogopslag" staan zes citaten uit de referenties, letterlijk, met
      streepjes en twee pijltjes. Sinds 27 dec 2026 (Victors vraag) begint elk bezoek bij een
      willekeurig citaat, niet twee keer na elkaar hetzelfde, en komt het volgende vanzelf na de
-     tijd die je nodig hebt om het te lezen. Dat staat stil bij hover en focus, en wie zelf
+     tijd die je nodig hebt om het te lezen. Dat wacht als je er de muis op beweegt, en wie zelf
      bladert, neemt het over: dan wisselt er niets meer vanzelf. Zonder script staat enkel het
      eerste er (hidden). */
   (() => {
@@ -1646,18 +1646,25 @@
     bewaar("cv-citaat", eerst);
     toon(eerst);
     /* Vanzelf verder: 3 s en 45 ms per letter, dus 7 s voor een kort en 11,5 s voor het langste.
-       Enkel als het hele vlak in beeld staat en niet bovenaan: de hoogte volgt het citaat, en dan
-       schuift er enkel een foto mee, geen tekst die iemand leest. Niet bij minder beweging, onder
-       een venster of menu, of terwijl de pagina scrolt. */
-    let gescrold = 0;
+       Enkel als de bovenkant en het midden van het vlak in beeld staan: de hoogte volgt het citaat,
+       en dan schuift er vooral een foto mee, geen tekst die iemand leest. Niet bij minder beweging,
+       onder een venster of menu, of terwijl de pagina scrolt. Wie de muis op het vlak beweegt, houdt
+       het 5 s tegen. Een muis die er stil op ligt, telt niet: het vlak is op de pc zo breed dat ze er
+       na het scrollen bijna altijd op ligt, en dan wisselde er nooit iets. */
+    let gescrold = 0, bewogen = -5000, muisX = -1, muisY = -1;
+    doos.addEventListener("pointermove", (e) => {
+      // Chromium stuurt ook een pointermove als enkel de pagina onder de muis beweegt
+      if (muisX >= 0 && (e.clientX !== muisX || e.clientY !== muisY) && performance.now() - gescrold > 300) bewogen = performance.now();
+      muisX = e.clientX; muisY = e.clientY;
+    }, { passive: true });
     const onderste = document.querySelector("nav.balk"); // enkel op gsm te zien, anders hoogte 0
     addEventListener("scroll", () => { gescrold = performance.now(); }, { passive: true });
     const tik = () => {
       if (zelf) { clearInterval(klok); return; }
-      if (document.hidden || geenBeweging() || doos.matches(":hover, :focus-within")) return;
+      if (document.hidden || geenBeweging() || doos.matches(":focus-within") || performance.now() - bewogen < 5000) return;
       if (document.querySelector('dialog[open], .settings-toggle[aria-expanded="true"], .burger[aria-expanded="true"]')) return;
       const r = doos.getBoundingClientRect();
-      if (r.top < navHoogte() || r.bottom > innerHeight - (onderste ? onderste.offsetHeight : 0) || r.top + r.height / 2 < innerHeight / 4) return;
+      if (r.top < navHoogte() || r.top + r.height / 2 > innerHeight - (onderste ? onderste.offsetHeight : 0)) return;
       stil += 500;
       if (stil >= 3000 + 45 * citaten[nu].querySelector("p").textContent.length && performance.now() - gescrold > 800) toon(nu + 1);
     };
