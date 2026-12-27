@@ -91,10 +91,17 @@
     const kies = (i, focus) => {
       nu = i;
       melden.forEach((meld, j) => meld(i === j));
-      seg.style.setProperty("--n", i);
       tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
       vakken.forEach((v, j) => { v.classList.toggle("aan", i === j); v.setAttribute("aria-hidden", String(i !== j)); });
+      glij();
       if (focus) tabs[i].focus();
+    };
+    // het vlak achter het gekozen tabje: waar het begint en hoe breed het is
+    const glij = () => {
+      if (!tabs[nu] || !seg.offsetWidth) return;
+      tabs.forEach((t) => { t.firstChild.dataset.t = t.firstChild.firstChild ? t.firstChild.textContent : ""; });
+      seg.style.setProperty("--sx", tabs[nu].offsetLeft + "px");
+      seg.style.setProperty("--sb", tabs[nu].offsetWidth + "px");
     };
     const labels = alle(".label", over);
     labels.forEach((label, i) => {
@@ -125,6 +132,7 @@
       const hoogte = vakken[0].offsetHeight + "px";
       vakken.forEach((v) => { v.style.containIntrinsicBlockSize = hoogte; });
       melden.forEach((meld, j) => meld(j === nu));
+      glij();
     };
     const kijk = new ResizeObserver(() => { if (over.offsetWidth !== breed) { breed = over.offsetWidth; meet(); } });
     kijk.observe(over);

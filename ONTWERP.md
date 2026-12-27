@@ -331,6 +331,10 @@ uitzonderingen staan daar met hun reden.
   nergens anders (Victors akkoord): labels, bijschriften, stages, namen met een functie en de
   kaarten van de hub en de portfolio houden hun punt, anders valt het logo niet meer op. Breekt de regel op een smal scherm, dan valt het pilletje weg en begint het
   tweede feit op een eigen regel.
+- **Het pilletje heeft overal dezelfde vorm** (27 dec 2026, Victors regel): 11 op 16, hoeken 14 % van
+  de hoogte, ook op het lint. In lopende tekst ook dezelfde maat (`--pil-h`, zo hoog als een
+  hoofdletter). Ervoor stonden er bij de trefwoorden en tussen twee feiten smallere pilletjes, en in
+  de voettekst twee breedtes onder elkaar. Tussen twee woorden staat het precies in het midden.
 - **Nooit het kernwoord schuin als accent** (21 dec 2026, Victors vraag: "een echte ai-tell. Zo
   een woord in het schuin zetten. Doe dit nooit. Zonder oogt bovendien ook strakker"). Eerst had
   elke ondertitel één schuin woord ("Ruim tien jaar engagement"); nu staan ze in één stijl. Gewone
@@ -371,12 +375,15 @@ uitzonderingen staan daar met hun reden.
 - **De voettekst van de hub en de portfolio heeft geen links** (25 dec 2026, Victors vraag): "Cv"
   stond daar op gsm alleen op een regel, en de menubalk en de balk onderaan brengen je er al.
   Enkel de naam met het logo en "Laatst bijgewerkt".
-- **Lijnen enkel tussen rijen met meer dan één onderdeel** (26 dec 2026, Victors vraag om
-  overbodige lijnen te schrappen): de rijen van Ervaring, Opleidingen, KSA, stages en certificaten,
-  de contactgegevens, de talen en de lijsten op gsm. Waar een label, nummer, icoon of kaart het al
-  opdeelt, geen lijn: het instellingenpaneel, "In één oogopslag", vaardigheden en tools, de
-  bevindingen, de troeven, de kaarten van de hub, de twee delen van de portfolio en de hoofdstukken
-  van de pagina van de masterproef.
+- **Lijnen waar ze iets scheiden** (27 dec 2026, Victors vraag, een dag nadat er te veel weg waren):
+  tussen de rijen van Ervaring, Opleidingen, KSA, stages en certificaten, de contactgegevens, de
+  talen, de vaardigheden en tools, en boven elk vakje van "In één oogopslag". Zonder lijn las een
+  lijst van korte woorden als losse tekst en liep "In één oogopslag" op gsm in elkaar. Geen lijn waar
+  een opschrift, icoon of kaart het al opdeelt: het instellingenpaneel, de bevindingen, de troeven,
+  de kaarten van de hub, de delen van de portfolio en de hoofdstukken van de thesispagina.
+- **"In één oogopslag" op gsm** (27 dec 2026, Victor vond het rommelig): het nummer hangt links in
+  een eigen kolom van 28 px, en label, feit, uitleg en citaat beginnen op dezelfde lijn. Eerst
+  begon elk label elders, want "01" is smaller dan "02".
 - Geen streep onder het laatste item van een lijst, behalve waar die streep een functie heeft (het
   lijntje onder Contact in de menubalk).
 - **Niet te selecteren** (Victors vraag, nov 2026, vaste regel): knoppen en andere bediening
@@ -503,6 +510,10 @@ uitzonderingen staan daar met hun reden.
   letters (2), de naam op één regel met het portret ertussen (3), helder glas (A, "VAN" verdween
   bijna in het zwart) en melkglas (C, lichter en beter leesbaar, mijn aanrader). Halfmat haalt in
   het donkerste stuk zo'n 2,2 op 1; "Hoger contrast" in de instellingen geeft een volle naam.
+- **De zon in de hero heeft een eigen bestand** (27 dec 2026, Victor zag blokjes): de foto van 1600 px
+  en 77 KB volstond niet meer sinds de zon zo groot staat. `zon-hero` is 2576 px, uit zijn origineel,
+  met de vage lucht glad getrokken en een vleug korrel tegen strepen in het verloop; de sikkel zelf is
+  onaangeroerd.
 - **Elke kolom onder de naam opent in de titelletter** (26 dec 2026, Victors keuze C uit vier):
   "Ik schrijf, ontwerp en organiseer.", "Ik zoek een rol als" en "Voltijds beschikbaar"
   (`.hero-kop`), en op een hoog scherm staan de kolommen onder de V, de S en de D van de naam. Hij
@@ -894,6 +905,9 @@ uitzonderingen staan daar met hun reden.
   hoofdstuk, de titel links en de tekst rechts. De PDF staat daar in de menubalk. Eigen aan die
   pagina blijven de gelakte woorden die vrijkomen bij het lezen en de markeerstift, die nu een
   zachte tint is in plaats van een volle balk.
+- **Het vakje bij een begrip is helder glas** (27 dec 2026, Victor zag het glas niet): de grond dekt
+  nog 46 % in licht en 58 % in donker (eerst 84), met een eigen filter (`--glas-vak`), want met die
+  van de menubalk bleef van tekst eronder niets over.
 - **Begrippen met uitleg** (26 dec 2026, Victors vraag): "post-truth samenleving" heeft een
   stippellijn in het accent en toont bij hover, een tik of Enter een vakje met de definitie. Het
   vakje volgt het briefje bij de downloadknop (zelfde glas, hoeken en openvouwen), zodat de site één
@@ -1066,7 +1080,10 @@ de pc veranderde niets (vergeleken op vijf breedtes).
   Van de inleiding blijft de openingszin met wat hij zoekt. Op lage schermen (iPhone SE) krimpt de
   naam mee met de hoogte, en de sikkel schuift omhoog zodat ze altijd achter de pil eindigt. Enkel
   bij tekst op 130 % loopt het kader door.
-- **Talen, vaardigheden en tools achter drie tabjes**, in een vlak dat altijd even hoog blijft.
+- **Talen, vaardigheden en tools achter drie tabjes**, in een vlak dat altijd even hoog blijft. Elk
+  tabje is zo breed als zijn woord met overal evenveel lucht (27 dec 2026): in drie gelijke vakken
+  raakte "Vaardigheden" bijna de rand, en dat voelde krap. Geen rand errond, want dat was het derde
+  kader in elkaar.
   Vaardigheden en tools zijn lijsten met lijnen, zoals op de pc. In de proef waren het losse
   vakjes van ongelijke breedte: "Vaardigheden blokjes zien er ook wat onafgewerkt uit".
 - **Vegen** door de drie troeven en Wat me drijft. De volgende kaart steekt altijd uit, en wat

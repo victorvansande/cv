@@ -49,13 +49,13 @@
      ze overal gelijk staat; de tekst laat er een witruimte voor, en zet() legt de
      pil op het pad, mee gedraaid met de golf. */
   const pil = (h) => {
-    const H = h * .62, B = H * .64, R = H * .14;
+    const H = h * .62, B = H * 11 / 16, R = H * .14;
     return '<rect class="lint-pil" x="' + (-B / 2) + '" y="' + (-H / 2) + '" width="' + B + '" height="' + H + '" rx="' + R + '"/>';
   };
   let W = 0, tekst = "";                          // breedte en tekst waarvoor het lint gebouwd is
   let padEl = null, padL = 0;                     // het pad en zijn lengte
   let woorden = null, vormen = [];                // de herhalingen: textPath en pil
-  let L = 1, pilPlek = 0;                         // lengte van één herhaling, en de plaats van de pil daarin
+  let L = 1, woordPlek = 0, pilPlek = 0;          // lengte van één herhaling, en het midden van het woord en van de pil daarin
   let off = 0, v = SNELHEID;                      // verschuiving en huidige vaart
   const bouw = (forceer) => {
     const w = host.clientWidth, t = (txtEl.textContent || "").trim().toUpperCase();
@@ -75,16 +75,26 @@
        textPath met tussenruimtes, en Safari legt die anders uit dan het meet:
        daar schoof de pil per herhaling verder het woord in. Zo telt een
        meetverschil nooit op. */
-    const meet = mk("text", { class: "lint-tekst", "font-size": 44 * s, "letter-spacing": 0.6, visibility: "hidden" });
-    meet.textContent = tekst; svg.appendChild(meet);
-    const tl = meet.getComputedTextLength() || tekst.length * 22 * s; meet.remove();
+    const meet = mk("text", { class: "lint-tekst", "font-size": 44 * s, visibility: "hidden" });
+    /* Gemeten op een rechte lijn, maar ook met een textPath: Safari zet de letters langs een pad
+       iets ruimer dan in een gewone regel, en dan stond de pil dichter bij het woord ervoor dan
+       bij het woord erna (Victor, 27 dec 2026). Om die reden ook geen kerning (style.css) en geen
+       letterafstand, en wijst startOffset het midden van het woord aan: wat er toch nog aan
+       verschil overblijft, valt aan beide kanten even groot uit. */
+    const recht = mk("path", { id: "lint-recht", d: "M0 0H6000", fill: "none" });
+    const mp = mk("textPath", { href: "#lint-recht" }); mp.textContent = tekst;
+    meet.appendChild(mp); svg.append(recht, meet);
+    let tl = 0;
+    try { tl = mp.getEndPositionOfChar(tekst.length - 1).x - mp.getStartPositionOfChar(0).x; } catch (_) { /* dan de gewone maat */ }
+    if (!(tl > 0)) tl = meet.getComputedTextLength() || tekst.length * 22 * s;
+    recht.remove(); meet.remove();
     const gat = 88 * s;
-    L = tl + gat; pilPlek = tl + gat / 2;
+    L = tl + gat; woordPlek = tl / 2; pilPlek = tl + gat / 2;
     padEl = pad; padL = pad.getTotalLength();
     const n = Math.ceil(padL / L) + 2;
     woorden = []; vormen = [];
     for (let k = 0; k < n; k++) {
-      const tx = mk("text", { class: "lint-tekst", "font-size": 44 * s, "letter-spacing": 0.6, dy: "0.36em" });
+      const tx = mk("text", { class: "lint-tekst", "font-size": 44 * s, "text-anchor": "middle", dy: "0.36em" });
       const t = mk("textPath", { href: "#lint-pad" }); t.textContent = tekst;
       tx.appendChild(t); svg.appendChild(tx); woorden.push(t);
       const g = mk("g", { class: "lint-vorm" }); g.innerHTML = pil(44 * s); svg.appendChild(g); vormen.push(g);
@@ -94,7 +104,7 @@
   const zet = () => {
     if (!woorden) return;
     const o = ((off % L) + L) % L;
-    woorden.forEach((t, k) => t.setAttribute("startOffset", (o - L + k * L).toFixed(2)));
+    woorden.forEach((t, k) => t.setAttribute("startOffset", (o - L + k * L + woordPlek).toFixed(2)));
     vormen.forEach((g, k) => {
       const p = o - L + k * L + pilPlek;
       if (p < 0 || p > padL - 1) { g.setAttribute("visibility", "hidden"); return; }

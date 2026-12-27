@@ -179,7 +179,7 @@
 
   // labels voor schermlezers, per id of selector
   var ARIA = {
-    ".onderbalk": "Pages", ".modus": "Switch between light and dark", ".taal": "Language",
+    ".modus": "Switch between light and dark", ".taal": "Language",
     "#perc": "Mean agreement with five statements on misinformation on a scale of 1 to 5: role of social media 4.54, more misinformation than before 4.21, need for tools 4.02, harder to determine what is true 3.69, trust in fact-checks 3.43. All five lie above the neutral midpoint of 3.",
     ".diagram": "Socio-epistemic model by Pierre (2020), scrolls horizontally on narrow screens",
     "#pierre": "Model by Pierre (2020). Four antecedents (breach of trust; threat, trauma and uncertainty; racism and xenophobia; suspicion and paranoia) feed epistemic mistrust. Epistemic mistrust and misinformation processing reinforce each other. Four predispositions (need for closure; need for uniqueness; confirmation and attribution bias; little analytical thinking) influence misinformation processing. Measured in this study: mistrust, trust and media trust, and credulity and conspiracy thinking.",

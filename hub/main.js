@@ -91,7 +91,7 @@
     var grijs = 0.213 * p[0] + 0.715 * p[1] + 0.072 * p[2];
     var door = p.map(function (v) { return knip(knip((knip(grijs + (v - grijs) * maal('saturate')) - 0.5) * maal('contrast') + 0.5) * maal('brightness')); });
     [['boven', 0.41], ['onder', 0.58]].forEach(function (s) { // de tint van .balk en .onderbalk
-      if (s[0] === 'onder' && !smal.matches) return;
+      if (s[0] === 'onder' && (!smal.matches || !document.querySelector('.onderbalk'))) return; // op thesis/ is er geen balk onderaan
       var el = document.createElement('div');
       el.className = 'safari-strook ' + s[0];
       el.setAttribute('aria-hidden', 'true');
@@ -348,7 +348,7 @@
        er sindsdien geen stap bijkwam, anders bleef je op deze pagina. */
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      var nu = document.querySelector('.onderbalk [aria-current]'); // op thesis/ is er geen
+      var nu = document.querySelector('.onderbalk [aria-current]');
       if (nu) nu.removeAttribute('aria-current'); a.setAttribute('aria-current', 'page');
       zetTerug = function () { a.removeAttribute('aria-current'); if (nu) nu.setAttribute('aria-current', 'page'); zetTerug = null; };
       setTimeout(function () { if (zetTerug) zetTerug(); }, 4000); // de pagina kwam niet, bijvoorbeeld zonder netwerk

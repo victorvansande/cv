@@ -364,6 +364,7 @@ window.I18N = {
    en de Engelse labels voor knoppen zonder zichtbare tekst. applyLang() in
    main.js zet ze bij een taalwissel; het Nederlands staat in index.html. */
 window.I18N.enAlt = {
+  "zon-hero.jpg": "Close-up of a solar eclipse with a glowing rim",
   "zonsverduistering.jpg": "Close-up of a solar eclipse with a glowing rim",
   "antwerpen-skyline-schelde.jpg": "Aerial photo of the Antwerp skyline with the Scheldt and the Loodswezen building",
   "theaterzaal-rood-licht.jpg": "Theatre hall in dramatic red light, with the lighting rig and the balconies in view",

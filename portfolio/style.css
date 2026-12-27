@@ -271,8 +271,12 @@ dialog.reel:focus { outline: none; }
 }
 :root[data-mode="light"] .begrip-vak::before { background: color-mix(in oklab, var(--bg), #fff 45%); }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .begrip-vak::before { background: color-mix(in srgb, color-mix(in oklab, var(--bg), #fff 9%) 84%, transparent); -webkit-backdrop-filter: var(--glas); backdrop-filter: var(--glas); }
-  :root[data-mode="light"] .begrip-vak::before { background: color-mix(in srgb, color-mix(in oklab, var(--bg), #fff 45%) 84%, transparent); }
+  /* helderder glas dan de menubalk: hier schuift enkel tekst onderdoor, en met dezelfde filter
+     bleef daar bijna niets van over (27 dec 2026, Victor zag het glas niet) */
+  .begrip-vak { --glas-vak: blur(7px) saturate(2.2) contrast(.9) brightness(.86); }
+  :root[data-mode="light"] .begrip-vak { --glas-vak: blur(7px) saturate(2.2) contrast(.9) brightness(1.1); }
+  .begrip-vak::before { background: color-mix(in srgb, color-mix(in oklab, var(--bg), #fff 9%) 58%, transparent); -webkit-backdrop-filter: var(--glas-vak); backdrop-filter: var(--glas-vak); }
+  :root[data-mode="light"] .begrip-vak::before { background: color-mix(in srgb, color-mix(in oklab, var(--bg), #fff 45%) 46%, transparent); }
 }
 /* een brug tussen het woord en het vakje, zodat het niet dichtgaat als de muis oversteekt */
 .begrip-vak::after { content: ""; position: absolute; inset: -14px 0 100%; }

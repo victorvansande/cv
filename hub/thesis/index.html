@@ -298,6 +298,10 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
   .balk .taal button{min-width:30px}
   .findings{padding:16px 16px 4px}
   .frow .v{font-size:2rem}
+  /* geen balk onderaan: deze pagina hoort bij het onderzoek, niet bij de portfolio of de hub (Victors
+     vraag, 27 dec 2026). De pijl naast de naam brengt je terug, dus onderaan geen plaats vrijhouden. */
+  :root{scroll-padding-bottom:0}
+  .voet{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 }
 @media screen and (max-width:359px){.balk,.balk-rechts{gap:4px}}
 /* een liggende gsm: grafiek en stappen naast elkaar */
@@ -305,7 +309,7 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
   .pin{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
   .scrolly .stage{border:0;padding:4px 0}
 }
-@media print{.balk-rechts,.onderbalk,.naar-boven,.progress{display:none!important}.rd{background:none!important}.legend i{-webkit-print-color-adjust:exact;print-color-adjust:exact}figure{break-inside:avoid}.scrolly .stage{position:static}.steps{gap:16px;padding:0}}
+@media print{.balk-rechts,.naar-boven,.progress{display:none!important}.rd{background:none!important}.legend i{-webkit-print-color-adjust:exact;print-color-adjust:exact}figure{break-inside:avoid}.scrolly .stage{position:static}.steps{gap:16px;padding:0}}
 </style>
 </head>
 <body>
@@ -329,13 +333,6 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
   <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 </header>
 <div id="tip" aria-hidden="true"></div>
-
-<!-- Balk onderaan, enkel op gsm: gelijk aan die van de hub en de portfolio, samen aanpassen -->
-  <nav class="onderbalk" aria-label="Pagina’s">
-    <a href="../../#masterproef"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="vul" d="M7.5 3.5h6L18.5 8.5v10a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M13.5 3.5v5h5M9 13h6M9 16.5h4"/></svg><span>Cv</span></a>
-    <a href="../../portfolio/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="vul" x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 17.5 5-4.5 4 3.5 3-2.5 4 3.5"/></svg><span>Portfolio</span></a>
-    <a href="../"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="vul" x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect class="vul" x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect class="vul" x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect class="vul" x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>Sites en apps</span></a>
-  </nav>
 
 <a class="naar-boven" href="#" tabindex="-1" aria-hidden="true"><span class="nb-pijl" aria-hidden="true">↑</span><span class="nb-tekst">Naar boven</span></a>
 
@@ -840,7 +837,7 @@ for(let i=0;i<STEPS.length;i++){const k=document.createElement("i");k.className=
 let vast=false,plek=[0];
 function meetVast(){
   const hoog=q=>{const e=document.querySelector(q);return e?e.offsetHeight:0;};
-  const bar=hoog("header.balk"),vrij=document.documentElement.clientHeight-bar-hoog(".onderbalk");
+  const bar=hoog("header.balk"),vrij=document.documentElement.clientHeight-bar;
   scene.classList.add("vast");
   const tekst=pin.querySelector(".steps").offsetHeight,naast=!onder.matches,W=pin.querySelector(".stage").clientWidth;
   const h=naast?Math.min(470,vrij-(vrij<420?16:72)):Math.min(W<520?350:440,vrij-tekst-20-24);
@@ -1133,7 +1130,7 @@ let rt,lastW=innerWidth;addEventListener("resize",()=>{clearTimeout(rt);rt=setTi
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawAll);
 })();
 </script>
-<script src="en.js?v=2" defer></script>
-<script src="../main.js?v=22" defer></script>
+<script src="en.js?v=3" defer></script>
+<script src="../main.js?v=23" defer></script>
 </body>
 </html>

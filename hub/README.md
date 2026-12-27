@@ -236,7 +236,8 @@ Tot 700 px en op een liggende gsm krijgen de hub en de portfolio dezelfde korte 
 (24 dec 2026; het waarom staat in `../ONTWERP.md`, "Gsm: zo kort mogelijk"). De regels staan
 onderaan `style.css` hier, onder dezelfde naam, en voor de stukken in `../portfolio/style.css`.
 
-- **De balk onderaan** (`nav.onderbalk`) staat als gewone html in beide pagina's, met dezelfde
+- **De balk onderaan** (`nav.onderbalk`; niet op `thesis/`, zie Victors vraag van 27 dec 2026: die
+  pagina staat los van de portfolio en de projecten, en de pijl naast de naam volstaat) staat als gewone html in beide pagina's, met dezelfde
   drie links: samen aanpassen. `aria-current="page"` staat op de pagina zelf; een tik daarop
   brengt je naar boven (main.js). De klasse heet niet `.balk`, want zo heet hier de menubalk
   bovenaan. Een tik op een andere pagina kleurt haar knop meteen, en gaat terug in de geschiedenis

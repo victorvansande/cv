@@ -294,7 +294,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   Uitzondering: de schakelaars (pil). Geen volledig ronde pillen: ook het portret is een afgeronde
   rechthoek (14 % van de hoogte via `--pr`), net als in de PDF's en de linkafbeelding.
 - **Trefwoorden** (`p.tags`, sinds 24 dec 2026, Victors keuze 1 uit zes): halfvette woorden op een
-  regel, elk met het pilletje uit het logo ervoor (`::before`), in het accent van het hoofdstuk;
+  regel, elk met het pilletje uit het logo ervoor (`::before`, maat `--pil-h`; elk pilletje op de
+  site heeft dezelfde vorm, 11 op 16), in het accent van het hoofdstuk;
   zonder hekje, rand of hover, want het zijn labels en geen knoppen. Zet een spatie tussen de
   spans, anders plakken de woorden aan elkaar bij kopiëren. Een regel bij hoog contrast en bij
   afdrukken staat in die blokken.
@@ -311,8 +312,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   zijn gewone regels (`.set-kop`, 26 dec 2026). Tekst enkel voor schermlezers krijgt de klasse `.vh`. Onder een sectietitel (h2) staan de rijen van Opleiding en
   KSA als h3; enkel bij Gekkoo, waar de organisatie al een h3 is, zijn de rollen h4. De css (`.row
   :is(h3, h4)`) geeft ze dezelfde opmaak.
-- **Strepen**: enkel tussen rijen met meer dan één onderdeel, niet waar een label, nummer, icoon of
-  kaart het al opdeelt (26 dec 2026, zie ONTWERP.md). Geen lijn onder het laatste item van een opsomming (css onderaan "Geen streep na
+- **Strepen**: tussen de rijen van een lijst en boven de vakjes van "In één oogopslag", niet waar een
+  opschrift, icoon of kaart het al opdeelt (27 dec 2026, zie ONTWERP.md). Geen lijn onder het laatste item van een opsomming (css onderaan "Geen streep na
   het laatste item"); wie een nieuwe lijst met lijnen toevoegt, volgt dat.
 
 ## Beweging en knoppen
@@ -492,7 +493,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   `media="(max-width: 700px)"`; de pc krijgt het origineel). Uitzonderingen sinds het
   snelheidsrapport van 26 dec 2026: de kleine foto bij Gekkoo (`.org-foto`, webp van 640 of 1080
   px), Antwerpen-Centraal (`antwerpen-centraal-vensters.webp`, ook op de pc; de lichtbak toont het
-  origineel) en de portretpil (zie "Hero"). Vergelijk een nieuwe webp altijd op 200 % met het
+  origineel), de portretpil (zie "Hero") en de zon in de hero (`zon-hero.webp` van 2576 px, op gsm
+  1800, met een jpg als terugval; `zonsverduistering.jpg` blijft voor de galerij en de PDF's). Vergelijk een nieuwe webp altijd op 200 % met het
   origineel: Victor wil geen zichtbaar verlies. `picture` staat op `display: contents`, de
   `source` op `display: none`. Weigert een browser webp (Lockdown-modus, sommige ingebouwde browsers), dan zet
   `overgang.js` de jpg in de plaats: elke webp staat dus in een `<picture>` met een jpg in de
