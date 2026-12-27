@@ -41,10 +41,11 @@ zelf om vraagt.
   beweegt dus niet.
 - **Niets beweegt uit zichzelf** (dec 2026, Victors vraag: "Ik wil niet dat mijn site meer op een
   animatie-ding lijkt dan op een professioneel cv [...] dat hij ademt"). Elke beweging antwoordt
-  op wat de bezoeker doet: scrollen, wijzen, klikken. Drie uitzonderingen, allemaal op Victors
+  op wat de bezoeker doet: scrollen, wijzen, klikken. Vier uitzonderingen, allemaal op Victors
   vraag: het lint onder Contact, het briefje bij de downloadknop (22 dec 2026), dat één keer
-  openvouwt en dan stilstaat, en de korte opening "Ontwikkelen" van 0,9 s (24 dec 2026). Weg zijn
-  de intro's, de klapperende cijfers, de citaten die vanzelf wisselden en de golf in de knoppen.
+  openvouwt en dan stilstaat, de korte opening "Ontwikkelen" van 0,9 s (24 dec 2026) en de citaten
+  onder "In één oogopslag" (27 dec 2026). Weg zijn de intro's, de klapperende cijfers en de golf in
+  de knoppen.
   Wat de site laat ademen, bleef: de achtergrond die per hoofdstuk verkleurt, de foto's die bij
   hover hun kleur krijgen, de eclips bij licht en donker en de overgang naar de hub. Stel geen
   nieuwe beweging voor die vanzelf start.
@@ -204,7 +205,7 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
 | Rijen, tabjes en de balk onderaan (gsm) | Een rij glijdt open in 0,4 s, het vlakje achter het tabje schuift mee, het icoon in de balk vult zich licht in het accent zodra je tikt | Dezelfde curve als de fotogalerij; je ziet wat je opende |
 | Showreel | Speelt enkel als iemand hem opent, op de portfoliopagina of via `portfolio/?stuk=showreel` (dec 2026, Victors akkoord; eerst de intro van de site) | Een intro staat tussen een recruiter en het cv; als stuk werk toont hij net wat Victor kan |
-| Citaten onder "In één oogopslag" | Wisselen enkel met een klik op een streepje of pijltje, zacht overvloeiend (dec 2026; eerst om de 7 s vanzelf) | Tekst die verdwijnt terwijl je leest, leidt af |
+| Citaten onder "In één oogopslag" | Vloeien vanzelf over na 3 s en 45 ms per letter (7 tot 11,5 s), te beginnen bij een willekeurig citaat (27 dec 2026, Victors vraag). Stil bij hover, focus en minder beweging, en voorgoed zodra iemand zelf bladert | Zo ziet elk bezoek een ander citaat. Een vaste 7 s (dec 2026, toen weer weggehaald) was voor het langste te kort |
 | Cijfers | Staan stil (dec 2026; eerst klapten ze om als een vertrekbord) | Een cijfer moet je meteen kunnen lezen |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf blijft lopen |
 | Briefje bij de downloadknop | Bij het eerste bezoek, 2 s na het laden: een strookje valt uit het downloadicoon en vouwt open (0,76 s); het pijltje valt twee keer in zijn bakje, daarna staat alles stil. Na 15 s in beeld, los van scrollen en klikken, gaat het vanzelf dicht: terug in het icoon (0,3 s). Bij minder beweging staat het er meteen (22 dec 2026, Victors keuze A) | Moet één keer opvallen voor wie enkel het cv zoekt; daarna stoort het niemand meer |
@@ -641,7 +642,7 @@ uitzonderingen staan daar met hun reden.
   erboven, op de pc staan de streepjes rechts naast het citaat, want eronder bleef de helft van het
   vlak leeg. In licht krijgt dit vlak wat extra warmte: de grond is er bijna kleurloos, en met de
   gewone menging werd het grijs. Sinds dec 2026 zijn het er zes (Victors vraag), met een klikbaar streepje per citaat
-  (tot later die maand wisselden ze om de 7 s vanzelf) en een heel subtiel pijltje aan weerszijden
+  (sinds 27 dec 2026 wisselen ze weer vanzelf, zie de tabel met bewegingen) en een heel subtiel pijltje aan weerszijden
   (`.ess-pijl`, gedempt, zonder kader; Victors vraag). Streepjes en pijltjes halen wel 3:1 tegen
   de grond, zoals elke knop (audit dec 2026: eerst 2,7 voor de pijltjes en 1,9 voor de streepjes
   in licht).
@@ -655,7 +656,8 @@ uitzonderingen staan daar met hun reden.
   elkaar in één rastercel. Eerst lag de hoogte vast op die van het langste, zodat de knoppen
   eronder niet versprongen; onder een kort citaat bleef op gsm zo'n 70 px leeg, wat Victor er
   onafgewerkt vond. Nu staan de streepjes en pijltjes boven het citaat (op de pc ernaast) en volgt de hoogte zacht het citaat (`--ess-h`, main.js). De knoppen staan
-  zo altijd stil; enkel wat eronder staat schuift na een klik mee. Het gekozen streepje staat in
+  zo altijd stil; enkel wat eronder staat schuift mee. Bij het vanzelf wisselen mag dat geen tekst zijn die iemand leest, dus dat gebeurt
+  enkel als het hele vlak in beeld staat en niet in het bovenste kwart van het scherm: eronder komt een foto. Het gekozen streepje staat in
   de inktkleur en is dubbel zo dik (4 px tegen 2): in het accent verschilde het te weinig van de
   andere (Victors opmerking, 1,5:1 in licht, nu 5:1; in donker 2,2:1, nu 3,8:1). Afgewezen: vaste
   hoogte met het citaat verticaal in het midden (B), want de lege ruimte blijft dan, enkel

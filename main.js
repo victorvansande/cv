@@ -1588,9 +1588,11 @@
 
   /* ---- Citaten om door te bladeren (dec 2026, Victors vraag) ----
      Onder "In één oogopslag" staan zes citaten uit de referenties, letterlijk, met
-     streepjes en twee pijltjes erboven. Ze wisselen enkel als iemand klikt: eerst kwam om de
-     7 s vanzelf het volgende, maar tekst die verdwijnt terwijl je leest, leidt af
-     (Victors akkoord, dec 2026). Zonder script staat enkel het eerste er (hidden). */
+     streepjes en twee pijltjes. Sinds 27 dec 2026 (Victors vraag) begint elk bezoek bij een
+     willekeurig citaat, niet twee keer na elkaar hetzelfde, en komt het volgende vanzelf na de
+     tijd die je nodig hebt om het te lezen. Dat staat stil bij hover en focus, en wie zelf
+     bladert, neemt het over: dan wisselt er niets meer vanzelf. Zonder script staat enkel het
+     eerste er (hidden). */
   (() => {
     const doos = document.querySelector(".essentie .ess-citaten");
     if (!doos) return;
@@ -1607,7 +1609,7 @@
       b.type = "button";
       b.className = "ess-stip";
       b.setAttribute("aria-label", "Citaat " + (i + 1));
-      b.addEventListener("click", () => toon(i));
+      b.addEventListener("click", () => { zelf = true; toon(i); });
       rij.appendChild(b);
       return b;
     });
@@ -1618,13 +1620,13 @@
       b.className = "ess-pijl";
       b.setAttribute("aria-label", label);
       b.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
-      b.addEventListener("click", () => toon(nu + stap));
+      b.addEventListener("click", () => { zelf = true; toon(nu + stap); });
       return b;
     };
     rij.prepend(pijl("Vorig citaat", "m15 18-6-6 6-6", -1));
     rij.append(pijl("Volgend citaat", "m9 18 6-6-6-6", 1));
     doos.prepend(rij);
-    let nu = 0;
+    let nu = 0, zelf = false, stil = 0; // stil: hoe lang het huidige citaat al te lezen is, in ms
     // de hoogte volgt het getoonde citaat (24 dec 2026, Victors keuze A); de knoppen
     // staan erboven, dus die verspringen niet. Een verborgen doos (hoogte 0) meet niet.
     const hoogte = () => {
@@ -1633,11 +1635,33 @@
     };
     const toon = (i) => {
       nu = (i + citaten.length) % citaten.length;
+      stil = 0;
       citaten.forEach((c, j) => c.classList.toggle("aan", j === nu));
       knoppen.forEach((b, j) => b.setAttribute("aria-current", j === nu ? "true" : "false"));
       hoogte();
     };
-    toon(0);
+    const vorig = parseInt(lees("cv-citaat"), 10);
+    let eerst = Math.floor(Math.random() * citaten.length);
+    if (eerst === vorig) eerst = (eerst + 1 + Math.floor(Math.random() * (citaten.length - 1))) % citaten.length;
+    bewaar("cv-citaat", eerst);
+    toon(eerst);
+    /* Vanzelf verder: 3 s en 45 ms per letter, dus 7 s voor een kort en 11,5 s voor het langste.
+       Enkel als het hele vlak in beeld staat en niet bovenaan: de hoogte volgt het citaat, en dan
+       schuift er enkel een foto mee, geen tekst die iemand leest. Niet bij minder beweging, onder
+       een venster of menu, of terwijl de pagina scrolt. */
+    let gescrold = 0;
+    const onderste = document.querySelector("nav.balk"); // enkel op gsm te zien, anders hoogte 0
+    addEventListener("scroll", () => { gescrold = performance.now(); }, { passive: true });
+    const tik = () => {
+      if (zelf) { clearInterval(klok); return; }
+      if (document.hidden || geenBeweging() || doos.matches(":hover, :focus-within")) return;
+      if (document.querySelector('dialog[open], .settings-toggle[aria-expanded="true"], .burger[aria-expanded="true"]')) return;
+      const r = doos.getBoundingClientRect();
+      if (r.top < navHoogte() || r.bottom > innerHeight - (onderste ? onderste.offsetHeight : 0) || r.top + r.height / 2 < innerHeight / 4) return;
+      stil += 500;
+      if (stil >= 3000 + 45 * citaten[nu].querySelector("p").textContent.length && performance.now() - gescrold > 800) toon(nu + 1);
+    };
+    const klok = setInterval(tik, 500);
     // lettertypes, taal, tekstgrootte of een andere breedte veranderen de hoogte
     if ("ResizeObserver" in window) { const ro = new ResizeObserver(hoogte); citaten.forEach((c) => ro.observe(c)); }
   })();

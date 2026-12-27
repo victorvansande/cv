@@ -319,9 +319,9 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 
 ## Beweging en knoppen
 
-- **Niets beweegt uit zichzelf, behalve het lint, het briefje bij de downloadknop en de opening
-  van 0,9 s in de hero** (dec 2026, Victors vraag: de site mag geen "animatie-ding" zijn): geen
-  tellers, geen citaten die vanzelf wisselen, geen golf in de knoppen. Zie ONTWERP.md, hoofdstuk 1
+- **Niets beweegt uit zichzelf, behalve het lint, het briefje bij de downloadknop, de opening
+  van 0,9 s in de hero en de citaten onder "In één oogopslag"** (dec 2026, Victors vraag: de site mag geen "animatie-ding" zijn): geen
+  tellers, geen golf in de knoppen. Zie ONTWERP.md, hoofdstuk 1
   en 4.
 - **Knoppen: het korrelige verloop bij hover** ("Grainient", css onder die naam). Elke klikbare
   knop in een sectie (`.btn`, `.doc-btn`, de referentieknoppen, `.ref-citeer`, de twee kaarten
@@ -573,8 +573,10 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   heeft `.refbox-in >` nodig voor het gewicht. Bij het openen krijgt de titel de focus
   (`autofocus`), niet het kruisje. Onder "In één oogopslag" staan sinds dec 2026 zes citaten om
   door te bladeren (`.ess-citaten`, main.js "Citaten om door te bladeren", Victors vraag; eerst
-  één, review B5), met streepjes en twee pijltjes (`.ess-pijl`) boven het citaat (op de pc rechts ernaast), en nooit vanzelf
-  (eerst om de 7 s). De hoogte volgt het getoonde citaat (`--ess-h`, 24 dec 2026, Victors keuze A;
+  één, review B5), met streepjes en twee pijltjes (`.ess-pijl`) boven het citaat (op de pc rechts ernaast). Sinds 27 dec 2026
+  (Victors vraag) begint elk bezoek bij een willekeurig citaat (`cv-citaat` onthoudt het vorige) en
+  wisselen ze vanzelf na de leestijd, tot iemand zelf bladert; een test die een bepaald citaat nodig
+  heeft, klikt eerst op een streepje. De hoogte volgt het getoonde citaat (`--ess-h`, 24 dec 2026, Victors keuze A;
   eerst bleef onder een kort citaat een leeg vlak): zinnen van Janssens, De Vries en De Bruijn,
   letterlijk, met eigen vertaalsleutels (`ess_citaat`, `ess_citaat2` tot `6`, `ess_citaat_wie`,
   `_vries`, `_bruijn`). Wie een citaat in een venster aanpast, past dit mee aan.
