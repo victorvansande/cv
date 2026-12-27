@@ -653,7 +653,7 @@ a.web-link {
   a.web-link:hover .web-pijl { transform: translate(2px, -2px); transition-duration: .14s; }
 }
 a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px; border-radius: var(--r-xs); }
-@media (prefers-reduced-motion: reduce) { .web-pijl { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .web-pijl { transition: none !important; } }
 :root[data-motion="reduce"] .web-pijl { transition: none; }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
@@ -857,15 +857,21 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .school { display: block; position: relative; order: 1; margin-top: auto; translate: 0 2px; width: var(--lb); height: 40px; border-radius: var(--r-xs); }
   /* het logo zit op ::before: een masker op de link zelf knipte ook de focusring weg */
   .school::before { content: ""; position: absolute; inset: 0; background: var(--g-acc); opacity: .16; transition: opacity .3s var(--ease-hover); -webkit-mask: var(--logo) left center / auto var(--lh) no-repeat; mask: var(--logo) left center / auto var(--lh) no-repeat; }
-  .school::after { content: ""; position: absolute; inset: -4px -8px; } /* raakvlak van 48 px */
+  .school::after { content: ""; position: absolute; inset: -4px -24px -4px -8px; } /* raakvlak van 48 px, met het pijltje erbij */
+  /* het pijltje van elke link naar buiten, als hint dat je het logo kan aanklikken (Victors vraag) */
+  .school .web-pijl { position: absolute; left: calc(100% + 6px); top: 0; font-size: var(--t-ui); line-height: 1; color: var(--g-acc); opacity: .7; transition: transform .3s var(--ease-hover), opacity .3s var(--ease-hover); }
+  .school:focus-visible .web-pijl { opacity: 1; }
   .school:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 4px; }
   .school:focus-visible::before { opacity: .8; }
   .school-uantwerpen { --logo: url("assets/logos/uantwerpen.svg"); --lh: 34px; --lb: 120px; }
-  :root[lang="en"] .school-uantwerpen { --logo: url("assets/logos/uantwerpen-en.svg"); }
+  :root[lang="en"] .school-uantwerpen { --logo: url("assets/logos/uantwerpen-en.svg"); --lb: 116px; }
   .school-kdg { --logo: url("assets/logos/kdg.svg"); --lh: 34px; --lb: 76px; }
   .school-thomas-more { --logo: url("assets/logos/thomas-more.svg"); --lh: 38px; --lb: 96px; }
 }
-@media (hover: hover) { .school:hover::before { opacity: .8; transition-duration: .14s; } }
+@media (hover: hover) {
+  .school:hover::before { opacity: .8; transition-duration: .14s; }
+  .school:hover .web-pijl { opacity: 1; transform: translate(2px, -2px); transition-duration: .14s; }
+}
 @media (forced-colors: active) { .school::before { background: LinkText; opacity: 1; forced-color-adjust: none; } }
 @media (max-width: 700px) { .rows-noot { margin: 8px 0 0; padding-bottom: 12px; } }
 .row-org { display: block; font-weight: 400; font-size: var(--t-knop); color: var(--g-dim); margin-top: 2px; }
