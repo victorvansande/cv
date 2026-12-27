@@ -327,7 +327,9 @@ uitzonderingen staan daar met hun reden.
   overwogen en niet gebouwd: er is al genoeg beweging, en een naam die je eerst moet onthullen,
   werkt op een cv tegen je.
 - **Het pilletje als scheiding tussen twee feiten op één regel** (26 dec 2026, Victors vraag, eerst
-  een punt): op de strook van de masterproef tussen de twee kerncijfers, tussen de talen onder "In één oogopslag" en in de voettekst van het cv. Bewust
+  een punt): op de strook van de masterproef tussen de twee kerncijfers en tussen de talen onder "In één oogopslag". Niet meer in de
+  voettekst (27 dec 2026, Victors vraag): daar staat het logo al achter zijn naam, dus tussen de datum
+  en de plaats is er enkel ruimte. Bewust
   nergens anders (Victors akkoord): labels, bijschriften, stages, namen met een functie en de
   kaarten van de hub en de portfolio houden hun punt, anders valt het logo niet meer op. Breekt de regel op een smal scherm, dan valt het pilletje weg en begint het
   tweede feit op een eigen regel.
@@ -907,7 +909,9 @@ uitzonderingen staan daar met hun reden.
   zachte tint is in plaats van een volle balk.
 - **Het vakje bij een begrip is helder glas** (27 dec 2026, Victor zag het glas niet): de grond dekt
   nog 46 % in licht en 58 % in donker (eerst 84), met een eigen filter (`--glas-vak`), want met die
-  van de menubalk bleef van tekst eronder niets over.
+  van de menubalk bleef van tekst eronder niets over. Het steekt gerust buiten het uitklapdeel van de
+  masterproef uit, met zijn schaduw: dat deel knipte beide eerst af. Boven de foto dekt het in licht
+  84 %, anders staan er donkere letters op een donkere foto.
 - **Begrippen met uitleg** (26 dec 2026, Victors vraag): "post-truth samenleving" heeft een
   stippellijn in het accent en toont bij hover, een tik of Enter een vakje met de definitie. Het
   vakje volgt het briefje bij de downloadknop (zelfde glas, hoeken en openvouwen), zodat de site één

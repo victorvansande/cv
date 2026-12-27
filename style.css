@@ -580,12 +580,13 @@ ul { padding: 0; list-style: none; }
 .ho-regel { display: flex; align-items: center; gap: .65em; }
 .ho-regel .cl-ico { width: 1.18em; height: 1.18em; }
 /* het pilletje uit het logo als scheiding: de kerncijfers op de strook van de masterproef, de talen
-   onder "In één oogopslag" en de voettekst (26 dec 2026, Victors vraag). Nergens anders, anders valt
+   onder "In één oogopslag" (26 dec 2026, Victors vraag). Nergens anders, anders valt
    het niet meer op. Past het niet naast elkaar, dan gaat het stuk in zijn geheel naar de volgende
    regel: het pilletje valt dan links buiten het vak, en de clip-path laat het weg */
-.mp-onder, .footer-meta, .talen-kort { display: flex; flex-wrap: wrap; --gat: 1.8em; column-gap: var(--gat); clip-path: inset(0); }
-:is(.mp-onder, .footer-meta) > :nth-child(2), .talen-kort > * + * { position: relative; }
-:is(.mp-onder, .footer-meta) > :nth-child(2)::before, .talen-kort > * + *::before {
+.footer-meta { display: flex; flex-wrap: wrap; column-gap: 24px; } /* enkel ruimte ertussen, geen pilletje (27 dec 2026, Victors vraag): de naam eronder draagt het logo al */
+.mp-onder, .talen-kort { display: flex; flex-wrap: wrap; --gat: 1.8em; column-gap: var(--gat); clip-path: inset(0); }
+.mp-onder > :nth-child(2), .talen-kort > * + * { position: relative; }
+.mp-onder > :nth-child(2)::before, .talen-kort > * + *::before {
   content: ""; position: absolute; right: calc(100% + var(--gat) / 2); top: calc(50% + .03em); translate: 50% -50%; /* midden in de ruimte ertussen */
   width: calc(var(--pil-h) * 11 / 16); height: var(--pil-h); border-radius: calc(var(--pil-h) * .14);
   background: linear-gradient(90deg, var(--g-acc2), var(--g-acc));
@@ -1360,7 +1361,6 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 /* de knop "Naar boven" zweeft hier op de hoogte van deze regel: laat er plaats voor,
    anders lag hij over de naamsvermelding (dec 2026) */
 @media (min-width: 701px) { .footer .footer-inner { padding-right: calc(var(--gutter) + 9.4rem); } }
-.footer-meta > :nth-child(2)::before { background: var(--g-acc); }
 
 /* ---------- Lightbox ---------- */
 .lightbox {
@@ -1474,7 +1474,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   .paneel.paneel { background: none; padding: 0; border-radius: 0; }
   .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
   .contact { break-inside: avoid; }
-  :is(.tags span, :is(.mp-onder, .footer-meta) > :nth-child(2), .talen-kort > * + *)::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
+  :is(.tags span, .mp-onder > :nth-child(2), .talen-kort > * + *)::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
   .row, .org-head, .contact-list > div, .langs > * { break-inside: avoid; }
   .sec-head, h2, h3, h4 { break-after: avoid; }
   a { color: inherit; }
@@ -1541,6 +1541,11 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   .begrip-vak::before { background: color-mix(in srgb, color-mix(in oklab, var(--g-bg), #fff 9%) 58%, transparent); -webkit-backdrop-filter: var(--glas-vak); backdrop-filter: var(--glas-vak); }
   :root[data-mode="light"] .begrip-vak::before { background: color-mix(in srgb, color-mix(in oklab, var(--g-bg), #fff 45%) 46%, transparent); }
 }
+/* Opent het vakje naar boven, dan steekt het bij de masterproef boven het uitklapdeel uit, over de
+   foto (27 dec 2026, op Victors iPhone afgekapt). Zolang het open is, knipt dat deel dus niet, en
+   het glas dekt daar meer: donkere letters op een donkere foto waren anders niet te lezen. */
+#masterproef:not(.mp-dicht) .mp-vouw > div:has(.begrip-vak:not([hidden])) { overflow: visible; }
+:root[data-mode="light"] .mp-vouw .begrip-vak.boven::before { background: color-mix(in srgb, color-mix(in oklab, var(--g-bg), #fff 45%) 84%, transparent); }
 /* een brug tussen het woord en het vakje, zodat het niet dichtgaat als de muis oversteekt */
 .begrip-vak::after { content: ""; position: absolute; inset: -14px 0 100%; }
 .begrip-vak.boven::after { inset: 100% 0 -14px; }
@@ -2308,7 +2313,7 @@ img.foto-weg { visibility: hidden; }
   .cl-ico { color: CanvasText; }
   .ess-stip::before { background: GrayText; forced-color-adjust: none; }
   .ess-stip[aria-current="true"]::before { background: Highlight; }
-  :is(.tags span, :is(.mp-onder, .footer-meta) > :nth-child(2), .talen-kort > * + *)::before { background: CanvasText; forced-color-adjust: none; }
+  :is(.tags span, .mp-onder > :nth-child(2), .talen-kort > * + *)::before { background: CanvasText; forced-color-adjust: none; }
 }
 
 /* ---------- Ontwikkelen: de opening ----------
