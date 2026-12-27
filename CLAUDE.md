@@ -471,7 +471,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 - **Beschikbaarheid, regio, rol en master** (`.hero-onder`, na de h1): vier regels (`.ho-regel`;
   de master sinds 26 dec 2026, Victors vraag om een derde punt onder "Voltijds beschikbaar") met een
   lijnicoon uit Streamline Flex, zoals bij Contact (Victors keuze A, 26 dec 2026). Op gsm en tablet
-  onder de naam, op de pc de derde kolom, op een laag scherm rechts, op een
+  onder de naam, op de pc de derde kolom, op een laag scherm op één regel onder de naam, op een
   liggende gsm onder de tekst. De vertaalsleutel staat op de span binnenin, niet op `.ho-regel`,
   anders wist de taalwissel het icoon. De selector is `.hero > .hero-onder`: de algemene
   `.hero-meta` staat verderop en won anders. Zonder data (Victors vraag). In januari wisselt

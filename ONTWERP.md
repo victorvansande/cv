@@ -495,7 +495,10 @@ uitzonderingen staan daar met hun reden.
   glas. Buiten de letters is de zon gedempt tot een warme gloed, anders vloeiden de sikkel en de
   letters samen. Op een hoog scherm staat de tekst eronder in drie kolommen (inleiding, wat hij
   zoekt, beschikbaarheid met regio en rol). Op een laag scherm (tot 779 px hoog, de meeste
-  laptops) past dat niet: daar staat de tekst rechts, en onderaan gelijk met de naam. Op gsm en tablet bleef de opbouw, met het glas en de zon erbij.
+  laptops) past dat niet: daar staat de tekst rechts, even hoog als de naam, en staan de vier feiten
+  op één regel onder de naam (Victors keuze C; met de feiten in de rechterkolom stak de tekst zo'n
+  110 px boven "VICTOR" uit). Afgevallen: een kortere tekst (A, de persoonlijke zin viel weg) en de
+  drie kolommen van het hoge scherm (B, een kleine naam en een groot zwart vlak). Op gsm en tablet bleef de opbouw, met het glas en de zon erbij.
   Niet gekozen: enkel de regel met de rol naar rechts (1), een naam zo hoog als de tekst in volle
   letters (2), de naam op één regel met het portret ertussen (3), helder glas (A, "VAN" verdween
   bijna in het zwart) en melkglas (C, lichter en beter leesbaar, mijn aanrader). Halfmat haalt in
