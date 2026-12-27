@@ -20,6 +20,8 @@
 
   /* ---- 1. Gedeelde hulpjes ---- */
   var LIGGEND = "(min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)";
+  // alles waarvan de tekst met de taal wisselt: vertaalde tekst, en wat een script zelf bouwt
+  var VLOEIT = "[data-i18n], [data-en], [data-count], .row-dur, .lint-svg, .lg-kort, .seg button, .fig, .chart, .stage";
   var gedeeld = window.gedeeld = {
     /* De korte versie: smalle schermen, en een gsm die ligt (breed maar laag, met een vinger).
        Dezelfde voorwaarde staat in de drie stylesheets ("Gsm") en in de kop van index.html
@@ -41,6 +43,40 @@
         if (u.href !== location.href) history.replaceState(history.state, "", u);
       } catch (e) {}
     },
+    /* De zachte taalwissel (27 dec 2026, op Victors iPhone gezien): enkel de tekst in beeld vaagt
+       kort uit, wisselt en komt terug (css: .vloeit). Eerst was dit een view transition, maar
+       daarin laat Safari de vervaging van glas weg, en dan stonden alle balken en menu's even
+       doorschijnend. Tijdens het uitvagen (0,2 s) schuift ook het blokje van de taalkeuze, en
+       pas daarna doet de pagina het zware werk. Een klik tijdens het uitvagen telt mee: de
+       laatste fn wint. Enkel wat in beeld staat, want elk vervagend stuk is een eigen laag. */
+    vloei: (function () {
+      var laatste = null;
+      return function (fn) {
+        if (gedeeld.geenBeweging()) { fn(); return; }
+        var loopt = laatste;
+        laatste = fn;
+        if (loopt) return;
+        var els = [].filter.call(document.querySelectorAll(VLOEIT), function (e) {
+          var r = e.getBoundingClientRect();
+          return r.width && r.bottom > 0 && r.top < innerHeight;
+        });
+        // enkel de buitenste stukken: de hub onthoudt de html van een vertaald stuk, en zou de
+        // klasse van een stuk daarbinnen mee onthouden (en dan bleef het onzichtbaar)
+        els = els.filter(function (e) { return !els.some(function (o) { return o !== e && o.contains(e); }); });
+        els.forEach(function (e) { e.classList.add("vloeit"); });
+        d.offsetWidth; // eerst de overgang, dan pas de nieuwe stand
+        els.forEach(function (e) { e.classList.add("uit"); });
+        setTimeout(function () {
+          var doe = laatste;
+          laatste = null;
+          doe();
+          requestAnimationFrame(function () {
+            els.forEach(function (e) { e.classList.remove("uit"); });
+            setTimeout(function () { if (!laatste) els.forEach(function (e) { e.classList.remove("vloeit"); }); }, 240);
+          });
+        }, 320); // het blokje schuift 0,26 s, en begint op een trage gsm tot 60 ms later
+      };
+    })(),
     /* Op een iPhone telt een tik tijdens het uitglijden van de pagina enkel als "stop met
        scrollen": er volgt geen klik (24 dec 2026, Victors vraag). Een knop die vastzweeft
        ("Naar boven", de balk onderaan) reageert daarom ook op het loslaten van de vinger, als

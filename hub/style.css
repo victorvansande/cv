@@ -694,7 +694,10 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .safari-strook.boven { top: 0; }
 .safari-strook.onder { bottom: 0; }
 
-/* Zachte taalwissel */
+/* Zachte taalwissel: enkel de tekst vaagt uit en in (vloei() in ../overgang.js); zo ook in ../style.css */
+.vloeit { transition: opacity .2s linear !important; }
+.vloeit.uit { opacity: 0 !important; }
+/* licht en donker, en de filters */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
 
 /* ---------- Van het cv naar de hub ----------

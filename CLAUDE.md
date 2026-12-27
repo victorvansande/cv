@@ -347,8 +347,10 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   als svg (`.burger`, vier paden met `pathLength="1"`: de lijnen trekken zich terug als een schaar
   en het kruisje tekent zich via `stroke-dashoffset`), een tandwiel dat als palrad één tand (60°)
   draait en een as die zich vult zolang het paneel open is (`.tandwiel`, `.tw-as`, op
-  `aria-expanded`; dec 2026, zie ONTWERP.md), een zachte taalwissel (view transition met
-  `.taalwissel`, 0,22 s) en referentievensters die zacht sluiten (`sluitZacht` in main.js, klasse
+  `aria-expanded`; dec 2026, zie ONTWERP.md), een zachte taalwissel (`gedeeld.vloei()` in
+  overgang.js: enkel de tekst in beeld vaagt uit en in, klasse `.vloeit`; geen view transition, want
+  daarin verliest Safari het glas van alle balken en menu's, 27 dec 2026; wat een script zelf
+  vertaalt, komt in de lijst `VLOEIT`) en referentievensters die zacht sluiten (`sluitZacht` in main.js, klasse
   `.sluit`, ook bij Escape via het cancel-event). Ook het instellingenpaneel, het uitklapmenu op
   gsm en de lichtbak vagen open en dicht (0,2 s): ze staan altijd in de opmaak, verborgen met
   `visibility` en `opacity`, niet met `display: none` (anders is het sluiten niet te zien).
@@ -534,7 +536,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   blijft: wie de hoogte van het vak of de lettergrootte wijzigt, kijkt dat na. De donkere laag
   (`summary::before`) staat in rem en groeit mee met de tekstgrootte.
 - **De masterproef staat eerst ingeklapt** (nov 2026, Victors keuze "Spiegeling"): een strook van
-  de foto (`--mp-band`) met de titel en de kerncijfers (`.mp-onder`). De knop `.mp-knop` op de
+  de foto (`--mp-band`) met de titel, het resultaat in gewone taal en de steekproef (`.mp-onder`). De knop `.mp-knop` op de
   foto laat ze groeien en vouwt `.mp-vouw` open (main.js, "Masterproef uitklappen"; klasse
   `.mp-dicht` op `#masterproef`). Een link naar `#masterproef` opent ze; zonder script staat alles
   open. De titel op de strook is een aria-hidden kopie met dezelfde sleutels. Hoogtes meten met

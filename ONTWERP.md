@@ -327,7 +327,7 @@ uitzonderingen staan daar met hun reden.
   overwogen en niet gebouwd: er is al genoeg beweging, en een naam die je eerst moet onthullen,
   werkt op een cv tegen je.
 - **Het pilletje als scheiding tussen twee feiten op één regel** (26 dec 2026, Victors vraag, eerst
-  een punt): op de strook van de masterproef tussen de twee kerncijfers en tussen de talen onder "In één oogopslag". Niet meer in de
+  een punt): op de strook van de masterproef tussen het resultaat en de steekproef en tussen de talen onder "In één oogopslag". Niet meer in de
   voettekst (27 dec 2026, Victors vraag): daar staat het logo al achter zijn naam, dus tussen de datum
   en de plaats is er enkel ruimte. Bewust
   nergens anders (Victors akkoord): labels, bijschriften, stages, namen met een functie en de
@@ -870,9 +870,11 @@ uitzonderingen staan daar met hun reden.
   verborgen wordt) en "Fiche" (een catalogusfiche uit een kaartenbak in de typemachineletter;
   ingeklapt het hoogst). **De weerspiegeling van de titel is weer weg** (Victor, nov 2026): een
   gespiegelde, rimpelende titel is een modern effect dat niet past bij een site die verder strak,
-  gedempt en natuurlijk oogt. In de plaats staan onder de titel rustig de kerncijfers in de
-  broodletter (`.mp-onder`, met de bestaande vertaalsleutels; sinds dec 2026 de 33 % verklaarde
-  variantie en de 241 respondenten). De knipoog naar spiegeling zit nu enkel nog in de foto zelf.
+  gedempt en natuurlijk oogt. In de plaats staat onder de titel rustig het belangrijkste
+  resultaat in de broodletter (`.mp-onder`), met de steekproef erbij. Sinds 27 dec 2026 als zin in
+  gewone taal ("Wie media en overheid minder vertrouwt, gelooft vaak sterker in complotten"): de 33 %
+  verklaarde variantie zei een gewone lezer te weinig (Victors vraag), en staat nog bij de kerncijfers.
+  Het blijft een verband: schrijf er geen oorzaak van. De knipoog naar spiegeling zit nu enkel nog in de foto zelf.
   Geen gespiegelde of rimpelende tekst meer voorstellen. Opengeklapt staat de titel van de
   masterproef (`.thesis .sec-sub`) in het accent, zoals het label erboven (Victors vraag, nov
   2026), en ook de titel op de ingeklapte strook (altijd de heldere tint #e8663c: de strook is in

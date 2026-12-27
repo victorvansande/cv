@@ -429,7 +429,7 @@ ul { padding: 0; list-style: none; }
 /* De taalkeuze, naar RubberSegment van React Bits: twee knoppen naast elkaar, met één vlak
    dat naar de gekozen taal glijdt, zonder rek of veer (27 dec 2026) */
 .taal-keuze { position: relative; cursor: pointer; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 4px; border: 1px solid rgb(var(--c-edge) / .18); border-radius: var(--r-s); }
-.taal-keuze::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 6px); border-radius: var(--r-xs); background: rgb(var(--c-edge) / .12); transition: translate .26s var(--ease-glij); } /* main.js wacht hierop voor de tekst wisselt */
+.taal-keuze::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 6px); border-radius: var(--r-xs); background: rgb(var(--c-edge) / .12); transition: translate .26s var(--ease-glij); } /* vloei() in overgang.js wacht hierop voor de tekst wisselt */
 .taal-keuze:has([data-lang="en"][aria-pressed="true"])::before { translate: calc(100% + 4px) 0; }
 .taal-keuze button { position: relative; min-height: 36px; padding: 0 8px; border: 0; border-radius: var(--r-xs); background: none; color: var(--c-soft); font: inherit; font-size: 15px; cursor: pointer; transition: background .2s, color .2s; }
 .taal-keuze button[aria-pressed="true"] { color: var(--c-ink); font-weight: 600; }
@@ -578,7 +578,7 @@ ul { padding: 0; list-style: none; }
 /* drie regels onder elkaar, elk met een lijnicoon zoals bij Contact (Victors keuze A, 26 dec 2026) */
 .ho-regel { display: flex; align-items: center; gap: .65em; }
 .ho-regel .cl-ico { width: 1.18em; height: 1.18em; }
-/* het pilletje uit het logo als scheiding: de kerncijfers op de strook van de masterproef, de talen
+/* het pilletje uit het logo als scheiding: het resultaat en de steekproef op de strook van de masterproef, de talen
    onder "In één oogopslag" (26 dec 2026, Victors vraag). Nergens anders, anders valt
    het niet meer op. Past het niet naast elkaar, dan gaat het stuk in zijn geheel naar de volgende
    regel: het pilletje valt dan links buiten het vak, en de clip-path laat het weg */
@@ -1129,6 +1129,7 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
    stond hier de titel nog eens gespiegeld in het water, traag rimpelend, maar
    dat effect was te modern naast de rest van de site (Victor, nov 2026). */
 .mp-onder { margin-top: 12px; font-size: var(--t-basis); color: rgb(235 237 243 / .72); letter-spacing: .01em; }
+.mp-onder > :first-child { text-wrap: balance; }
 .mp-onder > :nth-child(2)::before { background: #e8663c; } /* in het accent, zoals bij de trefwoorden */
 
 /* de knop staat rechtsonder op de foto, ook als die open is. Glas zoals de
@@ -2130,9 +2131,9 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title { text-wrap: balance; }
 }
 :root[data-mode="light"] .mode-toggle .maan { transform: translate(9px, -9px); opacity: 0; }
 
-/* Zachte taalwissel: de tekst vloeit kort over (main.js, klasse .taalwissel) */
-:root.taalwissel::view-transition-old(root),
-:root.taalwissel::view-transition-new(root) { animation-duration: .22s; }
+/* Zachte taalwissel: enkel de tekst vaagt uit en in (vloei() in overgang.js); zo ook in hub/style.css */
+.vloeit { transition: opacity .2s linear !important; }
+.vloeit.uit { opacity: 0 !important; }
 
 /* Referentievensters sluiten met dezelfde beweging als het openen, omgekeerd */
 .refbox.sluit { animation: refbox-uit .2s cubic-bezier(.4, 0, 1, 1) forwards; }
