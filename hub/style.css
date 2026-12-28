@@ -1,7 +1,7 @@
 /* Projecten · Victor Van Sande
    Dezelfde huisstijl als victorvansande.be: Big Shoulders Display voor de titels,
-   Familjen Grotesk voor de tekst, de kleuren van de zonsverduistering (goud en
-   karmijn) als basis. Elke kaart krijgt daarbovenop het accent van haar eigen
+   Familjen Grotesk voor de tekst, de gewone grond met het huisrood (karmijn)
+   als basis, want deze pagina heeft geen eigen foto. Elke kaart krijgt daarbovenop het accent van haar eigen
    project (--a in donker, --a-l in licht), zoals elk hoofdstuk op het cv zijn eigen
    kleur heeft. Hoeken volgen dezelfde schaal als het cv. */
 
@@ -12,9 +12,9 @@
   --soft: #c9c1b8;
   --dim: #9a9087;
   --line: #332b27;
-  --goud: #e0a870;
+  --goud: #d75363; /* het accent van de pagina: hier het huisrood, want ze heeft geen eigen foto (28 dec 2026, eerst goud) */
   --karmijn: #d75363;
-  --verloop: linear-gradient(100deg, var(--karmijn), var(--goud));
+  --verloop: linear-gradient(100deg, #d75363, #e4865f 55%, #f0c27e);
 
   --r-xs: 4px; --r-s: 6px; --r-m: 10px; --r-l: 12px; --r-xl: 16px;
   /* Hetzelfde raster als het cv (dec 2026): 1240 px inhoud, 40 px marge (22 en 16 op
@@ -44,7 +44,8 @@
   --soft: #4d453d;
   --dim: #6f655b;
   --line: #ddd2c4;
-  --goud: #975d22;
+  --goud: #c23a50;
+  --verloop: linear-gradient(100deg, #c23a50, #d8734d 55%, #dfa050);
   --karmijn: #c23a50;
   --glas: blur(14px) saturate(2.4) contrast(.55) brightness(1.38);
   color-scheme: light;
@@ -145,7 +146,8 @@ button { font: inherit; color: inherit; }
 }
 .taal button::after { content: ""; position: absolute; inset: -8px -2px; } /* raakvlak van 44 px */
 .taal button:hover { color: var(--ink); }
-.taal button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+/* een zacht vlak zoals de taalkeuze op het cv, geen zwarte vulling (28 dec 2026) */
+.taal button[aria-pressed="true"] { background: color-mix(in oklab, var(--ink) 12%, transparent); color: var(--ink); }
 
 /* Wisselen tussen de hub en de portfolio (23 dec 2026, Victors vraag): boven 700 px een knop in
    de balk, in de vorm van de taalkeuze en het zonnetje, op gsm in de balk onderaan ("Gsm",
@@ -242,7 +244,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .titel {
   grid-column: 1 / -1; margin: 0;
   font: 800 clamp(3.5rem, 19vw, 14.75rem)/.8 var(--f-titel);
-  text-transform: uppercase; letter-spacing: -.005em;
+  text-transform: uppercase; letter-spacing: -.005em; color: var(--goud);
   display: flex; align-items: flex-start;
   /* zonder kerning, zoals de naam op het cv */
   font-kerning: none;
@@ -330,12 +332,12 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .filters button::after { content: ""; position: absolute; inset: -5px 0; } /* raakvlak van 44 px */
 .filters button:hover { color: var(--ink); border-color: var(--dim); }
 .filters button:active { scale: .97; }
-.filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+/* de gekozen: een rand van 2 px in het accent (1 px rand en 1 px schaduw, zodat er niets verspringt) */
+.filters button[aria-pressed="true"] { border-color: var(--goud); box-shadow: inset 0 0 0 1px var(--goud); color: var(--ink); }
 .f-n {
   font: 700 .8125rem/1 var(--f-titel); letter-spacing: .06em;
   color: var(--dim);
 }
-.filters button[aria-pressed="true"] .f-n { color: color-mix(in oklab, var(--bg) 60%, var(--ink)); }
 
 /* ---------- Raster van kaarten ----------
    Sinds 24 dec 2026 (Victors keuze A uit twee voorbeelden) staan de eerste projecten groot,

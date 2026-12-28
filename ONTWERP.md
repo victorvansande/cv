@@ -181,7 +181,10 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
 - **Waar het accent staat** (28 dec 2026, Victors akkoord op een voor en na): de grote titels, grote
   cijfers in de titelletter, pilletjes, iconen, en alles waar je op kan klikken. Labels, de duur, "met
   onderscheiding" en andere gewone tekst staan in de zachte inkt (`--g-soft`, op de hub en de
-  portfolio `--soft`). Eerst kregen 27 teksten het accent zonder dat je erop kon klikken, waardoor
+  portfolio `--soft`). Dit geldt ook voor de hub, de portfolio en de thesispagina: daar stonden de
+  grote titels eerst nog in de inktkleur (zelfde dag, Victor merkte het op). De namen van de
+  projecten op de hub blijven inkt, want elke kaart heeft al een eigen kleur. De hub heeft geen eigen
+  foto en volgt dus de regel daarvoor: de gewone grond met het huisrood (eerst goud). Eerst kregen 27 teksten het accent zonder dat je erop kon klikken, waardoor
   het niets meer aanwees.
 - **Contrast in licht** (D9): zie de uitleg boven de lichte paletten in `style.css`. De gedempte
   tint per hoofdstuk en het goud van de hero in licht zijn net donker genoeg voor 4,6 op 1. Eerst
@@ -458,7 +461,8 @@ uitzonderingen staan daar met hun reden.
     halfvette tekst in de inktkleur.
 - **Wanneer een knop anders mag zijn** (zelfde dag, Victors vraag: niet te streng, als het maar een
   vaste regel is): op een foto of zwevend over de pagina is hij glas ("Open het onderzoek", Naar
-  boven); in de menubalk en bij een keuze (de filters, de taal) heeft hij een dunne rand; een kaart
+  boven); in de menubalk en bij een keuze (de filters, de taal) heeft hij een dunne rand, en de gekozen
+  filter een rand van 2 px in het accent (de gekozen taal een zacht vlak, nooit een zwarte vulling); een kaart
   die in haar geheel klikbaar is (de twee luiken), blijft een kaart en deelt enkel het verloop; een
   kruisje is het toonvlak zonder pil. Iets anders komt er enkel bij met een regel die hier staat.
 - **Het verloop van een knop** loopt in één richting: in licht van diep naar het accent, in donker van
@@ -954,7 +958,7 @@ uitzonderingen staan daar met hun reden.
   masterproef" en opende de PDF. Nu leidt ze naar de interactieve pagina (`hub/thesis/`), die mee in
   de stijl van het cv staat: dezelfde menubalk als de hub en de portfolio, het palet van dit
   hoofdstuk, de titel links en de tekst rechts. De PDF staat daar in de menubalk. Eigen aan die
-  pagina blijven de gelakte woorden die vrijkomen bij het lezen en de markeerstift, die nu een
+  pagina blijven de gelakte woorden die vrijkomen bij het lezen (de lak in de kleur van de letters, `currentColor`, anders schijnt het woord erdoor) en de markeerstift, die nu een
   zachte tint is in plaats van een volle balk.
 - **Het vakje bij een begrip is helder glas** (27 dec 2026, Victor zag het glas niet): de grond dekt
   nog 46 % in licht en 58 % in donker (eerst 84), met een eigen filter (`--glas-vak`), want met die
