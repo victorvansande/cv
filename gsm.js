@@ -87,21 +87,34 @@
     if (!over) return;
     over.classList.add("over-tabs");
     const seg = maak("div", "seg", { role: "tablist", "aria-label": "Talen, vaardigheden en tools" }), tabs = [], vakken = [], melden = [];
-    let nu = 0;
+    // het vlak achter het gekozen tabje: een tweede laag met dezelfde woorden, zie de css
+    const boven = maak("div", "seg-boven", { "aria-hidden": "true" });
+    let nu = 0, klok = 0;
     const kies = (i, focus) => {
+      const wisselt = i !== nu;
       nu = i;
-      melden.forEach((meld, j) => meld(i === j));
+      if (wisselt) {
+        clearTimeout(klok); seg.classList.add("wisselt");
+        klok = setTimeout(() => seg.classList.remove("wisselt"), 400);
+      }
+      // de vorige lijst vaagt eerst uit (.1 s) en gaat dan pas dicht
+      melden.forEach((meld, j) => meld(i === j, wisselt));
       tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
       vakken.forEach((v, j) => { v.classList.toggle("aan", i === j); v.setAttribute("aria-hidden", String(i !== j)); });
       glij();
       if (focus) tabs[i].focus();
     };
-    // het vlak achter het gekozen tabje: waar het begint en hoe breed het is
+    // waar elk tabje begint en eindigt: vooraf gemeten, zodat een tik niets moet uitrekenen
+    let plaats = [];
     const glij = () => {
-      if (!tabs[nu] || !seg.offsetWidth) return;
-      tabs.forEach((t) => { t.firstChild.dataset.t = t.firstChild.firstChild ? t.firstChild.textContent : ""; });
-      seg.style.setProperty("--sx", tabs[nu].offsetLeft + "px");
-      seg.style.setProperty("--sb", tabs[nu].offsetWidth + "px");
+      if (plaats[nu]) boven.style.clipPath = "inset(4px " + plaats[nu][1] + "px 4px " + plaats[nu][0] + "px round 6px)"; // 6 px: --r-s
+    };
+    const meetTabs = () => {
+      if (!seg.offsetWidth) return;
+      tabs.forEach((t, j) => { boven.children[j].dataset.t = t.textContent; });
+      const s = seg.getBoundingClientRect();
+      plaats = tabs.map((t) => { const r = t.getBoundingClientRect(); return [r.left - s.left, s.right - r.right]; });
+      glij();
     };
     const labels = alle(".label", over);
     labels.forEach((label, i) => {
@@ -118,9 +131,10 @@
         e.preventDefault();
         kies((naar + labels.length) % labels.length, true);
       });
-      melden.push(vindbaar(vak, () => kies(i), 0));
-      tabs.push(tab); vakken.push(vak); seg.append(tab);
+      melden.push(vindbaar(vak, () => kies(i), 200));
+      tabs.push(tab); vakken.push(vak); seg.append(tab); boven.append(maak("span"));
     });
+    seg.append(boven);
     labels[0].before(seg);
     kies(0);
     /* Een lijst die de browser verbergt maar doorzoekt (hidden="until-found"), telt niet mee
@@ -132,7 +146,7 @@
       const hoogte = vakken[0].offsetHeight + "px";
       vakken.forEach((v) => { v.style.containIntrinsicBlockSize = hoogte; });
       melden.forEach((meld, j) => meld(j === nu));
-      glij();
+      meetTabs();
     };
     const kijk = new ResizeObserver(() => { if (over.offsetWidth !== breed) { breed = over.offsetWidth; meet(); } });
     kijk.observe(over);
@@ -166,7 +180,7 @@
     if (!klaar) { breekAf(); return; }
     rijen(); tabjes(); volg();
   };
+  addEventListener("cv-layout", volg); // voor bouw(): de tabjes meten hun woorden pas als die vertaald zijn
   bouw();
   smal.addEventListener("change", bouw);
-  addEventListener("cv-layout", volg);
 })();

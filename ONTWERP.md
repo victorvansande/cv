@@ -1215,7 +1215,9 @@ de pc veranderde niets (vergeleken op vijf breedtes).
 - **Talen, vaardigheden en tools achter drie tabjes**, in een vlak dat altijd even hoog blijft. Elk
   tabje is zo breed als zijn woord met overal evenveel lucht (27 dec 2026): in drie gelijke vakken
   raakte "Vaardigheden" bijna de rand, en dat voelde krap. Geen rand errond, want dat was het derde
-  kader in elkaar.
+  kader in elkaar. Bij een tik is alles één beweging van 0,34 s (28 dec 2026, Victor vond het stroef):
+  het vlak glijdt, een woord kleurt net waar het vlak passeert, en de ene lijst vaagt uit net voor de
+  andere opkomt. Alle drie de woorden zijn even dik, want een sprong naar vet liep voor op het vlak.
   Vaardigheden en tools zijn lijsten met lijnen, zoals op de pc. In de proef waren het losse
   vakjes van ongelijke breedte: "Vaardigheden blokjes zien er ook wat onafgewerkt uit".
 - **Vegen** door de drie troeven en Wat me drijft. De volgende kaart steekt altijd uit, en wat

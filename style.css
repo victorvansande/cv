@@ -1710,7 +1710,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
    bovenkant van de hoofdletters tot de onderlijn. Een gewone regel houdt boven meer ruimte vrij dan
    onder, en dan zakte de tekst tot 1,3 px. Een browser die text-box niet kent, houdt dat. */
 :is(.btn, .doc-btn, .ref-citeer) > span:not(.ref-ster, .q, .vh, .mp-k-tekst), .mp-k-tekst > span,
-.taal-keuze button, .seg button { text-box: trim-both cap alphabetic; }
+.taal-keuze button, .seg button, .seg-boven > span::before { text-box: trim-both cap alphabetic; }
 :is(.btn, .doc-btn, .ref-citeer, .zoom-btn, .set-action) { color: var(--g-ink); background-color: color-mix(in srgb, var(--g-ink) 12%, transparent); }
 :root[data-mode="light"] :is(.btn, .doc-btn, .ref-citeer, .zoom-btn, .set-action) { background-color: color-mix(in srgb, var(--g-ink) 9%, transparent); }
 @supports (color: oklab(from red l a b)) {
@@ -2638,25 +2638,31 @@ img.foto-weg { visibility: hidden; }
   /* Elk tabje is zo breed als zijn woord met overal evenveel lucht ernaast (27 dec 2026): met drie
      gelijke vakken raakte "Vaardigheden" bijna de rand van zijn vlak en stond "Tools" in een zee
      van ruimte, en dat las krap. Zonder rand errond, want dat was al het derde kader in elkaar.
-     gsm.js meet het gekozen tabje (--sx, --sb), zodat het vlak ernaartoe glijdt. */
+     Het vlak achter het gekozen tabje is een tweede laag (.seg-boven) met dezelfde woorden in de
+     inktkleur, bijgeknipt tot dat ene tabje. Bij een tik glijdt enkel de uitsnede (28 dec 2026,
+     Victors vraag: het liep stroef). Zo kleurt een woord net waar het vlak passeert, en bewegen
+     plaats en breedte altijd samen. Alle woorden zijn even dik: eerst sprong het gekozen woord
+     meteen naar vet, voor het vlak er was. */
   .seg {
     position: relative; display: flex; margin: 24px 0 12px; padding: 4px;
     border-radius: var(--r-m); background: color-mix(in srgb, var(--g-ink) 7%, transparent);
   }
-  .seg::before {
-    content: ""; position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--sb, 0); border-radius: var(--r-s);
-    background: color-mix(in srgb, var(--g-ink) 13%, transparent); translate: var(--sx, 0) 0; transition: translate .4s var(--ease-glij), width .4s var(--ease-glij);
+  .seg-boven {
+    position: absolute; inset: 0; display: flex; padding: 4px; pointer-events: none;
+    background: color-mix(in srgb, var(--g-ink) 13%, transparent);
   }
-  :root[data-mode="light"] .seg::before { background: color-mix(in oklab, var(--g-bg), #fff 55%); }
-  .seg button { position: relative; flex: 1 1 auto; min-height: 40px; padding: 0 8px; border: 0; background: none; color: var(--g-soft); font-size: min(var(--t-ui), 3.9vw); /* "Vaardigheden" past ook bij grotere tekst */ cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  /* de vette versie van het woord houdt de plaats vrij, anders verspringen de tabjes bij een keuze */
-  .seg button span { display: inline-grid; }
-  .seg button span::after { content: attr(data-t); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+  .seg.wisselt .seg-boven { transition: clip-path .34s var(--ease-kleur); }
+  :root[data-mode="light"] .seg-boven { background: color-mix(in oklab, var(--g-bg), #fff 55%); }
+  .seg button, .seg-boven > span { flex: 1 1 auto; min-height: 40px; padding: 0 8px; font-size: min(var(--t-ui), 3.9vw); /* "Vaardigheden" past ook bij grotere tekst */ font-weight: 500; }
+  .seg button { position: relative; border: 0; background: none; color: var(--g-soft); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .seg-boven > span { display: grid; place-items: center; color: var(--g-ink); }
+  .seg-boven > span::before { content: attr(data-t); display: block; }
   .seg button::after { content: ""; position: absolute; inset: -4px 0; } /* raakvlak van 48 px */
-  .seg button[aria-selected="true"] { color: var(--g-ink); font-weight: 600; }
-  .seg button:focus-visible { outline-offset: -2px; border-radius: var(--r-s); }
-  .tab-vak { display: grid; grid-row: 3; grid-column: 1; visibility: hidden; opacity: 0; }
-  .tab-vak.aan { visibility: visible; opacity: 1; transition: opacity .25s ease; }
+  .seg button:focus-visible { z-index: 1; color: var(--g-ink); outline-offset: -2px; border-radius: var(--r-s); }
+  /* de vorige lijst vaagt kort uit en de nieuwe komt net erna op: nooit een leeg vlak, en nooit twee
+     lijsten die leesbaar door elkaar staan */
+  .tab-vak { display: grid; grid-row: 3; grid-column: 1; visibility: hidden; opacity: 0; transition: opacity .1s linear, visibility 0s .1s; }
+  .tab-vak.aan { visibility: visible; opacity: 1; transition: opacity .26s var(--ease) .06s; }
   .over-tabs .tab-vak > * { display: grid; grid-auto-rows: 1fr; margin: 0; border: 0; }
   .over-tabs .langs div { padding: 8px 0; }
   .over-tabs .list-2 { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -2766,17 +2772,17 @@ img.foto-weg { visibility: hidden; }
   .hb > .hero > .hero-side { grid-area: 1 / 2 / span 2; }
 }
 @media screen and (prefers-reduced-motion: reduce) {
-  .lg-vouw, .lg-vouw > div, .lg.open .lg-vouw, .lg.open .lg-vouw > div, .seg::before, .tab-vak.aan, .balk a, .balk .vul,
+  .lg-vouw, .lg-vouw > div, .lg.open .lg-vouw, .lg.open .lg-vouw > div, .seg.wisselt .seg-boven, .tab-vak, .tab-vak.aan, .balk a, .balk .vul,
   .lg-vak > :is(h3, h4)::after, .lg-blok > .label::after, .lg-stil > .row-when::after { transition: none !important; }
 }
 :root[data-motion="reduce"] :is(.lg-vouw, .lg-vouw > div, .tab-vak, .balk a, .balk .vul) { transition: none !important; }
-:root[data-motion="reduce"] .seg::before, :root[data-motion="reduce"] .lg-vak > :is(h3, h4)::after,
+:root[data-motion="reduce"] .seg-boven, :root[data-motion="reduce"] .lg-vak > :is(h3, h4)::after,
 :root[data-motion="reduce"] .lg-blok > .label::after, :root[data-motion="reduce"] .lg-stil > .row-when::after { transition: none !important; }
 /* Windows met hoog contrast: wat gekozen is, krijgt een systeemkleur */
 @media (forced-colors: active) {
   .sec .cols-3 { -webkit-mask-image: none; mask-image: none; }
   .balk { background: Canvas; }
   .balk a[aria-current] { color: Highlight; }
-  .seg::before { display: none; }
+  .seg-boven { display: none; }
   .seg button[aria-selected="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
 }

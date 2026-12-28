@@ -21,7 +21,7 @@
   /* ---- 1. Gedeelde hulpjes ---- */
   var LIGGEND = "(min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse)";
   // alles waarvan de tekst met de taal wisselt: vertaalde tekst, en wat een script zelf bouwt
-  var VLOEIT = "[data-i18n], [data-en], [data-count], .row-dur, .lint-svg, .lg-kort, .seg button, .fig, .chart, .stage";
+  var VLOEIT = "[data-i18n], [data-en], [data-count], .row-dur, .lint-svg, .lg-kort, .seg button, .seg-boven > span, .fig, .chart, .stage";
   var gedeeld = window.gedeeld = {
     /* De korte versie: smalle schermen, en een gsm die ligt (breed maar laag, met een vinger).
        Dezelfde voorwaarde staat in de drie stylesheets ("Gsm") en in de kop van index.html
@@ -282,7 +282,7 @@
 
   /* ---- 8. De overgang tussen de drie pagina's ----
      (dec 2026, Victors akkoord.) De nieuwe pagina opent als een eclips vanuit het getal op haar
-     luik (de "13" van de hub, de "14" van de portfolio), en dat getal groeit in dezelfde
+     luik, en dat getal groeit in dezelfde
      beweging uit tot het getal in de titel van die pagina (en terug). Dat is een view transition
      tussen twee pagina's: de browser houdt een beeld van de oude pagina vast en toont de nieuwe
      erdoorheen. De css staat in style.css en in hub/style.css (dat ook de portfolio laadt),
