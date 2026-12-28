@@ -340,6 +340,10 @@ uitzonderingen staan daar met hun reden.
   In een titel nooit. Op een gsm zijn dat een handvol woorden op de hele pagina, op een brede pc
   meestal geen. In het Engels bijna nooit, want daar zijn samenstellingen losse woorden. Zie
   `afbreken.js`.
+- **Naam, functie en plaats op één regel: 8 px ertussen** (28 dec 2026, Victors vraag): bij stages en
+  studentenjobs even ver tussen de vette naam en de functie als tussen de functie en de plaats. Eerst
+  stond er na de naam enkel een spatie van 3 px. Een punt ( · ) staat enkel binnen één gegeven, zoals
+  "Leerkracht Engels (stage) · TEFL", want het verschil in dikte en tint scheidt de drie al.
 - **Een regel begint nooit met een los punt** (28 dec 2026, Victors opmerking: "· Counseling" vooraan
   op een regel is raar). `afbreken.js` hangt elk scheidingspunt met een vaste spatie aan het woord
   ervoor; op de pagina van de thesis staat die spatie in de html.

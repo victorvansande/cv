@@ -916,7 +916,10 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .row-quiet p { color: var(--g-dim); font-size: var(--t-ui); line-height: 1.55; }
 .row-quiet .row-date { font-size: var(--t-klein); padding-top: 1px; font-weight: 400; color: var(--g-dim); }
 .row-quiet .row-dur { display: none; }
-.row-place { color: var(--g-dim); margin-left: 8px; font-size: var(--t-ui); }
+/* Naam, functie en plaats op één regel: overal 8 px ertussen (28 dec 2026, Victors regel). De spatie
+   in de html is .2em breed en telt mee; eerst stond er na de naam enkel die spatie, zo'n 3 px */
+.row-place { color: var(--g-dim); margin-left: calc(8px - .2em); font-size: var(--t-ui); }
+.rows-tight strong { margin-right: calc(8px - .2em); }
 .rows-tight .row { padding: 12px 0; }
 .rows-tight .row > div { color: var(--g-soft); }
 .rows-tight strong { color: var(--g-ink); font-weight: 600; }
@@ -930,8 +933,6 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .job-regel + .job-regel { margin-top: 6px; }
 .job-jaar { font-size: var(--t-klein); color: var(--g-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rows-tight .job-regel strong { font-weight: 500; }
-/* voor de plaats staat een halve kastlijn (&ensp;) in plaats van de marge */
-.job-regel .row-place { margin-left: 0; }
 /* De plaatsen staan in de hele lijst ernaast, of in de hele lijst op een eigen regel (28 dec 2026,
    Victors regel): bij POP Coffee stond "Herentals" er anders nog naast en bij Van Eccelpoel alleen
    op een nieuwe regel. Elke rij heeft dezelfde tekstkolom, dus de breedte daarvan beslist, in rem
