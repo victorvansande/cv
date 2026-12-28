@@ -37,20 +37,22 @@ gedeelde hulpjes en de overgang), `../fonts/` en `../assets/icons/`.
 | 01 | Orbit | victorvansande.github.io/orbit | orbit |
 | 02 | Kwick Weather | victorvansande.github.io/kwick | kwick |
 | 03 | My True Colors | victorvansande.github.io/color | color |
-| 04 | Aligno (gsm) | victorvansande.github.io/aligno | aligno |
-| 05 | De Macht van Misleiding | `thesis/` op deze site | Thesis |
-| 06 | Bonsai-almanak (gsm) | victorvansande.github.io/bonsai | bonsai |
-| 07 | Slaaptracker (gsm, demo) | `sleeper/` op deze site | sleeper |
-| 08 | Fitness hub (gsm, demo) | `fitness/` op deze site | fitness |
-| 09 | GekkooPedia | gekkoo.victorvansande.workers.dev | gekkoopedia |
-| 10 | KSA Herentals | www.ksaherentals.be | (geen repo) |
-| 11 | Kleurenroof (in het spel zelf "Gekkoo for Color") | victorvansande.github.io/splash | splash |
-| 12 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
-| 13 | Stamboom Caerels | victorvansande.github.io/stamboom | stamboom |
+| 04 | Stamboom Caerels | victorvansande.github.io/stamboom | stamboom |
+| 05 | Aligno (gsm) | victorvansande.github.io/aligno | aligno |
+| 06 | De Macht van Misleiding | `thesis/` op deze site | Thesis |
+| 07 | Bonsai-almanak (gsm) | victorvansande.github.io/bonsai | bonsai |
+| 08 | Slaaptracker (gsm, demo) | `sleeper/` op deze site | sleeper |
+| 09 | Fitness hub (gsm, demo) | `fitness/` op deze site | fitness |
+| 10 | GekkooPedia | gekkoo.victorvansande.workers.dev | gekkoopedia |
+| 11 | KSA Herentals | www.ksaherentals.be | (geen repo) |
+| 12 | Kleurenroof (in het spel zelf "Gekkoo for Color") | victorvansande.github.io/splash | splash |
+| 13 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
 | 14 | Cv en portfolio | victorvansande.be (`../`) | cv |
 
 Het cv staat als laatste (Victors vraag, 21 dec 2026: "mega irrelevant om eerst te zetten"), met
 erbij dat hij ook die site zelf maakte. Een nieuw project komt dus voor het cv.
+De stamboom staat op vier, in het midden van de eerste rij van drie (28 dec 2026, Victors vraag: hij is
+er trots op); eerst stond hij op dertien.
 
 De eerste twee projecten staan groot, de andere per drie (24 dec 2026, Victors keuze, zie
 `../ONTWERP.md`; met 13 projecten waren er vier groot). `verdeel()` in main.js zet daarvoor de klassen `.groot` en `.sluit`, telkens
