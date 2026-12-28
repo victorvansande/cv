@@ -844,9 +844,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    die lijn. Niet bij Ervaring: daar staan de rijen zelf al in de rechterkolommen. */
 @media (min-width: 901px) {
   .sec .wrap > .rows > .row, .sec .wrap > .sub-block > .rows > .row { grid-template-columns: calc((100% + var(--kolom)) / 3 - var(--kolom)) minmax(0, 1fr); }
-  .sec .org + .sub-block > .rows > .row { grid-template-columns: 170px minmax(0, 1fr); }
   .rows-noot { margin-left: calc((100% + var(--kolom)) / 3); }
 }
+@media (min-width: 1181px) { .sec .org + .sub-block > .rows > .row { grid-template-columns: 170px minmax(0, 1fr); } }
 /* Het logo van de school links onderaan de rij, op de lijn van "Bekijk diploma" (27 dec 2026,
    Victors vraag): als masker, dus in het accent van het hoofdstuk, en zo licht als een watermerk.
    Enkel waar de datum in een eigen kolom staat. Het is een link naar de opleiding op de site van de
@@ -896,14 +896,14 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .job-regel + .job-regel { margin-top: 6px; }
 .job-jaar { font-size: var(--t-klein); color: var(--g-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rows-tight .job-regel strong { font-weight: 500; }
-/* voor de plaats staat een halve kastlijn (&ensp;) in plaats van de marge: zo
-   kan de regel daar breken en begint een afgebroken plaats niet ingesprongen
-   (anders liep "Herentals" op een iPhone SE uit beeld) */
+/* voor de plaats staat een halve kastlijn (&ensp;) in plaats van de marge */
 .job-regel .row-place { margin-left: 0; }
-/* op gsm staat de plaats bij elke job op een eigen regel: anders paste ze bij
-   de ene job er net naast en viel ze bij de andere alleen op een nieuwe regel,
-   wat los en toevallig oogde (Victors vraag, nov 2026) */
-@media (max-width: 700px) { .job-regel .row-place { display: block; margin-top: 1px; } }
+/* De plaatsen staan in de hele lijst ernaast, of in de hele lijst op een eigen regel (28 dec 2026,
+   Victors regel): bij POP Coffee stond "Herentals" er anders nog naast en bij Van Eccelpoel alleen
+   op een nieuwe regel. Elke rij heeft dezelfde tekstkolom, dus de breedte daarvan beslist, in rem
+   zodat het ook bij grotere tekst klopt. De grens is de langste regel, in het Engels. */
+.org + .sub-block .row > div { container-type: inline-size; }
+@container (max-width: 34rem) { .org + .sub-block .row-place { display: block; margin: 1px 0 0; } }
 /* knop en tekst op dezelfde basislijn, niet op hetzelfde midden: de tekst is
    groter dan het label van de knop, en gecentreerd stond dat label een paar
    pixels hoger dan de tekst ernaast (Victors vraag, nov 2026) */
@@ -1002,9 +1002,17 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
   background: color-mix(in srgb, var(--g-ink) 9%, transparent);
 }
 :root[data-mode="light"] .luik { background: rgb(255 255 255 / .8); }
-/* altijd donker en neutraal: de kaart staat nog in beeld als Ervaring al begint */
 :root .luik.luik-werk { background: rgb(0 0 0 / .36); color: #efe9e2; }
 :root[data-mode="light"] .luik.luik-werk { background: #14161c; }
+/* Ze staan nog in beeld als Ervaring al begint, en volgen dan het hoofdstuk in beeld, zoals alles
+   (28 dec 2026, Victors regel): de donkere kaart een diepe toon van de grond, de tekst op de lichte
+   ook, en het verloop bij hover zijn accent. main.js geeft --bg-a, --bg-b, --bg-t en --nav-acc. */
+.levend :is(.luiken, .row-split .doc-btn) { --g-acc: var(--nav-acc); } /* Bekijk brevet staat net boven de masterproef */
+.levend .luik { --l-grond: color-mix(in oklab, var(--bg-a), var(--bg-b) var(--bg-t)); --g-bg: var(--l-grond); }
+@supports (color: oklab(from red l a b)) {
+  .levend[data-mode="light"] .luik { color: oklab(from var(--l-grond) .23 calc(a * 1.6) calc(b * 1.6)); }
+  .levend[data-mode="light"] .luik.luik-werk { background: oklab(from var(--l-grond) .23 calc(a * 1.9) calc(b * 1.9)); color: oklab(from var(--l-grond) .96 calc(a * .5) calc(b * .5)); }
+}
 .luik-txt { flex: 1; display: grid; grid-template-columns: auto 1fr auto; gap: 8px; }
 .luik-txt strong { font: 800 2.5rem/.95 var(--font-head); text-transform: uppercase; white-space: nowrap; }
 /* het getal hoog naast de titel, zoals bij de titel van de pagina waar het naartoe groeit */
@@ -2296,6 +2304,23 @@ img.foto-weg { visibility: hidden; }
   .sec .wrap > .rows.paneel > .row, .org.paneel { grid-template-columns: calc((100% + 56px + var(--kolom)) / 3 - 28px - var(--kolom)) minmax(0, 1fr); }
   .org.paneel > .org-head { grid-column: 1; }
   .org.paneel > .rows { grid-column: 2; }
+}
+/* In een half venster (901 tot 1180 px) was de kolom naast de rollen te smal: naam, knop, uitleg en
+   foto stonden er in 190 px op elkaar (28 dec 2026, Victors opmerking). Daar staat Gekkoo nu bovenaan
+   over de hele breedte, de foto links en de tekst rechts, met de rollen en de stages eronder op de lijn
+   van elke andere rij: links de datum, vanaf een derde de tekst. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .org.paneel > .org-head {
+    grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: auto auto 1fr; padding: 20px 0 0;
+  }
+  .org.paneel > .org-head > * { grid-column: 2; }
+  .org.paneel > .org-head > .org-foto { grid-area: 1 / 1 / 4 / 2; margin: 0; }
+  .org-foto .diploma-thumb img { aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; }
+  .org.paneel > .rows { grid-column: 1 / -1; border-top: 1px solid var(--g-line); }
+  .sec .org.paneel > .rows > .row { grid-template-columns: calc((100% + 56px + var(--kolom)) / 3 - 28px - var(--kolom)) minmax(0, 1fr); }
+  .org.paneel + .sub-block { display: block; }
+  .org.paneel + .sub-block > .label { padding-top: 0; margin-bottom: 12px; }
+  .org.paneel + .sub-block > .rows { border-top: 1px solid var(--g-line); }
 }
 .paneel + .sub-block, .paneel + .sub-block > .rows { border-top: 0; }
 /* 28: zichtbaar 63 tot 67 px onder een paneel, het ritme binnen een hoofdstuk (dec 2026;

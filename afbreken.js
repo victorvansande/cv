@@ -14,6 +14,8 @@
    Het streepje is een zacht koppelteken (U+00AD): onzichtbaar als het woord op de regel past, en
    zoeken op de pagina kijkt erover. Een nieuw lang woord in een tekst: zet het met zijn naad in
    NADEN. Staat het er niet in, dan blijft het gewoon heel.
+   Het scheidingspunt ( · ) krijgt hier ook een vaste spatie ervoor (28 dec 2026, Victors opmerking):
+   het kan dus wel een regel afsluiten, maar er nooit een openen.
    Voor het cv, de hub en de portfolio. Op het cv roept main.js dit aan voor het de koppen meet
    (koppen), want die rekenen met de hoogte van de tekst.
    ============================================================ */
@@ -45,6 +47,8 @@
     const blokken = new Set(), tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = tw.nextNode(); n; n = tw.nextNode()) {
       if (n.nodeValue.includes("\u00AD")) n.nodeValue = n.nodeValue.replaceAll("\u00AD", "");
+      // een los punt hangt aan het woord ervoor, zodat het nooit alleen vooraan op een regel staat
+      if (n.nodeValue.includes(" · ")) n.nodeValue = n.nodeValue.replaceAll(" · ", "\u00A0· ");
       zoek.lastIndex = 0;
       if (n.nodeValue.length > 11 && zoek.test(n.nodeValue) && !n.parentElement.closest(NIET)) blokken.add(blokVan(n.parentElement));
     }

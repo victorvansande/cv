@@ -156,8 +156,11 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
   vlak erop krijgt nooit een eigen effen kleur uit `--g-bg`: het is doorschijnend zwart, wit of
   inkt (de kaart van de hub, de lijnen, `.paneel` in donker), het volgt het hoofdstuk in beeld (`.paneel` in
   licht, met `--vlak-grond`), of het rekent met `--bg-a`, `--bg-b` en `--bg-t`. Wat nog in beeld
-  staat als het volgende hoofdstuk begint, draagt geen accent van zijn eigen hoofdstuk: de kaart van
-  het ontwerpwerk is neutraal donker (sinds 25 dec 2026).
+  staat als het volgende hoofdstuk begint, draagt geen accent van zijn eigen hoofdstuk. Dit geldt ook
+  bij hover: de twee luiken nemen sinds 28 dec 2026 de grond en het accent van het hoofdstuk in beeld
+  (`--bg-a/b/t` en `--nav-acc`, `volgers` in `main.js`), want bij hover kleurden ze nog petrolblauw op
+  het roze van Ervaring. Ook de knoppen Bekijk brevet, net boven de masterproef. Een nieuwe knop
+  onderaan een hoofdstuk komt in die lijst.
 - **De balken van de browser verkleuren mee** (21 dec 2026, op Victors iPhone gezien: een beige
   strook onder het groen van Contact, en ook achter het uur). Safari 26 kleurt die zones met de
   achtergrond van `body`; die volgt nu de sectie in beeld, net als de `theme-color` voor oudere
@@ -205,7 +208,7 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
 | Rijen, tabjes en de balk onderaan (gsm) | Een rij glijdt open in 0,4 s, het vlakje achter het tabje schuift mee, het icoon in de balk vult zich licht in het accent zodra je tikt | Dezelfde curve als de fotogalerij; je ziet wat je opende |
 | Showreel | Speelt enkel als iemand hem opent, op de portfoliopagina of via `portfolio/?stuk=showreel` (dec 2026, Victors akkoord; eerst de intro van de site) | Een intro staat tussen een recruiter en het cv; als stuk werk toont hij net wat Victor kan |
-| Citaten onder "In één oogopslag" | Vloeien vanzelf over na 3 s en 45 ms per letter (7 tot 11,5 s), te beginnen bij een willekeurig citaat (27 dec 2026, Victors vraag). Het gekozen streepje loopt intussen vol, van een puntje tot vol op het moment van de wissel (zelfde dag, zijn vraag om een indicatie); wie minder beweging vraagt, ziet het gewoon vol. Wie zelf bladert, krijgt het gekozen citaat de volle leestijd, en daarna loopt het verder (zijn vraag; eerst stopte het dan voorgoed). Stil bij focus met het toetsenbord, minder beweging en zolang de muis op het vlak beweegt (een muis die er stil op ligt telt niet, want na het scrollen ligt ze er bijna altijd op) | Zo ziet elk bezoek een ander citaat. Een vaste 7 s (dec 2026, toen weer weggehaald) was voor het langste te kort |
+| Citaten onder "In één oogopslag" | Vloeien vanzelf over na 3 s en 45 ms per letter (7 tot 11,5 s), te beginnen bij een willekeurig citaat (27 dec 2026, Victors vraag). Het gekozen streepje loopt intussen vol, van een puntje tot vol op het moment van de wissel (zelfde dag, zijn vraag om een indicatie); wie minder beweging vraagt, ziet het gewoon vol. Wie zelf bladert, krijgt het gekozen citaat de volle leestijd, en daarna loopt het verder (zijn vraag; eerst stopte het dan voorgoed). Stil voor wie er met Tab in staat en bij minder beweging. De muis houdt niets tegen (28 dec 2026): elke beweging gaf eerst 5 s uitstel, en zo liep het bij Victor telkens vast | Zo ziet elk bezoek een ander citaat. Een vaste 7 s (dec 2026, toen weer weggehaald) was voor het langste te kort |
 | Cijfers | Staan stil (dec 2026; eerst klapten ze om als een vertrekbord) | Een cijfer moet je meteen kunnen lezen |
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf blijft lopen |
 | Briefje bij de downloadknop | Bij het eerste bezoek, 2 s na het laden: een strookje valt uit het downloadicoon en vouwt open (0,76 s); het pijltje valt twee keer in zijn bakje, daarna staat alles stil. Na 15 s in beeld, los van scrollen en klikken, gaat het vanzelf dicht: terug in het icoon (0,3 s). Bij minder beweging staat het er meteen (22 dec 2026, Victors keuze A) | Moet één keer opvallen voor wie enkel het cv zoekt; daarna stoort het niemand meer |
@@ -307,6 +310,13 @@ uitzonderingen staan daar met hun reden.
   In een titel nooit. Op een gsm zijn dat een handvol woorden op de hele pagina, op een brede pc
   meestal geen. In het Engels bijna nooit, want daar zijn samenstellingen losse woorden. Zie
   `afbreken.js`.
+- **Een regel begint nooit met een los punt** (28 dec 2026, Victors opmerking: "· Counseling" vooraan
+  op een regel is raar). `afbreken.js` hangt elk scheidingspunt met een vaste spatie aan het woord
+  ervoor; op de pagina van de thesis staat die spatie in de html.
+- **Een lijst breekt overal op dezelfde manier** (zelfde dag, Victors regel): staat een plaats, datum of
+  ander klein deel in een van de rijen op een eigen regel, dan in alle rijen. Dit hangt af van de breedte
+  van de tekstkolom (een container query in rem), niet van wat er toevallig nog net past. Zo doen de
+  plaatsen bij Stages & studentenjobs het.
 - **Eén raster:** 24 px tussen kolommen (`--kolom`). Op de pc begint de tekst van elke rij
   (Opleidingen, KSA, stages, certificaten) op dezelfde lijn, een derde van de breedte; ook Gekkoo
   en de drie troeven bij Portfolio volgen die derden.
@@ -556,6 +566,10 @@ uitzonderingen staan daar met hun reden.
   hoeken) en C (de menubalk als donker glas over de foto: botst met de kleur achter het uur op de
   iPhone). De staat ervoor is commit `51249e7`; terugzetten gaat sinds de opschoning van 25 dec
   2026 met de hand, niet meer met een gewone `git revert`.
+- **Gekkoo in een half venster over de hele breedte** (28 dec 2026, Victor vond het er "raar en
+  crammed" uitzien): van 901 tot 1180 px stonden naam, knop, uitleg en foto in een kolom van 190 px.
+  Nu staat dat blok bovenaan het paneel, de foto links en de tekst rechts, met de rollen en de stages
+  eronder op de lijn van elke andere rij. Vanaf 1181 px blijft de kolom links.
 - **Hero in halve vensters: variant D** (nov 2026): grote naam die de breedte vult, tekst eronder
   in twee kolommen. Niet gekozen: A naast elkaar, B grote naam met tekst op 8 kolommen, C naam
   zoals voorheen met tekst in twee kolommen, E tekstblok rechts onder de naam, F naam op één regel

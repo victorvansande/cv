@@ -218,7 +218,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   een samenstelling van minstens twaalf letters breekt op haar naad (event-coördinator), enkel als
   de regel erboven anders een gat van een zesde of meer laat en de alinea er rustiger van wordt.
   Nooit `hyphens: auto`. Een nieuw lang woord in een tekst komt in de lijst `NADEN` (en `?v=` van
-  `afbreken.js` omhoog op drie pagina's); wat er niet in staat, blijft heel. Het zachte koppelteken
+  `afbreken.js` omhoog op drie pagina's); wat er niet in staat, blijft heel. Datzelfde script zet een
+  vaste spatie voor elk scheidingspunt ( · ), zodat er nooit een vooraan op een regel staat (28 dec 2026). Het zachte koppelteken
   staat enkel in de pagina, nooit in de html of `i18n.js`. In de PDF's breekt niets af, want een
   systeem voor sollicitaties leest een gebroken woord als twee.
 - **Links naar een andere website** in de tekst (gekkoo.be, ksaherentals.be en, sinds dec 2026,

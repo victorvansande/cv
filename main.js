@@ -587,7 +587,7 @@
     const leesKleuren = () => { kleuren = blokken.map((b) => getComputedStyle(b).getPropertyValue("--g-bg").trim()); };
     // wie mee verkleurt: de laag zelf, het glas van de menubalk, "Naar boven" en de
     // grond onder de foto van Contact. De panelen zijn doorschijnend.
-    const mee = [laag, navBalk, document.querySelector(".naar-boven")];
+    const mee = [laag, navBalk, document.querySelector(".naar-boven"), ...document.querySelectorAll(".luik")];
     const grondOnder = document.querySelector(".ct-inhoud .contact"); // enkel op gsm, zie "Contact in de foto" in style.css
     const onderaan = document.querySelector(".balk"); // enkel voor zijn tint tijdens de overgang naar een andere pagina (WebKit, style.css)
     const gsm = matchMedia(KORT); // daar kleeft de balk met de hoofdstukken onderaan
@@ -1171,12 +1171,14 @@
        --nav-oud en --nav-p (geregistreerd), --nav-r de richting. */
     /* Wie het accent van het hoofdstuk in beeld overneemt: het zonnetje in de knop
        licht/donker (dec 2026, Victors vraag; in de hero goud), het downloadicoon, de balk op
-       gsm, de min en de plus bij Tekstgrootte voor hun verloop bij hover, en de naam en de knop
-       Naar boven bij hover. */
+       gsm, de min en de plus bij Tekstgrootte de twee luiken en Bekijk brevet voor hun verloop bij hover, en de
+       naam en de knop Naar boven bij hover. */
     const volgers = [
       [modeBtn, "--c-zon"], [document.querySelector(".nav-cv"), "--nav-acc"],
       [balk, "--nav-acc"], [document.querySelector(".zoom-ctl"), "--nav-acc"],
       [document.querySelector(".brand"), "--nav-acc"], [document.querySelector(".naar-boven"), "--nav-acc"],
+      [document.querySelector(".luiken"), "--nav-acc"],
+      ...[...document.querySelectorAll(".row-split .doc-btn")].map((k) => [k, "--nav-acc"]), // Bekijk brevet, net boven de masterproef
     ].filter(([el]) => el);
     let navKleur = "", navY = scrollY, navLoop = null;
     const kleurVolgers = () => {
@@ -1595,7 +1597,7 @@
      Onder "In één oogopslag" staan zes citaten uit de referenties, letterlijk, met
      streepjes en twee pijltjes. Sinds 27 dec 2026 (Victors vraag) begint elk bezoek bij een
      willekeurig citaat, niet twee keer na elkaar hetzelfde, en komt het volgende vanzelf na de
-     tijd die je nodig hebt om het te lezen. Dat wacht als je er de muis op beweegt. Wie zelf
+     tijd die je nodig hebt om het te lezen. Wie zelf
      bladert, krijgt het gekozen citaat de volle leestijd, en daarna loopt het gewoon verder
      (zelfde dag, zijn vraag; eerst stopte het dan). Zonder script staat enkel het eerste er
      (hidden). */
@@ -1661,28 +1663,26 @@
     bewaar("cv-citaat", eerst);
     toon(eerst);
     /* Vanzelf verder na de leestijd, dus 7 s voor een kort en 11,5 s voor het langste.
-       Enkel als de bovenkant en het midden van het vlak in beeld staan: de hoogte volgt het citaat,
-       en dan schuift er vooral een foto mee, geen tekst die iemand leest. Niet bij minder beweging,
-       onder een venster of menu, of terwijl de pagina scrolt. Wie de muis op het vlak beweegt, houdt
-       het 5 s tegen, en wie er met het toetsenbord in staat, zolang hij er staat (:focus-visible, want
-       een klik met de muis laat de focus ook op de knop). Een muis die er stil op ligt, telt niet: het vlak is op de pc zo breed dat ze er
-       na het scrollen bijna altijd op ligt, en dan wisselde er nooit iets. */
-    let gescrold = 0, bewogen = -5000, muisX = -1, muisY = -1;
-    // na een klik telt de leestijd meteen, al bewoog de muis net naar de knop
-    const kies = (i) => { bewogen = -5000; toon(i); };
-    doos.addEventListener("pointermove", (e) => {
-      // Chromium stuurt ook een pointermove als enkel de pagina onder de muis beweegt
-      if (muisX >= 0 && (e.clientX !== muisX || e.clientY !== muisY) && performance.now() - gescrold > 300) bewogen = performance.now();
-      muisX = e.clientX; muisY = e.clientY;
-    }, { passive: true });
+       Niet bij minder beweging, onder een venster of menu, of terwijl de pagina scrolt, en enkel als
+       er minstens 90 px van het vlak in beeld staat. De muis houdt niets tegen (28 dec 2026): elke
+       beweging gaf eerst 5 s uitstel, en op een vlak over de hele breedte liep het zo telkens vast.
+       Wie langer wil lezen, klikt op het streepje: dan begint de leestijd opnieuw. Enkel wie er met
+       Tab in staat, houdt het tegen, tot hij de muis weer gebruikt. Niet met :focus-visible, want dat
+       geldt in Chromium ook na een klik zodra je eender welke toets indrukt, en dan stond het voorgoed stil. */
+    let gescrold = 0, metTab = false, tab = false;
+    const kies = (i) => toon(i);
+    addEventListener("keydown", (e) => { tab = e.key === "Tab"; }, true);
+    doos.addEventListener("focusin", () => { metTab = tab; });
+    doos.addEventListener("focusout", () => { metTab = false; });
+    ["pointerdown", "pointermove"].forEach((t) => addEventListener(t, () => { tab = metTab = false; }, { passive: true }));
     const onderste = document.querySelector("nav.balk"); // enkel op gsm te zien, anders hoogte 0
     addEventListener("scroll", () => { gescrold = performance.now(); }, { passive: true });
     const tik = () => {
       if (geenBeweging()) { vul(); return; } // geen aftelling: het streepje is gewoon vol
-      if (document.hidden || doos.querySelector(":focus-visible") || performance.now() - bewogen < 5000) return;
+      if (document.hidden || metTab) return;
       if (document.querySelector('dialog[open], .settings-toggle[aria-expanded="true"], .burger[aria-expanded="true"]')) return;
       const r = doos.getBoundingClientRect();
-      if (r.top < navHoogte() || r.top + r.height / 2 > innerHeight - (onderste ? onderste.offsetHeight : 0)) return;
+      if (Math.min(r.bottom, innerHeight - (onderste ? onderste.offsetHeight : 0)) - Math.max(r.top, navHoogte()) < 90) return;
       stil += 500;
       if (stil >= leestijd() && performance.now() - gescrold > 800) toon(nu + 1);
       else vul();
