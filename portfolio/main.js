@@ -39,7 +39,7 @@
       uitleg.textContent = en()
         ? (heel ? `You are seeing all ${paginas} pages here, at reduced resolution.` : `You are seeing the first ${voorproef} of ${paginas} pages here, at reduced resolution.`)
         : (heel ? `Je ziet hier alle ${paginas} pagina’s, in verlaagde resolutie.` : `Je ziet hier de eerste ${voorproef} van ${paginas} pagina’s, in verlaagde resolutie.`);
-      knop.textContent = (en() ? "Download the full document" : "Download het volledige document") + ` (${inMb(+bytes)})`;
+      knop.firstElementChild.textContent = (en() ? "Download the full document" : "Download het volledige document") + ` (${inMb(+bytes)})`;
     }
     blad.querySelectorAll("img").forEach((im, i) => {
       im.alt = paginas ? (en() ? "Page " : "Pagina ") + (i + 1) : stuk.querySelector(".stuk-beeld img").alt;

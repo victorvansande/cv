@@ -148,13 +148,7 @@
 /* de zin uit de lijst, sinds 24 dec 2026 ook op de pc: wie een document opent, leest hier wat het is */
 .v-zin { max-width: 62ch; margin: 4px 0 0; color: var(--soft); line-height: 1.5; text-wrap: pretty; }
 .v-zin:empty { display: none; }
-.v-x {
-  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center;
-  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: var(--r-s); background: none; cursor: pointer;
-  transition: border-color .2s ease;
-}
-.v-x:hover { border-color: var(--acc); }
-.v-x svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+.v-x { position: absolute; top: 12px; right: 12px; }
 .v-blad { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px; display: grid; gap: 16px; align-content: start; }
 .v-blad img { width: 100%; background: #fff; }
 /* het blad is te focussen, zodat je het ook met de pijltjes scrolt; de rand valt binnen het venster */
@@ -166,14 +160,6 @@
 .v-voet p { margin: 0; }
 .v-voet p:empty { display: none; }
 
-.knop {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
-  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: var(--r-s);
-  background: none; cursor: pointer; text-decoration: none; color: var(--ink); font: 500 var(--t-ui)/1.2 var(--f-tekst);
-  transition: border-color .2s ease, color .2s ease, background-color .2s ease, scale .12s ease;
-}
-.knop:hover { border-color: var(--acc); color: var(--acc); }
-.knop:active, .v-x:active { scale: .97; }
 
 /* ---------- Showreel (reel.js) ----------
    Dec 2026, Victors keuze A "Ritme" uit drie voorstellen, met meer tempo: een
@@ -205,12 +191,9 @@ dialog.reel:focus { outline: none; }
 .reel-r > i { display: inline-block; font-style: normal; transform-origin: 0 85%; opacity: 0; }
 .reel-r.em > i { color: var(--acc); }
 .reel-eind { margin-top: 24px; visibility: hidden; }
-.reel-sub { max-width: 40ch; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.45; color: var(--slot-soft); }
+.reel-sub { max-width: 60ch; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.45; color: var(--slot-soft); }
 .reel-knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.reel .knop { color: var(--slot-ink); border-color: color-mix(in srgb, var(--slot-ink) 34%, transparent); }
-.reel .knop:hover { color: var(--slot-ink); border-color: var(--slot-ink); }
-.reel .knop.vol { background: var(--slot-ink); border-color: var(--slot-ink); color: var(--slot-bg); }
-.reel .knop.vol:hover { background: #fff; }
+:root .reel .knop.knop { --k-acc: #f0d4ac; --k-inkt: var(--slot-ink); --k-grond: var(--slot-bg); background-color: color-mix(in srgb, var(--slot-ink) 12%, transparent); } /* ook in licht donker */
 .reel-kop { position: absolute; z-index: 2; top: 22px; left: 6vw; right: 6vw; display: flex; align-items: center; gap: 8px;
   font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); user-select: none; -webkit-user-select: none; }
 .reel-naam { flex: 1; }

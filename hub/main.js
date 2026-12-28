@@ -303,6 +303,7 @@
     kaarten.forEach(function (k) {
       var titel = k.querySelector('.k-link'), actie = k.querySelector('.k-open');
       var van = smal.matches ? titel : actie, naar = smal.matches ? actie : titel;
+      if (actie) actie.classList.toggle('knop', smal.matches);
       if (!van.hasAttribute('href')) return;
       naar.setAttribute('href', van.getAttribute('href'));
       van.removeAttribute('href');

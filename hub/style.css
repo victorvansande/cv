@@ -29,7 +29,7 @@
   /* dezelfde vaste lettergroottes, curves en hetzelfde glas als style.css van het cv:
      samen aanpassen. Zie ONTWERP.md, "Vaste maten". */
   --t-klein: .8125rem; --t-ui: .90625rem; --t-basis: 1rem; --t-kop: 1.1875rem;
-  --ease: cubic-bezier(.32, .72, 0, 1);
+  --ease: cubic-bezier(.32, .72, 0, 1); --ease-hover: cubic-bezier(.2, 0, 0, 1);
   --glas: blur(14px) saturate(2.4) contrast(.62) brightness(.72); /* variant B, zoals het cv (23 dec 2026) */
 
   --f-titel: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
@@ -165,12 +165,52 @@ button { font: inherit; color: inherit; }
 .naar-ander:hover .naar-ander-pijl { translate: 2px 0; }
 /* Eén regel voor de hele site (24 dec 2026): het pijltje van een link schuift bij hover 2 px in
    zijn richting, en elke knop veert bij indrukken 3 % in. */
-.gv-knop > span[aria-hidden] { display: inline-block; transition: translate .2s var(--ease); }
-@media (hover: hover) {
-  .gv-knop:hover > span[aria-hidden] { translate: 2px -2px; }
+:is(.naar-ander, .modus, .taal button, .knop, .kruisje):active { scale: .97; }
+@media (prefers-reduced-motion: reduce) { .merk-pijl { transition: none; } }
+
+/* ---------- Knoppen ----------
+   Dezelfde als op het cv (.btn en "Knoppen" in style.css daar: samen aanpassen), ook voor de
+   portfolio, de showreel en de thesis: een toonvlak met rechts de pil uit het logo, die bij hover
+   de knop vult. Het kruisje van een venster is hetzelfde vlak zonder pil. In de menubalk en bij
+   een keuze (de filters) houdt een knop haar dunne rand, een zwevende knop is glas. */
+.knop, .kruisje {
+  --k-acc: var(--acc, var(--goud)); --k-inkt: var(--ink); --k-grond: var(--bg);
+  position: relative; isolation: isolate; border: 0; border-radius: var(--r-s); cursor: pointer; color: var(--k-inkt);
+  background-color: color-mix(in srgb, var(--k-inkt) 12%, transparent);
+  transition: color .3s var(--ease-hover), background-color .3s var(--ease-hover), scale .12s ease;
 }
-:is(.naar-ander, .modus, .taal button, .gv-sluit):active { scale: .97; }
-@media (prefers-reduced-motion: reduce) { .gv-knop > span[aria-hidden], .merk-pijl { transition: none; } }
+.knop {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 0 0 16px;
+  font: 600 var(--t-ui)/1.2 var(--f-tekst); text-decoration: none;
+}
+.knop-ico { flex: none; width: 30px; height: 16px; color: var(--k-grond); }
+.knop-terug { padding: 0 16px 0 0; } /* wie teruggaat, heeft de pil links */
+.knop::before {
+  content: ""; position: absolute; inset: 0 0 0 auto; z-index: -1; width: 30px; border-radius: inherit; pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, var(--k-diep, transparent), var(--k-licht, transparent)) var(--k-acc);
+  background-size: 160px 160px, 100% 100%; background-blend-mode: soft-light, normal;
+  transition: width .32s var(--ease);
+}
+.knop-terug::before { left: 0; right: auto; }
+:root[data-mode="light"] .knop { --k-diep: rgb(0 0 0 / .24); }
+:root:not([data-mode="light"]) .knop, .reel .knop.knop { --k-diep: transparent; --k-licht: rgb(255 255 255 / .28); }
+@supports (color: oklab(from red l a b)) {
+  :root[data-mode="light"] :is(.knop, .kruisje) { background-color: oklab(from var(--bg) .5 calc(a * 5) calc(b * 5) / .17); }
+}
+@media (hover: hover) {
+  .knop:hover { color: var(--k-grond); transition: color .14s var(--ease-hover) .08s, scale .12s ease; } /* de tekst wacht tot de pil er is */
+  .knop:hover::before { width: 100%; }
+  .kruisje:hover { background-color: color-mix(in srgb, var(--k-inkt) 24%, transparent); }
+}
+.kruisje { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; }
+.kruisje svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+:root[data-contrast="high"] :is(.knop, .kruisje) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k-inkt) 60%, transparent); }
+@media (prefers-reduced-motion: reduce) { .knop::before { transition: none; } }
+:root[data-motion="reduce"] .knop::before { transition: none; }
+@media (forced-colors: active) { .knop, .kruisje { border: 1px solid; } .knop::before { display: none; } .knop-ico { color: inherit; } }
+
 .modus {
   width: 40px; height: 36px; padding: 0; display: grid; place-items: center;
   border: 1px solid var(--line); border-radius: var(--r-s);
@@ -554,24 +594,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .gv-qr img { width: 112px; height: 112px; image-rendering: pixelated; }
 .gv-knoppen { margin: 0; }
 :where(main, dialog) :where(p, li, dd) { text-wrap: pretty; } /* geen kort woord alleen op de laatste regel, zoals op het cv */
-.gv-knop {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
-  border: 1px solid var(--line); border-radius: var(--r-s);
-  text-decoration: none; color: var(--ink); font-size: var(--t-ui);
-  transition: border-color .2s ease, color .2s ease, scale .12s ease;
-}
-.gv-knop span + span { margin-left: 6px; }
-.gv-knop:hover { border-color: var(--acc, var(--goud)); color: var(--acc, var(--goud)); }
-.gv-knop:active { scale: .97; }
-.gv-sluit {
-  position: absolute; top: 20px; right: 20px;
-  width: 44px; height: 44px; display: grid; place-items: center;
-  border: 1px solid var(--line); border-radius: var(--r-m);
-  background: color-mix(in oklab, var(--bg) 60%, transparent); cursor: pointer;
-  transition: border-color .2s ease;
-}
-.gv-sluit:hover { border-color: var(--dim); }
-.gv-sluit svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; }
+.gv-sluit { position: absolute; top: 20px; right: 20px; }
 @media (max-width: 900px) { .gv-zij .gv-qr { display: none; } }
 
 /* ---------- Voettekst ---------- */
@@ -755,6 +778,10 @@ picture > source { display: none; }
 
   /* ---- 1. De balken ---- */
   .naar-ander, .terug, .naar-boven { display: none; }
+  /* "Open de app" is hier een grote knop, met het pijltje in de pil */
+  .k-open.knop { display: inline-flex; }
+  .k-open .k-adres { display: contents; color: inherit; }
+  .k-open .k-pijl { width: 30px; margin: 0; text-align: center; font-size: 1rem; color: var(--k-grond); }
   /* dezelfde grootte als de naam in de menubalk van het cv, zodat hij bij de overgang niet verspringt */
   .merk { font-size: min(1.2rem, (100vw - 2 * var(--gutter) - 134px) / 9.1); }
   .onderbalk {
@@ -828,11 +855,6 @@ picture > source { display: none; }
   .open > .vouw > div, .open > :is(.k-tekst, .case-t) > .vouw > div { opacity: 1; transition: opacity .3s ease .08s; }
   :root.js .kaart .k-uitleg { margin: 12px 0; font-size: inherit; line-height: inherit; }
   .k-voet { margin: 0; padding: 0 0 8px; }
-  .k-open {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none;
-    border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent); border-radius: var(--r-s); font-weight: 500;
-  }
-  .k-open:active { scale: .97; }
 }
 /* Een liggende gsm: breed maar laag. Dezelfde voorwaarde als op het cv (style.css daar,
    "Een liggende gsm"), ook in main.js en in de css van de portfolio: samen aanpassen. */

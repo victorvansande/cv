@@ -29,8 +29,8 @@
   <link rel="stylesheet" href="../fonts/fonts.css?v=4" />
   <!-- De basis (menubalk, titel, zwevende knoppen, voettekst) deelt deze pagina met de hub;
        style.css hiernaast zet er het palet van Portfolio en de stukken bij. -->
-  <link rel="stylesheet" href="../hub/style.css?v=41" />
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="../hub/style.css?v=42" />
+  <link rel="stylesheet" href="style.css?v=15" />
 
   <!-- De overgang van en naar het cv (overgang.js, gedeeld): geen defer, want ze moet
        luisteren voor het eerste beeld. De titel hoort dan al in de pagina te staan. -->
@@ -258,10 +258,10 @@
       <p class="v-soort"></p>
       <h2 class="v-naam" id="v-naam" tabindex="-1" autofocus></h2>
       <p class="v-zin"></p>
-      <button type="button" class="v-x" aria-label="Sluiten" data-en-aria="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="kruisje v-x" aria-label="Sluiten" data-en-aria="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </header>
     <div class="v-blad" tabindex="0" role="region" aria-label="Voorproef" data-en-aria="Preview"></div>
-    <footer class="v-voet"><p></p><a class="knop" href="#"></a></footer>
+    <footer class="v-voet"><p></p><a class="knop" href="#"><span></span><svg class="knop-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></a></footer>
   </dialog>
 
   <!-- De showreel (reel.js, pas opgehaald bij een klik of via ?stuk=showreel) -->
@@ -298,9 +298,9 @@
     <div class="reel-eind">
       <p class="reel-sub"><span data-en="Available full-time from January 2027">Voltijds beschikbaar vanaf januari 2027</span> · <span data-en="Herentals and Antwerp area">Regio Herentals en Antwerpen</span></p>
       <div class="reel-knoppen">
-        <a href="../assets/cv-victor-van-sande.pdf" data-en-href="../assets/cv-victor-van-sande-en.pdf" download class="knop vol" data-en="Download/print CV">Download/print CV</a>
-        <a href="../#contact" class="knop" data-en="Get in touch">Neem contact op</a>
-        <button type="button" class="knop" data-reel-terug data-en="Back to the portfolio">Terug naar de portfolio</button>
+        <a href="../assets/cv-victor-van-sande.pdf" data-en-href="../assets/cv-victor-van-sande-en.pdf" download class="knop"><span data-en="Download/print CV">Download/print CV</span><svg class="knop-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></a>
+        <a href="../#contact" class="knop"><span data-en="Get in touch">Neem contact op</span><svg class="knop-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <button type="button" class="knop knop-terug" data-reel-terug><svg class="knop-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg><span data-en="Back to the portfolio">Terug naar de portfolio</span></button>
       </div>
     </div>
     <div class="reel-lijn" aria-hidden="true"><i></i></div>
@@ -312,7 +312,7 @@
   </footer>
 
   <script src="../afbreken.js?v=2" defer></script>
-  <script src="../hub/main.js?v=24" defer></script>
-  <script src="main.js?v=4" data-reel="reel.js?v=14" defer></script>
+  <script src="../hub/main.js?v=25" defer></script>
+  <script src="main.js?v=5" data-reel="reel.js?v=14" defer></script>
 </body>
 </html>

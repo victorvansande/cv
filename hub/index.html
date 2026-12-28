@@ -30,7 +30,7 @@
   <link rel="preload" href="../fonts/big-shoulders-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../fonts/fonts.css?v=4" />
-  <link rel="stylesheet" href="style.css?v=41" />
+  <link rel="stylesheet" href="style.css?v=42" />
 
   <!-- De overgang van en naar het cv (overgang.js, gedeeld): geen defer, want ze moet
        luisteren voor het eerste beeld. De titel hoort dan al in de pagina te staan. -->
@@ -350,10 +350,10 @@
         <p class="gv-tekst" data-en="This app was built for a phone, so it runs here live at the size of one. Scan the code to open it on your own phone.">Deze app is gebouwd voor een gsm en draait hier daarom live, op het formaat van een gsm. Scan de code om ze op je eigen toestel te openen.</p>
         <div class="gv-qr"><img alt="" width="120" height="120" /></div>
         <p class="gv-knoppen">
-          <a class="gv-knop gv-nieuw" href="#" target="_blank" rel="noopener"><span data-en="Open in a new tab">Open in een nieuw tabblad</span><span aria-hidden="true">↗</span></a>
+          <a class="knop gv-nieuw" href="#" target="_blank" rel="noopener"><span data-en="Open in a new tab">Open in een nieuw tabblad</span><svg class="knop-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </p>
       </div>
-      <button type="button" class="gv-sluit" aria-label="Sluiten" data-en-aria="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="kruisje gv-sluit" aria-label="Sluiten" data-en-aria="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </dialog>
 
@@ -363,6 +363,6 @@
   </footer>
 
   <script src="../afbreken.js?v=2" defer></script>
-  <script src="main.js?v=24" defer></script>
+  <script src="main.js?v=25" defer></script>
 </body>
 </html>

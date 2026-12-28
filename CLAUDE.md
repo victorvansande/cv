@@ -327,15 +327,14 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   van 0,9 s in de hero en de citaten onder "In één oogopslag"** (dec 2026, Victors vraag: de site mag geen "animatie-ding" zijn): geen
   tellers, geen golf in de knoppen. Zie ONTWERP.md, hoofdstuk 1
   en 4.
-- **Knoppen: het korrelige verloop bij hover** ("Grainient", css onder die naam). Elke klikbare
-  knop in een sectie (`.btn`, `.doc-btn`, de referentieknoppen, `.ref-citeer`, de twee kaarten
-  onderaan Portfolio, `.luik`, en de min en de plus bij Tekstgrootte, `.zoom-btn`) krijgt bij hover een verloop uit tinten van het accent van
-  zijn sectie (`--gr-diep`, `--g-acc`, `--gr-licht`, gemengd in oklab), met grijze korrel als
-  bovenste laag in soft-light, alles in één `::before` (de `::after` van `.doc-btn` is haar
-  raakvlak van 44 px). Het loopt zacht in en staat dan stil. Bij knoppen met een rand van 1 px
-  bedekt het verloop de rand mee (`inset: -1px`), anders bleef in elke hoek een donker sikkeltje
-  over. Wie een nieuwe knop toevoegt, zet hem in die lijst. Niet de trefwoorden en niet de
-  menubalk.
+- **Knoppen: twee soorten** (28 dec 2026, Victors keuze; css onder "Knoppen" in `style.css` en
+  dezelfde regels in `hub/style.css`: samen aanpassen). Groot (`.btn`, `.knop`) is een toonvlak met
+  rechts de pil uit het logo, die bij hover de knop vult; klein (`.doc-btn`, `.ref-citeer`,
+  `.zoom-btn`, `.set-action`) is hetzelfde vlak zonder pil. Het vlak rekent met `--vlak-grond`, die
+  main.js zet (`vlakken`), en het verloop zit met de korrel in één `::before` (de `::after` van
+  `.doc-btn` is haar raakvlak van 44 px). De tekst staat in een eigen span met de vertaalsleutel,
+  anders wist de taalwissel het icoon. Wanneer een knop anders mag zijn (glas, dunne rand, kaart),
+  staat in ONTWERP.md, "Knoppen en links".
 - **Mega subtiele effecten** (sinds nov 2026, Victors keuze; css onder "Mega subtiel" onderaan
   `style.css`): een lijntje onder het menu dat naar het actieve hoofdstuk glijdt (`.nav-lijn`,
   gezet door main.js op de klasse `active`; enkel boven 900 px; een nieuw accent loopt er als inkt
@@ -551,7 +550,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   in de css en `GLIJ` in main.js: gelijk houden. Sluiten van onderaan: eerst terug naar de foto
   scrollen (`scrollend`), dan pas dicht. De twee labels van de knop liggen op elkaar
   (`.mp-k-tekst`), zodat hij niet van breedte verspringt. De knop is glas zoals de menubalk: geen
-  rand, geen Grainient, bij hover iets helderder (`.mp-frame .mp-beeld .mp-knop`, dat gewicht is
+  rand, geen pil, bij hover iets helderder (`.mp-frame .mp-beeld .mp-knop`, dat gewicht is
   nodig tegen de algemene hoverregel). Het pijltje staat los onder de kaart (`.mp-pijl` in een
   `.mp-pijl-plek` zonder hoogte) en doet hetzelfde als de knop; het is aria-hidden met tabindex
   -1.
@@ -564,16 +563,14 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   uitgelijnd: `.org-titel`), "Referenties (5)" bij de master (de vijf professoren van UAntwerpen)
   en "Citaat van mijn promotor" naast "Meer details" (sinds 26 dec 2026 onder de linkse kolom,
   Victors vraag; onder elkaar, tot 900 px, helemaal onderaan). De vensters staan buiten `<main>` en
-  dragen zelf het palet van hun hoofdstuk. De drie knoppen (en "Toon citaat" in de vensters) zijn
-  een eigen soort knop: in rust een rand en tekst in het accent van het hoofdstuk, met het
-  sterretje of het aanhalingsteken; bij hover kleuren ze zoals elke knop (dec 2026, Victors keuze
-  A). Het sterretje (`.ref-ster`, een lijnster) staat in de kleur van de tekst en vult zich bij
-  hover. Wie een citaat heeft, krijgt in het venster een knop "Toon citaat". Victor koos
+  dragen zelf het palet van hun hoofdstuk. "Referentie" en "Toon citaat" zijn
+  kleine knoppen met het sterretje of het aanhalingsteken in het accent, "Citaat van mijn promotor"
+  is een grote (28 dec 2026). Het sterretje (`.ref-ster`, een lijnster) vult zich bij hover. Wie een citaat heeft, krijgt in het venster een knop "Toon citaat". Victor koos
   uitdrukkelijk om de contactgegevens van alle referenties te tonen, en bevestigde dat na de
   review van nov 2026 (die voorstelde de gsm-nummers weg te halen): alles blijft staan. Voeg geen
   referentie toe en wijzig er geen zonder zijn vraag. Een citaat wordt nooit herschreven: inkorten
   mag, enkel met hele zinnen. Het kruisje (`.refbox-sluit`) draagt `.doc-btn` voor zijn uiterlijk;
-  de Grainient zet elke `.doc-btn` op `position: relative`, dus de absolute plaats van het kruisje
+  het blok "Knoppen" zet elke `.doc-btn` op `position: relative`, dus de absolute plaats van het kruisje
   heeft `.refbox-in >` nodig voor het gewicht. Bij het openen krijgt de titel de focus
   (`autofocus`), niet het kruisje. Onder "In één oogopslag" staan sinds dec 2026 zes citaten om
   door te bladeren (`.ess-citaten`, main.js "Citaten om door te bladeren", Victors vraag; eerst

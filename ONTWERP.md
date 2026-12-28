@@ -211,9 +211,9 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
 
 | Element | Gedrag | Waarom |
 |---|---|---|
-| Klikbare knoppen (`.btn`, `.doc-btn`, `.ref-citeer`, en de min en de plus bij Tekstgrootte) | Grainient bij hover: een korrelig verloop uit tinten van het accent van het hoofdstuk (in de instellingen dat van het hoofdstuk in beeld) loopt zacht in en staat dan stil (dec 2026; eerst golfde het door de knop). Nooit in rust, ook niet bij de referenties | Een knop mag tonen dat hij iets doet; dezelfde reactie overal, zodat de hover van de ene knop nooit op de rust van een andere lijkt |
+| Knoppen | Een vlak in een diepere toon van de grond, zonder rand. Op een grote knop (44 px) staat rechts de pil uit het logo met een icoon, die bij hover in 0,32 s de knop vult; in een kleine (36 px) loopt hetzelfde korrelige verloop in 0,14 s in | Twee soorten, zie "Knoppen en links" |
 | Trefwoorden (`.tags`) | Niets, ook geen kleur bij hover (tot 24 dec 2026 kleurden de rand en de tekst mee) | Labels, geen knoppen; een reactie zou een klik beloven |
-| Menubalk | Geen Grainient; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
+| Menubalk | Geen verloop in de knoppen; het lijntje onder het hoofdstuk in beeld krijgt het accent van dat hoofdstuk | Hoort bij geen enkel hoofdstuk |
 | Grote foto's, met muis | In rust licht gedempt; bij hover valt de gradering weg en zoomt de foto 2 % | Vervangt de glaslens, die te veel aandacht trok |
 | Grote foto's, zonder muis | Volle kleur in het midden van het scherm, geleidelijk gedempt naar de rand | Op een gsm is er geen hover |
 | Rijen, tabjes en de balk onderaan (gsm) | Een rij glijdt open in 0,4 s, het vlakje achter het tabje schuift mee, het icoon in de balk vult zich licht in het accent zodra je tikt | Dezelfde curve als de fotogalerij; je ziet wat je opende |
@@ -235,8 +235,8 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
 | Lichtbak (diploma's) | Vaagt in 0,22 s in en uit, zonder te groeien uit het kleine beeld | Rustig; een groeiend beeld zou te veel aandacht trekken |
 | Foto's die nog laden | Vagen in 0,45 s in beeld zodra ze binnen zijn; wat al geladen is, staat er meteen | Geen beeld dat plots in een leeg vak springt |
 | Naam bij hover | Geen effect: gewone tekst in de inktkleur (dec 2026, Victors vraag) | Eerst de "aanslag van de typemachine" (Victors keuze E uit vijf), daarvoor de Tech Text. Beide weg |
-| Knoppen naar de referenties | In rust een rand en tekst in het accent van het hoofdstuk, met een sterretje in lijn voor het woord "Referentie(s)", verticaal op het midden van de kleine letters (2 px lager dan het tekstvak); bij hover dezelfde Grainient als elke knop | Subtiel, maar te herkennen als iets bijzonders |
-| Venster met referenties | Lijst met initialen, naam, functie en contact; bij wie een citaat heeft een knop "Toon citaat" (rand en tekst in het accent, zoals de referentieknoppen) die omklapt naar "Verberg citaat" | Alles te raadplegen zonder extra lengte op de pagina |
+| Knoppen naar de referenties | Een kleine knop zoals elke andere, met een sterretje in lijn in het accent voor het woord "Referentie(s)", verticaal op het midden van de kleine letters (2 px lager dan het tekstvak); bij hover vult het zich | Subtiel, maar te herkennen als iets bijzonders |
+| Venster met referenties | Lijst met initialen, naam, functie en contact; bij wie een citaat heeft een knop "Toon citaat" (een kleine knop met het aanhalingsteken) die omklapt naar "Verberg citaat" | Alles te raadplegen zonder extra lengte op de pagina |
 
 - Knoppen en randen: snel in (140 ms), trager uit (300 tot 320 ms), easing `cubic-bezier(.2, 0, 0,
   1)`. De gradering van de foto's is bewust traag (0,9 tot 1,2 s).
@@ -247,7 +247,7 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
   een pijltje in een link of knop schuift bij hover 2 px in zijn richting (eerst 2 of 3 px, en op
   de hub en de portfolio deden "Ook gemaakt →", "↓" en "Open in een nieuw tabblad ↗" niets); (2)
   elke knop veert bij indrukken 3 % in, ook het kruisje van de lichtbak en de knoppen in de balk
-  van hub en portfolio; (3) een sluitknop toont bij hover een helderdere rand (het kruisje van de
+  van hub en portfolio; (3) een sluitknop wordt bij hover iets helderder (het kruisje van de
   lichtbak deed niets). (4) de focusring (Tab) staat overal 3 px van de knop (eerst 0 tot 6 px),
   behalve waar een vak hem zou wegknippen: de bladen in het venster van de portfolio (−3 px). De
   pijltjes bij de citaten en in de lichtbak schuiven bij hover 2 px in hun richting. Verder krijgt
@@ -446,34 +446,29 @@ uitzonderingen staan daar met hun reden.
 
 ### Knoppen en links
 
-- **Knoppen: in rust zie je wat voor knop het is, bij hover kleurt hij** (dec 2026, Victors keuze
-  A uit twee). Victor vond de knoppen willekeurig: de Grainient was de hover van elke knop en
-  tegelijk de rust van de referentieknoppen, dus de hover van "Meer details" (toen "Lees de masterproef") zag eruit als
-  de promotorknop ernaast; de referenties werden bij hover bovendien vlakker (effen inkt) in
-  plaats van rijker. Nu drie soorten in rust: de hoofdknop gevuld in de inktkleur (enkel bij
-  Contact), de gewone knop met een dunne rand in de inktkleur, en de referentie (de drie knoppen
-  en "Toon citaat") met rand en tekst in het accent en het sterretje of aanhalingsteken. Bij hover
-  golven ze allemaal. Twee hoogtes (44 en 36 px), één tempo (in 0,14 s, uit 0,3 s). Niet gekozen
-  (B): de Grainient enkel voor de referenties, ook in rust, en een rustige hover voor de rest; dan
-  verdween de golf van bijna elke knop. Eerder (nov 2026) droegen de referentieknoppen het verloop
-  al in rust, en daarna werden ze bij hover effen in de inktkleur. Knoppen op een foto zijn glas;
-  de knop op de foto van de masterproef houdt bij hover zijn helderder glas (Victors eerdere
-  vraag).
-- **Geen gevulde knoppen in een sectie** (dec 2026, Victors vraag): een gevulde `.btn` neemt de
-  inktkleur, en die is in de lichte versie bijna zwart. Ze stonden eerst nog in de hero (tot 24
-  dec) en bij Contact (tot 26 dec); nu enkel nog in het briefje bij de downloadknop.
-  "Meer details" en "Download het volledige document" in het voorproefvenster waren de
-  enige zwarte knoppen in licht; ze zijn nu `.btn-line`, zoals elke andere knop in een sectie.
-- **Grainient, een stil verloop** (dec 2026, Victors vraag om minder beweging): bij hover loopt
-  het korrelige verloop van diep over het accent naar licht zacht in de knop en blijft dan staan.
-  Van nov tot dec 2026 was het een "golf" die in 6 s door de knop schoof (Victors keuze uit drie;
-  niet gekozen: "Zijde", drie zwervende vlekken). In rust draagt geen enkele knop het verloop, ook
-  de referentieknoppen niet. De lichte vlek die de cursor volgde, is in nov 2026 weggehaald: bijna
-  onzichtbaar (review E3).
-- **Geen lichte vlek meer bij de cursor op de knoppen** (E3, Victors vraag).
+- **Twee soorten knoppen** (28 dec 2026, Victors keuze B en D uit vijf voorstellen, na de kritiek op
+  de huisstijl: er waren vijf soorten rand door elkaar en niets aan een knop kwam uit het logo).
+  - **Groot** (`.btn`, op de hub en de portfolio `.knop`, 44 px): een handeling die op zich staat,
+    zoals "Meer details". Rechts de pil uit het logo (30 op 44, dus 11 op 16) in het accent, met een
+    icoon dat zegt wat er gebeurt. Bij hover groeit de pil tot ze de knop vult. Wie teruggaat, heeft
+    de pil links.
+  - **Klein** (`.doc-btn`, `.ref-citeer`, `.zoom-btn`, `.set-action`, 36 px): iets bij een rij, een
+    titel of een venster, zoals "Bekijk diploma". Geen pil, want op elke rij een pil werd druk.
+  - Allebei zijn ze een vlak in een diepere toon van de grond, zoals een paneel, zonder rand, met
+    halfvette tekst in de inktkleur.
+- **Wanneer een knop anders mag zijn** (zelfde dag, Victors vraag: niet te streng, als het maar een
+  vaste regel is): op een foto of zwevend over de pagina is hij glas ("Open het onderzoek", Naar
+  boven); in de menubalk en bij een keuze (de filters, de taal) heeft hij een dunne rand; een kaart
+  die in haar geheel klikbaar is (de twee luiken), blijft een kaart en deelt enkel het verloop; een
+  kruisje is het toonvlak zonder pil. Iets anders komt er enkel bij met een regel die hier staat.
+- **Het verloop van een knop** loopt in één richting: in licht van diep naar het accent, in donker van
+  het accent naar licht, met grijze korrel erop. In de hero loopt het van karmijn naar goud, zoals in
+  het logo. Het staat stil. Geprobeerd en weg: een golf die door de knop schoof, drie zwervende
+  vlekken, een lichte vlek die de cursor volgde, en een effen vulling in de inktkleur (in licht bijna
+  zwart).
 - **Twee knoppen naast elkaar, ook op gsm** (Victors vraag, nov 2026): onder elkaar oogde onaf.
-  Onder 700 px delen ze de breedte naar hun tekst (letter .88rem, opvulling 12 px); een te lang
-  label loopt over twee regels en beide knoppen blijven even hoog. Kleiner dan .88rem wordt het te
+  Onder 700 px delen ze de breedte naar hun tekst (opvulling 12 px); een te lang
+  label loopt over twee regels en beide knoppen blijven even hoog. Kleinere letters worden te
   priegelig, dus op een heel smal scherm (iPhone SE) of bij lange labels ("Citaat van mijn
   promotor") liever twee regels.
 - **Links naar websites hebben één hover** (Victors vraag, nov 2026): onderlijn naar het accent,
@@ -773,7 +768,7 @@ uitzonderingen staan daar met hun reden.
   tint, een schuin vlak, enkel letters, een groot donker beeld, het getal in punten, "Half blad,
   half scherm", een lijntekening, "Drie stapels" en een "Inhoudstafel" (botst met D4). Daarvoor
   stond er een waaier van vijf kaartjes, die Victor verouderd vond. **Bij hover** kleurt de hele
-  kaart met de Grainient, zoals elke andere knop, en schuift het pijltje 8 px op (26 dec 2026,
+  kaart met het verloop van de knoppen, en schuift het pijltje 8 px op (26 dec 2026,
   Victors vraag: met enkel een pijltje dat 3 px verschoof, zag hij op de donkere kaart bijna niets).
 - **Portfolio blijft ingeklapt** (D4, nov 2026): het voorstel om de galerij standaard open te
   zetten is afgewezen. Sinds dec 2026 staat het werk op een eigen pagina, dus ook dan neemt het op
@@ -938,8 +933,8 @@ uitzonderingen staan daar met hun reden.
   melkwitte sluier gaf (Victor vond het te fel). Nu een donkere waas in beide versies, met lichte
   titel (keuze A uit drie; niet gekozen: de grond die links overloopt in de foto, en donker glas
   enkel achter de tekst). De knop op de foto is glas zoals de menubalk (Victors vraag): de
-  Grainient verdrong er het glas, dus bij hover wordt het glas enkel iets helderder. Een bewuste
-  uitzondering op "elke knop krijgt de Grainient".
+  verloop verdrong er het glas, dus bij hover wordt het glas enkel iets helderder. Een bewuste
+  de regel voor een knop op een foto.
 - **Pijltje van de masterproef onder de kaart** (dec 2026, Victors vraag): het pijltje dat naar
   beneden wijst, stond in de knop "Bekijk de masterproef" en las daar als deel van het label. Nu
   staat het los, in het midden net onder de kaart: zo wijst het aan dat de kaart openklapt, en een
@@ -1290,7 +1285,7 @@ de pc veranderde niets (vergeleken op vijf breedtes).
    genereren (2 bladen). De ATS-versie gebruikt enkel het goud van de hero (`--acc`, gelijk aan
    `--a-eclipse`), voor de koppen, de rol en de beschikbaarheid.
 4. Volgt vanzelf: de overgang tussen hoofdstukken, het lijntje in de menubalk, de balk onderaan op
-   gsm, de Grainient van de knoppen.
+   gsm, de pil in de knoppen.
 5. Hoofdstuk 3 van dit bestand bijwerken, met de reden en wat afgewezen is.
 
 ### Een hoofdstuk toevoegen, verplaatsen of hernoemen
@@ -1312,13 +1307,12 @@ de pc veranderde niets (vergeleken op vijf breedtes).
 
 ### Een knop toevoegen
 
-- De regel: in rust zie je wat voor knop het is, bij hover kleurt hij (Grainient). Kies een van de
-  drie soorten: `.btn-line` (gewoon), een gevulde `.btn` enkel in het briefje (in licht is die in een
-  sectie zwart), of een referentie (`data-ref`, rand en tekst in het accent). Nooit het verloop in rust,
-  nooit een hover die een andere soort knop nabootst.
-- Hoogte 44 px, of 36 px voor een kleine knop (zoals "Bekijk diploma"). Een ander soort knop die
-  klikbaar is, komt in de lijst van de Grainient (`style.css`), dan krijgt hij ook het gewone
-  tempo.
+- Kies groot of klein (zie "Twee soorten knoppen"). Groot: `<a class="btn"><span>tekst</span><svg
+  class="btn-ico">…</svg></a>`, met de vertaalsleutel op de span en een icoon op een raster van 24 met
+  een lijn van 2 (1,5 px op ware grootte); gaat hij terug, dan `btn-terug` en het icoon vooraan. Op de
+  hub, de portfolio en de thesis heten dezelfde klassen `knop`, `knop-ico` en `knop-terug`. Klein:
+  `.doc-btn`. Een nieuwe klasse voor een kleine knop komt in de lijsten onder "Knoppen" in
+  `style.css`.
 - Een knop met enkel een icoon krijgt een `aria-label` in beide talen (`I18N.enAria`).
 - Minstens 44 px raakvlak.
 

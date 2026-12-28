@@ -20,7 +20,7 @@
      4. Uitklapbare galerij · Twee luiken · Fotogalerij · Over mij · Masterproef ·
         Contact · Voettekst · Lightbox
      5. Responsief · Afdrukken
-     6. Vensters en effecten: Mailkeuze · Begrippen · Referenties · Grainient · Glas · Eén
+     6. Vensters en effecten: Mailkeuze · Begrippen · Referenties · Knoppen · Glas · Eén
         achtergrond die verkleurt · Mobiel · Hero in de foto · Eclips · Van het cv naar
         de hub · Mega subtiel · Naar boven · Paneel · Labels
      7. Windows met hoog contrast · Ontwikkelen · Gsm: zo kort mogelijk
@@ -332,8 +332,6 @@ ul { padding: 0; list-style: none; }
 }
 .tip-kop { margin: 0 32px 4px 0; font-size: var(--t-kop); font-weight: 600; line-height: 1.3; }
 .tip-tekst { margin: 0 0 16px; color: var(--c-soft); text-wrap: pretty; }
-.tip .btn { gap: 8px; }
-.tip-ico { flex: none; }
 .tip-x {
   position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; padding: 0; display: grid; place-items: center;
   border: 0; border-radius: var(--r-s); background: none; color: var(--c-soft); cursor: pointer;
@@ -434,12 +432,13 @@ ul { padding: 0; list-style: none; }
 /* niet bij .sw: "Minder beweging" legde anders net haar eigen bolletje stil, en dat sprong
    terwijl "Hoger contrast" schoof (26 dec 2026, Victor zag het) */
 :root[data-motion="reduce"] .taal-keuze::before { transition-duration: .01s; }
-.zoom-ctl { display: flex; align-items: center; gap: 8px; --g-acc: var(--nav-acc, var(--c-acc)); --g-bg: var(--c-bg); } /* de kleuren voor het verloop bij hover */
-.zoom-btn { width: 30px; height: 30px; border: 1px solid rgb(var(--c-edge) / .22); background: transparent; cursor: pointer; border-radius: var(--r-s); }
+.zoom-ctl, .set-action { --g-acc: var(--nav-acc, var(--c-acc)); --g-bg: var(--c-bg); --g-ink: var(--c-ink); }
+.zoom-ctl { display: flex; align-items: center; gap: 8px; } /* de kleuren voor het verloop bij hover */
+.zoom-btn { width: 36px; height: 36px; padding: 0; border: 0; cursor: pointer; border-radius: var(--r-s); font-weight: 600; }
 .zoom-btn:disabled { opacity: .35; cursor: default; }
 .zoom-val { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; font-size: 14.5px; }
-.set-action { display: block; padding: 12px; border: 1px solid rgb(var(--c-edge) / .18); border-radius: var(--r-s); text-decoration: none; font-size: 14.5px; font-weight: 600; }
-.set-action-sub { display: block; font-weight: 400; font-size: 13px; color: var(--c-soft); }
+.set-action { display: block; padding: 12px; border-radius: var(--r-s); text-decoration: none; font-size: 14.5px; font-weight: 600; }
+.set-action-sub { display: block; font-weight: 400; font-size: 13px; opacity: .82; }
 
 /* ---------- Menu en instellingen: de knopjes (dec 2026, Victors vraag: "afgewerkt,
    vlot en smaakvol", niet het standaardkruisje) ----------
@@ -652,13 +651,14 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 :root[data-motion="reduce"] .web-pijl { transition: none; }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+/* De grote knop: een toonvlak met rechts de pil uit het logo, die bij hover de knop vult. De
+   kleine knoppen, de kleuren en het verloop staan onderaan dit bestand, bij "Knoppen". */
 .btn {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
-  background: var(--g-ink); color: var(--g-bg); border: 1px solid var(--g-ink); border-radius: var(--r-s);
-  font-weight: 600; font-size: var(--t-ui); text-decoration: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 0 0 16px;
+  border: 0; border-radius: var(--r-s); font-weight: 600; font-size: var(--t-ui); text-decoration: none; cursor: pointer;
 }
-.btn-line { background: transparent; color: var(--g-ink); border-color: color-mix(in srgb, var(--g-ink) 35%, transparent); }
-/* de hover van elke knop is de Grainient, onderaan dit bestand */
+.btn-ico { flex: none; width: 30px; height: 16px; }
+.btn-terug { padding: 0 16px 0 0; } /* wie teruggaat, heeft de pil links */
 
 /* ---------- Essentie ---------- */
 .essentie { margin-top: 16px; padding-top: 12px; } /* eerst 56: 123 px zichtbaar tussen de hero en de feiten */
@@ -937,10 +937,9 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
   .over-rechts > .label-gap { margin-top: auto; }
 }
 
-.doc-btn {
-  min-height: 36px; padding: 0 12px; background: transparent; cursor: pointer;
-  border: 1px solid color-mix(in srgb, var(--g-ink) 30%, transparent); border-radius: var(--r-s);
-  font-size: var(--t-ui); font-weight: 500;
+.doc-btn, .ref-citeer {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; cursor: pointer;
+  border: 0; border-radius: var(--r-s); font: 600 var(--t-ui)/1.4 var(--font); white-space: nowrap;
 }
 
 /* ---------- Uitklapbare galerij ----------
@@ -1000,7 +999,7 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 /* Ze staan nog in beeld als Ervaring al begint, en volgen dan het hoofdstuk in beeld, zoals alles
    (28 dec 2026, Victors regel): de donkere kaart een diepe toon van de grond, de tekst op de lichte
    ook, en het verloop bij hover zijn accent. main.js geeft --bg-a, --bg-b, --bg-t en --nav-acc. */
-.levend :is(.luiken, .row-split .doc-btn) { --g-acc: var(--nav-acc); } /* Bekijk brevet staat net boven de masterproef */
+.levend :is(.luiken, .row-split .doc-btn, .gal-meer) { --g-acc: var(--nav-acc); } /* wat dicht bij het volgende hoofdstuk staat */
 .levend .luik { --l-grond: color-mix(in oklab, var(--bg-a), var(--bg-b) var(--bg-t)); --g-bg: var(--l-grond); }
 @supports (color: oklab(from red l a b)) {
   .levend[data-mode="light"] .luik { color: oklab(from var(--l-grond) .23 calc(a * 1.6) calc(b * 1.6)); }
@@ -1013,7 +1012,7 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 .luik-s { grid-area: 2 / 1 / 3 / 3; font-size: var(--t-ui); line-height: 1.4; text-wrap: pretty; }
 .luik-pijl { grid-area: 1 / 3 / 3 / 4; align-self: center; margin-left: 16px; font-size: 1.4rem; line-height: 1; transition: transform .35s var(--ease); }
 .luik:focus-visible { outline-offset: 3px; }
-/* bij hover de Grainient van elke knop (verderop) en een pijltje dat duidelijk opschuift: eerst
+/* bij hover het verloop van de knoppen (verderop) en een pijltje dat duidelijk opschuift: eerst
    verschoof enkel het pijltje 3 px, en dat zag Victor op de donkere kaart niet (26 dec 2026) */
 @media (hover: hover) { .luik:hover .luik-pijl { transform: translateX(8px); } }
 @media (prefers-reduced-motion: reduce) { .luik-pijl { transition: none; } }
@@ -1166,10 +1165,10 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 
 /* de knop staat rechtsonder op de foto, ook als die open is. Glas zoals de
    menubalk (Victors vraag, nov 2026): een eenvoudig laagje mat glas met een lichte witte tint, zonder rand, reflectie of
-   schaduw, hoeken als een zwevende knop (--r-m). Bij hover geen Grainient
+   schaduw, hoeken als een zwevende knop (--r-m). Bij hover geen pil
    maar iets helderder glas: het verloop verdrong het glas. */
-/* .mp-beeld ervoor: de Grainient verderop zet elke .btn op position: relative */
-.mp-beeld .mp-knop { position: absolute; z-index: 2; right: clamp(16px, 3vw, 28px); bottom: 18px; gap: 8px;
+/* .mp-beeld ervoor: het blok "Knoppen" verderop zet elke .btn op position: relative */
+.mp-beeld .mp-knop { position: absolute; z-index: 2; right: clamp(16px, 3vw, 28px); bottom: 18px; padding: 0 20px;
   color: var(--g-ink); border: 0; border-radius: var(--r-m);
   background: color-mix(in srgb, var(--g-bg) 88%, transparent); transition: background .25s ease; }
 .mp-beeld .mp-knop::before { display: none; }
@@ -1609,23 +1608,10 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
 .org-titel h3 { margin: 0; color: var(--g-acc); } /* in het accent van het hoofdstuk, zoals de sectietitels (Victors vraag) */
 .org-titel .ref-knop { margin-top: 0; }
 /* Een subtiel sterretje voor het woord "Referentie(s)" (ster in lijn, Victors
-   keuze), in de kleur van de tekst. De ster schuift 2 px omlaag, zodat haar
+   keuze), in het accent. De ster schuift 2 px omlaag, zodat haar
    midden op het midden van de kleine letters valt en niet op dat van het
    tekstvak (gemeten op de pixels). */
-.ref-ster { display: inline-flex; margin-right: 8px; color: currentColor; transform: translateY(2px); }
-/* De referentieknoppen (en "Toon citaat" in de vensters) zijn een eigen soort
-   knop: in rust een rand en tekst in het accent van het hoofdstuk, met het
-   sterretje of het aanhalingsteken. Bij hover golven ze zoals elke knop (dec
-   2026, Victors keuze A: "in rust zie je wat voor knop het is, bij hover kleurt
-   hij"). Eerst droegen ze de golf al in rust en werden ze bij hover effen in de
-   inktkleur: de hover van "Meer details" zag er dan uit als de
-   promotorknop ernaast in rust. */
-[data-ref]:is(.btn, .doc-btn) { background: transparent; color: var(--g-acc); border-color: color-mix(in oklab, var(--g-acc) 70%, transparent); }
-/* bij de masterproef: een omlijnde knop naast "Meer details", met het
-   aanhalingsteken van de citaatknoppen. Eerder stond er een klein blokje
-   midden in de regel met de promotor, wat de regel brak. */
-.ref-promotor-knop { gap: 8px; }
-.ref-promotor-knop .q { font-family: var(--font-head); font-weight: 800; font-size: 1.35rem; line-height: 1; margin-top: 8px; }
+.ref-ster { display: inline-flex; margin-right: 8px; transform: translateY(2px); }
 .refbox { width: min(700px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; margin: auto;
   border: 1px solid var(--g-line); border-radius: var(--r-xl); background: var(--g-bg); color: var(--g-ink);
   box-shadow: var(--sch-groot); overflow: auto; overscroll-behavior: contain; }
@@ -1637,7 +1623,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
 .refbox-lbl { font-size: var(--t-klein); letter-spacing: .14em; text-transform: uppercase; color: var(--g-soft); font-weight: 600; }
 .refbox h3 { font-family: var(--font-head); font-weight: 800; text-transform: uppercase; font-size: 1.9rem; line-height: 1; margin: 6px 0 4px; padding-right: 48px; }
 .refbox-intro { font-size: var(--t-ui); color: var(--g-dim); margin-bottom: 8px; }
-/* .refbox-in > voor het gewicht: de Grainient zet .doc-btn op position:
+/* .refbox-in > voor het gewicht: het blok "Knoppen" zet .doc-btn op position:
    relative, en die regel staat verderop, waardoor het kruisje in de tekst zakte */
 .refbox-in > .refbox-sluit { position: absolute; top: 16px; right: 16px; width: 36px; min-height: 36px; padding: 0; display: grid; place-items: center; color: var(--g-ink); }
 /* het kruisje stond als inline svg op de basislijn, 2,5 px boven het midden */
@@ -1655,10 +1641,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
 .ref-contact a { color: var(--g-soft); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; min-height: 28px; }
 .ref-contact a svg { color: var(--g-acc); flex: none; }
 @media (hover: hover) { .ref-contact a:hover { color: var(--g-ink); text-decoration: underline; text-underline-offset: 3px; } }
-.ref-citeer { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: var(--r-s);
-  border: 1px solid color-mix(in oklab, var(--g-acc) 70%, transparent);
-  background: transparent; color: var(--g-acc); font: inherit; font-size: var(--t-ui); font-weight: 600; cursor: pointer; white-space: nowrap; }
-.ref-citeer .q { font-family: var(--font-head); font-weight: 800; font-size: 1.35rem; line-height: 1; margin-top: 6px; }
+.ref-citeer .q { margin: 6px 8px 0 0; font-family: var(--font-head); font-weight: 800; font-size: 1.35rem; line-height: 1; }
 .ref-citeer[aria-expanded="true"] .toon, .ref-citeer[aria-expanded="false"] .verberg { display: none; }
 .ref-lijst blockquote { grid-column: 2 / -1; margin: 12px 0 2px; padding: 4px 0 4px 16px; border-left: 2px solid var(--g-acc); display: grid; gap: 8px; font-size: var(--t-ui); line-height: 1.65; color: var(--g-soft); }
 .ref-lijst blockquote p:first-child { color: var(--g-ink); }
@@ -1672,73 +1655,65 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .refbox[open] { animation: none; } }
 :root[data-motion="reduce"] .refbox[open] { animation: none; }
 
-/* ---------- Grainient op elke knop ----------
-   Bij hover vloeit er een korrelig verloop onder de tekst, gemaakt uit enkel
-   het accent van de sectie: een diepere tint, het accent zelf en een lichtere
-   tint, gemengd in oklab zodat de kleurtoon niet verschuift. Het verloop staat stil. De
-   korrel is grijs (saturate 0) en ligt er in soft-light over, zodat hij
-   enkel licht en donker toevoegt en de tint niet scheef trekt. De tekst wordt --g-bg, net als vroeger op het
-   effen accent. Zelfde opbouw in licht en donker; in licht is het accent al
-   diep, dus de tinten liggen er dichter bij. */
-/* Elke klikbare knop in een sectie doet mee: de gewone knoppen, "Bekijk
-   diploma" en "Bekijk brevet", en de knoppen van de referenties. Niet de trefwoorden (geen
-   knoppen) en niet de menubalk (die hoort bij geen sectie). Alles zit in één laag (::before),
-   met de korrel als bovenste achtergrond in soft-light: ::after is bij
-   .doc-btn het onzichtbare raakvlak van 44 px, en zonder
-   overflow: hidden blijft dat raakvlak werken. De min en de plus bij Tekstgrootte
-   doen sinds 24 dec 2026 ook mee (Victors vraag): het paneel hoort bij geen sectie,
-   dus ze nemen het accent van het hoofdstuk in beeld, zoals het zonnetje ernaast. */
-.btn, .doc-btn, .ref-citeer, .zoom-btn, .luik {
+/* ---------- Knoppen ----------
+   Twee soorten (28 dec 2026, Victors keuze B en D uit vijf voorstellen; ervoor waren het vijf
+   soorten rand door elkaar):
+   - groot (.btn, 44 px): een handeling die op zich staat. Rechts de pil uit het logo (30 op 44,
+     dus 11 op 16) met een icoon; bij hover vult ze de knop.
+   - klein (.doc-btn, .ref-citeer, .zoom-btn, 36 px): iets bij een rij, een titel of een venster
+     (ook .set-action, het cv in de instellingen). Geen pil; bij hover loopt hetzelfde verloop in.
+   Allebei zijn ze een vlak in een diepere toon van de grond, zonder rand, zoals een paneel. Op
+   een foto is een knop glas (.mp-knop) en de luiken zijn kaarten, die enkel het verloop delen.
+   Het verloop loopt in één richting, van diep naar het accent, met grijze korrel in soft-light.
+   Alles zit in één laag (::before): ::after is bij de kleine knoppen het raakvlak van 44 px. */
+.btn, .doc-btn, .ref-citeer, .zoom-btn, .set-action, .luik {
   position: relative; isolation: isolate;
-  --gr-diep: color-mix(in oklab, var(--g-acc) 68%, #000);
-  --gr-licht: color-mix(in oklab, var(--g-acc) 70%, #fff);
-  /* de drie tinten van het verloop; de hero zet er karmijn en goud in */
-  --w-a: var(--gr-diep); --w-b: var(--g-acc); --w-c: var(--gr-licht);
-  /* Eén tempo voor elke knop: snel in (0,14 s, bij hover hieronder), trager uit (0,3 s). */
-  transition: background-color .3s var(--ease-hover), color .3s var(--ease-hover), border-color .3s var(--ease-hover);
+  transition: background-color .9s var(--ease-kleur), color .3s var(--ease-hover); /* de grond volgt het hoofdstuk in beeld */
 }
-:root[data-mode="light"] :is(.btn, .doc-btn, .ref-citeer, .zoom-btn, .luik) {
-  --gr-diep: color-mix(in oklab, var(--g-acc) 76%, #000);
-  --gr-licht: color-mix(in oklab, var(--g-acc) 82%, #fff);
+:is(.btn, .doc-btn, .ref-citeer, .zoom-btn, .set-action) { color: var(--g-ink); background-color: color-mix(in srgb, var(--g-ink) 12%, transparent); }
+:root[data-mode="light"] :is(.btn, .doc-btn, .ref-citeer, .zoom-btn, .set-action) { background-color: color-mix(in srgb, var(--g-ink) 9%, transparent); }
+@supports (color: oklab(from red l a b)) {
+  :root[data-mode="light"] :is(.btn, .doc-btn, .ref-citeer, .zoom-btn, .set-action) { background-color: oklab(from var(--vlak-grond, var(--g-bg)) .5 calc(a * 5) calc(b * 5) / .17); }
 }
-:is(.btn, .doc-btn, .ref-citeer, .zoom-btn, .luik)::before {
-  /* Het verloop bedekt de rand van 1 px mee. Binnen de rand droeg het de afronding van de
-     buitenkant (6 px in plaats van 5 px), en in elke hoek bleef een donker sikkeltje over. */
-  content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none;
-  opacity: 0; transition: opacity .3s var(--ease-hover);
-  /* Een stil verloop (dec 2026, Victors vraag om minder beweging): van diep over het
-     accent naar licht, over de hele knop, dat bij hover zacht inloopt en dan stil
-     staat. Van nov tot dec 2026 schoof hier een golf door de knop, 6 s per lus. */
+:is(.btn, .doc-btn, .ref-citeer, .zoom-btn, .set-action, .luik)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity .3s var(--ease-hover), background-color .9s var(--ease-kleur);
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.65'/%3E%3C/svg%3E"),
-    linear-gradient(115deg, var(--w-a), var(--w-b) 55%, var(--w-c));
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, var(--k-diep, transparent), var(--k-licht, transparent)) var(--g-acc);
   background-size: 160px 160px, 100% 100%;
   background-blend-mode: soft-light, normal;
 }
+:root[data-mode="light"] :is(.btn, .doc-btn, .ref-citeer, .zoom-btn, .set-action, .luik) { --k-diep: rgb(0 0 0 / .24); }
+:root:not([data-mode="light"]) :is(.btn, .doc-btn, .ref-citeer, .zoom-btn, .set-action, .luik) { --k-licht: rgb(255 255 255 / .28); }
+.btn::before { left: auto; width: 30px; opacity: 1; transition: width .32s var(--ease-glij), background-color .9s var(--ease-kleur); }
+.btn-terug::before { left: 0; right: auto; }
+.btn-ico { color: var(--g-bg); }
+:is(.ref-ster, .ref-citeer .q) { color: var(--g-acc); transition: color .3s var(--ease-hover); }
 @media (hover: hover) {
-  :is(.btn, .doc-btn, .ref-citeer, .zoom-btn:not(:disabled), .luik):hover { color: var(--g-bg); border-color: var(--gr-diep); transition-duration: .14s; }
-  :is(.btn, .doc-btn, .ref-citeer, .zoom-btn:not(:disabled), .luik):hover::before { opacity: 1; transition-duration: .14s; }
+  :is(.btn, .doc-btn, .ref-citeer, .zoom-btn:not(:disabled), .set-action, .luik):hover { color: var(--g-bg); transition: color .14s var(--ease-hover); }
+  .btn:hover { transition-delay: .08s; } /* de tekst wacht tot de pil er is */
+  :is(.doc-btn, .ref-citeer, .zoom-btn:not(:disabled), .set-action, .luik):hover::before { opacity: 1; transition-duration: .14s; }
+  .btn:hover::before { width: 100%; }
+  :is(.doc-btn:hover .ref-ster, .ref-citeer:hover .q) { color: inherit; }
+  .doc-btn:hover .ref-ster path { fill: currentColor; } /* het sterretje vult zich (Victors vraag, nov 2026) */
 }
-.luik::before { inset: 0; } /* geen rand om te bedekken */
-:root:not([data-mode="light"]) .luik { --w-a: color-mix(in oklab, var(--g-acc) 80%, #000); } /* lichter, voor de kleine uitleg erop */
-
-/* het sterretje vult zich bij hover, in de kleur van de tekst (Victors vraag, nov 2026) */
-@media (hover: hover) { [data-ref].doc-btn:hover .ref-ster path { fill: currentColor; } }
+/* hoger contrast: het vlak krijgt een rand */
+:root[data-contrast="high"] :is(.btn:not(.mp-knop), .doc-btn, .ref-citeer, .zoom-btn, .set-action) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--g-ink) 60%, transparent); }
+@media (prefers-reduced-motion: reduce) { .btn::before { transition: none; } }
+:root[data-motion="reduce"] .btn::before { transition: none; }
 
 /* ---------- Hero: karmijn als tweede accent ----------
    Victors lievelingskleur, naast het goud van de zonsverduistering (Victors
    keuze uit drie, nov 2026). Een analoge harmonie: in OKLCH ligt karmijn op 16°
    en het goud op 65°, beide warm; het rood is dieper (helderheid 0,62 tegenover
    0,77), zodat het goud de hoofdkleur blijft. Het hoort bij het palet van de
-   hero, dus ook de 404-pagina krijgt het. Op de
-   knoppen loopt het verloop van karmijn (links) via een mengtint naar goud
-   (rechts); de nummers van "In één oogopslag"
+   hero, dus ook de 404-pagina krijgt het. In een
+   knop loopt het verloop zoals in het logo, van karmijn naar goud; de nummers van "In één oogopslag"
    staan in karmijn. */
 .g-eclipse { --g-acc2: #d75363; }
 :root[data-mode="light"] .g-eclipse { --g-acc2: #c23a50; }
-/* het verloop van de hero loopt van karmijn via een mengtint naar goud */
-.g-eclipse .btn { --w-a: var(--g-acc2); --w-b: color-mix(in oklab, var(--g-acc2) 50%, var(--g-acc)); --w-c: var(--g-acc); }
-@media (hover: hover) { .g-eclipse .btn:hover { border-color: color-mix(in oklab, var(--g-acc2) 80%, #000); } }
+.g-eclipse .btn::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E"), linear-gradient(90deg, var(--g-acc2), color-mix(in oklab, var(--g-acc2) 50%, var(--g-acc)) 55%, var(--g-acc)); }
 
 /* ---------- Glas voor alles wat openklapt ----------
    Zoals de menubalk, het uitklapmenu en de instellingen: een laagje mat glas
@@ -1867,14 +1842,15 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
 
 /* Op gsm staan twee knoppen naast elkaar in plaats van onder elkaar (Victors
    vraag, nov 2026: gestapeld oogde onaf). Ze delen de breedte naar hun tekst;
-   is die te lang, dan loopt het label over twee regels, gecentreerd, en blijven
-   beide knoppen even hoog. Enkel rijen met meer dan één knop (:has). */
+   is die te lang, dan loopt het label over twee regels en blijven beide knoppen even hoog. Enkel rijen met meer dan één knop (:has). */
 @media (max-width: 700px) {
   .btn-row:has(> .btn:not([hidden]) + .btn) { flex-wrap: nowrap; gap: 8px; }
   .btn-row:has(> .btn:not([hidden]) + .btn) > .btn {
-    flex: 1 1 auto; min-width: 0; justify-content: center; text-align: center;
-    padding: 8px 12px; line-height: 1.2; font-size: var(--t-ui);
+    flex: 1 1 auto; min-width: 0; justify-content: space-between; gap: 4px; padding-left: 12px;
+    line-height: 1.2; font-size: var(--t-ui);
   }
+  .btn-row:has(> .btn:not([hidden]) + .btn) > .btn > span { padding: 8px 0; }
+  .btn-row:has(> .btn:not([hidden]) + .btn) > .btn:last-child { flex-shrink: 999; min-width: min-content; } /* enkel de tweede loopt over twee regels als het krap is */
 }
 
 /* ---------- Hero in de foto ----------
@@ -2146,7 +2122,7 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
 
 /* Een knop geeft mee als je hem indrukt: heel even 3 % kleiner. Met de losse
    eigenschap scale, zodat het niet botst met een transform die een knop al heeft. */
-:is(.btn, .doc-btn, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .ess-stip, .ess-pijl, .lb-pijl, .lightbox-close):active:not(:disabled):not([aria-disabled="true"]) { scale: .97; }
+:is(.btn, .doc-btn, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .set-action, .ess-stip, .ess-pijl, .lb-pijl, .lightbox-close):active:not(:disabled):not([aria-disabled="true"]) { scale: .97; }
 
 /* Mini-eclips in het knopje licht/donker: een zon en een echte maan (21 dec 2026,
    Victors keuze A "echte maan") die er in donker voor schuift en in licht wegschuift
@@ -2176,10 +2152,10 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
 
 @media (prefers-reduced-motion: reduce) {
   .nav-lijn, .mode-toggle .maan, .burger path, .settings-toggle .tandwiel, .settings-toggle .tw-as { transition: none !important; }
-  :is(.btn, .doc-btn, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .ess-stip, .ess-pijl):active { scale: none; }
+  :is(.btn, .doc-btn, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .set-action, .ess-stip, .ess-pijl):active { scale: none; }
 }
 :root[data-motion="reduce"] :is(.nav-lijn, .mode-toggle .maan, .burger path, .settings-toggle .tandwiel, .settings-toggle .tw-as) { transition: none !important; }
-:root[data-motion="reduce"] :is(.btn, .doc-btn, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .ess-stip, .ess-pijl):active { scale: none; }
+:root[data-motion="reduce"] :is(.btn, .doc-btn, .ref-citeer, .mode-toggle, .nav-cv, .tip-x, .settings-toggle, .burger, .taal-keuze button, .zoom-btn, .set-action, .ess-stip, .ess-pijl):active { scale: none; }
 
 /* Foto's die nog moeten laden, vervagen in beeld (Victors keuze, nov 2026): main.js
    zet .laadt op een grote foto die bij het in beeld komen nog niet binnen is, en
@@ -2369,7 +2345,9 @@ img.foto-weg { visibility: hidden; }
 @media (forced-colors: active) {
   .fold-chev { padding: 4px; background: Canvas; }
   .luik, .fold > summary { border: 1px solid; } /* de vlakken vallen hier weg */
-  .luik::before { display: none; }
+  :is(.btn, .doc-btn, .ref-citeer, .zoom-btn, .set-action, .luik)::before { display: none; }
+  .btn, .doc-btn, .ref-citeer, .zoom-btn, .set-action { border: 1px solid; }
+  .btn-ico, .ref-ster { color: inherit; }
   .a11y-row .sw { border: 1px solid ButtonText; box-sizing: border-box; }
   .a11y-row .sw::after { left: 2px; top: 2px; background: ButtonText; forced-color-adjust: none; }
   .a11y-row input:checked + .sw { background: Highlight; border-color: Highlight; forced-color-adjust: none; }

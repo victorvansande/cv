@@ -29,7 +29,7 @@
 <link rel="preload" href="../../fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../fonts/fonts.css?v=4">
 <!-- De basis (menubalk, titel, zwevende knop, voettekst) deelt deze pagina met de hub -->
-<link rel="stylesheet" href="../style.css?v=41">
+<link rel="stylesheet" href="../style.css?v=42">
 <script src="../../overgang.js?v=10"></script>
 <script>
 /* licht of donker, hoger contrast, minder beweging en tekstgrootte: de keuzes van het cv, voor de
@@ -254,9 +254,7 @@ td.n,th.n{text-align:right}
 .ctl .flag{font-size:var(--t-klein);color:var(--neg);min-height:1em}
 .sim .out{display:grid;gap:14px;align-content:start}
 .pred{font:700 3.4rem/1 var(--f-titel);color:var(--goud)}
-.btn{justify-self:start;min-height:44px;padding:0 16px;border:1px solid var(--rule-2);border-radius:var(--r-s);background:none;color:var(--ink);font:500 var(--t-ui)/1 var(--f-tekst);cursor:pointer;transition:border-color .2s ease,scale .12s ease}
-.btn:hover{border-color:var(--dim)}
-.btn:active{scale:.97}
+#simreset{justify-self:start}
 
 .res{border-top:1px solid var(--line)}
 .res .r:last-child{border-bottom:0}
@@ -510,7 +508,7 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
       <div class="chart" id="predbar"></div>
       <span class="lbl-m" style="margin-top:6px">Bijdrage per predictor t.o.v. steekproefgemiddelde</span>
       <div class="chart" id="contrib"></div>
-      <button class="btn" id="simreset" type="button">Terug naar gemiddelden</button>
+      <button class="knop" id="simreset" type="button"><span>Terug naar gemiddelden</span><svg class="knop-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg></button>
     </div>
   </div>
   <details class="tech">
@@ -1133,6 +1131,6 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawAll);
 })();
 </script>
 <script src="en.js?v=4" defer></script>
-<script src="../main.js?v=24" defer></script>
+<script src="../main.js?v=25" defer></script>
 </body>
 </html>

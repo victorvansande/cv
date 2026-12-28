@@ -650,8 +650,8 @@
       legStrook("onder", gsm.matches && navBalk ? alsGlas(rgb) : null);
     };
     let vorig = "", vlakGrond = "";
-    // de panelen: een diepere tint van de grond in beeld (css onder "Paneel"), één keer per hoofdstuk
-    const vlakken = document.querySelectorAll(".paneel, .pillar");
+    // de panelen en de knoppen: een diepere tint van de grond in beeld (css onder "Paneel" en "Knoppen"), één keer per hoofdstuk
+    const vlakken = document.querySelectorAll(".paneel, .pillar, main .btn:not(.mp-knop), main .doc-btn");
     const zet = (a, b, t) => {
       const sleutel = a + b + t.toFixed(3);
       if (sleutel === vorig) return;
@@ -1171,14 +1171,15 @@
        --nav-oud en --nav-p (geregistreerd), --nav-r de richting. */
     /* Wie het accent van het hoofdstuk in beeld overneemt: het zonnetje in de knop
        licht/donker (dec 2026, Victors vraag; in de hero goud), het downloadicoon, de balk op
-       gsm, de min en de plus bij Tekstgrootte de twee luiken en Bekijk brevet voor hun verloop bij hover, en de
+       gsm, de min en de plus bij Tekstgrootte, de twee luiken, Bekijk brevet en de knoppen onder de
+       galerij voor hun verloop, en de
        naam en de knop Naar boven bij hover. */
     const volgers = [
       [modeBtn, "--c-zon"], [document.querySelector(".nav-cv"), "--nav-acc"],
-      [balk, "--nav-acc"], [document.querySelector(".zoom-ctl"), "--nav-acc"],
+      [balk, "--nav-acc"], [document.querySelector(".zoom-ctl"), "--nav-acc"], [document.querySelector(".set-action"), "--nav-acc"],
       [document.querySelector(".brand"), "--nav-acc"], [document.querySelector(".naar-boven"), "--nav-acc"],
       [document.querySelector(".luiken"), "--nav-acc"],
-      ...[...document.querySelectorAll(".row-split .doc-btn")].map((k) => [k, "--nav-acc"]), // Bekijk brevet, net boven de masterproef
+      ...[...document.querySelectorAll(".row-split .doc-btn, .gal-meer")].map((k) => [k, "--nav-acc"]), // wat dicht bij het volgende hoofdstuk staat
     ].filter(([el]) => el);
     let navKleur = "", navY = scrollY, navLoop = null;
     const kleurVolgers = () => {
