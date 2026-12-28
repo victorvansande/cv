@@ -49,7 +49,7 @@ window.I18N = {
     card_lead_h: `Leadership &amp; organisation`,
     card_lead_p: `I spent ten years in a leadership role in a youth movement, seven of them as head leader of a team of around twenty leaders. Along the way I also organised dozens of events.`,
     designs_toggle_open: `Design work`,
-    designs_toggle_sub: `A brand guide, infographics, a showreel, presentations and papers`,
+    designs_toggle_sub: `A brand guide, infographics, a showreel, slides and papers`,
     hub_titel: `Sites and apps`,
     hub_sub: `A weather app, a colour study, a bonsai almanac and more`,
     photos_toggle_open: `Photography`,
