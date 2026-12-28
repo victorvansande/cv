@@ -718,7 +718,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   blijven laag: 114 tot 134 px naargelang de uitleg op één of twee regels staat, op gsm 64 per
   kaart. Dat is een harde eis van Victor, dus meet de hoogte na bij elke wijziging, ook van 701 tot
   1180 px. Het aantal staat in `.luik-n`
-  (15 stukken, 13 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen (ook
+  (15 stukken, 14 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen (ook
   op de pagina zelf, zie `portfolio/README.md` en `hub/README.md`). Op de hub staan de eerste projecten groot en de rest
   per drie; `verdeel()` in `hub/main.js` kiest hoeveel, zodat elke rij vol is, ook na een filter
   (24 dec 2026, Victors keuze A). Het linkse vlak is
@@ -752,9 +752,9 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   in de lichte versie, zoals de hero. Voor screenshots: `window.__reel.open()` en
   `window.__reel.zet(t)`. Op gsm stopt het veld van Contact boven de tekst (`G.tt`).
 - **Van het cv naar de hub en de portfolio** (`overgang.js`, dec 2026, Victors akkoord): een view
-  transition tussen twee pagina's. Voor de portfolio geldt hetzelfde met de "15"; het pad van de
-  andere pagina zegt welk luik meedoet (`kant`). De hub opent als een eclips vanuit de "13" op de
-  hubkaart, en die "13" (`.luik-n`) groeit uit tot die in de titel (`.titel-aantal`); met de knop
+  transition tussen twee pagina's. Voor de portfolio geldt hetzelfde met het zijne; het pad van de
+  andere pagina zegt welk luik meedoet (`kant`). De hub opent als een eclips vanuit het getal op de
+  hubkaart, en dat getal (`.luik-n`) groeit uit tot die in de titel (`.titel-aantal`); met de knop
   Terug van de browser krimpt ze terug op de kaart. `overgang.js` staat zonder `defer` in de kop
   van de drie pagina's (pagereveal komt voor het eerste beeld) en zet `view-transition-name` enkel
   tijdens de overgang, anders deed het getal ook mee met de wissel licht/donker. De css staat
