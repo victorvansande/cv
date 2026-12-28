@@ -846,9 +846,10 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
     staan rechts in de kop (`.hd-right`, zonder LinkedIn), even hoog als de naam: een script
     onderaan kiest de lettergrootte (regelafstand 1,7, hoogstens 12 pt) zodat de eerste regel op
     de bovenkant van de hoofdletters van "VICTOR" begint en de laatste op de onderlijn van "VAN
-    SANDE" staat (dec 2026; zie ONTWERP.md). De zijkolom van blad 1 is sinds dec 2026 vol: met
-    "Educatie & pedagogie" bij de kerngebieden (Victors vraag) blijft er 1,5 mm boven de
-    ondermarge van 11 mm. Komt er nog een regel bij, dan moet er een andere weg. De tools staan op
+    SANDE" staat (dec 2026; zie ONTWERP.md). De zijkolom van blad 1 is vol: sinds
+    copywriting en contentplanning elk een eigen regel hebben (28 dec 2026, Victors vraag) staan de
+    rijen er .98mm van elkaar (eerst 1.15) en blijft er 1,7 mm boven de ondermarge van 11 mm. Komt er nog
+    een regel bij, dan moet er een andere weg. De tools staan op
     drie volle rijen dankzij hun volgorde en maat (7,2 pt, 1,5 mm opvulling, 1 mm tussenruimte):
     een nieuwe tool of een andere naam vraagt een nieuwe puzzel. Links zijn klikbaar in alle drie
     de PDF's (dec 2026, Victors vraag): naar een website met `class="web-link"` en het pijltje

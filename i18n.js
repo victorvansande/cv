@@ -142,7 +142,8 @@ window.I18N = {
     skill_projectmgmt: `Project management`,
     skill_visual: `Visual content creation`,
     skill_data: `Quantitative data analysis`,
-    skill_copy: `Copywriting & content planning`,
+    skill_copy: `Copywriting`,
+    skill_planning: `Content planning`,
     tool_markdown: `Markdown & documentation`,
 
     /* languages */
