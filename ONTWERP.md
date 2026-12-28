@@ -367,6 +367,11 @@ uitzonderingen staan daar met hun reden.
   van cv en hub, en achter de naam op de 404. Het staat stil. Een pil die openschuift en de naam onthult, is
   overwogen en niet gebouwd: er is al genoeg beweging, en een naam die je eerst moet onthullen,
   werkt op een cv tegen je.
+- **De naam met het pilletje is één woordmerk, overal in dezelfde verhouding** (28 dec 2026, Victors
+  regel): letterafstand .04em, het pilletje .24em erachter, .55 op .8em. Enkel de maat mag
+  verschillen, en dan krimpt alles samen. In de voettekst van de hub, de portfolio en de thesis stond
+  de naam gespatieerd (.12em), en op smalle gsm's net dichter (.02em). `tools/ontwerp.js` meldt het
+  als het nog eens afwijkt. Een naam midden in een zin (de voettekst van het cv) is gewone tekst.
 - **Het pilletje als scheiding tussen twee feiten op één regel** (26 dec 2026, Victors vraag, eerst
   een punt): op de strook van de masterproef tussen het resultaat en de steekproef en tussen de talen onder "In één oogopslag". Niet meer in de
   voettekst (27 dec 2026, Victors vraag): daar staat het logo al achter zijn naam, dus tussen de datum
@@ -570,6 +575,9 @@ uitzonderingen staan daar met hun reden.
 - **Op een lange gsm groeit de zon mee** (26 dec 2026): de hero vult er het scherm, en boven de zon
   bleef dan een zwart vlak (Victor zag het op zijn iPhone). Ze wordt nu tot een kwart groter en
   schuift op naarmate er boven de naam meer plaats is (`--zh`, `--zt`), in het glas en erachter samen.
+  Dat opschuiven heeft een grens (28 dec 2026): op een smal en heel hoog venster stopte het beeld in
+  de letters voor de naam uit was, en was de onderste helft van "VAN SANDE" effen wit. De hero is
+  daar ook hoogstens 2,35 keer zo hoog als breed, anders bleef er enkel leeg zwart boven de zon.
 - **De letters hebben geen lichtrand** (28 dec 2026): Victor bleef er trapjes in zien. Een lijntje van
   één pixel, hoe zwak ook, springt langs elke schuine kant tussen twee helderheden (gemeten: 26 %
   uitschieter, zonder rand 1 %). Eerst lag de rand los achter de letter (dan leek de naam

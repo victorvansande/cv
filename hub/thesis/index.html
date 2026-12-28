@@ -29,7 +29,7 @@
 <link rel="preload" href="../../fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../fonts/fonts.css?v=4">
 <!-- De basis (menubalk, titel, zwevende knop, voettekst) deelt deze pagina met de hub -->
-<link rel="stylesheet" href="../style.css?v=45">
+<link rel="stylesheet" href="../style.css?v=46">
 <script src="../../overgang.js?v=10"></script>
 <script>
 /* licht of donker, hoger contrast, minder beweging en tekstgrootte: de keuzes van het cv, voor de
@@ -310,6 +310,8 @@ text.mlab.hl{font-weight:700;text-decoration:underline}
   .scrolly .stage{border:0;padding:4px 0}
 }
 @media print{.balk-rechts,.naar-boven,.progress{display:none!important}.rd{background:none!important}.legend i{-webkit-print-color-adjust:exact;print-color-adjust:exact}figure{break-inside:avoid}.scrolly .stage{position:static}.steps{gap:16px;padding:0}}
+/* hier staan drie knoppen naast de naam: op een heel smalle gsm krimpt het woordmerk in zijn geheel */
+@media (max-width:359px){.merk{font-size:min(1.2rem,(100vw - 2*var(--gutter) - 142px)/9.1)}}
 </style>
 </head>
 <body>

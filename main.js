@@ -171,7 +171,8 @@
     const hero = hb && hb.querySelector(".hero"), zij = hero && hero.querySelector(".hero-side");
     if (!beeld || !zij) return;
     const naam = hero.querySelector(".hero-name");
-    const kader = Math.max(0, hbPeil.offsetHeight - navHoogte() - meetBalk());
+    // op een smal en heel hoog venster hoogstens 2,35 keer zo hoog als breed: daarboven is er enkel leeg zwart
+    const kader = Math.max(0, Math.min(hbPeil.offsetHeight - navHoogte() - meetBalk(), innerWidth <= 700 ? innerWidth * 2.35 : Infinity));
     hb.style.setProperty("--hb-min", kader + "px");
     ["--hb-p", "--nf", "--zon-y"].forEach((k) => hb.style.removeProperty(k));
     const tekst = hero.offsetHeight - parseFloat(getComputedStyle(hero).paddingTop);

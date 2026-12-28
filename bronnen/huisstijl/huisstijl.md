@@ -36,6 +36,7 @@ Met deze zes kom je er al. De rest van dit bestand is naslag, voor als je iets p
 
 - Een V in Big Shoulders Display 800 met een pilletje ernaast: 11 op 16, hoeken 14 % van de hoogte, afstand 3/16 van de hoogte.
 - Verloop van links naar rechts: licht `#c23a50`, `#d8734d` (55 %), `#dfa050`; donker `#d75363`, `#e4865f` (55 %), `#f0c27e`.
+- De naam met het pilletje erachter is één woordmerk: letterafstand .04 em, het pilletje .24 em erachter, .55 op .8 em. Enkel de maat mag verschillen, de verhouding nooit.
 - Het pilletje staat vlak na een naam (verloop), voor een trefwoord (accent), tussen twee feiten en op een lint. Klein komt het nergens anders. Gewone opsommingen houden een puntje.
 - Het logo beweegt niet en opent niets.
 

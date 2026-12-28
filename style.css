@@ -235,6 +235,9 @@ ul { padding: 0; list-style: none; }
 /* --kb en --kg: breedte van een knop in de balk en de ruimte ertussen. De naam op gsm en
    het briefje bij de downloadknop rekenen ermee: wie een knop toevoegt, past die twee aan. */
 .nav-inner { --kb: 40px; --kg: 6px; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+/* Het woordmerk: de naam met het pilletje is één logo. De maat mag verschillen, de verhouding nooit:
+   letterafstand .04em en het pilletje uit .merk-pil, overal (28 dec 2026, Victors regel). Ook in
+   hub/style.css (.merk, .voet-naam); tools/ontwerp.js kijkt het na. */
 .brand {
   font-family: var(--font-head); font-weight: 800; font-size: 1.35rem;
   letter-spacing: .04em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
@@ -1867,7 +1870,7 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
 @media (max-width: 380px) {
   :root { --gutter: 16px; }
   .nav-inner { --kg: 4px; gap: 8px; }
-  .brand { font-size: min(1.02rem, (100vw - 2 * var(--gutter) - 4 * var(--kb) - 3 * var(--kg) - 12px) / 7.55); letter-spacing: .02em; }
+  .brand { font-size: min(1.02rem, (100vw - 2 * var(--gutter) - 4 * var(--kb) - 3 * var(--kg) - 12px) / 7.85); }
 }
 @media (max-width: 350px) { .nav-inner { --kb: 36px; } }
 /* Op gsm lopen de grote foto's van rand tot rand: geen afgeronde hoeken, en
@@ -2063,10 +2066,14 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
 @media (max-width: 900px) and (pointer: coarse) { .hb { --nf: calc((100vw - 2 * var(--gutter)) * .248); } }
 @media (max-width: 700px) {
   /* geschat zoals main.js het rekent (wat de tekst overlaat), zodat er bij het laden niets verspringt */
-  .hb { --hb-p: max(95px, (var(--kader) - var(--nf) * 1.72 - 11.2rem) / .76); --nt: calc(var(--hb-p) * .76);
+  /* hoogstens 2,35 keer zo hoog als breed, zoals in heroVul (main.js) */
+  .hb { --kader: var(--hb-min, min(100vw * 2.35, var(--scherm, 100vh) - 117px)); --hb-p: max(95px, (var(--kader) - var(--nf) * 1.72 - 11.2rem) / .76); --nt: calc(var(--hb-p) * .76);
     /* op een lange gsm bleef boven de zon een zwart vlak: daar groeit ze mee met de ruimte
        boven de naam en schuift ze op (26 dec 2026, Victor zag het op zijn iPhone) */
-    --zh: clamp(var(--nf) * 4.9, var(--nt) * 2, var(--nf) * 6.3); --zt: min(0px, (var(--nf) * 2.4 - var(--nt)) * .4); }
+    --zh: clamp(var(--nf) * 4.9, var(--nt) * 2, var(--nf) * 6.3); 
+    /* nooit zo hoog dat het beeld in de letters stopt voor de naam uit is: op een smal en heel hoog
+       venster was de onderste helft van VAN SANDE effen wit (28 dec 2026, Victor zag het) */
+    --zt: max(var(--nf) * 1.2 - var(--zh) * .425, min(0px, (var(--nf) * 2.4 - var(--nt)) * .4)); }
   .hb > .hero { padding: calc(var(--hb-p, 330px) * .76) 0 32px; }
 }
 @media print {

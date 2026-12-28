@@ -45,6 +45,21 @@ for (const f of ["style.css", "hub/style.css", "portfolio/style.css"]) {
     if (/box-shadow:(?!\s*(none|var|inset|0 0 0 |$))/.test(r)) meld(f, n, "losse schaduw: gebruik --sch-zweef of --sch-groot", r);
   });
 }
+// het woordmerk (naam met pilletje) heeft overal dezelfde verhouding: letterafstand .04em, hetzelfde pilletje
+{
+  const lees = (f) => fs.readFileSync(path.join(wortel, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
+  const MERK = /\.(brand|merk|voet-naam)(?![\w-])(?!::)/, pil = [];
+  for (const f of ["style.css", "hub/style.css", "portfolio/style.css", "404.html", "hub/thesis/index.html"]) {
+    const css = lees(f);
+    for (const m of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+      const n = css.slice(0, m.index + m[1].length).split("\n").length;
+      if (MERK.test(m[1])) for (const l of m[2].matchAll(/(letter|word)-spacing:\s*([^;}]+)/g))
+        if (l[1] !== "letter" || l[2].trim() !== ".04em") meld(f, n, `woordmerk: ${l[1]}-spacing ${l[2].trim()} in plaats van .04em`, m[1] + "{");
+      if (m[1].trim() === ".merk-pil") pil.push(m[2].replace(/\s+/g, " ").trim());
+    }
+  }
+  if (pil.length !== 2 || pil[0] !== pil[1]) meld("hub/style.css", 0, "het pilletje van het woordmerk is niet gelijk aan dat in style.css", ".merk-pil {");
+}
 // een schuin kernwoord als accent in een kop of ondertitel (gewoon schuin in de tekst mag)
 const KOP = /<(h[1-6])\b[^>]*>(?:(?!<\/\1>).)*<(em|i|cite)\b[^>]*>\s*[^\s<]|class="[^"]*\bsec-sub\b[^"]*"[^>]*>(?:(?!<\/p>).)*<(em|i|cite)\b[^>]*>\s*[^\s<]|^\s*\w+_(h2|titel|title)\w*: `[^`]*<(em|i|cite)\b/;
 for (const f of ["index.html", "i18n.js", "hub/index.html", "portfolio/index.html", "404.html", "bronnen/cv-print.html", "bronnen/cv-print-en.html", "bronnen/cv-print-ats.html"])

@@ -400,7 +400,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   backdrop-filter laat zijn kinderen enkel vervagen wat erin zit. Zo zijn ook het uitklapmenu op
   smalle vensters (`.nav-links.open`) en het instellingenpaneel (`.settings-pop`) glas over de
   site. Links staat de naam met het pilletje erachter (`.merk-pil`, het logo, zie "Vaste maten" in
-  ONTWERP.md), ook in de voettekst, op de hub en de 404.
+  ONTWERP.md), ook in de voettekst, op de hub en de 404: overal in
+  dezelfde verhouding, enkel de maat mag verschillen (28 dec 2026, `tools/ontwerp.js` kijkt het na).
 - **Glas voor alles wat openklapt** (nov 2026, Victors vraag): naast het uitklapmenu en de
   instellingen zijn ook de referentievensters (`.refbox`) en het mailmenu (`.mailkeuze`) glas: 74
   % (licht 76 %) van de grondkleur van hun eigen sectie met blur en saturate, css onder "Glas voor

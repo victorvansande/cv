@@ -610,12 +610,13 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
   font-size: var(--t-klein); color: var(--dim);
 }
 .voet p { margin: 0; }
-.voet-naam { font: 800 1.125rem/1 var(--f-titel); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+/* hetzelfde woordmerk als in de menubalk, enkel kleiner: zelfde letterafstand (28 dec 2026, Victors regel) */
+.voet-naam { font: 800 1.125rem/1 var(--f-titel); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
 
 /* ---------- Kleinere schermen ---------- */
 /* marges en naam zoals het cv op dezelfde breedtes */
 @media (max-width: 900px) { :root { --gutter: max(22px, env(safe-area-inset-left), env(safe-area-inset-right)); } }
-@media (max-width: 380px) { :root { --gutter: 16px; } .merk { letter-spacing: .02em; } }
+@media (max-width: 380px) { :root { --gutter: 16px; } }
 /* onder 700 px eerst 16 px; nu 22 zoals op het cv, zodat de naam in de menubalk niet verspringt */
 /* Tussen 1101 en 1360 px is een derde van de breedte te smal voor twee kolommen
    namen: de inhoud schuift een kolom op en de inleiding wordt iets smaller. */
