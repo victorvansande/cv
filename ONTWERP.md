@@ -428,7 +428,7 @@ uitzonderingen staan daar met hun reden.
   talen, de vaardigheden en tools, en boven elk vakje van "In één oogopslag". Zonder lijn las een
   lijst van korte woorden als losse tekst en liep "In één oogopslag" op gsm in elkaar. Geen lijn waar
   een opschrift, icoon of kaart het al opdeelt: het instellingenpaneel, de bevindingen, de troeven,
-  de kaarten van de hub, de delen van de portfolio en de hoofdstukken van de thesispagina.
+  "Wat me drijft" (elk op een eigen vlak), de kaarten van de hub, de delen van de portfolio en de hoofdstukken van de thesispagina.
 - **"In één oogopslag" op gsm** (27 dec 2026, Victor vond het rommelig): het nummer hangt links in
   een eigen kolom van 28 px, en label, feit, uitleg en citaat beginnen op dezelfde lijn. Eerst
   begon elk label elders, want "01" is smaller dan "02". Tussen de talen en het citaat staat geen
@@ -932,7 +932,8 @@ uitzonderingen staan daar met hun reden.
   4 KB) en linken naar hun site. Niet naast de naam: die staat er al groot, en dan las je ze twee keer.
   Waar zo'n logo staat, is het de enige link naar die site (Victors vraag, zelfde dag): de tekstlinks
   gekkoo.be, ksa.be en ksaherentals.be zijn daar weg, want dat stond dubbel. Op gsm en tablet staat er
-  geen logo, en blijven ze dus staan (`.zonder-logo`, `.met-logo`).
+  geen logo, en blijven ze dus staan (`.zonder-logo`, `.met-logo`). Het pijltje heeft altijd dezelfde
+  kleur en dekking als het logo (`--ld`, Victors vraag): op 70 % viel het meer op dan het logo zelf.
 - **Het logo als glazen merkje op de grote foto's** (28 dec 2026, Victors vraag om een subtiel
   watermerk): rechtsboven de V met het pilletje (`.frame::before` en `::after`), 26 px hoog, op gsm 19
   en op de lijn van de tekst. Het vervaagt wat erachter zit, met een zachte lichtval van 42 naar
@@ -1052,7 +1053,8 @@ uitzonderingen staan daar met hun reden.
   onderwerp van de masterproef (correct geïnformeerd zijn, misinformatie herkennen en tegengaan)
   staat als vierde kaart onder "Wat me drijft" en als slotzin bij de inleiding van de masterproef.
   "Wat me drijft" heeft daardoor vier kaarten: op de pc naast elkaar, tot 1180 px twee keer twee,
-  op gsm onder elkaar. In de PDF's staat ze als zin in het profiel.
+  op gsm een strook om te vegen. Elk staat op een eigen vlak, op elk scherm (28 dec 2026, Victor vond het
+  raar): op 26 dec ging de lijn erboven weg, en op de pc zweefde de tekst sindsdien los op de grond. In de PDF's staat ze als zin in het profiel.
 - **Taalniveaus: zes blokjes, variant B4** (nov 2026): de dunne lat met streepjes vond Victor
   saai. Uit zes voorstellen en vijf varianten op de zes blokjes koos hij B4: behaalde blokjes in
   een verloop van diep naar helder accent, de rest als omtrek. Niet gekozen: letterladder,

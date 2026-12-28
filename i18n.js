@@ -260,7 +260,7 @@ window.I18N = {
     job_eyebrow: `Current employer`,
     gap_date: `Sep 2025 &ndash; May 2026`,
     gap_2025_2026: `After my master’s I took the time to look specifically for a role that matched my studies and my years in youth work. In the meantime I stayed on as head leader of KSA Herentals and kept running their website.`,
-    gekkoo_desc: `Gekkoo organises playground programmes and holiday camps for children across Flanders and the Ardennes. <a class="web-link zonder-logo" href="https://gekkoo.be/" target="_blank" rel="noopener">gekkoo.be&nbsp;<span class="web-pijl" aria-hidden="true">↗</span></a>`,
+    gekkoo_desc: `Gekkoo is a youth work organisation that has been running playground programmes and holiday camps for children and young people across Flanders and the Ardennes for more than 80 years. <span class="org-rest">This accessible offer is carried by young volunteers and a team of professional staff.</span> <a class="web-link zonder-logo" href="https://gekkoo.be/" target="_blank" rel="noopener">gekkoo.be&nbsp;<span class="web-pijl" aria-hidden="true">↗</span></a>`,
     gekkoo_role1_h: `Fundraiser`,
     gekkoo_role1_date: `Sep 2026 – Dec 2026`,
     gekkoo_role1_p: `I raise funds from companies and private donors and through project calls, to help finance and grow Gekkoo’s operations. This role runs until 31 December 2026.`,

@@ -796,9 +796,14 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
 .cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--kolom); }
 /* Wat me drijft: vier kaarten (dec 2026), op de pc naast elkaar,
-   in een half venster twee keer twee, op gsm onder elkaar (regel bij 900 px) */
+   in een half venster en op een tablet twee keer twee, op gsm een strook om te vegen */
 .cols-3.drijf { margin-top: 24px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1180px) { .cols-3.drijf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* elk op een eigen vlak, zoals op gsm (28 dec 2026, Victors vraag): zonder de lijn erboven, die op
+   26 dec wegging, stond de tekst er los */
+.cols-3.drijf { gap: 16px; }
+.cols-3.drijf > .pillar { padding: 20px; border-radius: var(--r-l); background: rgb(0 0 0 / .18); }
+:root[data-mode="light"] .cols-3.drijf > .pillar { background: var(--vlak, rgb(0 0 0 / .05)); transition: background-color .9s var(--ease-kleur); }
 .pillar h3, .pillar h4 { font-size: var(--t-basis); font-weight: 600; line-height: 1.3; }
 .pillar p { margin-top: 8px; color: var(--g-soft); font-size: var(--t-ui); }
 .prose p + p { margin-top: 16px; }
@@ -875,15 +880,14 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .zonder-logo { display: none; }
   .met-logo { display: inline; }
   .row-when:has(> .org-logo) { display: flex; flex-direction: column; }
-  .org-logo { display: block; position: relative; order: 1; margin-top: auto; translate: 0 2px; width: var(--lb); height: 40px; border-radius: var(--r-xs); }
+  .org-logo { display: block; position: relative; order: 1; margin-top: auto; translate: 0 2px; width: var(--lb); height: 40px; border-radius: var(--r-xs); --ld: .16; } /* --ld: de dekking, voor het logo en het pijltje samen (28 dec 2026, Victors vraag) */
   /* het logo zit op ::before: een masker op de link zelf knipte ook de focusring weg */
-  .org-logo::before { content: ""; position: absolute; inset: 0; background: var(--g-acc); opacity: .16; transition: opacity .3s var(--ease-hover); -webkit-mask: var(--logo) left center / auto var(--lh) no-repeat; mask: var(--logo) left center / auto var(--lh) no-repeat; }
+  .org-logo::before { content: ""; position: absolute; inset: 0; background: var(--g-acc); opacity: var(--ld); transition: opacity .3s var(--ease-hover); -webkit-mask: var(--logo) left center / auto var(--lh) no-repeat; mask: var(--logo) left center / auto var(--lh) no-repeat; }
   .org-logo::after { content: ""; position: absolute; inset: -4px -24px -4px -8px; } /* raakvlak van 48 px, met het pijltje erbij */
   /* het pijltje van elke link naar buiten, als hint dat je het logo kan aanklikken (Victors vraag) */
-  .org-logo .web-pijl { position: absolute; left: calc(100% + 6px); top: 0; font-size: var(--t-ui); line-height: 1; color: var(--g-acc); opacity: .7; transition: transform .3s var(--ease-hover), opacity .3s var(--ease-hover); }
-  .org-logo:focus-visible .web-pijl { opacity: 1; }
+  .org-logo .web-pijl { position: absolute; left: calc(100% + 6px); top: 0; font-size: var(--t-ui); line-height: 1; color: var(--g-acc); opacity: var(--ld); transition: transform .3s var(--ease-hover), opacity .3s var(--ease-hover); }
   .org-logo:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 4px; }
-  .org-logo:focus-visible::before { opacity: .8; }
+  .org-logo:focus-visible, :root[data-contrast="high"] .org-logo { --ld: .8; }
   .org-logo-uantwerpen { --logo: url("assets/logos/uantwerpen.svg"); --lh: 34px; --lb: 120px; }
   :root[lang="en"] .org-logo-uantwerpen { --logo: url("assets/logos/uantwerpen-en.svg"); --lb: 116px; }
   .org-logo-kdg { --logo: url("assets/logos/kdg.svg"); --lh: 34px; --lb: 76px; }
@@ -898,10 +902,11 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .rows-slot > .org-logo { position: absolute; left: 0; bottom: 20px; translate: none; }
 }
 @media (hover: hover) {
-  .org-logo:hover::before { opacity: .8; transition-duration: .14s; }
-  .org-logo:hover .web-pijl { opacity: 1; transform: translate(2px, -2px); transition-duration: .14s; }
+  .org-logo:hover { --ld: .8; }
+  .org-logo:hover::before { transition-duration: .14s; }
+  .org-logo:hover .web-pijl { transform: translate(2px, -2px); transition-duration: .14s; }
 }
-@media (forced-colors: active) { .org-logo::before { background: LinkText; opacity: 1; forced-color-adjust: none; } }
+@media (forced-colors: active) { .org-logo.org-logo { --ld: 1; } .org-logo::before { background: LinkText; forced-color-adjust: none; } }
 @media (max-width: 700px) { .rows-noot { margin: 8px 0 0; padding-bottom: 12px; } }
 .row-org { display: block; font-weight: 400; font-size: var(--t-ui); color: var(--g-dim); margin-top: 2px; }
 /* De periode zonder werk staat er enkel ter informatie (Victors vraag): kleiner,
@@ -1503,7 +1508,6 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
      linkerkolom op de pc (Victors vraag, nov 2026). */
   .br-breed { display: none; }
   .cols-2, .cols-3 { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .cols-3.drijf { grid-template-columns: minmax(0, 1fr); }
   .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
   .sec > .wrap, .sec > .grade > .wrap, section.grade > .wrap { padding-top: 20px; padding-bottom: 28px; }
   .sec > #masterproef > .wrap { padding-top: 12px; padding-bottom: 44px; }
@@ -2327,7 +2331,7 @@ img.foto-weg { visibility: hidden; }
   }
   .org.paneel > .org-head > * { grid-column: 2; }
   .org.paneel > .org-head > .org-foto { grid-area: 1 / 1 / 5 / 2; margin: 0; }
-  .org.paneel > .org-head > .org-logo { margin-top: 0; align-self: end; }
+  .org.paneel > .org-head > .org-logo { margin-top: 12px; align-self: end; }
   .org-foto .diploma-thumb img { aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; }
   .org.paneel > .rows { grid-column: 1 / -1; border-top: 1px solid var(--g-line); }
   .sec .org.paneel > .rows > .row { grid-template-columns: calc((100% + 56px + var(--kolom)) / 3 - 28px - var(--kolom)) minmax(0, 1fr); }
@@ -2573,7 +2577,7 @@ img.foto-weg { visibility: hidden; }
      zin over wat Victor zoekt eronder. */
   .hb > .hero { padding-bottom: 16px; row-gap: 12px; }
   .hb > .hero > .hero-onder { margin-top: 0; font-size: var(--t-klein); line-height: 1.5; }
-  .lead-rest { display: none; }
+  .lead-rest, .org-rest { display: none; }
   /* gewone tekst, geen titelletter: onder zo'n grote naam werd dat te veel (26 dec 2026, Victors vraag) */
   .hero-kop { display: inline; font: inherit; letter-spacing: 0; text-transform: none; }
   .hero-lead .hero-kop { font-weight: 600; }
