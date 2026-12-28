@@ -285,7 +285,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   zonder bovenste en onderste lijn): nu Gekkoo (`.org.paneel`), de drie diploma's
   (`.rows.paneel`), de zes kerncijfers van de masterproef (`.numbers.paneel`, sinds 23 dec 2026,
   Victors keuze A) talen, vaardigheden en tools bij Over mij (`.cols-2.paneel`) en de citaten onder "In één
-  oogopslag" (`.ess-citaten.paneel`, sinds 27 dec 2026). Wordt een
+  oogopslag" (`.ess-citaten.paneel`, sinds 27 dec 2026), en de drie troeven bij Portfolio
+  (`.cols-3.paneel`, sinds 28 dec 2026; op gsm elk een eigen kaartje). Wordt een
   ander blok te druk, geef het dan ook die klasse (zie ONTWERP.md).
 - **De sectietitels vullen de linkerkolom** (`.sec-head`, 4 van de 12 kolommen). main.js
   (`pasTitels`) kiest per titel de lettergrootte waarbij hij 36 px voor de tekst ernaast eindigt,

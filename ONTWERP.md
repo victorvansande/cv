@@ -434,7 +434,7 @@ uitzonderingen staan daar met hun reden.
   tussen de rijen van Ervaring, Opleidingen, KSA, stages en certificaten, de contactgegevens, de
   talen, de vaardigheden en tools, en boven elk vakje van "In één oogopslag". Zonder lijn las een
   lijst van korte woorden als losse tekst en liep "In één oogopslag" op gsm in elkaar. Geen lijn waar
-  een opschrift, icoon of kaart het al opdeelt: het instellingenpaneel, de bevindingen, de troeven,
+  een opschrift, icoon of kaart het al opdeelt: het instellingenpaneel, de bevindingen, de troeven (samen op één vlak),
   "Wat me drijft" (elk op een eigen vlak), de kaarten van de hub, de delen van de portfolio en de hoofdstukken van de thesispagina.
 - **"In één oogopslag" op gsm** (27 dec 2026, Victor vond het rommelig): het nummer hangt links in
   een eigen kolom van 28 px, en label, feit, uitleg en citaat beginnen op dezelfde lijn. Eerst
@@ -547,7 +547,10 @@ uitzonderingen staan daar met hun reden.
   ontbrak. Eerst stond het hele opengeklapte deel op één paneel, maar dat ordende niets; hij koos
   A uit drie, enkel de cijfers, het drukste deel. Niet gekozen: B, de hele rechterkolom (te hoog
   en zwaar) en C, enkel de bevindingen (die hadden met hun lijnen al orde)) en Over mij (talen,
-  vaardigheden en tools). Sinds 27 dec 2026 ook de citaten onder "In één oogopslag". KSA Herentals en Portfolio blijven zonder: die zijn rustig genoeg. Niet
+  vaardigheden en tools). Sinds 27 dec 2026 ook de citaten onder "In één oogopslag". Sinds 28 dec 2026
+  ook de drie troeven bij Portfolio, samen op één vlak (Victors keuze uit drie). Drie losse blokken
+  zoals bij "Wat me drijft" gaven met de twee kaarten eronder vijf vakken, drie boven twee, zonder
+  gelijke randen. KSA Herentals blijft zonder, want dat is rustig genoeg. Niet
   gekozen: "Adem" (enkel meer witruimte tussen de rijen; te weinig verschil) en "Tijdlijn" (een
   verticale lijn met punten langs de rollen; voegde net meer lijnen toe).
 

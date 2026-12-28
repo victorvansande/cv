@@ -2313,11 +2313,13 @@ img.foto-weg { visibility: hidden; }
    de lijn erboven. Wat ernaast hoort (de stages, de certificaten, Wat me drijft)
    blijft los op de grond staan. Zo scheidt een vlak de blokken in plaats van nog
    een lijn. Nu: Gekkoo (Ervaring), de drie diploma's (Opleidingen) en talen,
-   vaardigheden en tools (Over mij), en de citaten in "In één oogopslag". Zie ONTWERP.md. */
+   vaardigheden en tools (Over mij), de citaten in "In één oogopslag" en de drie troeven bij
+   Portfolio. Zie ONTWERP.md. */
 .paneel { background: rgb(0 0 0 / .18); /* doorschijnend: verkleurt mee met de achtergrond */ border-radius: var(--r-l); padding: 8px 28px; }
 .org.paneel, .rows.paneel, .paneel > .rows { border-top: 0; }
 .paneel .row:last-child, .rows.paneel > .row:last-child { border-bottom: 0; }
 .cols-2.paneel, .numbers.paneel { padding: 24px 28px 28px; }
+.cols-3.paneel { padding: 24px 28px; }
 :root[data-mode="light"] .paneel { background: rgb(0 0 0 / .05); }
 @supports (color: oklab(from red l a b)) {
   :root[data-mode="light"] :is(.paneel, .pillar) { --vlak: oklab(from var(--vlak-grond, var(--g-bg)) .6 calc(a * 5) calc(b * 5) / .1); }
@@ -2328,6 +2330,8 @@ img.foto-weg { visibility: hidden; }
    tekst op dezelfde lijn staat als erbuiten (dec 2026: 9 px verschil). */
 @media (min-width: 901px) {
   .sec .wrap > .rows.paneel > .row, .org.paneel { grid-template-columns: calc((100% + 56px + var(--kolom)) / 3 - 28px - var(--kolom)) minmax(0, 1fr); }
+  /* de drie troeven: de tweede kolom begint onder de ondertitel, de derde op een derde verder */
+  .cols-3.paneel { grid-template-columns: calc((100% + 56px + var(--kolom)) / 3 - 28px - var(--kolom)) calc((100% + 56px + var(--kolom)) / 3 - var(--kolom)) minmax(0, 1fr); }
   .org.paneel > .org-head { grid-column: 1; }
   .org.paneel > .rows { grid-column: 2; }
 }
@@ -2357,7 +2361,7 @@ img.foto-weg { visibility: hidden; }
   .paneel + .sub-block { margin-top: 44px; }
   .rows.paneel + .sub-block { margin-top: 28px; } /* de laatste rij heeft daar zelf al 20 px */
   .paneel { padding: 4px 16px; }
-  .cols-2.paneel, .numbers.paneel { padding: 16px 16px 20px; }
+  .cols-2.paneel, .cols-3.paneel, .numbers.paneel { padding: 16px 16px 20px; }
   .org.paneel > .rows { border-top-color: color-mix(in oklab, var(--g-acc) 18%, transparent); }
 }
 /* De citaten onder "In één oogopslag" (27 dec 2026, Victors vraag). Het vlak deelt al op, dus de
@@ -2759,6 +2763,7 @@ img.foto-weg { visibility: hidden; }
     display: flex; gap: 12px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter);
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
   }
+  .sec .cols-3.paneel.paneel { padding-block: 0; background: none; border-radius: 0; } /* hier staat elk kaartje op zijn eigen vlak */
   .sec .cols-3::-webkit-scrollbar { display: none; }
   /* Waar nog kaartjes staan, vervaagt de rand (26 dec 2026, Victors vraag; overgang.js zet
      --meer-l en --meer-r). Links niet breder dan de marge en rechts niet breder dan het stuk
