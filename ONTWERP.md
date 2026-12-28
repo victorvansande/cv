@@ -484,8 +484,9 @@ uitzonderingen staan daar met hun reden.
   die in haar geheel klikbaar is (de twee luiken), blijft een kaart en deelt enkel het verloop; een
   kruisje is het toonvlak zonder pil. Iets anders komt er enkel bij met een regel die hier staat.
 - **Het verloop van een knop** loopt in één richting: in licht van diep naar het accent, in donker van
-  het accent naar licht, met grijze korrel erop. In de hero loopt het van karmijn naar goud, zoals in
-  het logo. Het staat stil. Geprobeerd en weg: een golf die door de knop schoof, drie zwervende
+  het accent naar licht, met grijze korrel erop. In het palet van de hero is een
+  knop volledig karmijn (28 dec 2026, Victors vraag): naar het goud toe werd het in licht bruin, en
+  met de korrel erop las dat als een groene hoek. Het staat stil. Geprobeerd en weg: een golf die door de knop schoof, drie zwervende
   vlekken, een lichte vlek die de cursor volgde, en een effen vulling in de inktkleur (in licht bijna
   zwart).
 - **Twee knoppen naast elkaar, ook op gsm** (Victors vraag, nov 2026): onder elkaar oogde onaf.
