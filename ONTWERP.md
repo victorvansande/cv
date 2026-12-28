@@ -238,7 +238,7 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
 | Lichtbak (diploma's) | Vaagt in 0,22 s in en uit, zonder te groeien uit het kleine beeld | Rustig; een groeiend beeld zou te veel aandacht trekken |
 | Foto's die nog laden | Vagen in 0,45 s in beeld zodra ze binnen zijn; wat al geladen is, staat er meteen | Geen beeld dat plots in een leeg vak springt |
 | Naam bij hover | Geen effect: gewone tekst in de inktkleur (dec 2026, Victors vraag) | Eerst de "aanslag van de typemachine" (Victors keuze E uit vijf), daarvoor de Tech Text. Beide weg |
-| Knoppen naar de referenties | Een kleine knop zoals elke andere, met een sterretje in lijn in het accent voor het woord "Referentie(s)", verticaal op het midden van de kleine letters (2 px lager dan het tekstvak); bij hover vult het zich | Subtiel, maar te herkennen als iets bijzonders |
+| Knoppen naar de referenties | Een kleine knop zoals elke andere, met een sterretje in lijn in het accent voor het woord "Referentie(s)", 1 px onder het midden van de knop, tussen het midden van de hoofdletter en dat van de kleine letters; bij hover vult het zich | Subtiel, maar te herkennen als iets bijzonders |
 | Venster met referenties | Lijst met initialen, naam, functie en contact; bij wie een citaat heeft een knop "Toon citaat" (een kleine knop met het aanhalingsteken) die omklapt naar "Verberg citaat" | Alles te raadplegen zonder extra lengte op de pagina |
 
 - Knoppen en randen: snel in (140 ms), trager uit (300 tot 320 ms), easing `cubic-bezier(.2, 0, 0,
@@ -459,6 +459,11 @@ uitzonderingen staan daar met hun reden.
     titel of een venster, zoals "Bekijk diploma". Geen pil, want op elke rij een pil werd druk.
   - Allebei zijn ze een vlak in een diepere toon van de grond, zoals een paneel, zonder rand, met
     halfvette tekst in de inktkleur.
+- **De tekst staat op de pixel in het midden** (28 dec 2026, Victors vraag, voor elke knop en elk
+  label met een vlak of rand): gemeten van de bovenkant van de hoofdletters tot de onderlijn, met
+  `text-box: trim-both cap alphabetic`. Een gewone regel houdt boven meer vrij dan onder, en dan
+  zakte de tekst tot 1,3 px. Een nieuwe knop zet zijn tekst in een span en komt in die lijst
+  (`style.css`, "Knoppen", en `hub/style.css`); schuif nooit met `top` of `translate`.
 - **Wanneer een knop anders mag zijn** (zelfde dag, Victors vraag: niet te streng, als het maar een
   vaste regel is): op een foto of zwevend over de pagina is hij glas ("Open het onderzoek", Naar
   boven); in de menubalk en bij een keuze (de filters, de taal) heeft hij een dunne rand, en de gekozen
@@ -950,7 +955,9 @@ uitzonderingen staan daar met hun reden.
   18–65 was de grens om mee te doen, terwijl de oudste respondent 64 was (masterproef, bij figuur 13). Het label in
   het opengeklapte deel is "Onderzoek · UAntwerpen" (zelfde dag, zijn vraag); op de dichte strook blijft het
   "Masterproef", zodat duidelijk is wat er openklapt.
-  De knop op de foto volgt: "Bekijk het onderzoek" en "Klap het onderzoek dicht". In het opengeklapte deel staan nu eerst vier resultaten (33 %
+  De knop op de foto volgt: "Bekijk het onderzoek" en "Sluit het onderzoek" (28 dec 2026; eerst "Klap het onderzoek dicht": beide
+  labels liggen op elkaar zodat de knop niet verspringt, en door het langere stond er rond het korte 32 px
+  lucht in plaats van 20. Houd ze dus even lang, ook in het Engels). In het opengeklapte deel staan nu eerst vier resultaten (33 %
   verklaarde variantie, r = −.54, 4,5/5 en 4,2/5 uit de bijkomende stellingen) en daarna de
   steekproef als context; wie openklapt, wil meer weten, dus zes cijfers mogen. De dichte strook
   toont 33 % en 241. Op gsm staat elk cijfer op een eigen regel met het label ernaast.

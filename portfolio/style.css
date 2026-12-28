@@ -75,7 +75,7 @@
 /* Groepswerk (dec 2026, Victors vraag): een klein label met een icoon.
    Het zegt iets, het doet niets: dus geen hover en geen beweging. */
 .groep {
-  display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
   border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: var(--r-xs);
   font-size: var(--t-klein); font-weight: 400; letter-spacing: .02em; line-height: 1.5; text-transform: none; color: var(--soft); white-space: nowrap;
 }
@@ -339,6 +339,7 @@ dialog.reel:focus { outline: none; }
   .rij > .pijl { grid-area: 1 / 3; }
   :is(.case, .rij) .meta { gap: 2px 8px; min-height: 0; margin-bottom: 2px; font-size: var(--t-klein); letter-spacing: .02em; }
   :is(.case, .rij) .groep { gap: 4px; padding: 0; border: 0; letter-spacing: 0; }
+  :is(.case, .rij) .groep.groep > span { text-box: normal; } /* geen kader, dus een gewone regel */
 
   /* zonder script staat alles open */
   :root:not(.js) .case-knop { display: none; }

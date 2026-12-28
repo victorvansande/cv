@@ -161,8 +161,9 @@ button { font: inherit; color: inherit; }
 }
 .naar-ander::after { content: ""; position: absolute; inset: -5px -3px; } /* raakvlak van 44 px */
 .naar-ander:hover { border-color: var(--dim); }
-/* de tekst 1 px hoger: een regel wordt gecentreerd met ruimte voor stokken en staarten */
-.naar-ander > span { position: relative; top: -1px; }
+/* De tekst op de pixel in het midden, van hoofdletter tot onderlijn (28 dec 2026), zoals bij
+   "Knoppen" in style.css van het cv: samen aanpassen. */
+:is(.naar-ander, .knop, .filters button, .groep, .case-knop) > span:not(.naar-ander-pijl, .vh), .taal button { text-box: trim-both cap alphabetic; }
 .naar-ander-pijl { margin-left: 6px; transition: translate .2s ease; }
 .naar-ander:hover .naar-ander-pijl { translate: 2px 0; }
 /* Eén regel voor de hele site (24 dec 2026): het pijltje van een link schuift bij hover 2 px in
