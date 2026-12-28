@@ -70,5 +70,29 @@ for (const f of ["index.html", "hub/index.html", "portfolio/index.html", "404.ht
   t.split("\n").forEach((r, i) => { if (/\w'\w/.test(r.replace(/<[^>]*>/g, "")) || /(?:alt|aria-label|title|data-en[\w-]*)="[^"]*\w'\w/.test(r)) meld(f, i + 1, "rechte apostrof: gebruik ’", r); });
 }
 fs.readFileSync(path.join(wortel, "i18n.js"), "utf8").split("\n").forEach((r, i) => { if (/`[^`]*\w'\w|": "[^"]*\w'\w/.test(r)) meld("i18n.js", i + 1, "rechte apostrof: gebruik ’", r); });
+// een nieuw lang woord: ofwel met zijn naad in afbreken.js (NADEN), ofwel hier, als het heel blijft
+{
+  const HEEL = new Set(`
+    activiteiten afgestudeerd appartementen architectuur bekritiseert betrokkenheid bijeenkomsten certificaten
+    communicatie communiceert communiceren conceptualiseren coördineerde creativiteit documentatie doorschijnende
+    engelstalige factchecking functioneren gemotiveerde geperforeerde geschiedenis geïnformeerd herverkiezing
+    housewarming improviseren infographics ingesteldheid inhoudelijke instellingen intellectuele internationale
+    journalistiek ksaherentals kwantitatief kwantitatieve maandelijkse methodologisch misinformatie misinformation
+    nieuwsgierigheid onderscheiding ongelijkheid organiseerde overtuigende overtuigingen particulieren penseelkever
+    perspectieven populistische presentaties progressieve psychologisch rechtstreeks respondenten storytelling
+    strategische structureren teambuilding technologies technologieën tegengestelde toegankelijkheid transparante
+    understanding universiteit vaardigheden verantwoordelijk verantwoordelijkheid verschillende vertegenwoordigde
+    victorvansande visualisatie vooroordelen voorstelling vrijblijvende vrijwilliger vrijwilligers waarschuwingen
+    weerspiegeling weerspiegelt werkelijkheid wetenschappelijke wetenschappen zelfstandige`.trim().split(/\s+/));
+  const naden = fs.readFileSync(path.join(wortel, "afbreken.js"), "utf8").match(/const NADEN = `([^`]*)`/)[1].split(/\s+/).map((n) => n.replace("|", "").toLowerCase());
+  for (const f of ["index.html", "hub/index.html", "portfolio/index.html"])
+    fs.readFileSync(path.join(wortel, f), "utf8").replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>|<[^>]*>/g, (c) => " " + c.replace(/[^\n]/g, ""))
+      .split("\n").forEach((r, i) => {
+        for (const [m] of r.replace(/&eacute;/g, "é").matchAll(/(?<![\p{L}\d_@/.-])\p{L}{12,}(?![\p{L}\d_@/-])/gu)) {
+          const w = m.toLowerCase();
+          if (!HEEL.has(w) && !naden.some((n) => w.startsWith(n))) meld(f, i + 1, `lang woord "${m}": zet het met zijn naad in NADEN (afbreken.js), of in HEEL hier als het geen samenstelling is`, r);
+        }
+      });
+}
 console.log(fout ? `\n${fout} afwijking(en). Bewust? Zet ze met een reden in VRIJ bovenaan tools/ontwerp.js.` : "Alles volgt de vaste maten.");
 process.exit(fout ? 1 : 0);

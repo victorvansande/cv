@@ -43,11 +43,12 @@ zelf om vraagt.
   animatie-ding lijkt dan op een professioneel cv [...] dat hij ademt"). Elke beweging antwoordt
   op wat de bezoeker doet: scrollen, wijzen, klikken. Vier uitzonderingen, allemaal op Victors
   vraag: het lint onder Contact, het briefje bij de downloadknop (22 dec 2026), dat één keer
-  openvouwt en dan stilstaat, de opening "Het licht komt op" van 2,45 s (28 dec 2026) en de citaten
+  openvouwt en dan stilstaat, de opening van 3 s (het logo, en dan komt het licht op; 28 dec 2026) en de citaten
   onder "In één oogopslag" (27 dec 2026). Weg zijn de intro's, de klapperende cijfers en de golf in
   de knoppen.
   Wat de site laat ademen, bleef: de achtergrond die per hoofdstuk verkleurt, de foto's die bij
-  hover hun kleur krijgen, de eclips bij licht en donker en de overgang naar de hub. Stel geen
+  hover hun kleur krijgen, de eclips bij licht en donker en de overgang naar de hub. Sinds 28 dec
+  2026 ook vier kleine dingen die antwoorden op het scrollen (hoofdstuk 6, "Ademen"). Stel geen
   nieuwe beweging voor die vanzelf start.
 - **Elk detail volgt het hoofdstuk.** Knoppen, het lijntje in de menubalk, de balk onderaan op gsm
   en de vensters nemen het accent over van het hoofdstuk waartoe ze horen.
@@ -336,10 +337,12 @@ uitzonderingen staan daar met hun reden.
 - **Woorden blijven heel, behalve als er een gat valt** (26 dec 2026, Victors vraag: te veel
   afbreken is "slordig, overbodig en lelijk", maar "eventcoördinator" mocht breken "om die rare
   leegte te vullen"). Een woord breekt enkel op de naad van een samenstelling, vanaf twaalf
-  letters, als de regel anders voor een zesde of meer leeg blijft, en nooit twee regels na elkaar.
+  letters, als de regel anders voor een zesde of meer leeg blijft en de alinea er rustiger van wordt,
+  en nooit twee regels na elkaar. Is het gat een kwart van de regel of meer, dan breekt het woord
+  altijd (28 dec 2026, Victors regel bij "vakantiekampen"), tenzij de alinea er slechter van wordt.
   In een titel nooit. Op een gsm zijn dat een handvol woorden op de hele pagina, op een brede pc
   meestal geen. In het Engels bijna nooit, want daar zijn samenstellingen losse woorden. Zie
-  `afbreken.js`.
+  `afbreken.js`; `tools/ontwerp.js` meldt elk nieuw lang woord dat er nog niet in staat.
 - **Naam, functie en plaats op één regel: 8 px ertussen** (28 dec 2026, Victors vraag): bij stages en
   studentenjobs even ver tussen de vette naam en de functie als tussen de functie en de plaats. Eerst
   stond er na de naam enkel een spatie van 3 px. Een punt ( · ) staat enkel binnen één gegeven, zoals
@@ -630,7 +633,11 @@ uitzonderingen staan daar met hun reden.
   beweegt uit zichzelf". De pagina begint donker, de maan schuift voor de zon weg, en het licht valt
   door de glazen letters. De nacht trekt overal tegelijk op. Daarna komen het portret, het menu en de
   tekst op, de drie titels een kwart seconde voor wat eronder staat, en tekenen de icoontjes zich.
-  Klaar na 2,45 s; de naam is leesbaar na zo'n 0,9 s.
+  Klaar na 3 s; de naam is leesbaar na zo'n 1,4 s.
+  - Eerst staat er een halve seconde enkel het logo (28 dec 2026, Victors idee): de V en het pilletje,
+    met zijn portret erin en zonder oranje gloed. Het pilletje schuift uit tot de volle portretpil, en
+    de letters van de naam komen in dezelfde beweging tevoorschijn terwijl het licht opkomt. Laden de
+    letters te traag om dat te meten, dan begint de opening bij het licht.
   - Afgewezen: een warme golf van licht die vanuit de zon over de pagina trok, een menubalk die via
     oranje naar wit ging, en elk onderdeel met een eigen beweging (een portret dat openschuift,
     tekst die omhoog komt). De balken worden gelijkmatig lichter, van begin tot einde.
@@ -638,6 +645,18 @@ uitzonderingen staan daar met hun reden.
     het licht vier keer sneller opkomen vanaf waar het was, zonder sprong.
   - Eén keer per bezoek (`cv-intro` in sessionStorage). Niet bij minder beweging of hoger contrast, bij
     een link naar een sectie of een stuk, en voor wie van de hub of de portfolio komt.
+- **Ademen** (28 dec 2026, Victors keuzes in een proef met zeven effecten: "geen kermis"). Elk effect
+  antwoordt op het scrollen, kleurt niets anders en verschuift geen tekst:
+  - **Diepte**: een grote foto schuift tot 7 % van haar hoogte trager dan de pagina, als achter een
+    venster. Enkel boven 700 px, want op gsm is haar kader even hoog als de foto. De hero, de
+    masterproef en Contact doen niet mee: daar staat tekst in de foto.
+  - **Pilletjes, iconen en talen**: de pilletjes voor de trefwoorden groeien na elkaar, de vier
+    icoontjes bij Contact tekenen zich, en de taalbalkjes lopen in één stroom vol tot het behaalde
+    niveau. Eén keer per bezoek (`cv-opgekomen` in sessionStorage), als ze op driekwart van het scherm
+    staan of het scrollen stilvalt. Wat bij het laden al in beeld staat, blijft gewoon staan.
+  - Niets hiervan bij minder beweging, op papier of in hoog contrast van Windows.
+  - Afgewezen in dezelfde proef: scheidingslijnen die zich trekken, een gloed die door de achtergrond
+    drijft, en licht dat over details of titels valt ("niet zo fan van licht op details").
 - **Geen knoppen in de hero** (24 dec 2026, Victors vraag): de naam, de regel eronder, de
   inleiding en wat hij zoekt, en verder niets. "Download/print CV" ging er op 22 dec 2026 al weg
   (met het briefje en het icoon in de menubalk was het te veel), "Bekijk mijn portfolio" en de

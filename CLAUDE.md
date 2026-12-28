@@ -224,8 +224,9 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   vult die lijsten aan.
 - **Lange woorden afbreken** (`afbreken.js`, 26 dec 2026, Victors vraag om een gouden middenweg):
   een samenstelling van minstens twaalf letters breekt op haar naad (event-coördinator), enkel als
-  de regel erboven anders een gat van een zesde of meer laat en de alinea er rustiger van wordt.
-  Nooit `hyphens: auto`. Een nieuw lang woord in een tekst komt in de lijst `NADEN` (en `?v=` van
+  de regel erboven anders een gat van een zesde of meer laat en de alinea er rustiger van wordt, en
+  altijd bij een gat van een kwart (28 dec 2026, Victors regel).
+  Nooit `hyphens: auto`. `tools/ontwerp.js` meldt een lang woord dat nog nergens staat. Een nieuw lang woord in een tekst komt in de lijst `NADEN` (en `?v=` van
   `afbreken.js` omhoog op drie pagina's); wat er niet in staat, blijft heel. Datzelfde script zet een
   vaste spatie voor elk scheidingspunt ( · ), zodat er nooit een vooraan op een regel staat (28 dec 2026). Het zachte koppelteken
   staat enkel in de pagina, nooit in de html of `i18n.js`. In de PDF's breekt niets af, want een
@@ -331,17 +332,24 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 ## Beweging en knoppen
 
 - **Niets beweegt uit zichzelf, behalve het lint, het briefje bij de downloadknop, de opening
-  "Het licht komt op" en de citaten onder "In één oogopslag"** (dec 2026, Victors vraag: de site mag geen "animatie-ding" zijn): geen
+  en de citaten onder "In één oogopslag"** (dec 2026, Victors vraag: de site mag geen "animatie-ding" zijn): geen
   tellers, geen golf in de knoppen. Zie ONTWERP.md, hoofdstuk 1
   en 4.
-- **De opening "Het licht komt op"** (28 dec 2026, zie ONTWERP.md): de kop van `index.html` zet
+- **De opening: het logo, en dan komt het licht op** (28 dec 2026, zie ONTWERP.md): de kop van `index.html` zet
   `.intro` (de pagina is donker, alle animaties staan stil op hun eerste beeld), en `window.licht()`
   zet `.licht` zodra main.js de letters en de twee beelden van de zon heeft, of na 1,5 s. Alle namen
   van die animaties beginnen met `op-`: daaraan herkent main.js ze om ze te versnellen bij het
   scrollen en om te weten wanneer het klaar is. `--m` (de weg van de maan) en `--sy` (het scrollen)
   gelden voor de foto, het glas en de maan samen. Komt er een onderdeel bij in de hero of een balk,
   geef het daar dan ook een moment. Een test die de gewone pagina nodig heeft, zet `cv-intro` in
-  sessionStorage, zoals `tools/shot.js`.
+  sessionStorage, zoals `tools/shot.js`. main.js (`metLogo`) meet waar het logo staat en zet `.logo`;
+  lukt dat niet op tijd, dan begint de opening bij het licht. Elke start telt daarom bij `--w` (het
+  licht) of `--wt` (de tekst) op, die met `.logo` groter zijn.
+- **Ademen** (28 dec 2026, Victors keuzes; redenen in ONTWERP.md): "Diepte" (`.frame.diep`, main.js zet
+  `--dr` en `translate`; de verhouding van het kader staat in `--ar`) en "Opkomen" (`.wacht` en `.gaat`
+  op `.tags`, `.contact-list` en `.langs`). In rust gelden enkel de gewone regels: wie zo'n onderdeel
+  wijzigt, hoeft niets aan de animatie te doen, behalve bij de kleur van de taalbalkjes (`--vol`). Een
+  test die alles meteen wil zien, zet `cv-opgekomen` op `alles` in sessionStorage.
 - **Knoppen: twee soorten** (28 dec 2026, Victors keuze; css onder "Knoppen" in `style.css` en
   dezelfde regels in `hub/style.css`: samen aanpassen). Groot (`.btn`, `.knop`) is een toonvlak met
   rechts de pil uit het logo, die bij hover de knop vult; klein (`.doc-btn`, `.ref-citeer`,

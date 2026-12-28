@@ -140,7 +140,7 @@ Gebruik op een site die lang openstaat een vooraf vervaagd beeld, dat scrolt lic
 ## Beweging
 
 - Gewoon `.2,.7,.2,1`, hover `.2,0,0,1`, glijden `.32,.72,0,1`, kleur `.45,.05,.25,1` (cubic-bezier).
-- Menu 0,2 s, rij die openklapt 0,4 s, foto die laadt 0,45 s (tot dan staat er een wazig beeldje van dezelfde foto), licht naar donker 1,2 s als groeiende cirkel vanuit de knop. Eén opening mag, hoogstens 2,5 s en één keer per bezoek: het licht komt op, eerst op de titel en dan op de rest. Wie scrolt, laat ze vier keer sneller lopen.
+- Menu 0,2 s, rij die openklapt 0,4 s, foto die laadt 0,45 s (tot dan staat er een wazig beeldje van dezelfde foto), licht naar donker 1,2 s als groeiende cirkel vanuit de knop. Eén opening mag, hoogstens 3 s en één keer per bezoek: het logo schuift uit tot de naam terwijl het licht opkomt. Wat daarna beweegt, antwoordt op het scrollen: een foto die iets trager schuift, pilletjes die groeien, iconen die zich tekenen, balkjes die vollopen. Wie scrolt, laat ze vier keer sneller lopen.
 - De grond verkleurt geleidelijk met het scrollen, op één vaste laag achter de pagina.
 - Alles heeft een stille variant voor minder beweging.
 

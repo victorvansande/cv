@@ -409,6 +409,92 @@
     addEventListener("resize", planFocus);
   }
 
+  /* ---- Diepte ----
+     (28 dec 2026, Victors keuze, css onder die naam bij .frame) Elke grote foto schuift iets trager dan de
+     pagina: --dr is het deel dat ze boven en onder haar kader uitsteekt, en ze gebruikt dat volledig
+     tussen onderaan en bovenaan het scherm. Enkel boven 700 px: op gsm is het kader bij de meeste foto's
+     even hoog als de foto. Niet bij minder beweging. */
+  if ("IntersectionObserver" in window && !geenBeweging()) {
+    const breed = matchMedia("(min-width: 701px)"), dicht = new Set();
+    const deel = new Map([...document.querySelectorAll("main .frame:not(.frame-hero, .mp-frame, .ct-frame)")].map((f) => [f, 0]));
+    let dRaf = 0;
+    const schuif = () => {
+      dRaf = 0;
+      const h = innerHeight, stil = geenBeweging();
+      [...dicht].map((f) => [f, f.getBoundingClientRect()]).forEach(([f, r]) => {
+        const p = stil ? 0 : Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / ((h + r.height) / 2)));
+        f.querySelector("img").style.translate = deel.get(f) ? "0 " + (-p * deel.get(f) * .98 * r.height).toFixed(1) + "px" : "";
+      });
+    };
+    const plan = () => { dRaf = dRaf || requestAnimationFrame(schuif); };
+    const meet = () => {
+      [...deel.keys()].map((f) => {
+        const im = f.querySelector("img");
+        return [f, breed.matches && f.offsetHeight ? Math.min(.07, (im.getAttribute("height") / im.getAttribute("width") * f.offsetWidth / f.offsetHeight - 1) / 2) : 0];
+      }).forEach(([f, d]) => {
+        deel.set(f, d < .02 ? 0 : d);
+        f.classList.toggle("diep", d >= .02);
+        f.style.setProperty("--dr", d.toFixed(4));
+      });
+      plan();
+    };
+    const io = new IntersectionObserver((l) => {
+      l.forEach((e) => { dicht[e.isIntersecting ? "add" : "delete"](e.target); e.target.classList.toggle("bij", e.isIntersecting); });
+      plan();
+    }, { rootMargin: "120px 0px" });
+    meet();
+    deel.forEach((_, f) => io.observe(f));
+    addEventListener("scroll", plan, { passive: true });
+    addEventListener("resize", meet);
+  }
+
+  /* ---- Opkomen ----
+     (28 dec 2026, Victors keuzes, css onder "Wat één keer opkomt") De pilletjes van de trefwoorden, de
+     icoontjes bij Contact en de taalbalkjes komen één keer per bezoek op, als ze op driekwart van het
+     scherm staan of het scrollen stilvalt. Enkel wat bij het laden buiten beeld staat, wacht:
+     zo verdwijnt er nooit iets dat je al zag. Wat in een dichte rij of een ander tabje staat, begint
+     bij het openen. */
+  if ("IntersectionObserver" in window && !geenBeweging()) {
+    let gehad = [];
+    try { gehad = (sessionStorage.getItem("cv-opgekomen") || "").split(","); } catch (e) { /* dan telkens opnieuw */ }
+    const talen = document.querySelector(".langs"), namen = new Map(), wacht = new Set();
+    const zet = (doel, naam, delen) => {
+      if (!doel || gehad.includes("alles") || gehad.includes(naam)) return;
+      delen.forEach((d, i) => d.style.setProperty(doel === talen ? "--rij" : "--i", i));
+      namen.set(doel, naam);
+    };
+    document.querySelectorAll("main .tags").forEach((t, i) => zet(t, "t" + i, [...t.children]));
+    const lijst = document.querySelector(".contact-list");
+    if (lijst) {
+      lijst.querySelectorAll(".cl-ico :is(path, circle, rect, line, polyline)").forEach((el) => el.setAttribute("pathLength", "1"));
+      zet(lijst, "contact", lijst.querySelectorAll(".cl-ico"));
+    }
+    if (talen) zet(talen, "talen", talen.querySelectorAll(".taal-lat"));
+    const speel = (el) => {
+      if (!wacht.delete(el)) return;
+      kijk.unobserve(el);
+      el.classList.replace("wacht", "gaat");
+      gehad.push(namen.get(el));
+      try { sessionStorage.setItem("cv-opgekomen", gehad.join(",")); } catch (e) { /* privé venster */ }
+      setTimeout(() => el.classList.remove("gaat"), 3200);
+    };
+    // de eerste melding komt meteen: wat dan al in beeld staat, blijft gewoon staan
+    const kijk = new IntersectionObserver((l) => l.forEach(({ target: el, isIntersecting, boundingClientRect: r }) => {
+      if (wacht.has(el)) { if (isIntersecting) speel(el); return; }
+      if (r.height && r.bottom > 0 && r.top < innerHeight) { kijk.unobserve(el); return; }
+      el.classList.add("wacht");
+      wacht.add(el);
+      straks();
+    }), { rootMargin: "0px 0px -25% 0px" });
+    namen.forEach((_, el) => kijk.observe(el));
+    // valt het scrollen stil, dan begint alles wat in beeld staat: na een sprong naar Contact in het menu
+    // stonden de icoontjes net onder de grens, en bleven ze weg
+    let stilte = 0;
+    const rust = () => [...wacht].filter((el) => { const r = el.getBoundingClientRect(); return r.height && r.bottom > 0 && r.top < innerHeight - 16; }).forEach(speel);
+    const straks = () => { if (wacht.size) { clearTimeout(stilte); stilte = setTimeout(rust, 200); } };
+    ["scroll", "resize", "click"].forEach((s) => addEventListener(s, straks, { passive: true }));
+  }
+
   /* ---- Referenties ----
      Een knop met data-ref opent het venster met die id (een <dialog>, dus
      focus, Escape en schermlezers zitten ingebouwd). Eén luisteraar voor de
@@ -1757,16 +1843,19 @@
     });
   });
 
-  /* ---- De opening: het licht komt op ----
+  /* ---- De opening: het logo, en dan komt het licht op ----
      (28 dec 2026, css onder die naam, zie ONTWERP.md) De kop van index.html houdt de pagina donker;
      hier begint ze zodra de letters en de twee beelden van de zon er zijn. Ze houdt niemand tegen:
      wie al scrolt, tikt of een toets gebruikt, laat ze gewoon verder lopen vanaf waar ze is, maar in
-     enkele stapjes tot vier keer sneller. Afbreken of overslaan zou een sprong geven. */
+     enkele stapjes tot vier keer sneller. Afbreken of overslaan zou een sprong geven.
+     metLogo meet waar het logo staat: de V is de eerste letter van de naam, en het pilletje krijgt de
+     verhoudingen van het logo (11 op 16, met .165 van de hoogte ertussen) en ligt op het gezicht in
+     de foto (op 41 % van de breedte). Lukt het meten niet op tijd, dan begint de opening bij het licht. */
   if (wortel.classList.contains("intro")) {
     document.querySelectorAll(".hero-onder .cl-ico :is(path, circle, rect, line, polyline)").forEach((el) => el.setAttribute("pathLength", "1"));
     const lopend = () => (document.getAnimations ? document.getAnimations() : []).filter((a) => /^op-/.test(a.animationName || ""));
     const klaar = () => {
-      wortel.classList.remove("intro", "licht");
+      wortel.classList.remove("intro", "licht", "logo");
       SIGNALEN.forEach((s) => removeEventListener(s, vlug));
     };
     let haast = false;
@@ -1788,9 +1877,21 @@
       kijker.disconnect();
       Promise.all(lopend().map((a) => a.finished)).then(klaar, klaar);
     }).observe(wortel, { attributes: true, attributeFilter: ["class"] });
-    const zon = new Image(), foto = document.querySelector(".hb-beeld img");
+    const metLogo = () => {
+      const h1 = document.querySelector(".hero-name"), pil = document.querySelector(".hero-pil"), im = pil && pil.querySelector("img");
+      const [l, w, h, fl, fw] = im ? [pil.style.left, pil.style.width, pil.style.height, im.style.left, im.style.width].map(parseFloat) : [];
+      if (!(w > 0) || !(h > 0) || !(im.naturalWidth > 0) || isNaN(l) || wortel.classList.contains("licht")) return;
+      const c = document.createElement("canvas").getContext("2d"), s = getComputedStyle(h1);
+      c.font = s.fontWeight + " " + s.fontSize + " " + s.fontFamily;
+      const gat = h * .165, smal = h * 11 / 16, c0 = Math.max(0, Math.min(w - smal, (fl || 0) + .41 * (fw || w) - smal / 2));
+      Object.entries({ x0: c.measureText("V").actualBoundingBoxRight + gat, px: l, pr2: l + w + 8, gat, c0, c1: w - smal - c0 })
+        .forEach(([k, x]) => h1.style.setProperty("--" + k, x.toFixed(1) + "px"));
+      wortel.style.setProperty("--hbo", (document.querySelector(".hb").getBoundingClientRect().bottom + scrollY).toFixed(0) + "px");
+      wortel.classList.add("logo");
+    };
+    const zon = new Image(), foto = document.querySelector(".hb-beeld img"), portret = document.querySelector(".hero-pil img");
     zon.src = document.querySelector('link[rel="preload"][href*="zon-glas"]').href;
-    Promise.all([letters().then(koppen), ...[zon, foto].map((b) => b.decode().catch(() => {}))]).then(() => requestAnimationFrame(window.licht));
+    Promise.all([letters().then(koppen), ...[zon, foto, portret].map((b) => b && b.decode().catch(() => {}))]).then(() => { metLogo(); requestAnimationFrame(window.licht); });
   }
 
   // alles is gebouwd: wie aankomt, krijgt de pagina nu al te zien, zonder op de letters te wachten
