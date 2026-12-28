@@ -601,7 +601,9 @@
     const thema = document.querySelector('meta[name="theme-color"]');
     const zetRand = (grond, hex) => {
       document.body.style.backgroundColor = grond;
-      if (thema && thema.content !== hex) thema.content = hex;
+      // tijdens de opening blijft de adresbalk eerst donker: de kop van index.html zet hem daarna op deze kleur
+      if (thema && thema.dataset.straks) thema.dataset.straks = hex;
+      else if (thema && thema.content !== hex) thema.content = hex;
       if (appel && !strookWacht) strookWacht = setTimeout(verfStrook, 120);
     };
     /* Voor de strook achter het uur volstaat body niet: daar kleeft de menubalk, en van
@@ -647,8 +649,10 @@
       staal.fillStyle = getComputedStyle(document.body).backgroundColor;
       staal.fillRect(0, 0, 1, 1);
       const rgb = [...staal.getImageData(0, 0, 1, 1).data].slice(0, 3);
-      legStrook("boven", navBalk ? alsGlas(rgb) : rgb);
-      legStrook("onder", gsm.matches && navBalk ? alsGlas(rgb) : null);
+      // tijdens de opening zonder glas: op het donkere begin gaf dat een grijze strook boven een zwarte pagina
+      const tint = navBalk && !wortel.classList.contains("intro") ? alsGlas(rgb) : rgb;
+      legStrook("boven", tint);
+      legStrook("onder", gsm.matches && navBalk ? tint : null);
     };
     let vorig = "", vlakGrond = "";
     // de panelen en de knoppen: een diepere tint van de grond in beeld (css onder "Paneel" en "Knoppen"), één keer per hoofdstuk
@@ -696,6 +700,10 @@
     wortel.classList.add("levend");
     kleur();
     letters().then(plan);
+    // tijdens de opening gaat body van donker naar licht (style.css, op-rand): de strookjes volgen, ook nog één keer erna
+    if (appel && wortel.classList.contains("intro")) {
+      const volg = setInterval(() => { verfStrook(); if (!wortel.classList.contains("intro")) clearInterval(volg); }, 130);
+    }
   })();
 
   /* ---- Cijfers in de schrijfwijze van de taal ----
@@ -793,8 +801,6 @@
       if (a.closest(".print-noot")) a.textContent = "victorvansande.be/" + a.getAttribute("href");
     });
     wortel.classList.remove("wacht-taal"); // zie de kop van index.html
-    // na de opening de klasse weghalen: ze speelt één keer
-    if (wortel.classList.contains("intro")) setTimeout(() => wortel.classList.remove("intro"), 1300);
     // wie iets meet of zelf tekst bouwt, begint opnieuw
     window.dispatchEvent(new Event("cv-layout"));
   };
@@ -849,7 +855,7 @@
       open = aan;
       icoon.classList.toggle("tip-aan", aan);
     };
-    const bedekt = () => document.hidden || document.querySelector(".settings-pop.open, .nav-links.open, dialog[open], .lightbox.open, .mailkeuze");
+    const bedekt = () => document.hidden || wortel.classList.contains("intro") || document.querySelector(".settings-pop.open, .nav-links.open, dialog[open], .lightbox.open, .mailkeuze");
     const onthou = () => bewaar("cv-tip", "1");
     const sluit = () => {
       klaar = true;
@@ -1750,6 +1756,42 @@
       setTimeout(() => k.classList.remove("valt"), 700);
     });
   });
+
+  /* ---- De opening: het licht komt op ----
+     (28 dec 2026, css onder die naam, zie ONTWERP.md) De kop van index.html houdt de pagina donker;
+     hier begint ze zodra de letters en de twee beelden van de zon er zijn. Ze houdt niemand tegen:
+     wie al scrolt, tikt of een toets gebruikt, laat ze gewoon verder lopen vanaf waar ze is, maar in
+     enkele stapjes tot vier keer sneller. Afbreken of overslaan zou een sprong geven. */
+  if (wortel.classList.contains("intro")) {
+    document.querySelectorAll(".hero-onder .cl-ico :is(path, circle, rect, line, polyline)").forEach((el) => el.setAttribute("pathLength", "1"));
+    const lopend = () => (document.getAnimations ? document.getAnimations() : []).filter((a) => /^op-/.test(a.animationName || ""));
+    const klaar = () => {
+      wortel.classList.remove("intro", "licht");
+      SIGNALEN.forEach((s) => removeEventListener(s, vlug));
+    };
+    let haast = false;
+    const vlug = (e) => {
+      if (haast || !wortel.classList.contains("intro")) return;
+      if (e.type === "scroll" && scrollY < 4) return;
+      if (e.type === "keydown" && !/^(Arrow(Up|Down)|Page(Up|Down)|Home|End|Tab|Enter| )$/.test(e.key)) return;
+      haast = true;
+      window.licht();
+      [1.5, 2.1, 2.9, 4].forEach((v, i) => setTimeout(() => lopend().forEach((a) => a.updatePlaybackRate(v)), i * 50));
+    };
+    const SIGNALEN = ["wheel", "touchmove", "pointerdown", "keydown", "scroll"];
+    SIGNALEN.forEach((s) => addEventListener(s, vlug, { passive: true }));
+    // de wissel licht en donker maakt een beeld van de pagina: dan staat ze er best al helemaal
+    if (modeBtn) modeBtn.addEventListener("click", () => lopend().forEach((a) => a.finish()), { capture: true, once: true });
+    // klaar als de laatste animatie klaar is, dus ook vroeger voor wie scrolt
+    new MutationObserver((l, kijker) => {
+      if (!wortel.classList.contains("licht")) return;
+      kijker.disconnect();
+      Promise.all(lopend().map((a) => a.finished)).then(klaar, klaar);
+    }).observe(wortel, { attributes: true, attributeFilter: ["class"] });
+    const zon = new Image(), foto = document.querySelector(".hb-beeld img");
+    zon.src = document.querySelector('link[rel="preload"][href*="zon-glas"]').href;
+    Promise.all([letters().then(koppen), ...[zon, foto].map((b) => b.decode().catch(() => {}))]).then(() => requestAnimationFrame(window.licht));
+  }
 
   // alles is gebouwd: wie aankomt, krijgt de pagina nu al te zien, zonder op de letters te wachten
   if (wortel.classList.contains("komt-aan")) { koppen(); komAan(); }

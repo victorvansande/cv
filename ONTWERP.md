@@ -43,7 +43,7 @@ zelf om vraagt.
   animatie-ding lijkt dan op een professioneel cv [...] dat hij ademt"). Elke beweging antwoordt
   op wat de bezoeker doet: scrollen, wijzen, klikken. Vier uitzonderingen, allemaal op Victors
   vraag: het lint onder Contact, het briefje bij de downloadknop (22 dec 2026), dat één keer
-  openvouwt en dan stilstaat, de korte opening "Ontwikkelen" van 0,9 s (24 dec 2026) en de citaten
+  openvouwt en dan stilstaat, de opening "Het licht komt op" van 2,45 s (28 dec 2026) en de citaten
   onder "In één oogopslag" (27 dec 2026). Weg zijn de intro's, de klapperende cijfers en de golf in
   de knoppen.
   Wat de site laat ademen, bleef: de achtergrond die per hoofdstuk verkleurt, de foto's die bij
@@ -620,14 +620,19 @@ uitzonderingen staan daar met hun reden.
   al op de halve vensters (variant D): "VAN SANDE" is een kwart van de kolom breed, de portretpil
   groeit mee. Eerst stond de naam op 17vw met een maximum van 6rem en bleef rechts een lege
   strook.
-- **Opening "Ontwikkelen"** (24 dec 2026, Victors vraag: "iets heel kort, heel strak, heel
-  stijlvol, maar toch op zijn minst iets"): een bewuste uitzondering op "niets beweegt uit
-  zichzelf". De herofoto komt in 0,9 s uit het donker zoals een afdruk in het bad, de naam stelt
-  scherp (van wazig, zonder te verschuiven, want de pil wordt op de letters gemeten) en de tekst
-  ernaast komt 6 px omhoog in leesvolgorde. Klaar na 0,9 s, leesbaar vanaf de eerste tienden. Eén
-  keer per bezoek (`cv-intro` in sessionStorage), niet bij minder beweging, een link naar een
-  sectie of naar een stuk. Het is de vierde opening na de Drukproef, de showreel en het vel
-  papier: die waren te lang.
+- **Opening "Het licht komt op"** (28 dec 2026, Victors keuzes in een proef; ervoor "Ontwikkelen" van
+  0,9 s, dat hij te gehaast vond: "een beetje tjak, tjak, tjak"). Een bewuste uitzondering op "niets
+  beweegt uit zichzelf". De pagina begint donker, de maan schuift voor de zon weg, en het licht valt
+  door de glazen letters. De nacht trekt overal tegelijk op. Daarna komen het portret, het menu en de
+  tekst op, de drie titels een kwart seconde voor wat eronder staat, en tekenen de icoontjes zich.
+  Klaar na 2,45 s; de naam is leesbaar na zo'n 0,9 s.
+  - Afgewezen: een warme golf van licht die vanuit de zon over de pagina trok, een menubalk die via
+    oranje naar wit ging, en elk onderdeel met een eigen beweging (een portret dat openschuift,
+    tekst die omhoog komt). De balken worden gelijkmatig lichter, van begin tot einde.
+  - Ze houdt niemand tegen: de pagina scrolt meteen mee. Wie scrolt, tikt of een toets gebruikt, laat
+    het licht vier keer sneller opkomen vanaf waar het was, zonder sprong.
+  - Eén keer per bezoek (`cv-intro` in sessionStorage). Niet bij minder beweging of hoger contrast, bij
+    een link naar een sectie of een stuk, en voor wie van de hub of de portfolio komt.
 - **Geen knoppen in de hero** (24 dec 2026, Victors vraag): de naam, de regel eronder, de
   inleiding en wat hij zoekt, en verder niets. "Download/print CV" ging er op 22 dec 2026 al weg
   (met het briefje en het icoon in de menubalk was het te veel), "Bekijk mijn portfolio" en de
@@ -1431,8 +1436,8 @@ Kort bewaard, zodat het niet opnieuw voorgesteld wordt. De code staat in de gesc
   `portfolio/`.
 - **Glaslens over de foto's** (nov 2026): "te extra". Vervangen door de rustige gradering.
 - **Tech Text en de "aanslag van de typemachine" bij hover over de naam** (tot dec 2026).
-- **Vier openingen**, telkens te traag of te druk bevonden. Stel er geen nieuwe voor en maak
-  "Ontwikkelen" (hoofdstuk 6) niet langer.
+- **Vier openingen**, telkens te traag, te druk of te gehaast bevonden. Stel er geen nieuwe voor en maak
+  "Het licht komt op" (hoofdstuk 6) niet langer.
   1. *Het vel papier* (nov 2026): de naam werd zo'n 3,8 s getypt op een vel, met "portfolio/cv"
      eronder en een keuze licht of donker, en je veegde, klikte of tikte het weg. Daarna volgde
      nog 1,45 s intro. Victor bevestigde het eerst (D6), maar veel bezoekers vonden het te traag.
@@ -1448,6 +1453,8 @@ Kort bewaard, zodat het niet opnieuw voorgesteld wordt. De code staat in de gesc
      ging met een eclips over in de site. Weg omdat een intro tussen een recruiter en het cv
      staat. Hij leeft verder als stuk in de portfolio. De typemachine en het vel niet opnieuw
      voorstellen, tenzij Victor erom vraagt.
+  4. *Ontwikkelen* (24 tot 28 dec 2026, 0,9 s): de foto kwam uit het donker, de naam stelde scherp en de
+     tekst kwam 6 px omhoog. Te kort op elkaar: "alsof er niet echt over is nagedacht".
 - **Geen compacte versie meer** (24 dec 2026, Victors vraag: "overbodig" en "bloat"). Van nov tot
   dec 2026 kon je de hele site ook lezen als een stapel van acht kaarten die je omdraaide, naar de
   Scroll Stack van React Bits Pro, via een link in de hero en een schakelaar in de instellingen.

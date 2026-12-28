@@ -331,9 +331,17 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 ## Beweging en knoppen
 
 - **Niets beweegt uit zichzelf, behalve het lint, het briefje bij de downloadknop, de opening
-  van 0,9 s in de hero en de citaten onder "In één oogopslag"** (dec 2026, Victors vraag: de site mag geen "animatie-ding" zijn): geen
+  "Het licht komt op" en de citaten onder "In één oogopslag"** (dec 2026, Victors vraag: de site mag geen "animatie-ding" zijn): geen
   tellers, geen golf in de knoppen. Zie ONTWERP.md, hoofdstuk 1
   en 4.
+- **De opening "Het licht komt op"** (28 dec 2026, zie ONTWERP.md): de kop van `index.html` zet
+  `.intro` (de pagina is donker, alle animaties staan stil op hun eerste beeld), en `window.licht()`
+  zet `.licht` zodra main.js de letters en de twee beelden van de zon heeft, of na 1,5 s. Alle namen
+  van die animaties beginnen met `op-`: daaraan herkent main.js ze om ze te versnellen bij het
+  scrollen en om te weten wanneer het klaar is. `--m` (de weg van de maan) en `--sy` (het scrollen)
+  gelden voor de foto, het glas en de maan samen. Komt er een onderdeel bij in de hero of een balk,
+  geef het daar dan ook een moment. Een test die de gewone pagina nodig heeft, zet `cv-intro` in
+  sessionStorage, zoals `tools/shot.js`.
 - **Knoppen: twee soorten** (28 dec 2026, Victors keuze; css onder "Knoppen" in `style.css` en
   dezelfde regels in `hub/style.css`: samen aanpassen). Groot (`.btn`, `.knop`) is een toonvlak met
   rechts de pil uit het logo, die bij hover de knop vult; klein (`.doc-btn`, `.ref-citeer`,

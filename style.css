@@ -2411,22 +2411,83 @@ img.foto-weg { visibility: hidden; }
   :is(.tags span, .honour, .mp-onder > :nth-child(2), .talen-kort > * + *)::before { background: CanvasText; forced-color-adjust: none; }
 }
 
-/* ---------- Ontwikkelen: de opening ----------
-   (24 dec 2026, Victors vraag: "iets heel kort, heel strak, heel stijlvol") De pagina verschijnt
-   zoals een foto in het bad: de herofoto komt in 0,9 s uit het donker, de naam stelt scherp en
-   de tekst ernaast komt erna 6 px omhoog, in leesvolgorde. Eén keer per bezoek, zie de kop van
-   index.html. Geen verschuiving op de naam: de pil ernaast wordt op de letters gemeten. Wie in het
-   Engels leest, ziet het pas als de tekst vertaald is (.wacht-taal). */
-@keyframes ontwikkel { from { opacity: 0; filter: brightness(.35) contrast(1.15); } }
-@keyframes scherp { from { opacity: 0; filter: blur(10px); } }
-@keyframes opkomst { from { opacity: 0; translate: 0 6px; } }
-:root.intro .hb-beeld { animation: ontwikkel .9s var(--ease-glij) both; }
-:root.intro .hero-name { animation: scherp .7s var(--ease-glij) .12s both; }
-:root.intro .hero > .hero-onder { animation: opkomst .5s var(--ease) .34s both; }
-:root.intro .hero-side > * { animation: opkomst .5s var(--ease) both; }
-:root.intro .hero-side > :nth-child(1) { animation-delay: .4s; }
-:root.intro .hero-side > :nth-child(2) { animation-delay: .46s; }
-:root.intro.wacht-taal :is(.hb-beeld, .hero-name, .hero > .hero-onder, .hero-side > *) { animation-play-state: paused; }
+/* ---------- Het licht komt op: de opening ----------
+   (28 dec 2026, Victors keuzes in een proef, zie ONTWERP.md) De pagina begint donker, de maan schuift
+   voor de zon weg en de nacht trekt overal tegelijk op: geen golf, geen kleur, en geen enkel onderdeel
+   verschuift. Enkel de icoontjes tekenen zich. Klaar na 2,45 s, de naam is leesbaar na zo'n 0,9 s.
+   De kop van index.html zet .intro (één keer per bezoek) en main.js ("De opening") .licht zodra de
+   beelden en de letters er zijn; tot dan staat alles stil op het eerste, donkere beeld. Wie al
+   scrolt, laat ze sneller lopen (main.js). Wie hier een animatie bijzet, zet haar naam ook daar.
+     --m   de weg van de maan: 0 voor de zon, 1 waar ze op de foto staat */
+@property --m { syntax: "<number>"; inherits: true; initial-value: 1; }
+.maan-hero { display: none; }
+@media screen {
+  @keyframes op-maan { from { --m: 0; } to { --m: 1; } }
+  @keyframes op-maan-weg { to { opacity: 0; } }
+  @keyframes op-nacht { from { opacity: 1; } 30% { opacity: .62; } to { opacity: 0; } }
+  @keyframes op-erbij { from { opacity: 0; } }
+  @keyframes op-inkt { from { color: transparent; } }
+  @keyframes op-teken { from { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes op-rand { from { background-color: #131111; } }
+  /* de balken en de grond: even snel lichter van begin tot einde. Uitgerekend, want de nachtlaag
+     (op-nacht) ligt er ook nog over; met een gewone curve bleven ze lang zwart en dan plots wit */
+  @keyframes op-balk { 0% { opacity: 1; } 4% { opacity: .857; } 8% { opacity: .786; } 12% { opacity: .737; } 16% { opacity: .695; } 20% { opacity: .646; } 24% { opacity: .601; } 28% { opacity: .561; } 32% { opacity: .525; } 36% { opacity: .493; } 40% { opacity: .463; } 44% { opacity: .437; } 48% { opacity: .413; } 52% { opacity: .392; } 56% { opacity: .373; } 60% { opacity: .357; } 64% { opacity: .331; } 68% { opacity: .285; } 72% { opacity: .24; } 76% { opacity: .197; } 80% { opacity: .157; } 84% { opacity: .119; } 88% { opacity: .084; } 92% { opacity: .052; } 96% { opacity: .024; } 100% { opacity: 0; } }
+  /* de nacht over het hele venster. Laat klikken en scrollen door */
+  :root.intro body::after {
+    content: ""; position: fixed; inset: 0; z-index: 150; pointer-events: none; background: #131111;
+    animation: op-nacht 1.35s linear both;
+  }
+  :root.intro .hb { animation: op-maan 1.7s cubic-bezier(.5, .05, .2, 1) .15s both; }
+  /* op de maan van de foto: haar plaats en maat zijn op de foto gemeten, in delen van --zh */
+  :root.intro .maan-hero {
+    --r: calc(var(--zh) * .3075);
+    display: block; position: absolute; z-index: -1; width: calc(var(--r) * 2); height: calc(var(--r) * 2); pointer-events: none;
+    left: calc(var(--nl) + var(--nf) * 1.92 + var(--zh) * (-.0607 - .0587 * var(--m)) - var(--r));
+    top: calc(var(--nt) + var(--nf) * var(--zon-y) + var(--zt) + var(--sy) + var(--zh) * (.0503 + .091 * var(--m)) - var(--r));
+    background: radial-gradient(closest-side, #0d0b0b 98.6%, transparent);
+    animation: op-maan-weg .7s cubic-bezier(.4, .1, .3, 1) 1.35s both;
+  }
+  /* zolang de maan voor de zon staat, valt er ook geen licht door de letters. Een masker op de letters
+     zelf: een donker vlak erover liet een lichte rand langs elke letter */
+  :root.intro .hero-name::after {
+    --x: calc(var(--nf) * 1.92 + var(--zh) * (-.0607 - .0587 * var(--m)));
+    --y: calc(var(--nf) * var(--zon-y) + var(--zt) + var(--sy) + var(--zh) * (.0503 + .091 * var(--m)));
+    --licht: radial-gradient(circle calc(var(--zh) * .38) at var(--x) var(--y), rgb(0 0 0 / calc(.18 + .82 * var(--m))) 66%, #000);
+    -webkit-mask-image: var(--licht); mask-image: var(--licht);
+  }
+  :root.intro .hero-pil { animation: op-erbij .9s linear .6s both; }
+  /* eerst de titels, een kwart seconde later wat eronder staat. De zin over de rol staat los in de
+     alinea (geen eigen span), dus die komt op via haar kleur */
+  :root.intro .hero-kop { animation: op-erbij .85s linear .85s both; }
+  :root.intro :is(.lead-rest, .ho-regel) { animation: op-erbij .85s linear 1.1s both; }
+  :root.intro :is(.hero-zoek, .hero-zoek b) { animation: op-inkt .85s linear 1.1s both; }
+  :root.intro .hero-onder .cl-ico :is(path, circle, rect, line, polyline) { stroke-dasharray: 1; animation: op-teken .95s cubic-bezier(.45, .05, .25, 1) 1.3s both; }
+  :root.intro .hero-onder .ho-regel:nth-child(3) .cl-ico :is(path, circle, rect, line, polyline) { animation-delay: 1.4s; }
+  :root.intro .hero-onder .ho-regel:nth-child(4) .cl-ico :is(path, circle, rect, line, polyline) { animation-delay: 1.5s; }
+  /* de balken, de grond onder de hero en wat erin staat */
+  :root.intro :is(.nav-inner, .balk a, .essentie .label) { animation: op-erbij .8s linear 1s both; }
+  :root.intro :is(.bg-laag, .nav, .balk)::after {
+    content: ""; position: absolute; inset: -1px 0; z-index: -1; pointer-events: none; background: #131111;
+    animation: op-balk 2s linear .1s both;
+  }
+  /* tot alles klaarstaat: het eerste beeld */
+  :root.intro:not(.licht) :is(body, .hb, .hb *, .nav-inner, .balk a, .label),
+  :root.intro:not(.licht) :is(body, .bg-laag, .nav, .balk)::after { animation-play-state: paused !important; }
+}
+/* de derde kolom op een hoog scherm: daar is "Voltijds beschikbaar" een titel (zie "De naam in glas") */
+@media screen and (min-width: 1181px) and (min-height: 780px), screen and (min-width: 901px) and (min-height: 780px) and (orientation: landscape) {
+  :root.intro .ho-regel:first-child { animation-delay: .85s; }
+}
+/* een gewone scrollbalk (Windows) kleurt mee, anders stond er een witte strook naast de donkere pagina.
+   De eigenschap erft: zonder de regel op body herrekende elke stap de hele pagina */
+@media screen and (hover: hover) and (pointer: fine) {
+  @keyframes op-schuif { from { scrollbar-color: #3b3737 #131111; } to { scrollbar-color: #8b8b8b #fcfcfc; } }
+  :root.intro[data-mode="light"] { animation: op-schuif 2s steps(8) .1s both; }
+  :root.intro body { scrollbar-color: auto; }
+  :root.intro[data-mode="light"]:not(.licht) { animation-play-state: paused; }
+}
+/* iPhone en iPad: Safari kleurt de strook achter het uur en onder de adresbalk naar body */
+@supports (-webkit-touch-callout: none) { :root.intro body { animation: op-rand 2s linear .1s both; } }
 
 /* ---------- Gsm: zo kort mogelijk ----------
    (24 dec 2026, Victors keuze uit vijf versies in een proef op zijn iPhone: "Momenteel is

@@ -17,7 +17,7 @@ const VRIJ = [
   [".a11y-row .sw", "veer en schaduw van de schakelaars, naar SquishSwitch van React Bits"],
   ["0 1px 2px rgb(0 0 0 / .2)", "de knop van diezelfde schakelaars"], ["cubic-bezier(.34, 1.56", "de veer van die knop"],
   ["cubic-bezier(.2, .7, 0, 1)", "de hero die op haar plaats zakt"],
-  ["cubic-bezier(.65, 0", "de eclips"], ["cubic-bezier(.55, 0", "de menuknop"], ["cubic-bezier(.4, 0, 1", "een venster dat sluit"],
+  ["cubic-bezier(.65, 0", "de eclips"], ["animation: op-", "de opening: de maan en de icoontjes, een gelijkmatige beweging"], ["cubic-bezier(.55, 0", "de menuknop"], ["cubic-bezier(.4, 0, 1", "een venster dat sluit"],
   ["cqw", "het gsm-kader op de hub"], [".luik-gsm", "het gsm-kader op de kaart van de hub"], [".luik-txt strong", "titelletter"], [".luik-pijl {", "groot pijltje naast de titel"],
   ["font-family: var(--font-head)", "titelletter"], ["var(--f-titel)", "titelletter"],
   [".brand {", "titelletter"], [".merk {", "titelletter"], [".luik-n", "titelletter"], [".fold-n", "titelletter"], [".fold-txt strong", "titelletter"], [".numbers dt", "titelletter"], [".facts dt::before", "titelletter"], [".taal-groet", "titelletter"], [".q {", "titelletter"],
