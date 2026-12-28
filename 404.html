@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl" data-mode="light">
+<html lang="nl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,24 +8,60 @@
   <link rel="icon" href="/assets/icons/favicon-32.png?v=3" sizes="32x32" type="image/png" />
   <link rel="icon" href="/assets/icons/favicon.svg?v=3" type="image/svg+xml" sizes="any" />
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=2" />
-  <meta name="theme-color" content="#f6f1ea" />
-  <!-- Licht of donker, en Nederlands of Engels, zoals de bezoeker op de site
-       koos (dezelfde sleutels als index.html: cv-modus en cv-lang; de functie voor
-       de taal is die uit index.html, samen aanpassen). Voor de
-       eerste weergave, zodat er niets verspringt. -->
-  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('cv-modus')==='dark'){d.removeAttribute('data-mode');var t=document.querySelector('meta[name=theme-color]');if(t)t.content='#131111';}}catch(e){}d.lang=(function(){var p=/[?&]lang=(en|nl)\b/.exec(location.search),k=null;if(p){try{localStorage.setItem('cv-lang',p[1]);}catch(e){}return p[1];}try{k=localStorage.getItem('cv-lang');}catch(e){}if(k==='en'||k==='nl')return k;var t=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'nl'],z='';for(var i=0;i<t.length;i++)if(/^nl/i.test(t[i]))return'nl';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}return/^en/i.test(t[0])&&/Brussels|Amsterdam/.test(z)?'nl':'en';})();})();</script>
+  <meta name="theme-color" content="#0c0a09" />
+  <!-- Nederlands of Engels, zoals de bezoeker op de site koos (cv-lang; de functie
+       is die uit index.html, samen aanpassen). Voor de eerste weergave, zodat er
+       niets verspringt. Licht of donker volgt deze pagina niet: de foto is donker,
+       en ze blijft dat in beide versies, zoals de hero (ONTWERP.md, "Icoon en 404"). -->
+  <script>(function(){var d=document.documentElement;d.lang=(function(){var p=/[?&]lang=(en|nl)\b/.exec(location.search),k=null;if(p){try{localStorage.setItem('cv-lang',p[1]);}catch(e){}return p[1];}try{k=localStorage.getItem('cv-lang');}catch(e){}if(k==='en'||k==='nl')return k;var t=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'nl'],z='';for(var i=0;i<t.length;i++)if(/^nl/i.test(t[i]))return'nl';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}return/^en/i.test(t[0])&&/Brussels|Amsterdam/.test(z)?'nl':'en';})();})();</script>
   <link rel="stylesheet" href="/fonts/fonts.css?v=4" />
   <link rel="stylesheet" href="/style.css?v=534" />
   <style>
-    .nf { min-height: 100vh; display: grid; align-content: center; padding-block: 48px; }
-    .nf-code { font-family: var(--font-head); font-weight: 800; font-size: clamp(6rem, 22vw, 14rem); line-height: .85; color: var(--g-acc); }
-    .nf h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); line-height: .95; text-transform: uppercase; margin-top: 16px; }
+    /* De grond is de kleur van de rand van de foto, zodat je niet ziet waar ze begint. */
+    html, body { background: #0c0a09; }
+    html { scrollbar-gutter: auto; } /* de foto loopt tot de rand */
+    body.grade { --g-bg: #0c0a09; }
+    .nf { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-block: clamp(18px, 3vh, 32px) clamp(28px, 7vh, 72px); }
+    .nf > * { position: relative; }
+    .nf .brand { align-self: flex-start; color: var(--g-ink); }
+    .nf-code { margin-top: auto; padding-top: 24px; font-family: var(--font-head); font-weight: 800; font-size: min(30vw, 46vh); line-height: .86; letter-spacing: 0; text-indent: -.03em; }
+    .nf h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(2rem, 4.2vw, 3.6rem); line-height: .95; text-transform: uppercase; margin-top: clamp(12px, 3vh, 28px); }
     .nf p { color: var(--g-soft); margin-top: 12px; max-width: 46ch; }
+    /* De foto: op een breed scherm rechts, van boven tot onder (ze is 3 op 4). */
+    .nf-foto { display: block; position: absolute; top: 0; right: 0; bottom: 0; width: min(75vh, 58vw); overflow: hidden; }
+    .nf-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%); }
+    /* Smaller dan een liggend blad: de foto bovenaan, de tekst eronder. */
+    @media (max-aspect-ratio: 11/10) {
+      .nf-foto { left: 0; bottom: auto; width: auto; height: min(66vh, 133vw); }
+      .nf-foto img { object-position: 50% 45%; -webkit-mask-image: linear-gradient(#000 48%, transparent 96%); mask-image: linear-gradient(#000 48%, transparent 96%); }
+      .nf-code { font-size: min(41vw, 32vh); }
+      .nf h1 { font-size: clamp(1.6rem, 8.2vw, 2.8rem); }
+    }
+    @media (max-width: 500px) and (max-aspect-ratio: 11/10) { .nf-foto img { object-position: 50% 80%; } } /* hoger, zodat het cijfer de snuit niet raakt */
+    /* Een liggende gsm. */
+    @media (max-height: 480px) and (min-aspect-ratio: 11/10) {
+      .nf-code { padding-top: 8px; font-size: 36vh; }
+      .nf h1 { margin-top: 8px; font-size: 1.6rem; }
+      .nf p { margin-top: 6px; }
+      .nf .btn-row { margin-top: 14px; }
+    }
+    @media (forced-colors: active) { .nf-foto img { -webkit-mask-image: none; mask-image: none; } }
+    @media print {
+      html, body { background: none; }
+      body.grade { --g-ink: #000; --g-soft: #222; color: #000; }
+      .nf .brand { transition: none; }
+      .nf-foto, .nf .btn-row { display: none; }
+    }
   </style>
 </head>
 <body class="grade g-eclipse">
+  <picture class="nf-foto">
+    <source media="(max-width: 700px)" srcset="/assets/photos/m/dalmatier-spook.webp" type="image/webp" />
+    <img src="/assets/photos/dalmatier-spook.jpg" width="1200" height="1600" alt="Dalmatiër onder een wit laken als spook, met enkel de snuit en de ogen zichtbaar, in een donkere tuin" data-en-alt="Dalmatian dressed as a ghost under a white sheet, only its muzzle and eyes showing, in a dark garden" />
+  </picture>
   <main class="nf wrap">
-    <div class="nf-code">404<span class="merk-pil" aria-hidden="true"></span></div>
+    <a href="/" class="brand">Victor Van Sande<span class="merk-pil" aria-hidden="true"></span></a>
+    <div class="nf-code">404</div>
     <h1 data-en="This page does not exist">Deze pagina bestaat niet</h1>
     <p data-en="The link may be outdated or mistyped. There is still plenty to see elsewhere on the site.">De link is mogelijk verouderd of verkeerd getypt. Elders op de site valt er wel nog genoeg te bekijken.</p>
     <div class="btn-row">
@@ -37,6 +73,7 @@
   <script>
     if (document.documentElement.lang === "en") {
       document.querySelectorAll("[data-en]").forEach(function (el) { el.textContent = el.dataset.en; });
+      document.querySelectorAll("[data-en-alt]").forEach(function (el) { el.alt = el.dataset.enAlt; });
       document.title = "404 · Page not found · Victor Van Sande";
     }
   </script>

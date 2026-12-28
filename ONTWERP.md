@@ -125,7 +125,7 @@ de helderheid (oklch) steeg: .02 voor de meeste, .03 voor de hero en .05 voor Er
 bijna zwarte rood het ergst was. Alle tekst haalt er minstens 4,5:1. Wie een donkere grond
 aanpast, doet dat op alle plaatsen tegelijk: de `.g-*` en `:root` in `style.css`, de vaste kleuren
 en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `P` in
-`portfolio/reel.js`, en de `theme-color` in de kop van `index.html` en `404.html` en in `main.js`.
+`portfolio/reel.js`, en de `theme-color` in de kop van `index.html` en in `main.js`.
 
 | Hoofdstuk | Palet | Foto | Accent donker | Accent licht | PDF |
 |---|---|---|---|---|---|
@@ -358,7 +358,7 @@ uitzonderingen staan daar met hun reden.
 - **Het pilletje is het logo** (dec 2026, Victors vraag om het te herhalen "als echt logo van de
   site"): het verloop van karmijn naar goud, zoals in het favicon en op het lint. Het staat altijd
   vlak **na** de naam, zo hoog als een hoofdletter (`.merk-pil`): in de menubalk en de voettekst
-  van cv en hub, en na "404". Het staat stil. Een pil die openschuift en de naam onthult, is
+  van cv en hub, en achter de naam op de 404. Het staat stil. Een pil die openschuift en de naam onthult, is
   overwogen en niet gebouwd: er is al genoeg beweging, en een naam die je eerst moet onthullen,
   werkt op een cv tegen je.
 - **Het pilletje als scheiding tussen twee feiten op één regel** (26 dec 2026, Victors vraag, eerst
@@ -1124,7 +1124,13 @@ uitzonderingen staan daar met hun reden.
 - **Favicon: V met de pil** (nov 2026, Victors keuze F uit zes richtingen): de V in de inktkleur
   met de pil uit de hero, gevuld met karmijn en goud. Niet gekozen: het oude "VVS" in de
   zonsverduistering, V in verloop, de sikkel, "VVS" in inkt, een V in de typemachineletter.
-- **404**: enkel "Terug naar home" (de knop naar Contact is weg).
+- **404 in de foto** (28 dec 2026, Victors keuze C uit drie): de dalmatiër als spook, voor een pagina
+  die niet bestaat, met "404" groot in de inktkleur ernaast. Op een breed scherm staat de foto rechts,
+  van boven tot onder; op een staand scherm bovenaan, met de tekst eronder. De grond is de kleur van
+  de rand van de foto (`#0c0a09`), zodat je niet ziet waar ze begint. Daarom is de pagina altijd
+  donker, ook in de lichte versie, zoals de hero. De naam met het logo staat links bovenaan, even
+  groot als in de menubalk (Victors vraag). Enkel "Terug naar home" als knop. Niet gekozen: de pil met
+  het spook naast het cijfer, en de pil als nul.
 
 ## 7. Gsm: zo kort mogelijk
 
