@@ -863,7 +863,12 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    waar links een eigen kolom staat. Het is een link naar de site van die organisatie, en komt daarom
    bij hover naar voren. */
 .org-logo { display: none; }
+.met-logo { display: none; }
 @media screen and (min-width: 901px) {
+  /* het logo is hier de link naar de site, dus geen tweede in de tekst (28 dec 2026, Victors vraag);
+     op gsm, tablet en papier staat er geen logo, en blijft de tekstlink */
+  .zonder-logo { display: none; }
+  .met-logo { display: inline; }
   .row-when:has(> .org-logo) { display: flex; flex-direction: column; }
   .org-logo { display: block; position: relative; order: 1; margin-top: auto; translate: 0 2px; width: var(--lb); height: 40px; border-radius: var(--r-xs); }
   /* het logo zit op ::before: een masker op de link zelf knipte ook de focusring weg */
@@ -1657,6 +1662,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
 .refbox-sluit svg { display: block; }
 .refbox h3:focus { outline: none; }
 .ref-lijst { list-style: none; margin: 0; padding: 0; }
+.refbox h3 + .ref-lijst { margin-top: 12px; } /* zonder inleiding: de rol onder de naam zegt het al */
 .ref-lijst > li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 16px; align-items: start; padding: 16px 0; border-top: 1px solid var(--g-line); }
 .ref-ini { width: 44px; height: 44px; border-radius: var(--r-m); display: grid; place-items: center; font-family: var(--font-head); font-weight: 700;
   background: color-mix(in oklab, var(--g-acc) 16%, transparent); color: var(--g-acc); }
@@ -2191,8 +2197,12 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
    bij het laden .foto-in. Met een animatie en niet met een transition, zodat de
    overgangen van de gradering en de zoom niet overschreven worden. Al geladen
    foto's tonen meteen. */
-.frame img.laadt, .org-foto img.laadt, .fold-beeld img.laadt { opacity: 0; }
-.frame img.foto-in, .org-foto img.foto-in, .fold-beeld img.foto-in { animation: foto-in .45s var(--ease-hover) both; }
+/* de voorproef (28 dec 2026, voorproef.js): zolang staat er een wazig beeldje van dezelfde foto */
+.voorproef { background: var(--voor) center / cover no-repeat !important; border-radius: var(--r-l); }
+.voorproef.diploma-thumb { border-radius: var(--r-m); }
+@media (max-width: 700px) { .voorproef:not(.diploma-thumb) { border-radius: 0; } } /* daar lopen ze van rand tot rand */
+:is(.frame, .org-foto, .fold-beeld, .gallery-photos) img.laadt { opacity: 0; }
+:is(.frame, .org-foto, .fold-beeld, .gallery-photos) img.foto-in { animation: foto-in .45s var(--ease-hover) both; }
 @keyframes foto-in { from { opacity: 0; } }
 /* Foto's die ook na een tweede poging niet laden (main.js, "Foto's die niet laden"):
    het kader verdwijnt, of waar er tekst in staat (hero, masterproef, Contact) enkel
@@ -2202,12 +2212,12 @@ img.foto-weg { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .settings-pop, .settings-pop.open, .nav-links, .nav-links.open, .lightbox, .lightbox.open { transition: none; transform: none; }
-  .frame img.laadt, .org-foto img.laadt, .fold-beeld img.laadt { opacity: 1; }
-  .frame img.foto-in, .org-foto img.foto-in, .fold-beeld img.foto-in { animation: none; }
+  :is(.frame, .org-foto, .fold-beeld, .gallery-photos) img.laadt { opacity: 1; }
+  :is(.frame, .org-foto, .fold-beeld, .gallery-photos) img.foto-in { animation: none; }
 }
 :root[data-motion="reduce"] :is(.settings-pop, .nav-links, .lightbox) { transition: none !important; transform: none !important; }
-:root[data-motion="reduce"] :is(.frame, .org-foto, .fold-beeld) img.laadt { opacity: 1; }
-:root[data-motion="reduce"] :is(.frame, .org-foto, .fold-beeld) img.foto-in { animation: none; }
+:root[data-motion="reduce"] :is(.frame, .org-foto, .fold-beeld, .gallery-photos) img.laadt { opacity: 1; }
+:root[data-motion="reduce"] :is(.frame, .org-foto, .fold-beeld, .gallery-photos) img.foto-in { animation: none; }
 
 /* ---------- Naar boven ----------
    Rechtsonder, pas na anderhalve schermhoogte (main.js "Naar boven"; dec 2026,

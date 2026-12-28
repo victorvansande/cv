@@ -21,6 +21,7 @@ Live: <https://victorvansande.be/>, <https://victorvansande.be/portfolio/> en
 | `afbreken.js` | Breekt een lang woord af op zijn naad, enkel waar de regel anders een gat laat |
 | `gsm.js` | De kortere versie op gsm: rijen die openklappen en de tabjes bij Over mij |
 | `lint.js` | De lopende band onder Contact |
+| `voorproef.js` | Een wazig beeldje per foto, tot ze geladen is (gemaakt met `tools/voorproef.py`) |
 | `i18n.js` | De Engelse teksten (Nederlands staat in `index.html`) |
 | `portfolio/` | Het ontwerp- en projectwerk, met de showreel; zie `portfolio/README.md` |
 | `hub/` | Alle sites en apps, met drie demo's; zie `hub/README.md` |
@@ -72,6 +73,7 @@ De scripts in JavaScript draaien met Playwright (`NODE_PATH=$(npm root -g) node 
 | `ontwerp.js` | Kijkt na of de stijl de vaste maten volgt (zonder Playwright) |
 | `witruimte.js` | Meet de afstanden tussen wat zichtbaar is |
 | `dag.py` | Maakt het beeld boven de fotogalerij uit vijf foto's (Python met Pillow en numpy) |
+| `voorproef.py` | Maakt de wazige beeldjes in `voorproef.js` (Python met Pillow) |
 | `zon-glas.sh` | Maakt de vervaagde zon in de letters van de hero uit `zon-hero.jpg` (ImageMagick) |
 | `fitness-demo.js <map>` | Maakt de demo van de Fitness hub opnieuw uit de echte app |
 | `serve.ps1`, `og-gen.ps1`, `icon-gen.ps1` | Voor Windows: de lokale server, de linkafbeelding en de iconen |

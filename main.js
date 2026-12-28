@@ -1213,7 +1213,7 @@
      zat, staat er meteen. Mislukt het laden, dan neemt "Foto's die niet laden"
      hieronder het over (een nieuwe poging laadt dan alsnog met .foto-in). */
   if (!geenBeweging()) {
-    document.querySelectorAll('main .frame img[loading="lazy"], main .org-foto img[loading="lazy"], main .fold-beeld img').forEach((im) => {
+    document.querySelectorAll('main .frame img[loading="lazy"], main .org-foto img[loading="lazy"], main .fold-beeld img, main .gallery-photos img').forEach((im) => {
       if (im.complete && im.naturalWidth) return;
       im.classList.add("laadt");
       const klaar = () => {
