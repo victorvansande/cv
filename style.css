@@ -642,6 +642,8 @@ ul { padding: 0; list-style: none; }
 /* De openingszin loopt van karmijn naar goud, zoals de knoppen
    in de hero (Victors keuze C uit vier, nov 2026). Een gewone inline span, geen
    inline-block letters, zodat ook WebKit (iPhone) het verloop tekent. */
+/* drie puntjes waar de zin een titel is (28 dec 2026, Victors vraag); op gsm loopt ze door in de alinea */
+.hero-zoek .hero-kop::after { content: "…"; content: "…" / ""; }
 .hero-lead .hero-kop {
   background: linear-gradient(90deg, var(--g-acc2), color-mix(in oklab, var(--g-acc2), var(--g-acc)) 45%, var(--g-acc));
   -webkit-background-clip: text; background-clip: text;
@@ -2576,6 +2578,7 @@ img.foto-weg { visibility: hidden; }
   .hero-kop { display: inline; font: inherit; letter-spacing: 0; text-transform: none; }
   .hero-lead .hero-kop { font-weight: 600; }
   .hero-zoek .hero-kop { color: inherit; }
+  .hero-zoek .hero-kop::after { content: none; }
   .hero-zoek { margin-top: 6px; line-height: 1.5; }
   /* lage schermen (iPhone SE, kleine Android): de naam krimpt mee met de hoogte, zoals op de
      pc, en alles schuift wat dichter */
