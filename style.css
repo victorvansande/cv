@@ -487,20 +487,21 @@ ul { padding: 0; list-style: none; }
 /* ---------- Het breedbeeld ---------- */
 .frame { position: relative; }
 /* Het logo als glazen merkje rechtsboven in elke grote foto (28 dec 2026, Victors vraag): de foto
-   komt uit zijn eigen toestel. De V en het pilletje vervagen en verhelderen wat erachter zit, met een
-   fijne lichte rand (de svg zelf), zoals de naam in de hero. Niet in de hero: daar staat het logo al
+   komt uit zijn eigen toestel. De V en het pilletje vervagen en verhelderen wat erachter zit, en de
+   svg legt er een zachte lichtval op. Zonder rand: een lijntje van één pixel liep langs de schuine
+   V in trapjes (28 dec 2026, Victor zag het). Niet in de hero: daar staat het logo al
    groot. Zonder vervaging blijft de svg over. */
 .frame:not(.frame-hero)::before, .frame:not(.frame-hero)::after {
-  content: ""; position: absolute; z-index: 1; top: var(--mk-t); right: var(--mk-r); height: var(--mk-h); aspect-ratio: 2289 / 1632; pointer-events: none;
+  content: ""; position: absolute; z-index: 1; top: var(--mk-t); right: var(--mk-r); height: var(--mk-h); aspect-ratio: 2257 / 1600; pointer-events: none;
 }
 .frame { --mk-h: 26px; --mk-t: 22px; --mk-r: 24px; --mk-l: 1.1; }
 .g-centraal .frame:not(.mp-frame) { --mk-l: .78; } /* een raam vol zonlicht: daar tekent enkel donkerder glas zich af */
 @media (max-width: 700px) { .frame { --mk-h: 19px; --mk-t: 17px; --mk-r: var(--gutter); } } /* op de lijn van de tekst, boven de titel van de masterproef */
 .frame:not(.frame-hero)::before {
   -webkit-backdrop-filter: blur(5px) brightness(var(--mk-l)); backdrop-filter: blur(5px) brightness(var(--mk-l));
-  -webkit-mask: url("assets/logos/merk.svg") center / 100% 100% no-repeat; mask: url("assets/logos/merk.svg") center / 100% 100% no-repeat;
+  -webkit-mask: url("assets/logos/merk.svg?v=2") center / 100% 100% no-repeat; mask: url("assets/logos/merk.svg?v=2") center / 100% 100% no-repeat;
 }
-.frame:not(.frame-hero)::after { background: url("assets/logos/merk-glas.svg") center / 100% 100% no-repeat; }
+.frame:not(.frame-hero)::after { background: url("assets/logos/merk-glas.svg?v=2") center / 100% 100% no-repeat; }
 .frame img { --fr: var(--r-l); display: block; width: 100%; height: auto; aspect-ratio: 2.39 / 1; object-fit: cover; border-radius: var(--fr); }
 
 /* De gradering valt weg bij hover. In rust staat elke grote foto licht gedempt
@@ -1957,12 +1958,10 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(to bottom, rgb(19 17 17 / 0) calc(var(--nt) + var(--nf) * .8), var(--g-bg) calc(var(--nt) + var(--nf) * 1.85));
 }
-/* De letters: ::after is het glas, met een fijne lichtrand erop. De echte tekst staat er
-   doorzichtig onder, dus selecteren, zoeken en voorlezen blijven werken. De rand ligt óp het glas
-   en is dus overal iets lichter dan de letter. Eerst lag hij er los onder, in ::before: rond de
-   heldere letters werd dat een donkerder, halfdoorzichtig zoompje, en de naam leek daar onscherp
-   (26 dec 2026, Victor zag het). Hou hem zwak: op 32 % werd het een aparte, lichte lijn van
-   één pixel, die op een gewoon scherm in trapjes loopt langs de schuine letters. De inktkleur als
+/* De letters: ::after is het glas, met op elke regel een zachte lichtval van boven naar onder. De echte tekst staat er
+   doorzichtig onder, dus selecteren, zoeken en voorlezen blijven werken. Geen lichtrand: hoe dun of zwak ook (32 %, dan 11 %), ze
+   knipperde langs elke schuine kant tussen twee helderheden, en dat las Victor telkens als trapjes
+   (28 dec 2026). Zonder rand loopt de letter in één keer vloeiend over in de achtergrond. De inktkleur als
    onderste laag toont een gewone, lichte naam zolang de foto van het glas er niet is. */
 .hero-naam { color: transparent; }
 .hero-naam::selection { color: var(--g-ink); }
@@ -1972,11 +1971,10 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
   -webkit-background-clip: text; background-clip: text;
 }
 .hero-name::after {
-  --zg: calc(var(--zh) * 1.05); --melk: rgb(239 233 226 / .27); /* hoe mat het glas is */
-  -webkit-text-stroke: .006em rgb(255 248 236 / .11);
-  background-color: var(--g-ink); background-repeat: no-repeat;
-  background-image: linear-gradient(var(--melk), var(--melk)), url("assets/photos/zon-glas.jpg?v=2");
-  background-size: auto, calc(var(--zg) * 4 / 3) var(--zg);
+  --zg: calc(var(--zh) * 1.05); --melk: 239 233 226; /* hoe mat het glas is: de twee dekkingen hieronder */
+  background-color: var(--g-ink); background-repeat: repeat-y, no-repeat;
+  background-image: linear-gradient(rgb(var(--melk) / .35), rgb(var(--melk) / .2)), url("assets/photos/zon-glas.jpg?v=2");
+  background-size: 100% 50%, calc(var(--zg) * 4 / 3) var(--zg); /* de lichtval begint op elke regel opnieuw */
   background-position: 0 0, calc(var(--nf) * 1.92 - var(--zg) * 2 / 3) calc(var(--nf) * var(--zon-y) + var(--zt) - var(--zh) * .625 + var(--sy));
 }
 /* hoog contrast (instellingen, Windows) en papier: een gewone, volle naam */

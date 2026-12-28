@@ -445,13 +445,13 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   `display: contents` en `.hero` in dezelfde cel) loopt van rand tot rand en is minstens het
   scherm onder de menubalk min 56 px (`--hb-min`). De echte tekst van `.hero-naam` is doorzichtig;
   `.hero-name::after` toont in dezelfde letters `assets/photos/zon-glas.jpg` (een vervaagde versie
-  van de foto, gemaakt met `tools/zon-glas.sh`) met een fijne lichtrand op het glas
-  (`-webkit-text-stroke`; los achter de letter gaf die een onscherp zoompje). **De naam staat dus ook
+  van de foto, gemaakt met `tools/zon-glas.sh`) met een zachte lichtval per regel en
+  zonder lichtrand (die gaf trapjes langs de schuine letters, 28 dec 2026). **De naam staat dus ook
   in `content` in de css**: samen aanpassen. Geen `backdrop-filter`, want dat laat zich niet op
   letters knippen. Alles rekent in `--nf`, de lettergrootte van de naam, op `.hb`: wijzig die daar
   en nooit op `.hero-name`, anders lopen de zon in en achter de letters uiteen. De css schat elke
   maat al, zodat er niets verspringt; `heroVul` in main.js rekent `--nf` (hoog scherm), `--hb-p`
-  (gsm, tablet), `--nt` (waar de naam begint) en `--zon-y` na. Hoe mat het glas is: `--melk`.
+  (gsm, tablet), `--nt` (waar de naam begint) en `--zon-y` na. Hoe mat het glas is: de twee dekkingen bij `--melk`.
 - **Titelwoorden in de hero** (`.hero-kop`, Victors keuze C): de tekst onder de naam opent in de
   titelletter, behalve op gsm. `heroLijn` meet erop. Op een lange gsm volgen `--zh` en `--zt` de
   ruimte boven de naam (maat en plaats van de zon, voor de foto en het glas samen).

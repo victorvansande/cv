@@ -565,11 +565,12 @@ uitzonderingen staan daar met hun reden.
 - **Op een lange gsm groeit de zon mee** (26 dec 2026): de hero vult er het scherm, en boven de zon
   bleef dan een zwart vlak (Victor zag het op zijn iPhone). Ze wordt nu tot een kwart groter en
   schuift op naarmate er boven de naam meer plaats is (`--zh`, `--zt`), in het glas en erachter samen.
-- **De rand van de letters ligt op het glas** (26 dec 2026): Victor zag dat delen van zijn naam
-  "ongefocust" leken. De lichtrand lag los achter de letter en was rond de heldere letters (C, O,
-  R, N) donkerder dan de letter zelf. Nu is ze overal iets lichter dan het glas, en dunner. Eerst
-  op 32 %, maar dat gaf op een gewoon scherm hakkels langs de schuine lijnen; op Victors vraag om
-  een middenweg nu 11 %. Zonder rand oogt het glas vlak.
+- **De letters hebben geen lichtrand** (28 dec 2026): Victor bleef er trapjes in zien. Een lijntje van
+  één pixel, hoe zwak ook, springt langs elke schuine kant tussen twee helderheden (gemeten: 26 %
+  uitschieter, zonder rand 1 %). Eerst lag de rand los achter de letter (dan leek de naam
+  "ongefocust"), daarna op het glas op 32 en op 11 %. Om toch niet vlak te ogen, krijgt elke regel een
+  zachte lichtval: 35 % melk bovenaan, 20 % onderaan (samen wat eerst effen 27 % was). Een
+  onscherpte van een halve pixel op de rand voegde niets toe.
 - **De zon schuift mee** (26 dec 2026, Victors keuze): terwijl je scrolt, zakt ze trager dan de
   pagina achter de letters. Ze beweegt enkel als de bezoeker scrolt, en niet bij minder beweging.
 - **Bijna-wit onder en boven de hero** (26 dec 2026, Victors keuze): de grond van de hero in
@@ -745,7 +746,9 @@ uitzonderingen staan daar met hun reden.
   het hangt over de volle breedte vast aan de menubalk.
 - **Het instellingenpaneel zoomt niet mee** met de tekstgrootte (Victors vraag, nov 2026): zijn
   maten staan in px, zodat "-" en "+" bij snel klikken op hun plaats blijven. Eerst schoof het
-  plusje 8 à 9 px per stap op.
+  plusje 8 à 9 px per stap op. Bij hover nemen "-", "+" en "CV als PDF" het accent van het hoofdstuk in
+  beeld, behalve in de hero: daar kleuren ze in het huisrood, zoals de schakelaars erboven (28 dec 2026,
+  Victors vraag; het goud van de hero werd er een mosterdbruin vlak).
 - **Naar boven en terug naar het cv** (21 dec 2026, Victors vraag: "duidelijk maar stijlvol",
   "niet te hard storen"). Op het cv en de hub verschijnt rechtsonder een knop "Naar boven" zodra
   je anderhalve schermhoogte gescrold bent; op de hub staat links ook altijd "Terug naar mijn cv".
@@ -903,8 +906,10 @@ uitzonderingen staan daar met hun reden.
   4 KB) en linken naar hun site. Niet naast de naam: die staat er al groot, en dan las je ze twee keer.
 - **Het logo als glazen merkje op de grote foto's** (28 dec 2026, Victors vraag om een subtiel
   watermerk): rechtsboven de V met het pilletje (`.frame::before` en `::after`), 26 px hoog, op gsm 19
-  en op de lijn van de tekst. Het vervaagt wat erachter zit, met een vulling van 10 tot 26 % wit en een
-  fijne lichte rand, zoals de naam in de hero. Hoe licht het glas is, staat in `--mk-l`: 1,1, en .78 op
+  en op de lijn van de tekst. Het vervaagt wat erachter zit, met een zachte lichtval van 42 naar
+  16 % wit, zonder rand: eerst was er een van één pixel, en die gaf trapjes in de V, net als bij de naam
+  in de hero (zelfde dag, Victor zag het). Een zachte gloed binnen de rand werd bij 26 px een dubbele
+  lijn. Hoe licht het glas is, staat in `--mk-l`: 1,1, en .78 op
   de ramen van Antwerpen-Centraal, want in vol zonlicht tekent enkel donkerder glas zich af. Eerst
   geprobeerd met helderheid 1,5 op 30 px: in de lichte luchten werd dat een vol wit logo. Niet in de
   hero, waar naam en pil al groot staan, en niet op de kleine foto's, de galerij of de lichtbak. Het

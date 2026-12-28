@@ -1186,7 +1186,9 @@
       const k = navLijst.style.getPropertyValue("--nav-acc").trim();
       if (!k || k === navKleur) return;
       const oud = navKleur; navKleur = k;
-      volgers.forEach(([el, naam]) => el.style.setProperty(naam, k));
+      /* In de hero kleuren de knoppen in het instellingenpaneel in het huisrood van de schakelaars erboven:
+         haar goud werd daar een mosterdbruin vlak (28 dec 2026, Victors vraag). */
+      volgers.forEach(([el, naam]) => el.style.setProperty(naam, current === "home" && el.closest(".settings-pop") ? "var(--c-acc)" : k));
       const terug = scrollY < navY; navY = scrollY;
       if (!oud || geenBeweging() || !navStreep.animate) return;
       if (navLoop) navLoop.cancel();
