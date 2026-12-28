@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- Het omslag van het boekje: hetzelfde glas als de naam in de hero (style.css, .hero-name::after).
+     tools/huisstijl.py maakt er beeld/omslag.jpg van. -->
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Omslag</title><link rel="stylesheet" href="../../fonts/fonts.css"><style>
+body{margin:0;background:#131111;width:1123px;height:794px;overflow:hidden;position:relative;--nf:295px;--nt:250px;--zh:calc(var(--nf)*2.15);--cx:600px;--cy:calc(var(--nt) + var(--nf)*.2)}
+.z{position:absolute;left:var(--cx);top:var(--cy);height:var(--zh);aspect-ratio:4/3;translate:-50% -60%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent 2%,#000 24%,#000 76%,transparent 98%),linear-gradient(to bottom,transparent 3%,#000 34%,#000 70%,transparent 96%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.a,.b,.c{position:absolute;inset:0}
+.a{mix-blend-mode:multiply;background:linear-gradient(to bottom,#fff calc(var(--nt) - var(--nf)*.1),#a5552a calc(var(--nt) + var(--nf)*.3),#7d3a1a calc(var(--nt) + var(--nf)*.9))}
+.b{background:#131111;mix-blend-mode:lighten}
+.c{background:linear-gradient(to bottom,rgb(19 17 17/0) calc(var(--nt) + var(--nf)*.75),#131111 calc(var(--nt) + var(--nf)*1.25))}
+h1{position:absolute;margin:0;left:53px;top:var(--nt);font:800 var(--nf)/.84 "Big Shoulders Display";letter-spacing:.005em;white-space:nowrap;color:transparent;-webkit-background-clip:text;background-clip:text;--zg:calc(var(--zh)*1.05);background-color:#131111;background-repeat:no-repeat;background-image:linear-gradient(rgb(239 233 226/.35),rgb(239 233 226/.2)),linear-gradient(to right,#131111 104px,transparent 340px,transparent 770px,#131111 988px),url(../../assets/photos/zon-glas.jpg);background-size:auto,auto,calc(var(--zg)*4/3) var(--zg);background-position:0 0,0 0,calc(var(--cx) - 53px - var(--zg)*2/3) calc(var(--nf)*.2 - var(--zh)*.625)}
+</style></head><body><img class="z" src="../../assets/photos/zon-hero.jpg"><div class="a"></div><div class="b"></div><div class="c"></div><h1 id="t">HUISSTIJL</h1></body></html>
+

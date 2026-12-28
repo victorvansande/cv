@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<!-- Het huisstijlboekje van Victor (41 bladen, A4 liggend). Maken: python3 tools/huisstijl.py, dat
+     maakt de PDF en de voorproef voor de portfolio. De stijl zelf staat in huisstijl.css (ook voor
+     andere projecten), dezelfde regels als tekst in huisstijl.md: samen aanpassen. -->
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Huisstijl</title><meta name="author" content="Victor Van Sande"><link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="huisstijl.css"><style>
+@page { size: 297mm 210mm; margin: 0; }
+html { scrollbar-gutter: auto; }
+body { background: none; font-size: 11.5pt; line-height: 1.5; }
+:root { --kolom: 6mm; --t-klein: 9.4pt; --t-ui: 10.6pt; --t-basis: 11.5pt; --t-kop: 13.7pt; --t-ondertitel: 19.2pt; }
+.blad { position: relative; width: 297.4mm; height: 210mm; overflow: hidden; background: var(--grond); color: var(--inkt); padding: 17mm 14.4mm 0 14mm; break-after: page; }
+.blad:last-child { break-after: auto; }
+.strook { position: absolute; inset: 0 0 auto; height: 54mm; overflow: hidden; }
+.strook img { width: 100%; height: 100%; object-fit: cover; }
+.strook + .kop { margin-top: 46mm; }
+.kop { min-height: 27mm; }
+.titel { font-size: 44pt; }
+.kop .titel { max-width: 88mm; }
+.titel.vrij { white-space: nowrap; }
+.kop > div .inleiding { margin-top: 2.2mm; max-width: 150mm; }
+.voet { position: absolute; left: 14mm; right: 14mm; bottom: 7.5mm; display: flex; justify-content: space-between; font-size: var(--t-klein); color: var(--gedempt); }
+.voet b { font-family: var(--f-titel); font-weight: 700; font-size: var(--t-basis); line-height: 1; color: var(--zacht); }
+.in { margin-top: 8mm; }
+.k2, .k3, .k4 { display: grid; gap: 6mm var(--kolom); }
+.k2 { grid-template-columns: 1fr 1fr; } .k3 { grid-template-columns: repeat(3, 1fr); } .k4 { grid-template-columns: repeat(4, 1fr); }
+.k12 { display: grid; grid-template-columns: 1fr 2fr; gap: 6mm var(--kolom); }
+.k21 { display: grid; grid-template-columns: 2fr 1fr; gap: 6mm var(--kolom); }
+.label { margin-bottom: 2.4mm; }
+.vak h3 { font-size: var(--t-basis); font-weight: 600; line-height: 1.3; }
+.vak p { color: var(--zacht); margin-top: .8mm; }
+.vak { border-top: 1px solid var(--lijn); padding-top: 3mm; }
+.nr { font-family: var(--f-titel); font-weight: 700; font-size: var(--t-kop); color: var(--accent); line-height: 1; margin-bottom: 1.4mm; display: block; }
+.regels li { padding: 1.9mm 0; border-bottom: 1px solid var(--lijn); color: var(--zacht); }
+.regels li:first-child { padding-top: 0; } .regels li:last-child { border-bottom: 0; }
+.regels b { color: var(--inkt); font-weight: 600; }
+.klein { font-size: var(--t-klein); color: var(--gedempt); line-height: 1.4; }
+.paneel { padding: 5mm 6mm; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; vertical-align: baseline; padding: 1.7mm 4mm 1.7mm 0; border-bottom: 1px solid var(--lijn); color: var(--zacht); font-weight: 400; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: var(--t-klein); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--zacht); padding-top: 0; }
+td:first-child { color: var(--inkt); font-weight: 600; }
+td:last-child, th:last-child { padding-right: 0; }
+.cijfer { font-variant-numeric: tabular-nums; }
+.hex { font-size: var(--t-klein); font-variant-numeric: tabular-nums; }
+svg.ico { width: 7mm; height: 7mm; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.d { color-scheme: dark; }
+
+/* het blad drukt smaller af dan 900 px, dus de brede opbouw vast */
+.blad .kop { display: grid; } .blad .kop > :last-child { margin-top: 0; }
+.in { margin-top: 9mm; }
+
+.inleiding, .vak p { text-wrap: pretty; } .kop .inleiding { text-wrap: balance; }
+
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.omslag { background: #131111; color: #efe9e2; }
+.omslag-beeld { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.omslag-voet { position: absolute; left: 14mm; right: 14mm; bottom: 14mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; color: #c9c1b8; font-size: var(--t-ui); }
+.omslag-voet .k-a { font-size: var(--t-kop); font-weight: 600; line-height: 1.25; color: #efe9e2; max-width: 60mm; }
+.omslag-voet .r { text-align: right; }
+.slot { background: #0e0c0d; } .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.slot .naam { position: absolute; left: 14mm; bottom: 14mm; color: #efe9e2; font-size: 20pt; } .slot .pil, .donker .pil, .omslag .pil { background: linear-gradient(90deg,#d75363,#e4865f 55%,#f0c27e); }
+.toc ul { margin-top: 2mm; } .toc li { display: flex; justify-content: space-between; color: var(--zacht); padding: .7mm 0; } .toc li span { font-variant-numeric: tabular-nums; color: var(--gedempt); }
+.toc { row-gap: 10mm; } .toc .vak { min-height: 40mm; }
+.p-eclips .nr { color: #c23a50; }
+.prin { row-gap: 10mm; } .prin .vak { min-height: 42mm; }
+.merkvak { height: 62mm; display: grid; place-items: center; border-radius: 3.2mm; } .merkvak img { width: 52mm; }
+.tegels { display: flex; align-items: flex-end; gap: 6mm; } .tegels img { flex: none; } .tegels p { margin-left: 4mm; max-width: 82mm; }
+.toon { height: 24mm; display: flex; align-items: center; color: var(--inkt) !important; margin: 0 !important; }
+.toon.trefwoorden { display: block; padding-top: 5mm; }
+.toon-regel { color: var(--zacht) !important; } .toon-regel p { margin: 0; }
+.pil.tus { margin: 0 .55em; flex: none; } .toon .pil.tus { width: 1.9mm; height: 2.76mm; }
+.lint { display: inline-flex; align-items: center; height: 11mm; padding: 0 4mm; background: var(--accent); color: var(--grond); font-family: var(--f-titel); font-weight: 800; text-transform: uppercase; font-size: 18.0pt; line-height: 1; white-space: nowrap; overflow: hidden; width: 85mm; border-radius: 1mm; }
+.lint .pil.tus { background: var(--grond); width: 2.6mm; height: 3.8mm; }
+.portret { height: 20mm; width: 13.75mm; object-fit: cover; object-position: 60% 40%; border-radius: 2.8mm; }
+.stap { margin: 0; padding: 0; list-style: none; counter-reset: s; } .stap li { counter-increment: s; position: relative; padding-left: 7mm; margin-bottom: 1.7mm; color: var(--zacht); }
+.stap[start="5"] { counter-reset: s 4; }
+.stap li::before { content: counter(s); position: absolute; left: 0; top: .1em; font-family: var(--f-titel); font-weight: 700; font-size: 14.4pt; line-height: 1.15; color: var(--accent); }
+.stap b { color: var(--inkt); font-weight: 600; } .groots li { margin-bottom: 3mm; }
+.rol { display: grid; grid-template-columns: 9mm 9mm 20mm 1fr; column-gap: 3mm; align-items: center; padding: 1.15mm 0; } .rol i { height: 6.6mm; border-radius: 1.06mm; outline: .2mm solid rgb(0 0 0/.12); outline-offset: -.2mm; } .rol b { font-weight: 600; } .rol span { color: var(--zacht); }
+.laag { min-height: 24mm; } .pals { margin-top: 5mm; }
+.pal .fo { height: 33mm; border-radius: 3.2mm; overflow: hidden; } .pal .fo img { width: 100%; height: 100%; object-fit: cover; }
+.pal h3 { font-size: var(--t-kop); font-weight: 600; margin: 2.6mm 0 0; line-height: 1.25; } .pal h3 + p { margin-bottom: 2.2mm; }
+.sc { padding: 3.4mm 4mm 3.2mm; border-radius: 1.6mm; margin-top: 2mm; } .sc .t { font-family: var(--f-titel); font-weight: 800; font-size: 23.1pt; line-height: 1; text-transform: uppercase; color: var(--accent); display: flex; justify-content: space-between; align-items: baseline; } .sc .t small { font: 500 8.6pt var(--f-tekst); text-transform: none; }
+.sc .z { color: var(--zacht); font-size: var(--t-klein); line-height: 1.35; margin-top: 1mm; } .sc .hexen { display: grid; grid-template-columns: 1fr 1fr; gap: .3mm 3mm; border-top: .26mm solid var(--lijn); margin-top: 1.8mm; padding-top: 1.6mm; font-size: 8.4pt; line-height: 1.45; } .sc .hexen span { display: flex; justify-content: space-between; color: var(--gedempt); font-variant-numeric: tabular-nums; } .sc .hexen b { font-weight: 500; color: var(--inkt); }
+.vast h3 { font-size: var(--t-kop); font-weight: 600; margin-top: 3mm; } .vast p { color: var(--zacht); margin-top: .6mm; } .vast .hex { color: var(--gedempt); margin-top: 1.6mm; line-height: 1.5; } .staal { height: 26mm; border-radius: 3.2mm; overflow: hidden; display: flex; } .staal i { flex: 1; }
+.duo { padding: 6mm 7mm 6.5mm; border-radius: 3.2mm; background: var(--grond); color: var(--inkt); outline: .26mm solid var(--lijn); outline-offset: -.26mm; } .duo .titel { font-size: 42pt; margin: 1.4mm 0 2.6mm; } .duo .label { margin: 0; } .duo p.tekst { margin-top: .8mm; } .duo .rij2 { border-top: .26mm solid var(--lijn); margin-top: 3mm; padding-top: 2.6mm; display: flex; justify-content: space-between; color: var(--gedempt); font-size: var(--t-ui); } .duo .kk { margin-top: 4mm; display: flex; gap: 2.1mm; }
+.lijnen { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 5mm; align-items: start; padding: 11mm 6mm !important; } .hulp { position: absolute; left: 0; right: 0; height: 0; border-top: .26mm dashed var(--accent); opacity: .6; } .lt { font-size: var(--t-ui); line-height: 1.32; color: var(--zacht); }
+.breek .vb { color: var(--inkt); font-size: var(--t-kop); font-weight: 600; line-height: 1.3; margin: 0; } .breek .vb span { color: var(--gedempt); font-weight: 400; font-size: var(--t-basis); } .breek h3 { margin-top: 3mm; } .breek { display: flex; flex-direction: column; }
+.raster { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--kolom); height: 11mm; } .raster i { background: color-mix(in oklab, var(--accent) 45%, var(--grond)); border-radius: 1.06mm; } .raster i.b { background: color-mix(in oklab, var(--accent) 16%, var(--grond)); }
+#stappen { display: flex; align-items: flex-end; gap: 2.1mm; flex-wrap: nowrap; } #stappen div { text-align: center; font-size: var(--t-klein); color: var(--gedempt); } #stappen i { display: block; background: var(--accent); margin: 0 auto 1mm; border-radius: .4mm; }
+.ruim td { padding-top: 1.25mm; padding-bottom: 1.25mm; }
+.hoeken { display: flex; justify-content: space-between; align-items: flex-end; } .hoeken i { display: block; background: color-mix(in oklab, var(--accent) 14%, var(--grond)); border: .4mm solid var(--accent); } .hoeken h3 { font-family: var(--f-titel); font-weight: 700; font-size: 16.8pt; line-height: 1; margin-top: 3.4mm; color: var(--accent); } .hoeken p { color: var(--zacht); max-width: 38mm; min-height: 10mm; line-height: 1.35; margin-top: 1mm; }
+.blad .paneel .rij { padding: 3.6mm 0; } .blad .paneel .rij:first-child { padding-top: 1mm; } .blad .paneel .rij:last-child { padding-bottom: 1mm; } .rij .trefwoorden { margin-top: 1mm; }
+.glasbeeld { width: 100%; border-radius: 3.2mm; }
+.kn td { vertical-align: middle; padding-top: 1.7mm; padding-bottom: 1.7mm; }
+.icos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin: 4mm 0 3.4mm; color: var(--accent); width: 60mm; } .icos svg { width: 9mm; height: 9mm; stroke-width: .9; }
+.demo { min-height: 8mm; color: var(--inkt); } .demo i { width: 9.5mm; height: 5.3mm; border-radius: 2.65mm; } .demo i::after { width: 3.7mm; height: 3.7mm; left: .8mm; top: .8mm; border-radius: 1.85mm; } .demo i.aan { background: #c23a50; } .demo i.aan::after { transform: translateX(4.2mm); }
+.blokjes { margin: 3.4mm 0 2.6mm; } .blokjes span { display: flex; gap: 1.06mm; } .blokjes i { width: 7mm; height: 2.6mm; border-radius: .53mm; background: color-mix(in oklab, var(--accent) calc(55% + var(--k) * 11%), var(--grond)); } .blokjes .leeg { background: none; border: .26mm solid color-mix(in srgb, var(--inkt) 28%, transparent); }
+.contact { display: grid; gap: 2.1mm; } .contact div { display: flex; gap: 2.1mm; } .contact img { height: 100%; object-fit: cover; border-radius: 1mm; }
+.curven { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 5mm; margin-top: 2.4mm; } .curven svg { width: 100%; height: 16mm; display: block; overflow: visible; } .curven b { font-weight: 600; font-size: var(--t-ui); display: block; line-height: 1.2; margin-top: 1.2mm; } .curven span { font-size: var(--t-klein); color: var(--gedempt); font-variant-numeric: tabular-nums; line-height: 1.3; display: block; }
+.groot { font-family: var(--f-titel); font-weight: 800; font-size: 36pt; line-height: 1; color: var(--accent) !important; margin: .5mm 0 2mm !important; }
+.gsms { display: flex; justify-content: center; } .gsm { position: relative; width: 58mm; height: 112mm; border-radius: 8mm; overflow: hidden; border: 1.1mm solid #1b1612; background: var(--grond); font-size: 7.4pt; } .gs-top { height: 9mm; padding: 1.4mm 4.4mm 0; display: flex; align-items: center; justify-content: space-between; } .gs-top .naam { font-size: 10pt; } .zon { width: 2.8mm; height: 2.8mm; border-radius: 50%; background: var(--accent); } .gsm > img { width: 100%; height: 22.4mm; object-fit: cover; } .gs-t { font-family: var(--f-titel); font-weight: 800; font-size: 20pt; line-height: 1; text-transform: uppercase; color: var(--accent); padding: 3mm 4mm 1.6mm; } .gs-r { margin: 0 4mm; padding: 1.7mm 0; border-bottom: .2mm solid var(--lijn); display: flex; flex-wrap: wrap; justify-content: space-between; } .gs-r b { font-weight: 600; font-size: 8.4pt; } .gs-r span { color: var(--accent); font-weight: 600; } .gs-r p { width: 100%; color: var(--zacht); } .gs-r:nth-of-type(4) { border: 0; }
+.gs-veeg { display: flex; gap: 2mm; margin: 2.4mm 0 0 4mm; -webkit-mask-image: linear-gradient(90deg,#000 78%,transparent); mask-image: linear-gradient(90deg,#000 78%,transparent); } .gs-veeg i { flex: none; width: 38mm; height: 21mm; border-radius: 2mm; background: color-mix(in oklab, var(--accent) 16%, var(--grond)); }
+.gs-balk { position: absolute; left: 0; right: 0; bottom: 0; height: 13mm; padding-bottom: 2.4mm; display: flex; justify-content: space-around; align-items: center; background: color-mix(in srgb, var(--grond) 94%, #000 0%); border-top: .2mm solid var(--lijn); color: var(--gedempt); } .gs-balk svg { width: 4.4mm; height: 4.4mm; stroke-width: 1; } .gs-balk .aan { color: var(--accent); } .gs-balk .aan path:first-child { fill: color-mix(in srgb, currentColor 22%, transparent); }
+.papier { display: grid; grid-template-columns: 58mm repeat(3, 1fr); gap: 8mm; } .kaart { position: relative; width: 58mm; height: 37.5mm; overflow: hidden; border-radius: .6mm; margin-bottom: 4mm; box-shadow: 0 1.2mm 3.4mm -1mm rgb(0 0 0/.35); } .kaart p { font-size: 6.4pt; line-height: 1.45; } .kaart .naam { position: absolute; left: 5mm; font-size: 15pt; } .kaart.donker { color: #efe9e2; background: #131111; } .kaart.donker img { position: absolute; inset: -4mm; width: 66mm; height: 45.5mm; max-width: none; object-fit: cover; object-position: 50% 58%; } .kaart.donker .naam { bottom: 9mm; } .kaart.donker p { position: absolute; left: 5mm; bottom: 4.4mm; } .kaart.licht { background: #fbf9f6; color: #1b1612; } .kaart.licht .naam { top: 5mm; } .kaart.licht p { position: absolute; left: 5mm; bottom: 4.6mm; color: #4d453d; } .qr { position: absolute; right: 5mm; bottom: 5mm; width: 9.6mm; height: 9.6mm; color: #1b1612; }
+.toont td { width: 50%; } .toont td:first-child { font-weight: 500; } .toont td:last-child { color: var(--gedempt); }
+.weg ul { margin-top: 2mm; } .weg li { color: var(--zacht); padding: 1.2mm 0 1.2mm 4mm; position: relative; line-height: 1.4; } .weg li::before { content: ""; position: absolute; left: 0; top: 2.95mm; width: 2mm; height: .4mm; background: var(--accent); }
+.pak li b { display: inline; }
+
+/* de hoogte van het blad benutten */
+.prin { row-gap: 13mm; margin-top: 12mm; } .prin .vak { min-height: 52mm; }
+.toc { margin-top: 11mm; row-gap: 11mm; } .toc .vak { min-height: 48mm; } .toc li { padding: 1mm 0; }
+.merkvak { height: 78mm; } .merkvak img { width: 62mm; } .tegels { margin-top: 4mm; }
+.pillen { row-gap: 9mm; } .toon { height: 28mm; }
+.pal .fo { height: 46mm; } .sc { margin-top: 2.6mm; padding: 4mm 4mm 3.8mm; } .sc .hexen { line-height: 1.6; }
+.vast .staal { height: 42mm; }
+.duo { padding: 9mm 9mm 9.5mm; } .duo .titel { font-size: 54pt; } .duo .rij2 { margin-top: 5mm; padding-top: 4mm; } .duo .kk { margin-top: 6mm; }
+#maten td { padding-top: 2.7mm; padding-bottom: 2.7mm; }
+.lijnen { padding: 14mm 6mm !important; }
+.hoeken { zoom: 1.18; } .hoeken p { zoom: .85; max-width: 46mm; }
+.blad .paneel .rij { padding: 5.4mm 0; } .blad .paneel .rij:first-child { padding-top: 2mm; } .blad .paneel .rij:last-child { padding-bottom: 2mm; }
+.groot { font-size: 50pt; margin: 2mm 0 4mm !important; } .iedereen { row-gap: 13mm !important; margin-top: 12mm; }
+.gsms { zoom: 1.14; } .gsmblad .k2 { row-gap: 9mm; }
+.toont td { padding-top: 3.1mm; padding-bottom: 3.1mm; } .taal .regels li { padding: 2.6mm 0; }
+.weg li { padding-top: 1.7mm; padding-bottom: 1.7mm; } .weg li::before { top: 3.75mm; }
+.kn .link { display: inline-block; }
+.icos { grid-template-columns: repeat(6, 8mm); justify-content: space-between; width: auto; gap: 0; } .icos svg { width: 8mm; height: 8mm; }
+.contactblad .in { margin-top: 5mm; }
+.kaart.donker::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(19 17 17/.1), rgb(19 17 17/.62)); } .kaart.donker > :not(img) { z-index: 1; }
+
+.k12 { grid-template-columns: calc((100% - 12mm) / 3) minmax(0, 1fr); } .k21 { grid-template-columns: minmax(0, 1fr) calc((100% - 12mm) / 3); }
+.blad .paneel .rij { grid-template-columns: calc((100% + 12mm + 6mm) / 3 - 6mm - 6mm) minmax(0, 1fr); }
+.lint { font-size: 17pt; } .portret { height: 12.1mm; width: 8.3mm; border-radius: 1.7mm; margin-left: 2.6mm; object-position: 50% 30%; }
+.lijnen { padding: 21mm 8mm !important; align-content: center; column-gap: 9.5mm; } .lt { font-size: 14.6pt; max-width: 80mm; }
+.stapel { display: grid; gap: 7mm; align-content: start; }
+#stappen { zoom: 1.35; }
+.hoeken p { min-height: 13mm; }
+.gs-veeg i { background: #c5e6d8; } .gs-balk span { display: grid; justify-items: center; gap: .5mm; } .gs-balk small { font-size: 5.4pt; line-height: 1; }
+.iedereen .vak { min-height: 56mm; }
+.groots { font-size: var(--t-basis); } .groots li { margin-bottom: 4mm; }
+.slot::after { content: ""; position: absolute; inset: 70% 0 0; background: linear-gradient(rgb(19 17 17/0), rgb(19 17 17/.7)); } .slot .naam { z-index: 1; }
+.lt { font-size: var(--t-kop); max-width: 62mm; } .lijnen { padding: 18mm 8mm !important; }
+.lijnen { align-content: start; padding: 23mm 8mm 14mm !important; }
+
+/* merk en beeld */
+.m { display: flex; gap: calc(var(--h) * .1875); height: var(--h); color: var(--vk, var(--inkt)); } .m svg { flex: none; height: 100%; width: auto; } .m i { flex: none; height: 100%; aspect-ratio: 11 / 16; border-radius: calc(var(--h) * .14); overflow: hidden; } .m img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.groot-merk { position: absolute; left: 14mm; top: 66mm; width: 283.4mm; height: 144mm; }
+.vol-merk .kop { min-height: 0; } .vol-merk .voet span { visibility: hidden; } .vol-merk .voet b { color: #fff3e6; } .vol-merk .voet { z-index: 2; }
+.paren { margin-top: 3mm; row-gap: 5mm; } .paar { position: relative; height: 46mm; border-radius: 3.2mm; overflow: hidden; } .paar .m { --h: 58mm; position: absolute; left: 5mm; top: 5mm; }
+.paren p { display: flex; justify-content: space-between; margin-top: 1.4mm; font-size: var(--t-klein); color: var(--gedempt); font-variant-numeric: tabular-nums; } .paren b { color: var(--inkt); font-weight: 600; }
+.paar-uit { margin-top: 6mm; }
+.volbeeld { --grond: #131111; --inkt: #fff3e6; --zacht: #f3e3d3; --gedempt: #e6d3c1; --accent: #fff3e6; } .volbeeld .vb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .volbeeld .vb + .kop::before { content: ""; position: absolute; inset: -45mm -14.4mm -19mm -14mm; z-index: -1; background: linear-gradient(rgb(16 9 7/0), rgb(16 9 7/.05) 12%, rgb(16 9 7/.22) 28%, rgb(16 9 7/.5) 48%, rgb(16 9 7/.7) 70%, rgb(16 9 7/.74)); } .volbeeld { isolation: isolate; } .volbeeld .kop { z-index: 1; position: absolute; left: 14mm; right: 14.4mm; bottom: 19mm; min-height: 0; } .volbeeld .voet { z-index: 1; } .volbeeld .voet b { color: var(--gedempt); }
+.vensters, .opfoto { margin-top: 4mm; } .vensters img, .opfoto img { width: 100%; display: block; border-radius: 3.2mm; } .vensters img { height: 60mm; object-fit: cover; } .opfoto img { height: 40mm; object-fit: cover; } .vensters h3 { font-size: var(--t-basis); font-weight: 600; margin-top: 3mm; line-height: 1.3; } .vensters p { color: var(--zacht); margin-top: .8mm; text-wrap: pretty; }
+.venster-uit { margin-top: 7mm; } .opfoto { gap: 5mm var(--kolom); }
+.gebruik { display: grid; grid-template-columns: 66mm 96mm 40mm minmax(0, 1fr); gap: 0 5mm; margin-top: 6mm; }
+.gebruik figure { margin: 0; } .gebruik img { display: block; width: 100%; border-radius: 1mm; box-shadow: 0 1.6mm 5mm -1.6mm rgb(0 0 0/.4); } .gebruik .tel { border-radius: 6mm; } .gebruik figcaption { margin-top: 2mm; font-size: var(--t-klein); color: var(--gedempt); line-height: 1.35; } .gebruik figcaption b { color: var(--inkt); font-weight: 600; } .gebruik div { display: grid; gap: 4mm; align-content: start; }
+.slot .naam .pil { background: currentColor; } /* op een foto in één kleur */
+.volbeeld[data-n="Gloed"] .vb + .kop::before { top: -25mm; } /* niet over het logo */
+/* knoppen: de maten komen uit de kit, hier enkel de vaste standen */
+.knop.aan { color: var(--grond); } .knop.aan::before { width: 100%; opacity: 1; } .knop.aan .teken { color: inherit; } .knop.focus { outline: 2px solid var(--accent); outline-offset: 3px; }
+.blad .d .knop { background-color: color-mix(in srgb, var(--inkt) 12%, transparent); } .blad .d .knop::before { --k1: transparent; --k2: rgb(255 255 255 / .28); }
+.kern { margin-top: 6mm; row-gap: 8mm; } .kt { height: 34mm; display: flex; align-items: center; gap: 5mm; overflow: hidden; } .kt + h3 { margin-top: 1mm; }
+.kt-a { font: 800 74pt/1 var(--f-titel); text-transform: none; color: var(--accent); } .kt-b { font: 400 60pt/1 var(--f-tekst); }
+.kt-maten { flex-direction: column; align-items: stretch; justify-content: center; gap: 1mm; } .kt-maten span { line-height: 1.25; color: var(--inkt); display: flex; justify-content: space-between; align-items: baseline; } .kt-maten small { font-size: var(--t-klein); color: var(--gedempt); font-weight: 400; } .kt-rood { gap: 0; align-items: center; } .kt-rood i { flex: 1; height: 22mm; } .kt-rood i:first-child { border-radius: 12px 0 0 12px; } .kt-rood i:last-child { flex: 2; border-radius: 0 12px 12px 0; }
+.kt-hoek { align-items: flex-end; gap: 4mm; padding-bottom: 3mm; } .kt-hoek i { background: color-mix(in oklab, var(--accent) 12%, var(--grond)); border: 1px solid var(--accent); }
+.kt-glas img, .ad img { width: 100%; height: 26mm; object-fit: cover; border-radius: 12px; }
+.blad .toc { row-gap: 5.5mm; margin-top: 7mm; } .blad .toc .vak { min-height: 0; padding-top: 2.4mm; display: grid; grid-template-columns: 7mm 1fr; align-items: baseline; align-content: start; } .toc .nr { margin: 0; } .toc ul { grid-column: 1 / -1; margin-top: 1mm; } .toc li { padding: .15mm 0; }
+.titels .paneel { margin-top: 3.6mm; padding: 5mm 7mm 0; } .mt { display: grid; grid-template-columns: 50mm 1fr; column-gap: 5mm; align-items: start; height: 21mm; } .mt:last-child { height: 25.5mm; } .mt p { margin: 0; } .mt .titel { color: var(--accent); } .mt > :last-child { font-size: var(--t-ui); line-height: 1.4; } .mt b { color: var(--inkt); font-weight: 600; }
+.hoeken .bij h3 { color: var(--gedempt); } .hoeken .bij i { border-color: var(--gedempt); background: color-mix(in oklab, var(--gedempt) 12%, var(--grond)); }
+.ad { min-height: 30mm; display: flex; align-items: center; gap: 8px; margin: 0 0 1mm !important; } .laag2 { min-height: 20mm; } .keuze { display: inline-flex; align-items: center; } .blad .kruisje.aan.aan.aan { background-color: color-mix(in srgb, var(--inkt) 24%, transparent); } .kaartje { flex: 1; padding: 4mm 5mm; color: var(--inkt); } .kaartje b { display: flex; justify-content: space-between; font-weight: 600; font-size: var(--t-kop); } .kaartje .pijl { color: var(--accent); }
+.verloop { display: flex; gap: 2.1mm; margin: 5mm 0 3mm; } .verloop i { flex: 1; height: 11.6mm; border-radius: 6px; background: linear-gradient(90deg, rgb(0 0 0 / .24), transparent) var(--accent); } .verloop .d { background: linear-gradient(90deg, transparent, rgb(255 255 255 / .28)) #e8663c; } .verloop .e { background: linear-gradient(90deg, #c23a50, #b04e39 55%, #975d22); }
+.eigen { font-size: 19pt; color: var(--accent) !important; letter-spacing: .12em; line-height: 1.2; margin-top: 2.4mm !important; }
+.st { height: 34mm; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 8mm; margin-bottom: 3mm; } .st p { margin: 0; } .st .waarom { margin-top: 2.6mm; font-size: var(--t-ui); color: var(--gedempt); } .st .gelukt { color: var(--inkt); }
+.gegevens .klein { margin-top: .4mm; } .gegevens .tabel { margin-top: 4mm; font-size: var(--t-basis); } .gegevens .grafiek { margin-top: 5mm; font-size: var(--t-ui); }
+#maten td { vertical-align: middle; padding-top: 2.1mm; padding-bottom: 2.1mm; }
+/* de pil exact zo hoog als een hoofdletter: een browser rondt elk vlak af op hele pixels en letters niet.
+   Daarom is het vlak twee pixels groter dan de pil en knipt clip-path de juiste vorm eruit. */
+.pil, .trefwoorden span::before { box-sizing: content-box; padding: 2px; margin-top: -2px; margin-bottom: -2px; border-radius: 0; clip-path: inset(2px round calc(var(--pil-h) * .14)); background-origin: content-box; }
+.pil { margin-left: calc(.3em - 2px); margin-right: -2px; }
+.trefwoorden span::before { margin-left: -2px; margin-right: calc(.45em - 2px); }
+.pil.tus { margin: -2px calc(.55em - 2px); } .toon .pil.tus { --pil-h: 2.76mm; width: calc(var(--pil-h) * 11 / 16); height: var(--pil-h); } .lint .pil.tus { --pil-h: 3.8mm; width: calc(var(--pil-h) * 11 / 16); height: var(--pil-h); }
+</style></head><body>
+<section class="blad omslag" data-g><img class="omslag-beeld" src="beeld/omslag.jpg" alt=""><h1 class="vh">Huisstijl</h1>
+  <div class="omslag-voet"><p class="k-a">Een beeldtaal om op verder te bouwen</p><p>Kleuren, letters, vormen, beweging en toon, met de exacte maten en de reden erachter.</p><p class="r">Victor Van Sande<br>December 2026</p></div>
+</section>
+
+<section class="blad p-huis" data-n="De kern">
+  <div class="kop"><h2 class="titel">De kern</h2><div><p class="ondertitel">Met deze zes dingen kom je er al</p>
+  <p class="inleiding">Wie enkel dit blad volgt, maakt iets wat bij de stijl hoort. Al de rest van het boekje is naslag: daar staan de precieze maten, de uitzonderingen en de reden achter elke keuze.</p></div></div>
+  <div class="k3 kern">
+    <div class="vak"><div class="kt"><span class="kt-a">Aa</span><span class="kt-b">Aa</span></div><h3>Twee letters</h3><p>Big Shoulders voor titels en grote cijfers, Familjen Grotesk voor al de rest.</p></div>
+    <div class="vak"><div class="kt kt-maten"><span style="font-size:19px;font-weight:600">Een kop <small>19 px</small></span><span style="font-size:16px">Lopende tekst <small>16 px</small></span><span style="font-size:14.5px">Knop, menu en uitleg <small>14,5 px</small></span><span style="font-size:13px">Datum en bijschrift <small>13 px</small></span></div><h3>Vier tekstmaten</h3><p>Daarboven staan enkel nog een ondertitel (28 px) en een titel (84 px).</p></div>
+    <div class="vak"><div class="kt kt-rood"><i style="background:#c23a50"></i><i style="background:#d75363"></i><i style="background:linear-gradient(90deg,#c23a50,#d8734d 55%,#dfa050)"></i></div><h3>Eén huisrood</h3><p>Karmijn, in licht en in donker, met het goud van het logo ernaast. Het staat in alles wat bij geen foto hoort.</p></div>
+    <div class="vak"><div class="kt kt-hoek"><i style="border-radius:6px;width:16mm;height:9mm"></i><i style="border-radius:12px;width:26mm;height:17mm"></i><i style="border-radius:16px;flex:1;height:26mm"></i></div><h3>Drie hoeken</h3><p>6 px voor een knop, 12 px voor een foto of een vlak, 16 px voor een venster.</p></div>
+    <div class="vak"><div class="kt"><span class="knop "><span>Bekijk meer</span><svg class="knop-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><span class="knop aan"><span>Bekijk meer</span><svg class="knop-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div><h3>Eén knop</h3><p>Een vlak in een diepere toon van de grond, met rechts de pil uit het logo. Bij aanwijzen vult ze de knop.</p></div>
+    <div class="vak"><div class="kt kt-glas"><img src="beeld/glasknop.jpg" alt="Een knop van glas over een foto"></div><h3>Eén soort glas</h3><p>Voor alles wat over de pagina zweeft. Weinig vervaging, veel verzadiging, zonder rand of gloed.</p></div>
+  </div>
+</section>
+
+<section class="blad p-eclips" data-n="Inhoud">
+  <div class="kop"><h2 class="titel">In dit boekje</h2><div><p class="ondertitel">Een beeldtaal voor elk volgend project</p>
+  <p class="inleiding">Deze huisstijl groeide in 2026, keuze per keuze, aan een website en een reeks visitekaartjes. Alles wat enkel daarover ging, is weggelaten. Wat overblijft, is de beeldtaal: ze past op een site, een app, een document of een kaartje.</p></div></div>
+  <div class="k3 in toc">
+    <div class="vak"><span class="nr">1</span><h3>Basis</h3><ul data-toc="De kern|Principes|Het logo|Het pilletje"></ul></div>
+    <div class="vak"><span class="nr">2</span><h3>Merk en beeld</h3><ul data-toc="Foto in de pil|Twee kleuren|Scherpstellen|Het venster|Gloed|Logo op foto|In gebruik"></ul></div>
+    <div class="vak"><span class="nr">3</span><h3>Kleur</h3><ul data-toc="Kleur uit beeld|Paletten|Meer paletten|Vaste kleuren|Licht en donker"></ul></div>
+    <div class="vak"><span class="nr">4</span><h3>Letters</h3><ul data-toc="Twee letters|Lettermaten|De titel|Op één lijn"></ul></div>
+    <div class="vak"><span class="nr">5</span><h3>Vorm</h3><ul data-toc="Raster en ruimte|Hoeken en lijnen|Rustig vlak|Helder glas"></ul></div>
+    <div class="vak"><span class="nr">6</span><h3>Onderdelen</h3><ul data-toc="Knoppen|Andere knoppen|Iconen en labels|Fotografie"></ul></div>
+    <div class="vak"><span class="nr">7</span><h3>Staten en gegevens</h3><ul data-toc="Zonder foto|Staten|Tabel en grafiek"></ul></div>
+    <div class="vak"><span class="nr">8</span><h3>Gedrag</h3><ul data-toc="Beweging|Voor iedereen|Op een gsm"></ul></div>
+    <div class="vak"><span class="nr">9</span><h3>Toepassen</h3><ul data-toc="Op papier|Taal en toon|Weggelaten|Aan de slag"></ul></div>
+  </div>
+</section>
+
+<section class="blad p-eclips" data-n="Principes">
+  <div class="kop"><h2 class="titel">Principes</h2><div><p class="ondertitel">Minimaal, warm en tot in het detail afgewerkt</p>
+  <p class="inleiding">Deze acht principes gaan voor op elke maat in dit boekje. Twijfel je over iets wat er niet in staat, dan geven zij doorgaans het antwoord.</p></div></div>
+  <div class="k4 in prin">
+    <div class="vak"><span class="nr">01</span><h3>Rust eerst</h3><p>Een effect dat enkel opvalt om op te vallen, gaat eruit. Verfijnen levert meer op dan toevoegen.</p></div>
+    <div class="vak"><span class="nr">02</span><h3>Kleur uit eigen beeld</h3><p>Elk palet begint bij de foto van het hoofdstuk, wat ervoor zorgt dat beeld en kleur altijd bij elkaar horen.</p></div>
+    <div class="vak"><span class="nr">03</span><h3>Beweging is een antwoord</h3><p>Een animatie belooft een actie. Wat niet klikbaar is, beweegt dus niet, en bijna niets start vanzelf.</p></div>
+    <div class="vak"><span class="nr">04</span><h3>Eén regel, overal</h3><p>Wat hetzelfde is, ziet er hetzelfde uit en doet hetzelfde. Een uitzondering bestaat enkel met een reden.</p></div>
+    <div class="vak"><span class="nr">05</span><h3>Alles kleurt mee</h3><p>Knoppen, lijnen, iconen en balken nemen de kleur over van het hoofdstuk in beeld.</p></div>
+    <div class="vak"><span class="nr">06</span><h3>Elk gegeven één keer</h3><p>Dezelfde informatie staat nergens dubbel. Dit houdt een pagina kort, zonder dat er iets verdwijnt.</p></div>
+    <div class="vak"><span class="nr">07</span><h3>Een plaats met een reden</h3><p>Een logo, een code of een knop staat op een lijn die ergens uit volgt, zoals de rand van een foto of de onderlijn van een titel.</p></div>
+    <div class="vak"><span class="nr">08</span><h3>Eerst tonen, dan kiezen</h3><p>Leg opties naast elkaar op het echte ontwerp, in licht en donker en op een echt toestel. In woorden beschrijven volstaat zelden.</p></div>
+  </div>
+</section>
+
+<section class="blad p-eclips" data-n="Het logo">
+  <div class="kop"><h2 class="titel">Het logo</h2><div><p class="ondertitel">Een V in de titelletter, met een pilletje ernaast</p>
+  <p class="inleiding">De V staat in Big Shoulders, extra vet. Het pilletje is even hoog en draagt in rust het verloop van karmijn naar goud. Groot gezet mag er een foto in, zoals verderop staat.</p></div></div>
+  <div class="k21 in" style="gap:6mm">
+    <div class="k2" style="gap:6mm">
+      <div class="merkvak" style="background:#0c0a0a"><img src="logo/logo-op-donker.svg" alt=""></div>
+      <div class="merkvak" style="background:#f6f1ea"><img src="logo/logo-op-licht.svg" alt=""></div>
+      <div class="tegels" style="grid-column:1/-1"><img src="logo/logo-tegel.svg" alt="" style="width:26mm"><img src="logo/logo-tegel.svg" alt="" style="width:15mm"><img src="logo/logo-tegel.svg" alt="" style="width:8.5mm"><img src="logo/logo-tegel.svg" alt="" style="width:4.2mm">
+      <p class="klein">Als icoon staat het merk op bijna zwart. In een tabblad vult het 62,5 % van de hoogte, met de randen op hele pixels. Voor het beginscherm van een gsm is er een vierkante versie met meer rand, want sommige toestellen knippen er een cirkel uit.</p></div>
+    </div>
+    <ul class="regels">
+      <li><b>Verhouding.</b> Het pilletje is 11 op 16, met hoeken van 14 % van de hoogte.</li>
+      <li><b>Afstand.</b> Tussen de V en het pilletje staat 3/16 van de hoogte.</li>
+      <li><b>Kleur van de V.</b> Inkt: <span class="hex">#ece8e2</span> op donker, <span class="hex">#1b1612</span> op licht.</li>
+      <li><b>Verloop op donker.</b> <span class="hex">#d75363</span>, <span class="hex">#e4865f</span> op 55 %, <span class="hex">#f0c27e</span>.</li>
+      <li><b>Verloop op licht.</b> <span class="hex">#c23a50</span>, <span class="hex">#d8734d</span> op 55 %, <span class="hex">#dfa050</span>.</li>
+      <li><b>In één kleur.</b> Op een foto krijgen de V en de pil dezelfde lichte tint, <span class="hex">#fff3e6</span>.</li>
+      <li><b>Stil.</b> Het logo beweegt nooit en opent niets.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blad p-eclips" data-n="Het pilletje">
+  <div class="kop"><h2 class="titel">Het pilletje</h2><div><p class="ondertitel">Eén kleine vorm die overal terugkomt</p>
+  <p class="inleiding">Los van de V is het pilletje het herkenbaarste teken van de stijl. Het werkt als logo, als opsommingsteken en als scheiding, zolang het spaarzaam blijft en overal dezelfde vorm heeft.</p></div></div>
+  <div class="k3 in pillen">
+    <div class="vak"><p class="toon"><span class="naam" style="font-size:28.0pt">Naam<span class="pil"></span></span></p><h3>Vlak na een naam</h3><p>Zo hoog als een hoofdletter, in het verloop. Altijd erna, nooit ervoor.</p></div>
+    <div class="vak"><p class="toon trefwoorden" style="font-size:12.3pt"><span>Fotografie</span> <span>Ontwerp</span> <span>Druk</span> <span>Papier</span></p><h3>Voor een trefwoord</h3><p>In het accent van het hoofdstuk. De ruimte na een woord is dubbel zo groot als die na zijn pilletje, zodat je ziet wat samenhoort.</p></div>
+    <div class="vak"><p class="toon" style="font-size:12.3pt;font-weight:600">Eerste feit<span class="pil tus"></span>Tweede feit</p><h3>Tussen twee feiten</h3><p>Precies in het midden. Breekt de regel daar, dan valt het pilletje weg en begint het tweede feit op een nieuwe regel.</p></div>
+    <div class="vak"><p class="toon"><span class="lint">Tot binnenkort<span class="pil tus"></span>Tot binnenkort<span class="pil tus"></span></span></p><h3>Op een lint</h3><p>In de kleur van de grond, tussen de herhalingen van een zin.</p></div>
+    <div class="vak"><div class="toon"><span class="naam" style="font-size:44pt">Naam</span><img class="portret" src="beeld/portret.jpg" alt="Hond"></div><h3>Als vorm voor een portret</h3><p>Even hoog als de letters ernaast, met dezelfde hoeken van 14 %. Bij een klik groeit dezelfde vorm, zonder extra kader.</p></div>
+    <div class="vak"><div class="toon toon-regel"><p>Gewone opsommingen, bijschriften en labels houden hun puntje. Staat het pilletje overal, dan valt het logo niet meer op.</p></div><h3>Klein blijft het hierbij</h3><p>Nooit als status, als knop of als versiering in een hoek. Groot is de pil een kader voor beeld, zie de volgende bladen.</p></div>
+  </div>
+</section>
+
+<section class="blad merkblad vol-merk" data-n="Foto in de pil" style="--grond:#f0c48c;--inkt:#1f3a28;--zacht:#28402e;--gedempt:#3b4c34;--accent:#1f3a28">
+  <div class="kop"><h2 class="titel">Foto in de pil</h2><div><p class="ondertitel">Groot gezet wordt het logo een kader voor eigen beeld</p>
+  <p class="inleiding">Het verloop maakt dan plaats voor een foto. De V en de grond nemen elk een kleur uit dat beeld over, zodat alles samen als één geheel leest. Het logo mag daarbij van het blad lopen.</p></div></div>
+  <svg class="groot-merk" viewBox="0 0 2119 1077" role="img" aria-label="Het logo, groot, met een zonsondergang in de pil"><defs><clipPath id="gp"><rect x="1157" width="1100" height="1600" rx="224"/></clipPath></defs><path fill="#1f3a28" d="M216 1600 0 0h267l110 824 24 548h55l24-548L590 0h267L641 1600z"/><image href="../../assets/photos/drone-zonsondergang-kampeerveld.jpg" x="1157" y="0" width="1100" height="1600" preserveAspectRatio="xMidYMin slice" clip-path="url(#gp)"/></svg>
+</section>
+
+<section class="blad basis" data-n="Twee kleuren">
+  <div class="kop laag"><h2 class="titel">Twee kleuren</h2><div><p class="ondertitel">Eén voor de V, één voor de grond, beide uit de foto</p>
+  <p class="inleiding">Eén van de twee is altijd diep en de andere licht. De V mag wat voller zijn dan in het beeld zelf, want ze moet van ver leesbaar blijven. Het cijfer is het contrast tussen beide.</p></div></div>
+  <div class="k3 paren" id="paren"></div>
+  <div class="k4 paar-uit">
+    <div class="vak"><h3>De V heel</h3><p>Aan de bovenkant en de linkerkant blijft de V altijd volledig in beeld.</p></div>
+    <div class="vak"><h3>Van het blad</h3><p>Rechts en onderaan mag het logo weglopen, zolang je de pil nog als pil herkent.</p></div>
+    <div class="vak"><h3>Het beeld</h3><p>Kies een foto die ook staand en half afgesneden werkt, met het onderwerp bovenaan links.</p></div>
+    <div class="vak"><h3>De maat</h3><p>Vanaf ongeveer 20 mm of 80 px hoog. Kleiner zie je de foto niet meer en blijft het verloop.</p></div>
+  </div>
+</section>
+
+<section class="blad volbeeld" data-n="Scherpstellen">
+  <img class="vb" src="beeld/m-scherp.jpg" alt="Zonsverduistering, wazig, met een scherp stuk in de vorm van de pil">
+  <div class="kop"><h2 class="titel">Scherpstellen</h2><div><p class="ondertitel">De pil als zoeker over een wazig beeld</p>
+  <p class="inleiding">Alles is wazig, behalve wat in de pil valt. Het oog gaat daardoor vanzelf naar één plek, zonder pijl, rand of extra kleur. Dit is het sterkste beeld van de stijl, dus het staat hoogstens één keer in een ontwerp.</p></div></div>
+</section>
+
+<section class="blad" data-n="Het venster" style="--grond:#f3e6d3;--inkt:#221915;--zacht:#51443a;--gedempt:#6f6054;--lijn:#dccab1;--accent:#8a5624">
+  <div class="kop laag"><h2 class="titel">Het venster</h2><div><p class="ondertitel">Dezelfde vorm maakt scherp, of maakt net wazig</p>
+  <p class="inleiding">Het werkt over een foto en over een woord. Omgekeerd kan ook: dan blijft de foto scherp en wordt de pil een matte plek waar een korte tekst op past.</p></div></div>
+  <div class="k3 vensters">
+    <div><img src="beeld/m-b-foto.jpg" alt="Wazige stationshal, met één boogvenster scherp in de pil"><h3>Over een foto</h3><p>De pil ligt op het onderwerp zelf, 40 tot 70 % zo hoog als het beeld. De randen van de pil blijven zonder lijn of schaduw.</p></div>
+    <div><img src="beeld/m-b-woord.jpg" alt="Wazige woorden, scherp in de pil"><h3>Over een woord</h3><p>De grond in de pil is exact die eromheen, met een zachte schaduw. De pil bedekt beide regels en de volle hoogte van de letters.</p></div>
+    <div><img src="beeld/m-b-om.jpg" alt="Scherpe foto van een strand met een matte pil waar tekst op staat"><h3>Omgekeerd</h3><p>Het glas van de menu’s, in de vorm van de pil. Voor een titel en hoogstens drie regels, op een rustig deel van de foto.</p></div>
+  </div>
+  <div class="k12 venster-uit">
+    <div class="vak"><h3>Altijd ook leesbaar</h3><p>Een wazig woord is een beeld. Zet dezelfde naam of titel daarom nog eens gewoon leesbaar, kleiner en op een rustige plek.</p></div>
+    <div class="vak"><table><tr><th style="width:27%">Maat</th><th style="width:37%">Foto</th><th>Woord</th></tr>
+      <tr><td>Waas</td><td>7 % van de kortste kant</td><td>8 % van de lettergrootte</td></tr>
+      <tr><td>Kleur van het wazige deel</td><td>saturate(1.6) brightness(1.1)</td><td>85 % dekking</td></tr>
+      <tr><td>Korrel</td><td>fijn, enkel over het wazige deel</td><td>geen</td></tr></table></div>
+  </div>
+</section>
+
+<section class="blad volbeeld" data-n="Gloed">
+  <img class="vb" src="beeld/m-gloed.jpg" alt="Een zonsondergang, vervaagd tot enkel de kleuren overblijven, met het logo in het midden">
+  <div class="kop"><h2 class="titel">Gloed</h2><div><p class="ondertitel">Een foto waarvan enkel de kleur overblijft</p>
+  <p class="inleiding">Vervaag een eigen foto tot je niets meer herkent en leg er een fijne korrel over. Het logo staat er in één lichte tint op, in het midden. Dit past bij een omslag, een achterkant of een leeg scherm.</p></div></div>
+</section>
+
+<section class="blad basis" data-n="Logo op foto">
+  <div class="kop laag"><h2 class="titel">Logo op foto</h2><div><p class="ondertitel">Op beeld staat het merk altijd in één kleur</p>
+  <p class="inleiding">Het verloop vecht met de kleuren van een foto. Daarom krijgen de V en de pil daar samen één lichte tint, één diepe tint als het beeld licht is, of enkel helder glas.</p></div></div>
+  <div class="k3 opfoto"><img src="beeld/m-g1.jpg" alt="Logo op een rode gloed"><img src="beeld/m-g2.jpg" alt="Logo op een groene gloed"><img src="beeld/m-g3.jpg" alt="Logo op een blauwe gloed"><img src="beeld/m-r1.jpg" alt="Klein logo op een sterrenhemel"><img src="beeld/m-r2.jpg" alt="Klein logo naast een kampvuur"><img src="beeld/m-r3.jpg" alt="Klein donker logo op een mistige akker"></div>
+  <div class="k12 venster-uit">
+    <div class="vak"><h3>Wazig of scherp</h3><p>Op een gloed staat het logo groot in het midden. Op een scherpe foto staat het klein, op een rustig deel en op dezelfde afstand van twee randen.</p>
+      <p style="margin-top:2.4mm">Is de foto te licht voor 3 op 1, verschuif ze dan. Donkerder maken geeft modderige kleuren.</p></div>
+    <div class="vak"><table><tr><th style="width:40%">Waar</th><th style="width:30%">De V</th><th>De pil</th></tr>
+      <tr><td>Effen grond, klein of gewoon</td><td>inkt</td><td>het verloop</td></tr>
+      <tr><td>Groot, als opening</td><td>kleur uit de foto</td><td>de foto</td></tr>
+      <tr><td>Op een foto of een gloed</td><td>één tint</td><td>dezelfde tint</td></tr>
+      <tr><td>In de hoek van een grote foto</td><td>helder glas, zonder rand</td><td>hetzelfde glas</td></tr>
+      <tr><td>Als icoon</td><td>inkt op bijna zwart</td><td>het verloop</td></tr></table></div>
+  </div>
+</section>
+
+<section class="blad basis" data-n="In gebruik">
+  <div class="kop laag"><h2 class="titel">In gebruik</h2><div><p class="ondertitel">Kies één beeld en houd de rest stil</p>
+  <p class="inleiding">Een foto in de pil, scherpstellen, gloed en een wazig woord zijn elk sterk genoeg om een ontwerp te dragen. Samen werken ze elkaar tegen. Deze voorbeelden tonen hoe weinig er verder nodig is.</p></div></div>
+  <div class="gebruik"><figure><img src="beeld/m-u-poster.jpg" alt=""><figcaption><b>Affiche</b> scherpstellen</figcaption></figure>
+    <div><figure><img src="beeld/m-u-deck.jpg" alt=""><figcaption><b>Eerste dia</b> scherpstellen</figcaption></figure><figure><img src="beeld/m-u-band.jpg" alt=""><figcaption><b>Brede kop</b> foto in de pil</figcaption></figure></div>
+    <figure><img src="beeld/m-u-gsm.jpg" class="tel" alt=""><figcaption><b>Gsm</b> gloed</figcaption></figure>
+    <figure><img src="beeld/m-u-doc.jpg" alt=""><figcaption><b>Omslag</b> venster over een woord</figcaption></figure></div>
+  <div class="k4 paar-uit">
+    <div class="vak"><h3>Foto in de pil</h3><p>Als het beeld ook half afgesneden werkt en er weinig tekst bij hoort.</p></div>
+    <div class="vak"><h3>Scherpstellen</h3><p>Als één onderwerp in de foto alle aandacht verdient.</p></div>
+    <div class="vak"><h3>Gloed</h3><p>Als er wel sfeer nodig is, maar geen beeld om naar te kijken.</p></div>
+    <div class="vak"><h3>Een woord</h3><p>Als er geen foto is, of als de titel zelf het beeld mag zijn.</p></div>
+  </div>
+</section>
+
+<section class="blad p-schelde" data-n="Kleur uit beeld">
+  <div class="strook"><img src="../../assets/photos/antwerpen-skyline-schelde.jpg" alt="" style="object-position:50% 48%"></div>
+  <div class="kop"><h2 class="titel">Kleur uit beeld</h2><div><p class="ondertitel">Het palet begint bij de foto</p>
+  <p class="inleiding">Elk hoofdstuk opent met een eigen foto in breedbeeld, zoals je een scène afstemt op één referentiebeeld. Eén van de twee kleuren, de grond of het accent, komt daaruit. De andere is haar buur of haar tegenkleur op de kleurencirkel. Dit hoofdstuk toont het zelf: het blauw komt van de rivier hierboven.</p></div></div>
+  <div class="k2 in" style="margin-top:5mm">
+    <div class="vak"><h3 style="margin-bottom:2mm">Zo maak je een palet</h3><ol class="stap">
+      <li>Neem één sterke tint uit de foto: de donkerste die vaak voorkomt als grond, of een heldere als accent.</li>
+      <li>Zoek de andere kleur ernaast of ertegenover. Goud vraagt karmijn (buur) of petrol (tegenkleur).</li>
+      <li>Voor licht: een heel bleke tint als grond, met een dieper accent. Voor donker net omgekeerd.</li>
+      <li>Meet het contrast: elke tekst haalt minstens 4,5 op 1. Maak het accent anders lichter of dieper.</li>
+      <li>Leg het naast de paletten ervoor en erna. De tint zelf moet verschillen, een andere helderheid volstaat niet.</li></ol></div>
+    <div class="vak"><h3 style="margin-bottom:2mm">Zes rollen per palet</h3><div id="rollen"></div></div>
+  </div>
+</section>
+
+<section class="blad basis" data-n="Paletten"><div class="kop laag"><h2 class="titel">Paletten</h2><div><p class="ondertitel">Elk palet begint bij een eigen foto</p><p class="inleiding">Elk palet heeft een lichte en een donkere versie met dezelfde rollen. Kies er per project een paar, of maak een negende: één sterke tint in een eigen foto volstaat. De cijfers zijn het gemeten contrast van het accent op de grond.</p></div></div><div class="k4 pals" data-pal="0"></div></section>
+<section class="blad basis" data-n="Meer paletten"><div class="kop laag"><h2 class="titel">Meer paletten</h2><div><p class="ondertitel">Naast elkaar moeten ze duidelijk verschillen</p><p class="inleiding">In deze volgorde werkt dat: elk palet verschilt in tint van zijn twee buren. Goud en amber liggen dicht bij elkaar, wat geen probleem is zolang er andere hoofdstukken tussen staan.</p></div></div><div class="k4 pals" data-pal="4"></div></section>
+
+<section class="blad p-schelde" data-n="Vaste kleuren">
+  <div class="kop"><h2 class="titel">Vaste kleuren</h2><div><p class="ondertitel">Wat bij geen enkele foto hoort, blijft altijd gelijk</p>
+  <p class="inleiding">Naast de paletten zijn er enkele kleuren die in elk project terugkomen. Ze blijven spaarzaam: één keer per scherm of per blad is meestal genoeg.</p></div></div>
+  <div class="k4 in vast">
+    <div><div class="staal" style="background:linear-gradient(90deg,#c23a50,#d8734d 55%,#dfa050)"></div><h3>Het verloop</h3><p>Karmijn naar goud. Enkel in het logo, in één openingszin en in de knoppen van het palet Eclips.</p><p class="hex">licht #c23a50 · #d8734d · #dfa050<br>donker #d75363 · #e4865f · #f0c27e</p></div>
+    <div><div class="staal"><i style="background:#c23a50"></i><i style="background:#d75363"></i></div><h3>Huisrood</h3><p>De lievelingskleur, waarmee ook het logo begint. Voor een schakelaar die aanstaat, één regel op papier en een hoofdstuk zonder foto.</p><p class="hex">licht #c23a50<br>donker #d75363</p></div>
+    <div><div class="staal" style="outline:1px solid var(--lijn);outline-offset:-1px"><i style="background:#f6f1ea"></i><i style="background:#131111"></i></div><h3>De gewone grond</h3><p>Voor menu’s, instellingen en alles wat buiten een hoofdstuk valt.</p><p class="hex">licht #f6f1ea, inkt #1b1612<br>donker #131111, inkt #efe9e2</p></div>
+    <div><div class="staal" style="background:#2c6194"></div><h3>Gedempt blauw</h3><p>Voor links in een brief of formeel document, altijd onderlijnd. Het gewone felblauw vloekt met de rest.</p><p class="hex">papier #2c6194</p></div>
+  </div>
+  <div class="k4" style="margin-top:9mm">
+    <div class="vak"><h3>Waar het accent staat</h3><p>Op grote titels, grote cijfers, pilletjes, iconen en alles waar je op kan klikken. Ook de periode die een rij opent. Labels en andere tekst staan in de zachte inkt.</p></div>
+    <div class="vak"><h3>Kleuren mengen</h3><p>Een overgang tussen twee paletten loopt in OKLab. In OKLCH gaat rood naar petrol langs geelgroen, een kleur die bij geen van beide hoort.</p></div>
+    <div class="vak"><h3>Een vlak op de grond</h3><p>Neem een diepere toon van de grond zelf. Een laagje accent geeft in een andere tint een grijze waas, en zwart op een bleke grond oogt vies.</p></div>
+    <div class="vak"><h3>Afgevallen</h3><p>Violet en grijslila botsen met de rest en steenbeige was te saai. Wijnrood (#96324e) lag te dicht bij karmijn, dus er is nu één huisrood.</p></div>
+  </div>
+</section>
+
+<section class="blad p-schelde" data-n="Licht en donker">
+  <div class="kop"><h2 class="titel">Licht en donker</h2><div><p class="ondertitel">Licht is de standaard in elk project</p>
+  <p class="inleiding">Beide versies hebben dezelfde opbouw en dezelfde kleurtoon. Enkel de helderheid keert om, zodat een knop of een lijst nergens een aparte uitleg nodig heeft.</p></div></div>
+  <div class="k2 in" id="duo"></div>
+  <div class="k4" style="margin-top:7mm">
+    <div class="vak"><h3>Pastel met kleur</h3><p>Lichte gronden mogen gerust wat vol zijn. Te bleek lezen ze als wit.</p></div>
+    <div class="vak"><h3>Niet te donker</h3><p>Bijna zwart wordt somber. Een tikje lichter houdt de kleurtoon zichtbaar.</p></div>
+    <div class="vak"><h3>Donkere foto’s blijven donker</h3><p>Tekst op een foto houdt in beide versies de donkere kleuren.</p></div>
+    <div class="vak"><h3>De keuze blijft</h3><p>Wie wisselt, vindt zijn keuze terug bij het volgende bezoek.</p></div>
+  </div>
+</section>
+<section class="blad p-theater" data-n="Twee letters">
+  <div class="strook"><img src="../../assets/photos/theaterzaal-rood-licht.jpg" alt="" style="object-position:50% 42%"></div>
+  <div class="kop"><h2 class="titel">Twee letters</h2><div><p class="ondertitel">Een letter voor titels en een voor al de rest</p>
+  <p class="inleiding">Meer lettertypes zijn er niet. Het verschil tussen beide is groot genoeg om elke pagina op te bouwen, en ze zijn vrij te gebruiken onder de SIL Open Font License.</p></div></div>
+  <div class="k2 in" style="margin-top:5mm">
+    <div class="vak"><p style="font-family:var(--f-titel);font-weight:800;font-size:57pt;line-height:.92;color:var(--accent);margin-top:0">ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ</p><h3 style="margin-top:3mm">Big Shoulders Display</h3><p>Gewicht 800 voor titels en namen, 700 voor nummers. Altijd in hoofdletters, in het accent, met een regelhoogte van .84.</p></div>
+    <div class="vak"><p style="font-size:19.6pt;line-height:1.35;color:var(--inkt);margin-top:0">abcdefghijklmnopqrstuvwxyz<br>0123456789 (&amp;) ? ! ’ “ ”</p><p style="font-size:13.4pt;margin-top:1mm;color:var(--inkt)">Gewoon <span style="font-weight:500;margin-left:4mm">Halfzwaar</span> <b style="font-weight:600;margin-left:4mm">Halfvet</b> <i style="margin-left:4mm">Cursief</i></p><h3 style="margin-top:3mm">Familjen Grotesk</h3><p>Voor alle andere tekst, met regelhoogte 1,6. Een rustige Zweedse letter met warme details in de g, de y en de cijfers. Ze is bewust gekozen omdat ze zelden opduikt in sites die door AI gebouwd zijn, anders dan Inter, Poppins of Space Grotesk.</p></div>
+  </div>
+</section>
+
+<section class="blad p-theater" data-n="Lettermaten">
+  <div class="kop"><h2 class="titel">Lettermaten</h2><div><p class="ondertitel">Vier tekstmaten, een ondertitel en een titel</p>
+  <p class="inleiding">Kies altijd uit deze lijst. Een maat die er net tussen valt, leest als slordigheid. De namen links staan op ware grootte, zoals op een scherm.</p></div></div>
+  <div class="in" style="margin-top:4mm"><table id="maten"><tr><th style="width:26%">Naam</th><th style="width:15%">Scherm</th><th style="width:12%">Gsm</th><th style="width:12%">Blad A4</th><th>Waarvoor</th></tr>
+    <tr><td style="font-family:var(--f-titel);font-weight:800;font-size:63pt;line-height:.86;text-transform:uppercase;color:var(--accent)">Titel</td><td>84 px</td><td>44 tot 64 px</td><td>19 tot 24 pt</td><td>Titel van een hoofdstuk, Big Shoulders 800</td></tr>
+    <tr><td style="font-size:21pt;letter-spacing:-.015em;line-height:1.1">Ondertitel</td><td>22 tot 28 px</td><td>19 px</td><td>13 pt</td><td>De zin naast een titel, gewicht 600</td></tr>
+    <tr><td style="font-size:14.25pt;line-height:1.2">Kop</td><td>19 px</td><td>17 px</td><td>10,5 pt</td><td>Kop van een rij, citaat, inleiding van een opening</td></tr>
+    <tr><td style="font-size:12pt;line-height:1.2;font-weight:400">Basis</td><td>16 px (1 rem)</td><td>15 px</td><td>9 pt</td><td>Lopende tekst, een kopje in een kaart, een feit</td></tr>
+    <tr><td style="font-size:10.875pt;line-height:1.2;font-weight:400">Ui</td><td>14,5 px</td><td>14 px</td><td>8,3 pt</td><td>Knoppen, menu, datums, tekst in kaarten en kolommen</td></tr>
+    <tr><td style="font-size:9.75pt;line-height:1.2;font-weight:400">Klein <span style="margin-left:4mm;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Label</span></td><td>13 px</td><td>12,5 px</td><td>7,5 pt</td><td>Bijschriften en kleine datums. Een label: hoofdletters, gewicht 600, letterafstand .14 em, zachte inkt, zonder punt</td></tr>
+  </table></div>
+  <div class="k3" style="margin-top:4mm">
+    <p class="klein">Zet de maten in rem (px gedeeld door 16), dan groeien ze mee met de tekstgrootte die iemand kiest. Op een gsm is niets kleiner, behalve de woorden onder de iconen in de balk (11 px).</p>
+    <p class="klein">Een heel vol blad A4 mag de stappen dichter bij elkaar leggen: labels op 7 pt, tekst op 8,9 pt en koppen op 9,3 pt. Zo past een document op een of twee pagina’s.</p>
+    <p class="klein">Eerst waren er zeven tekstmaten. Vier van die stappen waren kleiner dan een pixel, wat niemand ziet en wat elke keuze moeilijker maakte.</p>
+  </div>
+</section>
+
+<section class="blad p-theater" data-n="De titel">
+  <div class="kop"><h2 class="titel">De titel</h2><div><p class="ondertitel">Eén vaste maat, zodat elk hoofdstuk even zwaar weegt</p>
+  <p class="inleiding">De rang van een titel hangt zo niet af van het aantal letters. Er is één uitzondering, en die is de moeite waard op een pagina met weinig hoofdstukken.</p></div></div>
+  <div class="k2 in titels">
+    <div class="vak"><h3>De standaard: één maat</h3><p>Elke titel is even hoog. De tekst ernaast begint altijd op dezelfde lijn, dus rechts van een kort woord blijft er wat lucht. Past een titel niet in zijn kolom, dan loopt hij over twee regels.</p>
+      <div class="paneel"><div class="mt"><p class="titel vrij" style="font-size:31.8pt">Opdrachten</p><p><b>Een ondertitel</b><br>Met een regel tekst eronder.</p></div><div class="mt"><p class="titel vrij" style="font-size:31.8pt">Papier</p><p><b>Een ondertitel</b><br>Met een regel tekst eronder.</p></div><div class="mt"><p class="titel vrij" style="font-size:31.8pt">Druk</p><p><b>Een ondertitel</b><br>Met een regel tekst eronder.</p></div></div></div>
+    <div class="vak"><h3>De uitzondering: de titel vult de kolom</h3><p>Elke titel krijgt de maat waarbij hij op dezelfde afstand van de tekst eindigt (36 px). Dit geeft een strakke lijn, maar korte woorden worden een stuk groter dan lange.</p>
+      <div class="paneel"><div class="mt"><p class="titel vrij" style="font-size:31.8pt">Opdrachten</p><p><b>Een ondertitel</b><br>Met een regel tekst eronder.</p></div><div class="mt"><p class="titel vrij" style="font-size:60.5pt">Papier</p><p><b>Een ondertitel</b><br>Met een regel tekst eronder.</p></div><div class="mt"><p class="titel vrij" style="font-size:78.5pt">Druk</p><p><b>Een ondertitel</b><br>Met een regel tekst eronder.</p></div></div></div>
+  </div>
+  <div class="k3" style="margin-top:7mm">
+    <div class="vak"><h3>Wanneer de kolom vullen</h3><p>Hoogstens een zestal hoofdstukken, met titels van ongeveer dezelfde lengte. Zo blijft het verschil in hoogte onder een derde.</p></div>
+    <div class="vak"><h3>Een heel kort woord</h3><p>Dat wordt dan te groot. Kies een langere titel, eerder dan voor dat ene woord een eigen maat te maken.</p></div>
+    <div class="vak"><h3>In beide gevallen</h3><p>De bovenkant van de hoofdletters ligt gelijk met die van de ondertitel. Een woord in een titel breekt nooit af.</p></div>
+  </div>
+</section>
+
+<section class="blad p-theater" data-n="Op één lijn">
+  <div class="kop"><h2 class="titel">Op één lijn</h2><div><p class="ondertitel">Uitlijnen en afbreken zijn de helft van het werk</p>
+  <p class="inleiding">De meeste keren dat iets “net niet klopt”, ligt het aan een paar pixels verschil tussen twee dingen naast elkaar, of aan een regel die op een rare plaats breekt.</p></div></div>
+  <div class="k21 in">
+    <div class="paneel lijnen"><div class="hulp" style="top:var(--l1)"></div><div class="hulp" style="top:var(--l2)"></div>
+      <p class="titel" style="font-size:104pt">Titel</p><p class="lt">De eerste regel begint op de bovenkant van de hoofdletters, de laatste eindigt op hun onderlijn.</p></div>
+    <div class="stapel">
+      <div class="vak"><h3>Titel en tekst</h3><p>De bovenkant van de hoofdletters ligt gelijk. Is de tekst ernaast kort, dan eindigt haar laatste regel op de onderlijn van de titel. Een langere tekst loopt gewoon door.</p></div>
+      <div class="vak"><h3>Regellengte</h3><p>Hoogstens 70 tekens breed, zodat het oog de volgende regel vindt. Een korte zin verdeel je over gelijke regels, en ook langere tekst eindigt niet met één los woord.</p></div>
+    </div>
+  </div>
+  <div class="k4" style="margin-top:8mm">
+    <div class="vak breek"><p class="vb">Fotografie ·<br>Drukwerk</p><h3>Het punt hangt aan het woord ervoor</h3><p>Een regel begint nooit met een los punt.</p></div>
+    <div class="vak breek"><p class="vb">Eerste zaak<br><span>Antwerpen</span></p><p class="vb" style="margin-top:1.6mm">Tweede zaak<br><span>Gent</span></p><h3>Een lijst breekt overal gelijk</h3><p>Staat één plaats op een eigen regel, dan staan ze dat allemaal.</p></div>
+    <div class="vak breek"><p class="vb">project-<br>coördinator</p><h3>Afbreken op de naad</h3><p>Enkel een lange samenstelling, enkel als er anders een gat valt, en in een titel nooit.</p></div>
+    <div class="vak breek"><p class="vb">’s avonds, foto’s</p><h3>Echte apostrofs</h3><p>Gebogen (’) in elke zichtbare tekst, ook in het Engels.</p></div>
+  </div>
+</section>
+
+<section class="blad p-centraal" data-n="Raster en ruimte">
+  <div class="strook"><img src="../../assets/photos/antwerpen-centraal-vensters.jpg" alt="" style="object-position:50% 36%"></div>
+  <div class="kop"><h2 class="titel">Raster en ruimte</h2><div><p class="ondertitel">Twaalf kolommen, met alles op een derde</p>
+  <p class="inleiding">De titel neemt vier kolommen, de tekst de acht ernaast. Ook in een lijst begint de tekst van elke rij op die lijn, zodat het oog maar één verticale lijn hoeft te volgen.</p></div></div>
+  <div class="raster" style="margin-top:4mm"><i></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></div>
+  <div class="k12" style="margin-top:6mm">
+    <div class="vak"><h3 style="margin-bottom:2mm">Vaste stappen</h3><div id="stappen"></div><p class="klein" style="margin-top:2.4mm">In veelvouden van 4. De maten 2 en 6 dienen enkel binnen kleine onderdelen.</p></div>
+    <div class="vak"><table class="ruim"><tr><th style="width:44%">Zichtbare afstand</th><th>Pc</th><th>Gsm</th></tr>
+      <tr><td>Tussen twee hoofdstukken</td><td>rond 80 px</td><td>42 tot 55 px</td></tr>
+      <tr><td>Tussen blokken in een hoofdstuk</td><td>60 tot 70 px</td><td>40 tot 60 px</td></tr>
+      <tr><td>Tussen een label of kop en de inhoud</td><td>12 tot 24 px</td><td>12 tot 16 px</td></tr>
+      <tr><td>Tussen kolommen</td><td>24 px</td><td>16 px</td></tr>
+      <tr><td>Grootste breedte en marge</td><td>1320 px, 40 px</td><td>volle breedte, 16 px</td></tr></table>
+      <p class="klein" style="margin-top:1.4mm">Meet op tekst en beeld, zonder de opvulling van de vakken mee te tellen. Te veel leegte leest als een vergeten vlak, te weinig als gedrang.</p></div>
+  </div>
+</section>
+
+<section class="blad p-centraal" data-n="Hoeken en lijnen">
+  <div class="kop"><h2 class="titel">Hoeken en lijnen</h2><div><p class="ondertitel">Hoe groter het element, hoe ronder de hoek</p>
+  <p class="inleiding">Met 6, 12 en 16 px kom je bijna altijd toe. De maten 4 en 10 px dienen voor wat er net te klein voor is. Twee schaduwen volstaan. Volledig ronde pillen komen niet voor, met de schakelaars als enige uitzondering.</p></div></div>
+  <div class="hoeken in">
+    <div class="bij"><i style="width:17mm;height:8mm;border-radius:1.06mm"></i><h3>4 px</h3><p>Een blokje, een balk in een grafiek</p></div>
+    <div><i style="width:27mm;height:12mm;border-radius:1.6mm"></i><h3>6 px</h3><p>Knoppen</p></div>
+    <div class="bij"><i style="width:36mm;height:20mm;border-radius:2.65mm"></i><h3>10 px</h3><p>Kleine beelden, menu’s, zwevende knoppen</p></div>
+    <div><i style="width:50mm;height:29mm;border-radius:3.2mm"></i><h3>12 px</h3><p>Grote foto’s en vlakken</p></div>
+    <div><i style="width:64mm;height:38mm;border-radius:4.2mm"></i><h3>16 px</h3><p>Grote vensters</p></div>
+  </div>
+  <div class="k4" style="margin-top:9mm">
+    <div class="vak"><h3>Een lijn scheidt iets</h3><p>1 px, in de lijnkleur van het palet, tussen de rijen van een lijst. Onder de laatste rij staat er nooit een.</p></div>
+    <div class="vak"><h3>Geen lijn waar het al duidelijk is</h3><p>Een kop, een icoon of een kaart deelt zelf al op. Lijntjes als versiering ogen saai.</p></div>
+    <div class="vak"><h3>Schaduw enkel als iets zweeft</h3><p>Een menu: <span class="hex">0 24px 48px -16px</span>, zwart op 60 %.<br>Een venster: <span class="hex">0 32px 72px -28px</span>, zwart op 75 %.</p></div>
+    <div class="vak"><h3>Hoeken in hoeken</h3><p>Hou hoeken weg van de ronde hoeken van een gsm. Laat een vlak daar ofwel rand tot rand lopen, ofwel duidelijk loskomen.</p></div>
+  </div>
+</section>
+
+<section class="blad p-centraal" data-n="Rustig vlak">
+  <div class="kop"><h2 class="titel">Rustig vlak</h2><div><p class="ondertitel">Wordt een blok druk, dan krijgt het een zacht vlak</p>
+  <p class="inleiding">Veel rijen met lijnen, datums en trefwoorden onder elkaar ogen snel onrustig. Een vlak in een diepere toon van de grond maakt er één geheel van, wat de rest van de pagina lucht geeft.</p></div></div>
+  <div class="paneel in">
+    <div class="rij"><p class="wanneer">Voorjaar</p><div><h3>Eerste rij in een lijst</h3><p class="tekst">Links wat en wanneer, rechts het verhaal. De tekst begint op de lijn van een derde, zoals overal.</p><p class="trefwoorden"><span>Papier</span> <span>Zeefdruk</span> <span>Kleine oplage</span></p></div></div>
+    <div class="rij"><p class="wanneer">Zomer</p><div><h3>Tweede rij in dezelfde lijst</h3><p class="tekst">Tussen twee rijen staat een dunne lijn in een vleug van het accent, want de gewone lijnkleur valt weg op het vlak.</p></div></div>
+    <div class="rij"><p class="wanneer">Najaar</p><div><h3>Laatste rij</h3><p class="tekst">Boven de eerste en onder de laatste rij staat geen lijn: de rand van het vlak doet dat werk al.</p></div></div>
+  </div>
+  <div class="k3" style="margin-top:8mm">
+    <div class="vak"><h3>Maten</h3><p>Hoeken van 12 px, opvulling van 28 px opzij en geen rand. Het vlak loopt even breed als de rest van de kolom.</p></div>
+    <div class="vak"><h3>Kleur</h3><p>In licht 10 % van een vollere toon van de grond. In donker 18 % zwart. Nooit een tint van het accent.</p></div>
+    <div class="vak"><h3>Wanneer niet</h3><p>Een blok dat al rustig is, blijft zonder. Staat alles op een vlak, dan valt het verschil weer weg.</p></div>
+  </div>
+</section>
+
+<section class="blad p-centraal" data-n="Helder glas">
+  <div class="kop"><h2 class="titel">Helder glas</h2><div><p class="ondertitel">Voor alles wat over de pagina zweeft</p>
+  <p class="inleiding">Weinig vervaging en veel verzadiging: je herkent de vormen erachter, en de tekst blijft leesbaar omdat het beeld eerst naar de grond toe getrokken wordt.</p></div></div>
+  <div class="k2 in"><img class="glasbeeld" src="beeld/glas-licht.jpg" alt="Menubalk en menu in licht glas over een foto"><img class="glasbeeld" src="beeld/glas-donker.jpg" alt="Dezelfde onderdelen in donker glas"></div>
+  <div class="k12" style="margin-top:6mm">
+    <div class="vak"><h3>Altijd glas</h3><p>De menubalk, een menu dat openklapt, een venster en een zwevende knop. De balk heeft enkel een dunne lijn onderaan. Een lichtrand, een gloed of een nagebootste breking hoort er niet bij.</p></div>
+    <div class="vak"><table><tr><th style="width:20%">Versie</th><th>Filter</th><th style="width:12%">Balk</th><th style="width:12%">Menu</th><th style="width:13%">Venster</th></tr>
+      <tr><td>Licht</td><td class="hex">blur(14px) saturate(2.4) contrast(.55) brightness(1.38)</td><td>42 %</td><td>82 %</td><td>76 %</td></tr>
+      <tr><td>Donker</td><td class="hex">blur(14px) saturate(2.4) contrast(.62) brightness(.72)</td><td>40 %</td><td>78 %</td><td>74 %</td></tr></table>
+      <p class="klein" style="margin-top:1mm">De percentages zijn de dekking van de grondkleur over het glas. Kent een browser geen glas, dan staat er een bijna dekkend vlak van 94 %.</p></div>
+  </div>
+</section>
+<section class="blad p-spiegel" data-n="Knoppen">
+  <div class="strook"><img src="../../assets/photos/mas-spiegeling.jpg" alt="" style="object-position:50% 62%"></div>
+  <div class="kop"><h2 class="titel">Knoppen</h2><div><p class="ondertitel">Twee soorten, met de pil uit het logo op de grote</p>
+  <p class="inleiding">Allebei zijn ze een vlak in een diepere toon van de grond, zonder rand. In de pil staat een icoon dat zegt wat er gebeurt. Bij aanwijzen groeit ze tot ze de hele knop vult.</p></div></div>
+  <div class="k12" style="margin-top:3mm">
+    <div class="vak"><h3>Eén gedrag</h3><ul class="regels" style="margin-top:2mm">
+      <li><b>Groot, 44 px.</b> Een handeling die op zich staat.</li><li><b>Klein, 36 px.</b> Iets bij een rij, een titel of een venster. Zonder pil, want op elke rij een pil wordt druk.</li><li><b>De pil.</b> 30 op 44 px, dus 11 op 16 zoals in het logo.</li><li><b>Tempo.</b> De pil vult in 0,32 s. Klein: 0,14 s in, 0,3 s uit.</li><li><b>Indrukken.</b> Heel even 3 % kleiner.</li></ul></div>
+    <div class="vak"><table class="kn"><tr><th style="width:21%">Soort</th><th>Rust</th><th>Aanwijzen</th><th>Tab-toets</th></tr>
+      <tr><td>Groot</td><td><span class="knop "><span>Bekijk meer</span><svg class="knop-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></td><td><span class="knop aan"><span>Bekijk meer</span><svg class="knop-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></td><td><span class="knop focus"><span>Bekijk meer</span><svg class="knop-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></td></tr>
+      <tr><td>Groot, terug</td><td><span class="knop knop-terug "><svg class="knop-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg><span>Ga terug</span></span></td><td><span class="knop knop-terug aan"><svg class="knop-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg><span>Ga terug</span></span></td><td><span class="knop knop-terug focus"><svg class="knop-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg><span>Ga terug</span></span></td></tr>
+      <tr><td>Klein</td><td><span class="knop knop-klein ">Toon bijlage</span></td><td><span class="knop knop-klein aan">Toon bijlage</span></td><td><span class="knop knop-klein focus">Toon bijlage</span></td></tr>
+      <tr><td>Klein, met teken</td><td><span class="knop knop-klein "><svg class="teken" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.7l-5.5 3 1.2-6.1-4.5-4.2 6.1-.8z"/></svg><span>Bewaar dit</span></span></td><td><span class="knop knop-klein aan"><svg class="teken" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.7l-5.5 3 1.2-6.1-4.5-4.2 6.1-.8z"/></svg><span>Bewaar dit</span></span></td><td><span class="knop knop-klein focus"><svg class="teken" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.7l-5.5 3 1.2-6.1-4.5-4.2 6.1-.8z"/></svg><span>Bewaar dit</span></span></td></tr>
+      <tr><td>Link</td><td><span class="link">Een andere website <span class="pijl">↗</span></span></td><td><span class="link" style="color:var(--inkt);text-decoration-color:var(--accent)">Een andere website <span class="pijl" style="transform:translate(.5mm,-.5mm)">↗</span></span></td><td><span class="link" style="outline:.53mm solid var(--accent);outline-offset:.8mm;border-radius:1mm">Een andere website <span class="pijl">↗</span></span></td></tr></table>
+      <p class="klein">↗ staat voor een andere website, → voor een pagina van jezelf. Het pijltje van een link schuift 2 px in zijn eigen richting. Een kleine knop heeft een onzichtbaar raakvlak van 44 px.</p></div>
+  </div>
+</section>
+
+<section class="blad p-spiegel" data-n="Andere knoppen">
+  <div class="kop"><h2 class="titel">Andere knoppen</h2><div><p class="ondertitel">Een andere vorm mag, als er een vaste reden voor is</p>
+  <p class="inleiding">Op sommige plaatsen werkt het gewone vlak niet. Deze vier gevallen staan vast en gelden overal. Komt er ooit een vijfde bij, schrijf dan eerst de regel op.</p></div></div>
+  <div class="k4 in anders">
+    <div class="vak"><div class="ad"><img src="beeld/glasknop.jpg" alt="Een knop van glas over een foto"></div><h3>Op een foto: glas</h3><p>Ook als de knop over de pagina zweeft. Een toon van de grond bestaat daar niet, want er zit beeld onder. Bij aanwijzen wordt het glas iets helderder.</p></div>
+    <div class="vak"><div class="ad"><span class="keuze" aria-pressed="true">Alles</span><span class="keuze">Foto</span><span class="keuze">Druk</span></div><h3>Een keuze: dunne rand</h3><p>Ook in de menubalk. Deze staan altijd met meer naast elkaar, en een rij vlakken wordt dan te zwaar. Het gekozene krijgt een rand van 2 px in het accent.</p></div>
+    <div class="vak"><div class="ad"><div class="paneel kaartje"><b>Een hele kaart <span class="pijl">→</span></b><p>Met een regel uitleg</p></div></div><h3>Een kaart: blijft een kaart</h3><p>Is ze in haar geheel klikbaar, dan staat er geen knop meer in. Enkel het verloop bij aanwijzen is hetzelfde.</p></div>
+    <div class="vak"><div class="ad"><span class="kruisje"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="kruisje aan"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div><h3>Sluiten: een kruisje</h3><p>Hetzelfde vlak van 44 px, zonder pil. Het staat rechtsboven, en Escape doet hetzelfde. Bij aanwijzen wordt het vlak dieper.</p></div>
+  </div>
+  <div class="k3" style="margin-top:10mm">
+    <div class="vak"><h3>Twee naast elkaar</h3><p class="ad laag2"><span class="knop "><span>Meer details</span><svg class="knop-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><span class="knop "><span>Toon alles</span><svg class="knop-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></p><p>Ze horen samen op één rij, ook op een gsm. Een te lang label loopt dan over twee regels, en beide knoppen blijven even hoog.</p></div>
+    <div class="vak"><h3>Het verloop</h3><div class="verloop"><i></i><i class="d"></i><i class="e"></i></div><p>In licht van diep naar het accent, in donker van het accent naar licht, telkens met een grijze korrel. Bij het palet Eclips loopt het van karmijn naar goud. Het staat altijd stil.</p></div>
+    <div class="vak"><h3>Wat het eerst was</h3><p>Een dunne rand die pas bij aanwijzen kleur kreeg. Er groeiden vijf soorten rand door elkaar, en niets aan de knop kwam uit het logo. Ook een effen knop in de inktkleur viel af, want in licht was die bijna zwart.</p></div>
+  </div>
+</section>
+
+<section class="blad p-spiegel" data-n="Iconen en labels">
+  <div class="kop"><h2 class="titel">Iconen en labels</h2><div><p class="ondertitel">Kleine tekens in één hand getekend</p>
+  <p class="inleiding">Alle iconen komen uit Streamline Flex, een reeks met licht gebogen lijnen die met de hand getekend lijken. Een icoon staat er enkel als het iets verduidelijkt, en nooit in een gekleurde schijf.</p></div></div>
+  <div class="k12 in">
+    <div class="vak"><h3>Iconen</h3><div class="icos" id="icos"></div><p>In het accent, 16 tot 18 px naast tekst. In een knop van 40 op 36 px is het icoon 18 px. Bronvermelding is verplicht (CC BY 4.0).</p><h3 style="margin-top:4mm">Eén lijndikte</h3><p>Op ware grootte 1,5 px, met ronde uiteinden. In de svg is dat 1,5 × de viewBox, gedeeld door de maat.</p><p class="eigen">→ ← ↗ ↑ ↓ ↔</p><p>De pijltjes zitten in geen van beide letters en zijn daarom zelf getekend, in dezelfde dikte. Je typt ze gewoon.</p></div>
+    <div class="k2">
+      <div class="vak"><h3>Label</h3><p class="label" style="margin:3mm 0 2mm">Hoger dan de kop</p><p>In hoofdletters en in de zachte inkt, want je kan er niet op klikken. Eén stijl voor de hele site, zonder punt.</p></div>
+      <div class="vak"><h3>Trefwoorden</h3><p class="trefwoorden" style="margin:2.4mm 0 1.4mm;color:var(--inkt)"><span>Strak</span> <span>Warm</span> <span>Rustig</span></p><p>Een label is geen knop, dus zonder rand, vak of reactie bij aanwijzen.</p></div>
+      <div class="vak"><h3>Schakelaar</h3><div style="margin-top:1mm"><span class="schakel demo">Minder beweging<i class="aan"></i></span><span class="schakel demo">Hoger contrast<i></i></span></div><p>Aan is het huisrood. Een schakelaar met twee standen wisselt waar je ook klikt, ook in de tekst ernaast.</p></div>
+      <div class="vak"><h3>Niveau of voortgang</h3><div class="blokjes"><span><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i class="leeg"></i></span></div><p>Zes blokjes: wat behaald is, loopt op tot het volle accent. De rest staat er enkel als omtrek.</p></div>
+    </div>
+  </div>
+  <div class="k3" style="margin-top:9mm">
+    <div class="vak"><h3>Cijfers</h3><p>Groot in de titelletter, met een korte uitleg ernaast. Een cijfer staat meteen stil, want je moet het kunnen lezen.</p></div>
+    <div class="vak"><h3>Een begrip met uitleg</h3><p>Een stippellijn in het accent onder het woord, en een klein vak van glas met de definitie en haar bron.</p></div>
+    <div class="vak"><h3>Genummerde feiten</h3><p>Nummers in de titelletter (01, 02) geven houvast. Label, feit en uitleg beginnen op dezelfde lijn.</p></div>
+  </div>
+</section>
+
+<section class="blad p-spiegel contactblad" data-n="Fotografie">
+  <div class="kop"><h2 class="titel">Fotografie</h2><div><p class="ondertitel">Eigen beeld draagt het ontwerp</p>
+  <p class="inleiding">Natuurlijk licht, veel lucht en vaak een schemer: de foto’s geven de stijl haar warmte. Daarom blijven ze groot, en snijdt enkel de pil ze ooit bij.</p></div></div>
+  <div class="contact in" id="contact"></div>
+  <div class="k4" style="margin-top:7mm">
+    <div class="vak"><h3>Op eigen verhouding</h3><p>Rijen van gelijke hoogte, elke foto in haar geheel, en elke rij tot aan de rand.</p></div>
+    <div class="vak"><h3>Licht gedempt in rust</h3><p>Minder verzadiging en contrast. Bij aanwijzen komt de volle kleur in 0,9 s terug en zoomt het beeld 2 % in.</p><p class="hex">saturate(.78) contrast(.92)</p></div>
+    <div class="vak"><h3>Tekst op een foto</h3><p>Enkel bij de opening en het slot. De grondkleur stijgt dan van onderen op in het beeld, zodat er geen vak nodig is.</p></div>
+    <div class="vak"><h3>Techniek</h3><p>1600 px breed, zonder locatiegegevens. Bijschriften enkel waar het om de foto’s zelf gaat. Vergelijk elke compressie op 200 %.</p></div>
+  </div>
+</section>
+
+<section class="blad p-huis" data-n="Zonder foto">
+  <div class="kop"><h2 class="titel">Zonder foto</h2><div><p class="ondertitel">Dan geldt de gewone grond, met het huisrood als accent</p>
+  <p class="inleiding">Niet elk hoofdstuk heeft een sterke foto. Dit hoofdstuk toont zelf hoe het dan gaat: geen strook beeld bovenaan, een neutrale grond en karmijn voor de titel, de iconen en de knoppen.</p></div></div>
+  <div class="k2 in" id="duohuis"></div>
+  <div class="k4" style="margin-top:7mm">
+    <div class="vak"><h3>Wanneer</h3><p>Bij instellingen, tabellen, voorwaarden of een lijst: inhoud waar een foto niets aan toevoegt.</p></div>
+    <div class="vak"><h3>Hoe vaak</h3><p>Hoogstens één of twee keer per project, en niet vlak naast een hoofdstuk dat zelf rood is.</p></div>
+    <div class="vak"><h3>Wat niet kan</h3><p>Een stockfoto, een foto die er enkel staat om te vullen, of een palet dat bij een ander hoofdstuk hoort.</p></div>
+    <div class="vak"><h3>Toch wat sfeer</h3><p>Gebruik dan een gloed: een eigen foto waarvan enkel de kleur overblijft. Dan telt het palet van die foto weer.</p></div>
+  </div>
+</section>
+
+<section class="blad p-huis" data-n="Staten">
+  <div class="kop"><h2 class="titel">Staten</h2><div><p class="ondertitel">Wat je ziet als iets nog niet kan, of net gelukt is</p>
+  <p class="inleiding">Een onderdeel verandert zo weinig mogelijk van vorm: het blijft op zijn plaats en even groot. Kleur alleen zegt nooit wat er aan de hand is, er staat altijd tekst bij.</p></div></div>
+  <div class="k3 in staten">
+    <div class="vak"><div class="paneel st"><span class="knop" aria-disabled="true"><span>Verstuur</span><svg class="knop-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><p class="waarom">Kies eerst een datum.</p></div><h3>Uitgeschakeld</h3><p>Dezelfde knop, met de pil in grijs en de tekst in de gedempte inkt. Eronder staat in één zin waarom het nog niet kan.</p></div>
+    <div class="vak"><div class="paneel st"><span class="knop focus"><span>Verstuur</span><svg class="knop-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><p class="waarom">Bereikt met de Tab-toets.</p></div><h3>Focus</h3><p>Een lijn van 2 px in het accent, op 3 px afstand. Bij elk onderdeel dezelfde, en enkel voor wie met het toetsenbord werkt.</p></div>
+    <div class="vak"><div class="paneel st"><p class="gelukt"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Je keuze is bewaard.</span></p></div><h3>Gelukt</h3><p>Een vinkje in het accent en één zin, op de plaats waar de knop stond. Een schermlezer leest ze meteen voor.</p></div>
+  </div>
+  <div class="k4" style="margin-top:10mm">
+    <div class="vak"><h3>Uit, maar bereikbaar</h3><p>Een uitgeschakelde knop houdt zijn plaats in de volgorde van Tab, zodat iedereen de uitleg vindt. Hij reageert niet op aanwijzen of indrukken.</p></div>
+    <div class="vak"><h3>Verbergen of uitschakelen</h3><p>Schakel uit wat later wel kan. Kan een handeling hier nooit, laat de knop dan weg.</p></div>
+    <div class="vak"><h3>Geen groen</h3><p>Groen zou een nieuwe kleur zijn die bij geen palet hoort. De zin zegt al dat het gelukt is, in de verleden tijd en zonder uitroepteken.</p></div>
+    <div class="vak"><h3>Een melding blijft staan</h3><p>Tot iemand verder gaat. Ze zweeft nooit in een hoek van het scherm en verdwijnt niet vanzelf, want dan mist iemand ze.</p></div>
+  </div>
+  <p class="klein" style="margin-top:7mm;max-width:180mm">Voor een veld om iets in te vullen is er bewust nog geen regel. Dat komt erbij als er voor het eerst een nodig is, zodat de regel uit een echt geval groeit.</p>
+</section>
+
+<section class="blad p-huis" data-n="Tabel en grafiek">
+  <div class="kop"><h2 class="titel">Tabel en grafiek</h2><div><p class="ondertitel">De cijfers eerst, met één kleur voor waar het om gaat</p>
+  <p class="inleiding">Beide voorbeelden tonen echte metingen uit dit boekje. Een tabel dient om iets op te zoeken, een grafiek om in één blik een verschil te zien. Kies er per geval één.</p></div></div>
+  <div class="k2 in gegevens">
+    <div class="vak"><h3>Contrast per rol in het palet Schelde</h3><p class="klein">Verhouding op 1, gemeten op de grond</p><table class="tabel" id="tabel"></table></div>
+    <div class="vak"><h3>Schelde heeft het sterkste accent</h3><p class="klein">Contrast in de lichte versie, op 1. De ondergrens is 4,5.</p><div class="gr"><ul class="grafiek" id="grafiek"></ul></div></div>
+  </div>
+  <div class="k4" style="margin-top:7mm">
+    <div class="vak"><h3>Een tabel</h3><p>Enkel dunne lijnen tussen de rijen. Namen links, cijfers rechts en even breed. Een brede tabel schuift op een gsm in haar eigen vak.</p></div>
+    <div class="vak"><h3>Een grafiek</h3><p>Balken van 14 px die op nul beginnen, of een lijn van 2 px. Het cijfer staat erbij, dus een raster is niet nodig.</p></div>
+    <div class="vak"><h3>Kleur</h3><p>Eén balk in het accent, de rest in een grijze toon van de inkt. Tekst blijft in de inkt, ook bij de gekleurde balk.</p></div>
+    <div class="vak"><h3>Meer reeksen</h3><p>Hoogstens drie, in tinten van één kleur en met de naam ernaast. Zijn het er meer, maak dan meerdere kleine grafieken.</p></div>
+  </div>
+</section>
+
+<section class="blad p-gracht" data-n="Beweging">
+  <div class="strook"><img src="../../assets/photos/amsterdam-grachtenpanden-film.jpg" alt="" style="object-position:50% 46%"></div>
+  <div class="kop"><h2 class="titel">Beweging</h2><div><p class="ondertitel">Kort, zacht en altijd met een aanleiding</p>
+  <p class="inleiding">Scrollen, aanwijzen of klikken zet iets in gang, en daarna staat het weer stil. Hoogstens één of twee dingen per project bewegen vanzelf, zoals een lint onderaan, en dan traag.</p></div></div>
+  <div class="k12" style="margin-top:4mm">
+    <div class="vak"><h3>Vier curves</h3><div class="curven" id="curven"></div></div>
+    <div class="vak"><table class="ruim"><tr><th style="width:38%">Wat</th><th style="width:20%">Duur</th><th>Hoe</th></tr>
+      <tr><td>Grote knop</td><td>0,32 s</td><td>De pil groeit en vult de knop, curve voor glijden</td></tr>
+      <tr><td>Kleine knop of link</td><td>0,14 s in, 0,3 s uit</td><td>Kleur loopt in, curve voor hover</td></tr>
+      <tr><td>Menu of venster</td><td>0,2 s</td><td>Vaagt en zakt 4 tot 6 px, dicht is omgekeerd</td></tr>
+      <tr><td>Rij die openklapt</td><td>0,4 s</td><td>Glijdt, en de rest schuift mee</td></tr>
+      <tr><td>Foto die laadt</td><td>0,45 s</td><td>Een wazig beeldje van dezelfde foto wordt scherp</td></tr>
+      <tr><td>Kleur van een hoofdstuk</td><td>met het scrollen</td><td>Eén vaste grond die geleidelijk mengt</td></tr>
+      <tr><td>Licht naar donker</td><td>1,2 s</td><td>“Eclips”: een cirkel met zachte rand groeit vanuit de knop</td></tr></table>
+      <p class="klein" style="margin-top:1mm">Eén opening van hoogstens 0,9 s mag: het beeld komt op uit het donker, de titel stelt scherp. Wie minder beweging vraagt, krijgt alles meteen.</p></div>
+  </div>
+</section>
+
+<section class="blad p-gracht" data-n="Voor iedereen">
+  <div class="kop"><h2 class="titel">Voor iedereen</h2><div><p class="ondertitel">Leesbaar en bruikbaar, op elk toestel en voor elke bezoeker</p>
+  <p class="inleiding">Deze punten horen bij het ontwerp zelf. Ze kosten weinig als je ze van bij het begin meeneemt, en je ziet er in de gewone versie nauwelijks iets van.</p></div></div>
+  <div class="k4 in iedereen">
+    <div class="vak"><p class="groot">4,5 : 1</p><h3>Contrast van tekst</h3><p>Voor elke tekst, ook een bijschrift of datum. Knoppen, pijltjes en streepjes halen minstens 3 op 1.</p></div>
+    <div class="vak"><p class="groot">44 px</p><h3>Raakvlak</h3><p>Een kleine knop mag er klein uitzien, met een onzichtbaar vlak eromheen dat groot genoeg is voor een duim.</p></div>
+    <div class="vak"><p class="groot">2 + 3 px</p><h3>Focusring</h3><p>Een lijn van 2 px in het accent, op 3 px afstand, bij elk onderdeel dat je met Tab bereikt.</p></div>
+    <div class="vak"><p class="groot">100 %</p><h3>Zonder muis</h3><p>Elk gebaar heeft een alternatief met een klik of een toets. Escape sluit wat openstaat.</p></div>
+    <div class="vak"><h3>Minder beweging</h3><p>Elke animatie heeft een stille variant. De instelling van het toestel telt, en een eigen schakelaar ook.</p></div>
+    <div class="vak"><h3>Hoger contrast</h3><p>De zachte tinten schuiven op naar de inktkleur. Glazen letters worden vol.</p></div>
+    <div class="vak"><h3>Koppen in volgorde</h3><p>Eén hoofdkop, daaronder de hoofdstukken, en nooit een niveau overslaan. Elke foto heeft een beschrijving.</p></div>
+    <div class="vak"><h3>Wat dicht is, blijft vindbaar</h3><p>Zoeken op de pagina vindt ook tekst in een rij die nog dichtgeklapt is.</p></div>
+  </div>
+</section>
+
+<section class="blad p-gracht" data-n="Op een gsm">
+  <div class="kop"><h2 class="titel">Op een gsm</h2><div><p class="ondertitel">Een eigen, kortere versie</p>
+  <p class="inleiding">Eerst staat de kern er, de rest volgt na een tik. Wie de grote versie gewoon versmalt, laat de bezoeker vooral scrollen. De stijl zelf blijft: dezelfde kleuren, letters en hoeken.</p></div></div>
+  <div class="k12 in gsmblad">
+    <div class="gsms"><div class="gsm"><div class="gs-top"><span class="naam">Naam<span class="pil"></span></span><i class="zon"></i></div><img src="../../assets/photos/amsterdam-grachtenpanden-film.jpg" alt=""><p class="gs-t">Hoofdstuk</p><div class="gs-r"><b>Eerste rij</b><span>+</span></div><div class="gs-r open"><b>Tweede rij</b><span>−</span><p>De uitleg klapt open na een tik.</p></div><div class="gs-r"><b>Derde rij</b><span>+</span></div><div class="gs-veeg"><i></i><i></i></div><div class="gs-balk" id="gsbalk"></div></div></div>
+    <div class="k2" style="align-content:start">
+      <div class="vak"><h3>Een balk onder de duim</h3><p>Drie tot vijf hoofdstukken onderaan, in glas, met een icoon en een woord. Het gekozen icoon vult zich licht in het accent zodra je tikt.</p></div>
+      <div class="vak"><h3>Rijen die openklappen</h3><p>Periode, titel en trefwoorden staan er meteen. De uitleg glijdt open in 0,4 s.</p></div>
+      <div class="vak"><h3>Vegen met een hint</h3><p>De volgende kaart steekt altijd uit en vervaagt zacht naar de rand, zodat je ziet dat er meer komt.</p></div>
+      <div class="vak"><h3>Foto’s van rand tot rand</h3><p>Zonder hoeken en lager dan op de pc (5 op 2), want elke foto kost er een half scherm.</p></div>
+      <div class="vak"><h3>De opening past op één scherm</h3><p>Tussen de twee balken, ook op een klein toestel. Bombastische titels worden er een maat rustiger.</p></div>
+      <div class="vak"><h3>Test op echte toestellen</h3><p>Een iPhone en een Android, staand en liggend, in licht en donker. Safari rekent soms anders dan de rest.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blad p-herfst" data-n="Op papier">
+  <div class="strook"><img src="../../assets/photos/herfstbos-contrast.jpg" alt="" style="object-position:50% 40%"></div>
+  <div class="kop"><h2 class="titel">Op papier</h2><div><p class="ondertitel">Dezelfde taal op wit, met minder kleur</p>
+  <p class="inleiding">Een document neemt de lichte accenten over op gewoon wit papier. Drukwerk blijft eenvoudig: een rechthoek met gewone inkt, zonder spiegelfolie, gaten of andere vondsten.</p></div></div>
+  <div class="papier" style="margin-top:4mm">
+    <div><div class="kaart donker"><img src="beeld/m-scherp.jpg" alt=""><p>Een korte zin</p></div><div class="kaart licht"><span class="naam">Naam<span class="pil"></span></span><p>Nummer<br>Adres</p><svg class="qr" viewBox="0 0 21 21" fill="currentColor" aria-hidden="true"><circle cx="8.5" cy="0.5" r=".5"/><rect x="8.5" y="0" width="1" height="1"/><circle cx="9.5" cy="0.5" r=".5"/><rect x="9" y="0.5" width="1" height="1"/><circle cx="12.5" cy="0.5" r=".5"/><rect x="12" y="0.5" width="1" height="1"/><circle cx="9.5" cy="1.5" r=".5"/><circle cx="12.5" cy="1.5" r=".5"/><rect x="12" y="1.5" width="1" height="1"/><circle cx="8.5" cy="2.5" r=".5"/><rect x="8" y="2.5" width="1" height="1"/><circle cx="10.5" cy="2.5" r=".5"/><circle cx="12.5" cy="2.5" r=".5"/><circle cx="8.5" cy="3.5" r=".5"/><rect x="8" y="3.5" width="1" height="1"/><circle cx="11.5" cy="3.5" r=".5"/><rect x="11" y="3.5" width="1" height="1"/><circle cx="8.5" cy="4.5" r=".5"/><rect x="8.5" y="4" width="1" height="1"/><circle cx="9.5" cy="4.5" r=".5"/><rect x="9.5" y="4" width="1" height="1"/><circle cx="10.5" cy="4.5" r=".5"/><rect x="10.5" y="4" width="1" height="1"/><circle cx="11.5" cy="4.5" r=".5"/><circle cx="8.5" cy="6.5" r=".5"/><circle cx="10.5" cy="6.5" r=".5"/><rect x="10" y="6.5" width="1" height="1"/><circle cx="12.5" cy="6.5" r=".5"/><circle cx="9.5" cy="7.5" r=".5"/><rect x="9.5" y="7" width="1" height="1"/><circle cx="10.5" cy="7.5" r=".5"/><rect x="10.5" y="7" width="1" height="1"/><rect x="10" y="7.5" width="1" height="1"/><circle cx="11.5" cy="7.5" r=".5"/><circle cx="0.5" cy="8.5" r=".5"/><rect x="0.5" y="8" width="1" height="1"/><rect x="0" y="8.5" width="1" height="1"/><circle cx="1.5" cy="8.5" r=".5"/><rect x="1.5" y="8" width="1" height="1"/><circle cx="2.5" cy="8.5" r=".5"/><rect x="2.5" y="8" width="1" height="1"/><rect x="2" y="8.5" width="1" height="1"/><circle cx="3.5" cy="8.5" r=".5"/><circle cx="6.5" cy="8.5" r=".5"/><circle cx="8.5" cy="8.5" r=".5"/><rect x="8" y="8.5" width="1" height="1"/><circle cx="10.5" cy="8.5" r=".5"/><rect x="10" y="8.5" width="1" height="1"/><circle cx="13.5" cy="8.5" r=".5"/><circle cx="16.5" cy="8.5" r=".5"/><rect x="16.5" y="8" width="1" height="1"/><rect x="16" y="8.5" width="1" height="1"/><circle cx="17.5" cy="8.5" r=".5"/><rect x="17.5" y="8" width="1" height="1"/><circle cx="18.5" cy="8.5" r=".5"/><circle cx="20.5" cy="8.5" r=".5"/><rect x="20" y="8.5" width="1" height="1"/><circle cx="0.5" cy="9.5" r=".5"/><rect x="0" y="9.5" width="1" height="1"/><circle cx="2.5" cy="9.5" r=".5"/><rect x="2" y="9.5" width="1" height="1"/><circle cx="7.5" cy="9.5" r=".5"/><rect x="7.5" y="9" width="1" height="1"/><circle cx="8.5" cy="9.5" r=".5"/><rect x="8.5" y="9" width="1" height="1"/><rect x="8" y="9.5" width="1" height="1"/><circle cx="9.5" cy="9.5" r=".5"/><rect x="9.5" y="9" width="1" height="1"/><rect x="9" y="9.5" width="1" height="1"/><circle cx="10.5" cy="9.5" r=".5"/><rect x="10" y="9.5" width="1" height="1"/><circle cx="12.5" cy="9.5" r=".5"/><rect x="12" y="9.5" width="1" height="1"/><circle cx="14.5" cy="9.5" r=".5"/><circle cx="16.5" cy="9.5" r=".5"/><circle cx="20.5" cy="9.5" r=".5"/><circle cx="0.5" cy="10.5" r=".5"/><circle cx="2.5" cy="10.5" r=".5"/><rect x="2.5" y="10" width="1" height="1"/><rect x="2" y="10.5" width="1" height="1"/><circle cx="3.5" cy="10.5" r=".5"/><rect x="3.5" y="10" width="1" height="1"/><rect x="3" y="10.5" width="1" height="1"/><circle cx="4.5" cy="10.5" r=".5"/><rect x="4.5" y="10" width="1" height="1"/><rect x="4" y="10.5" width="1" height="1"/><circle cx="5.5" cy="10.5" r=".5"/><rect x="5.5" y="10" width="1" height="1"/><circle cx="6.5" cy="10.5" r=".5"/><circle cx="8.5" cy="10.5" r=".5"/><rect x="8.5" y="10" width="1" height="1"/><rect x="8" y="10.5" width="1" height="1"/><circle cx="9.5" cy="10.5" r=".5"/><rect x="9.5" y="10" width="1" height="1"/><circle cx="10.5" cy="10.5" r=".5"/><rect x="10.5" y="10" width="1" height="1"/><rect x="10" y="10.5" width="1" height="1"/><circle cx="11.5" cy="10.5" r=".5"/><rect x="11.5" y="10" width="1" height="1"/><rect x="11" y="10.5" width="1" height="1"/><circle cx="12.5" cy="10.5" r=".5"/><rect x="12.5" y="10" width="1" height="1"/><circle cx="13.5" cy="10.5" r=".5"/><rect x="13" y="10.5" width="1" height="1"/><circle cx="17.5" cy="10.5" r=".5"/><rect x="17.5" y="10" width="1" height="1"/><rect x="17" y="10.5" width="1" height="1"/><circle cx="18.5" cy="10.5" r=".5"/><circle cx="1.5" cy="11.5" r=".5"/><rect x="1.5" y="11" width="1" height="1"/><rect x="1" y="11.5" width="1" height="1"/><circle cx="2.5" cy="11.5" r=".5"/><rect x="2.5" y="11" width="1" height="1"/><rect x="2" y="11.5" width="1" height="1"/><circle cx="3.5" cy="11.5" r=".5"/><rect x="3.5" y="11" width="1" height="1"/><rect x="3" y="11.5" width="1" height="1"/><circle cx="4.5" cy="11.5" r=".5"/><rect x="4" y="11.5" width="1" height="1"/><circle cx="7.5" cy="11.5" r=".5"/><rect x="7.5" y="11" width="1" height="1"/><rect x="7" y="11.5" width="1" height="1"/><circle cx="8.5" cy="11.5" r=".5"/><circle cx="10.5" cy="11.5" r=".5"/><rect x="10.5" y="11" width="1" height="1"/><rect x="10" y="11.5" width="1" height="1"/><circle cx="11.5" cy="11.5" r=".5"/><rect x="11" y="11.5" width="1" height="1"/><circle cx="13.5" cy="11.5" r=".5"/><rect x="13" y="11.5" width="1" height="1"/><circle cx="15.5" cy="11.5" r=".5"/><circle cx="17.5" cy="11.5" r=".5"/><circle cx="0.5" cy="12.5" r=".5"/><rect x="0.5" y="12" width="1" height="1"/><circle cx="1.5" cy="12.5" r=".5"/><rect x="1.5" y="12" width="1" height="1"/><circle cx="2.5" cy="12.5" r=".5"/><rect x="2.5" y="12" width="1" height="1"/><circle cx="3.5" cy="12.5" r=".5"/><rect x="3.5" y="12" width="1" height="1"/><circle cx="4.5" cy="12.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><rect x="6.5" y="12" width="1" height="1"/><circle cx="7.5" cy="12.5" r=".5"/><circle cx="10.5" cy="12.5" r=".5"/><rect x="10.5" y="12" width="1" height="1"/><circle cx="11.5" cy="12.5" r=".5"/><rect x="11.5" y="12" width="1" height="1"/><rect x="11" y="12.5" width="1" height="1"/><circle cx="12.5" cy="12.5" r=".5"/><rect x="12.5" y="12" width="1" height="1"/><circle cx="13.5" cy="12.5" r=".5"/><circle cx="8.5" cy="13.5" r=".5"/><rect x="8.5" y="13" width="1" height="1"/><circle cx="9.5" cy="13.5" r=".5"/><circle cx="11.5" cy="13.5" r=".5"/><rect x="11" y="13.5" width="1" height="1"/><circle cx="14.5" cy="13.5" r=".5"/><rect x="14.5" y="13" width="1" height="1"/><circle cx="15.5" cy="13.5" r=".5"/><circle cx="19.5" cy="13.5" r=".5"/><rect x="19" y="13.5" width="1" height="1"/><circle cx="10.5" cy="14.5" r=".5"/><rect x="10.5" y="14" width="1" height="1"/><rect x="10" y="14.5" width="1" height="1"/><circle cx="11.5" cy="14.5" r=".5"/><rect x="11" y="14.5" width="1" height="1"/><circle cx="17.5" cy="14.5" r=".5"/><rect x="17" y="14.5" width="1" height="1"/><circle cx="19.5" cy="14.5" r=".5"/><rect x="19.5" y="14" width="1" height="1"/><rect x="19" y="14.5" width="1" height="1"/><circle cx="20.5" cy="14.5" r=".5"/><circle cx="9.5" cy="15.5" r=".5"/><rect x="9.5" y="15" width="1" height="1"/><rect x="9" y="15.5" width="1" height="1"/><circle cx="10.5" cy="15.5" r=".5"/><rect x="10.5" y="15" width="1" height="1"/><circle cx="11.5" cy="15.5" r=".5"/><rect x="11" y="15.5" width="1" height="1"/><circle cx="13.5" cy="15.5" r=".5"/><rect x="13.5" y="15" width="1" height="1"/><circle cx="14.5" cy="15.5" r=".5"/><rect x="14.5" y="15" width="1" height="1"/><circle cx="15.5" cy="15.5" r=".5"/><rect x="15.5" y="15" width="1" height="1"/><circle cx="16.5" cy="15.5" r=".5"/><rect x="16.5" y="15" width="1" height="1"/><circle cx="17.5" cy="15.5" r=".5"/><rect x="17.5" y="15" width="1" height="1"/><rect x="17" y="15.5" width="1" height="1"/><circle cx="18.5" cy="15.5" r=".5"/><rect x="18.5" y="15" width="1" height="1"/><circle cx="19.5" cy="15.5" r=".5"/><circle cx="9.5" cy="16.5" r=".5"/><circle cx="11.5" cy="16.5" r=".5"/><circle cx="17.5" cy="16.5" r=".5"/><rect x="17" y="16.5" width="1" height="1"/><circle cx="8.5" cy="17.5" r=".5"/><rect x="8" y="17.5" width="1" height="1"/><circle cx="10.5" cy="17.5" r=".5"/><circle cx="12.5" cy="17.5" r=".5"/><rect x="12.5" y="17" width="1" height="1"/><rect x="12" y="17.5" width="1" height="1"/><circle cx="13.5" cy="17.5" r=".5"/><rect x="13.5" y="17" width="1" height="1"/><rect x="13" y="17.5" width="1" height="1"/><circle cx="14.5" cy="17.5" r=".5"/><rect x="14.5" y="17" width="1" height="1"/><circle cx="15.5" cy="17.5" r=".5"/><rect x="15.5" y="17" width="1" height="1"/><circle cx="16.5" cy="17.5" r=".5"/><rect x="16.5" y="17" width="1" height="1"/><rect x="16" y="17.5" width="1" height="1"/><circle cx="17.5" cy="17.5" r=".5"/><circle cx="19.5" cy="17.5" r=".5"/><circle cx="8.5" cy="18.5" r=".5"/><rect x="8" y="18.5" width="1" height="1"/><circle cx="12.5" cy="18.5" r=".5"/><rect x="12.5" y="18" width="1" height="1"/><circle cx="13.5" cy="18.5" r=".5"/><rect x="13" y="18.5" width="1" height="1"/><circle cx="16.5" cy="18.5" r=".5"/><circle cx="8.5" cy="19.5" r=".5"/><rect x="8" y="19.5" width="1" height="1"/><circle cx="11.5" cy="19.5" r=".5"/><circle cx="13.5" cy="19.5" r=".5"/><rect x="13.5" y="19" width="1" height="1"/><circle cx="14.5" cy="19.5" r=".5"/><rect x="14.5" y="19" width="1" height="1"/><circle cx="15.5" cy="19.5" r=".5"/><rect x="15" y="19.5" width="1" height="1"/><circle cx="17.5" cy="19.5" r=".5"/><rect x="17" y="19.5" width="1" height="1"/><circle cx="8.5" cy="20.5" r=".5"/><rect x="8.5" y="20" width="1" height="1"/><circle cx="9.5" cy="20.5" r=".5"/><circle cx="15.5" cy="20.5" r=".5"/><circle cx="17.5" cy="20.5" r=".5"/><rect x="17.5" y="20" width="1" height="1"/><circle cx="18.5" cy="20.5" r=".5"/><rect x="18.5" y="20" width="1" height="1"/><circle cx="19.5" cy="20.5" r=".5"/><rect x="0.5" y="0.5" width="6" height="6" rx=".7" fill="none" stroke="currentColor"/><rect x="2" y="2" width="3" height="3" rx=".7"/><rect x="14.5" y="0.5" width="6" height="6" rx=".7" fill="none" stroke="currentColor"/><rect x="16" y="2" width="3" height="3" rx=".7"/><rect x="0.5" y="14.5" width="6" height="6" rx=".7" fill="none" stroke="currentColor"/><rect x="2" y="16" width="3" height="3" rx=".7"/></svg></div></div>
+    <div class="vak"><h3>Kaartje, 85 × 55 mm</h3><ul class="regels" style="margin-top:2mm"><li>Weinig tekst: een naam, een nummer, een adres.</li><li>Logo en code staan op een lijn die uit de rest volgt. Lijntjes als opdeling zijn niet nodig.</li><li>Vooraan één groot beeld: een foto in de pil, scherpstellen of gloed.</li><li>De naam is altijd ergens scherp en groot te lezen.</li></ul></div>
+    <div class="vak"><h3>QR-code</h3><ul class="regels" style="margin-top:2mm"><li>14 mm, met blokjes die in elkaar overlopen.</li><li>De drie hoekogen blijven bijna recht, anders leest een camera ze niet.</li><li>Een adres in hoofdletters geeft minder blokjes.</li><li>Altijd donker op een licht vlak, en testen voor de druk.</li></ul></div>
+    <div class="vak"><h3>Document, A4</h3><ul class="regels" style="margin-top:2mm"><li>Naam rond 40 pt, koppen 19 pt, tekst 9 pt.</li><li>Huisrood één keer, de rest in de accenten.</li><li>Links klikbaar en onderlijnd.</li><li>Paginanummer onderaan in het midden: 1 / 2.</li><li>Letterafstand van labels hoogstens .6 pt, zodat software de woorden heel leest.</li></ul></div>
+  </div>
+</section>
+
+<section class="blad p-herfst" data-n="Taal en toon" data-t>
+  <div class="kop"><h2 class="titel">Taal en toon</h2><div><p class="ondertitel">Sober, vriendelijk en met de feiten op tafel</p>
+  <p class="inleiding">De tekst hoort bij het ontwerp. Ze klinkt als iemand die iets rustig uitlegt: zinnen hangen aan elkaar, een voorbeeld begint met “Zo”, en waar iets indrukwekkend is, staat het cijfer erbij.</p></div></div>
+  <div class="k12 in taal">
+    <div class="vak"><h3>Zo bouw je een tekst</h3><ul class="regels" style="margin-top:2mm">
+      <li><b>Verbinden.</b> Verwijs met “dit” of “deze” naar wat er net stond.</li>
+      <li><b>Nuance.</b> Woorden als doorgaans, vrij, eerder en al dan niet.</li>
+      <li><b>Verklaren.</b> Een dubbele punt: de uitleg volgt op het begrip.</li>
+      <li><b>Vlaams.</b> Omwille van, op vlak van, bijkomend.</li>
+      <li><b>Kort op een knop.</b> Een werkwoord en waarover het gaat.</li>
+      <li><b>Engels.</b> Herschreven in gewoon Engels, volgens dezelfde regels.</li></ul></div>
+    <div class="vak"><table class="toont"><tr><th style="width:50%">Liever dit</th><th>Dan dit</th></tr>
+      <tr><td>Vier foto’s per rij, op hun eigen verhouding.</td><td>Een krachtige galerij die blijft hangen.</td></tr>
+      <tr><td>Open van maandag tot vrijdag.</td><td>Van vroege vogel tot nachtuil: er is altijd plaats!</td></tr>
+      <tr><td>Het ontwerp is rustig en leest snel.</td><td>Het is niet zomaar een ontwerp, het is een ervaring.</td></tr>
+      <tr><td>Tien jaar ervaring met drukwerk.</td><td>Tien jaar <i>passie</i> voor drukwerk.</td></tr>
+      <tr><td>Stuur gerust een bericht.</td><td>Een vraag, een idee of gewoon zin in een babbel?</td></tr></table>
+      <p class="klein" style="margin-top:1.6mm">Verder nooit: een gedachtestreepje als pauze, één schuin woord als accent in een kop, een kop met een tegenstelling, een uitroepteken, een spreuk op het einde of een emoji. Dit zijn stuk voor stuk weggevers van machinetekst.</p></div>
+  </div>
+</section>
+
+<section class="blad p-herfst" data-n="Weggelaten">
+  <div class="kop"><h2 class="titel">Weggelaten</h2><div><p class="ondertitel">Wat geprobeerd is en toch niet bleef</p>
+  <p class="inleiding">Deze lijst is minstens even nuttig als de rest. Ze bespaart je bij een volgend project dezelfde omwegen, want bijna alles hier zag er in een voorstel beter uit dan in het echt.</p></div></div>
+  <div class="k4 in weg">
+    <div class="vak"><h3>Effecten</h3><ul><li>Een lens of lichtvlek die de cursor volgt</li><li>Een eigen muiscursor</li><li>Tellers die oplopen</li><li>Een golf die door een knop blijft lopen</li><li>Drie vlekken kleur die door een knop zweven</li><li>Tekst die spiegelt of rimpelt</li><li>Een lange intro voor de pagina</li><li>Een bibliotheek voor “glad” scrollen</li></ul></div>
+    <div class="vak"><h3>Beeld</h3><ul><li>Een carrousel, een draaiende ring of een filmstrook</li><li>Een waaier van kaartjes</li><li>Een foto als polaroid, schuin en met rand</li><li>Hoge kaarten met een groot, donker beeld</li><li>Tekeningen uit puntjes</li><li>Bijschriften onder sfeerfoto’s</li><li>Elk hoofdstuk met de titel in de foto</li></ul></div>
+    <div class="vak"><h3>Vorm</h3><ul><li>Volledig ronde pillen</li><li>Trefwoorden in vakjes, die rafelige rijen geven</li><li>Een lichtrand of gloed rond glas</li><li>Iconen in schijven, codes en gekleurde tegeltjes</li><li>Het sterretje ✦, dat aan AI doet denken</li><li>Lijntjes als versiering</li><li>Een tijdlijn met bolletjes</li><li>Vijf soorten rand rond knoppen</li><li>Zeven tekstmaten vlak bij elkaar</li></ul></div>
+    <div class="vak"><h3>Bediening</h3><ul><li>Knoppen in de opening en in het slot</li><li>Twee knoppen die hetzelfde doen</li><li>Een link in de voettekst die al in het menu staat</li><li>Een pijl die links én rechts van een knop staat</li><li>Een melding die verdwijnt zodra je scrolt</li><li>Automatisch wisselen dat stopt als je de muis beweegt</li></ul></div>
+  </div>
+  <p class="klein" style="margin-top:7mm;max-width:180mm">Niets hiervan is verboden voor altijd. Wil je er toch een gebruiken, zet het dan eerst naast de eenvoudigste oplossing en kijk een dag later opnieuw.</p>
+</section>
+
+<section class="blad p-veld" data-n="Aan de slag">
+  <div class="strook"><img src="../../assets/photos/drone-zonsondergang-kampeerveld.jpg" alt="" style="object-position:50% 12%"></div>
+  <div class="kop"><h2 class="titel">Aan de slag</h2><div><p class="ondertitel">Een nieuw project in acht stappen</p>
+  <p class="inleiding">Bij dit boekje hoort een pakket met de css, het logo en de lettertypes. Daarmee staat de basis er meteen, en gaat je tijd naar de foto’s en de inhoud.</p></div></div>
+  <div class="k3" style="margin-top:4mm">
+    <div class="vak"><ol class="stap groots"><li><b>Kies de foto’s.</b> Eén per hoofdstuk, eigen werk, met duidelijk verschillende tinten.</li><li><b>Maak de paletten.</b> Of neem er enkele over uit dit boekje. Zonder sterke foto geldt het huisrood.</li><li><b>Zet de titels.</b> Allemaal op dezelfde maat, met een ondertitel ernaast.</li><li><b>Leg alles op het raster.</b> Titel op vier kolommen, tekst op acht.</li></ol></div>
+    <div class="vak"><ol class="stap groots" start="5"><li><b>Maak drukke blokken rustig.</b> Met een zacht vlak, of door iets te schrappen.</li><li><b>Kies één groot beeld.</b> Een foto in de pil, scherpstellen of gloed.</li><li><b>Voeg beweging als laatste toe.</b> Enkel waar iemand iets doet.</li><li><b>Kijk na.</b> Licht en donker, groot en klein, met de muis en met Tab.</li></ol></div>
+    <div class="vak pak"><h3>In het pakket</h3><ul class="regels" style="margin-top:2mm"><li><b>huisstijl.css</b> alle maten, paletten en onderdelen</li><li><b>voorbeeld.html</b> alles in werking, met een knop voor donker en een keuze uit de paletten</li><li><b>huisstijl.md</b> alle regels als tekst, om mee te geven aan wie of wat er verder aan bouwt</li><li><b>logo</b> in het verloop, in één kleur en met plaats voor een foto</li><li><b>fonts</b> met hun licentie en de eigen pijltjes</li></ul></div>
+  </div>
+</section>
+
+<section class="blad slot" data-g><img src="../../assets/photos/zeedijk-zonsondergang.jpg" alt="Zonsondergang aan de zeedijk"><span class="naam">Victor Van Sande<span class="pil"></span></span></section>
+<script type="application/json" id="P">[{"id": "eclips", "naam": "Eclips", "foto": "zonsverduistering", "kleur": "goud en karmijn", "l": ["#fbf9f6", "#1b1612", "#4d453d", "#72685e", "#e7d5c0", "#975d22"], "d": ["#131111", "#efe9e2", "#c9c1b8", "#9a9087", "#3d3022", "#e0a870"], "cl": [17.1, 8.9, 5.2, 5.1], "cd": [15.6, 10.6, 6.0, 9.0]}, {"id": "schelde", "naam": "Schelde", "foto": "antwerpen-skyline-schelde", "kleur": "staalblauw", "l": ["#e0ebf8", "#141a21", "#46505b", "#5e6975", "#d0dde9", "#3a546a"], "d": ["#161923", "#e8edf2", "#bfc8d1", "#8d98a4", "#2e3543", "#a7bccd"], "cl": [14.5, 6.8, 4.6, 6.6], "cd": [14.9, 10.4, 6.0, 9.0]}, {"id": "theater", "naam": "Theater", "foto": "theaterzaal-rood-licht", "kleur": "rood", "l": ["#fee0e0", "#211113", "#573d40", "#796062", "#f2d0d2", "#ab2833"], "d": ["#25070d", "#f5e4e2", "#dcbfbc", "#b08f8b", "#531d22", "#f56167"], "cl": [14.7, 7.9, 4.6, 5.5], "cd": [15.3, 11.0, 6.4, 6.1]}, {"id": "centraal", "naam": "Centraal", "foto": "antwerpen-centraal-vensters", "kleur": "petrol", "l": ["#e1efef", "#121a1b", "#435456", "#5c6c6e", "#cee0e0", "#2c6a6c"], "d": ["#0f191c", "#e7eff0", "#c0cfd1", "#8ea0a3", "#263a3e", "#7fb8b8"], "cl": [15.0, 6.7, 4.7, 5.3], "cd": [15.3, 11.1, 6.6, 8.0]}, {"id": "spiegel", "naam": "Spiegeling", "foto": "mas-spiegeling", "kleur": "steenrood", "l": ["#e2e8fa", "#131620", "#444b5c", "#606778", "#d4daeb", "#a74221"], "d": ["#131621", "#ebedf3", "#c5cad6", "#939aab", "#2a3041", "#e8663c"], "cl": [14.7, 7.1, 4.6, 5.0], "cd": [15.4, 11.0, 6.4, 5.5]}, {"id": "gracht", "naam": "Gracht", "foto": "amsterdam-grachtenpanden-film", "kleur": "roze", "l": ["#def5eb", "#121a17", "#42514b", "#606f69", "#cee2d9", "#b23a5a"], "d": ["#0f1a18", "#ebf2ef", "#c4d0cb", "#91a39c", "#263834", "#f08aa0"], "cl": [15.5, 7.3, 4.6, 5.0], "cd": [15.6, 11.2, 6.7, 7.5]}, {"id": "herfst", "naam": "Herfst", "foto": "herfstbos-contrast", "kleur": "amber", "l": ["#f9edcf", "#1d1a10", "#4f4835", "#726a55", "#e8dab4", "#925614"], "d": ["#17180f", "#f1e9dc", "#d5c9b5", "#a59880", "#3f3723", "#e4a55b"], "cl": [14.9, 7.8, 4.6, 5.1], "cd": [14.8, 10.9, 6.3, 8.4]}, {"id": "veld", "naam": "Veld", "foto": "drone-zonsondergang-kampeerveld", "kleur": "groen en crème", "l": ["#e1f5dc", "#121a13", "#445043", "#626f60", "#d0e2ca", "#506e28"], "d": ["#112014", "#eef1e9", "#c9d2c4", "#97a493", "#273d2c", "#f0d4ac"], "cl": [15.5, 7.4, 4.6, 5.1], "cd": [14.8, 10.9, 6.5, 11.9]}]</script><script type="application/json" id="I">["<svg class=\"cl-ico\" viewBox=\"0 0 14 14\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 6.05h.5m-.5 3h.5m2.25-3h.5m2.25 0h.5m-3.25 3h.5m-6.052 1.475c.161 1.44 1.331 2.582 2.778 2.652c1 .048 2.021.073 3.13.073s2.13-.025 3.13-.073c1.447-.07 2.617-1.212 2.778-2.652c.109-.97.198-1.963.198-2.975s-.09-2.006-.198-2.976c-.161-1.44-1.331-2.582-2.778-2.652c-1-.048-2.021-.073-3.13-.073s-2.13.025-3.13.073c-1.447.07-2.617 1.213-2.778 2.652C1.089 5.544 1 6.537 1 7.55s.09 2.006.198 2.975M4.253.75v2.5M9.75.75v2.5\"/><\/svg>", "<svg class=\"cl-ico\" viewBox=\"0 0 14 14\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.31 10h.067a1 1 0 0 1 .887.538l1.163 2.23a.5.5 0 0 1-.443.732H1.009a.5.5 0 0 1-.445-.728l1.14-2.228A1 1 0 0 1 2.596 10h.065\"/><path d=\"M7.058.5h-.117a4.66 4.66 0 0 0-4.65 4.33c-.086 1.189.183 2.395.905 3.343c.902 1.185 1.819 2.006 3.267 2.976a.965.965 0 0 0 1.073 0c1.449-.97 2.365-1.79 3.268-2.976c.722-.948.99-2.154.905-3.343A4.66 4.66 0 0 0 7.059.5\"/><path d=\"M7 6.5c.96 0 1.5-.54 1.5-1.5S7.96 3.5 7 3.5S5.5 4.04 5.5 5S6.04 6.5 7 6.5\"/><\/g><\/svg>", "<svg class=\"cl-ico\" viewBox=\"0 0 14 14\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.33 6.835c2.027 0 3.167-1.14 3.167-3.167S12.357.5 10.33.5S7.162 1.64 7.162 3.668c0 2.027 1.14 3.167 3.168 3.167m0-3.78V4.28M.672 6.656l.713-.044a8 8 0 0 1 2.448.227l1.183.298a1.335 1.335 0 0 1-.56 2.608l-1.117-.2l3.938.707l4.078-.968a1.25 1.25 0 0 1 .76 2.376l-3.263 1.325a7 7 0 0 1-4.97.114L.5 11.9\"/><\/svg>", "<svg class=\"cl-ico\" viewBox=\"0 0 14 14\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1.634 12.41a1.007 1.007 0 1 0 0-2.014a1.007 1.007 0 0 0 0 2.013m0-2.013V5.732m8.761 1.084q.014.288.014.578c0 .484-.033.96-.079 1.427c-.095.981-.878 1.774-1.839 1.873c-.487.05-.985.087-1.491.087s-1.005-.038-1.492-.088c-.961-.098-1.744-.89-1.84-1.872a15 15 0 0 1-.078-1.427q0-.29.015-.578\"/><path d=\"M1.008 4.23C.5 4.548.5 5.006 1.006 5.325c.7.443 1.425.903 2.266 1.324c.842.422 1.76.784 2.644 1.135c.638.254 1.551.254 2.188 0c.877-.351 1.786-.715 2.623-1.135s1.564-.874 2.264-1.314c.508-.318.508-.776.002-1.095c-.7-.443-1.424-.903-2.266-1.324c-.841-.422-1.76-.784-2.643-1.135c-.639-.254-1.552-.254-2.188 0c-.878.351-1.786.715-2.624 1.135c-.837.42-1.564.874-2.264 1.314\"/><\/g><\/svg>", "<svg class=\"cl-ico\" viewBox=\"0 0 14 14\" width=\"18\" height=\"18\" aria-hidden=\"true\" focusable=\"false\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1.032 10.537a2.09 2.09 0 0 0 1.852 1.814c1.329.14 2.705.286 4.116.286s2.787-.147 4.116-.286a2.09 2.09 0 0 0 1.852-1.814c.142-1.144.282-2.326.282-3.537s-.14-2.393-.282-3.537a2.09 2.09 0 0 0-1.852-1.815C9.787 1.51 8.41 1.364 7 1.364s-2.787.147-4.116.286a2.09 2.09 0 0 0-1.852 1.814C.89 4.607.75 5.79.75 7s.14 2.393.282 3.537\"/><path d=\"m1.06 3.204l4.702 3.708a2 2 0 0 0 2.476 0l4.702-3.708\"/><\/g><\/svg>", "<svg class=\"cl-ico\" viewBox=\"0 0 14 14\" width=\"18\" height=\"18\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9.176 1.48c.71-.596 1.769-.51 2.307.244c.144.201.315.441.61.81a3.51 3.51 0 0 1-.006 4.366c-.752.932-1.54 1.873-2.422 2.754c-.882.882-1.823 1.67-2.755 2.423a3.51 3.51 0 0 1-4.366.005c-.393-.314-.639-.485-.847-.634c-.728-.52-.83-1.54-.261-2.23c.449-.547.95-1.067 1.432-1.576c.384-.405 1.026-.431 1.463-.083c.117.094.263.217.558.494c1.45-.861 2.329-1.75 3.175-3.174a9 9 0 0 1-.499-.564c-.348-.436-.322-1.076.085-1.457c.497-.464 1.002-.94 1.526-1.378\"/><\/svg>", "<svg class=\"cl-ico\" viewBox=\"0 0 14 14\" width=\"18\" height=\"18\" aria-hidden=\"true\" focusable=\"false\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.31 10h.067a1 1 0 0 1 .887.538l1.163 2.23a.5.5 0 0 1-.443.732H1.009a.5.5 0 0 1-.445-.728l1.14-2.228A1 1 0 0 1 2.596 10h.065\"/><path d=\"M7.058.5h-.117a4.66 4.66 0 0 0-4.65 4.33c-.086 1.189.183 2.395.905 3.343c.902 1.185 1.819 2.006 3.267 2.976a.965.965 0 0 0 1.073 0c1.449-.97 2.365-1.79 3.268-2.976c.722-.948.99-2.154.905-3.343A4.66 4.66 0 0 0 7.059.5\"/><path d=\"M7 6.5c.96 0 1.5-.54 1.5-1.5S7.96 3.5 7 3.5S5.5 4.04 5.5 5S6.04 6.5 7 6.5\"/><\/g><\/svg>", "<svg class=\"cl-ico\" viewBox=\"0 0 14 14\" width=\"18\" height=\"18\" aria-hidden=\"true\" focusable=\"false\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1.08 9.823a1.91 1.91 0 0 0 1.815 1.751a78 78 0 0 0 8.21 0a1.91 1.91 0 0 0 1.815-1.751a36.5 36.5 0 0 0 0-5.646a1.91 1.91 0 0 0-1.815-1.752a78 78 0 0 0-8.21 0c-.96.05-1.742.793-1.815 1.752a36.5 36.5 0 0 0 0 5.646m8.057-4.081h1.511M9.137 8.258h1.511\"/><path d=\"M7.223 9.26c-.195-.951-.952-1.622-2.039-1.622s-1.844.67-2.038 1.621m2.038-1.621c.942 0 1.472-.53 1.472-1.472s-.53-1.472-1.472-1.472s-1.472.53-1.472 1.472s.53 1.472 1.472 1.472\"/><\/g><\/svg>"]</script><script>
+const P = JSON.parse(document.getElementById("P").textContent);
+const ROL = ["grond","inkt","zacht","gedempt","lijn","accent"];
+const vars = c => ROL.map((r,i)=>`--${r}:${c[i]}`).join(";");
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+// paginanummers en inhoud
+const bl = $$(".blad"), waar = {};
+bl.forEach((b,i)=>{ if (!b.dataset.n) return; waar[b.dataset.n]=i+1; b.insertAdjacentHTML("beforeend",`<div class="voet"><span>${b.dataset.n}</span><b>${i+1}</b></div>`); });
+$$("[data-toc]").forEach(u=>u.innerHTML=u.dataset.toc.split("|").map(n=>{ if(!waar[n]) console.log("ONTBREEKT",n); return `<li>${n}<span>${waar[n]}</span></li>`; }).join(""));
+// het logo met een foto in de pil
+const V = '<svg viewBox="0 0 857 1600" aria-hidden="true"><path fill="currentColor" d="M216 1600 0 0h267l110 824 24 548h55l24-548L590 0h267L641 1600z"/></svg>';
+$("#paren").innerHTML = [["Amsterdam","amsterdam-grachtenpanden-film","62% 0","#c23a5e","#d8e6cb","4,0"],["Theaterzaal","theaterzaal-rood-licht","40% 0","#f56167","#25070d","6,1"],["Kampeerveld","drone-zonsondergang-kampeerveld","48% 0","#1f3a28","#f0c48c","7,7"],["Centraal","antwerpen-centraal-vensters","50% 32%","#f0b468","#1a1310","10,0"],["Strand","strand-wind","50% 42%","#7a4a24","#c3d6ea","5,0"],["Kampvuur","kampvuur-schemering","50% 88%","#ff7a45","#161a3a","6,5"]].map(([n,f,p,v,g,c])=>`<div><div class="paar" style="background:${g};--vk:${v}"><span class="m" data-foto="${f}" data-plek="${p}"></span></div><p><b>${n}</b><span>V ${v} &nbsp; grond ${g} &nbsp; ${c} op 1</span></p></div>`).join("");
+$$(".m").forEach(m=>m.innerHTML=`${V}<i><img src="../../assets/photos/${m.dataset.foto}.jpg" alt="" style="object-position:${m.dataset.plek}"></i>`);
+// rollen
+const S = P[1], uit = {grond:"de achtergrond",inkt:"titels van rijen en de belangrijkste tekst",zacht:"lopende tekst",gedempt:"datums, bijschriften, nooit iets belangrijks",lijn:"dunne lijnen tussen rijen",accent:"grote titels, iconen, focus en wat aanklikbaar is"};
+$("#rollen").innerHTML = ROL.map((r,i)=>`<div class="rol"><i style="background:${S.l[i]}"></i><i style="background:${S.d[i]}"></i><b>${r[0].toUpperCase()+r.slice(1)}</b><span>${uit[r]}</span></div>`).join("");
+// paletten
+const nl = x => String(x.toFixed(1)).replace(".",",");
+const pos = {eclips:"50% 55%",veld:"50% 45%",herfst:"50% 45%",centraal:"50% 35%"};
+$$("[data-pal]").forEach(d=>{ const v=+d.dataset.pal; d.innerHTML=P.slice(v,v+4).map(p=>`<div class="pal"><div class="fo"><img src="../../assets/photos/${p.foto}.jpg" alt="" style="object-position:${pos[p.id]||"50% 50%"}"></div><h3>${p.naam}</h3><p class="klein">${p.kleur}</p>${["l","d"].map(m=>`<div class="sc" style="${vars(p[m])};background:${p[m][0]};color:${p[m][1]};${m=="l"?"outline:.2mm solid "+p[m][4]+";outline-offset:-.2mm":""}"><p class="t">${m=="l"?"Licht":"Donker"}<small>${nl(p["c"+m][3])} op 1</small></p><p class="hexen">${ROL.map((r,i)=>`<span>${r}<b>${p[m][i]}</b></span>`).join("")}</p></div>`).join("")}</div>`).join(""); });
+// licht en donker naast elkaar
+const PIJL='<svg class="knop-ico" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>', HUIS={l:["#f6f1ea","#1b1612","#4d453d","#72685e","#e0d6ca","#c23a50"],d:["#131111","#efe9e2","#c9c1b8","#9a9087","#3b3026","#d75363"]};
+const duo = (p,titel) => ["l","d"].map(m=>`<div class="duo ${m=="d"?"d":""}" style="${vars(p[m])}"><p class="label">Label</p><p class="titel vrij">${titel}</p><p class="ondertitel" style="font-size:var(--t-kop)">Een ondertitel in de inktkleur</p><p class="tekst">Lopende tekst staat in de zachte tint, zodat de titel en de kop de aandacht krijgen.</p><div class="rij2"><span>Een datum, gedempt</span><span>2026</span></div><div class="kk"><span class="knop"><span>In rust</span>${PIJL}</span><span class="knop aan"><span>Bij aanwijzen</span>${PIJL}</span></div></div>`).join("");
+$("#duo").innerHTML = duo(P[2],"Hoofdstuk"); $("#duohuis").innerHTML = duo(HUIS,"Hoofdstuk");
+// tabel en grafiek met de gemeten contrasten
+const R4=["Inkt","Zacht","Gedempt","Accent"], nl1=x=>x.toFixed(1).replace(".",",");
+$("#tabel").innerHTML = `<thead><tr><th>Rol</th><th class="getal">Licht</th><th class="getal">Donker</th></tr></thead><tbody>${R4.map((r,i)=>`<tr><td>${r}</td><td class="getal">${nl1(P[1].cl[i])}</td><td class="getal">${nl1(P[1].cd[i])}</td></tr>`).join("")}</tbody>`;
+const G=[...P].sort((a,b)=>b.cl[3]-a.cl[3]), mx=G[0].cl[3];
+$("#grafiek").innerHTML = G.map((p,i)=>`<li class="${i?"":"telt"}" style="--w:${(p.cl[3]/mx*100).toFixed(1)}%"><span>${p.naam}</span><i></i><b>${nl1(p.cl[3])}</b></li>`).join("");
+$("#grafiek").style.setProperty("--grens",(4.5/mx).toFixed(4));
+// stappen
+$("#stappen").innerHTML = [4,8,12,16,20,24,28,36,40,48,64].map(n=>`<div><i style="width:${n<12?2.4:3.6}mm;height:${n*.2646}mm"></i>${n}</div>`).join("");
+// iconen
+const I = JSON.parse(document.getElementById("I").textContent);
+$("#icos").innerHTML = [0,1,4,5,7,2].map(i=>I[i]).map(s=>s.replace(/<svg[^>]*>/,'<svg class="ico" viewBox="0 0 14 14">')).join("");
+$("#gsbalk").innerHTML = [0,1,4].map((n,i)=>`<span class="${i==1?"aan":""}">${I[n].replace(/<svg[^>]*>/,'<svg class="ico" viewBox="0 0 14 14">')}<small>${["Agenda","Plaats","Contact"][i]}</small></span>`).join("");
+// contactblad: rijen van gelijke hoogte
+const F = [[["zeedijk-zonsondergang",.75],["mist-akker",4/3],["trein-film",1.5],["kathedraal-mist",.75],["zonsondergang-heuvels",4/3]],[["ijsbloemen",4/3],["lichtstraal-bos",.75],["heuvels-schemering",4/3],["kever-braambloem",.75],["maansikkel-sparren",4/3]]];
+$("#contact").innerHTML = F.map(r=>{ const s=r.reduce((a,x)=>a+x[1],0), h=(269-2.1*(r.length-1))/s; return `<div style="height:${h.toFixed(2)}mm">${r.map(x=>`<img src="../../assets/photos/${x[0]}.jpg" alt="" style="width:${(h*x[1]).toFixed(2)}mm">`).join("")}</div>`; }).join("");
+// curves
+$("#curven").innerHTML = [["Gewoon",[.2,.7,.2,1]],["Hover",[.2,0,0,1]],["Glijden",[.32,.72,0,1]],["Kleur",[.45,.05,.25,1]]].map(([n,c])=>`<div><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M0 50H100M0 0H100" stroke="var(--lijn)" vector-effect="non-scaling-stroke"/><path d="M0 50C${c[0]*100} ${50-c[1]*50} ${c[2]*100} ${50-c[3]*50} 100 0" fill="none" stroke="var(--accent)" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg><b>${n}</b><span>${c.map(x=>String(x).replace("0.",".")).join(", ")}</span></div>`).join("");
+document.fonts.ready.then(()=>{
+  const mm = 96/25.4, cv = document.createElement("canvas").getContext("2d");
+  const cap = el => { const s=getComputedStyle(el); cv.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; return cv.measureText("H").actualBoundingBoxAscent; };
+  const basis = el => { const m=document.createElement("span"); m.style.cssText="display:inline-block;width:0;height:0"; el.prepend(m); const y=m.getBoundingClientRect().bottom; m.remove(); return y; };
+  $$(".kop").forEach(k=>{ // de ondertitel op de hoogte van de hoofdletters; de titel heeft één vaste maat
+    const t=k.querySelector(".titel"), o=k.querySelector(".ondertitel"), d=(basis(t)-cap(t))-(basis(o)-cap(o)); o.parentElement.style.marginTop=d+"px"; });
+  $$(".mt").forEach(k=>{ const t=k.children[0], o=k.children[1].firstElementChild; k.children[1].style.marginTop=((basis(t)-cap(t))-(basis(o)-cap(o)))+"px"; });
+  const L=$(".lijnen"), a=L.querySelector(".titel"), b=L.querySelector(".lt"), y0=L.getBoundingClientRect().top;
+  const top=basis(a)-cap(a), onder=basis(a); b.style.marginTop=(top-(basis(b)-cap(b)))+"px";
+  // regelhoogte zo dat de laatste regel op de onderlijn eindigt
+  const n=Math.round(b.offsetHeight/parseFloat(getComputedStyle(b).lineHeight)); b.style.lineHeight=((onder-top-cap(b))/(n-1))+"px"; const d2=top-(basis(b)-cap(b)); b.style.marginTop=(parseFloat(b.style.marginTop)+d2)+"px";
+  L.style.setProperty("--l1",(top-y0)+"px"); L.style.setProperty("--l2",(onder-y0)+"px"); L.dataset.n=n;
+  document.body.dataset.klaar=1;
+});
+</script></body></html>

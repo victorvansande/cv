@@ -232,7 +232,7 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
 | Lint onder Contact | Loopt traag (38 px/s) langs een golf, volgt de vinger bij slepen en loopt dan met die vaart verder, staat stil bij hover | Een uitnodiging om af te sluiten; de enige beweging die vanzelf blijft lopen |
 | Briefje bij de downloadknop | Bij het eerste bezoek, 2 s na het laden: een strookje valt uit het downloadicoon en vouwt open (0,76 s); het pijltje valt twee keer in zijn bakje, daarna staat alles stil. Na 15 s in beeld, los van scrollen en klikken, gaat het vanzelf dicht: terug in het icoon (0,3 s). Bij minder beweging staat het er meteen (22 dec 2026, Victors keuze A) | Moet één keer opvallen voor wie enkel het cv zoekt; daarna stoort het niemand meer |
 | Wissel tussen licht en donker (knop in de menubalk) | "Eclips": de nieuwe versie groeit als een cirkel met een zachte rand vanuit de knop over de pagina (1,2 s). Bij minder beweging of zonder view transitions meteen | Een knipoog naar de zonsverduistering in de hero; de beweging vertrekt waar je klikt |
-| Van het cv naar de hub of de portfolio en terug | De nieuwe pagina opent als een eclips (0,85 s) vanuit het getal op de kaart ("14" of "13"); bij de hub: vanuit de "13" op de hubkaart, en die "13" groeit uit tot de "13" in de titel van de hub. Met de knop Terug krimpt ze weer op de kaart. Op gsm ook via de balk onderaan, vanuit de knop die je aantikt en zonder het vliegende getal (25 dec 2026, Victors vraag; een dag eerder was de overgang daar uit, omdat ze schokte, maar dat kwam vooral van de hero die zich nog herschikte). Niets bij minder beweging; zonder ondersteuning (Firefox) opent gewoon de pagina (dec 2026, Victors akkoord) | Dezelfde eclips als de wissel licht/donker: het voelt als één site |
+| Van het cv naar de hub of de portfolio en terug | De nieuwe pagina opent als een eclips (0,85 s) vanuit het getal op de kaart ("15" of "13"); bij de hub: vanuit de "13" op de hubkaart, en die "13" groeit uit tot de "13" in de titel van de hub. Met de knop Terug krimpt ze weer op de kaart. Op gsm ook via de balk onderaan, vanuit de knop die je aantikt en zonder het vliegende getal (25 dec 2026, Victors vraag; een dag eerder was de overgang daar uit, omdat ze schokte, maar dat kwam vooral van de hero die zich nog herschikte). Niets bij minder beweging; zonder ondersteuning (Firefox) opent gewoon de pagina (dec 2026, Victors akkoord) | Dezelfde eclips als de wissel licht/donker: het voelt als één site |
 | Lijntje onder het menu (pc) | Glijdt in 0,32 s naar het hoofdstuk in beeld | Toont rustig waar je bent |
 | Knoppen bij indrukken | Heel even 3 % kleiner (`scale`) | Je voelt dat je klikte, ook op gsm zonder hover |
 | Icoon licht/donker | Een zon in het accent van het hoofdstuk in beeld (sinds 21 dec 2026, Victors vraag: ze kleurt mee zoals de achtergrond en het lijntje onder het menu, 0,9 s; in de hero goud); in donker schuift er een echte maan voor, in licht schuift ze weg en vervaagt ze. De maan is een schijfje in een donkere tint van de zon (30 % op bijna zwart), dus altijd te zien en per hoofdstuk van kleur (21 dec 2026, Victors keuze A "echte maan"). Tegelijk met de eclips, 0,55 s. Gelijk op het cv, de hub en de portfolio. Eerst: op het cv een gat in de zon (enkel een sikkel), op de hub een maan in de kleur van de pagina, die op het glas nu eens wegviel en dan weer als los bolletje naast de zon stond. Niet gekozen: B, overal enkel de sikkel. Nog eerder een zon met stralen en een maansikkel die van plaats wisselden | Een kleine eclips in het knopje zelf |
@@ -843,11 +843,17 @@ uitzonderingen staan daar met hun reden.
 
 ### Showreel
 
+- **De huisstijl opent de portfolio** (28 dec 2026, Victors vraag: "misschien wel het sterkste"):
+  het boekje van 41 bladen staat als eerste stuk bij Ontwerp, als enige over de volle breedte
+  (`.vol`): het omslag met vier bladen ernaast, op gsm enkel het omslag, want de bladen zijn daar
+  te klein. Het venster toont dertien bladen in plaats van vijf, tot en met het hoofdstuk over het
+  merk. Het omslag volgt de naam in de hero: hetzelfde glas, zonder lichtrand. Bron en stappen:
+  `bronnen/huisstijl/` en `tools/huisstijl.py`; bijwerken enkel bij een grote verandering.
 - **De showreel is een stuk in de portfolio** (21 dec 2026, Victors akkoord): schrappen vond hij
   jammer, en een losse knop zou niemand aanklikken. In de portfolio klikken mensen wel, omdat ze
   werk willen zien, en de link `?stuk=showreel` kan mee met een sollicitatie. Hij staat op
   `portfolio/`, als laatste stuk bij Ontwerp en nooit als eerste (Victors vraag, 26 dec 2026: het
-  portfolio opent met echt ontwerpwerk, nu de brochure "Licht uit, oogjes toe?"). Eerder was hij de intro van de site (zie hoofdstuk 12).
+  portfolio opent met echt ontwerpwerk). Eerder was hij de intro van de site (zie hoofdstuk 12).
 - **Showreel, "Ritme"** (dec 2026, Victors vraag naar aanleiding van een reel waarin twee
   AI-modellen een showreel in code maakten: "zoveel websites hebben zo'n leuke animatie"). Uit
   drie voorstellen in een proefbank (video's op pc en gsm) koos Victor A: een raster van punten

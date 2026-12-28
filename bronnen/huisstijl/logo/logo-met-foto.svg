@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2257 1600">
+<!-- Vervang het grijze vlak door een foto: <image href="foto.jpg" x="1157" y="0" width="1100" height="1600" preserveAspectRatio="xMidYMid slice" clip-path="url(#p)"/>
+     en geef de V een kleur uit die foto. -->
+<defs><clipPath id="p"><rect x="1157" width="1100" height="1600" rx="224"/></clipPath></defs>
+<path fill="#1b1612" d="M216 1600 0 0h267l110 824 24 548h55l24-548L590 0h267L641 1600z"/><rect x="1157" width="1100" height="1600" fill="#b9b1a7" clip-path="url(#p)"/></svg>

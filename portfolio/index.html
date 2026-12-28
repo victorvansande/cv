@@ -30,7 +30,7 @@
   <!-- De basis (menubalk, titel, zwevende knoppen, voettekst) deelt deze pagina met de hub;
        style.css hiernaast zet er het palet van Portfolio en de stukken bij. -->
   <link rel="stylesheet" href="../hub/style.css?v=45" />
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=17" />
 
   <!-- De overgang van en naar het cv (overgang.js, gedeeld): geen defer, want ze moet
        luisteren voor het eerste beeld. De titel hoort dan al in de pagina te staan. -->
@@ -94,10 +94,10 @@
 
   <main id="inhoud">
     <section class="intro">
-      <h1 id="titel" class="titel"><span>Portfolio</span><sup class="titel-aantal" aria-hidden="true">14</sup></h1>
+      <h1 id="titel" class="titel"><span>Portfolio</span><sup class="titel-aantal" aria-hidden="true">15</sup></h1>
       <p class="lead" data-en="I made most of this during my studies. <span class='lead-rest'>Each piece says briefly what it is, and a click opens the preview.</span>">Het meeste maakte ik tijdens mijn opleidingen. <span class="lead-rest">Bij elk stuk staat kort wat het is, en een klik opent de voorproef.</span></p>
       <nav class="springt" aria-label="Inhoud" data-en-aria="Contents">
-        <a href="#ontwerp"><b>5</b><span data-en="Design">Ontwerp</span><i aria-hidden="true">↓</i></a>
+        <a href="#ontwerp"><b>6</b><span data-en="Design">Ontwerp</span><i aria-hidden="true">↓</i></a>
         <a href="#papers"><b>9</b><span data-en="Papers and presentations">Papers en presentaties</span><i aria-hidden="true">↓</i></a>
       </nav>
     </section>
@@ -108,8 +108,17 @@
            mee en zet data-stuk in het adres (?stuk=...); hernoem die niet zonder reden, want
            dan breken gedeelde links. Zonder script opent de link het beeld of de PDF. -->
       <div class="wand">
+        <!-- de huisstijl vooraan en over de volle breedte (28 dec 2026, Victors vraag); alles hier komt uit tools/huisstijl.py -->
+        <article class="stuk vol" id="s-huisstijl">
+          <figure class="stuk-beeld"><picture><source media="(max-width: 700px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)" type="image/webp" srcset="assets/huisstijl-omslag-800.webp" width="800" height="566" /><source type="image/webp" srcset="assets/huisstijl-1400.webp 1400w, assets/huisstijl-2640.webp 2640w" sizes="(max-width: 1360px) 94vw, 1320px" /><img src="../assets/designs/huisstijl.jpg" width="1600" height="566" alt="Vijf bladen uit het huisstijlboekje: het omslag met een zonsverduistering achter glazen letters, een foto in het logo, de letters, de knoppen en de paletten" data-en-alt="Five pages from the brand guide: the cover with a solar eclipse behind glass letters, a photo inside the logo, the typefaces, the buttons and the palettes" decoding="async" fetchpriority="high" /></picture></figure>
+          <div class="stuk-t">
+            <p class="meta"><span data-en="Brand guide · 41 pp · In Dutch">Huisstijlgids · 41 p</span></p>
+            <h3 class="naam"><a href="../assets/docs/huisstijl.pdf" data-stuk="huisstijl" data-paginas="41" data-voorproef="13" data-bytes="13031649" data-en="My visual identity">Mijn huisstijl</a><span class="pijl" aria-hidden="true">→</span></h3>
+            <p class="zin" data-en="The style behind this site and my apps, set down in one guide: colour taken from my own photos, type, buttons, motion and tone, with the reason behind each choice.">De stijl achter deze site en mijn apps, vastgelegd in één gids: kleur uit eigen foto’s, letters, knoppen, beweging en toon, met de reden achter elke keuze.</p>
+          </div>
+        </article>
         <article class="stuk breed" id="s-brochure-licht-uit">
-          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/brochure-licht-uit-640.webp 640w, assets/brochure-licht-uit-1100.webp 1100w" sizes="(max-width: 700px) 58vw, (max-width: 1360px) 66vw, 820px" /><img src="../assets/designs/brochure-licht-uit.jpg" width="1100" height="850" alt="Drieluik-brochure ‘Licht uit, oogjes toe’ over schermlicht en slaap bij jongeren" data-en-alt="Tri-fold brochure ‘Licht uit, oogjes toe’ about screen light and sleep in young people" decoding="async" /></picture></figure>
+          <figure class="stuk-beeld"><picture><source type="image/webp" srcset="assets/brochure-licht-uit-640.webp 640w, assets/brochure-licht-uit-1100.webp 1100w" sizes="(max-width: 700px) 58vw, (max-width: 1360px) 66vw, 820px" /><img src="../assets/designs/brochure-licht-uit.jpg" width="1100" height="850" alt="Drieluik-brochure ‘Licht uit, oogjes toe’ over schermlicht en slaap bij jongeren" data-en-alt="Tri-fold brochure ‘Licht uit, oogjes toe’ about screen light and sleep in young people" loading="lazy" decoding="async" /></picture></figure>
           <div class="stuk-t">
             <p class="meta"><span data-en="Brochure · Tri-fold">Brochure · Drieluik</span></p>
             <h3 class="naam"><a href="../assets/designs/brochure-licht-uit.jpg" data-stuk="brochure-licht-uit" data-en="Lights Out, Eyes Shut?">Licht uit, oogjes toe?</a><span class="pijl" aria-hidden="true">→</span></h3>
@@ -313,6 +322,6 @@
 
   <script src="../afbreken.js?v=2" defer></script>
   <script src="../hub/main.js?v=25" defer></script>
-  <script src="main.js?v=5" data-reel="reel.js?v=14" defer></script>
+  <script src="main.js?v=6" data-reel="reel.js?v=14" defer></script>
 </body>
 </html>

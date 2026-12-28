@@ -68,6 +68,7 @@ De scripts in JavaScript draaien met Playwright (`NODE_PATH=$(npm root -g) node 
 | Script | Doet |
 |---|---|
 | `pdf.js` | Maakt de drie PDF's van het cv opnieuw uit `bronnen/`. Ze volgen de site niet vanzelf |
+| `huisstijl.py` | Maakt het huisstijlboekje op de portfolio en zijn voorproef uit `bronnen/huisstijl/` |
 | `og.js [cv\|hub\|portfolio\|thesis]` | Maakt de afbeelding die verschijnt als iemand de link deelt |
 | `shot.js <map>` | Schermafdrukken op pc en gsm, met de fouten in de console |
 | `ontwerp.js` | Kijkt na of de stijl de vaste maten volgt (zonder Playwright) |

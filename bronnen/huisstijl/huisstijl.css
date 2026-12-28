@@ -1,0 +1,391 @@
+/* ============================================================
+   Huisstijl · de basis voor een nieuw project
+   ------------------------------------------------------------
+   Laad eerst fonts/fonts.css en dan dit bestand. Licht is de standaard;
+   zet data-modus="donker" op <html> voor de donkere versie.
+   Geef elk hoofdstuk een palet (class="p-schelde"), dan volgen de grond,
+   de tekst, de lijnen en alle onderdelen erin vanzelf.
+
+   De kern: twee letters, vier tekstmaten, één huisrood, drie hoeken (6, 12, 16),
+   één knop met de pil uit het logo en één soort glas. Al de rest is naslag.
+
+   Inhoud: 1 Maten · 2 Paletten · 3 Basis · 4 Tekst · 5 Logo ·
+           6 Merk en beeld · 7 Knoppen en links · 8 Vlakken en lijsten ·
+           9 Glas · 10 Foto's · 11 Schakelaar · 12 Staten en gegevens ·
+           13 Toegankelijkheid
+   ============================================================ */
+
+/* ---------- 1 Maten ---------- */
+:root {
+  --f-titel: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --f-tekst: "Familjen Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* vier tekstmaten, telkens duidelijk uit elkaar */
+  --t-klein: .8125rem;  /* 13    labels in hoofdletters, datums, bijschriften */
+  --t-ui: .90625rem;    /* 14,5  menu, knoppen, uitleg in kaarten en kolommen */
+  --t-basis: 1rem;      /* 16    lopende tekst, kopjes in kaarten */
+  --t-kop: 1.1875rem;   /* 19    koppen van rijen, inleidingen, citaten */
+  /* daarboven de ondertitel en de titel van een hoofdstuk */
+  --t-ondertitel: clamp(1.35rem, 2.2vw, 1.75rem);
+  --t-titel: min(6.4vw, 5.25rem);
+  --regel: 70ch;
+
+  /* hoeken, van klein naar groot element */
+  /* de drie van de kern: 6 een knop, 12 een foto of vlak, 16 een venster. Daarnaast 4 voor iets
+     heel kleins en 10 voor een menu of een klein beeld */
+  --r-xs: 4px; --r-s: 6px; --r-m: 10px; --r-l: 12px; --r-xl: 16px;
+
+  /* tussenruimtes in stappen van 4 */
+  --kolom: 24px; --blok: 64px; --hoofdstuk: 80px;
+  --wrap: 1320px;
+  --marge: max(40px, env(safe-area-inset-left), env(safe-area-inset-right));
+
+  --ease: cubic-bezier(.2, .7, .2, 1);          /* gewone beweging */
+  --ease-hover: cubic-bezier(.2, 0, 0, 1);      /* knoppen en links */
+  --ease-glij: cubic-bezier(.32, .72, 0, 1);    /* grote vlakken, open en dicht */
+  --ease-kleur: cubic-bezier(.45, .05, .25, 1); /* een kleur die verschuift */
+
+  --sch-zweef: 0 24px 48px -16px rgb(0 0 0 / .6);  /* menu's */
+  --sch-groot: 0 32px 72px -28px rgb(0 0 0 / .75); /* vensters, grote kaarten */
+
+  --pil-h: .68em; /* het pilletje in lopende tekst: zo hoog als een hoofdletter */
+  --logo: linear-gradient(90deg, #c23a50, #d8734d 55%, #dfa050);
+  --huisrood: #c23a50; /* karmijn, de kleur waarmee het logo begint: voor wat bij geen foto hoort */
+  --glas: blur(14px) saturate(2.4) contrast(.55) brightness(1.38);
+  --glas-balk: 42%; --glas-menu: 82%; --glas-venster: 76%;
+
+  /* de grond buiten de hoofdstukken */
+  --grond: #f6f1ea; --inkt: #1b1612; --zacht: #4d453d; --gedempt: #72685e; --lijn: #e0d6ca; --accent: var(--huisrood);
+  color-scheme: light;
+}
+:root[data-modus="donker"] {
+  --logo: linear-gradient(90deg, #d75363, #e4865f 55%, #f0c27e);
+  --huisrood: #d75363;
+  --glas: blur(14px) saturate(2.4) contrast(.62) brightness(.72);
+  --glas-balk: 40%; --glas-menu: 78%; --glas-venster: 74%;
+  --grond: #131111; --inkt: #efe9e2; --zacht: #c9c1b8; --gedempt: #9a9087; --lijn: #3b3026; --accent: var(--huisrood);
+  color-scheme: dark;
+}
+@media (max-width: 700px) {
+  :root {
+    --t-klein: .78125rem; --t-ui: .875rem; --t-basis: .9375rem; --t-kop: 1.0625rem;
+    --t-ondertitel: 1.1875rem; --t-titel: clamp(2.75rem, 13vw, 4rem);
+    --marge: 16px; --blok: 48px; --hoofdstuk: 48px;
+  }
+}
+
+/* ---------- 2 Paletten ----------
+   Elk palet begint bij een eigen foto: één van de twee kleuren (grond of accent) komt eruit, de
+   andere is haar buur of haar tegenkleur op de kleurencirkel. Licht: een heel lichte tint als
+   grond en een diep accent. Donker: de donkerste tint als grond en een heldere als accent.
+   Zonder sterke foto: geen palet, dan geldt de gewone grond met het huisrood (.p-huis). */
+.p-eclips                             { --grond: #fbf9f6; --inkt: #1b1612; --zacht: #4d453d; --gedempt: #72685e; --lijn: #e7d5c0; --accent: #975d22; }
+.p-schelde                            { --grond: #e0ebf8; --inkt: #141a21; --zacht: #46505b; --gedempt: #5e6975; --lijn: #d0dde9; --accent: #3a546a; }
+.p-theater                            { --grond: #fee0e0; --inkt: #211113; --zacht: #573d40; --gedempt: #796062; --lijn: #f2d0d2; --accent: #ab2833; }
+.p-centraal                           { --grond: #e1efef; --inkt: #121a1b; --zacht: #435456; --gedempt: #5c6c6e; --lijn: #cee0e0; --accent: #2c6a6c; }
+.p-spiegel                            { --grond: #e2e8fa; --inkt: #131620; --zacht: #444b5c; --gedempt: #606778; --lijn: #d4daeb; --accent: #a74221; }
+.p-gracht                             { --grond: #def5eb; --inkt: #121a17; --zacht: #42514b; --gedempt: #606f69; --lijn: #cee2d9; --accent: #b23a5a; }
+.p-herfst                             { --grond: #f9edcf; --inkt: #1d1a10; --zacht: #4f4835; --gedempt: #726a55; --lijn: #e8dab4; --accent: #925614; }
+.p-veld                               { --grond: #e1f5dc; --inkt: #121a13; --zacht: #445043; --gedempt: #626f60; --lijn: #d0e2ca; --accent: #506e28; }
+.p-huis                               { --grond: #f6f1ea; --inkt: #1b1612; --zacht: #4d453d; --gedempt: #72685e; --lijn: #e0d6ca; --accent: var(--huisrood); }
+:root[data-modus="donker"] .p-huis    { --grond: #131111; --inkt: #efe9e2; --zacht: #c9c1b8; --gedempt: #9a9087; --lijn: #3b3026; --accent: var(--huisrood); }
+:root[data-modus="donker"] .p-eclips  { --grond: #131111; --inkt: #efe9e2; --zacht: #c9c1b8; --gedempt: #9a9087; --lijn: #3d3022; --accent: #e0a870; }
+:root[data-modus="donker"] .p-schelde { --grond: #161923; --inkt: #e8edf2; --zacht: #bfc8d1; --gedempt: #8d98a4; --lijn: #2e3543; --accent: #a7bccd; }
+:root[data-modus="donker"] .p-theater { --grond: #25070d; --inkt: #f5e4e2; --zacht: #dcbfbc; --gedempt: #b08f8b; --lijn: #531d22; --accent: #f56167; }
+:root[data-modus="donker"] .p-centraal{ --grond: #0f191c; --inkt: #e7eff0; --zacht: #c0cfd1; --gedempt: #8ea0a3; --lijn: #263a3e; --accent: #7fb8b8; }
+:root[data-modus="donker"] .p-spiegel { --grond: #131621; --inkt: #ebedf3; --zacht: #c5cad6; --gedempt: #939aab; --lijn: #2a3041; --accent: #e8663c; }
+:root[data-modus="donker"] .p-gracht  { --grond: #0f1a18; --inkt: #ebf2ef; --zacht: #c4d0cb; --gedempt: #91a39c; --lijn: #263834; --accent: #f08aa0; }
+:root[data-modus="donker"] .p-herfst  { --grond: #17180f; --inkt: #f1e9dc; --zacht: #d5c9b5; --gedempt: #a59880; --lijn: #3f3723; --accent: #e4a55b; }
+:root[data-modus="donker"] .p-veld    { --grond: #112014; --inkt: #eef1e9; --zacht: #c9d2c4; --gedempt: #97a493; --lijn: #273d2c; --accent: #f0d4ac; }
+
+/* ---------- 3 Basis ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--grond); color: var(--inkt);
+  font: 400 var(--t-basis)/1.6 var(--f-tekst); -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, dl, dd, figure, blockquote { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+.hoofdstuk { background: var(--grond); color: var(--inkt); padding: calc(var(--hoofdstuk) / 2) 0; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--marge); }
+
+/* ---------- 4 Tekst ----------
+   Een titel heeft één vaste maat, zodat zijn rang niet afhangt van het aantal letters.
+   Uitzondering: op een pagina met weinig hoofdstukken mag de titel zijn kolom vullen. Zet dan zelf
+   per titel een font-size waarbij hij 36 px voor de tekst ernaast eindigt.
+   Het accent staat op titels, grote cijfers, pilletjes, iconen en wat aanklikbaar is. Labels, datums
+   en andere gewone tekst staan in de zachte inkt. */
+.titel {
+  font-family: var(--f-titel); font-weight: 800; font-size: var(--t-titel); line-height: .84;
+  letter-spacing: .005em; text-transform: uppercase; color: var(--accent); hyphens: none;
+}
+.ondertitel { font-weight: 600; font-size: var(--t-ondertitel); line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+.inleiding { margin-top: 12px; color: var(--zacht); max-width: 62ch; }
+.label { font-size: var(--t-klein); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--zacht); }
+.tekst { color: var(--zacht); max-width: var(--regel); }
+p, li, dd { text-wrap: pretty; } /* geen kort woord alleen op de laatste regel */
+/* titel in de eerste 4 van 12 kolommen, de tekst in de 8 ernaast */
+.kop { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--kolom); align-items: start; }
+.kop > :first-child { grid-column: 1 / span 4; }
+.kop > :last-child { grid-column: 5 / span 8; }
+@media (max-width: 900px) {
+  .kop { display: block; }
+  .kop > :last-child { margin-top: 16px; }
+}
+
+/* ---------- 5 Logo ----------
+   Het pilletje: 11 op 16, hoeken 14 % van de hoogte. Na een naam in het verloop,
+   voor een trefwoord in het accent. */
+.pil {
+  display: inline-block; width: calc(var(--pil-h) * 11 / 16); height: var(--pil-h);
+  margin-left: .3em; border-radius: calc(var(--pil-h) * .14); background: var(--logo);
+}
+.naam { font-family: var(--f-titel); font-weight: 800; text-transform: uppercase; font-size: 1.4rem; line-height: 1; }
+.naam .pil { --pil-h: .8em; }
+.trefwoorden { margin-right: -.85em; font-size: var(--t-ui); line-height: 1.7; font-weight: 600; text-wrap: balance; }
+.trefwoorden span { display: inline-block; margin-right: .85em; }
+.trefwoorden span::before {
+  content: ""; display: inline-block; width: calc(var(--pil-h) * 11 / 16); height: var(--pil-h);
+  margin-right: .45em; border-radius: calc(var(--pil-h) * .14); background: var(--accent);
+}
+
+/* ---------- 6 Merk en beeld ----------
+   Het hele logo als bouwsteen. In rust: de V in de tekstkleur, de pil in het verloop.
+   <span class="merk"></span> · maat met --merk-h */
+.merk {
+  --v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 857 1600'%3E%3Cpath d='M216 1600 0 0h267l110 824 24 548h55l24-548L590 0h267L641 1600z'/%3E%3C/svg%3E");
+  --merk-pil: var(--logo);
+  display: inline-flex; flex: none; gap: calc(var(--merk-h, 8rem) * .1875); height: var(--merk-h, 8rem); vertical-align: top;
+}
+.merk::before { content: ""; flex: none; height: 100%; aspect-ratio: 857 / 1600; background: currentColor; -webkit-mask: var(--v) 0 0 / 100% 100%; mask: var(--v) 0 0 / 100% 100%; }
+.merk::after { content: ""; flex: none; height: 100%; aspect-ratio: 11 / 16; border-radius: calc(var(--merk-h, 8rem) * .14); background: var(--merk-pil); }
+/* in één lichte tint, op een foto */
+.merk-een { --merk-pil: currentColor; }
+/* met een foto in de pil: style="background-image: url(foto.jpg); background-position: 48% 0".
+   De V (color) en de grond erachter komen uit die foto. Het span zelf toont ze niet, enkel de pil. */
+.merk-foto { background-repeat: no-repeat; background-size: 0 0; }
+.merk-foto::after { background: inherit; background-size: var(--schaal, cover); }
+
+/* Een foto die wazig wordt tot enkel de kleur overblijft (gloed), of die enkel in de pil scherp
+   is (scherpstel). De foto staat gewoon op het vak: style="background-image: url(foto.jpg)".
+   De waas is 7 % van de kortste kant, dus het vak heeft zelf een breedte en een hoogte nodig.
+   Zet op een site die lang openstaat liever een vooraf vervaagd beeld: dat scrolt lichter. */
+.gloed, .scherpstel { position: relative; isolation: isolate; overflow: hidden; container-type: size; background: #221915 50% 50% / cover no-repeat; color: #fff3e6; }
+.gloed::before, .scherpstel::before, .scherpstel > .venster-pil {
+  --rand: 16cqmin;
+  content: ""; position: absolute; inset: calc(-1 * var(--rand)); z-index: -3; background: inherit;
+}
+.gloed::before, .scherpstel::before { filter: blur(7cqmin) saturate(1.6) brightness(var(--helder, 1.1)); }
+.gloed::after, .scherpstel::after { /* korrel, enkel over het wazige deel */
+  content: ""; position: absolute; inset: 0; z-index: -2; mix-blend-mode: overlay; opacity: .6; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+}
+/* waar de pil staat: --x en --y zijn het midden in procent, --h de hoogte in procent van het vak */
+.scherpstel > .venster-pil {
+  z-index: -1; filter: saturate(1.15);
+  --b: calc(var(--h, 42) * .5cqh * 11 / 16); --o: calc(var(--h, 42) * .5cqh);
+  clip-path: inset(
+    calc(var(--rand) + var(--y, 50) * 1cqh - var(--o)) calc(var(--rand) + (100 - var(--x, 50)) * 1cqw - var(--b))
+    calc(var(--rand) + (100 - var(--y, 50)) * 1cqh - var(--o)) calc(var(--rand) + var(--x, 50) * 1cqw - var(--b))
+    round calc(var(--h, 42) * .14cqh));
+}
+/* het logo of een korte zin in het midden */
+.gloed-midden { display: grid; place-items: center; }
+
+/* Een wazig woord dat enkel in de pil scherp is. De grond in de pil is exact die eromheen.
+   <p class="woordvenster"><span>Naam</span><i aria-hidden="true" data-woord="Naam"></i></p>
+   Plaats en maat in em: --x, --y (linkerbovenhoek) en --h. Zet hetzelfde woord ergens ook gewoon leesbaar. */
+.woordvenster { position: relative; display: inline-block; font-family: var(--f-titel); font-weight: 800; text-transform: uppercase; line-height: .86; white-space: pre; }
+.woordvenster > span { display: block; filter: blur(.08em); opacity: .85; }
+.woordvenster > i {
+  position: absolute; left: calc(var(--x, 1) * 1em); top: calc(var(--y, -.1) * 1em); height: calc(var(--h, 1.05) * 1em); aspect-ratio: 11 / 16;
+  overflow: hidden; border-radius: calc(var(--h, 1.05) * .14em); background: var(--grond); font-style: normal;
+  box-shadow: 0 0 .24em .03em color-mix(in srgb, var(--inkt) 42%, transparent);
+}
+:root[data-modus="donker"] .woordvenster > i { box-shadow: 0 0 .24em .03em rgb(0 0 0 / .8); }
+.woordvenster > i::before { content: attr(data-woord); position: absolute; left: calc(var(--x, 1) * -1em); top: calc(var(--y, -.1) * -1em); }
+
+/* omgekeerd: de foto blijft scherp en de pil vervaagt wat erachter zit, met een korte tekst erop.
+   <div class="glas pilvak">…</div> */
+.pilvak { --dekking: 46%; height: var(--pilvak-h, 20rem); aspect-ratio: 11 / 16; border-radius: calc(var(--pilvak-h, 20rem) * .14); padding: calc(var(--pilvak-h, 20rem) * .1); color: var(--inkt); }
+
+/* ---------- 7 Knoppen en links ----------
+   Twee soorten, allebei een vlak in een diepere toon van de grond, zonder rand:
+   - groot (.knop, 44 px): een handeling die op zich staat. Rechts de pil uit het logo (30 op 44,
+     dus 11 op 16) in het accent, met een icoon. Bij hover groeit ze tot ze de knop vult.
+     <a class="knop"><span>Meer details</span><svg class="knop-ico" viewBox="0 0 24 24">…</svg></a>
+     Wie teruggaat, heeft de pil links: .knop-terug, met het icoon vooraan.
+   - klein (.knop .knop-klein, 36 px): iets bij een rij, een titel of een venster. Geen pil.
+     Een teken ervoor (.teken) staat in het accent en kleurt mee bij hover.
+   Anders mag, met een vaste reden:
+   - op een foto of zwevend over de pagina: glas (.glas .knop-glas)
+   - in de menubalk en bij een keuze: een dunne rand (.keuze)
+   - een kaart die in haar geheel klikbaar is, blijft een kaart
+   - een kruisje: hetzelfde vlak, zonder pil (.kruisje)
+   Het verloop loopt in één richting, van diep naar het accent, met een grijze korrel, en staat stil. */
+.knop {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 12px;
+  min-height: 44px; padding: 0 0 0 16px; border: 0; border-radius: var(--r-s); cursor: pointer;
+  color: var(--inkt); background-color: color-mix(in srgb, var(--inkt) 9%, transparent);
+  font: 600 var(--t-ui)/1.2 var(--f-tekst); text-decoration: none; user-select: none; touch-action: manipulation;
+  transition: color .3s var(--ease-hover), scale .3s var(--ease-hover);
+}
+@supports (color: oklab(from red l a b)) {
+  :root:not([data-modus="donker"]) :is(.knop, .kruisje) { background-color: oklab(from var(--grond) .5 calc(a * 5) calc(b * 5) / .17); }
+}
+:root[data-modus="donker"] :is(.knop, .kruisje) { background-color: color-mix(in srgb, var(--inkt) 12%, transparent); }
+.knop::before {
+  --k1: rgb(0 0 0 / .24); --k2: transparent;
+  content: ""; position: absolute; inset: 0 0 0 auto; z-index: -1; width: 30px; border-radius: inherit; pointer-events: none;
+  transition: width .32s var(--ease-glij), opacity .3s var(--ease-hover);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, var(--k1), var(--k2)) var(--accent);
+  background-size: 160px 160px, 100% 100%; background-blend-mode: soft-light, normal;
+}
+:root[data-modus="donker"] .knop::before { --k1: transparent; --k2: rgb(255 255 255 / .28); }
+.knop-ico { flex: none; width: 30px; height: 16px; color: var(--grond); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.knop-terug { padding: 0 16px 0 0; }
+.knop-terug::before { left: 0; right: auto; }
+/* 36 px hoog, met een onzichtbaar raakvlak van 44 px */
+.knop-klein { min-height: 36px; padding: 0 12px; gap: 8px; }
+.knop-klein::before { width: 100%; opacity: 0; }
+.knop-klein::after { content: ""; position: absolute; inset: -4px 0; }
+.knop .teken { width: 16px; height: 16px; color: var(--accent); transition: color .3s var(--ease-hover); }
+/* twee knoppen horen samen op één rij, ook op een gsm */
+.knoppen { display: flex; flex-wrap: wrap; gap: 8px; }
+.kruisje { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-s); cursor: pointer; color: var(--inkt); background-color: color-mix(in srgb, var(--inkt) 9%, transparent); transition: background-color .3s var(--ease-hover); }
+.kruisje svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.knop-glas { --dekking: 42%; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-s); cursor: pointer; color: var(--inkt); font: 600 var(--t-ui)/1.2 var(--f-tekst); text-decoration: none; }
+.keuze { min-height: 36px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--inkt) 35%, transparent); border-radius: var(--r-s); background: none; color: var(--zacht); cursor: pointer; font: 500 var(--t-ui)/1.2 var(--f-tekst); transition: color .3s var(--ease-hover), border-color .3s var(--ease-hover); }
+.keuze[aria-pressed="true"] { color: var(--inkt); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover) {
+  .knop:not(:disabled, [aria-disabled="true"]):hover { color: var(--grond); transition: color .14s var(--ease-hover) .08s, scale .3s var(--ease-hover); } /* de tekst wacht tot de pil er is */
+  .knop:not(:disabled, [aria-disabled="true"]):hover::before { width: 100%; }
+  .knop-klein:not(:disabled, [aria-disabled="true"]):hover { transition-delay: 0s; }
+  .knop-klein:not(:disabled, [aria-disabled="true"]):hover::before { opacity: 1; transition-duration: .14s; }
+  .knop:not(:disabled, [aria-disabled="true"]):hover .teken { color: inherit; }
+  .kruisje:hover { background-color: color-mix(in srgb, var(--inkt) 24%, transparent); }
+  .keuze:hover { color: var(--inkt); border-color: var(--accent); }
+}
+:is(.knop, .kruisje, .knop-glas, .keuze):active:not(:disabled, [aria-disabled="true"]) { scale: .97; }
+.pijl { display: inline-block; transition: transform .3s var(--ease-hover); }
+.link { color: inherit; white-space: nowrap; text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: text-decoration-color .3s var(--ease-hover), color .3s var(--ease-hover); }
+@media (hover: hover) {
+  .link:hover { color: var(--inkt); text-decoration-color: var(--accent); transition-duration: .14s; }
+  .link:hover .pijl { transform: translate(2px, -2px); transition-duration: .14s; }
+}
+
+/* ---------- 8 Vlakken en lijsten ----------
+   Een druk blok krijgt een zacht vlak: een diepere toon van de grond, nooit het accent. */
+.paneel { padding: 8px 28px; border-radius: var(--r-l); background: rgb(0 0 0 / .05); }
+:root[data-modus="donker"] .paneel { background: rgb(0 0 0 / .18); }
+@supports (color: oklab(from red l a b)) {
+  :root:not([data-modus="donker"]) .paneel { background: oklab(from var(--grond) .6 calc(a * 5) calc(b * 5) / .1); }
+}
+/* rijen: de eerste kolom is een derde; een lijn tussen twee rijen, nooit onder de laatste */
+.rij { display: grid; grid-template-columns: calc((100% - 2 * var(--kolom)) / 3) minmax(0, 1fr); column-gap: var(--kolom); padding: 20px 0; border-bottom: 1px solid var(--lijn); }
+.rij:last-child { border-bottom: 0; }
+/* de opvulling van het vlak eraf, zodat de tekst op dezelfde lijn blijft als erbuiten */
+@media (min-width: 701px) { .paneel .rij { grid-template-columns: calc((100% + 56px + var(--kolom)) / 3 - 28px - var(--kolom)) minmax(0, 1fr); } }
+.paneel .rij { border-color: color-mix(in oklab, var(--accent) 22%, transparent); } /* de gewone lijn valt weg op het vlak */
+.rij h3 { font-size: var(--t-kop); font-weight: 600; line-height: 1.3; }
+.rij .wanneer { font-size: var(--t-ui); font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .paneel { padding: 4px 16px; } .rij { grid-template-columns: 1fr; row-gap: 4px; padding: 16px 0; } }
+
+/* ---------- 9 Glas ----------
+   Voor alles wat over de pagina zweeft. Op een ::before, zodat een menu in de balk zelf ook
+   glas kan zijn. Geen lichtrand, gloed of schaduw op de balk. */
+.glas { position: relative; isolation: isolate; background: color-mix(in srgb, var(--grond) 94%, transparent); }
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glas { background: none; }
+  .glas::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    background: color-mix(in srgb, var(--grond) var(--dekking, var(--glas-menu)), transparent);
+    -webkit-backdrop-filter: var(--glas); backdrop-filter: var(--glas);
+  }
+}
+.balk { --dekking: var(--glas-balk); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid color-mix(in srgb, var(--inkt) 9%, transparent); }
+.menu { border-radius: var(--r-m); box-shadow: var(--sch-zweef); padding: 16px; }
+.venster { --dekking: var(--glas-venster); border-radius: var(--r-xl); box-shadow: var(--sch-groot); padding: 28px; }
+
+/* ---------- 10 Foto's ----------
+   In rust licht gedempt; bij hover komt de volle kleur traag terug en zoomt de foto 2 % in. */
+.foto { overflow: hidden; border-radius: var(--r-l); }
+.foto img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.78) contrast(.92) brightness(1.03); transition: filter .9s var(--ease), transform 1.2s var(--ease); }
+:root[data-modus="donker"] .foto img { filter: saturate(.8) contrast(.95) brightness(.93); }
+@media (hover: hover) and (pointer: fine) { .foto:hover img { filter: none; transform: scale(1.02); } }
+@media (max-width: 700px) { .foto.breed { margin: 0 calc(var(--marge) * -1); border-radius: 0; } }
+
+/* ---------- 11 Schakelaar ----------
+   De enige ronde pil, en aan is het huisrood. De hele rij is klikbaar: <label class="schakel">…<input type="checkbox"><i></i></label> */
+.schakel { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; cursor: pointer; user-select: none; }
+.schakel input { position: absolute; opacity: 0; }
+.schakel i { position: relative; flex: none; width: 36px; height: 20px; border-radius: 10px; background: color-mix(in srgb, var(--inkt) 22%, var(--grond)); transition: background-color .3s var(--ease-hover); }
+.schakel i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 7px; background: #fffcf8; transition: transform .3s var(--ease); }
+.schakel input:checked + i { background: var(--huisrood); }
+.schakel input:checked + i::after { transform: translateX(16px); }
+
+/* ---------- 12 Staten en gegevens ----------
+   Uitgeschakeld: de pil verliest haar kleur, de tekst blijft leesbaar en er staat bij waarom.
+   Liever aria-disabled="true" dan disabled, dan blijft de knop bereikbaar met Tab. */
+.knop:is(:disabled, [aria-disabled="true"]) { cursor: default; color: var(--gedempt); }
+.knop:is(:disabled, [aria-disabled="true"])::before { background: color-mix(in srgb, var(--inkt) 14%, transparent); }
+.knop:is(:disabled, [aria-disabled="true"]) :is(.knop-ico, .teken) { color: var(--gedempt); }
+.waarom { margin-top: 8px; font-size: var(--t-klein); color: var(--gedempt); }
+/* Een gelukte actie: een regel op de plaats waar de knop stond, met een vinkje in het accent.
+   <p class="gelukt" role="status"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Opgeslagen.</span></p>
+   Ze blijft staan tot iemand verder gaat, en is nooit groen: de tekst zegt wat er gebeurd is. */
+.gelukt { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; }
+.gelukt svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Een tabel: enkel lijnen tussen de rijen, cijfers rechts en even breed */
+.tabel { width: 100%; border-collapse: collapse; font-size: var(--t-ui); }
+.tabel :is(th, td) { padding: 12px 16px 12px 0; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--lijn); color: var(--zacht); font-weight: 400; }
+.tabel tr:last-child td { border-bottom: 0; }
+.tabel thead th { padding-top: 0; font-size: var(--t-klein); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.tabel :is(tbody th, td:first-child) { color: var(--inkt); font-weight: 600; }
+.tabel .getal { text-align: right; font-variant-numeric: tabular-nums; }
+.tabel :is(th, td):last-child { padding-right: 0; }
+.tabel-vak { overflow-x: auto; } /* een brede tabel schuift in haar eigen vak, nooit de hele pagina */
+/* Een grafiek: gewone balken in de inkt, enkel waar het om gaat in het accent, met het cijfer erbij.
+   <ul class="grafiek"><li style="--w: 66%"><span>Naam</span><i></i><b>6,6</b></li><li class="telt" …></ul> */
+.grafiek { display: grid; gap: 10px; }
+.grafiek li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 2.5rem; align-items: center; gap: 12px; font-size: var(--t-ui); color: var(--zacht); }
+.grafiek i { display: block; height: 14px; width: var(--w); border-radius: 0 var(--r-xs) var(--r-xs) 0; background: color-mix(in srgb, var(--inkt) 45%, var(--grond)); }
+.grafiek b { font-weight: 600; color: var(--inkt); text-align: right; font-variant-numeric: tabular-nums; }
+.grafiek .telt { color: var(--inkt); font-weight: 600; }
+.grafiek .telt i { background: var(--accent); }
+
+/* ---------- 13 Toegankelijkheid ---------- */
+:focus-visible, .schakel input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden]:not([hidden="until-found"]) { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01s !important; }
+  .foto:hover img { transform: none; }
+}
+@media (forced-colors: active) {
+  .knop, .kruisje, .knop-glas { border: 1px solid; }
+  .knop::before { display: none; }
+  .knop-ico { color: inherit; }
+  .keuze[aria-pressed="true"] { outline: 2px solid Highlight; }
+  .grafiek i { background: CanvasText; } .grafiek .telt i { background: Highlight; forced-color-adjust: none; }
+  .schakel i { border: 1px solid ButtonText; }
+  .schakel input:checked + i { background: Highlight; forced-color-adjust: none; }
+}
+
+/* ---------- Afdrukken: de pil exact ----------
+   Een browser rondt elk vlak af op hele pixels, en letters niet. Op een scherm zie je dat niet,
+   in een pdf wel: de pil wordt dan iets korter dan de hoofdletters. Daarom is het vlak hier
+   twee pixels groter en knipt clip-path de juiste vorm eruit. */
+@media print {
+  .pil, .trefwoorden span::before {
+    box-sizing: content-box; padding: 2px; margin-block: -2px; border-radius: 0;
+    clip-path: inset(2px round calc(var(--pil-h) * .14)); background-origin: content-box;
+  }
+  .pil { margin-left: calc(.3em - 2px); margin-right: -2px; }
+  .trefwoorden span::before { margin-left: -2px; margin-right: calc(.45em - 2px); }
+}

@@ -57,6 +57,11 @@ dat niet ook al op de site zelf te vinden is.
   Genereer daarna alle drie de PDF's opnieuw (`tools/pdf.js` zonder argumenten, zie onderaan) en
   controleer dat ze op 2 bladen blijven. Ook de linkafbeelding (`bronnen/og-cv.html`) volgt mee
   als naam, rol of stijl verandert. Meld in de samenvatting welke PDF's opnieuw gemaakt zijn.
+- **Het huisstijlboekje op de portfolio bijhouden, maar spaarzaam** (28 dec 2026, Victors vraag):
+  verandert een vaste regel van het ontwerp (kleuren, letters, knoppen, logo, beweging), dan volgen
+  `boek.html`, `huisstijl.css` en `huisstijl.md` in `bronnen/huisstijl/`, en maakt `python3
+  tools/huisstijl.py` de PDF en de voorproef opnieuw. Niet bij kleine aanpassingen, want dat kost te
+  veel tokens: verzamel ze voor een volgende keer.
 - **Lees ONTWERP.md voor elke wijziging aan het ontwerp** en volg de stappenlijst van die soort
   wijziging (foto, palet, hoofdstuk, inhoud, knop). Leidt een gesprek tot een nieuwe keuze of
   wordt een voorstel afgewezen, werk ONTWERP.md dan bij in dezelfde commit, in het hoofdstuk waar
@@ -713,7 +718,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   blijven laag: 114 tot 134 px naargelang de uitleg op één of twee regels staat, op gsm 64 per
   kaart. Dat is een harde eis van Victor, dus meet de hoogte na bij elke wijziging, ook van 701 tot
   1180 px. Het aantal staat in `.luik-n`
-  (14 stukken, 13 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen (ook
+  (15 stukken, 13 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen (ook
   op de pagina zelf, zie `portfolio/README.md` en `hub/README.md`). Op de hub staan de eerste projecten groot en de rest
   per drie; `verdeel()` in `hub/main.js` kiest hoeveel, zodat elke rij vol is, ook na een filter
   (24 dec 2026, Victors keuze A). Het linkse vlak is
@@ -747,7 +752,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   in de lichte versie, zoals de hero. Voor screenshots: `window.__reel.open()` en
   `window.__reel.zet(t)`. Op gsm stopt het veld van Contact boven de tekst (`G.tt`).
 - **Van het cv naar de hub en de portfolio** (`overgang.js`, dec 2026, Victors akkoord): een view
-  transition tussen twee pagina's. Voor de portfolio geldt hetzelfde met de "14"; het pad van de
+  transition tussen twee pagina's. Voor de portfolio geldt hetzelfde met de "15"; het pad van de
   andere pagina zegt welk luik meedoet (`kant`). De hub opent als een eclips vanuit de "13" op de
   hubkaart, en die "13" (`.luik-n`) groeit uit tot die in de titel (`.titel-aantal`); met de knop
   Terug van de browser krimpt ze terug op de kaart. `overgang.js` staat zonder `defer` in de kop

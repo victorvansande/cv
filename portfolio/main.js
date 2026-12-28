@@ -19,7 +19,7 @@
   let huidig = null;
 
   // megabytes met één cijfer na de komma, in de schrijfwijze van de taal: 5,7 of 5.7
-  const inMb = (b) => (b / 1048576).toLocaleString(en() ? "en" : "nl", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " MB";
+  const inMb = (b) => (b / 1048576).toLocaleString(en() ? "en" : "nl", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "\u00a0MB";
 
   // alles met tekst, ook opnieuw na een taalwissel
   const teksten = () => {

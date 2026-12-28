@@ -92,6 +92,8 @@
   gap: clamp(36px, 4vw, 56px) var(--kolom); margin-top: 32px; align-items: start;
 }
 .wand > .stuk { grid-column: span 4; }
+.wand > .vol { grid-column: 1 / -1; } /* de huisstijl vooraan */
+.vol .zin { max-width: 68ch; }
 .wand > .breed { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--kolom); align-items: end; }
 .breed > .stuk-beeld { grid-column: 1 / span 8; }
 .breed > .stuk-t { grid-column: 9 / -1; }

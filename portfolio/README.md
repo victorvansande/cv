@@ -36,6 +36,9 @@ Geen framework en geen build:
    `../bronnen/og-portfolio.html`.
 6. Cache-versies `?v=N` ophogen bij wat wijzigt.
 
+Het eerste stuk, de huisstijl (`.vol`), komt in zijn geheel uit `python3 tools/huisstijl.py`: de PDF,
+dertien bladen voorproef en de beelden. Pas daarna `data-bytes` aan.
+
 Een uitgewerkte case (`.case`: doel, aanpak, resultaat) is bedoeld voor werk met een aantoonbaar
 resultaat, zoals later de stukken van Gekkoo en KSA. Op gsm zit dat deel achter een tik: neem dus
 ook de knop `.case-knop` en het omhulsel `.vouw` over, met een eigen `id`.
