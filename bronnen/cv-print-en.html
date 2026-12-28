@@ -99,12 +99,15 @@
   .roles:last-child { margin-bottom: 0; }
   .item { display: grid; grid-template-columns: 27mm minmax(0, 1fr); gap: 3mm; padding: 2.2mm 0; border-bottom: 1px solid var(--line); page-break-inside: avoid; }
   .item .yr { font-size: 7.8pt; color: var(--dim); padding-top: .4mm; font-variant-numeric: tabular-nums; }
+  /* de periode opent de rij, in de kleur van het hoofdstuk, zoals op de site (28 dec 2026); stages en studentenjobs blijven zacht */
+  :is(.acc-theater, .acc-centraal, .acc-herfst) .item .yr { font-weight: 500; color: var(--acc); }
   .item .t { font-weight: 600; font-size: 9.3pt; line-height: 1.35; }
   .item .s { font-size: 8.3pt; color: var(--soft); margin-top: .4mm; }
   /* bijzaak onder de rollen van KSA, zonder titel of datum (26 dec 2026) */
   .noot { margin: -3.4mm 0 4mm 30mm; font-size: 8pt; color: var(--dim); line-height: 1.5; }
   .item .p { font-size: 8.5pt; color: var(--soft); margin-top: .8mm; line-height: 1.5; }
   .hon { font-size: 7.8pt; font-weight: 600; color: var(--soft); margin-top: .8mm; }
+  .hon::before { content: ""; display: inline-block; width: calc(.68em * 11 / 16); height: .68em; margin-right: .45em; border-radius: calc(.68em * .14); background: var(--acc); }
 
   .acc-theater { --acc: var(--a-theater); }
   .acc-herfst { --acc: var(--a-herfst); }

@@ -187,8 +187,8 @@ window.I18N = {
     edu3_badge: `Title: psychologisch consulent`,
 
     /* thesis */
-    thesis_tag: `Master’s thesis · University of Antwerp`,
-    thesis_tag_open: `Research · University of Antwerp`,
+    thesis_tag: `Master’s thesis · UAntwerp`,
+    thesis_tag_open: `Research · UAntwerp`,
     mp_open: `View the research`,
     mp_dicht: `Close the research`,
     thesis_title: `The Power of Deception`,
@@ -410,6 +410,8 @@ window.I18N.enAlt = {
   "diploma-uantwerpen-master.png": "Certificate Master in Communication Studies, University of Antwerp"
 };
 window.I18N.enAria = {
+  "Website van Gekkoo": "Gekkoo website",
+  "Website van KSA Herentals": "KSA Herentals website",
   "Deze opleiding op de site van Universiteit Antwerpen": "This programme on the University of Antwerp website",
   "Deze opleiding op de site van Karel de Grote Hogeschool": "This programme on the Karel de Grote website (in Dutch)",
   "Deze opleiding op de site van Thomas More": "This programme on the Thomas More website (in Dutch)",

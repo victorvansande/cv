@@ -78,7 +78,7 @@
     "Eenheidsgrafiek, elk vakje is één respondent: ": "Unit chart, each square is one respondent: ",
     "Bruto respons": "Gross response", "Behouden": "Retained", "Niet in Vlaanderen": "Not in Flanders", "Buiten VL": "Not in FL", "Buiten 18–65": "Outside 18–65", "Leeftijd": "Age", "Geen akkoord": "No consent", "Akkoord": "Consent", "Onvolledig": "Incomplete",
     "Vrouw": "Woman", "Man": "Man", "Anders": "Other", "Liever niet": "Not disclosed", "n.v.t.": "N/A",
-    "Secundair": "Secondary", "Doctoraat": "Doctorate", "Geen": "None", "1–2 u": "1–2 h", "2–3 u": "2–3 h", "3–4 u": "3–4 h", ">4 u": ">4 h", "&gt;4 u": "&gt;4 h",
+    "Secundair": "Secondary", "Doctoraat": "Doctorate", "Geen": "None", "<½ u": "<½ h", "½–1 u": "½–1 h", "1–2 u": "1–2 h", "2–3 u": "2–3 h", "3–4 u": "3–4 h", ">4 u": ">4 h", "&gt;4 u": "&gt;4 h",
 
     // § 4
     "Meting": "Measurement", "Thesis p. 28–30, 34": "Thesis pp. 28–30, 34",

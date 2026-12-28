@@ -179,7 +179,8 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
 - **De lichte gronden blijven zoals ze zijn** (28 dec 2026, Victors keuze): rustigere, minder
   verzadigde gronden zijn getoond bij de kritiek op de huisstijl en niet gekozen.
 - **Waar het accent staat** (28 dec 2026, Victors akkoord op een voor en na): de grote titels, grote
-  cijfers in de titelletter, pilletjes, iconen, en alles waar je op kan klikken. Labels, de duur, "met
+  cijfers in de titelletter, pilletjes, iconen, en alles waar je op kan klikken. De periode die een rij opent, doet
+  sinds dezelfde dag ook mee, halfvet (zie "De periode opent de rij"). Labels, de duur, "met
   onderscheiding" en andere gewone tekst staan in de zachte inkt (`--g-soft`, op de hub en de
   portfolio `--soft`). Dit geldt ook voor de hub, de portfolio en de thesispagina: daar stonden de
   grote titels eerst nog in de inktkleur (zelfde dag, Victor merkte het op). De namen van de
@@ -458,7 +459,9 @@ uitzonderingen staan daar met hun reden.
   - **Klein** (`.doc-btn`, `.ref-citeer`, `.zoom-btn`, `.set-action`, 36 px): iets bij een rij, een
     titel of een venster, zoals "Bekijk diploma". Geen pil, want op elke rij een pil werd druk.
   - Allebei zijn ze een vlak in een diepere toon van de grond, zoals een paneel, zonder rand, met
-    halfvette tekst in de inktkleur.
+    halfvette tekst in de inktkleur. De tekst staat in het midden van haar vlak: links
+    evenveel ruimte als tot de pil (16 px), ook als een rij op gsm de knoppen breder maakt, en 1 px
+    hoger dan het lettertype haar zet, zodat ze op de hoogte van het icoon ligt (28 dec 2026).
 - **Wanneer een knop anders mag zijn** (zelfde dag, Victors vraag: niet te streng, als het maar een
   vaste regel is): op een foto of zwevend over de pagina is hij glas ("Open het onderzoek", Naar
   boven); in de menubalk en bij een keuze (de filters, de taal) heeft hij een dunne rand, en de gekozen
@@ -868,12 +871,18 @@ uitzonderingen staan daar met hun reden.
 - **De periode zonder werk** (sep 2025 tot mei 2026, bij Ervaring) staat er enkel ter informatie
   (Victors vraag): kleinere, gedempte tekst, minder ruimte en geen duur eronder, zodat ze niet
   leest als een functie.
-- **De duur bij een periode** (dec 2026): "3 mnd", "7 jaar" en zo staan onder elke datum
-  (`.row-dur`), sinds 28 dec 2026 in de zachte inkt (zie "Waar het accent staat"). Even daarvoor
-  stonden ze in het accent, op Victors vraag.
-- **Schoollogo's bij Opleidingen** (27 dec 2026, Victors keuze B met het lichte van C): links onderaan
+- **De periode opent de rij** (28 dec 2026, Victors vraag: de jaren vielen minder op en de
+  tekstelementen leken te veel op elkaar): bij Ervaring, Opleidingen en KSA staat de periode halfvet
+  (500) in het accent, dan de titel in de volle inkt, dan de school of de uitleg zacht, en als
+  laatste het resultaat of de trefwoorden met een pilletje. "Afgestudeerd met onderscheiding"
+  (`.honour`) kreeg daarom ook dat pilletje. De duur ("3 mnd", "7 jaar", `.row-dur`) staat onder of
+  naast de periode en blijft klein en zacht. Vergeleken op gsm en niet gekozen: de periode halfvet in
+  de inkt (vecht met de titel) en ook de duur in het accent (te veel gewicht voor bijzaak). De periode
+  zonder werk, de stages, de studentenjobs en de certificaten blijven zacht, want dat zijn bijzaken.
+  De PDF's volgen, behalve de ATS-versie, die geen kleur heeft.
+- **Logo's van organisaties** (27 dec 2026, Victors keuze B met het lichte van C): links onderaan
   elke rij, op de lijn van "Bekijk diploma", het logo van de school in het accent van het hoofdstuk op
-  16 % (`.school`, een masker met een svg uit `assets/logos/`). In hun eigen rood, zwart en oranje
+  16 % (`.org-logo`, een masker met een svg uit `assets/logos/`). In hun eigen rood, zwart en oranje
   botsten de drie. Enkel vanaf 901 px, want op gsm en tablet is er geen lege datumkolom. Niet gekozen:
   A (vlak onder de duur, dan bleef eronder een gat) en C zelf (groot, trok meer aandacht dan de
   tekst). Van KdG enkel de letters: de tekst ernaast was Engels. Een klik opent de exacte opleiding
@@ -882,6 +891,19 @@ uitzonderingen staan daar met hun reden.
   afstudeerrichting (zijn vraag). Als hint staat het pijltje ↗ van elke link naar buiten ernaast, met dezelfde
   hover (`.web-pijl`, ook zijn vraag). UAntwerpen heeft de pagina ook in het Engels (`data-href-en`), de andere twee niet.
   Hernoemt een school haar pagina, dan breekt de link: kijk ze na bij een audit.
+  Sinds 28 dec 2026 staan ook de logo's van Gekkoo en KSA Herentals er (Victors vraag, "smaakvol en
+  subtiel"), volgens dezelfde regel: een logo sluit het blok van zijn organisatie af, links onderaan.
+  Bij Gekkoo is dat het vlak (onder de foto, in een half venster onder de tekst), bij KSA het
+  hoofdstuk, naast de zin over de lokalen. Beide zijn overgetekend uit Victors png's (één kleur, 3 en
+  4 KB) en linken naar hun site. Niet naast de naam: die staat er al groot, en dan las je ze twee keer.
+- **Het logo als glazen merkje op de grote foto's** (28 dec 2026, Victors vraag om een subtiel
+  watermerk): rechtsboven de V met het pilletje (`.frame::before` en `::after`), 26 px hoog, op gsm 19
+  en op de lijn van de tekst. Het vervaagt wat erachter zit, met een vulling van 10 tot 26 % wit en een
+  fijne lichte rand, zoals de naam in de hero. Hoe licht het glas is, staat in `--mk-l`: 1,1, en .78 op
+  de ramen van Antwerpen-Centraal, want in vol zonlicht tekent enkel donkerder glas zich af. Eerst
+  geprobeerd met helderheid 1,5 op 30 px: in de lichte luchten werd dat een vol wit logo. Niet in de
+  hero, waar naam en pil al groot staan, en niet op de kleine foto's, de galerij of de lichtbak. Het
+  Engelse label boven de masterproef is sindsdien "UAntwerp", anders raakte het op gsm het merkje.
 - **Referentieknop van Gekkoo naast de naam** (Victors vraag, nov 2026): op dezelfde lijn als
   "GEKKOO", rechts uitgelijnd op de rand van de foto eronder, zoals "Bekijk brevet". Zo hoort de
   referentie zichtbaar bij de werkgever en niet bij de link gekkoo.be, en valt er een rij weg.

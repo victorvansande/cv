@@ -210,7 +210,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 - **Duur bij periodes**: elke periode staat in een `.row-when` met
   `data-periode="2019-09/2026-09"` (of `/nu`, of enkel een jaartal). `zetDuur()` in `main.js`
   rekent daaruit de duur ("7 jaar", "2 mnd") en zet die eronder, in de zachte inkt
-  (`.row-dur`; het accent is voor titels, pilletjes en wat aanklikbaar is, 28 dec 2026). Een schooljaar (vanaf augustus of september tot juni, juli of
+  (`.row-dur`); de periode zelf staat halfvet in het accent (28 dec 2026, zie ONTWERP.md). Een schooljaar (vanaf augustus of september tot juni, juli of
   augustus) rondt af op hele jaren, met de grote vakantie erbij: "sep 2020 - jun 2023" is 3 jaar
   (Victors vraag, nov 2026). Wie een datum aanpast, past ook `data-periode` aan.
 - **Beschrijvingen voor schermlezers**: de Engelse alt-teksten staan per bestandsnaam in

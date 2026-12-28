@@ -85,7 +85,8 @@ De iconen in de hero en bij de contactgegevens komen uit Streamline Flex (lijnve
 (streamlinehq.com), onder de licentie CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ze
 staan ongewijzigd als inline svg in `index.html`.
 
-De logo's in `assets/logos/` zijn van de scholen zelf en dienen enkel als verwijzing bij Opleidingen.
+De logo's in `assets/logos/` van de scholen, Gekkoo en KSA Herentals zijn van die organisaties zelf en
+dienen enkel als verwijzing. `merk.svg` en `merk-glas.svg` zijn Victors eigen logo, voor de grote foto's.
 Bron (27 dec 2026): uantwerpen.be, thomasmore.be en, voor KdG, Wikimedia Commons. Ze zijn herleid tot
 één kleur, verder ongewijzigd (van KdG enkel de letters).
 

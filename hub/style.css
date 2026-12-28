@@ -182,10 +182,11 @@ button { font: inherit; color: inherit; }
   transition: color .3s var(--ease-hover), background-color .3s var(--ease-hover), scale .12s ease;
 }
 .knop {
-  display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 0 0 16px;
+  display: inline-flex; align-items: center; gap: 16px; min-height: 44px; padding: 0 0 0 16px;
   font: 600 var(--t-ui)/1.2 var(--f-tekst); text-decoration: none;
 }
 .knop-ico { flex: none; width: 30px; height: 16px; color: var(--k-grond); }
+.knop > span { position: relative; top: -1px; } /* op de hoogte van het icoon, zoals .btn in style.css */
 .knop-terug { padding: 0 16px 0 0; } /* wie teruggaat, heeft de pil links */
 .knop::before {
   content: ""; position: absolute; inset: 0 0 0 auto; z-index: -1; width: 30px; border-radius: inherit; pointer-events: none;

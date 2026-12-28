@@ -486,6 +486,21 @@ ul { padding: 0; list-style: none; }
 
 /* ---------- Het breedbeeld ---------- */
 .frame { position: relative; }
+/* Het logo als glazen merkje rechtsboven in elke grote foto (28 dec 2026, Victors vraag): de foto
+   komt uit zijn eigen toestel. De V en het pilletje vervagen en verhelderen wat erachter zit, met een
+   fijne lichte rand (de svg zelf), zoals de naam in de hero. Niet in de hero: daar staat het logo al
+   groot. Zonder vervaging blijft de svg over. */
+.frame:not(.frame-hero)::before, .frame:not(.frame-hero)::after {
+  content: ""; position: absolute; z-index: 1; top: var(--mk-t); right: var(--mk-r); height: var(--mk-h); aspect-ratio: 2289 / 1632; pointer-events: none;
+}
+.frame { --mk-h: 26px; --mk-t: 22px; --mk-r: 24px; --mk-l: 1.1; }
+.g-centraal .frame:not(.mp-frame) { --mk-l: .78; } /* een raam vol zonlicht: daar tekent enkel donkerder glas zich af */
+@media (max-width: 700px) { .frame { --mk-h: 19px; --mk-t: 17px; --mk-r: var(--gutter); } } /* op de lijn van de tekst, boven de titel van de masterproef */
+.frame:not(.frame-hero)::before {
+  -webkit-backdrop-filter: blur(5px) brightness(var(--mk-l)); backdrop-filter: blur(5px) brightness(var(--mk-l));
+  -webkit-mask: url("assets/logos/merk.svg") center / 100% 100% no-repeat; mask: url("assets/logos/merk.svg") center / 100% 100% no-repeat;
+}
+.frame:not(.frame-hero)::after { background: url("assets/logos/merk-glas.svg") center / 100% 100% no-repeat; }
 .frame img { --fr: var(--r-l); display: block; width: 100%; height: auto; aspect-ratio: 2.39 / 1; object-fit: cover; border-radius: var(--fr); }
 
 /* De gradering valt weg bij hover. In rust staat elke grote foto licht gedempt
@@ -654,10 +669,12 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 /* De grote knop: een toonvlak met rechts de pil uit het logo, die bij hover de knop vult. De
    kleine knoppen, de kleuren en het verloop staan onderaan dit bestand, bij "Knoppen". */
 .btn {
-  display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 0 0 16px;
+  /* links evenveel ruimte als tussen de tekst en de pil, zodat de tekst in haar vlak gecentreerd staat */
+  display: inline-flex; align-items: center; gap: 16px; min-height: 44px; padding: 0 0 0 16px;
   border: 0; border-radius: var(--r-s); font-weight: 600; font-size: var(--t-ui); text-decoration: none; cursor: pointer;
 }
 .btn-ico { flex: none; width: 30px; height: 16px; }
+:is(.btn, .doc-btn, .ref-citeer) > span:not(.vh) { position: relative; top: -1px; } /* het lettertype heeft bovenaan meer lucht: zo staat de tekst op de hoogte van het icoon */
 .btn-terug { padding: 0 16px 0 0; } /* wie teruggaat, heeft de pil links */
 
 /* ---------- Essentie ---------- */
@@ -823,9 +840,9 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .row-date { font-size: var(--t-ui); color: var(--g-dim); padding-top: 3px; font-variant-numeric: tabular-nums; }
 /* bijzaak onder een lijst: één kleine zin, op de lijn van de tekst (KSA, 26 dec 2026) */
 .rows-noot { margin-left: calc(170px + var(--kolom)); padding-bottom: 20px; max-width: var(--regel); font-size: var(--t-ui); color: var(--g-dim); }
-.row-when .row-date { display: block; }
-/* de duur onder de periode: klein en in de gedempte tint, zodat het een
-   bijkomstigheid blijft en de datum zelf het eerst gelezen wordt */
+/* De periode opent de rij (28 dec 2026, Victors vraag om meer onderscheid): halfvet en in het accent.
+   De duur ernaast of eronder is bijzaak en blijft klein en zacht. */
+.row-when .row-date { display: block; font-weight: 500; color: var(--g-acc); }
 .row-dur { display: block; margin-top: 2px; font-size: var(--t-klein); color: var(--g-soft); font-variant-numeric: tabular-nums; }
 .row :is(h3, h4) { font-size: var(--t-kop); font-weight: 600; line-height: 1.3; overflow-wrap: break-word; } /* "communicatiewetenschappen" past niet op 320 px bij grotere tekst */
 .row :is(h3, h4) + p, .row p + p { margin-top: 8px; }
@@ -840,32 +857,41 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
   .rows-noot { margin-left: calc((100% + var(--kolom)) / 3); }
 }
 @media (min-width: 1181px) { .sec .org + .sub-block > .rows > .row { grid-template-columns: 170px minmax(0, 1fr); } }
-/* Het logo van de school links onderaan de rij, op de lijn van "Bekijk diploma" (27 dec 2026,
-   Victors vraag): als masker, dus in het accent van het hoofdstuk, en zo licht als een watermerk.
-   Enkel waar de datum in een eigen kolom staat. Het is een link naar de opleiding op de site van de
-   school, en komt daarom bij hover naar voren. */
-.school { display: none; }
+/* Het logo van een organisatie sluit haar blok af, links onderaan (27 en 28 dec 2026, Victors vraag):
+   een school haar rij, op de lijn van "Bekijk diploma", Gekkoo zijn vlak en KSA Herentals zijn
+   hoofdstuk. Als masker, dus in het accent van het hoofdstuk, en zo licht als een watermerk. Enkel
+   waar links een eigen kolom staat. Het is een link naar de site van die organisatie, en komt daarom
+   bij hover naar voren. */
+.org-logo { display: none; }
 @media screen and (min-width: 901px) {
-  .row-when:has(> .school) { display: flex; flex-direction: column; }
-  .school { display: block; position: relative; order: 1; margin-top: auto; translate: 0 2px; width: var(--lb); height: 40px; border-radius: var(--r-xs); }
+  .row-when:has(> .org-logo) { display: flex; flex-direction: column; }
+  .org-logo { display: block; position: relative; order: 1; margin-top: auto; translate: 0 2px; width: var(--lb); height: 40px; border-radius: var(--r-xs); }
   /* het logo zit op ::before: een masker op de link zelf knipte ook de focusring weg */
-  .school::before { content: ""; position: absolute; inset: 0; background: var(--g-acc); opacity: .16; transition: opacity .3s var(--ease-hover); -webkit-mask: var(--logo) left center / auto var(--lh) no-repeat; mask: var(--logo) left center / auto var(--lh) no-repeat; }
-  .school::after { content: ""; position: absolute; inset: -4px -24px -4px -8px; } /* raakvlak van 48 px, met het pijltje erbij */
+  .org-logo::before { content: ""; position: absolute; inset: 0; background: var(--g-acc); opacity: .16; transition: opacity .3s var(--ease-hover); -webkit-mask: var(--logo) left center / auto var(--lh) no-repeat; mask: var(--logo) left center / auto var(--lh) no-repeat; }
+  .org-logo::after { content: ""; position: absolute; inset: -4px -24px -4px -8px; } /* raakvlak van 48 px, met het pijltje erbij */
   /* het pijltje van elke link naar buiten, als hint dat je het logo kan aanklikken (Victors vraag) */
-  .school .web-pijl { position: absolute; left: calc(100% + 6px); top: 0; font-size: var(--t-ui); line-height: 1; color: var(--g-acc); opacity: .7; transition: transform .3s var(--ease-hover), opacity .3s var(--ease-hover); }
-  .school:focus-visible .web-pijl { opacity: 1; }
-  .school:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 4px; }
-  .school:focus-visible::before { opacity: .8; }
-  .school-uantwerpen { --logo: url("assets/logos/uantwerpen.svg"); --lh: 34px; --lb: 120px; }
-  :root[lang="en"] .school-uantwerpen { --logo: url("assets/logos/uantwerpen-en.svg"); --lb: 116px; }
-  .school-kdg { --logo: url("assets/logos/kdg.svg"); --lh: 34px; --lb: 76px; }
-  .school-thomas-more { --logo: url("assets/logos/thomas-more.svg"); --lh: 38px; --lb: 96px; }
+  .org-logo .web-pijl { position: absolute; left: calc(100% + 6px); top: 0; font-size: var(--t-ui); line-height: 1; color: var(--g-acc); opacity: .7; transition: transform .3s var(--ease-hover), opacity .3s var(--ease-hover); }
+  .org-logo:focus-visible .web-pijl { opacity: 1; }
+  .org-logo:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 4px; }
+  .org-logo:focus-visible::before { opacity: .8; }
+  .org-logo-uantwerpen { --logo: url("assets/logos/uantwerpen.svg"); --lh: 34px; --lb: 120px; }
+  :root[lang="en"] .org-logo-uantwerpen { --logo: url("assets/logos/uantwerpen-en.svg"); --lb: 116px; }
+  .org-logo-kdg { --logo: url("assets/logos/kdg.svg"); --lh: 34px; --lb: 76px; }
+  .org-logo-thomas-more { --logo: url("assets/logos/thomas-more.svg"); --lh: 38px; --lb: 96px; }
+  .org-logo-gekkoo { --logo: url("assets/logos/gekkoo.svg"); --lh: 34px; --lb: 95px; }
+  .org-logo-ksa { --logo: url("assets/logos/ksa-herentals.svg"); --lh: 56px; --lb: 55px; height: 56px; }
+  .org.paneel > .org-head { display: flex; flex-direction: column; padding-bottom: 20px; }
+  .org-head > .org-logo { flex: none; order: 0; }
+  .org-head > .org-foto { margin-bottom: 20px; }
+  /* bij KSA naast de zin over de lokalen: het zweeft in de lege linkerkolom en duwt niets weg */
+  .rows-slot { position: relative; }
+  .rows-slot > .org-logo { position: absolute; left: 0; bottom: 20px; translate: none; }
 }
 @media (hover: hover) {
-  .school:hover::before { opacity: .8; transition-duration: .14s; }
-  .school:hover .web-pijl { opacity: 1; transform: translate(2px, -2px); transition-duration: .14s; }
+  .org-logo:hover::before { opacity: .8; transition-duration: .14s; }
+  .org-logo:hover .web-pijl { opacity: 1; transform: translate(2px, -2px); transition-duration: .14s; }
 }
-@media (forced-colors: active) { .school::before { background: LinkText; opacity: 1; forced-color-adjust: none; } }
+@media (forced-colors: active) { .org-logo::before { background: LinkText; opacity: 1; forced-color-adjust: none; } }
 @media (max-width: 700px) { .rows-noot { margin: 8px 0 0; padding-bottom: 12px; } }
 .row-org { display: block; font-weight: 400; font-size: var(--t-ui); color: var(--g-dim); margin-top: 2px; }
 /* De periode zonder werk staat er enkel ter informatie (Victors vraag): kleiner,
@@ -873,7 +899,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    eronder. */
 .row-quiet { padding: 12px 0; }
 .row-quiet p { color: var(--g-dim); font-size: var(--t-ui); line-height: 1.55; }
-.row-quiet .row-date { font-size: var(--t-klein); padding-top: 1px; }
+.row-quiet .row-date { font-size: var(--t-klein); padding-top: 1px; font-weight: 400; color: var(--g-dim); }
 .row-quiet .row-dur { display: none; }
 .row-place { color: var(--g-dim); margin-left: 8px; font-size: var(--t-ui); }
 .rows-tight .row { padding: 12px 0; }
@@ -903,6 +929,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .row-split { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .row-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 12px; }
 .honour { font-size: var(--t-ui); color: var(--g-soft); font-weight: 500; }
+/* het resultaat krijgt het pilletje van de trefwoorden, zodat het niet leest als de naam van de school */
+.honour::before { content: ""; display: inline-block; width: calc(var(--pil-h) * 11 / 16); height: var(--pil-h); margin-right: .45em; border-radius: calc(var(--pil-h) * .14); background: var(--g-acc); }
 /* op gsm staat de vermelding altijd op een eigen regel en de knoppen eronder:
    anders paste een korte vermelding ("Titel: psychologisch consulent") er net
    naast en een lange niet, en stond de knop telkens elders (Victors vraag) */
@@ -1339,7 +1367,7 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
   :root[data-mode="light"] .ct-inhoud .contact::after {
     content: ""; position: absolute; left: -100vmax; right: -100vmax; z-index: -1; pointer-events: none;
   }
-  :root[data-mode="light"] .ct-inhoud .contact::before { bottom: 100%; height: 90px; background: linear-gradient(to bottom, color-mix(in srgb, var(--ct-grond) 0%, transparent), var(--ct-grond)); }
+  :root[data-mode="light"] .ct-inhoud .contact::before { bottom: calc(100% - 1px); height: 91px; /* 1 px overlap: op een gebroken pixeldichtheid stond er een haarlijn */ background: linear-gradient(to bottom, color-mix(in srgb, var(--ct-grond) 0%, transparent), var(--ct-grond)); }
   :root[data-mode="light"] .ct-inhoud .contact::after { top: 0; bottom: -100vmax; background: var(--ct-grond); }
 }
 @media print {
@@ -1351,7 +1379,7 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 /* Contactgegevens als rijen in twee kolommen: label links, gegeven rechts, en
    een pijl die bij hover een stukje opschuift */
 .contact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 40px; border-top: 1px solid var(--g-line); }
-.contact-list > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--g-line); }
+.contact-list > div { display: flex; justify-content: space-between; align-items: center; /* niet baseline: die van de dt is de onderkant van haar icoon */ gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--g-line); }
 .contact-list dt { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-klein); color: var(--g-dim); flex-shrink: 0; }
 /* de iconen (Streamline Flex, CC BY 4.0, zie de html) in het accent, zoals de pijltjes */
 .cl-ico { flex-shrink: 0; overflow: visible; color: var(--g-acc); stroke-width: 1.2; } /* 1,5 px op ware grootte, zoals elk icoon vanaf 16 px */
@@ -1505,7 +1533,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   .paneel.paneel { background: none !important; padding: 0; border-radius: 0; }
   .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
   .contact { break-inside: avoid; }
-  :is(.tags span, .mp-onder > :nth-child(2), .talen-kort > * + *)::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
+  :is(.tags span, .honour, .mp-onder > :nth-child(2), .talen-kort > * + *)::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
   .row, .org-head, .contact-list > div, .langs > * { break-inside: avoid; }
   .sec-head, h2, h3, h4 { break-after: avoid; }
   a { color: inherit; }
@@ -1611,7 +1639,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
    keuze), in het accent. De ster schuift 2 px omlaag, zodat haar
    midden op het midden van de kleine letters valt en niet op dat van het
    tekstvak (gemeten op de pixels). */
-.ref-ster { display: inline-flex; margin-right: 8px; transform: translateY(2px); }
+.ref-ster { display: inline-flex; margin-right: 8px; transform: translateY(1.5px); }
 .refbox { width: min(700px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; margin: auto;
   border: 1px solid var(--g-line); border-radius: var(--r-xl); background: var(--g-bg); color: var(--g-ink);
   box-shadow: var(--sch-groot); overflow: auto; overscroll-behavior: contain; }
@@ -1846,10 +1874,10 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
 @media (max-width: 700px) {
   .btn-row:has(> .btn:not([hidden]) + .btn) { flex-wrap: nowrap; gap: 8px; }
   .btn-row:has(> .btn:not([hidden]) + .btn) > .btn {
-    flex: 1 1 auto; min-width: 0; justify-content: space-between; gap: 4px; padding-left: 12px;
+    flex: 1 1 auto; min-width: 0; gap: 8px; padding-left: 8px;
     line-height: 1.2; font-size: var(--t-ui);
   }
-  .btn-row:has(> .btn:not([hidden]) + .btn) > .btn > span { padding: 8px 0; }
+  .btn-row:has(> .btn:not([hidden]) + .btn) > .btn > span { flex: 1; padding: 8px 0; text-align: center; } /* de rij deelt de breedte uit: de tekst blijft in het midden */
   .btn-row:has(> .btn:not([hidden]) + .btn) > .btn:last-child { flex-shrink: 999; min-width: min-content; } /* enkel de tweede loopt over twee regels als het krap is */
 }
 
@@ -2274,10 +2302,11 @@ img.foto-weg { visibility: hidden; }
    van elke andere rij: links de datum, vanaf een derde de tekst. */
 @media (min-width: 901px) and (max-width: 1180px) {
   .org.paneel > .org-head {
-    grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: auto auto 1fr; padding: 20px 0 0;
+    grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: auto auto auto 1fr; padding: 20px 0 0;
   }
   .org.paneel > .org-head > * { grid-column: 2; }
-  .org.paneel > .org-head > .org-foto { grid-area: 1 / 1 / 4 / 2; margin: 0; }
+  .org.paneel > .org-head > .org-foto { grid-area: 1 / 1 / 5 / 2; margin: 0; }
+  .org.paneel > .org-head > .org-logo { margin-top: 0; align-self: end; }
   .org-foto .diploma-thumb img { aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; }
   .org.paneel > .rows { grid-column: 1 / -1; border-top: 1px solid var(--g-line); }
   .sec .org.paneel > .rows > .row { grid-template-columns: calc((100% + 56px + var(--kolom)) / 3 - 28px - var(--kolom)) minmax(0, 1fr); }
@@ -2361,7 +2390,7 @@ img.foto-weg { visibility: hidden; }
   .ess-stip::before { background: GrayText; forced-color-adjust: none; }
   .ess-stip[aria-current="true"]::before { background: Highlight; }
   .ess-stippen.telt .ess-stip[aria-current="true"]::before { background: linear-gradient(Highlight, Highlight) 0 0 / calc(4px + (100% - 4px) * var(--vul, 0)) 100% no-repeat GrayText; }
-  :is(.tags span, .mp-onder > :nth-child(2), .talen-kort > * + *)::before { background: CanvasText; forced-color-adjust: none; }
+  :is(.tags span, .honour, .mp-onder > :nth-child(2), .talen-kort > * + *)::before { background: CanvasText; forced-color-adjust: none; }
 }
 
 /* ---------- Ontwikkelen: de opening ----------

@@ -44,10 +44,10 @@
   <!-- Oude adressen van secties (#werk heet sinds nov 2026 #portfolio, #over heet
        #over-mij): een gedeelde link met het oude adres komt zo nog op de juiste plek -->
   <script>(function(){var m={"#werk":"#portfolio","#over":"#over-mij"};if(m[location.hash])history.replaceState(null,"",m[location.hash]);addEventListener("hashchange",function(){if(m[location.hash])location.replace(m[location.hash]);});})();</script>
-  <link rel="stylesheet" href="style.css?v=533" />
+  <link rel="stylesheet" href="style.css?v=534" />
   <!-- de overgang van en naar de hub en de portfolio: geen defer, want ze moet luisteren voor het eerste beeld -->
   <script src="overgang.js?v=10"></script>
-  <script src="i18n.js?v=170" defer></script>
+  <script src="i18n.js?v=171" defer></script>
   <!-- voor main.js: de vertaling en de duur gaan ook over wat dit script inklapt -->
   <script src="afbreken.js?v=2" defer></script>
   <script src="gsm.js?v=5" defer></script>
@@ -300,6 +300,7 @@
           <figure class="org-foto">
             <button type="button" class="diploma-thumb" data-full="assets/photos/fondsenwerving-jeugdwerk.jpg"><!-- klein beeld: de webp van 640 of 1080 px, naargelang het scherm; de lichtbak toont het origineel --><picture><source srcset="assets/photos/m/fondsenwerving-jeugdwerk-640.webp 640w, assets/photos/m/fondsenwerving-jeugdwerk.webp 1080w" sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 900px) calc(100vw - 80px), 300px" type="image/webp" /><img src="assets/photos/fondsenwerving-jeugdwerk.jpg" alt="Zwart-witfoto van een podium met een scherm waarop ‘Fondsenwerving in het jeugdwerk’ staat" width="1600" height="1200" loading="lazy" /></picture></button>
           </figure>
+          <a class="org-logo org-logo-gekkoo" href="https://gekkoo.be/" target="_blank" rel="noopener" aria-label="Website van Gekkoo" title="Website van Gekkoo"><span class="web-pijl" aria-hidden="true">↗</span></a>
         </div>
         <div class="rows">
           <article class="row">
@@ -359,15 +360,15 @@
 
       <div class="rows paneel">
         <article class="row">
-          <div class="row-when" data-periode="2023-09/2025-09"><span class="row-date" data-i18n="edu1_date">sep 2023 – sep 2025</span><a class="school school-uantwerpen" href="https://www.uantwerpen.be/nl/studeren/aanbod/alle-opleidingen/communicatiewetenschappen-studeren/master/" data-href-en="https://www.uantwerpen.be/en/study/programmes/all-programmes/communication-studies-programmes/master/" target="_blank" rel="noopener" aria-label="Deze opleiding op de site van Universiteit Antwerpen" title="Deze opleiding op de site van Universiteit Antwerpen"><span class="web-pijl" aria-hidden="true">↗</span></a></div>
+          <div class="row-when" data-periode="2023-09/2025-09"><span class="row-date" data-i18n="edu1_date">sep 2023 – sep 2025</span><a class="org-logo org-logo-uantwerpen" href="https://www.uantwerpen.be/nl/studeren/aanbod/alle-opleidingen/communicatiewetenschappen-studeren/master/" data-href-en="https://www.uantwerpen.be/en/study/programmes/all-programmes/communication-studies-programmes/master/" target="_blank" rel="noopener" aria-label="Deze opleiding op de site van Universiteit Antwerpen" title="Deze opleiding op de site van Universiteit Antwerpen"><span class="web-pijl" aria-hidden="true">↗</span></a></div>
           <div>
             <h3><span data-i18n="edu1_sub">Master in de communicatiewetenschappen</span> <span class="row-org" data-i18n="edu1_school">Universiteit Antwerpen</span></h3>
             <p data-i18n="edu1_p">In deze master verdiepte ik me in journalistiek, media en de opkomende technologieën die deze vakgebieden vormgeven. Dit verbreedde mijn kijk op media, politiek en het discours daartussen. De opleiding sloot af met een kwantitatieve masterproef over vertrouwen en complotdenken.</p>
-            <p class="row-foot"><span class="honour" data-i18n="edu1_badge">Afgestudeerd met onderscheiding</span><button type="button" class="doc-btn" data-full="assets/diploma-uantwerpen-master.png" data-alt="Getuigschrift Master in de communicatiewetenschappen, Universiteit Antwerpen"><span data-i18n="diploma_btn">Bekijk diploma</span><span class="vh">: <span data-i18n="edu1_sub">Master in de communicatiewetenschappen</span></span></button><button type="button" class="doc-btn" data-ref="ref-uantwerpen"><span class="ref-ster" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.7l-5.5 3 1.2-6.1-4.5-4.2 6.1-.8z"/></svg></span><span data-i18n="ref_btn_n">Referenties</span>&nbsp;(5)</button></p>
+            <p class="row-foot"><span class="honour" data-i18n="edu1_badge">Afgestudeerd met onderscheiding</span><button type="button" class="doc-btn" data-full="assets/diploma-uantwerpen-master.png" data-alt="Getuigschrift Master in de communicatiewetenschappen, Universiteit Antwerpen"><span data-i18n="diploma_btn">Bekijk diploma</span><span class="vh">: <span data-i18n="edu1_sub">Master in de communicatiewetenschappen</span></span></button><button type="button" class="doc-btn" data-ref="ref-uantwerpen"><span class="ref-ster" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.7l-5.5 3 1.2-6.1-4.5-4.2 6.1-.8z"/></svg></span><span data-i18n="ref_btn_n">Referenties</span><span>&nbsp;(5)</span></button></p>
           </div>
         </article>
         <article class="row">
-          <div class="row-when" data-periode="2020-09/2023-06"><span class="row-date" data-i18n="edu2_date">sep 2020 – jun 2023</span><a class="school school-kdg" href="https://www.kdg.be/leraar-secundair-onderwijs" target="_blank" rel="noopener" aria-label="Deze opleiding op de site van Karel de Grote Hogeschool" title="Deze opleiding op de site van Karel de Grote Hogeschool"><span class="web-pijl" aria-hidden="true">↗</span></a></div>
+          <div class="row-when" data-periode="2020-09/2023-06"><span class="row-date" data-i18n="edu2_date">sep 2020 – jun 2023</span><a class="org-logo org-logo-kdg" href="https://www.kdg.be/leraar-secundair-onderwijs" target="_blank" rel="noopener" aria-label="Deze opleiding op de site van Karel de Grote Hogeschool" title="Deze opleiding op de site van Karel de Grote Hogeschool"><span class="web-pijl" aria-hidden="true">↗</span></a></div>
           <div>
             <h3><span data-i18n="edu2_sub">Educatieve Bachelor: Wetenschappen &amp; Engels</span> <span class="row-org" data-i18n="edu2_school">Karel de Grote Hogeschool</span></h3>
             <p data-i18n="edu2_p">Deze opleiding richtte zich op Engels en de natuurwetenschappen, en op hoe je die vakken aan jongeren overbrengt. Dit bevestigde bovendien mijn C2-niveau Engels. Zo gaf ik tijdens mijn stages les Engels en wetenschappen.</p>
@@ -375,7 +376,7 @@
           </div>
         </article>
         <article class="row">
-          <div class="row-when" data-periode="2017-09/2020-06"><span class="row-date" data-i18n="edu3_date">sep 2017 – jun 2020</span><a class="school school-thomas-more" href="https://thomasmore.be/nl/opleidingen/professionele-bachelor/toegepaste-psychologie" target="_blank" rel="noopener" aria-label="Deze opleiding op de site van Thomas More" title="Deze opleiding op de site van Thomas More"><span class="web-pijl" aria-hidden="true">↗</span></a></div>
+          <div class="row-when" data-periode="2017-09/2020-06"><span class="row-date" data-i18n="edu3_date">sep 2017 – jun 2020</span><a class="org-logo org-logo-thomas-more" href="https://thomasmore.be/nl/opleidingen/professionele-bachelor/toegepaste-psychologie" target="_blank" rel="noopener" aria-label="Deze opleiding op de site van Thomas More" title="Deze opleiding op de site van Thomas More"><span class="web-pijl" aria-hidden="true">↗</span></a></div>
           <div>
             <h3><span data-i18n="edu3_sub">Bachelor in de Toegepaste Psychologie</span> <span class="row-org" data-i18n="edu3_school">Thomas More Hogeschool</span></h3>
             <p data-i18n="edu3_p">In mijn eerste opleiding leerde ik zowel groepen als individuen begeleiden, telkens toegepast in een reële context. Met de officiële titel psychologisch consulent kan ik hulpvragen inschatten, erover reflecteren en gericht feedback geven, op basis van actuele wetenschappelijke inzichten.</p>
@@ -742,7 +743,7 @@
         </article>
       </div>
       <!-- bijzaak, geen vierde rol: één zin, zonder titel of datum (Victors vraag, 26 dec 2026) -->
-      <p class="rows-noot" data-i18n="ksa_noot">Daarnaast regel ik mee de praktische kant van onze nieuwe lokalen: de verbouwing, de verhuis, het overleg met de stad en de architect, en de <a class="web-link" href="https://www.ksaherentals.be/locatie/" target="_blank" rel="noopener">blog over de werken&nbsp;<span class="web-pijl" aria-hidden="true">↗</span></a>.</p>
+      <div class="rows-slot"><a class="org-logo org-logo-ksa" href="https://ksaherentals.be" target="_blank" rel="noopener" aria-label="Website van KSA Herentals" title="Website van KSA Herentals"><span class="web-pijl" aria-hidden="true">↗</span></a><p class="rows-noot" data-i18n="ksa_noot">Daarnaast regel ik mee de praktische kant van onze nieuwe lokalen: de verbouwing, de verhuis, het overleg met de stad en de architect, en de <a class="web-link" href="https://www.ksaherentals.be/locatie/" target="_blank" rel="noopener">blog over de werken&nbsp;<span class="web-pijl" aria-hidden="true">↗</span></a>.</p></div>
 
     </div>
   </section>

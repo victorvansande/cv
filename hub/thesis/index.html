@@ -29,7 +29,7 @@
 <link rel="preload" href="../../fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../fonts/fonts.css?v=4">
 <!-- De basis (menubalk, titel, zwevende knop, voettekst) deelt deze pagina met de hub -->
-<link rel="stylesheet" href="../style.css?v=43">
+<link rel="stylesheet" href="../style.css?v=44">
 <script src="../../overgang.js?v=10"></script>
 <script>
 /* licht of donker, hoger contrast, minder beweging en tekstgrootte: de keuzes van het cv, voor de
@@ -775,7 +775,7 @@ const STEPS=[
   {groups:[{label:"Behouden",n:241},{label:"Niet in Vlaanderen",short:"Buiten VL",n:26,x:1},{label:"Buiten 18–65",short:"Leeftijd",n:12,x:1},{label:"Geen akkoord",short:"Akkoord",n:8,x:1},{label:"Onvolledig",n:27,x:1}],hl:[0]},
   {groups:[{label:"Vrouw",n:178},{label:"Man",n:60},{label:"Anders",n:2},{label:"Liever niet",short:"n.v.t.",n:1}],hl:[0]},
   {groups:[{label:"Secundair",n:24},{label:"Bachelor",n:111},{label:"Master",n:103},{label:"Doctoraat",n:3}],hl:[1,2]},
-  {groups:[{label:"Geen",n:13},{label:"<30 min",n:24},{label:"30–60 min",n:55},{label:"1–2 u",n:66},{label:"2–3 u",n:50},{label:"3–4 u",n:24},{label:">4 u",n:9}],hl:[3]}
+  {groups:[{label:"Geen",n:13},{label:"<30 min",short:"<½ u",n:24},{label:"30–60 min",short:"½–1 u",n:55},{label:"1–2 u",n:66},{label:"2–3 u",n:50},{label:"3–4 u",n:24},{label:">4 u",n:9}],hl:[3]}
 ];
 let curStep=0,dotEls=[],dotW=0;
 /* Staat de grafiek boven de stappen (gsm, tablet), dan houdt ze onder zich plaats voor de tekst.
@@ -786,7 +786,7 @@ function hoogteVak(W){if(vakH)return vakH;const h=document.documentElement.clien
 function layoutStep(si,W){
   const st=STEPS[si],G=st.groups.length,gap=G>4?10:20,H=hoogteVak(W),labelH=42,topH=34;
   let best=null;
-  for(let s=vakH?23:18;s>=5;s-=.5){for(let c=1;c<=40;c++){const gw=c*s,tw=G*gw+(G-1)*gap;if(tw>W)break;const maxN=Math.max(...st.groups.map(g=>g.n));const h=Math.ceil(maxN/c)*s;if(h<=H-labelH-topH){const minLabel=G>4?(W<480?40:54):64;if(gw<minLabel&&G>1)continue;best={s,c};break;}}if(best)break;}
+  for(let s=vakH?23:18;s>=5;s-=.5){for(let c=1;c<=40;c++){const gw=c*s,tw=G*gw+(G-1)*gap;if(tw>W)break;const maxN=Math.max(...st.groups.map(g=>g.n));const h=Math.ceil(maxN/c)*s;if(h<=H-labelH-topH){const minLabel=G>4?(W<340?32:W<480?40:54):64;if(gw<minLabel&&G>1)continue;best={s,c};break;}}if(best)break;}
   if(!best)best={s:5,c:Math.ceil(TOTAL/40)};
   const {s,c}=best,gw=c*s,tw=G*gw+(G-1)*gap,x0=(W-tw)/2,base=H-labelH;
   const pos=[],labels=[];
@@ -1130,7 +1130,7 @@ let rt,lastW=innerWidth;addEventListener("resize",()=>{clearTimeout(rt);rt=setTi
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawAll);
 })();
 </script>
-<script src="en.js?v=4" defer></script>
+<script src="en.js?v=5" defer></script>
 <script src="../main.js?v=25" defer></script>
 </body>
 </html>
