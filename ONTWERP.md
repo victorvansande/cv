@@ -636,7 +636,9 @@ uitzonderingen staan daar met hun reden.
   beweegt uit zichzelf". De pagina begint donker, de maan schuift voor de zon weg, en het licht valt
   door de glazen letters. De nacht trekt overal tegelijk op. Daarna komen het portret, het menu en de
   tekst op, de drie titels een kwart seconde voor wat eronder staat, en tekenen de icoontjes zich.
-  Klaar na 2,6 s; de naam is leesbaar na zo'n 1,2 s.
+  Klaar na 3 s; de naam is leesbaar na zo'n 1,2 s. De icoontjes
+  tekenen zich traag (1,5 s, bij Contact 2,1 s) en los van het opkomen van de tekst: Victor vindt dat een
+  mooie, rustige animatie die mag opvallen.
   - Het logo wordt de naam (28 dec 2026, Victors idee): de V en het pilletje, met zijn portret erin en
     zonder oranje gloed, komen samen met de eclips uit het donker. Het pilletje schuift uit tot de volle
     portretpil en de letters komen tevoorschijn, gelijk met de maan: zelfde begin, duur en curve. Eerst
