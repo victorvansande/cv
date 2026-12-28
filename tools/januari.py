@@ -23,7 +23,7 @@ W = {
     ("Ik werf fondsen bij bedrijven", "Ik wierf fondsen bij bedrijven", 1),
     (" Deze rol loopt tot en met 31 december 2026.", "", 1),
     ("Vanaf januari 2027 ben ik voltijds beschikbaar, in loondienst", "Ik ben voltijds beschikbaar, in loondienst", 1),
-    ("Mijn teamleider bij mijn huidige werkgever.", "Mijn teamleider bij Gekkoo.", 1),
+    ("Teamleider bij mijn huidige werkgever<", "Mijn teamleider in 2026<", 1),
     ("Dec 2026", "Jan 2027", 1),
   ],
   "i18n.js": [
@@ -35,7 +35,7 @@ W = {
     ("I raise funds from companies", "I raised funds from companies", 1),
     (" This role runs until 31 December 2026.", "", 1),
     ("From January 2027 I am available full-time, employed", "I am available full-time, employed", 1),
-    ("My team leader at my current employer.", "My team leader at Gekkoo.", 1),
+    ("Team leader at my current employer`", "My team leader in 2026`", 1),
     ("footer_updated: `Dec 2026`", "footer_updated: `Jan 2027`", 1),
   ],
   "portfolio/index.html": [

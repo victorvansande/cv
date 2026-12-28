@@ -119,7 +119,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 
 - **De scripts, in laadvolgorde.** `overgang.js` staat als gewoon script in de kop en is gedeeld
   met de hub en de portfolio; daarna, met `defer`: `i18n.js` (Engelse teksten), `afbreken.js`
-  (lange woorden, ook op de hub en de portfolio), `gsm.js` (de korte versie), `main.js` en `lint.js`. Elk begint met een inhoudstafel of een korte uitleg.
+  (lange woorden, ook op de hub en de portfolio), `gsm.js` (de korte versie), `main.js`, `lint.js` en `voorproef.js` (wazige beeldjes tijdens het laden). Elk begint met een inhoudstafel of een korte uitleg.
 - **Wat meer dan één pagina nodig heeft, staat in `window.gedeeld`** (`overgang.js`, sinds 25 dec
   2026): `KORT` en `LIGGEND` (de voorwaarde voor gsm), `webkit`, `geenBeweging()`, `zetAdres()` en
   `tikMeteen()`. Eerst stonden die drie of vier keer uitgeschreven. Zet een nieuwe hulp die ook de
@@ -230,7 +230,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   het pijltje een eigen `<span class="web-pijl" aria-hidden="true">↗</span>`, in `index.html` én
   in `i18n.js`: overal dezelfde hover (onderlijn naar het accent, tekst helderder, pijltje schuift
   2 px schuin mee). De link breekt niet (`white-space: nowrap`), anders stond het pijltje alleen
-  op de volgende regel.
+  op de volgende regel. Bij Gekkoo en KSA dragen ze `.zonder-logo`: vanaf 901 px staat daar het logo
+  als link, en zou de tekstlink dubbel zijn (28 dec 2026).
 
 ## Opbouw, kleur en vorm
 
@@ -496,8 +497,10 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 ## Foto's, fotogalerij en masterproef
 
 - **Nieuwe foto's** gaan op 1600 pixels en zonder metadata (geen GPS) in `assets/photos/`, met een
-  webp-versie van 1080 px in `assets/photos/m/` die enkel op gsm laadt (`<picture>` met
-  `media="(max-width: 700px)"`; de pc krijgt het origineel). Uitzonderingen sinds het
+  webp-versie van 1080 px in `assets/photos/m/`. De grote foto's laden die enkel op gsm (`<picture>`
+  met `media="(max-width: 700px)"`; de pc krijgt het origineel), de rijen van de galerij overal. Draai
+  daarna `python3 tools/voorproef.py` en hoog `?v=` van `voorproef.js` op: dat script maakt het wazige
+  beeldje dat er staat tot de foto geladen is (28 dec 2026, zie ONTWERP.md). Uitzonderingen sinds het
   snelheidsrapport van 26 dec 2026: de kleine foto bij Gekkoo (`.org-foto`, webp van 640 of 1080
   px), Antwerpen-Centraal (`antwerpen-centraal-vensters.webp`, ook op de pc; de lichtbak toont het
   origineel), de portretpil (zie "Hero") en de zon in de hero (`zon-hero.webp` van 2576 px, op gsm
@@ -879,7 +882,7 @@ aan. Waarover het gaat: Victors rol bij Gekkoo loopt tot en
 met 31 december 2026 (zijn vraag van 21 dec 2026: dat vermelden). Samen aan te
 passen (Nederlands en Engels): de regel onder de naam (`tldr_role_val`, `hero_eyebrow`),
 "Huidige werkgever" (`job_eyebrow`), "mijn huidige werkgever" bij de citaten en in het venster met
-de referentie (`ess_citaat_wie`, `ref_gk_intro`), de tekst van de rol en de inleiding van Ervaring
+de referentie (`ess_citaat_wie`, `ref_janssens_role`), de tekst van de rol en de inleiding van Ervaring
 in de tegenwoordige tijd (`gekkoo_role1_p`, `exp_lead`), "Vanaf januari 2027" bij Contact
 (`contact_final_lead`), de kop van de drie PDF's en de linkafbeelding, en de regel op het
 slotbeeld van de showreel (`portfolio/index.html`, `.reel-sub`). In de kop van de twee gestileerde

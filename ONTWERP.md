@@ -62,7 +62,12 @@ zelf om vraagt.
   vragenlijsten staan nog in de tekst van de PDF's), de badge "Sinds sep 2026" bij Fondsenwerver
   (de datum staat ernaast), de inleiding en de eerste alinea van Over mij (herhaalden Opleiding en
   het leiderschap bij KSA), de kaart KSA in "Wat me drijft", het regeltje "En verder nog" eronder,
-  en de vakjes Beschikbaarheid en EHBO in "In één oogopslag".
+  en de vakjes Beschikbaarheid en EHBO in "In één oogopslag". Op 28 dec 2026 vroeg Victor de hele
+  site opnieuw na te lezen op dubbels. Toen gingen onder meer weg: de rol die in een referentievenster
+  zowel in de inleiding als onder de naam stond, "UAntwerpen" bij elke professor onder de titel
+  Universiteit Antwerpen, de regio in de tekst van Contact (ze staat bij Locatie eronder), de herkomst
+  van het thesisonderwerp (staat bij "Correcte informatie") en op de thesispagina de zinnen die de kop
+  erboven herhaalden. Lees bij elke nieuwe tekst dus eerst wat er vlak boven en onder staat.
 - **Elk hoofdstuk heeft een titel, een ondertitel en een korte inleiding** (Victors vraag, nov
   2026). Zonder inleiding stond de ondertitel er alleen naast de grote titel, en dat oogde leeg.
   Die inleiding herhaalt niets uit het hoofdstuk zelf: ze zegt waarover het gaat of legt een
@@ -904,6 +909,9 @@ uitzonderingen staan daar met hun reden.
   Bij Gekkoo is dat het vlak (onder de foto, in een half venster onder de tekst), bij KSA het
   hoofdstuk, naast de zin over de lokalen. Beide zijn overgetekend uit Victors png's (één kleur, 3 en
   4 KB) en linken naar hun site. Niet naast de naam: die staat er al groot, en dan las je ze twee keer.
+  Waar zo'n logo staat, is het de enige link naar die site (Victors vraag, zelfde dag): de tekstlinks
+  gekkoo.be, ksa.be en ksaherentals.be zijn daar weg, want dat stond dubbel. Op gsm en tablet staat er
+  geen logo, en blijven ze dus staan (`.zonder-logo`, `.met-logo`).
 - **Het logo als glazen merkje op de grote foto's** (28 dec 2026, Victors vraag om een subtiel
   watermerk): rechtsboven de V met het pilletje (`.frame::before` en `::after`), 26 px hoog, op gsm 19
   en op de lijn van de tekst. Het vervaagt wat erachter zit, met een zachte lichtval van 42 naar
@@ -916,7 +924,7 @@ uitzonderingen staan daar met hun reden.
   Engelse label boven de masterproef is sindsdien "UAntwerp", anders raakte het op gsm het merkje.
 - **Referentieknop van Gekkoo naast de naam** (Victors vraag, nov 2026): op dezelfde lijn als
   "GEKKOO", rechts uitgelijnd op de rand van de foto eronder, zoals "Bekijk brevet". Zo hoort de
-  referentie zichtbaar bij de werkgever en niet bij de link gekkoo.be, en valt er een rij weg.
+  referentie zichtbaar bij de werkgever, en valt er een rij weg.
   Past omdat de naam kort is; wordt het ooit te smal, dan schuift de knop onder de naam.
 - **Trefwoorden als regel met pilletjes** (24 dec 2026, in twee stappen, met de vraag om het
   "ineens gelijk" te trekken op de pc): halfvette woorden in de gewone letter, elk met het
@@ -1142,6 +1150,13 @@ uitzonderingen staan daar met hun reden.
   stond tussen de foto en de titel in. De beschrijving voor schermlezers (`alt`) blijft, en in de
   fotogalerij en de lichtbak blijft het bijschrift ook: daar gaat het net om de foto's. Niet
   opnieuw voorstellen.
+- **Een voorproef tijdens het laden** (28 dec 2026, Victors keuze C uit drie): waar een foto nog
+  laadt, staat een wazig beeldje van diezelfde foto, dat in 0,45 s scherp wordt. Zo is er nooit een leeg
+  vlak, en het past bij het scherpstellen uit zijn visitekaartje. Voor de grote foto's, Gekkoo en de
+  fotogalerij. Niet gekozen: A, een leeg vlak met het logo, en B, een vlak met een icoon.
+- **De galerij laadt in de rijen de webp van 1080 px**, ook op de pc (zelfde dag, Victors akkoord):
+  65 % lichter voor wat eerst in beeld komt. Een foto staat er hoogstens 373 px breed, dus ook op een
+  scherm met dubbele pixels gaat er niets verloren. De lichtbak toont het origineel.
 - **Geen lichtere fotoformaten** (E4): AVIF zou de foto's voor de pc 41 % lichter maken, maar is
   verlieslatend, en Victor wil nooit kwaliteitsverlies. De pc krijgt de originele jpg's; de gsm
   houdt zijn webp van 1080 px.
