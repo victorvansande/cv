@@ -34,10 +34,10 @@ gedeelde hulpjes en de overgang), `../fonts/` en `../assets/icons/`.
 
 | Nr | Project | Adres | Repo |
 |----|---------|-------|------|
-| 01 | Orbit | victorvansande.github.io/orbit | orbit |
+| 01 | Stamboom Caerels | victorvansande.github.io/stamboom | stamboom |
 | 02 | Kwick Weather | victorvansande.github.io/kwick | kwick |
 | 03 | My True Colors | victorvansande.github.io/color | color |
-| 04 | Stamboom Caerels | victorvansande.github.io/stamboom | stamboom |
+| 04 | Orbit | victorvansande.github.io/orbit | orbit |
 | 05 | Aligno (gsm) | victorvansande.github.io/aligno | aligno |
 | 06 | De Macht van Misleiding | `thesis/` op deze site | Thesis |
 | 07 | Bonsai-almanak (gsm) | victorvansande.github.io/bonsai | bonsai |
@@ -51,8 +51,8 @@ gedeelde hulpjes en de overgang), `../fonts/` en `../assets/icons/`.
 
 Het cv staat als laatste (Victors vraag, 21 dec 2026: "mega irrelevant om eerst te zetten"), met
 erbij dat hij ook die site zelf maakte. Een nieuw project komt dus voor het cv.
-De stamboom staat op vier, in het midden van de eerste rij van drie (28 dec 2026, Victors vraag: hij is
-er trots op); eerst stond hij op dertien.
+De stamboom opent de pagina als een van de twee grote kaarten, in de plaats van Orbit (28 dec 2026,
+Victors vraag: hij is er trots op); eerst stond hij op dertien.
 
 De eerste twee projecten staan groot, de andere per drie (24 dec 2026, Victors keuze, zie
 `../ONTWERP.md`; met 13 projecten waren er vier groot). `verdeel()` in main.js zet daarvoor de klassen `.groot` en `.sluit`, telkens

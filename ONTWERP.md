@@ -875,13 +875,13 @@ uitzonderingen staan daar met hun reden.
   voorbeelden). Op een pc van 1440 × 900 ging de pagina van 6,6 naar 4,4 schermen. Eerst stonden
   dertien grote kaarten onder elkaar, per twee, met om de zoveel een brede. Toen openden vier
   projecten groot, en volgden de andere negen in een raster van drie, met een kleinere titel en
-  uitleg; sinds de stamboom erbij staat (28 dec 2026, 14 projecten) zijn dat Orbit en Kwick Weather
-  groot en twaalf per drie. Geen enkele rij heeft een gat, ook niet na een filter of met een
+  uitleg; sinds de stamboom erbij staat (28 dec 2026, 14 projecten) zijn er twee groot, de
+  stamboom (Victors vraag, in de plaats van Orbit) en Kwick Weather, en twaalf per drie. Geen enkele rij heeft een gat, ook niet na een filter of met een
   project erbij: main.js kiest hoeveel kaarten groot staan. Het cv blijft de laatste kaart, nu
   even groot als de rest. Tussen 761 en 900 px staat alles per twee, en sluit het cv over de volle
   breedte af. Niet gekozen: B, één groot project en twaalf in een raster (4 schermen).
 - **Het cv als laatste op de hub** (21 dec 2026, Victors vraag: "mega irrelevant om eerst te
-  zetten"): wie op de hub komt, kent het cv al, dus de hub opent nu met Orbit en Kwick Weather. De
+  zetten"): wie op de hub komt, kent het cv al, dus de hub opent met andere projecten. De
   kaart van het cv sluit de lijst af als nummer 12, in de brede vorm (zo blijft het raster van
   twee kolommen vol), en begint met "Ook deze site maakte ik zelf." (zijn vraag: dat er duidelijk
   bij zetten).
