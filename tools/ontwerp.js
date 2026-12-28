@@ -24,7 +24,7 @@ const VRIJ = [
   ["-apple-system, 'SF Pro", "het gsm-kader op de hub"],
   [".lb-", "lichtbak"], ["font-size: 1.6rem", "kruisje van de lichtbak"], ["border-radius: 10px", "schakelaar: een pil"],
 ];
-const REM = [.78, .83, .9, .94, 1, 1.06, 1.15], PX = [12.5, 13.3, 14.4, 15];
+const REM = [.8125, .90625, 1, 1.1875], PX = [13, 14.5];
 let fout = 0;
 const meld = (f, n, wat, regel) => { fout++; console.log(`${f}:${n}  ${wat}\n      ${regel.trim().slice(0, 130)}`); };
 for (const f of ["style.css", "hub/style.css", "portfolio/style.css"]) {

@@ -28,8 +28,7 @@
   --rand: max(var(--gutter), calc((100% - var(--max)) / 2));
   /* dezelfde vaste lettergroottes, curves en hetzelfde glas als style.css van het cv:
      samen aanpassen. Zie ONTWERP.md, "Vaste maten". */
-  --t-label: .78rem; --t-klein: .83rem; --t-ui: .9rem; --t-knop: .94rem;
-  --t-basis: 1rem; --t-groot: 1.06rem; --t-kop: 1.15rem;
+  --t-klein: .8125rem; --t-ui: .90625rem; --t-basis: 1rem; --t-kop: 1.1875rem;
   --ease: cubic-bezier(.32, .72, 0, 1);
   --glas: blur(14px) saturate(2.4) contrast(.62) brightness(.72); /* variant B, zoals het cv (23 dec 2026) */
 
@@ -46,7 +45,7 @@
   --dim: #6f655b;
   --line: #ddd2c4;
   --goud: #975d22;
-  --karmijn: #a3203a;
+  --karmijn: #c23a50;
   --glas: blur(14px) saturate(2.4) contrast(.55) brightness(1.38);
   color-scheme: light;
 }
@@ -120,7 +119,7 @@ button { font: inherit; color: inherit; }
 .merk { position: relative; }
 .merk-pijl {
   display: inline-block; width: .85em; height: .85em; margin-right: .4em; vertical-align: -.04em; overflow: visible;
-  fill: none; color: var(--goud); stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+  fill: none; color: var(--goud); stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
   transition: translate .2s var(--ease);
 }
 @media (min-width: 901px) { .merk { margin-left: -1.25em; } }
@@ -140,7 +139,7 @@ button { font: inherit; color: inherit; }
 .taal button {
   border: 0; background: none; cursor: pointer;
   padding: 0 8px; border-radius: var(--r-xs);
-  font: 600 var(--t-label)/1 var(--f-tekst); letter-spacing: .06em; color: var(--dim);
+  font: 600 var(--t-klein)/1 var(--f-tekst); letter-spacing: .06em; color: var(--dim);
   position: relative;
   transition: color .2s ease, background-color .2s ease;
 }
@@ -216,7 +215,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 /* De inleiding staat links onder de titel: rechts uitgelijnd liet ze links een groot leeg vlak (Victors opmerking). */
 .lead {
   grid-column: 1 / span 7; margin: clamp(24px, 2.6vw, 36px) 0 0; max-width: 60ch;
-  font-size: var(--t-kop); color: var(--soft);
+  font-size: var(--t-kop); color: var(--soft); text-wrap: balance;
   align-self: start;
 }
 
@@ -228,7 +227,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 }
 .inhoud-kop {
   margin: 0 0 8px;
-  font: 600 var(--t-label)/1.6 var(--f-tekst); letter-spacing: .14em; text-transform: uppercase;
+  font: 600 var(--t-klein)/1.6 var(--f-tekst); letter-spacing: .14em; text-transform: uppercase;
   color: var(--dim);
 }
 .inhoud ol {
@@ -241,7 +240,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .inhoud a {
   display: flex; align-items: baseline; gap: 8px;
   padding: 4px 0; text-decoration: none;
-  font-size: var(--t-knop); line-height: 1.4; color: var(--soft);
+  font-size: var(--t-ui); line-height: 1.4; color: var(--soft);
   transition: color .2s ease;
 }
 .i-nr { flex: none; width: 2ch; font: 700 .8125rem/1 var(--f-titel); letter-spacing: .04em; color: var(--acc); }
@@ -538,7 +537,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 
 .gv-zij { width: min(320px, 34vw); }
 .gv-boven {
-  margin: 0 0 12px; font: 600 var(--t-label)/1.6 var(--f-tekst); letter-spacing: .14em; text-transform: uppercase;
+  margin: 0 0 12px; font: 600 var(--t-klein)/1.6 var(--f-tekst); letter-spacing: .14em; text-transform: uppercase;
   color: var(--acc, var(--goud));
 }
 .gv-titel {
@@ -554,10 +553,11 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 }
 .gv-qr img { width: 112px; height: 112px; image-rendering: pixelated; }
 .gv-knoppen { margin: 0; }
+:where(main, dialog) :where(p, li, dd) { text-wrap: pretty; } /* geen kort woord alleen op de laatste regel, zoals op het cv */
 .gv-knop {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
   border: 1px solid var(--line); border-radius: var(--r-s);
-  text-decoration: none; color: var(--ink); font-size: var(--t-knop);
+  text-decoration: none; color: var(--ink); font-size: var(--t-ui);
   transition: border-color .2s ease, color .2s ease, scale .12s ease;
 }
 .gv-knop span + span { margin-left: 6px; }
@@ -747,8 +747,7 @@ picture > source { display: none; }
 
 @media screen and (max-width: 700px), screen and (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse) {
   :root {
-    --t-label: .75rem; --t-klein: .8125rem; --t-ui: .875rem; --t-knop: .9rem;
-    --t-basis: .9375rem; --t-groot: 1rem; --t-kop: 1.0625rem;
+    --t-klein: .78125rem; --t-ui: .875rem; --t-basis: .9375rem; --t-kop: 1.0625rem;
     /* zo blijft wat de focus krijgt, boven de balk staan */
     scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
   }
@@ -789,7 +788,7 @@ picture > source { display: none; }
   /* ---- 2. De inleiding ---- */
   .intro { padding: 28px 0 20px; }
   .lead-rest, .inhoud { display: none; }
-  .lead { margin-top: 16px; font-size: var(--t-groot); line-height: 1.5; }
+  .lead { margin-top: 16px; font-size: var(--t-basis); line-height: 1.5; }
   .filters { margin-top: 16px; }
   .voet { gap: 4px; padding: 20px var(--gutter) calc(76px + env(safe-area-inset-bottom)); }
 

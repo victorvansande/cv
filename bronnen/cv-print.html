@@ -44,9 +44,9 @@
   .hd { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; margin-top: 4.5mm; }
   .hd h1 { font-family: var(--head); font-weight: 800; font-size: 40pt; line-height: .86; text-transform: uppercase; letter-spacing: .2pt; }
   .hd .role { font-weight: 600; font-size: 10.4pt; margin-top: 2.6mm; }
-  /* de huidige rol in wijnrood, Victors lievelingskleur (dec 2026), zoals het karmijn
-     naast het goud in de hero; enkel hier, ver van het theaterrood van Gekkoo */
-  .hd .role span { color: #96324e; }
+  /* de huidige rol in het huisrood, het karmijn uit het logo (28 dec 2026, eerst wijnrood);
+     enkel hier, ver van het theaterrood van Gekkoo */
+  .hd .role span { color: #c23a50; }
   /* rechtsboven uitgelijnd (Victors vraag, dec 2026): het script onderaan zet de
      bovenkant van de eerste regel op die van de hoofdletters van "VICTOR" */
   .hd-right { align-self: flex-start; text-align: right; font-size: 8.3pt; color: var(--soft); line-height: 1.75; }
@@ -66,7 +66,7 @@
   /* Letterafstand hoogstens .6pt (dec 2026): met 1.3pt lazen programma's die tekst uit
      een PDF halen (en dus ook systemen voor sollicitaties) "P R O F I E L" als losse
      letters. Vanaf .1 em tussenruimte denken ze dat er een spatie staat. */
-  .lbl { font-size: 7pt; font-weight: 600; letter-spacing: .6pt; text-transform: uppercase; color: var(--a-eclipse); margin-bottom: 2.4mm; }
+  .lbl { font-size: 7pt; font-weight: 600; letter-spacing: .6pt; text-transform: uppercase; color: var(--soft); margin-bottom: 2.4mm; }
   .side .block { margin-bottom: 5mm; }
   .side .block:last-child { margin-bottom: 0; }
 
@@ -104,14 +104,14 @@
   /* bijzaak onder de rollen van KSA, zonder titel of datum (26 dec 2026) */
   .noot { margin: -3.4mm 0 4mm 30mm; font-size: 8pt; color: var(--dim); line-height: 1.5; }
   .item .p { font-size: 8.5pt; color: var(--soft); margin-top: .8mm; line-height: 1.5; }
-  .hon { font-size: 7.8pt; font-weight: 600; margin-top: .8mm; }
+  .hon { font-size: 7.8pt; font-weight: 600; color: var(--soft); margin-top: .8mm; }
 
   .acc-theater { --acc: var(--a-theater); }
   .acc-herfst { --acc: var(--a-herfst); }
   .acc-centraal { --acc: var(--a-centraal); }
   .acc-schelde { --acc: var(--a-schelde); }
   .acc-urbex { --acc: var(--a-urbex); }
-  [class*="acc-"] .sec-h h2, [class*="acc-"] .org b, [class*="acc-"] .hon, [class*="acc-"] .lbl { color: var(--acc); }
+  [class*="acc-"] .sec-h h2, [class*="acc-"] .org b { color: var(--acc); }
 
   .thesis-t { font-weight: 600; font-size: 10.6pt; }
   .thesis-p { color: var(--soft); font-size: 8.6pt; margin-top: 1mm; line-height: 1.55; }

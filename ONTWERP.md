@@ -112,7 +112,11 @@ Portfolio, Ervaring (Gekkoo), Opleiding met de masterproef, Over mij, KSA Herent
 
 Elk palet staat in `style.css` als `.g-*` (donker) met een lichte tegenhanger onder
 `:root[data-mode="light"]`. Donker: de achtergrond is de donkerste tint uit de foto, het accent
-een heldere tint. Licht: een lichte tint uit dezelfde foto, met een dieper accent. In de PDF's
+een heldere tint. Licht: een lichte tint uit dezelfde foto, met een dieper accent. **Eén van de twee
+kleuren komt altijd uit de foto, de andere is haar buur of haar tegenkleur** op de kleurencirkel (28
+dec 2026, Victors akkoord). Zo staat het petrol van Opleidingen tegenover het goudlicht in de foto, en
+ligt het karmijn van de hero naast het goud. De regel zei eerst dat allebei uit de foto komen, wat bij
+enkele hoofdstukken niet klopte; aan de kleuren zelf is niets veranderd. In de PDF's
 staat het accent als `--a-*` in `bronnen/cv-print.html` en `bronnen/cv-print-en.html`.
 
 De donkere gronden zijn sinds 22 dec 2026 een tikje lichter (Victors vraag, "zeker geen grote
@@ -125,7 +129,7 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
 
 | Hoofdstuk | Palet | Foto | Accent donker | Accent licht | PDF |
 |---|---|---|---|---|---|
-| Hero | `g-eclipse` | zonsverduistering | `#e0a870` goud, tweede accent `#d75363` karmijn | `#975d22` (eerst `#9b6026`), karmijn `#a3203a`; grond bijna-wit `#fbf9f6` | `#975d22` |
+| Hero | `g-eclipse` | zonsverduistering | `#e0a870` goud, tweede accent `#d75363` karmijn | `#975d22` (eerst `#9b6026`), karmijn `#c23a50`; grond bijna-wit `#fbf9f6` | `#975d22` |
 | Portfolio | `g-schelde` | antwerpen-skyline-schelde | `#a7bccd` staalblauw | `#3a546a` | `#3a546a` |
 | Ervaring (Gekkoo) | `g-theater` | theaterzaal-rood-licht | `#f56167` rood | `#ab2833` | `#ab2833` |
 | Opleiding | `g-centraal` | antwerpen-centraal-vensters | `#7fb8b8` petrol | `#2c6a6c` | `#2c6a6c` |
@@ -172,6 +176,13 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
   accent bleef gelijk (alles boven 4,5:1). Eerst bijvoorbeeld Ervaring `#f8e2e2`, nu `#fee0e0`. De
   gewone grond van de pagina (`#f6f1ea`, ook de theme-color) en de donkere versie bleven zoals ze
   waren.
+- **De lichte gronden blijven zoals ze zijn** (28 dec 2026, Victors keuze): rustigere, minder
+  verzadigde gronden zijn getoond bij de kritiek op de huisstijl en niet gekozen.
+- **Waar het accent staat** (28 dec 2026, Victors akkoord op een voor en na): de grote titels, grote
+  cijfers in de titelletter, pilletjes, iconen, en alles waar je op kan klikken. Labels, de duur, "met
+  onderscheiding" en andere gewone tekst staan in de zachte inkt (`--g-soft`, op de hub en de
+  portfolio `--soft`). Eerst kregen 27 teksten het accent zonder dat je erop kon klikken, waardoor
+  het niets meer aanwees.
 - **Contrast in licht** (D9): zie de uitleg boven de lichte paletten in `style.css`. De gedempte
   tint per hoofdstuk en het goud van de hero in licht zijn net donker genoeg voor 4,6 op 1. Eerst
   getoond als vergelijking nu/voorstel, Victors akkoord.
@@ -185,16 +196,15 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
   corona-rood (40°, uit de foto, te oranje), granaat (28°) en karmijn (16°, Victors keuze, het
   dichtst bij zijn rood-roze). Enkel in de openingszin van de hero (verloop van karmijn naar
   goud), de nummers van "In één oogopslag" (eerst ook het kader van de Tech Text op de naam, dat
-  in dec 2026 verdween); spaarzaam houden, anders verliest het zijn kracht. Niet in de PDF's,
-  omdat die zin en nummers daar niet staan.
-- **De schakelaars in het instellingenpaneel staan aan in wijnrood** (dec 2026, Victors vraag: het
-  donkere oranje van de opening vond hij minder; `--c-acc`, dat enkel in dat paneel dient). Zijn
-  lievelingskleur `#96324e` ligt in OKLCH op 7°, even helder als het karmijn van de hero in licht
-  (`#a3203a`, 16°) maar minder verzadigd, dus het past in de rustige, warme tinten. In licht staat
-  ze er ongewijzigd, met een lichte knop erop (de donkere haalde op dat rood maar 2,4:1, de lichte
-  7,2:1). In donker haalt `#96324e` op de grond van het paneel maar 2,4:1, dus daar staat dezelfde
-  toon en verzadiging iets lichter: `#a6415c` (3,1:1 tegen de grond, 4,9:1 tegen de knop), de
-  kleinste stap die volstaat.
+  in dec 2026 verdween); spaarzaam houden, anders verliest het zijn kracht. Sinds 28 dec
+  2026 staan die nummers in de zachte inkt, zoals elk label, en is het karmijn het huisrood (hieronder).
+- **Eén huisrood: karmijn, de kleur waarmee het logo begint** (28 dec 2026, Victors akkoord). In licht
+  `#c23a50`, in donker `#d75363`, telkens met het goud van het logo ernaast. Het staat in alles wat bij
+  geen foto hoort: het logo, de openingszin van de hero, de schakelaars in het instellingenpaneel
+  (`--c-acc`) en de huidige rol in de PDF's. Eerst waren er drie bijna gelijke roden, met wijnrood
+  (`#96324e`) in de schakelaars. De baan haalt 3.49 op 1 tegen het paneel in licht en
+  4.38 in donker, de knop erop 5.11 en 3.28. Het theaterrood van Ervaring en het
+  roze van Over mij blijven, want die horen bij hun foto.
 - Het ongebruikte palet `g-bos` (violet met olijf) is in nov 2026 uit `style.css` gehaald.
 
 ## 4. Interactie: wat beweegt en wat niet
@@ -292,15 +302,26 @@ stonden toen dertien lettergroottes tussen 11,5 en 15 px, zes afstanden tussen k
 tot 155 tekens. Kies hieruit; `node tools/ontwerp.js` zegt wat ervan afwijkt, en bewuste
 uitzonderingen staan daar met hun reden.
 
-- **Lettergroottes** (`--t-*` bovenaan `style.css`, de hub en de portfolio hebben dezelfde): label
-  .78, klein .83, ui .9, knop .94, basis 1, groot 1.06, kop 1.15 rem, en de ondertitel van een
-  hoofdstuk (1,35 tot 1,75 rem). Op gsm een halve stap kleiner (24 dec 2026, Victors vraag, "maar
-  niet zodat ze niet meer toegankelijk of mooi leesbaar zijn"): .75, .81, .875, .9, .94, 1, 1.06
-  en 1.19 rem. Daar is niets kleiner dan 12 px, behalve de woorden in de balk onderaan (11 px). De
-  titelletter (Big Shoulders) heeft haar eigen maten. Het instellingenpaneel gebruikt dezelfde
-  maten in px, want het zoomt niet mee.
-- **Labels in hoofdletters:** één stijl, `--t-label`, gewicht 600, letterafstand .14em, in het
-  accent, zonder punt op het einde.
+- **Vier tekstmaten** (`--t-*` bovenaan `style.css`, de hub en de portfolio hebben dezelfde; 28 dec
+  2026, Victors akkoord, eerst zeven): klein 13 px (labels, datums, bijschriften), ui 14,5 (knoppen,
+  menu, uitleg), basis 16 (lopende tekst) en kop 19 (titels van rijen, inleidingen), met daarboven de
+  ondertitel van een hoofdstuk (1,35 tot 1,75 rem). Ze staan in rem, zodat ze meegroeien met de
+  tekstgrootte. Op gsm een halve stap kleiner (Victors vraag, "maar niet zodat ze niet meer
+  toegankelijk of mooi leesbaar zijn"): 12,5, 14, 15, 17 en 19 px. Daar is niets kleiner, behalve de
+  woorden in de balk onderaan (11 px). De titelletter (Big Shoulders) heeft haar eigen maten. Het
+  instellingenpaneel gebruikt dezelfde maten in px, want het zoomt niet mee. De PDF's houden hun
+  eigen maten in punten, want die zijn op de millimeter gepast.
+- **Geen kort woord alleen op de laatste regel** (zelfde dag, Victors voorwaarde bij de vier maten):
+  lopende tekst krijgt `text-wrap: pretty`, korte teksten en titels `balance`. Nagemeten in twee talen
+  op dertien breedtes, van 320 tot 1920 px.
+- **Pijltjes en iconen: één lijndikte, 1,5 px** (28 dec 2026, Victors akkoord). Elk icoon vanaf 16 px
+  heeft op ware grootte een lijn van 1,5 px met ronde uiteinden: `stroke-width` is dus 1,5 × de
+  viewBox gedeeld door de maat (2 bij 18 px op een raster van 24). De pijltjes → ← ↗ ↑ ↓ ↔ staan niet
+  in Familjen Grotesk en kwamen op elk toestel uit een andere letter; `tools/pijlen.py` tekent ze en
+  zet ze in `fonts/fonts.css`. Je typt ze gewoon als teken. Enkel de Griekse letters (α, β, ρ) en ≥
+  op de pagina van de thesis komen nog uit de letter van het toestel.
+- **Labels in hoofdletters:** één stijl, `--t-klein`, gewicht 600, letterafstand .14em, in de zachte
+  inkt, zonder punt op het einde.
 - **Regels hoogstens 70ch** (`--regel`, zo'n 85 tekens). Een kort inleidend zinnetje krijgt
   `text-wrap: balance`, zodat er geen woord alleen op de tweede regel staat.
 - **Woorden blijven heel, behalve als er een gat valt** (26 dec 2026, Victors vraag: te veel
@@ -768,7 +789,7 @@ uitzonderingen staan daar met hun reden.
   ring of een andere carrousel voor documenten niet opnieuw voor.
 - **Groepswerk staat erbij** (21 dec 2026, Victors vraag: "een kleine info-pill-achtig-iets"): een
   label met twee figuurtjes en "Groepswerk", naast de soort van het stuk en in het venster. In de
-  vorm van een klein label (hoeken `--r-xs`, rand in het accent), geen volle pil, zonder hover:
+  vorm van een klein label (hoeken `--r-xs`, rand in de zachte inkt), geen volle pil, zonder hover:
   het is een label en geen knop. Bij De Kokerjuffer, de twee stukken van Struddy, De
   communicatiestrateeg en VR in fashion. De andere stukken zijn geen groepswerk (Victor bevestigde
   dat voor de pH-infographic, de brochure, Persona van een mediagebruiker en Permanently Online).
@@ -848,9 +869,9 @@ uitzonderingen staan daar met hun reden.
 - **De periode zonder werk** (sep 2025 tot mei 2026, bij Ervaring) staat er enkel ter informatie
   (Victors vraag): kleinere, gedempte tekst, minder ruimte en geen duur eronder, zodat ze niet
   leest als een functie.
-- **De duur bij een periode in het accent** (dec 2026, Victors vraag): "3 mnd", "7 jaar" en zo
-  onder elke datum (`.row-dur`) staan in het accent van hun hoofdstuk in plaats van gedempt grijs.
-  Elk accent haalt minstens 4,6 op 1, ook in licht, dus zonder de opacity van eerst.
+- **De duur bij een periode** (dec 2026): "3 mnd", "7 jaar" en zo staan onder elke datum
+  (`.row-dur`), sinds 28 dec 2026 in de zachte inkt (zie "Waar het accent staat"). Even daarvoor
+  stonden ze in het accent, op Victors vraag.
 - **Schoollogo's bij Opleidingen** (27 dec 2026, Victors keuze B met het lichte van C): links onderaan
   elke rij, op de lijn van "Bekijk diploma", het logo van de school in het accent van het hoofdstuk op
   16 % (`.school`, een masker met een svg uit `assets/logos/`). In hun eigen rood, zwart en oranje
@@ -906,8 +927,8 @@ uitzonderingen staan daar met hun reden.
   verklaarde variantie zei een gewone lezer te weinig (Victors vraag), en staat nog bij de kerncijfers.
   Het blijft een verband: schrijf er geen oorzaak van. De knipoog naar spiegeling zit nu enkel nog in de foto zelf.
   Geen gespiegelde of rimpelende tekst meer voorstellen. Opengeklapt staat de titel van de
-  masterproef (`.thesis .sec-sub`) in het accent, zoals het label erboven (Victors vraag, nov
-  2026), en ook de titel op de ingeklapte strook (altijd de heldere tint #e8663c: de strook is in
+  masterproef (`.thesis .sec-sub`) sinds 28 dec 2026 in de inktkleur, zoals elke ondertitel (eerst in het
+  accent), en de titel op de ingeklapte strook in het accent (Victors vraag, nov 2026; altijd de heldere tint #e8663c: de strook is in
   beide versies donker). Die tint was tot 25 dec 2026 een lichter terracotta (#eb8762), dat Victor
   "net niet mooi" vond: het las als zalmroze naast de diepe baksteen in de foto. Nu een dieper
   steenrood (zijn keuze A uit drie; niet gekozen: het gele lamplicht uit de ramen, en een witte
@@ -1182,11 +1203,12 @@ de pc veranderde niets (vergeleken op vijf breedtes).
   eventcoördinator).
 - **De PDF's dragen dezelfde accenten als de lichte site** (dec 2026): vier ervan liepen een tikje
   achter op de site (goud, staalblauw, rood en amber).
-- **Wijnrood op de cv, één keer** (dec 2026, Victors vraag, "het minst mogelijke"): enkel de
+- **Het huisrood op de cv, één keer** (dec 2026, Victors vraag, "het minst mogelijke"): enkel de
   huidige rol in de kop van `bronnen/cv-print.html` en `bronnen/cv-print-en.html` ("·
-  Fondsenwerver bij Gekkoo") staat in `#96324e`, zoals het karmijn naast het goud in de hero. De
-  labels en de QR-tekst blijven goud: wijnrood naast het theaterrood van Gekkoo (`#ab2833`, even
-  helder, 14° verder) leest als een vergissing. De ATS-versie bleef ongewijzigd.
+  Fondsenwerver bij Gekkoo") staat in karmijn, sinds 28 dec 2026 `#c23a50` (eerst wijnrood). Niet
+  meer: naast het theaterrood van Gekkoo (`#ab2833`) leest het als een vergissing. De labels en "met
+  onderscheiding" staan er sindsdien in de zachte inkt, zoals op de site. De ATS-versie bleef
+  ongewijzigd.
 - **Tools in de PDF's op drie volle rijen** (dec 2026, Victors vraag): eerst vielen Microsoft 365
   en "Markdown & documentatie" elk alleen op een eigen rij. Met de labels iets kleiner (7,2 pt,
   1,5 mm opvulling, 1 mm ertussen) en een andere volgorde (Canva, Lightroom, Google Analytics /

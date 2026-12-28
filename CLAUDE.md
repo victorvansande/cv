@@ -139,7 +139,9 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   uit de npm-pakketten van Fontsource (latin en latin-ext), licentie SIL OFL 1.1 in de map.
   Geladen door `index.html`, `hub/index.html` en `portfolio/index.html` (met een preload voor Big
   Shoulders 800 en Familjen 400), `404.html` (pad vanaf de root) en alles in `bronnen/`. Enkel de
-  demo's van Slaap en de Fitness hub hebben eigen lettertypes. Geen verkeer meer naar Google Fonts. Een nieuw
+  demo's van Slaap en de Fitness hub hebben eigen lettertypes. Geen verkeer meer naar Google Fonts. De
+  pijltjes (→ ← ↗ ↑ ↓ ↔) staan niet in het lettertype en zijn zelf getekend: `python3
+  tools/pijlen.py` zet ze als data in `fonts.css`, per dikte apart (28 dec 2026). Een nieuw
   gewicht of lettertype: het bestand uit het Fontsource-pakket in `fonts/` zetten en een
   `@font-face` in `fonts.css` toevoegen (de unicode-range staat in de css van het pakket per
   gewicht).
@@ -162,9 +164,9 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 
 - **Taalkeuze** (sinds nov 2026, Victors vraag): bovenaan het instellingenpaneel, twee knoppen
   "Nederlands" en "English" (`.taal-keuze`, `aria-pressed`, elke taal in haar eigen taal). Enkel
-  licht/donker staat nog los in de menubalk. De schakelaars in het paneel staan aan in wijnrood,
-  Victors lievelingskleur (`--c-acc`, dat enkel daar dient: `#96324e` in licht met een lichte
-  knop, `#a6415c` in donker voor 3:1 tegen de grond; dec 2026, zie ONTWERP.md).
+  licht/donker staat nog los in de menubalk. De schakelaars in het paneel staan aan in het huisrood
+  (`--c-acc`: het karmijn uit het logo, `#c23a50` in licht en `#d75363` in donker; 28 dec 2026, zie
+  ONTWERP.md).
 - **Een schakelaar met twee standen wisselt waar je ook klikt** (26 dec 2026, Victors regel voor
   elke schakelaar): ook op de stand die al aanstaat en in de marge ertussen. De klik hangt dus aan
   het hele vak (`.taal-keuze`, `.taal`) en niet aan de twee knoppen. Zo ook de rijen in het
@@ -206,8 +208,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   "33%").
 - **Duur bij periodes**: elke periode staat in een `.row-when` met
   `data-periode="2019-09/2026-09"` (of `/nu`, of enkel een jaartal). `zetDuur()` in `main.js`
-  rekent daaruit de duur ("7 jaar", "2 mnd") en zet die eronder, in het accent van het hoofdstuk
-  (`.row-dur`, sinds dec 2026). Een schooljaar (vanaf augustus of september tot juni, juli of
+  rekent daaruit de duur ("7 jaar", "2 mnd") en zet die eronder, in de zachte inkt
+  (`.row-dur`; het accent is voor titels, pilletjes en wat aanklikbaar is, 28 dec 2026). Een schooljaar (vanaf augustus of september tot juni, juli of
   augustus) rondt af op hele jaren, met de grote vakantie erbij: "sep 2020 - jun 2023" is 3 jaar
   (Victors vraag, nov 2026). Wie een datum aanpast, past ook `data-periode` aan.
 - **Beschrijvingen voor schermlezers**: de Engelse alt-teksten staan per bestandsnaam in
@@ -239,7 +241,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   blad 1, KSA op blad 2; in de ATS-versie KSA onder Vrijwilligerswerk. De masterproef staat niet
   als apart luik in de PDF's (Victors vraag, nov 2026: niemand zet die zo groot op een cv).
 - **Elke sectie haalt haar kleuren uit haar eigen foto** (sinds nov 2026, richting "Gegradeerd"),
-  via de klassen `.g-*` in `style.css`: de achtergrond is de donkerste tint, het accent een
+  via de klassen `.g-*` in `style.css`: één kleur komt uit de foto, de andere is haar buur of haar
+  tegenkleur (28 dec 2026). De achtergrond is de donkerste tint, het accent een
   heldere. De tabel met alle paletten staat in ONTWERP.md, hoofdstuk 3. Er is geen vrij
   kleurthema: dat zou dat systeem doorkruisen. Wie een nieuw palet `.g-*` toevoegt, voegt ook de
   lichte tegenhanger toe.
@@ -822,8 +825,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
     tr -cd '\f' | wc -c` moet `2` geven, en kijk of het laatste item van de zijkolom op blad 1 er
     nog staat (blad 1 heeft `overflow: hidden`, dus wat niet past valt stil weg).
   - `cv-print.html` volgt sinds nov 2026 de stijl van de site, op wit papier. Accenten zoals op de
-    site: goud voor de labels en de kop, elk hoofdstuk zijn eigen kleur, en één keer wijnrood
-    (`#96324e`): de huidige rol in de kop, zoals het karmijn naast het goud in de hero (dec 2026).
+    site: elk hoofdstuk zijn eigen kleur, de labels in de zachte inkt, en één keer het huisrood
+    (`#c23a50`): de huidige rol in de kop, zoals het karmijn naast het goud in de hero (dec 2026).
     Niet meer: naast het theaterrood van Gekkoo leest het als een vergissing. De contactgegevens
     staan rechts in de kop (`.hd-right`, zonder LinkedIn), even hoog als de naam: een script
     onderaan kiest de lettergrootte (regelafstand 1,7, hoogstens 12 pt) zodat de eerste regel op
