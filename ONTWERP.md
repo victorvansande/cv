@@ -824,9 +824,10 @@ uitzonderingen staan daar met hun reden.
   onder elkaar.
 - **De hub: vier projecten groot, de rest per drie** (24 dec 2026, Victors keuze A uit twee
   voorbeelden). Op een pc van 1440 × 900 ging de pagina van 6,6 naar 4,4 schermen. Eerst stonden
-  dertien grote kaarten onder elkaar, per twee, met om de zoveel een brede. Nu openen Orbit, Kwick
-  Weather, My True Colors en Aligno groot, en volgen de andere negen in een raster van drie, met
-  een kleinere titel en uitleg. Geen enkele rij heeft een gat, ook niet na een filter of met een
+  dertien grote kaarten onder elkaar, per twee, met om de zoveel een brede. Toen openden vier
+  projecten groot, en volgden de andere negen in een raster van drie, met een kleinere titel en
+  uitleg; sinds de stamboom erbij staat (28 dec 2026, 14 projecten) zijn dat Orbit en Kwick Weather
+  groot en twaalf per drie. Geen enkele rij heeft een gat, ook niet na een filter of met een
   project erbij: main.js kiest hoeveel kaarten groot staan. Het cv blijft de laatste kaart, nu
   even groot als de rest. Tussen 761 en 900 px staat alles per twee, en sluit het cv over de volle
   breedte af. Niet gekozen: B, één groot project en twaalf in een raster (4 schermen).

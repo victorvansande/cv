@@ -46,15 +46,16 @@ gedeelde hulpjes en de overgang), `../fonts/` en `../assets/icons/`.
 | 10 | KSA Herentals | www.ksaherentals.be | (geen repo) |
 | 11 | Kleurenroof (in het spel zelf "Gekkoo for Color") | victorvansande.github.io/splash | splash |
 | 12 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
-| 13 | Cv en portfolio | victorvansande.be (`../`) | cv |
+| 13 | Stamboom Caerels | victorvansande.github.io/stamboom | stamboom |
+| 14 | Cv en portfolio | victorvansande.be (`../`) | cv |
 
 Het cv staat als laatste (Victors vraag, 21 dec 2026: "mega irrelevant om eerst te zetten"), met
 erbij dat hij ook die site zelf maakte. Een nieuw project komt dus voor het cv.
 
-De eerste vier projecten staan groot, per twee, de andere per drie (24 dec 2026, Victors keuze,
-zie `../ONTWERP.md`). `verdeel()` in main.js zet daarvoor de klassen `.groot` en `.sluit`, telkens
-zo dat elke rij vol is: bij 13 projecten 4 groot en 9 klein, bij 14 worden dat er 2 en 12, bij 15
-dan 6 en 9. Dit gebeurt ook na elke filter. In `index.html` staan die klassen zoals ze met alle
+De eerste twee projecten staan groot, de andere per drie (24 dec 2026, Victors keuze, zie
+`../ONTWERP.md`; met 13 projecten waren er vier groot). `verdeel()` in main.js zet daarvoor de klassen `.groot` en `.sluit`, telkens
+zo dat elke rij vol is: bij 14 projecten 2 groot en 12 klein, bij 15 worden dat er 6 en 9, bij 16
+dan 4 en 12. Dit gebeurt ook na elke filter. In `index.html` staan die klassen zoals ze met alle
 projecten uitkomen, voor wie geen script heeft: pas ze aan als er een project bijkomt.
 
 `thesis/index.html` begon als kopie van `visualisatie/macht-van-misleiding.html` uit de repo Thesis,
@@ -123,6 +124,11 @@ de startpagina ("Month 8", dat even blijft staan). Werden projecten bijgewerkt, 
 opnieuw (het cv op 24 dec 2026; op 16 dec 2026 Orbit, Aligno, de masterproef, de Kleurenroof en de
 Bierfeesten).
 
+De tekst bij Stamboom Caerels zegt wat van wie is (28 dec 2026, Victors vraag om er eerlijk over te
+zijn): zijn opa werkte er al heel lang aan in Excel en de meeste voorouders komen uit dat bestand;
+Victor verfijnde het onderzoek, werkte de boom verder uit en bouwde de weergave. Verandert het
+aantal voorouders op die site, pas dan ook het getal in de kaart aan.
+
 Bewust niet opgenomen (Victors keuze, dec 2026): het streepkarton van KSA (streep), Operatie
 Erfpacht en de Gekkoo-steunpuzzel (puzzel). Ook niet: de kopieën van GekkooPedia (website,
 gekkooessen) en de lege repo's essen en gekkoo-website.
@@ -172,7 +178,7 @@ rechts in de balk verborgen (`:root:not(.js)`): ze doen dan niets, en alle kaart
 
 1. Screenshot op 1440 × 900 of 1280 × 800 (16:10), bovenaan de pagina, pas als alle animaties
    stilstaan. Twee webp-versies in `assets/shots/`: `<naam>-1200.webp` en `<naam>-600.webp`,
-   kwaliteit 80.
+   kwaliteit 80, en dezelfde twee als jpg (de terugval in de `img`).
 2. Een `<article class="kaart">` in `index.html` (en de klassen `groot` en `sluit` zoals
    hierboven), met `data-cat` (app, gsm, jeugdwerk, evenement, werk), een accent `--a` (donker) en
    `--a-l` (licht, donker genoeg voor 4,5:1 op `#f6f1ea`), en de Engelse tekst in `data-en` en
