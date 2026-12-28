@@ -96,8 +96,9 @@ dat niet ook al op de site zelf te vinden is.
 - **Domein** (sinds nov 2026): de site draait op `victorvansande.be` (bestand `CNAME` in de root,
   door Victor op GitHub aangemaakt); het oude adres `victorvansande.github.io/cv` stuurt door.
   Gebruik relatieve paden, behalve in `404.html`: die pagina toont GitHub op elk foutief adres,
-  ook diep (`/a/b`), dus daar staan paden vanaf de root (`/style.css`). Ze volgt licht of donker
-  en de taal van de site (`cv-modus`, `cv-lang`; de Engelse tekst in `data-en`). De QR-code in de
+  ook diep (`/a/b`), dus daar staan paden vanaf de root (`/style.css`). Ze volgt de
+  taal van de site (`cv-lang`; de Engelse tekst in `data-en`) en is sinds 28 dec 2026 altijd donker
+  (zie ONTWERP.md, "Icoon en 404"). De QR-code in de
   PDF's (`bronnen/cv-print.html` en `-en.html`) wijst sinds nov 2026 naar
   `https://victorvansande.be`: gemaakt met het npm-pakket `qrcode` (in de scratchpad
   geïnstalleerd, niet in de repo) en nagelezen met `jsqr`, zowel uit de html als uit de gerenderde
@@ -247,7 +248,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   kleurthema: dat zou dat systeem doorkruisen. Wie een nieuw palet `.g-*` toevoegt, voegt ook de
   lichte tegenhanger toe.
 - **Licht is de standaard** (dec 2026, Victors vraag; eerst donker). `data-mode="light"` staat al
-  op `<html>` in `index.html` en `404.html`; de kop haalt het weg als `cv-modus` in `localStorage`
+  op `<html>` in `index.html`; de kop haalt het weg als `cv-modus` in `localStorage`
   op `dark` staat. Die sleutel heet bewust niet `cv-mode`, zoals in `v1/`.
 - **Eén achtergrond die verkleurt** (dec 2026, Victors keuze A uit twee): de secties hebben geen
   eigen achtergrond meer die mee scrolt. main.js zet één vaste laag `.bg-laag` achter de pagina
