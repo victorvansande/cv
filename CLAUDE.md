@@ -336,7 +336,7 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   en de citaten onder "In één oogopslag"** (dec 2026, Victors vraag: de site mag geen "animatie-ding" zijn): geen
   tellers, geen golf in de knoppen. Zie ONTWERP.md, hoofdstuk 1
   en 4.
-- **De opening: het logo, en dan komt het licht op** (28 dec 2026, zie ONTWERP.md): de kop van `index.html` zet
+- **De opening: het licht komt op, en het logo wordt de naam** (28 dec 2026, zie ONTWERP.md): de kop van `index.html` zet
   `.intro` (de pagina is donker, alle animaties staan stil op hun eerste beeld), en `window.licht()`
   zet `.licht` zodra main.js de letters en de twee beelden van de zon heeft, of na 1,5 s. Alle namen
   van die animaties beginnen met `op-`: daaraan herkent main.js ze om ze te versnellen bij het
@@ -344,8 +344,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   gelden voor de foto, het glas en de maan samen. Komt er een onderdeel bij in de hero of een balk,
   geef het daar dan ook een moment. Een test die de gewone pagina nodig heeft, zet `cv-intro` in
   sessionStorage, zoals `tools/shot.js`. main.js (`metLogo`) meet waar het logo staat en zet `.logo`;
-  lukt dat niet op tijd, dan begint de opening bij het licht. Elke start telt daarom bij `--w` (het
-  licht) of `--wt` (de tekst) op, die met `.logo` groter zijn.
+  lukt dat niet op tijd, dan staat de naam er meteen. Logo en maan lopen gelijk (`op-uit` en `op-maan`:
+  zelfde begin, duur en curve, dus samen aanpassen); de tekst komt met `.logo` een tel later (`--wt`).
 - **Ademen** (28 dec 2026, Victors keuzes; redenen in ONTWERP.md): "Diepte" (`.frame.diep`, main.js zet
   `--dr` en `translate`; de verhouding van het kader staat in `--ar`) en "Opkomen" (`.wacht` en `.gaat`
   op `.tags`, `.contact-list` en `.langs`). In rust gelden enkel de gewone regels: wie zo'n onderdeel

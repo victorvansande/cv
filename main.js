@@ -1843,14 +1843,14 @@
     });
   });
 
-  /* ---- De opening: het logo, en dan komt het licht op ----
+  /* ---- De opening: het licht komt op, en het logo wordt de naam ----
      (28 dec 2026, css onder die naam, zie ONTWERP.md) De kop van index.html houdt de pagina donker;
      hier begint ze zodra de letters en de twee beelden van de zon er zijn. Ze houdt niemand tegen:
      wie al scrolt, tikt of een toets gebruikt, laat ze gewoon verder lopen vanaf waar ze is, maar in
      enkele stapjes tot vier keer sneller. Afbreken of overslaan zou een sprong geven.
      metLogo meet waar het logo staat: de V is de eerste letter van de naam, en het pilletje krijgt de
      verhoudingen van het logo (11 op 16, met .165 van de hoogte ertussen) en ligt op het gezicht in
-     de foto (op 41 % van de breedte). Lukt het meten niet op tijd, dan begint de opening bij het licht. */
+     de foto (op 41 % van de breedte). Lukt het meten niet op tijd, dan staat de naam er meteen. */
   if (wortel.classList.contains("intro")) {
     document.querySelectorAll(".hero-onder .cl-ico :is(path, circle, rect, line, polyline)").forEach((el) => el.setAttribute("pathLength", "1"));
     const lopend = () => (document.getAnimations ? document.getAnimations() : []).filter((a) => /^op-/.test(a.animationName || ""));

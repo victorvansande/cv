@@ -636,11 +636,13 @@ uitzonderingen staan daar met hun reden.
   beweegt uit zichzelf". De pagina begint donker, de maan schuift voor de zon weg, en het licht valt
   door de glazen letters. De nacht trekt overal tegelijk op. Daarna komen het portret, het menu en de
   tekst op, de drie titels een kwart seconde voor wat eronder staat, en tekenen de icoontjes zich.
-  Klaar na 3 s; de naam is leesbaar na zo'n 1,4 s.
-  - Eerst staat er een halve seconde enkel het logo (28 dec 2026, Victors idee): de V en het pilletje,
-    met zijn portret erin en zonder oranje gloed. Het pilletje schuift uit tot de volle portretpil, en
-    de letters van de naam komen in dezelfde beweging tevoorschijn terwijl het licht opkomt. Laden de
-    letters te traag om dat te meten, dan begint de opening bij het licht.
+  Klaar na 2,6 s; de naam is leesbaar na zo'n 1,2 s.
+  - Het logo wordt de naam (28 dec 2026, Victors idee): de V en het pilletje, met zijn portret erin en
+    zonder oranje gloed, komen samen met de eclips uit het donker. Het pilletje schuift uit tot de volle
+    portretpil en de letters komen tevoorschijn, gelijk met de maan: zelfde begin, duur en curve. Eerst
+    stond het logo een halve seconde alleen op zwart; dat vond Victor leeg en los van de eclips. Een
+    nieuwe eclips met het logo in de maan wees hij af: de eclips zelf blijft zoals ze is. Laden de
+    letters te traag om te meten, dan staat de naam er meteen.
   - Afgewezen: een warme golf van licht die vanuit de zon over de pagina trok, een menubalk die via
     oranje naar wit ging, en elk onderdeel met een eigen beweging (een portret dat openschuift,
     tekst die omhoog komt). De balken worden gelijkmatig lichter, van begin tot einde.

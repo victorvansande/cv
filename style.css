@@ -2435,9 +2435,9 @@ img.foto-weg { visibility: hidden; }
 /* ---------- Het licht komt op: de opening ----------
    (28 dec 2026, Victors keuzes in een proef, zie ONTWERP.md) De pagina begint donker, de maan schuift
    voor de zon weg en de nacht trekt overal tegelijk op: geen golf, geen kleur, en geen enkel onderdeel
-   verschuift. Enkel de icoontjes tekenen zich. Ervoor staat eerst het logo (.logo, onderaan dit blok).
-   Klaar na 3 s, de naam is leesbaar na zo'n 1,4 s. Zonder .logo (de letters laadden te traag om de
-   plaats te meten) begint ze meteen met het licht: daarom telt elke start bij --w of --wt op.
+   verschuift. Enkel de icoontjes tekenen zich. Het logo opent mee tot de naam (.logo, onderaan dit
+   blok). Klaar na 2,6 s, de naam is leesbaar na zo'n 1,2 s. Zonder .logo (de letters laadden te traag om
+   de plaats te meten) staat de naam er meteen. Met het logo komt de tekst --wt later op.
    De kop van index.html zet .intro (één keer per bezoek) en main.js ("De opening") .licht zodra de
    beelden en de letters er zijn; tot dan staat alles stil op het eerste, donkere beeld. Wie al
    scrolt, laat ze sneller lopen (main.js). Wie hier een animatie bijzet, zet haar naam ook daar.
@@ -2459,11 +2459,11 @@ img.foto-weg { visibility: hidden; }
   /* de nacht over het hele venster. Laat klikken en scrollen door */
   :root.intro body::after {
     content: ""; position: fixed; inset: 0; z-index: 150; pointer-events: none; background: #131111;
-    animation: op-nacht 1.35s linear var(--w) both;
+    animation: op-nacht 1.35s linear both;
   }
-  :root.intro { --w: 0s; --wt: 0s; }
-  :root.intro.logo { --w: .45s; --wt: .65s; }
-  :root.intro .hb { animation: op-maan 1.7s cubic-bezier(.5, .05, .2, 1) calc(.15s + var(--w)) both; }
+  :root.intro { --wt: 0s; }
+  :root.intro.logo { --wt: .2s; }
+  :root.intro .hb { animation: op-maan 1.7s cubic-bezier(.5, .05, .2, 1) .15s both; }
   /* op de maan van de foto: haar plaats en maat zijn op de foto gemeten, in delen van --zh */
   :root.intro .maan-hero {
     --r: calc(var(--zh) * .3075);
@@ -2471,7 +2471,7 @@ img.foto-weg { visibility: hidden; }
     left: calc(var(--nl) + var(--nf) * 1.92 + var(--zh) * (-.0607 - .0587 * var(--m)) - var(--r));
     top: calc(var(--nt) + var(--nf) * var(--zon-y) + var(--zt) + var(--sy) + var(--zh) * (.0503 + .091 * var(--m)) - var(--r));
     background: radial-gradient(closest-side, #0d0b0b 98.6%, transparent);
-    animation: op-maan-weg .7s cubic-bezier(.4, .1, .3, 1) calc(1.35s + var(--w)) both;
+    animation: op-maan-weg .7s cubic-bezier(.4, .1, .3, 1) 1.35s both;
   }
   /* zolang de maan voor de zon staat, valt er ook geen licht door de letters. Een masker op de letters
      zelf: een donker vlak erover liet een lichte rand langs elke letter */
@@ -2494,22 +2494,23 @@ img.foto-weg { visibility: hidden; }
   :root.intro :is(.nav-inner, .balk a, .essentie .label) { animation: op-erbij .8s linear calc(1s + var(--wt)) both; }
   :root.intro :is(.bg-laag, .nav, .balk)::after {
     content: ""; position: absolute; inset: -1px 0; z-index: -1; pointer-events: none; background: #131111;
-    animation: op-balk 2s linear calc(.1s + var(--w)) both;
+    animation: op-balk 2s linear .1s both;
   }
-  /* Eerst het logo (28 dec 2026, Victors idee en zijn keuze in een proef): op de donkere pagina staan de
-     V en het pilletje, met het portret erin. Dan schuift het pilletje uit tot de volle portretpil en
-     komen de letters van de naam in dezelfde beweging tevoorschijn, terwijl het licht opkomt.
+  /* Het logo wordt de naam (28 dec 2026, Victors idee): de V en het pilletje, met het portret erin, komen
+     samen met de eclips uit het donker. Terwijl de maan wegschuift, schuift het pilletje uit tot de volle
+     portretpil en komen de letters van de naam tevoorschijn: --s loopt gelijk met --m, in dezelfde tijd en
+     met dezelfde curve. Eerst stond het logo een halve seconde alleen op zwart, wat los en leeg aanvoelde.
        --s   0 is het logo, 1 de volledige naam; de plaats en de breedte van de pil en de randen van de
              maskers volgen er allemaal uit. De maten (--x0, --px ...) meet main.js, in px.
      De nacht ligt hier in de hero zelf (.nacht), onder de V en de pil; body::after dekt de rest. */
   @keyframes op-uit { from { --s: 0; } to { --s: 1; } }
-  @keyframes op-v { from { opacity: 0; } 11% { opacity: 1; } 48% { opacity: 1; } to { opacity: 0; } }
-  :root.intro.logo .nacht { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: #131111; animation: op-nacht 1.5s linear .55s both; }
+  @keyframes op-v { from { opacity: 0; } 26% { opacity: 1; } 34% { opacity: 1; } to { opacity: 0; } }
+  :root.intro.logo .nacht { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: #131111; animation: op-nacht 1.35s linear both; }
   :root.intro.logo body::after { position: absolute; inset: auto 0; top: var(--hbo, 100vh); height: 120vh; }
-  :root.intro.logo .hero-name { animation: op-uit 1.45s cubic-bezier(.52, .04, .2, 1) .65s both; }
+  :root.intro.logo .hero-name { animation: op-uit 1.7s cubic-bezier(.5, .05, .2, 1) .15s both; }
   :root.intro.logo .hero-name::before {
     content: "V"; content: "V" / ""; position: absolute; left: 0; top: 0; z-index: 1; color: var(--g-ink); pointer-events: none;
-    animation: op-v 2.2s linear both;
+    animation: op-v 1.7s linear both;
   }
   :root.intro.logo .hero-name::after {
     --pl: calc(var(--x0) + (var(--px) - var(--x0)) * var(--s));
@@ -2520,7 +2521,7 @@ img.foto-weg { visibility: hidden; }
     -webkit-mask: var(--mk); mask: var(--mk);
   }
   :root.intro.logo .hero-pil {
-    opacity: 1; transition: none; box-shadow: none; z-index: 2; animation: op-erbij .25s linear both;
+    opacity: 1; transition: none; box-shadow: none; z-index: 2; animation: op-erbij .45s linear both;
     transform: translateX(calc((var(--x0) - var(--px) - var(--c0)) * (1 - var(--s))));
     clip-path: inset(0 calc(var(--c1) * (1 - var(--s))) 0 calc(var(--c0) * (1 - var(--s))) round var(--pr, 14px));
   }
@@ -2537,12 +2538,12 @@ img.foto-weg { visibility: hidden; }
    De eigenschap erft: zonder de regel op body herrekende elke stap de hele pagina */
 @media screen and (hover: hover) and (pointer: fine) {
   @keyframes op-schuif { from { scrollbar-color: #3b3737 #131111; } to { scrollbar-color: #8b8b8b #fcfcfc; } }
-  :root.intro[data-mode="light"] { animation: op-schuif 2s steps(8) calc(.1s + var(--w)) both; }
+  :root.intro[data-mode="light"] { animation: op-schuif 2s steps(8) .1s both; }
   :root.intro body { scrollbar-color: auto; }
   :root.intro[data-mode="light"]:not(.licht) { animation-play-state: paused; }
 }
 /* iPhone en iPad: Safari kleurt de strook achter het uur en onder de adresbalk naar body */
-@supports (-webkit-touch-callout: none) { :root.intro body { animation: op-rand 2s linear calc(.1s + var(--w)) both; } }
+@supports (-webkit-touch-callout: none) { :root.intro body { animation: op-rand 2s linear .1s both; } }
 
 /* ---------- Wat één keer opkomt als je erbij komt ----------
    (28 dec 2026, Victors keuzes in een proef, zie ONTWERP.md) De pilletjes voor de trefwoorden groeien, de
