@@ -1215,6 +1215,8 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 .mp-onder { margin-top: 12px; font-size: var(--t-basis); color: rgb(235 237 243 / .72); letter-spacing: .01em; }
 .mp-onder > :first-child { text-wrap: balance; }
 .mp-onder > :nth-child(2)::before { background: #e8663c; } /* in het accent, zoals bij de trefwoorden */
+/* op een half venster liep de regel tot boven de knop, met 3 px ertussen: de steekproef komt er op haar eigen regel (28 dec 2026) */
+@media (min-width: 701px) and (max-width: 1180px) { .mp-onder > :nth-child(2) { flex-basis: 100%; } }
 
 /* de knop staat rechtsonder op de foto, ook als die open is. Glas zoals de
    menubalk (Victors vraag, nov 2026): een eenvoudig laagje mat glas met een lichte witte tint, zonder rand, reflectie of
@@ -2691,7 +2693,7 @@ img.foto-weg { visibility: hidden; }
   .lg-kort, .lg .tags { display: block; margin-top: 2px; padding-right: 36px; font-size: var(--t-ui); font-weight: 400; text-wrap: wrap; line-height: 1.5; color: var(--g-dim); }
   .lg .tags { padding-right: 0; } /* het pijltje staat naast de titel, een regel hoger */
   .lg .lg-vak > .lg-kort { margin-top: 2px; }
-  .lg .lg-kort .honour { font-size: inherit; }
+  .lg .lg-kort .honour { font-size: inherit; font-weight: inherit; }
   .lg .lg-vouw .honour { display: none; }
   .lg-vak > .lg-vouw { order: 3; }
   .lg .lg-vouw p { margin-top: 8px; }

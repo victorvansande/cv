@@ -340,7 +340,7 @@ window.I18N = {
     cm_linkedin: `LinkedIn`,
 
     /* footer + a11y */
-    footer_place: `Herentals/Antwerp, Belgium`,
+    footer_place: `Herentals and Antwerp, Belgium`,
     footer_updated: `Dec 2026`,
     a11y_title: `Accessibility`,
     a11y_motion: `Reduce motion`,
