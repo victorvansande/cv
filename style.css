@@ -993,7 +993,7 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    het pilletje enkel tussen twee woorden, maar dan viel het weg waar de regel brak). Het zijn
    labels, geen knoppen: geen rand en geen hover. Een woord breekt niet (inline-block), en
    balance houdt de regels even lang. */
-p.tags { margin: 12px -.85em 0 0; font-size: var(--t-ui); line-height: 1.7; font-weight: 600; color: var(--g-ink); text-wrap: balance; }
+p.tags { margin: 12px -.85em 0 0; font-size: var(--t-ui); line-height: 1.7; font-weight: 600; --tk: var(--g-ink); color: var(--tk); text-wrap: balance; }
 p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 /* de ruimte na een woord is dubbel zo groot als die na zijn pilletje: zo zie je wat samenhoort.
    Na het laatste woord telt ze niet mee (de negatieve marge van de regel), anders brak die te vroeg */
@@ -2594,19 +2594,33 @@ img.foto-weg { visibility: hidden; }
 @supports (-webkit-touch-callout: none) { :root.intro body { animation: op-rand 2s linear .1s both; } }
 
 /* ---------- Wat één keer opkomt als je erbij komt ----------
-   (28 dec 2026, Victors keuzes in een proef, zie ONTWERP.md) De pilletjes voor de trefwoorden groeien, de
+   (28 dec 2026, Victors keuzes in een proef, zie ONTWERP.md) Een pilletje onthult de trefwoorden, de
    icoontjes bij Contact tekenen zich en de taalbalkjes lopen vol. main.js ("Opkomen") zet .wacht op wat
    nog buiten beeld staat en .gaat als je erbij komt, en haalt dat daarna weer weg: in rust gelden
    enkel de gewone regels. Niets hiervan op papier, bij minder beweging of in hoog contrast van Windows. */
 @property --v { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --loop { syntax: "<number>"; inherits: true; initial-value: 1; }
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @keyframes loop { from { --loop: 0; } to { --loop: 1; } }
   @keyframes groei { from { scale: 1 0; } }
   @keyframes teken { from { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } to { stroke-dashoffset: 0; } }
   @keyframes vul { from { --v: 0%; } to { --v: 100%; } }
   @keyframes vul-rand { from { border-color: var(--leeg); } }
   :root:not([data-motion="reduce"]) {
-    .tags.wacht span::before { scale: 1 0; }
-    .tags.gaat span::before { transform-origin: 50% 100%; animation: groei .7s cubic-bezier(.45, .05, .25, 1) calc(var(--i, 0) * .1s) both; }
+    /* Het logo onthult de woorden, zoals de naam in de opening (29 dec 2026, Victors idee; eerst groeiden
+       enkel de pilletjes). Eén pilletje loopt over de regel, in zijn spoor komen de letters tevoorschijn,
+       en voor elk woord blijft er een staan: elk pilletje vertrekt op de plaats van het vorige. Na het
+       laatste loopt enkel de zachte rand door, zoals bij VAN SANDE. main.js meet per woord, in px:
+       --x zijn plaats op de regel, --vx die van het vorige pilletje, --rb de weg over de hele regel. */
+    .tags.wacht span { color: transparent; }
+    .tags.wacht span::before { opacity: 0; }
+    .tags.gaat { animation: loop 1.5s var(--ease-kleur) .2s both; }
+    .tags.gaat span {
+      --e: calc(var(--loop) * var(--rb) - var(--x)); color: transparent;
+      background: linear-gradient(90deg, var(--tk) calc(var(--e) * 1px - 1.6em), transparent calc(var(--e) * 1px)); -webkit-background-clip: text; background-clip: text;
+    }
+    .tags.gaat span::before { translate: calc(min(0, max(var(--vx) - var(--x), var(--e))) * 1px) 0; opacity: clamp(0, var(--e) + var(--x) - var(--vx), 1); }
+    .tags.gaat span.eerst::before { opacity: 1; transform-origin: 50% 100%; animation: groei .4s var(--ease-kleur) both; }
     .contact-list.wacht .cl-ico { visibility: hidden; }
     .contact-list.gaat .cl-ico :is(path, circle, rect, line, polyline) { stroke-dasharray: 1; animation: teken 2.1s cubic-bezier(.45, .05, .25, 1) calc(var(--i, 0) * .2s) both; }
     /* elk blokje even lang en lineair, zodat de vulling zonder haperen door de zes loopt */
@@ -2736,7 +2750,7 @@ img.foto-weg { visibility: hidden; }
   .lg.open > .lg-vak > :is(h3, h4)::after, .lg-blok.open > .label::after, .lg-stil.open > .row-when::after { rotate: -135deg; translate: 0 5px; }
   /* de trefwoorden worden de samenvatting, voor de rest: met dezelfde pilletjes, maar niet vet,
      want de titel van de rij staat er vlak boven */
-  .lg-kort, .lg .tags { display: block; margin-top: 2px; padding-right: 36px; font-size: var(--t-ui); font-weight: 400; text-wrap: wrap; line-height: 1.5; color: var(--g-dim); }
+  .lg-kort, .lg .tags { display: block; margin-top: 2px; padding-right: 36px; font-size: var(--t-ui); font-weight: 400; text-wrap: wrap; line-height: 1.5; --tk: var(--g-dim); color: var(--tk); }
   .lg .tags { padding-right: 0; } /* het pijltje staat naast de titel, een regel hoger */
   .lg .lg-vak > .lg-kort { margin-top: 2px; }
   .lg .lg-kort .honour { font-size: inherit; font-weight: inherit; }

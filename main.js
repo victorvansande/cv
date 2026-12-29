@@ -455,7 +455,7 @@
   }
 
   /* ---- Opkomen ----
-     (28 dec 2026, Victors keuzes, css onder "Wat één keer opkomt") De pilletjes van de trefwoorden, de
+     (28 dec 2026, Victors keuzes, css onder "Wat één keer opkomt") De trefwoorden, de
      icoontjes bij Contact en de taalbalkjes komen één keer per bezoek op, als ze op driekwart van het
      scherm staan of het scrollen stilvalt. Enkel wat bij het laden buiten beeld staat, wacht:
      zo verdwijnt er nooit iets dat je al zag. Wat in een dichte rij of een ander tabje staat, begint
@@ -476,13 +476,33 @@
       zet(lijst, "contact", lijst.querySelectorAll(".cl-ico"));
     }
     if (talen) zet(talen, "talen", talen.querySelectorAll(".taal-lat"));
+    // waar elk trefwoord op zijn regel staat: het pilletje loopt van het ene woord naar het volgende
+    const meetWoorden = (el) => {
+      const regels = [], zacht = 1.6 * parseFloat(getComputedStyle(el).fontSize);
+      [...el.children].forEach((s) => {
+        const r = regels[regels.length - 1];
+        if (r && Math.abs(r[0].offsetTop - s.offsetTop) < 4) r.push(s); else regels.push([s]);
+      });
+      regels.forEach((r) => {
+        const x = r.map((s) => s.offsetLeft - r[0].offsetLeft), laatste = r.length - 1;
+        r.forEach((s, i) => {
+          s.classList.toggle("eerst", !i);
+          s.style.setProperty("--x", x[i]);
+          s.style.setProperty("--vx", x[i ? i - 1 : 0]);
+          s.style.setProperty("--rb", Math.ceil(x[laatste] + r[laatste].offsetWidth + zacht));
+        });
+      });
+    };
+    // een andere taal of breedte halverwege: de maten kloppen niet meer, dus dan staat alles er meteen
+    ["cv-layout", "resize"].forEach((s) => addEventListener(s, () => document.querySelectorAll(".tags.gaat").forEach((t) => t.classList.remove("gaat"))));
     const speel = (el) => {
       if (!wacht.delete(el)) return;
       kijk.unobserve(el);
+      if (el.matches(".tags")) meetWoorden(el);
       el.classList.replace("wacht", "gaat");
       gehad.push(namen.get(el));
       try { sessionStorage.setItem("cv-opgekomen", gehad.join(",")); } catch (e) { /* privé venster */ }
-      setTimeout(() => el.classList.remove("gaat"), 3200);
+      setTimeout(() => el.classList.remove("gaat"), el.matches(".tags") ? 1800 : 3200);
     };
     // de eerste melding komt meteen: wat dan al in beeld staat, blijft gewoon staan
     const kijk = new IntersectionObserver((l) => l.forEach(({ target: el, isIntersecting, boundingClientRect: r }) => {
