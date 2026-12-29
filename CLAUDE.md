@@ -884,12 +884,14 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   Display 800 in de inktkleur (#ece8e2), met ernaast de pil uit de hero (afgeronde rechthoek, even
   hoog als de V, hoeken 14 % van de hoogte), gevuld met het verloop van de openingszin in de hero
   (karmijn naar goud), op bijna zwart (#0c0a0a). De V staat als pad in de svg (geen webfont
-  nodig). Bronnen: `assets/icons/favicon.svg` (afgeronde tegel) en `assets/icons/icon-full.svg`
-  (vierkant, inhoud op 80 % zodat Android er een cirkel uit kan knippen). In de favicon
-  staat het logo sinds 27 dec 2026 groter (Victor liet de keuze aan Claude): 62,5 % van de tegel hoog,
-  met de randen op een raster van 6,25, zodat ze op 16 en 32 px op hele pixels vallen. De png's (32, 180, 192,
-  512) zijn in de cloud met Playwright uit die svg's gerenderd, via de lokale server (een lege
-  pagina mag geen `file://`-afbeeldingen laden); `tools/icon-gen.ps1` doet hetzelfde op Windows.
+  nodig). **Verandert het logo of het icoon ergens, dan gaan ze samen mee**: favicon, `favicon.ico`,
+  app-icoon en de versies in de html en het manifest (28 dec 2026, Victors vraag: het app-icoon op
+  het beginscherm bleef op de oude, kleine maat staan toen de favicon groter werd). De favicon
+  (`assets/icons/favicon.svg`, afgeronde tegel) toont het logo op 62,5 % van de hoogte, met de randen op
+  een raster van 6,25, zodat ze op 16 en 32 px op hele pixels vallen; `favicon-32.png` komt eruit. Het
+  app-icoon maakt `NODE_PATH=$(npm root -g) python3 tools/iconen.py` uit het echte logo: `icon-full.svg`
+  (logo 50 % hoog; iPhone, 192 en 512 px) en `icon-maskable.svg` (45,8 %; voor Android, dat er een
+  cirkel uit mag knippen). `tools/icon-gen.ps1` maakt de png's op Windows.
   `favicon.ico` in de root (16, 24, 32 en 48 px, uit dezelfde svg) dient voor wat geen `<link>` kan
   lezen, zoals het tabblad van een PDF.
   De links dragen `?v=N` (favicons blijven anders lang in de cache): mee ophogen bij een nieuw

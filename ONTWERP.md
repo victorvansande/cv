@@ -1219,6 +1219,8 @@ uitzonderingen staan daar met hun reden.
 - **Favicon: V met de pil** (nov 2026, Victors keuze F uit zes richtingen): de V in de inktkleur
   met de pil uit de hero, gevuld met karmijn en goud. Niet gekozen: het oude "VVS" in de
   zonsverduistering, V in verloop, de sikkel, "VVS" in inkt, een V in de typemachineletter.
+  Op het beginscherm van een gsm staat het logo groot, op de helft van de tegel (28 dec 2026, eerst 38 %);
+  op Android iets kleiner, want daar wordt het een cirkel.
 - **404 in de foto** (28 dec 2026, Victors keuze C uit drie): de dalmatiër als spook, voor een pagina
   die niet bestaat, met "404" groot in de inktkleur ernaast. Op een breed scherm staat de foto rechts,
   van boven tot onder; op een staand scherm bovenaan, met de tekst eronder. De grond is de kleur van

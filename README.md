@@ -77,6 +77,7 @@ De scripts in JavaScript draaien met Playwright (`NODE_PATH=$(npm root -g) node 
 | `voorproef.py` | Maakt de wazige beeldjes in `voorproef.js` (Python met Pillow) |
 | `zon-glas.sh` | Maakt de vervaagde zon in de letters van de hero uit `zon-hero.jpg` (ImageMagick) |
 | `fitness-demo.js <map>` | Maakt de demo van de Fitness hub opnieuw uit de echte app |
+| `iconen.py` | Het app-icoon voor het beginscherm, uit het logo |
 | `serve.ps1`, `og-gen.ps1`, `icon-gen.ps1` | Voor Windows: de lokale server, de linkafbeelding en de iconen |
 
 ## Naamsvermelding

@@ -1,7 +1,7 @@
-# Regenereert de PNG-iconen in assets/icons uit de twee SVG-bronnen ernaast.
+# Regenereert de PNG-iconen in assets/icons uit de drie SVG-bronnen ernaast.
 # favicon.svg (afgeronde tegel) wordt de 32px-favicon voor browsers zonder
-# SVG-ondersteuning; icon-full.svg (vierkant, inhoud iets kleiner zodat Android
-# er een cirkel uit kan knippen) wordt het app-icoon voor iPhone en Android.
+# SVG-ondersteuning; icon-full.svg wordt het app-icoon en icon-maskable.svg (kleiner, zodat Android
+# er een cirkel uit kan knippen) dat voor Android. Beide svg's komen uit iconen.py.
 # Werkwijze zoals og-gen.ps1: headless Edge rendert op 512px, daarna
 # hoogwaardig terugschalen.
 $ErrorActionPreference = "Stop"
@@ -38,5 +38,8 @@ Render "icon-full.svg" $vol
 Schaal $tegel (Join-Path $icons "favicon-32.png") 32
 Schaal $vol (Join-Path $icons "apple-touch-icon.png") 180
 Schaal $vol (Join-Path $icons "icon-192.png") 192
+$mask = Join-Path $icons "icon-maskable-512.png"
+Render "icon-maskable.svg" $mask
+Schaal $mask (Join-Path $icons "icon-maskable-192.png") 192
 Remove-Item $tegel
 Write-Host "Iconen bijgewerkt in $icons"
