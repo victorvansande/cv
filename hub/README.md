@@ -5,8 +5,8 @@ voorbeeldbeeld en een link naar de site. Geen links naar de broncode (Victors vr
 Onderaan elke kaart staat een korte actie ("Open de app", "Bezoek de site", "Probeer de demo") en
 nooit het adres zelf: de adressen op github.io en workers.dev verraden dat het om repo's gaat
 (Victors vraag, dec 2026). Sinds dec 2026 een pagina van het cv (Victors keuze: één site in plaats
-van twee): live op `https://victorvansande.be/hub/`, de map `hub/` van de repo `cv`. De repo `hub`
-stuurt `victorvansande.github.io/hub/` hierheen door. Taal en licht of donker delen de keuze met
+van twee): live op `https://victorvansande.be/hub/`, de map `hub/` van de repo `cv`. De oude
+repo `hub` stuurt enkel nog door en mag weg (zie `CLAUDE.md`). Taal en licht of donker delen de keuze met
 het cv (`cv-lang`, `cv-modus`), en de hub start zoals het cv licht. Sinds 21 dec 2026 volgt ze ook
 de tekstgrootte, het hogere contrast en minder beweging uit de instellingen van het cv (`cv-zoom`,
 `cv-contrast`, `cv-motion`); daarom staan alle lettermaten in rem. De taal zonder keuze volgt de

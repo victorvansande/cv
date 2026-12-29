@@ -731,8 +731,9 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   Taal, licht of donker, tekstgrootte, hoger contrast en minder beweging delen de keuze met het cv
   (`cv-lang`, `cv-modus`, `cv-zoom`, `cv-contrast`, `cv-motion`), en zoals het cv start ze licht.
   Paden zijn relatief (het cv is `../`). De oude repo `victorvansande/hub` stuurt
-  `victorvansande.github.io/hub/` (ook `sleeper/` en `thesis/`) hierheen door: pas de hub hier
-  aan, niet daar. Op het cv staat ze als rechtse kaart van de twee luiken onderaan Portfolio
+  `victorvansande.github.io/hub/` (ook `sleeper/` en `thesis/`) enkel nog door. Niets hier hangt
+  ervan af en haar geschiedenis zit sinds 30 dec 2026 ook in deze repo (`git log fa1926e`), dus
+  Victor mag ze verwijderen; dan werken enkel die oude adressen niet meer. Op het cv staat ze als rechtse kaart van de twee luiken onderaan Portfolio
   (`.luiken`: links `a.luik.luik-werk` naar `portfolio/`, rechts `a.luik.luik-hub` naar `hub/`,
   sinds 25 dec 2026 enkel tekst en een pijltje →, geen nieuw tabblad; sleutels
   `designs_toggle_open`, `designs_toggle_sub`, `hub_titel` en `hub_sub`, zie ONTWERP.md). Ze
