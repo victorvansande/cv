@@ -289,7 +289,12 @@
       if (T + h > lijn - r.height / 2) T = lijn - h;
       T = Math.max(boven, Math.min(vloer - h, T));
       const L = Math.max(kolom.left, r.right - w);
-      const laag = document.createElement("div"); laag.className = "pil-laag";
+      // de foto ligt onder de balken: de grond dimt de pagina, de laag de balken (29 dec 2026, Victors vraag)
+      const laag = document.createElement("div"), grond = document.createElement("div");
+      laag.className = "pil-laag"; grond.className = "pil-grond";
+      laag.style.setProperty("--pn", navHoogte() + "px");
+      if (balk) laag.style.setProperty("--pb", balk.offsetHeight + "px");
+      const kop = document.querySelector(".nav"); kop.classList.add("met-pil"); // het briefje wacht zolang
       const groot = document.createElement("div"); groot.className = "pil-groot"; groot.setAttribute("aria-hidden", "true");
       const im = pi.cloneNode();
       // de foto van de pil blijft eronder staan tot de volledige jpg er is
@@ -299,19 +304,19 @@
       const px = L + scrollX, py = T + scrollY;
       Object.assign(groot.style, { left: px + "px", top: py + "px", width: w + "px", height: h + "px", borderRadius: h * .14 + "px" });
       const opPil = (q) => ({ transform: `translate(${q.left + scrollX - px}px, ${q.top + scrollY - py}px) scale(${q.width / w})` });
-      document.body.append(laag, groot);
+      document.body.append(grond, groot, laag);
       const duur = geenBeweging() ? 0 : 480;
       groot.animate([opPil(r), { transform: "none" }], { duration: duur, easing: GLIJ });
       pil.style.visibility = "hidden";
-      requestAnimationFrame(() => { laag.classList.add("aan"); groot.classList.add("aan"); });
+      requestAnimationFrame(() => { laag.classList.add("aan"); grond.classList.add("aan"); });
       let dicht = false;
       const sluit = () => {
         if (dicht) return; dicht = true;
         removeEventListener("scroll", sluit); removeEventListener("resize", sluit); document.removeEventListener("keydown", toets);
         const nu = getComputedStyle(groot).transform;       // ook halverwege het groeien vloeiend terug
-        laag.classList.remove("aan"); groot.classList.remove("aan");
+        laag.classList.remove("aan"); grond.classList.remove("aan");
         groot.animate([{ transform: nu }, opPil(pil.getBoundingClientRect())], { duration: duur && 340, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" }).finished.then(() => {
-          pil.style.visibility = ""; groot.remove(); laag.remove();
+          pil.style.visibility = ""; groot.remove(); grond.remove(); laag.remove(); kop.classList.remove("met-pil");
         });
       };
       const toets = (e) => { if (e.key === "Escape") sluit(); };
@@ -941,7 +946,7 @@
       open = aan;
       icoon.classList.toggle("tip-aan", aan);
     };
-    const bedekt = () => document.hidden || wortel.classList.contains("intro") || document.querySelector(".settings-pop.open, .nav-links.open, dialog[open], .lightbox.open, .mailkeuze");
+    const bedekt = () => document.hidden || wortel.classList.contains("intro") || document.querySelector(".settings-pop.open, .nav-links.open, dialog[open], .lightbox.open, .mailkeuze, .pil-laag");
     const onthou = () => bewaar("cv-tip", "1");
     const sluit = () => {
       klaar = true;
@@ -1702,7 +1707,11 @@
     if (!doos) return;
     const citaten = [...doos.querySelectorAll(":scope > .ess-citaat")];
     if (citaten.length < 2) return;
-    citaten.forEach((c) => { c.hidden = false; });
+    citaten.forEach((c) => {
+      c.hidden = false;
+      // klaar: het masker mag weg, dat knipt anders de focusrand en de schuine letters aan de rand
+      c.addEventListener("animationend", (e) => { if (e.target === c) c.classList.remove("komt", "gaat"); });
+    });
     doos.classList.add("wisselt");
     const rij = document.createElement("div");
     rij.className = "ess-stippen";
@@ -1713,7 +1722,8 @@
       b.type = "button";
       b.className = "ess-stip";
       b.setAttribute("aria-label", "Citaat " + (i + 1));
-      b.addEventListener("click", () => kies(i));
+      b.appendChild(document.createElement("i")); // wat volloopt; ::after is het raakvlak
+      b.addEventListener("click", () => kies(i, i < nu));
       rij.appendChild(b);
       return b;
     });
@@ -1724,7 +1734,7 @@
       b.className = "ess-pijl";
       b.setAttribute("aria-label", label);
       b.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
-      b.addEventListener("click", () => kies(nu + stap));
+      b.addEventListener("click", () => kies(nu + stap, stap < 0));
       return b;
     };
     rij.prepend(pijl("Vorig citaat", "m15 18-6-6 6-6", -1));
@@ -1743,13 +1753,26 @@
     // staan erboven, dus die verspringen niet. Een verborgen doos (hoogte 0) meet niet.
     const hoogte = () => {
       const h = citaten[nu].offsetHeight;
-      if (h) doos.style.setProperty("--ess-h", h + "px");
+      if (!h || h === hoog) return;
+      // wordt het vlak lager, dan wacht dat even: het oude citaat staat er dan nog deels
+      doos.style.setProperty("--ess-w", h < hoog ? ".3s" : "0s");
+      doos.style.setProperty("--ess-h", (hoog = h) + "px");
     };
-    const toon = (i) => {
+    let hoog = 0, leeg;
+    // de wissel loopt mee met het streepje, van links naar rechts; terugbladeren andersom (29 dec 2026)
+    const toon = (i, terug = false) => {
+      const oud = nu;
       nu = (i + citaten.length) % citaten.length;
       stil = 0;
-      citaten.forEach((c, j) => c.classList.toggle("aan", j === nu));
+      citaten.forEach((c, j) => { c.classList.remove("komt", "gaat"); c.classList.toggle("aan", j === nu); });
+      if (oud !== nu && hoog && !geenBeweging()) {
+        void doos.offsetWidth; // de animatie begint opnieuw, ook als iemand snel doorklikt
+        doos.classList.toggle("terug", terug);
+        citaten[oud].classList.add("gaat"); citaten[nu].classList.add("komt");
+      }
       knoppen.forEach((b, j) => b.setAttribute("aria-current", j === nu ? "true" : "false"));
+      clearTimeout(leeg); // het vorige streepje dooft eerst uit en begint de volgende keer weer leeg
+      leeg = setTimeout(() => knoppen.forEach((b, j) => { if (j !== nu) b.style.setProperty("--vul", 0); }), 600);
       vul();
       hoogte();
     };
@@ -1766,7 +1789,7 @@
        Tab in staat, houdt het tegen, tot hij de muis weer gebruikt. Niet met :focus-visible, want dat
        geldt in Chromium ook na een klik zodra je eender welke toets indrukt, en dan stond het voorgoed stil. */
     let gescrold = 0, metTab = false, tab = false;
-    const kies = (i) => toon(i);
+    const kies = (i, terug) => toon(i, terug);
     addEventListener("keydown", (e) => { tab = e.key === "Tab"; }, true);
     doos.addEventListener("focusin", () => { metTab = tab; });
     doos.addEventListener("focusout", () => { metTab = false; });

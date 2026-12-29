@@ -324,7 +324,7 @@ ul { padding: 0; list-style: none; }
 }
 :root[data-mode="light"] .tip { --tip-grond: var(--c-bg); }
 /* onder een open menu op dezelfde plek: even weg en daarna terug, de klok in main.js wacht */
-.nav:has(.settings-pop.open, .nav-links.open) .tip { visibility: hidden; }
+.nav:has(.settings-pop.open, .nav-links.open) .tip, .nav.met-pil .tip { visibility: hidden; }
 @media (max-width: 900px) { .tip { --tip-r: calc(3 * (var(--kb) + var(--kg))); } } /* op gsm komt de menuknop erbij */
 .tip::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--r-m);
@@ -631,11 +631,16 @@ ul { padding: 0; list-style: none; }
    vergroten". */
 .hero-pil.toon { pointer-events: auto; cursor: zoom-in; }
 @media (hover: hover) { .hero-pil.toon:hover { transform: scale(1.03); } }
-.pil-laag { position: fixed; inset: 0; z-index: 1002; background: rgb(6 5 5 / 0); cursor: zoom-out; transition: background .45s var(--ease); }
-.pil-laag.aan { background: rgb(6 5 5 / .72); }
-.pil-groot { position: absolute; z-index: 1003; overflow: hidden; pointer-events: none; transform-origin: 0 0; will-change: transform; box-shadow: 0 0 0 1px rgb(239 233 226 / .14); }
+/* De foto ligt altijd onder de twee balken (29 dec 2026, Victors vraag): bij het scrollen schoof ze er
+   voor. Daarom twee lagen: .pil-grond dimt de pagina, onder de foto, en .pil-laag vangt de klik op en
+   dimt enkel de balken zelf (--pn en --pb zijn hun hoogtes, gezet door main.js). */
+.pil-laag, .pil-grond { position: fixed; inset: 0; opacity: 0; transition: opacity .45s var(--ease); --pd: rgb(6 5 5 / .72); }
+.pil-laag { z-index: 1002; cursor: zoom-out; background: linear-gradient(var(--pd), var(--pd)) 0 0 / 100% var(--pn, 0) no-repeat, linear-gradient(var(--pd), var(--pd)) 0 100% / 100% var(--pb, 0) no-repeat; }
+.pil-grond { z-index: 93; background: var(--pd); }
+:is(.pil-laag, .pil-grond).aan { opacity: 1; }
+.pil-groot { position: absolute; z-index: 94; overflow: hidden; pointer-events: none; transform-origin: 0 0; will-change: transform; box-shadow: 0 0 0 1px rgb(239 233 226 / .14); }
 .pil-groot img { position: absolute; display: block; max-width: none; }
-@media print { .pil-groot, .pil-laag { display: none; } }
+@media print { .pil-groot, .pil-laag, .pil-grond { display: none; } }
 .hero-lead { text-wrap: pretty; font-size: var(--t-kop); color: var(--g-soft); max-width: 46ch; }
 /* Elke tekst onder de naam opent met enkele woorden in de titelletter (26 dec 2026, Victors keuze
    C uit vier): wie enkel die leest, heeft de kern mee. In de drie kolommen op de pc krijgt ook
@@ -736,9 +741,25 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    hoogte volgt het getoonde citaat (main.js zet --ess-h). Eerst lag de hoogte vast op
    die van het langste, zodat de knoppen eronder niet versprongen, maar onder een kort
    citaat bleef op gsm zo'n 70 px leeg. Boven het citaat staan de knoppen altijd stil. */
-.ess-citaten.wisselt { display: grid; grid-template-rows: auto var(--ess-h, auto); transition: grid-template-rows .45s var(--ease-glij); }
-.ess-citaten.wisselt > .ess-citaat { grid-area: 2 / 1; align-self: start; opacity: 0; visibility: hidden; translate: 0 6px; transition: opacity .5s ease, translate .5s ease, visibility 0s .5s; }
-.ess-citaten.wisselt > .ess-citaat.aan { opacity: 1; visibility: visible; translate: none; transition: opacity .6s ease .2s, translate .7s var(--ease-glij) .2s, visibility 0s; }
+.ess-citaten.wisselt { display: grid; grid-template-rows: auto var(--ess-h, auto); }
+/* met .paneel erbij, anders wint de overgang van het vlak zelf en springt de hoogte (zo was het van 27 tot 29 dec 2026) */
+.essentie .ess-citaten.paneel.wisselt { transition: grid-template-rows .8s var(--ease-glij) var(--ess-w, 0s), background-color .9s var(--ease-kleur); }
+.ess-citaten.wisselt > .ess-citaat { grid-area: 2 / 1; align-self: start; opacity: 0; visibility: hidden; }
+.ess-citaten.wisselt > .ess-citaat.aan { opacity: 1; visibility: visible; }
+/* De wissel volgt het streepje dat volloopt (29 dec 2026, Victors vraag; eerst vervaagde het citaat
+   ter plaatse): een zachte rand loopt van links naar rechts, het oude citaat verdwijnt eronder en het
+   nieuwe komt er net achter, zodat de twee teksten nooit door elkaar staan. Terugbladeren (.terug)
+   loopt andersom. Het masker is 2,5 keer zo breed als het citaat; enkel zijn plaats beweegt. */
+.ess-citaten { --ess-l: linear-gradient(90deg, #000 40%, transparent 60%); --ess-n: linear-gradient(90deg, transparent 40%, #000 60%);
+  --ess-in: var(--ess-l); --ess-uit: var(--ess-n); --ess-van: 100% 0; --ess-tot: 0% 0; --ess-x: 8px; }
+.ess-citaten.terug { --ess-in: var(--ess-n); --ess-uit: var(--ess-l); --ess-van: 0% 0; --ess-tot: 100% 0; --ess-x: -8px; }
+.ess-citaat:is(.komt, .gaat) { -webkit-mask: var(--ess-in) 0 0 / 250% 100% no-repeat; mask: var(--ess-in) 0 0 / 250% 100% no-repeat; animation: ess-komt .95s var(--ease-kleur) .24s backwards; }
+.ess-citaat.gaat { -webkit-mask-image: var(--ess-uit); mask-image: var(--ess-uit); animation: ess-gaat .85s var(--ease-kleur); }
+@keyframes ess-komt { from { -webkit-mask-position: var(--ess-van); mask-position: var(--ess-van); translate: calc(var(--ess-x) * -1) 0; } to { -webkit-mask-position: var(--ess-tot); mask-position: var(--ess-tot); translate: 0 0; } }
+@keyframes ess-gaat {
+  from { opacity: 1; visibility: visible; -webkit-mask-position: var(--ess-van); mask-position: var(--ess-van); translate: 0 0; }
+  to { opacity: 1; visibility: visible; -webkit-mask-position: var(--ess-tot); mask-position: var(--ess-tot); translate: var(--ess-x) 0; }
+}
 /* boven het citaat, het pijltje links op de lijn in het accent */
 .ess-stippen { grid-area: 1 / 1; display: flex; align-items: center; margin: -6px 0 12px -10px; }
 /* de pijltjes: klein en zonder kader; sinds de citaten niet meer vanzelf wisselen
@@ -755,7 +776,11 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .ess-pijl::after { content: ""; position: absolute; inset: -10px -2px; }
 .ess-stip { position: relative; width: 28px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .ess-stip::before { content: ""; position: absolute; left: 4px; right: 4px; top: 11px; height: 2px; border-radius: 1px;
-  background: var(--ess-streep); transition: background-color .2s; }
+  background: var(--ess-streep); transition: background-color .3s, top .3s, height .3s; }
+/* wat volloopt, ligt er als eigen laag op: zo dooft het zacht uit bij een wissel (29 dec 2026) */
+.ess-stip i { position: absolute; left: 4px; right: 4px; top: 10px; height: 4px; border-radius: 2px;
+  background: var(--ess-vol) 0 0 / 100% 100% no-repeat; opacity: 0; transition: opacity .5s ease; }
+.ess-stip[aria-current="true"] i { opacity: 1; transition: opacity .3s ease; }
 /* de streepjes en pijltjes zijn knoppen: minstens 3:1 tegen de grond (WCAG 1.4.11,
    audit dec 2026); eerst stonden ze in de lijnkleur (1,9 in licht) */
 .ess-stippen { --ess-streep: color-mix(in oklab, var(--g-dim) 72%, var(--g-line)); }
@@ -764,22 +789,20 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    en in het verloop van het logo, zoals het pilletje (29 dec 2026, zijn vraag om kleur; eerst inkt). */
 .ess-stippen { --ess-vol: linear-gradient(90deg, #d75363, #e2855f 55%, #e8b06a); }
 :root[data-mode="light"] .ess-stippen { --ess-vol: linear-gradient(90deg, #c23a50, #d8734d 55%, #dfa050); }
-.ess-stip[aria-current="true"]::before { background: var(--ess-vol); top: 10px; height: 4px; border-radius: 2px; }
+.ess-stip[aria-current="true"]::before { background: color-mix(in oklab, var(--g-ink) 30%, transparent); top: 10px; height: 4px; border-radius: 2px; }
 /* Zolang de citaten vanzelf wisselen, loopt het gekozen streepje vol tot het volgende (27 dec
    2026, Victors vraag): main.js zet --vul (0 tot 1) elke halve seconde, de css glijdt ernaartoe.
    Het begint als een puntje, zodat het gekozen streepje altijd opvalt. Het lege deel is lichter
    dan de andere streepjes: in licht was er anders te weinig verschil om het te zien vollopen.
    Wie minder beweging vraagt, ziet het gewoon vol (geen .telt). */
-.ess-stippen.telt .ess-stip[aria-current="true"]::before {
-  background: var(--ess-vol) 0 0 / calc(4px + (100% - 4px) * var(--vul, 0)) 100% no-repeat color-mix(in oklab, var(--g-ink) 30%, transparent);
-  transition: background-size .5s linear;
-}
+.ess-stippen.telt .ess-stip i { background-size: calc(4px + (100% - 4px) * var(--vul, 0)) 100%; }
+.ess-stippen.telt .ess-stip[aria-current="true"] i { transition: opacity .3s ease, background-size .5s linear; }
 @media (prefers-reduced-motion: reduce) {
-  .ess-citaten.wisselt > .ess-citaat, .ess-citaten.wisselt > .ess-citaat.aan { transition: none; translate: none; }
+  .essentie .ess-citaten.paneel.wisselt, .ess-stip::before, .ess-stip i { transition: none; }
+  .ess-citaat:is(.komt, .gaat) { animation: none; -webkit-mask: none; mask: none; }
 }
-:root[data-motion="reduce"] .ess-citaten.wisselt > .ess-citaat { transition: none; translate: none; }
-@media (prefers-reduced-motion: reduce) { .ess-citaten.wisselt { transition: none; } }
-:root[data-motion="reduce"] .ess-citaten.wisselt { transition: none; }
+:root[data-motion="reduce"] .essentie .ess-citaten.paneel.wisselt, :root[data-motion="reduce"] .ess-stip::before, :root[data-motion="reduce"] .ess-stip i { transition: none; }
+:root[data-motion="reduce"] .ess-citaat:is(.komt, .gaat) { animation: none; -webkit-mask: none; mask: none; }
 
 /* ---------- Sectiekop ---------- */
 .sec-head {
@@ -2433,8 +2456,8 @@ img.foto-weg { visibility: hidden; }
   .taal-lat i.aan { background: CanvasText; border-color: CanvasText; forced-color-adjust: none; }
   .cl-ico { color: CanvasText; }
   .ess-stip::before { background: GrayText; forced-color-adjust: none; }
-  .ess-stip[aria-current="true"]::before { background: Highlight; }
-  .ess-stippen.telt .ess-stip[aria-current="true"]::before { background: linear-gradient(Highlight, Highlight) 0 0 / calc(4px + (100% - 4px) * var(--vul, 0)) 100% no-repeat GrayText; }
+  .ess-stip i { background-image: linear-gradient(Highlight, Highlight); forced-color-adjust: none; }
+  .ess-stip[aria-current="true"]::before { background: GrayText; }
   :is(.tags span, .honour, .mp-onder > :nth-child(2))::before { background: CanvasText; forced-color-adjust: none; }
 }
 

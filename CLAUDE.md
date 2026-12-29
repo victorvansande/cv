@@ -495,7 +495,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   zelf, even hoog als de hoofdletters, en eindigt waar "Sande" eindigt. main.js meet de letters,
   dus geen kerning (`font-kerning: none`). Laadt de foto niet (gezien op een iPhone in de browser
   van Messenger), dan volgt één nieuwe poging en anders verdwijnt de pil (klasse `weg`). Een klik
-  laat de pil zelf groeien (main.js, "De pil vergroten"). Het bestand is
+  laat de pil zelf groeien (main.js, "De pil vergroten"), altijd achter de twee balken (29 dec 2026,
+  Victors vraag). Het bestand is
   800 × 800 (Victors eigen foto, 26 dec 2026; eerst 400 × 400), met de schouder rechts erin: zo wil
   hij de uitsnede. In de pil laadt een webp van 480 of 800 px (`assets/photos/m/victor-profiel-*`,
   zo'n 65 KB lichter), pas bij het vergroten de volledige jpg. Vervang je het, maak dan ook die twee
