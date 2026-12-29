@@ -67,7 +67,7 @@
       if (!kop) { rij.classList.add("lg-stil"); laag(rij, een(".row-date", rij)); return; }
       const eer = een(".honour", vak);
       if (eer) {
-        const regel = maak("p", "lg-kort"), tekst = maak("span", "honour");
+        const regel = maak("p", "lg-kort"), tekst = maak("span", eer.className);
         regel.append(tekst); kop.after(regel); volgt.push([tekst, eer]);
         terug.push(() => regel.remove());
       }

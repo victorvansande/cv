@@ -470,6 +470,7 @@
       namen.set(doel, naam);
     };
     document.querySelectorAll("main .tags").forEach((t, i) => zet(t, "t" + i, [...t.children]));
+    document.querySelectorAll("main .honour").forEach((h, i) => zet(h, "h" + i, []));
     const lijst = document.querySelector(".contact-list");
     if (lijst) {
       lijst.querySelectorAll(".cl-ico :is(path, circle, rect, line, polyline)").forEach((el) => el.setAttribute("pathLength", "1"));
@@ -479,6 +480,13 @@
     // waar elk trefwoord op zijn regel staat: het pilletje loopt van het ene woord naar het volgende
     const meetWoorden = (el) => {
       const regels = [], zacht = 1.6 * parseFloat(getComputedStyle(el).fontSize);
+      if (el.matches(".honour")) { // één stuk tekst, eventueel over twee regels
+        const vak = document.createRange(); vak.selectNodeContents(el);
+        const breed = [...vak.getClientRects()].reduce((t, q) => t + q.width, 0);
+        ["--x", "--vx"].forEach((v) => el.style.setProperty(v, 0));
+        el.style.setProperty("--rb", Math.ceil(breed + zacht * 1.8));
+        return;
+      }
       [...el.children].forEach((s) => {
         const r = regels[regels.length - 1];
         if (r && Math.abs(r[0].offsetTop - s.offsetTop) < 4) r.push(s); else regels.push([s]);
@@ -494,15 +502,15 @@
       });
     };
     // een andere taal of breedte halverwege: de maten kloppen niet meer, dus dan staat alles er meteen
-    ["cv-layout", "resize"].forEach((s) => addEventListener(s, () => document.querySelectorAll(".tags.gaat").forEach((t) => t.classList.remove("gaat"))));
+    ["cv-layout", "resize"].forEach((s) => addEventListener(s, () => document.querySelectorAll(":is(.tags, .honour).gaat").forEach((t) => t.classList.remove("gaat"))));
     const speel = (el) => {
       if (!wacht.delete(el)) return;
       kijk.unobserve(el);
-      if (el.matches(".tags")) meetWoorden(el);
+      if (el.matches(".tags, .honour")) meetWoorden(el);
       el.classList.replace("wacht", "gaat");
       gehad.push(namen.get(el));
       try { sessionStorage.setItem("cv-opgekomen", gehad.join(",")); } catch (e) { /* privé venster */ }
-      setTimeout(() => el.classList.remove("gaat"), el.matches(".tags") ? 1800 : 3200);
+      setTimeout(() => el.classList.remove("gaat"), el.matches(".tags") ? 1800 : el.matches(".honour") ? 3000 : 3200);
     };
     // de eerste melding komt meteen: wat dan al in beeld staat, blijft gewoon staan
     const kijk = new IntersectionObserver((l) => l.forEach(({ target: el, isIntersecting, boundingClientRect: r }) => {
