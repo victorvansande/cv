@@ -600,21 +600,18 @@ ul { padding: 0; list-style: none; }
 /* drie regels onder elkaar, elk met een lijnicoon zoals bij Contact (Victors keuze A, 26 dec 2026) */
 .ho-regel { display: flex; align-items: center; gap: .65em; }
 .ho-regel .cl-ico { width: 1.18em; height: 1.18em; }
-/* het pilletje uit het logo als scheiding: het resultaat en de steekproef op de strook van de masterproef, de talen
-   onder "In één oogopslag" (26 dec 2026, Victors vraag). Nergens anders, anders valt
-   het niet meer op. Past het niet naast elkaar, dan gaat het stuk in zijn geheel naar de volgende
+/* het pilletje uit het logo als scheiding: het resultaat en de steekproef op de strook van de
+   masterproef (26 dec 2026, Victors vraag). Nergens anders, anders valt het niet meer op; de talen
+   onder "In één oogopslag" kregen hun punt terug (29 dec 2026, Victors vraag). Past het niet naast elkaar, dan gaat het stuk in zijn geheel naar de volgende
    regel: het pilletje valt dan links buiten het vak, en de clip-path laat het weg */
 .footer-meta { display: flex; flex-wrap: wrap; column-gap: 24px; } /* enkel ruimte ertussen, geen pilletje (27 dec 2026, Victors vraag): de naam eronder draagt het logo al */
-.mp-onder, .talen-kort { display: flex; flex-wrap: wrap; --gat: 1.8em; column-gap: var(--gat); clip-path: inset(0); }
-.mp-onder > :nth-child(2), .talen-kort > * + * { position: relative; }
-.mp-onder > :nth-child(2)::before, .talen-kort > * + *::before {
+.mp-onder { display: flex; flex-wrap: wrap; --gat: 1.8em; column-gap: var(--gat); clip-path: inset(0); }
+.mp-onder > :nth-child(2) { position: relative; }
+.mp-onder > :nth-child(2)::before {
   content: ""; position: absolute; right: calc(100% + var(--gat) / 2); top: calc(50% + .03em); translate: 50% -50%; /* midden in de ruimte ertussen */
   width: calc(var(--pil-h) * 11 / 16); height: var(--pil-h); border-radius: calc(var(--pil-h) * .14);
   background: linear-gradient(90deg, var(--g-acc2), var(--g-acc));
 }
-.talen-kort { --gat: 1.5em; }
-/* vier smalle vakjes naast elkaar: krapper, zodat de drie talen zo lang mogelijk op één regel staan */
-@media (min-width: 1041px) and (max-width: 1279px) { .talen-kort { --gat: 1.1em; } }
 /* portret als afgeronde rechthoek naast "Victor" (geen volledige pil, zoals de
    rest van de site); main.js zet plaats, maat en hoekafronding (--pr, 14 % van
    de hoogte) */
@@ -1559,7 +1556,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   .paneel.paneel { background: none !important; padding: 0; border-radius: 0; }
   .rows.paneel, .org.paneel > .rows { border-top: 1px solid #ccc; }
   .contact { break-inside: avoid; }
-  :is(.tags span, .honour, .mp-onder > :nth-child(2), .talen-kort > * + *)::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
+  :is(.tags span, .honour, .mp-onder > :nth-child(2))::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* anders drukt de browser het pilletje niet af */
   .row, .org-head, .contact-list > div, .langs > * { break-inside: avoid; }
   .sec-head, h2, h3, h4 { break-after: avoid; }
   a { color: inherit; }
@@ -2431,7 +2428,7 @@ img.foto-weg { visibility: hidden; }
   .ess-stip::before { background: GrayText; forced-color-adjust: none; }
   .ess-stip[aria-current="true"]::before { background: Highlight; }
   .ess-stippen.telt .ess-stip[aria-current="true"]::before { background: linear-gradient(Highlight, Highlight) 0 0 / calc(4px + (100% - 4px) * var(--vul, 0)) 100% no-repeat GrayText; }
-  :is(.tags span, .honour, .mp-onder > :nth-child(2), .talen-kort > * + *)::before { background: CanvasText; forced-color-adjust: none; }
+  :is(.tags span, .honour, .mp-onder > :nth-child(2))::before { background: CanvasText; forced-color-adjust: none; }
 }
 
 /* ---------- Het licht komt op: de opening ----------

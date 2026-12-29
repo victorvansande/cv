@@ -380,7 +380,9 @@ uitzonderingen staan daar met hun reden.
   de naam gespatieerd (.12em), en op smalle gsm's net dichter (.02em). `tools/ontwerp.js` meldt het
   als het nog eens afwijkt. Een naam midden in een zin (de voettekst van het cv) is gewone tekst.
 - **Het pilletje als scheiding tussen twee feiten op één regel** (26 dec 2026, Victors vraag, eerst
-  een punt): op de strook van de masterproef tussen het resultaat en de steekproef en tussen de talen onder "In één oogopslag". Niet meer in de
+  een punt): enkel op de strook van de masterproef, tussen het resultaat en de steekproef. Niet meer
+  tussen de talen onder "In één oogopslag" (29 dec 2026, Victors vraag: het paste er niet zo goed;
+  daar staat weer een punt, zoals overal) en niet meer in de
   voettekst (27 dec 2026, Victors vraag): daar staat het logo al achter zijn naam, dus tussen de datum
   en de plaats is er enkel ruimte. Bewust
   nergens anders (Victors akkoord): labels, bijschriften, stages, namen met een functie en de
