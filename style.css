@@ -497,7 +497,7 @@ ul { padding: 0; list-style: none; }
 .frame.diep { aspect-ratio: var(--ar); overflow: hidden; border-radius: var(--r-l); }
 /* Het logo als glazen merkje rechtsboven in elke grote foto (28 dec 2026, Victors vraag): de foto
    komt uit zijn eigen toestel. De V en het pilletje vervagen en verhelderen wat erachter zit, en de
-   svg legt er een zachte lichtval op. Zonder rand: een lijntje van één pixel liep langs de schuine
+   svg legt er één egale tint wit op. Zonder rand: een lijntje van één pixel liep langs de schuine
    V in trapjes (28 dec 2026, Victor zag het). Niet in de hero: daar staat het logo al
    groot. Zonder vervaging blijft de svg over. */
 .frame:not(.frame-hero)::before, .frame:not(.frame-hero)::after {
@@ -510,7 +510,7 @@ ul { padding: 0; list-style: none; }
   -webkit-backdrop-filter: blur(5px) brightness(var(--mk-l)); backdrop-filter: blur(5px) brightness(var(--mk-l));
   -webkit-mask: url("assets/logos/merk.svg?v=2") center / 100% 100% no-repeat; mask: url("assets/logos/merk.svg?v=2") center / 100% 100% no-repeat;
 }
-.frame:not(.frame-hero)::after { background: url("assets/logos/merk-glas.svg?v=2") center / 100% 100% no-repeat; }
+.frame:not(.frame-hero)::after { background: url("assets/logos/merk-glas.svg?v=3") center / 100% 100% no-repeat; }
 .frame img { --fr: var(--r-l); display: block; width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; border-radius: var(--fr); }
 
 /* De gradering valt weg bij hover. In rust staat elke grote foto licht gedempt

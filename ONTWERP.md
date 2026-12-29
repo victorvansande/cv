@@ -978,9 +978,10 @@ uitzonderingen staan daar met hun reden.
   kleur en dekking als het logo (`--ld`, Victors vraag): op 70 % viel het meer op dan het logo zelf.
 - **Het logo als glazen merkje op de grote foto's** (28 dec 2026, Victors vraag om een subtiel
   watermerk): rechtsboven de V met het pilletje (`.frame::before` en `::after`), 26 px hoog, op gsm 19
-  en op de lijn van de tekst. Het vervaagt wat erachter zit, met een zachte lichtval van 42 naar
-  16 % wit, zonder rand: eerst was er een van één pixel, en die gaf trapjes in de V, net als bij de naam
-  in de hero (zelfde dag, Victor zag het). Een zachte gloed binnen de rand werd bij 26 px een dubbele
+  en op de lijn van de tekst. Het vervaagt wat erachter zit, met één egale tint
+  van 26 % wit (29 dec 2026, Victors keuze; eerst een lichtval van 42 naar 16 %, maar die leek op een
+  donkere foto een vlekkerige gloed linksboven), zonder rand: eerst was er een van één pixel, en die gaf
+  trapjes in de V, net als bij de naam in de hero (Victor zag het). Een zachte gloed binnen de rand werd bij 26 px een dubbele
   lijn. Hoe licht het glas is, staat in `--mk-l`: 1,1, en .78 op
   de ramen van Antwerpen-Centraal, want in vol zonlicht tekent enkel donkerder glas zich af. Eerst
   geprobeerd met helderheid 1,5 op 30 px: in de lichte luchten werd dat een vol wit logo. Niet in de
