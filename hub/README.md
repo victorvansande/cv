@@ -61,7 +61,10 @@ dan 4 en 12. Dit gebeurt ook na elke filter. In `index.html` staan die klassen z
 projecten uitkomen, voor wie geen script heeft: pas ze aan als er een project bijkomt.
 
 `thesis/index.html` begon als kopie van `visualisatie/macht-van-misleiding.html` uit de repo Thesis,
-maar staat sinds 26 dec 2026 los daarvan (Victors vraag): **kopieer ze niet opnieuw**. De pagina is
+maar staat sinds 26 dec 2026 los daarvan (Victors vraag): **kopieer ze niet opnieuw**. De geschiedenis
+van die repo zit sinds 30 dec 2026 ook hier, dus ze mag weg. De eerste versie toont
+`git show f3f0eb0:visualisatie/macht-van-misleiding.html`, de vier stijlschetsen
+`git show dc5eba8:visualisatie/stijlrichtingen.html`. De pagina is
 nu in de stijl van het cv, met de menubalk, de balk op gsm, de voettekst en het script van de hub
 (`../style.css`, `../main.js`), het palet van de masterproef (`g-urbex`) en de lettertypes van de
 site. In de tekst staan vijf verbeteringen die in Thesis nog ontbreken (zie het commentaar bovenaan
