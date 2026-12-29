@@ -735,7 +735,10 @@ uitzonderingen staan daar met hun reden.
   in de vensters wel hebben: het vlak deelt al op. Op gsm begint de tekst op de lijn van de feiten
   erboven, op de pc staan de streepjes rechts naast het citaat, want eronder bleef de helft van het
   vlak leeg. In licht krijgt dit vlak wat extra warmte: de grond is er bijna kleurloos, en met de
-  gewone menging werd het grijs. Sinds dec 2026 zijn het er zes (Victors vraag), met een klikbaar streepje per citaat
+  gewone menging werd het grijs. Sinds 29 dec 2026 staat de naam onder het citaat in het huisrood
+  (`--g-acc2`) en is het gekozen streepje het verloop van het logo (Victors vraag: het blok oogde saai en
+  zwart-wit). Het verloop staat niet in de naam zelf: het goud haalt op het lichte vlak geen 3:1. Dit is een
+  bewuste uitzondering op de regel dat gewone tekst geen accent krijgt, enkel hier. Sinds dec 2026 zijn het er zes (Victors vraag), met een klikbaar streepje per citaat
   (sinds 27 dec 2026 wisselen ze weer vanzelf, zie de tabel met bewegingen) en een heel subtiel pijltje aan weerszijden
   (`.ess-pijl`, gedempt, zonder kader; Victors vraag). Streepjes en pijltjes halen wel 3:1 tegen
   de grond, zoals elke knop (audit dec 2026: eerst 2,7 voor de pijltjes en 1,9 voor de streepjes

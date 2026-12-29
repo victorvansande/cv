@@ -727,6 +727,11 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .ess-citaat blockquote p { font-size: var(--t-kop); line-height: 1.5; color: var(--g-ink); font-style: italic; }
 .ess-citaat figcaption { margin-top: 8px; padding-left: calc(16px + 2px); font-size: var(--t-ui); color: var(--g-dim); }
 .ess-citaat figcaption b { font-weight: 600; color: var(--g-soft); }
+/* de naam in het huisrood (29 dec 2026, Victors vraag: het vlak oogde
+   zwart-wit); in licht een haar dieper, want op dit vlak haalde het net geen 4,5:1 */
+.ess-citaten .ess-citaat figcaption b { color: var(--g-acc2, var(--g-soft)); }
+:root[data-mode="light"] .ess-citaten .ess-citaat figcaption b { color: color-mix(in oklab, var(--g-acc2) 95%, var(--g-ink)); }
+:root[data-contrast="high"] .ess-citaten .ess-citaat figcaption b { color: var(--g-ink); }
 /* Sinds 24 dec 2026 (Victors keuze A): de streepjes staan boven het citaat en de
    hoogte volgt het getoonde citaat (main.js zet --ess-h). Eerst lag de hoogte vast op
    die van het langste, zodat de knoppen eronder niet versprongen, maar onder een kort
@@ -755,16 +760,18 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
    audit dec 2026); eerst stonden ze in de lijnkleur (1,9 in licht) */
 .ess-stippen { --ess-streep: color-mix(in oklab, var(--g-dim) 72%, var(--g-line)); }
 .ess-stip:hover::before { background: var(--g-dim); }
-/* Het gekozen streepje in de inktkleur en dubbel zo dik (24 dec 2026, Victor zag op zijn
-   iPhone te weinig verschil): in het accent stond het in licht maar 1,5:1 tegen de andere. */
-.ess-stip[aria-current="true"]::before { background: var(--g-ink); top: 10px; height: 4px; border-radius: 2px; }
+/* Het gekozen streepje dubbel zo dik (24 dec 2026, Victor zag op zijn iPhone te weinig verschil)
+   en in het verloop van het logo, zoals het pilletje (29 dec 2026, zijn vraag om kleur; eerst inkt). */
+.ess-stippen { --ess-vol: linear-gradient(90deg, #d75363, #e2855f 55%, #e8b06a); }
+:root[data-mode="light"] .ess-stippen { --ess-vol: linear-gradient(90deg, #c23a50, #d8734d 55%, #dfa050); }
+.ess-stip[aria-current="true"]::before { background: var(--ess-vol); top: 10px; height: 4px; border-radius: 2px; }
 /* Zolang de citaten vanzelf wisselen, loopt het gekozen streepje vol tot het volgende (27 dec
    2026, Victors vraag): main.js zet --vul (0 tot 1) elke halve seconde, de css glijdt ernaartoe.
    Het begint als een puntje, zodat het gekozen streepje altijd opvalt. Het lege deel is lichter
    dan de andere streepjes: in licht was er anders te weinig verschil om het te zien vollopen.
    Wie minder beweging vraagt, ziet het gewoon vol (geen .telt). */
 .ess-stippen.telt .ess-stip[aria-current="true"]::before {
-  background: linear-gradient(var(--g-ink), var(--g-ink)) 0 0 / calc(4px + (100% - 4px) * var(--vul, 0)) 100% no-repeat color-mix(in oklab, var(--g-ink) 30%, transparent);
+  background: var(--ess-vol) 0 0 / calc(4px + (100% - 4px) * var(--vul, 0)) 100% no-repeat color-mix(in oklab, var(--g-ink) 30%, transparent);
   transition: background-size .5s linear;
 }
 @media (prefers-reduced-motion: reduce) {
