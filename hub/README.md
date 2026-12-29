@@ -5,8 +5,8 @@ voorbeeldbeeld en een link naar de site. Geen links naar de broncode (Victors vr
 Onderaan elke kaart staat een korte actie ("Open de app", "Bezoek de site", "Probeer de demo") en
 nooit het adres zelf: de adressen op github.io en workers.dev verraden dat het om repo's gaat
 (Victors vraag, dec 2026). Sinds dec 2026 een pagina van het cv (Victors keuze: één site in plaats
-van twee): live op `https://victorvansande.be/hub/`, de map `hub/` van de repo `cv`. De repo `hub`
-stuurt `victorvansande.github.io/hub/` hierheen door. Taal en licht of donker delen de keuze met
+van twee): live op `https://victorvansande.be/hub/`, de map `hub/` van de repo `cv`. De oude
+repo `hub` stuurt enkel nog door en mag weg (zie `CLAUDE.md`). Taal en licht of donker delen de keuze met
 het cv (`cv-lang`, `cv-modus`), en de hub start zoals het cv licht. Sinds 21 dec 2026 volgt ze ook
 de tekstgrootte, het hogere contrast en minder beweging uit de instellingen van het cv (`cv-zoom`,
 `cv-contrast`, `cv-motion`); daarom staan alle lettermaten in rem. De taal zonder keuze volgt de
@@ -61,7 +61,10 @@ dan 4 en 12. Dit gebeurt ook na elke filter. In `index.html` staan die klassen z
 projecten uitkomen, voor wie geen script heeft: pas ze aan als er een project bijkomt.
 
 `thesis/index.html` begon als kopie van `visualisatie/macht-van-misleiding.html` uit de repo Thesis,
-maar staat sinds 26 dec 2026 los daarvan (Victors vraag): **kopieer ze niet opnieuw**. De pagina is
+maar staat sinds 26 dec 2026 los daarvan (Victors vraag): **kopieer ze niet opnieuw**. De geschiedenis
+van die repo zit sinds 30 dec 2026 ook hier, dus ze mag weg. De eerste versie toont
+`git show f3f0eb0:visualisatie/macht-van-misleiding.html`, de vier stijlschetsen
+`git show dc5eba8:visualisatie/stijlrichtingen.html`. De pagina is
 nu in de stijl van het cv, met de menubalk, de balk op gsm, de voettekst en het script van de hub
 (`../style.css`, `../main.js`), het palet van de masterproef (`g-urbex`) en de lettertypes van de
 site. In de tekst staan vijf verbeteringen die in Thesis nog ontbreken (zie het commentaar bovenaan
