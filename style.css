@@ -2032,6 +2032,24 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
   background-size: 100% 50%, calc(var(--zg) * 4 / 3) var(--zg); /* de lichtval begint op elke regel opnieuw */
   background-position: 0 0, calc(var(--nf) * 1.92 - var(--zg) * 2 / 3) calc(var(--nf) * var(--zon-y) + var(--zt) - var(--zh) * .625 + var(--sy));
 }
+/* De zon schuift mee met het scrollen (22 %: 880 px op 4000), door de browser zelf en zonder script
+   (29 dec 2026, Victor zag het hakkelen): het script zette elke stap --sy op het hele blok, dus alles
+   eronder werd herrekend en hertekend, en altijd een beeld later dan de pagina, die op een eigen
+   thread scrolt. Nu schuift de foto op diezelfde thread (Chrome, Safari vanaf 26.4). Het glas in de
+   letters kan dat niet, maar is zo wazig dat een beeld verschil er niet te zien is. Tijdens de opening
+   en in browsers zonder deze techniek doet main.js het nog met --sy. */
+@supports (animation-timeline: scroll()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :root:not(.intro, [data-motion="reduce"]) .hb .hb-beeld img { animation: zon linear both; animation-timeline: scroll(root); animation-range: 0px 4000px; }
+    :root:not(.intro, [data-motion="reduce"]) .hb .hb-beeld img.foto-in { animation: foto-in .45s var(--ease-hover) both, zon linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0px 4000px; }
+    :root:not(.intro, [data-motion="reduce"]) .hb .hero-name::after { animation: zon-glas linear both; animation-timeline: scroll(root); animation-range: 0px 4000px; }
+  }
+}
+@keyframes zon { from { translate: -50% 0px; } to { translate: -50% 880px; } }
+@keyframes zon-glas {
+  from { background-position: 0 0, calc(var(--nf) * 1.92 - var(--zg) * 2 / 3) calc(var(--nf) * var(--zon-y) + var(--zt) - var(--zh) * .625); }
+  to { background-position: 0 0, calc(var(--nf) * 1.92 - var(--zg) * 2 / 3) calc(var(--nf) * var(--zon-y) + var(--zt) - var(--zh) * .625 + 880px); }
+}
 /* hoog contrast (instellingen, Windows) en papier: een gewone, volle naam */
 :root[data-contrast="high"] .hero-naam { color: var(--g-ink); }
 :root[data-contrast="high"] .hero-name::after { content: none; }

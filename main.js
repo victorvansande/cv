@@ -201,13 +201,14 @@
   };
   /* De zon schuift mee (26 dec 2026, Victors keuze): terwijl je scrolt, zakt ze trager dan de
      pagina, zodat ze achter de glazen letters beweegt. Enkel zolang de hero in beeld is, en
-     niet bij minder beweging. */
+     niet bij minder beweging. Kan de browser het zelf (style.css, @keyframes zon), dan doet dit
+     enkel nog de opening: een script loopt altijd een beeld achter op het scrollen (29 dec 2026). */
   {
-    const hb = document.querySelector(".hb");
+    const hb = document.querySelector(".hb"), zelf = window.CSS && CSS.supports("animation-timeline: scroll()");
     let raf = 0, vorig = 0;
     const schuif = () => {
       raf = 0;
-      const y = geenBeweging() ? 0 : Math.max(0, Math.min(scrollY, hb.offsetHeight)) * .22;
+      const y = geenBeweging() || (zelf && !wortel.classList.contains("intro")) ? 0 : Math.max(0, Math.min(scrollY, hb.offsetHeight)) * .22;
       if (y !== vorig) hb.style.setProperty("--sy", (vorig = y).toFixed(1) + "px");
     };
     if (hb) addEventListener("scroll", () => { raf = raf || requestAnimationFrame(schuif); }, { passive: true });

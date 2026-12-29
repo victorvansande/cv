@@ -599,6 +599,8 @@ uitzonderingen staan daar met hun reden.
   onscherpte van een halve pixel op de rand voegde niets toe.
 - **De zon schuift mee** (26 dec 2026, Victors keuze): terwijl je scrolt, zakt ze trager dan de
   pagina achter de letters. Ze beweegt enkel als de bezoeker scrolt, en niet bij minder beweging.
+  Sinds 29 dec 2026 doet de browser dat zelf (`animation-timeline: scroll()`), want met een script
+  hakkelde het: dat liep altijd een beeld achter op het scrollen en liet telkens het hele blok hertekenen.
 - **Bijna-wit onder en boven de hero** (26 dec 2026, Victors keuze): de grond van de hero in
   licht is `#fbf9f6` in plaats van beige `#fbebd8`. Door het glas werd de menubalk daarvan
   pastelgeel. Een bewuste uitzondering op "elke sectie haalt haar grond uit haar foto": zo is de

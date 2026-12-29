@@ -483,8 +483,10 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   kolommen onder de naam, en tot 779 px hoog rechts ernaast; daaronder de naam over de breedte met
   de tekst eronder. Die voorwaarden staan in style.css ("De naam in glas") en in `heroVul`: samen
   aanpassen. Een liggende gsm heeft een eigen blok.
-- **De zon schuift mee** (`--sy`, main.js onder die naam): 22 % van het scrollen, niet bij minder
-  beweging. Ze geldt voor de foto en voor het glas samen.
+- **De zon schuift mee**: 22 % van het scrollen, niet bij minder beweging, voor de foto en het glas
+  samen. Sinds 29 dec 2026 zonder script (style.css, `@keyframes zon` en `zon-glas`: 880 px op 4000),
+  omdat het hakkelde; main.js zet `--sy` enkel nog tijdens de opening en in browsers zonder
+  `animation-timeline`. Wijzigt de plaats van de zon, pas dan ook `zon-glas` aan.
 - **Zonder glas** (volle letters): hoger contrast (de zon houdt daar boven de naam haar eigen
   kleur en is gedempt vanaf de letters, 26 dec 2026), Windows met hoog contrast, afdrukken, en zolang
   zon-glas.jpg niet geladen is (de inktkleur is de onderste laag). In het beeld en de tekst gelden
