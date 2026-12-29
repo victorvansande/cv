@@ -510,7 +510,7 @@
       el.classList.replace("wacht", "gaat");
       gehad.push(namen.get(el));
       try { sessionStorage.setItem("cv-opgekomen", gehad.join(",")); } catch (e) { /* privé venster */ }
-      setTimeout(() => el.classList.remove("gaat"), el.matches(".tags") ? 1800 : el.matches(".honour") ? 3000 : 3200);
+      setTimeout(() => el.classList.remove("gaat"), el.matches(".tags") ? 1800 : el.matches(".honour") ? 3200 : 3200);
     };
     // de eerste melding komt meteen: wat dan al in beeld staat, blijft gewoon staan
     const kijk = new IntersectionObserver((l) => l.forEach(({ target: el, isIntersecting, boundingClientRect: r }) => {

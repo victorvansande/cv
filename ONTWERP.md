@@ -665,8 +665,9 @@ uitzonderingen staan daar met hun reden.
     (29 dec 2026, Victors idee; eerst groeiden enkel de pilletjes): één pilletje loopt in 1,5 s over de
     regel, in zijn spoor verschijnen de letters, en voor elk woord blijft er een staan. De regel onder
     elk diploma ("Afgestudeerd met onderscheiding") doet hetzelfde, en de twee met onderscheiding glimmen
-    daarna één keer (`.glim`): een schuine lichtstreep in het accent loopt over de letters, in licht
-    voller en in donker bijna wit. Enkel daar, want anders valt het niet meer op. De vier
+    daarna één keer (`.glim`): een schuine lichtstreep loopt in 1,8 s over de letters,
+    met een heldere kern (wit in donker, helder blauwgroen in licht) en een voller accent eromheen. De
+    eerste versie was smaller en bleker, en mocht van Victor iets opvallender. Enkel daar, want anders valt het niet meer op. De vier
     icoontjes bij Contact tekenen zich, en de taalbalkjes lopen in één stroom vol tot het behaalde
     niveau. Eén keer per bezoek (`cv-opgekomen` in sessionStorage), als ze op driekwart van het scherm
     staan of het scrollen stilvalt. Wat bij het laden al in beeld staat, blijft gewoon staan.

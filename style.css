@@ -982,8 +982,8 @@ a.web-link:focus-visible { outline: 2px solid var(--g-acc); outline-offset: 3px;
 .row-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 12px; }
 .honour { font-size: var(--t-ui); --tk: var(--g-soft); color: var(--tk); font-weight: 500; }
 /* het resultaat krijgt het pilletje van de trefwoorden, zodat het niet leest als de naam van de school */
-.honour { --glim: color-mix(in oklab, var(--g-acc) 35%, #fff); }
-:root[data-mode="light"] .honour { --glim: #00a3a9; } /* voller in plaats van bleker, anders leek de tekst daar te vervagen; vaste kleur, want oudere browsers kennen geen oklch(from …) */
+.honour { --glim: #fff; --glim-om: #74dbe2; } /* de kern van de lichtstreep en wat eromheen ligt */
+:root[data-mode="light"] .honour { --glim: #00c0c8; --glim-om: #008f96; } /* voller in plaats van bleker, anders leek de tekst daar te vervagen */
 .honour::before { content: ""; display: inline-block; width: calc(var(--pil-h) * 11 / 16); height: var(--pil-h); margin-right: .45em; border-radius: calc(var(--pil-h) * .14); background: var(--g-acc); }
 /* op gsm staat de vermelding altijd op een eigen regel en de knoppen eronder:
    anders paste een korte vermelding ("Titel: psychologisch consulent") er net
@@ -2629,11 +2629,11 @@ img.foto-weg { visibility: hidden; }
     /* de twee diploma's met onderscheiding glimmen daarna één keer (29 dec 2026, Victors vraag): een smalle,
        schuine lichtstreep in het accent van het hoofdstuk loopt over de letters, en het pilletje licht op */
     .honour.glim.gaat {
-      --g: calc(var(--glans) * (var(--rb) * 1px + 5em) - 2.5em);
-      --licht: linear-gradient(105deg, transparent calc(var(--g) - 2.2em), var(--glim) var(--g), transparent calc(var(--g) + 2.2em));
-      animation: loop 1.2s var(--ease-kleur) .2s both, glans 1.5s var(--ease-kleur) 1.3s both;
+      --g: calc(var(--glans) * (var(--rb) * 1px + 8em) - 4em);
+      --licht: linear-gradient(105deg, transparent calc(var(--g) - 3.6em), var(--glim-om) calc(var(--g) - 1.7em), var(--glim) calc(var(--g) - .5em) calc(var(--g) + .5em), var(--glim-om) calc(var(--g) + 1.7em), transparent calc(var(--g) + 3.6em));
+      animation: loop 1.2s var(--ease-kleur) .2s both, glans 1.8s var(--ease-kleur) 1.2s both;
     }
-    .row .honour.glim.gaat::before { animation: groei .4s var(--ease-kleur) both, glans-pil .7s var(--ease-kleur) 1.35s; }
+    .row .honour.glim.gaat::before { animation: groei .4s var(--ease-kleur) both, glans-pil .9s var(--ease-kleur) 1.3s; }
     .contact-list.wacht .cl-ico { visibility: hidden; }
     .contact-list.gaat .cl-ico :is(path, circle, rect, line, polyline) { stroke-dasharray: 1; animation: teken 2.1s cubic-bezier(.45, .05, .25, 1) calc(var(--i, 0) * .2s) both; }
     /* elk blokje even lang en lineair, zodat de vulling zonder haperen door de zes loopt */
