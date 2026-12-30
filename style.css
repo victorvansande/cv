@@ -600,6 +600,7 @@ ul { padding: 0; list-style: none; }
 /* drie regels onder elkaar, elk met een lijnicoon zoals bij Contact (Victors keuze A, 26 dec 2026) */
 .ho-regel { display: flex; align-items: center; gap: .65em; }
 .ho-regel .cl-ico { width: 1.18em; height: 1.18em; }
+.ho-regel b { font-weight: inherit; } /* enkel op gsm een eigen regel, zie "De hero op één scherm" */
 /* het pilletje uit het logo als scheiding: het resultaat en de steekproef op de strook van de
    masterproef (26 dec 2026, Victors vraag). Nergens anders, anders valt het niet meer op; de talen
    onder "In één oogopslag" kregen hun punt terug (29 dec 2026, Victors vraag). Past het niet naast elkaar, dan gaat het stuk in zijn geheel naar de volgende
@@ -2093,7 +2094,7 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
    rechts, even hoog als de naam, en de feiten staan op één regel onder de naam (26 dec 2026,
    Victors keuze C: met de feiten erbij stak de tekst zo'n 110 px boven VICTOR uit). */
 @media (min-width: 1181px) and (max-height: 779px), (min-width: 901px) and (max-height: 779px) and (orientation: landscape) {
-  .hb { --nf: calc((min(var(--wrap), 100vw - 16px) - 2 * var(--gutter)) * .147 - 5px); --nt: calc(var(--kader) - var(--onder) - var(--nf) * 1.72 - 2.7rem); }
+  .hb { --onder: 40px; --nf: calc((min(var(--wrap), 100vw - 16px) - 2 * var(--gutter)) * .147 - 5px); --nt: calc(var(--kader) - var(--onder) - var(--nf) * 1.72 - 2.7rem); }
   .hb > .hero { padding-top: clamp(64px, 14svh, 120px); row-gap: 16px; }
   .hb > .hero > .hero-name { grid-column: 1 / span 8; }
   .hb > .hero > .hero-side { display: block; grid-column: 8 / span 5; grid-row: 1; padding-bottom: 0; }
@@ -2135,11 +2136,12 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
    op dezelfde lijnen, en pas als het dan nog niet past een kleinere naam (30 dec 2026, Victors akkoord) */
 @media (min-width: 701px) and (max-width: 900px) and (min-height: 501px) and (max-height: 899px), (min-width: 781px) and (max-width: 900px) and (min-height: 501px) and (max-height: 959px) {
   .hb { --nf: min((100vw - 2 * var(--gutter) - 16px) * .25, (var(--kader) - 14rem - 72px) / 1.72); --hb-p: calc(max(72px, var(--kader) - var(--nf) * 1.72 - 14rem) / .62); }
-  .hero-kop { --hk: 1.35rem; }
+  /* de vw's: bij een grotere tekst (instellingen) breken de titel en de feiten niet */
+  .hero-kop { --hk: min(1.35rem, 2.85vw); }
   .hb > .hero { row-gap: 16px; padding-bottom: 28px; }
   .hb > .hero > :is(.hero-onder, .hero-side) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; align-items: start; }
-  .hb > .hero > .hero-onder { margin-top: 0; }
-  .hb > .hero :is(.hero-lead, .hero-zoek) { margin-top: 0; max-width: none; font-size: var(--t-ui); line-height: 1.55; }
+  .hb > .hero > .hero-onder { margin-top: 0; font-size: min(var(--t-ui), 2.2vw); }
+  .hb > .hero :is(.hero-lead, .hero-zoek) { margin-top: 0; max-width: none; font-size: min(var(--t-ui), 2.2vw); line-height: 1.55; }
 }
 @media (max-width: 700px) {
   /* geschat zoals main.js het rekent (wat de tekst overlaat), zodat er bij het laden niets verspringt */
@@ -2152,6 +2154,25 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
        venster was de onderste helft van VAN SANDE effen wit (28 dec 2026, Victor zag het) */
     --zt: max(var(--nf) * 1.2 - var(--zh) * .425, min(0px, (var(--nf) * 2.4 - var(--nt)) * .4)); }
   .hb > .hero { padding: calc(var(--hb-p) * .76) 0 32px; }
+}
+/* Er komt nog iets (30 dec 2026, Victors vraag): sinds er onderaan niets van de volgende sectie meer
+   piept, staat er een dun pijltje met een warme gloed die heel rustig ademt. Geen knop. De gloed is
+   een canvas dat main.js tekent, met ruis per beeldpunt: een css-verloop gaf hier zichtbare banen.
+   Niet op gsm, want daar toont de balk onderaan al dat er meer is. */
+.hb-wenk { grid-row: 2; grid-column: 1 / -1; align-self: end; position: relative; z-index: 0; height: 110px; pointer-events: none; mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
+.hb-wenk canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: adem 6s var(--ease-kleur) infinite alternate; }
+.hb-wenk svg { position: absolute; left: 50%; bottom: 9px; margin-left: -9px; fill: none; stroke: #e0a870; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .62; }
+@keyframes adem { to { opacity: .5; } }
+@keyframes wenk-weg { to { opacity: 0; } }
+@media (max-width: 700px), (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (pointer: coarse), print { .hb-wenk { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hb-wenk canvas { animation: none; } }
+:root[data-motion="reduce"] .hb-wenk canvas { animation: none; }
+:root[data-contrast="high"] .hb-wenk canvas { display: none; }
+:root[data-contrast="high"] .hb-wenk svg { stroke: var(--g-ink); opacity: 1; }
+@media (forced-colors: active) { .hb-wenk { mix-blend-mode: normal; } .hb-wenk canvas { display: none; } .hb-wenk svg { stroke: CanvasText; opacity: 1; } }
+/* weg zodra je scrolt */
+@supports (animation-timeline: scroll()) {
+  :root:not(.intro) .hb-wenk { animation: wenk-weg linear both; animation-timeline: scroll(root); animation-range: 20px 220px; }
 }
 @media print {
   .hb-beeld { display: none; } .hb > .hero { width: auto; padding: 0; color: #000; --g-ink: #000; --g-soft: #222; --g-dim: #555; }
@@ -2551,6 +2572,7 @@ img.foto-weg { visibility: hidden; }
   :root.intro .hero-onder .cl-ico :is(path, circle, rect, line, polyline) { stroke-dasharray: 1; animation: op-teken 1.5s cubic-bezier(.45, .05, .25, 1) calc(1.1s + var(--wt)) both; }
   :root.intro .hero-onder .ho-regel:nth-child(3) .cl-ico :is(path, circle, rect, line, polyline) { animation-delay: calc(1.2s + var(--wt)); }
   :root.intro .hero-onder .ho-regel:nth-child(4) .cl-ico :is(path, circle, rect, line, polyline) { animation-delay: calc(1.3s + var(--wt)); }
+  :root.intro .hb-wenk { animation: op-erbij 1.2s linear calc(1.4s + var(--wt)) both; }
   /* de balken, de grond onder de hero en wat erin staat */
   :root.intro :is(.nav-inner, .balk a, .essentie .label) { animation: op-erbij .8s linear calc(1s + var(--wt)) both; }
   :root.intro :is(.bg-laag, .nav, .balk)::after {
@@ -2751,6 +2773,18 @@ img.foto-weg { visibility: hidden; }
     .hb { --nf: min((100vw - 2 * var(--gutter)) * .248, 12.4svh); }
     .hb > .hero { row-gap: 8px; padding-bottom: 12px; }
   }
+
+  /* de vier feiten twee aan twee, elk met een groter icoon en op twee regels (30 dec 2026, Victors
+     vraag: onder elkaar voelde het niet afgewerkt). Een liggende gsm houdt één regel per feit */
+  @media (max-width: 700px) and (min-height: 501px) {
+    .hb { --hb-p: max(95px, (var(--kader) - var(--nf) * 1.72 - 12.2rem) / .76); }
+    .hb > .hero { row-gap: 16px; }
+    .hb > .hero > .hero-onder { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 12px; font-size: min(var(--t-klein), 3.55vw); line-height: 1.35; white-space: nowrap; }
+    .ho-regel { gap: .7em; }
+    .ho-regel .cl-ico { width: 1.6em; height: 1.6em; }
+    .ho-regel b { display: block; color: var(--g-ink); font-weight: 600; }
+  }
+  @media (min-height: 501px) and (max-height: 620px) { .hb > .hero { row-gap: 12px; } .hb > .hero > .hero-onder { row-gap: 8px; } }
 
   /* ---- 3. Lagen ---- */
   .lg { position: relative; }

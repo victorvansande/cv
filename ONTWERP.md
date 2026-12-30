@@ -41,7 +41,8 @@ zelf om vraagt.
   beweegt dus niet.
 - **Niets beweegt uit zichzelf** (dec 2026, Victors vraag: "Ik wil niet dat mijn site meer op een
   animatie-ding lijkt dan op een professioneel cv [...] dat hij ademt"). Elke beweging antwoordt op
-  wat de bezoeker doet: scrollen, wijzen, klikken. Vier uitzonderingen, allemaal op Victors vraag:
+  wat de bezoeker doet: scrollen, wijzen, klikken. Vijf uitzonderingen, allemaal op Victors vraag:
+  de gloed onderaan de hero, die heel rustig ademt (30 dec 2026),
   het lint onder Contact, het briefje bij de downloadknop (22 dec 2026), dat één keer openvouwt en
   dan stilstaat, de opening van 3 s (het logo, en dan komt het licht op; 28 dec 2026) en de citaten
   onder "In één oogopslag" (27 dec 2026). Weg zijn de intro's, de klapperende cijfers en de golf in
@@ -636,6 +637,16 @@ uitzonderingen staan daar met hun reden.
   donker glas over de foto: botst met de kleur achter het uur op de iPhone). De staat ervoor is
   commit `51249e7`; terugzetten gaat sinds de opschoning van 25 dec 2026 met de hand, niet meer met
   een gewone `git revert`.
+- **Een pijltje met een gloed onderaan de hero** (30 dec 2026, Victors keuze uit drie voorstellen):
+  sinds er onderaan niets van de volgende sectie meer piept, zegt dit dat er nog iets komt. Een dun,
+  gedempt pijltje zonder knop, met een warme gloed die heel rustig ademt (6 s op, 6 s neer; stil bij
+  minder beweging) en weggaat zodra je scrolt. Niet op gsm: daar toont de balk onderaan al dat er
+  meer is. De gloed is een canvas met ruis per beeldpunt, want een verloop in css kan banen tonen, en
+  Victor wil die niet zien. Niet gekozen: het pilletje dat boven de rand piept.
+- **De vier feiten op gsm twee aan twee** (30 dec 2026, Victors vraag: onder elkaar voelde het niet
+  afgewerkt): een groter icoon met een halfvet eerste woord en de rest eronder. Een liggende gsm
+  houdt één regel per feit. Het halfvette woord is een `<b>` in de vertaalde tekst, dat elders gewoon
+  meeloopt. Bij een grotere tekst (instellingen) groeien de feiten maar tot ze de breedte vullen.
 - **Gekkoo in een half venster over de hele breedte** (28 dec 2026, Victor vond het er "raar en
   crammed" uitzien): van 901 tot 1180 px stonden naam, knop, uitleg en foto in een kolom van 190 px.
   Nu staat dat blok bovenaan het paneel, de foto links en de tekst rechts, met de rollen en de

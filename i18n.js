@@ -30,8 +30,8 @@ window.I18N = {
        toelichting bij deze wijziging - het origineel staat in index.html. */
 
     /* hero */
-    hero_eyebrow: `Available full-time`,
-    hero_master: `Master in Communication Studies`,
+    hero_eyebrow: `<b>Available</b> full-time`,
+    hero_master: `<b>Master</b> in Communication Studies`,
     hero_role: `I write, design and organise.`,
     hero_zoek: `<span class="hero-kop">I am looking for a role as</span> a <b>communications or PR officer</b>, <b>content creator</b> or <b>event coordinator</b>, preferably in culture, media or at an agency.`,
     lint_txt: `Let’s work together`,
@@ -305,14 +305,14 @@ window.I18N = {
     tldr_edu_lbl: `Education`,
     tldr_edu_val: `3 degrees, 2 with distinction`,
     tldr_edu_sub: `Master in Communication Studies, University of Antwerp`,
-    tldr_role_val: `Fundraiser at Gekkoo`,
+    tldr_role_val: `<b>Fundraiser</b> at Gekkoo`,
     tldr_ksa_lbl: `Leadership`,
     tldr_ksa_val: `10+ years at KSA Herentals`,
     tldr_ksa_sub: `Head leader, events drawing 10,000+ visitors in total`,
     tldr_thesis_lbl: `Master’s thesis`,
     tldr_thesis_val: `The Power of Deception`,
     tldr_thesis_sub: `Quantitative research on trust and conspiracy thinking, 241 respondents`,
-    tldr_avail_sub: `Herentals and Antwerp area`,
+    tldr_avail_sub: `<b>Herentals</b> and Antwerp area`,
     tldr_lang_lbl: `Languages`,
     tldr_lang_val: `NL&nbsp;(native) · EN&nbsp;(C2) · FR&nbsp;(A2)`,
     tldr_lang_sub: `Enough to work in an English-speaking or international environment`,

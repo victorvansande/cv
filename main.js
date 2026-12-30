@@ -222,6 +222,41 @@
     };
     if (hb) addEventListener("scroll", () => { raf = raf || requestAnimationFrame(schuif); }, { passive: true });
   }
+  /* De gloed onderaan de hero (30 dec 2026, Victors vraag: geen banen te zien). Zo'n donker
+     verloop telt maar zo'n zeventig tinten over de halve breedte van het scherm. Daarom krijgt
+     elk echt beeldpunt een snuifje ruis voor het afgerond wordt, zoals bij film: de overgang
+     tussen twee tinten verdwijnt. Zwart met enkel het licht erin, dat de css bij de grond optelt
+     (plus-lighter): waar geen licht is, verandert er dan echt niets. Met een doorschijnend beeld
+     kwamen er toch ringen, en met een dekkend een randje van één tint terwijl het ademt. */
+  {
+    const vak = document.querySelector(".hb-wenk");
+    let doek = null, klok = 0;
+    const gloed = () => {
+      const s = Math.min(devicePixelRatio || 1, 3), b = Math.round(vak.offsetWidth * s), h = Math.round(vak.offsetHeight * s);
+      if (!b || !h || (doek && doek.width === b && doek.height === h)) return;
+      const nieuw = document.createElement("canvas"), c = nieuw.getContext("2d", { alpha: false });
+      nieuw.width = b; nieuw.height = h;
+      const beeld = c.createImageData(b, h), p = beeld.data, licht = [70, 32, 13]; // wat er in het midden bij de grond komt
+      for (let y = 0, i = 0; y < h; y++) {
+        const dy = ((h - y) / h) ** 2;
+        for (let x = 0; x < b; x++, i += 4) {
+          const t = Math.max(0, 1 - Math.sqrt(((x / b - .5) / .47) ** 2 + dy)), k = t * t * (1.6 - .6 * t);
+          for (let q = 0; q < 3; q++) {
+            const v = k * licht[q];
+            p[i + q] = v ? Math.round(v + (Math.random() + Math.random() - 1) * Math.min(1, v * 2)) : 0;
+          }
+          p[i + 3] = 255;
+        }
+      }
+      c.putImageData(beeld, 0, 0);
+      if (doek) doek.replaceWith(nieuw); else vak.prepend(nieuw);
+      doek = nieuw;
+    };
+    if (vak) {
+      (window.requestIdleCallback || setTimeout)(gloed); // pas als het laden klaar is
+      addEventListener("resize", () => { clearTimeout(klok); klok = setTimeout(gloed, 200); });
+    }
+  }
   // Meet nooit iets dat verborgen is: zo'n meting geeft 0, en de tekst komt dan te hoog.
   const koppen = () => { if (window.afbreken) window.afbreken(); pasTitels(); lijnKoppen(); heroLijn(); heroVul(); contactLijn(); };
   /* Wie via een link naar een sectie komt, of op gsm vanaf de portfolio of de hub: pas tonen

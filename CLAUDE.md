@@ -336,8 +336,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 
 ## Beweging en knoppen
 
-- **Niets beweegt uit zichzelf, behalve het lint, het briefje bij de downloadknop, de opening en de
-  citaten onder "In één oogopslag"** (dec 2026, Victors vraag: de site mag geen "animatie-ding"
+- **Niets beweegt uit zichzelf, behalve het lint, het briefje bij de downloadknop, de opening, de
+  citaten onder "In één oogopslag" en de gloed onderaan de hero** (dec 2026, Victors vraag: de site mag geen "animatie-ding"
   zijn): geen tellers, geen golf in de knoppen. Zie ONTWERP.md, hoofdstuk 1 en 4.
 - **De opening: het licht komt op, en het logo wordt de naam** (28 dec 2026, zie ONTWERP.md): de kop
   van `index.html` zet `.intro` (de pagina is donker, alle animaties staan stil op hun eerste
@@ -511,12 +511,14 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   webp's opnieuw, hoog `?v=` in main.js op en maak de PDF's en `og.js` opnieuw.
 - **Beschikbaarheid, regio, rol en master** (`.hero-onder`, na de h1): vier regels (`.ho-regel`;
   de master sinds 26 dec 2026, Victors vraag om een derde punt onder "Voltijds beschikbaar") met een
-  lijnicoon uit Streamline Flex, zoals bij Contact (Victors keuze A, 26 dec 2026). Op gsm en tablet
-  onder de naam, op de pc de derde kolom, op een laag scherm op één regel onder de naam, op een
+  lijnicoon uit Streamline Flex, zoals bij Contact (Victors keuze A, 26 dec 2026). Op gsm twee aan twee
+  onder de naam (het eerste woord is een `<b>`, ook in `i18n.js`), op tablet onder elkaar, op de pc de derde kolom, op een laag scherm op één regel onder de naam, op een
   liggende gsm onder de tekst. De vertaalsleutel staat op de span binnenin, niet op `.ho-regel`,
   anders wist de taalwissel het icoon. De selector is `.hero > .hero-onder`: de algemene
   `.hero-meta` staat verderop en won anders. Zonder data (Victors vraag). In januari wisselt
   `tools/januari.py` ook het derde icoon.
+- **Het pijltje met de gloed** (`.hb-wenk`, 30 dec 2026, zie ONTWERP.md): enkel boven 700 px, geen
+  knop. main.js ("De gloed") tekent ze op een canvas met ruis, op de echte beeldpunten.
 - **De openingszin van de hero** (`hero_role` in `.hero-lead`) loopt van karmijn (`--g-acc2`) naar
   goud: een gewone inline span met `background-clip: text`, geen inline-block letters (WebKit). In
   het palet van de hero (`.g-eclipse`) loopt ook het verloop van een knop zo, en staan de nummers
