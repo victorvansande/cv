@@ -420,7 +420,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   als een witte gloed. Het glas zit op `.nav::before`, niet op de balk zelf: een element met
   backdrop-filter laat zijn kinderen enkel vervagen wat erin zit. Zo zijn ook het uitklapmenu op
   smalle vensters (`.nav-links.open`) en het instellingenpaneel (`.settings-pop`) glas over de
-  site. Links staat de naam met het pilletje erachter (`.merk-pil`, het logo, zie "Vaste maten" in
+  site. Het paneel heeft het glas en de tint van de balk (main.js geeft het `--bg-a/b/t`), enkel dichter:
+  68 % in donker, 80 in licht, want op 42 % was de tekst boven een foto niet te lezen (30 dec 2026). Links staat de naam met het pilletje erachter (`.merk-pil`, het logo, zie "Vaste maten" in
   ONTWERP.md), ook in de voettekst, op de hub en de 404: overal in
   dezelfde verhouding, enkel de maat mag verschillen (28 dec 2026, `tools/ontwerp.js` kijkt het na).
 - **Glas voor alles wat openklapt** (nov 2026, Victors vraag): naast het uitklapmenu en de
@@ -518,7 +519,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   `.hero-meta` staat verderop en won anders. Zonder data (Victors vraag). In januari wisselt
   `tools/januari.py` ook het derde icoon.
 - **Het pijltje met de gloed** (`.hb-wenk`, 30 dec 2026, zie ONTWERP.md): enkel boven 700 px, geen
-  knop. main.js ("De gloed") tekent ze op een canvas met ruis, op de echte beeldpunten.
+  knop. main.js ("De gloed") tekent ze op een canvas met ruis, op de echte beeldpunten. Onderaan de
+  pagina staat dezelfde (`.slot-gloed`), in donker oranje en in licht salie, elk op een eigen canvas.
 - **De openingszin van de hero** (`hero_role` in `.hero-lead`) loopt van karmijn (`--g-acc2`) naar
   goud: een gewone inline span met `background-clip: text`, geen inline-block letters (WebKit). In
   het palet van de hero (`.g-eclipse`) loopt ook het verloop van een knop zo, en staan de nummers

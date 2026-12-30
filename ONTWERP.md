@@ -647,6 +647,14 @@ uitzonderingen staan daar met hun reden.
   minder beweging) en weggaat zodra je scrolt. Niet op gsm: daar toont de balk onderaan al dat er
   meer is. De gloed is een canvas met ruis per beeldpunt, want een verloop in css kan banen tonen, en
   Victor wil die niet zien. Niet gekozen: het pilletje dat boven de rand piept.
+- **Een gloed onderaan de pagina** (30 dec 2026, Victors vraag, in licht en donker): de pagina eindigt
+  zoals ze opent. In donker het oranje van de hero, in licht salie, een gedempt grijsgroen (Victors
+  keuze uit vier). Niet: fel groen (neonachtig, clasht met de rust) of oranje op het lichte groen (een
+  gele vlek). Ze staat stil, want het lint erboven beweegt al, en heeft geen pijltje, want er volgt
+  niets meer. Enkel hier en in de hero: tussen de hoofdstukken wordt het versiering.
+- **Het instellingenpaneel is het glas van de menubalk** (30 dec 2026, Victors vraag): dezelfde tint,
+  die meekleurt met het hoofdstuk in beeld, ook de knopjes en de schakelaars erin. Eerst was het altijd
+  beige. Enkel dichter dan de balk, voor de leesbaarheid.
 - **De vier feiten op gsm twee aan twee** (30 dec 2026, Victors vraag: onder elkaar voelde het niet
   afgewerkt): een groter icoon met een halfvet eerste woord en de rest eronder. Een liggende gsm
   houdt één regel per feit. Het halfvette woord is een `<b>` in de vertaalde tekst, dat elders gewoon

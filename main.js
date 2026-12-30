@@ -222,40 +222,45 @@
     };
     if (hb) addEventListener("scroll", () => { raf = raf || requestAnimationFrame(schuif); }, { passive: true });
   }
-  /* De gloed onderaan de hero (30 dec 2026, Victors vraag: geen banen te zien). Zo'n donker
-     verloop telt maar zo'n zeventig tinten over de halve breedte van het scherm. Daarom krijgt
-     elk echt beeldpunt een snuifje ruis voor het afgerond wordt, zoals bij film: de overgang
-     tussen twee tinten verdwijnt. Zwart met enkel het licht erin, dat de css bij de grond optelt
-     (plus-lighter): waar geen licht is, verandert er dan echt niets. Met een doorschijnend beeld
-     kwamen er toch ringen, en met een dekkend een randje van één tint terwijl het ademt. */
+  /* De gloed onderaan de hero en onderaan de pagina (30 dec 2026, Victors vraag: geen banen te
+     zien). Zo'n zacht verloop telt maar enkele tientallen tinten over de halve breedte van het
+     scherm. Daarom krijgt elk echt beeldpunt een snuifje ruis voor het afgerond wordt, zoals bij
+     film: de overgang tussen twee tinten verdwijnt. Op een donkere grond is het beeld zwart met
+     enkel het licht erin, dat de css bij de grond optelt (plus-lighter); op een lichte grond is het
+     wit, en vermenigvuldigt de css (multiply). Waar geen gloed is, verandert er dan echt niets: met
+     een doorschijnend beeld kwamen er toch ringen, met een dekkend een randje van één tint. */
   {
-    const vak = document.querySelector(".hb-wenk");
-    let doek = null, klok = 0;
-    const gloed = () => {
+    const teken = (vak, klasse, basis, kleur) => {
       const s = Math.min(devicePixelRatio || 1, 3), b = Math.round(vak.offsetWidth * s), h = Math.round(vak.offsetHeight * s);
-      if (!b || !h || (doek && doek.width === b && doek.height === h)) return;
-      const nieuw = document.createElement("canvas"), c = nieuw.getContext("2d", { alpha: false });
-      nieuw.width = b; nieuw.height = h;
-      const beeld = c.createImageData(b, h), p = beeld.data, licht = [70, 32, 13]; // wat er in het midden bij de grond komt
+      const oud = vak.querySelector("canvas" + klasse);
+      if (!b || !h || (oud && oud.width === b && oud.height === h)) return;
+      const doek = document.createElement("canvas"), c = doek.getContext("2d", { alpha: false });
+      doek.className = klasse.slice(1); doek.width = b; doek.height = h;
+      const beeld = c.createImageData(b, h), p = beeld.data;
       for (let y = 0, i = 0; y < h; y++) {
         const dy = ((h - y) / h) ** 2;
         for (let x = 0; x < b; x++, i += 4) {
           const t = Math.max(0, 1 - Math.sqrt(((x / b - .5) / .47) ** 2 + dy)), k = t * t * (1.6 - .6 * t);
           for (let q = 0; q < 3; q++) {
-            const v = k * licht[q];
-            p[i + q] = v ? Math.round(v + (Math.random() + Math.random() - 1) * Math.min(1, v * 2)) : 0;
+            const v = k * kleur[q];
+            p[i + q] = v ? Math.round(basis + v + (Math.random() + Math.random() - 1) * Math.min(1, Math.abs(v) * 2)) : basis;
           }
           p[i + 3] = 255;
         }
       }
       c.putImageData(beeld, 0, 0);
-      if (doek) doek.replaceWith(nieuw); else vak.prepend(nieuw);
-      doek = nieuw;
+      if (oud) oud.replaceWith(doek); else vak.prepend(doek);
     };
-    if (vak) {
-      (window.requestIdleCallback || setTimeout)(gloed); // pas als het laden klaar is
-      addEventListener("resize", () => { clearTimeout(klok); klok = setTimeout(gloed, 200); });
-    }
+    // de kleur is wat er in het midden bij de grond komt (donker) of af gaat (licht)
+    const hero = document.querySelector(".hb-wenk"), slot = document.querySelector(".slot-gloed");
+    const inHero = () => hero && teken(hero, ".op-donker", 0, [70, 32, 13]);
+    const inSlot = () => { if (slot) { teken(slot, ".op-donker", 0, [84, 44, 14]); teken(slot, ".op-licht", 255, [-33, -29, -35]); } };
+    let klok = 0, dichtbij = false;
+    (window.requestIdleCallback || setTimeout)(inHero); // pas als het laden klaar is
+    if (slot && window.IntersectionObserver) new IntersectionObserver((r, io) => {
+      if (r.some((e) => e.isIntersecting)) { dichtbij = true; io.disconnect(); inSlot(); }
+    }, { rootMargin: "1200px 0px" }).observe(slot);
+    addEventListener("resize", () => { clearTimeout(klok); klok = setTimeout(() => { inHero(); if (dichtbij) inSlot(); }, 200); });
   }
   // Meet nooit iets dat verborgen is: zo'n meting geeft 0, en de tekst komt dan te hoog.
   const koppen = () => { if (window.afbreken) window.afbreken(); pasTitels(); lijnKoppen(); heroLijn(); heroVul(); contactLijn(); };
@@ -752,7 +757,7 @@
     const leesKleuren = () => { kleuren = blokken.map((b) => getComputedStyle(b).getPropertyValue("--g-bg").trim()); };
     // wie mee verkleurt: de laag zelf, het glas van de menubalk, "Naar boven" en de
     // grond onder de foto van Contact. De panelen zijn doorschijnend.
-    const mee = [laag, navBalk, document.querySelector(".naar-boven"), ...document.querySelectorAll(".luik")];
+    const mee = [laag, navBalk, document.querySelector(".naar-boven"), ...document.querySelectorAll(".luik"), document.querySelector(".settings-pop")];
     const grondOnder = document.querySelector(".ct-inhoud .contact"); // enkel op gsm, zie "Contact in de foto" in style.css
     const onderaan = document.querySelector(".balk"); // enkel voor zijn tint tijdens de overgang naar een andere pagina (WebKit, style.css)
     const gsm = matchMedia(KORT); // daar kleeft de balk met de hoofdstukken onderaan
@@ -820,7 +825,7 @@
     };
     let vorig = "", vlakGrond = "";
     // de panelen en de knoppen: een diepere tint van de grond in beeld (css onder "Paneel" en "Knoppen"), één keer per hoofdstuk
-    const vlakken = document.querySelectorAll(".paneel, .pillar, main .btn:not(.mp-knop), main .doc-btn");
+    const vlakken = document.querySelectorAll(".paneel, .pillar, main .btn:not(.mp-knop), main .doc-btn, .zoom-btn, .set-action");
     const zet = (a, b, t) => {
       const sleutel = a + b + t.toFixed(3);
       if (sleutel === vorig) return;

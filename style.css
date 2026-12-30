@@ -87,7 +87,7 @@
   /* de vaste onderdelen buiten de secties: menubalk en instellingen */
   --c-bg: #131111; --c-bar: rgba(19, 17, 17, .94); --c-pop: #1c1918;
   --c-ink: #efe9e2; --c-soft: #c9c1b8; --c-acc: #d75363;
-  --c-edge: 239 233 226; --c-track: #3a332f;
+  --c-edge: 239 233 226;
   color-scheme: dark;
 }
 
@@ -114,7 +114,7 @@
   --g-bg: #f6f1ea; --g-ink: #1b1612; --g-soft: #4d453d; --g-dim: #756b61; --g-line: #e0d6ca; --g-acc: #94602d;
   --c-bg: #f6f1ea; --c-bar: rgba(246, 241, 234, .95); --c-pop: #fffcf8;
   --c-ink: #1b1612; --c-soft: #4d453d; --c-acc: #c23a50;
-  --c-edge: 27 22 18; --c-track: #d8cfc4;
+  --c-edge: 27 22 18;
   --glas: blur(14px) saturate(2.4) contrast(.55) brightness(1.38);
   color-scheme: light;
 }
@@ -392,7 +392,7 @@ ul { padding: 0; list-style: none; }
 .settings-pop.open { visibility: visible; opacity: 1; transform: none; transition: opacity .2s var(--ease-hover), transform .2s var(--ease-hover), visibility 0s; }
 /* Tekst in het paneel in --c-soft en niet gedempter (dec 2026): op glas over de donkere
    hero haalde een gedempte tint in licht maar 2,1 tot 3,5:1. Samen met een iets dichter
-   glas (82 % licht, 78 % donker) blijft het op elke foto boven 4,5:1. */
+   glas (68 en 80 %, zie "Eén achtergrond die verkleurt") blijft het op elke foto boven 4,5:1. */
 /* geen kop (h4) maar een gewone regel: het paneel staat voor de h1 (26 dec 2026) */
 .settings-pop .set-kop {
   font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
@@ -407,8 +407,8 @@ ul { padding: 0; list-style: none; }
    Ze staan aan in het huisrood: het karmijn waarmee het logo begint (28 dec 2026, eerst
    wijnrood), in licht #c23a50 en in donker #d75363, met een lichte knop erop. */
 .a11y-row .sw {
-  position: relative; width: 36px; height: 20px; border-radius: 10px; background: var(--c-track); flex: none;
-  box-shadow: inset 0 1px 3px rgb(0 0 0 / .22); transition: background .25s, scale .2s;
+  position: relative; width: 36px; height: 20px; border-radius: 10px; background: rgb(var(--c-edge) / .18); flex: none;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / .22); transition: background .25s, scale .2s; /* de baan is inkt en geen beige, zodat ze met het glas meekleurt */
 }
 .a11y-row .sw::after {
   content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--c-ink);
@@ -1473,7 +1473,7 @@ p + p.tags { margin-top: 12px; } /* in een rij wint anders .row p + p */
 .lint-pil { fill: var(--g-bg); }
 
 /* ---------- Voettekst ---------- */
-.footer .footer-inner { display: flex; justify-content: space-between; gap: 4px 32px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 32px; border-top: 1px solid var(--g-line); font-size: var(--t-ui); color: var(--g-dim); }
+.footer .footer-inner { display: flex; justify-content: space-between; gap: 4px 32px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 32px; border-top: 1px solid var(--g-line); font-size: var(--t-ui); color: var(--g-soft); }
 /* de knop "Naar boven" zweeft hier op de hoogte van deze regel: laat er plaats voor,
    anders lag hij over de naamsvermelding (dec 2026) */
 @media (min-width: 701px) { .footer .footer-inner { padding-right: calc(var(--gutter) + 9.4rem); } }
@@ -1858,6 +1858,11 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   :root.levend .nav::before { background: color-mix(in srgb, var(--bg-live) 40%, transparent); }
   :root.levend[data-mode="light"] .nav::before { background: color-mix(in srgb, var(--bg-live) 42%, transparent); }
+  /* het instellingenpaneel: hetzelfde glas in dezelfde tint als de balk (30 dec 2026, Victors vraag; eerst
+     altijd beige). Wel dichter: op 42 % haalde de tekst boven een foto maar 2,3:1, op 68 % overal
+     4,7; in licht 80 %, anders werd het boven de donkere hero grauw */
+  :root.levend .nav .settings-pop { --bg-live: color-mix(in oklab, var(--bg-a, var(--c-bg)), var(--bg-b, var(--c-bg)) var(--bg-t, 0%)); background: color-mix(in srgb, var(--bg-live) 68%, transparent); }
+  :root.levend[data-mode="light"] .nav .settings-pop { background: color-mix(in srgb, var(--bg-live) 80%, transparent); }
 }
 
 /* ---------- Toegankelijkheid zonder zichtbaar verschil (audit) ----------
@@ -2170,6 +2175,15 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
 :root[data-contrast="high"] .hb-wenk canvas { display: none; }
 :root[data-contrast="high"] .hb-wenk svg { stroke: var(--g-ink); opacity: 1; }
 @media (forced-colors: active) { .hb-wenk { mix-blend-mode: normal; } .hb-wenk canvas { display: none; } .hb-wenk svg { stroke: CanvasText; opacity: 1; } }
+/* dezelfde gloed onderaan de pagina: in donker het oranje van de hero, in licht een gedempt
+   grijsgroen (salie). Ze staat stil: het lint erboven beweegt al */
+.footer { position: relative; }
+.slot-gloed { position: absolute; z-index: -1; inset: auto 0 0; height: 150px; pointer-events: none; mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
+:root[data-mode="light"] .slot-gloed { mix-blend-mode: multiply; }
+.slot-gloed canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+:root[data-mode="light"] .slot-gloed .op-donker, :root:not([data-mode="light"]) .slot-gloed .op-licht, :root[data-contrast="high"] .slot-gloed { display: none; }
+@media (max-width: 700px) { .slot-gloed { height: 200px; } }
+@media print, (forced-colors: active) { .slot-gloed { display: none; } }
 /* weg zodra je scrolt */
 @supports (animation-timeline: scroll()) {
   :root:not(.intro) .hb-wenk { animation: wenk-weg linear both; animation-timeline: scroll(root); animation-range: 20px 220px; }
@@ -2202,7 +2216,7 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
 .nav::before { transition: background-color .4s ease; }
 :root.eclips.eclips-dek .balk.balk::before,
 :root.eclips.eclips-dek .nav.nav::before,
-:root.eclips.eclips-dek .nav.nav .settings-pop { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); }
+:root.eclips.eclips-dek .nav.nav .settings-pop { background-color: color-mix(in srgb, var(--bg-live, var(--c-bg)) 94%, transparent); }
 @media (max-width: 900px) { :root.eclips.eclips-dek .nav.nav .nav-links { background-color: color-mix(in srgb, var(--c-bg) 94%, transparent); } }
 :root.eclips .nav.nav::before { transition: none; }
 /* Enkel in WebKit (klasse .eclips-dek, gezet door main.js): Chromium neemt het glas
