@@ -607,7 +607,8 @@ uitzonderingen staan daar met hun reden.
 - **Op gsm staat de hero hoger, met een gloed eronder** (30 dec 2026, Victors vraag): boven de zon was
   veel zwart, en de tekst plakte onderaan tegen de balk. Naam, tekst en zon schuiven samen op (tot 40
   px, `--lucht`; met 72 stond het geheel hem te hoog); de zon houdt haar maat, want kromp ze mee, dan bleef het zwart even groot. Eronder
-  staat de gloed, 84 px hoog en iets sterker dan op de pc. Eerst volgde haar hoogte de vrije ruimte,
+  staat de gloed, 66 px hoog, zo breed als het scherm en met haar midden onder de balk (smaller en
+  hoger kwam ze volgens Victor te veel uit een punt). Eerst volgde haar hoogte de vrije ruimte,
   maar in een browser met adresbalk bleef er dan amper 19 px over (Victor zag niets); nu loopt haar
   uitloper er achter de laatste regel. Op een kleine gsm is er geen ruimte en blijft alles zoals het
   was, zonder gloed.

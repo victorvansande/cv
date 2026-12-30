@@ -230,7 +230,7 @@
      wit, en vermenigvuldigt de css (multiply). Waar geen gloed is, verandert er dan echt niets: met
      een doorschijnend beeld kwamen er toch ringen, met een dekkend een randje van één tint. */
   {
-    const teken = (vak, klasse, basis, kleur) => {
+    const teken = (vak, klasse, basis, kleur, breed = .47, onder = 0) => { // breed: halve breedte; onder: hoe diep het midden onder de rand zit
       const s = Math.min(devicePixelRatio || 1, 3), b = Math.round(vak.offsetWidth * s), h = Math.round(vak.offsetHeight * s);
       const oud = vak.querySelector("canvas" + klasse);
       if (!b || !h || (oud && oud.width === b && oud.height === h)) return;
@@ -238,9 +238,9 @@
       doek.className = klasse.slice(1); doek.width = b; doek.height = h;
       const beeld = c.createImageData(b, h), p = beeld.data;
       for (let y = 0, i = 0; y < h; y++) {
-        const dy = ((h - y) / h) ** 2;
+        const dy = ((h - y + h * onder) / (h + h * onder)) ** 2;
         for (let x = 0; x < b; x++, i += 4) {
-          const t = Math.max(0, 1 - Math.sqrt(((x / b - .5) / .47) ** 2 + dy)), k = t * t * (1.6 - .6 * t);
+          const t = Math.max(0, 1 - Math.sqrt(((x / b - .5) / breed) ** 2 + dy)), k = t * t * (1.6 - .6 * t);
           for (let q = 0; q < 3; q++) {
             const v = k * kleur[q];
             p[i + q] = v ? Math.round(basis + v + (Math.random() + Math.random() - 1) * Math.min(1, Math.abs(v) * 2)) : basis;
@@ -253,7 +253,8 @@
     };
     // de kleur is wat er in het midden bij de grond komt (donker) of af gaat (licht)
     const hero = document.querySelector(".hb-wenk"), slot = document.querySelector(".slot-gloed");
-    const inHero = () => hero && teken(hero, ".op-donker", 0, innerWidth > 700 ? [70, 32, 13] : [84, 44, 14]); // op gsm iets sterker, naast de lichte balk
+    // op gsm breder dan het scherm en met het midden onder de balk: anders komt ze uit een punt
+    const inHero = () => hero && (innerWidth > 700 ? teken(hero, ".op-donker", 0, [70, 32, 13]) : teken(hero, ".op-donker", 0, [150, 78, 25], .8, .4));
     const inSlot = () => { if (slot) { teken(slot, ".op-donker", 0, [84, 44, 14]); teken(slot, ".op-licht", 255, [-33, -29, -35]); } };
     let klok = 0, dichtbij = false;
     (window.requestIdleCallback || setTimeout)(inHero); // pas als het laden klaar is

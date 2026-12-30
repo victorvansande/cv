@@ -2800,7 +2800,7 @@ img.foto-weg { visibility: hidden; }
     .hb > .hero { row-gap: 16px; padding-bottom: calc(16px + var(--lucht)); }
     /* daar de gloed van de pc, zonder pijltje. Ze houdt haar hoogte ook waar weinig ruimte is, zoals in
        een browser met adresbalk: haar flauwe uitloper loopt dan achter de laatste regel */
-    .hb-wenk { display: block; height: min(84px, var(--lucht) * 40); }
+    .hb-wenk { display: block; height: min(66px, var(--lucht) * 40); margin-inline: calc(var(--gutter) * -1); }
     .hb-wenk svg { display: none; }
     .hb > .hero > .hero-onder { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 12px; font-size: min(var(--t-klein), 3.55vw); line-height: 1.35; white-space: nowrap; }
     .ho-regel { gap: .7em; }
