@@ -29,7 +29,7 @@
 <link rel="preload" href="../../fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../fonts/fonts.css?v=4">
 <!-- De basis (menubalk, titel, zwevende knop, voettekst) deelt deze pagina met de hub -->
-<link rel="stylesheet" href="../style.css?v=46">
+<link rel="stylesheet" href="../style.css?v=47">
 <script src="../../overgang.js?v=11"></script>
 <script>
 /* licht of donker, hoger contrast, minder beweging en tekstgrootte: de keuzes van het cv, voor de
@@ -51,13 +51,13 @@ d.classList.add("js");if(!window.gedeeld.geenBeweging())d.classList.add("rdjs");
 :root.wacht-taal :is(main,.balk,.voet){visibility:hidden}
 :root{
   --bg:#131621; --bg-2:#1b2030; --ink:#ebedf3; --soft:#c5cad6; --dim:#939aab; --line:#2a3041;
-  --goud:#e8663c; --karmijn:#c94f2c; --verloop:linear-gradient(100deg,#c94f2c,#f0936f); --vlak:rgb(0 0 0 / .18);
+  --goud:#e8663c; --verloop:linear-gradient(100deg,#c94f2c,#f0936f); --vlak:rgb(0 0 0 / .18);
   --sheet:#1b2030; --rule-2:#454d62; --cell0:#232a3b; --band:#333b50;
   --neg:#e8663c; --pos:#83a6d3; --mark:#e8663c; --mark-ink:#131621; --on-strong:#131621;
 }
 :root[data-mode="light"]{
   --bg:#e2e8fa; --bg-2:#d5ddf3; --ink:#131620; --soft:#444b5c; --dim:#596071; --line:#c5cee6;
-  --goud:#a74221; --karmijn:#a74221; --verloop:linear-gradient(100deg,#8f3417,#c9623f); --vlak:rgb(0 0 0 / .05);
+  --goud:#a74221; --verloop:linear-gradient(100deg,#8f3417,#c9623f); --vlak:rgb(0 0 0 / .05);
   --sheet:#f3f6fe; --rule-2:#a3aec9; --cell0:#d5ddf0; --band:#c3cde6;
   --neg:#a74221; --pos:#2d4f78; --mark:#a74221; --mark-ink:#ffffff; --on-strong:#ffffff;
 }
@@ -285,6 +285,10 @@ ol.refs li{padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}
 .hrow .band{transition:fill .15s}.hrow:hover .band{fill:var(--hover)}
 .mcell rect{transition:stroke .12s}.mcell:hover rect{stroke:var(--ink);stroke-width:1.5}
 text.mlab.hl{font-weight:700;text-decoration:underline}
+/* Bij minder beweging duurt elke overgang .01 ms (../style.css), en dat geldt dan ook voor maten:
+   meetVast las zo nog de maat van voor .vast. Hier dus geen overgang op wat het script meet. */
+@media (prefers-reduced-motion: reduce){.scrolly,.scrolly :is(.pin,.stage,.steps,.step){transition-property:none}}
+:root[data-motion="reduce"] :is(.scrolly,.scrolly :is(.pin,.stage,.steps,.step)){transition-property:none}
 @media (prefers-reduced-motion: reduce){.dot,.step,.vast .step.on,.rd,.mk{transition:none}#glabels,#gbase{animation:none}.fig.play *{animation:none!important}}
 
 

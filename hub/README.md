@@ -5,8 +5,8 @@ voorbeeldbeeld en een link naar de site. Geen links naar de broncode (Victors vr
 Onderaan elke kaart staat een korte actie ("Open de app", "Bezoek de site", "Probeer de demo") en
 nooit het adres zelf: de adressen op github.io en workers.dev verraden dat het om repo's gaat
 (Victors vraag, dec 2026). Sinds dec 2026 een pagina van het cv (Victors keuze: één site in plaats
-van twee): live op `https://victorvansande.be/hub/`, de map `hub/` van de repo `cv`. De oude
-repo `hub` stuurt enkel nog door en mag weg (zie `CLAUDE.md`). Taal en licht of donker delen de keuze met
+van twee): live op `https://victorvansande.be/hub/`, de map `hub/` van de repo `cv`. De oude repo
+`hub` stuurt enkel nog door en mag weg (zie `CLAUDE.md`). Taal en licht of donker delen de keuze met
 het cv (`cv-lang`, `cv-modus`), en de hub start zoals het cv licht. Sinds 21 dec 2026 volgt ze ook
 de tekstgrootte, het hogere contrast en minder beweging uit de instellingen van het cv (`cv-zoom`,
 `cv-contrast`, `cv-motion`); daarom staan alle lettermaten in rem. De taal zonder keuze volgt de
@@ -39,7 +39,7 @@ gedeelde hulpjes en de overgang), `../fonts/` en `../assets/icons/`.
 | 03 | My True Colors | victorvansande.github.io/color | color |
 | 04 | Orbit | victorvansande.github.io/orbit | orbit |
 | 05 | Aligno (gsm) | victorvansande.github.io/aligno | aligno |
-| 06 | De Macht van Misleiding | `thesis/` op deze site | Thesis |
+| 06 | De Macht van Misleiding | `thesis/` op deze site | cv |
 | 07 | Bonsai-almanak (gsm) | victorvansande.github.io/bonsai | bonsai |
 | 08 | Slaaptracker (gsm, demo) | `sleeper/` op deze site | sleeper |
 | 09 | Fitness hub (gsm, demo) | `fitness/` op deze site | fitness |
@@ -55,20 +55,20 @@ De stamboom opent de pagina als een van de twee grote kaarten, in de plaats van 
 Victors vraag: hij is er trots op); eerst stond hij op dertien.
 
 De eerste twee projecten staan groot, de andere per drie (24 dec 2026, Victors keuze, zie
-`../ONTWERP.md`; met 13 projecten waren er vier groot). `verdeel()` in main.js zet daarvoor de klassen `.groot` en `.sluit`, telkens
-zo dat elke rij vol is: bij 14 projecten 2 groot en 12 klein, bij 15 worden dat er 6 en 9, bij 16
-dan 4 en 12. Dit gebeurt ook na elke filter. In `index.html` staan die klassen zoals ze met alle
-projecten uitkomen, voor wie geen script heeft: pas ze aan als er een project bijkomt.
+`../ONTWERP.md`; met 13 projecten waren er vier groot). `verdeel()` in main.js zet daarvoor de
+klassen `.groot` en `.sluit`, telkens zo dat elke rij vol is: bij 14 projecten 2 groot en 12 klein,
+bij 15 worden dat er 6 en 9, bij 16 dan 4 en 12. Dit gebeurt ook na elke filter. In `index.html`
+staan die klassen zoals ze met alle projecten uitkomen, voor wie geen script heeft: pas ze aan als
+er een project bijkomt.
 
 `thesis/index.html` begon als kopie van `visualisatie/macht-van-misleiding.html` uit de repo Thesis,
-maar staat sinds 26 dec 2026 los daarvan (Victors vraag): **kopieer ze niet opnieuw**. De geschiedenis
-van die repo zit sinds 30 dec 2026 ook hier, dus ze mag weg. De eerste versie toont
-`git show f3f0eb0:visualisatie/macht-van-misleiding.html`, de vier stijlschetsen
-`git show dc5eba8:visualisatie/stijlrichtingen.html`. De pagina is
-nu in de stijl van het cv, met de menubalk, de balk op gsm, de voettekst en het script van de hub
-(`../style.css`, `../main.js`), het palet van de masterproef (`g-urbex`) en de lettertypes van de
-site. In de tekst staan vijf verbeteringen die in Thesis nog ontbreken (zie het commentaar bovenaan
-het bestand). Goed om te weten:
+maar staat sinds 26 dec 2026 los daarvan (Victors vraag): **kopieer ze niet opnieuw**. De
+geschiedenis van die repo zit sinds 30 dec 2026 ook hier, dus ze mag weg. De eerste versie toont
+`git show f3f0eb0:visualisatie/macht-van-misleiding.html`, de vier stijlschetsen `git show
+dc5eba8:visualisatie/stijlrichtingen.html`. De pagina is nu in de stijl van het cv, met de menubalk,
+de balk op gsm, de voettekst en het script van de hub (`../style.css`, `../main.js`), het palet van
+de masterproef (`g-urbex`) en de lettertypes van de site. In de tekst staan vijf verbeteringen die
+in Thesis nog ontbreken (zie het commentaar bovenaan het bestand). Goed om te weten:
 
 - De knop "Meer details" bij de masterproef op het cv leidt hierheen, en de naam in de menubalk
   terug naar `#masterproef`. De volledige masterproef staat achter "Download de masterproef" in de
@@ -78,16 +78,16 @@ het bestand). Goed om te weten:
   `data-en`, en `../main.js` wisselt zoals op de hub. De grafieken en tooltips vragen hun tekst via
   `T()` en `thesisEn`. **Wijzigt een Nederlandse zin, pas dan ook de sleutel in `en.js` aan** (en
   hoog zijn `?v=` op), anders blijft die zin in het Engels Nederlands. De termen volgen het abstract
-  van de thesis (trust, mistrust, conspiracy thinking). Het citaat en de referenties blijven zoals ze
-  zijn, en de PDF is er enkel in het Nederlands. Licht of donker, contrast, tekstgrootte en minder
-  beweging volgen het cv.
+  van de thesis (trust, mistrust, conspiracy thinking). Het citaat en de referenties blijven zoals
+  ze zijn, en de PDF is er enkel in het Nederlands. Licht of donker, contrast, tekstgrootte en
+  minder beweging volgen het cv.
 - Vanaf 901 px staat de titel van elk deel links en de tekst rechts, en een grafiek net zo: titel,
   legende en uitleg links, de grafiek rechts. **Alles rechts begint op dezelfde lijn** (kolom 6 van
-  12), ook de tweede van twee grafieken, het rekenblad en de beperkingen, en de labels in een grafiek
-  beginnen links op die lijn (26 dec 2026, Victors vraag).
-- Wat een grafiek al toont, staat niet nog eens in een tabel of bijschrift: de tabellen bij Fig. 1 en
-  11, de formule van het rekenblad en de foutenmarge zijn daarom weg (zelfde dag, Victors vraag om te
-  schrappen wat te gedetailleerd is). Zet ze niet terug.
+  12), ook de tweede van twee grafieken, het rekenblad en de beperkingen, en de labels in een
+  grafiek beginnen links op die lijn (26 dec 2026, Victors vraag).
+- Wat een grafiek al toont, staat niet nog eens in een tabel of bijschrift: de tabellen bij Fig. 1
+  en 11, de formule van het rekenblad en de foutenmarge zijn daarom weg (zelfde dag, Victors vraag
+  om te schrappen wat te gedetailleerd is). Zet ze niet terug.
 - De kleuren van de grafieken (`--neg`, `--pos`,
   `--mark`) staan bij het palet bovenaan de css.
 - De grafiek van de steekproef blijft staan terwijl je scrolt. Op gsm en tablet staat ze boven de
@@ -162,12 +162,12 @@ boven" (`.naar-boven`, pas zichtbaar na anderhalve schermhoogte; main.js onderaa
 met lichte tekst zoals op het cv, hoeken `--r-m`. De voettekst heeft onderaan 96 px extra ruimte,
 anders lag de linkse knop over de naam. Het cv heeft dezelfde knop "Naar boven".
 
-De demo's `sleeper/` en `fitness/` hebben een weg terug naar de hub, "← Alle projecten" (`.naar-hub`, naar `../`): een
-vaste pil linksonder in de kleuren van de demo (op `fitness/` valt ze op gsm weg tijdens een
-training, want daar staat dan "Eindig training"). `thesis/` heeft sinds 26 dec 2026 de menubalk van
-de hub. De pillen verdwijnen bij het afdrukken. Een
-nieuwe demo krijgt er ook een. In de gsm op de hub valt de pil weg (een scriptje eronder): daar
-opende ze de hub nog eens in het toestel.
+De demo's `sleeper/` en `fitness/` hebben een weg terug naar de hub, "← Alle projecten"
+(`.naar-hub`, naar `../`): een vaste pil linksonder in de kleuren van de demo (op `fitness/` valt ze
+op gsm weg tijdens een training, want daar staat dan "Eindig training"). `thesis/` heeft sinds 26
+dec 2026 de menubalk van de hub. De pillen verdwijnen bij het afdrukken. Een nieuwe demo krijgt er
+ook een. In de gsm op de hub valt de pil weg (een scriptje eronder): daar opende ze de hub nog eens
+in het toestel.
 
 ## Inhoud
 
@@ -204,20 +204,22 @@ rechts in de balk verborgen (`:root:not(.js)`): ze doen dan niets, en alle kaart
 De masterproef heeft `assets/og-thesis.jpg`, uit `../bronnen/og-thesis.html` met `node tools/og.js
 thesis` (27 dec 2026: titel en één stip per respondent; eerst een screenshot, waar oude knoppen in
 bleven staan). De demo's van de slaaptracker en de Fitness hub hebben elk een eigen linkafbeelding
-(`assets/og-sleeper.jpg`, `assets/og-fitness.jpg`, dec 2026): een screenshot van de bovenkant van de pagina op 1200 × 630, in licht en zonder beweging,
-als jpeg (kwaliteit 86). Verandert de bovenkant, maak ze dan opnieuw.
+(`assets/og-sleeper.jpg`, `assets/og-fitness.jpg`, dec 2026): een screenshot van de bovenkant van de
+pagina op 1200 × 630, in licht en zonder beweging, als jpeg (kwaliteit 86). Verandert de bovenkant,
+maak ze dan opnieuw.
 
 **De respondenten op de pagina van de masterproef** (26 dec 2026, Victors vraag: "een soort lock"):
 grafiek en tekst staan samen stil in het midden van het scherm, en elke draai van een muiswiel of
-veeg is precies één stap. Met een muis of trackpad regelt het script dat (`meetVast` en de luisteraar
-op `wheel` in `hub/thesis/index.html`), met een vinger `scroll-snap`. Past de scène niet op het
-scherm, dan blijft de grafiek gewoon kleven en schuift de tekst voorbij. In de menubalk staat enkel
-het pijltje terug, de download en licht/donker: geen knop naar een andere pagina (zijn vraag).
+veeg is precies één stap. Met een muis of trackpad regelt het script dat (`meetVast` en de
+luisteraar op `wheel` in `hub/thesis/index.html`), met een vinger `scroll-snap`. Past de scène niet
+op het scherm, dan blijft de grafiek gewoon kleven en schuift de tekst voorbij. In de menubalk staat
+enkel het pijltje terug, de download en licht/donker: geen knop naar een andere pagina (zijn vraag).
 
 ## Lettertypes
 
-Big Shoulders Display en Familjen Grotesk, uit `../fonts/`, samen met het cv. De demo's van
-Slaap en van de Fitness hub (Figtree) hebben hun eigen map `fonts/`. Geen enkele pagina laadt iets van Google Fonts.
+Big Shoulders Display en Familjen Grotesk, uit `../fonts/`, samen met het cv. De demo's van Slaap en
+van de Fitness hub (Figtree) hebben hun eigen map `fonts/`. Geen enkele pagina laadt iets van Google
+Fonts.
 
 ## De naam in de menubalk
 
@@ -229,10 +231,10 @@ regel (`inline-block`), niet als flexbox. Onder 700 px is de marge 22 px, zoals 
 ## Terug naar het cv in de menubalk
 
 Voor de naam staat sinds 26 dec 2026 een pijltje (`.merk-pijl`, Victors vraag), in dezelfde link
-naar `../#portfolio` en ook op gsm. De knop "← Mijn cv" rechts in de balk is sindsdien weg
-(Victors akkoord): ze deed hetzelfde. De zwevende knop onderaan blijft, boven 700 px. De naam is er
-zo groot als op het cv, op 320 px iets kleiner (de formule bij `.merk`); komt er een knop bij in de
-menubalk, meet dan opnieuw op 320 en 360 px. Vanaf 901 px hangt het in de kantlijn, zodat de naam op de lijn
+naar `../#portfolio` en ook op gsm. De knop "← Mijn cv" rechts in de balk is sindsdien weg (Victors
+akkoord): ze deed hetzelfde. De zwevende knop onderaan blijft, boven 700 px. De naam is er zo groot
+als op het cv, op 320 px iets kleiner (de formule bij `.merk`); komt er een knop bij in de menubalk,
+meet dan opnieuw op 320 en 360 px. Vanaf 901 px hangt het in de kantlijn, zodat de naam op de lijn
 van de titel blijft. Boven die grote titel staat de naam niet meer (`.boventitel` is weg): ze staat
 al in de menubalk.
 
@@ -249,11 +251,12 @@ Tot 700 px en op een liggende gsm krijgen de hub en de portfolio dezelfde korte 
 onderaan `style.css` hier, onder dezelfde naam, en voor de stukken in `../portfolio/style.css`.
 
 - **De balk onderaan** (`nav.onderbalk`; niet op `thesis/`, zie Victors vraag van 27 dec 2026: die
-  pagina staat los van de portfolio en de projecten, en de pijl naast de naam volstaat) staat als gewone html in beide pagina's, met dezelfde
-  drie links: samen aanpassen. `aria-current="page"` staat op de pagina zelf; een tik daarop
-  brengt je naar boven (main.js). De klasse heet niet `.balk`, want zo heet hier de menubalk
-  bovenaan. Een tik op een andere pagina kleurt haar knop meteen, en gaat terug in de geschiedenis
-  als je daar net vandaan kwam: dan staat ze er zoals je ze achterliet.
+  pagina staat los van de portfolio en de projecten, en de pijl naast de naam volstaat) staat als
+  gewone html in beide pagina's, met dezelfde drie links: samen aanpassen. `aria-current="page"`
+  staat op de pagina zelf; een tik daarop brengt je naar boven (main.js). De klasse heet niet
+  `.balk`, want zo heet hier de menubalk bovenaan. Een tik op een andere pagina kleurt haar knop
+  meteen, en gaat terug in de geschiedenis als je daar net vandaan kwam: dan staat ze er zoals je ze
+  achterliet.
 - **De rijen op de hub** maakt main.js ("Kortere versie op gsm"): een knop over de rij (`.k-knop`)
   en een omhulsel rond uitleg en voet (`.vouw`). Een nieuwe kaart doet vanzelf mee. Elke kaart
   heeft dan twee links, de titel en de actie ("Open de app"), en telkens draagt er één het adres:

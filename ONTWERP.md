@@ -40,35 +40,35 @@ zelf om vraagt.
 - **Beweging enkel waar ze iets betekent.** Een animatie belooft een actie. Wat niet klikbaar is,
   beweegt dus niet.
 - **Niets beweegt uit zichzelf** (dec 2026, Victors vraag: "Ik wil niet dat mijn site meer op een
-  animatie-ding lijkt dan op een professioneel cv [...] dat hij ademt"). Elke beweging antwoordt
-  op wat de bezoeker doet: scrollen, wijzen, klikken. Vier uitzonderingen, allemaal op Victors
-  vraag: het lint onder Contact, het briefje bij de downloadknop (22 dec 2026), dat één keer
-  openvouwt en dan stilstaat, de opening van 3 s (het logo, en dan komt het licht op; 28 dec 2026) en de citaten
+  animatie-ding lijkt dan op een professioneel cv [...] dat hij ademt"). Elke beweging antwoordt op
+  wat de bezoeker doet: scrollen, wijzen, klikken. Vier uitzonderingen, allemaal op Victors vraag:
+  het lint onder Contact, het briefje bij de downloadknop (22 dec 2026), dat één keer openvouwt en
+  dan stilstaat, de opening van 3 s (het logo, en dan komt het licht op; 28 dec 2026) en de citaten
   onder "In één oogopslag" (27 dec 2026). Weg zijn de intro's, de klapperende cijfers en de golf in
-  de knoppen.
-  Wat de site laat ademen, bleef: de achtergrond die per hoofdstuk verkleurt, de foto's die bij
-  hover hun kleur krijgen, de eclips bij licht en donker en de overgang naar de hub. Sinds 28 dec
-  2026 ook vier kleine dingen die antwoorden op het scrollen (hoofdstuk 6, "Ademen"). Stel geen
-  nieuwe beweging voor die vanzelf start.
+  de knoppen. Wat de site laat ademen, bleef: de achtergrond die per hoofdstuk verkleurt, de foto's
+  die bij hover hun kleur krijgen, de eclips bij licht en donker en de overgang naar de hub. Sinds
+  28 dec 2026 ook vier kleine dingen die antwoorden op het scrollen (hoofdstuk 6, "Ademen"). Stel
+  geen nieuwe beweging voor die vanzelf start.
 - **Elk detail volgt het hoofdstuk.** Knoppen, het lijntje in de menubalk, de balk onderaan op gsm
   en de vensters nemen het accent over van het hoofdstuk waartoe ze horen.
 - **Eerst tonen, dan kiezen.** Bij een keuze over kleur of vorm worden de opties naast elkaar op
   de echte site getoond (screenshots of een proefpagina), niet in woorden beschreven.
 - **Lengte** (feedback van collega's, nov 2026: "heel lang"). Gemeten namen de acht grote foto's
-  ruim een derde van de site in (4,5 van 12,6 schermen op de pc); de dubbele tekst maar 1,5 %.
-  Toch blijven de foto's op de pc zoals ze zijn: **de grote foto's worden niet lager gemaakt**
-  (Victors keuze, ze dragen het ontwerp). Lengte winnen gebeurt dus enkel met inhoud. Regel: **elk
-  gegeven staat één keer op de site**, buiten de samenvatting bovenaan. Geschrapt in nov 2026: de
-  tegels "2 gevalideerde vragenlijsten" en "14.716 woorden" bij de masterproef (site en PDF's; de
-  vragenlijsten staan nog in de tekst van de PDF's), de badge "Sinds sep 2026" bij Fondsenwerver
-  (de datum staat ernaast), de inleiding en de eerste alinea van Over mij (herhaalden Opleiding en
-  het leiderschap bij KSA), de kaart KSA in "Wat me drijft", het regeltje "En verder nog" eronder,
-  en de vakjes Beschikbaarheid en EHBO in "In één oogopslag". Op 28 dec 2026 vroeg Victor de hele
-  site opnieuw na te lezen op dubbels. Toen gingen onder meer weg: de rol die in een referentievenster
+  ruim een derde van de site in (4,5 van 12,6 schermen op de pc); de dubbele tekst maar 1,5 %. Toch
+  blijven de foto's op de pc zoals ze zijn: **de grote foto's worden niet lager gemaakt** (Victors
+  keuze, ze dragen het ontwerp). Lengte winnen gebeurt dus enkel met inhoud. Regel: **elk gegeven
+  staat één keer op de site**, buiten de samenvatting bovenaan. Geschrapt in nov 2026: de tegels "2
+  gevalideerde vragenlijsten" en "14.716 woorden" bij de masterproef (site en PDF's; de
+  vragenlijsten staan nog in de tekst van de PDF's), de badge "Sinds sep 2026" bij Fondsenwerver (de
+  datum staat ernaast), de inleiding en de eerste alinea van Over mij (herhaalden Opleiding en het
+  leiderschap bij KSA), de kaart KSA in "Wat me drijft", het regeltje "En verder nog" eronder, en de
+  vakjes Beschikbaarheid en EHBO in "In één oogopslag". Op 28 dec 2026 vroeg Victor de hele site
+  opnieuw na te lezen op dubbels. Toen gingen onder meer weg: de rol die in een referentievenster
   zowel in de inleiding als onder de naam stond, "UAntwerpen" bij elke professor onder de titel
-  Universiteit Antwerpen, de regio in de tekst van Contact (ze staat bij Locatie eronder), de herkomst
-  van het thesisonderwerp (staat bij "Correcte informatie") en op de thesispagina de zinnen die de kop
-  erboven herhaalden. Lees bij elke nieuwe tekst dus eerst wat er vlak boven en onder staat.
+  Universiteit Antwerpen, de regio in de tekst van Contact (ze staat bij Locatie eronder), de
+  herkomst van het thesisonderwerp (staat bij "Correcte informatie") en op de thesispagina de zinnen
+  die de kop erboven herhaalden. Lees bij elke nieuwe tekst dus eerst wat er vlak boven en onder
+  staat.
 - **Elk hoofdstuk heeft een titel, een ondertitel en een korte inleiding** (Victors vraag, nov
   2026). Zonder inleiding stond de ondertitel er alleen naast de grote titel, en dat oogde leeg.
   Die inleiding herhaalt niets uit het hoofdstuk zelf: ze zegt waarover het gaat of legt een
@@ -117,13 +117,13 @@ Portfolio, Ervaring (Gekkoo), Opleiding met de masterproef, Over mij, KSA Herent
 ## 3. Kleuren per hoofdstuk
 
 Elk palet staat in `style.css` als `.g-*` (donker) met een lichte tegenhanger onder
-`:root[data-mode="light"]`. Donker: de achtergrond is de donkerste tint uit de foto, het accent
-een heldere tint. Licht: een lichte tint uit dezelfde foto, met een dieper accent. **Eén van de twee
+`:root[data-mode="light"]`. Donker: de achtergrond is de donkerste tint uit de foto, het accent een
+heldere tint. Licht: een lichte tint uit dezelfde foto, met een dieper accent. **Eén van de twee
 kleuren komt altijd uit de foto, de andere is haar buur of haar tegenkleur** op de kleurencirkel (28
-dec 2026, Victors akkoord). Zo staat het petrol van Opleidingen tegenover het goudlicht in de foto, en
-ligt het karmijn van de hero naast het goud. De regel zei eerst dat allebei uit de foto komen, wat bij
-enkele hoofdstukken niet klopte; aan de kleuren zelf is niets veranderd. In de PDF's
-staat het accent als `--a-*` in `bronnen/cv-print.html` en `bronnen/cv-print-en.html`.
+dec 2026, Victors akkoord). Zo staat het petrol van Opleidingen tegenover het goudlicht in de foto,
+en ligt het karmijn van de hero naast het goud. De regel zei eerst dat allebei uit de foto komen,
+wat bij enkele hoofdstukken niet klopte; aan de kleuren zelf is niets veranderd. In de PDF's staat
+het accent als `--a-*` in `bronnen/cv-print.html` en `bronnen/cv-print-en.html`.
 
 De donkere gronden zijn sinds 22 dec 2026 een tikje lichter (Victors vraag, "zeker geen grote
 aanpassing": op sommige plekken was het zo donker dat het luguber werd). De kleurtoon bleef, enkel
@@ -163,14 +163,14 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
   accent, lijnen) blijft; enkel de grond is gedeeld. Ook de menubalk tint mee.
 - **Alles in beeld verkleurt mee** (dec 2026, Victors vraag: de luiken onderaan Portfolio bleven
   blauw terwijl de rest al rood was). De achtergrond is één laag die van kleur verandert, dus een
-  vlak erop krijgt nooit een eigen effen kleur uit `--g-bg`: het is doorschijnend zwart, wit of
-  inkt (de kaart van de hub, de lijnen, `.paneel` in donker), het volgt het hoofdstuk in beeld (`.paneel` in
-  licht, met `--vlak-grond`), of het rekent met `--bg-a`, `--bg-b` en `--bg-t`. Wat nog in beeld
-  staat als het volgende hoofdstuk begint, draagt geen accent van zijn eigen hoofdstuk. Dit geldt ook
-  bij hover: de twee luiken nemen sinds 28 dec 2026 de grond en het accent van het hoofdstuk in beeld
-  (`--bg-a/b/t` en `--nav-acc`, `volgers` in `main.js`), want bij hover kleurden ze nog petrolblauw op
-  het roze van Ervaring. Ook de knoppen Bekijk brevet, net boven de masterproef. Een nieuwe knop
-  onderaan een hoofdstuk komt in die lijst.
+  vlak erop krijgt nooit een eigen effen kleur uit `--g-bg`: het is doorschijnend zwart, wit of inkt
+  (de kaart van de hub, de lijnen, `.paneel` in donker), het volgt het hoofdstuk in beeld (`.paneel`
+  in licht, met `--vlak-grond`), of het rekent met `--bg-a`, `--bg-b` en `--bg-t`. Wat nog in beeld
+  staat als het volgende hoofdstuk begint, draagt geen accent van zijn eigen hoofdstuk. Dit geldt
+  ook bij hover: de twee luiken nemen sinds 28 dec 2026 de grond en het accent van het hoofdstuk in
+  beeld (`--bg-a/b/t` en `--nav-acc`, `volgers` in `main.js`), want bij hover kleurden ze nog
+  petrolblauw op het roze van Ervaring. Ook de knoppen Bekijk brevet, net boven de masterproef. Een
+  nieuwe knop onderaan een hoofdstuk komt in die lijst.
 - **De balken van de browser verkleuren mee** (21 dec 2026, op Victors iPhone gezien: een beige
   strook onder het groen van Contact, en ook achter het uur). Safari 26 kleurt die zones met de
   achtergrond van `body`; die volgt nu de sectie in beeld, net als de `theme-color` voor oudere
@@ -185,14 +185,14 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
 - **De lichte gronden blijven zoals ze zijn** (28 dec 2026, Victors keuze): rustigere, minder
   verzadigde gronden zijn getoond bij de kritiek op de huisstijl en niet gekozen.
 - **Waar het accent staat** (28 dec 2026, Victors akkoord op een voor en na): de grote titels, grote
-  cijfers in de titelletter, pilletjes, iconen, en alles waar je op kan klikken. De periode die een rij opent, doet
-  sinds dezelfde dag ook mee, halfvet (zie "De periode opent de rij"). Labels, de duur, "met
-  onderscheiding" en andere gewone tekst staan in de zachte inkt (`--g-soft`, op de hub en de
-  portfolio `--soft`). Dit geldt ook voor de hub, de portfolio en de thesispagina: daar stonden de
-  grote titels eerst nog in de inktkleur (zelfde dag, Victor merkte het op). De namen van de
-  projecten op de hub blijven inkt, want elke kaart heeft al een eigen kleur. De hub heeft geen eigen
-  foto en volgt dus de regel daarvoor: de gewone grond met het huisrood (eerst goud). Eerst kregen 27 teksten het accent zonder dat je erop kon klikken, waardoor
-  het niets meer aanwees.
+  cijfers in de titelletter, pilletjes, iconen, en alles waar je op kan klikken. De periode die een
+  rij opent, doet sinds dezelfde dag ook mee, halfvet (zie "De periode opent de rij"). Labels, de
+  duur, "met onderscheiding" en andere gewone tekst staan in de zachte inkt (`--g-soft`, op de hub
+  en de portfolio `--soft`). Dit geldt ook voor de hub, de portfolio en de thesispagina: daar
+  stonden de grote titels eerst nog in de inktkleur (zelfde dag, Victor merkte het op). De namen van
+  de projecten op de hub blijven inkt, want elke kaart heeft al een eigen kleur. De hub heeft geen
+  eigen foto en volgt dus de regel daarvoor: de gewone grond met het huisrood (eerst goud). Eerst
+  kregen 27 teksten het accent zonder dat je erop kon klikken, waardoor het niets meer aanwees.
 - **Contrast in licht** (D9): zie de uitleg boven de lichte paletten in `style.css`. De gedempte
   tint per hoofdstuk en het goud van de hero in licht zijn net donker genoeg voor 4,6 op 1. Eerst
   getoond als vergelijking nu/voorstel, Victors akkoord.
@@ -204,17 +204,17 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
   goud (`--g-acc2`), in een analoge harmonie: in OKLCH karmijn op 16° en het goud op 65°, het rood
   dieper (helderheid 0,62 tegenover 0,77), zodat het goud de hoofdkleur blijft. Gekozen uit drie:
   corona-rood (40°, uit de foto, te oranje), granaat (28°) en karmijn (16°, Victors keuze, het
-  dichtst bij zijn rood-roze). Enkel in de openingszin van de hero (verloop van karmijn naar
-  goud), de nummers van "In één oogopslag" (eerst ook het kader van de Tech Text op de naam, dat
-  in dec 2026 verdween); spaarzaam houden, anders verliest het zijn kracht. Sinds 28 dec
-  2026 staan die nummers in de zachte inkt, zoals elk label, en is het karmijn het huisrood (hieronder).
-- **Eén huisrood: karmijn, de kleur waarmee het logo begint** (28 dec 2026, Victors akkoord). In licht
-  `#c23a50`, in donker `#d75363`, telkens met het goud van het logo ernaast. Het staat in alles wat bij
-  geen foto hoort: het logo, de openingszin van de hero, de schakelaars in het instellingenpaneel
-  (`--c-acc`) en de huidige rol in de PDF's. Eerst waren er drie bijna gelijke roden, met wijnrood
-  (`#96324e`) in de schakelaars. De baan haalt 3.49 op 1 tegen het paneel in licht en
-  4.38 in donker, de knop erop 5.11 en 3.28. Het theaterrood van Ervaring en het
-  roze van Over mij blijven, want die horen bij hun foto.
+  dichtst bij zijn rood-roze). Enkel in de openingszin van de hero (verloop van karmijn naar goud),
+  de nummers van "In één oogopslag" (eerst ook het kader van de Tech Text op de naam, dat in dec
+  2026 verdween); spaarzaam houden, anders verliest het zijn kracht. Sinds 28 dec 2026 staan die
+  nummers in de zachte inkt, zoals elk label, en is het karmijn het huisrood (hieronder).
+- **Eén huisrood: karmijn, de kleur waarmee het logo begint** (28 dec 2026, Victors akkoord). In
+  licht `#c23a50`, in donker `#d75363`, telkens met het goud van het logo ernaast. Het staat in
+  alles wat bij geen foto hoort: het logo, de openingszin van de hero, de schakelaars in het
+  instellingenpaneel (`--c-acc`) en de huidige rol in de PDF's. Eerst waren er drie bijna gelijke
+  roden, met wijnrood (`#96324e`) in de schakelaars. De baan haalt 3.49 op 1 tegen het paneel in
+  licht en 4.38 in donker, de knop erop 5.11 en 3.28. Het theaterrood van Ervaring en het roze van
+  Over mij blijven, want die horen bij hun foto.
 - Het ongebruikte palet `g-bos` (violet met olijf) is in nov 2026 uit `style.css` gehaald.
 
 ## 4. Interactie: wat beweegt en wat niet
@@ -287,13 +287,15 @@ en verlopen in de hero en bij Contact, `hub/style.css`, `portfolio/style.css`, `
   richting van het scrollen. Zo zie je dat je een nieuw hoofdstuk binnengaat, ook als het lijntje
   zelf op zijn plaats blijft.
 - **Vier onderdelen uit React Bits** (23 dec 2026, Victors keuze na een demo op de site): de
-  schakelaars rekken en veren (SquishSwitch, ook met "Minder beweging" aan, zodat ze gelijk doen), het vlak van de taalkeuze glijdt (RubberSegment; sinds 27 dec 2026 zonder rek, en de tekst wisselt pas als het er is, want samen schokte het op Victors iPhone),
-  bij "Kopieer adres" tekent zich een vinkje (StatusMark) en de icoonknoppen van de menubalk
-  krijgen een label in glas (WarmTooltip). Alles antwoordt op een klik of een hover. Nagebouwd
-  zonder React of bibliotheek. Niet gekozen: een geleidelijke vervaging onder de menubalk
-  (GradualBlur, vier lagen vervaging, zwaar bij scrollen op een iPhone). Bij het doorlopen
-  afgewezen omdat ze vanzelf bewegen of om aandacht vragen: de achtergronden, cursoreffecten,
-  SpotlightCard, Counter, StarBorder, BorderGlow, Magnet en de 3D-onderdelen.
+  schakelaars rekken en veren (SquishSwitch, ook met "Minder beweging" aan, zodat ze gelijk doen),
+  het vlak van de taalkeuze glijdt (RubberSegment; sinds 27 dec 2026 zonder rek, en de tekst wisselt
+  pas als het er is, want samen schokte het op Victors iPhone), bij "Kopieer adres" tekent zich een
+  vinkje (StatusMark) en de icoonknoppen van de menubalk krijgen een label in glas (WarmTooltip).
+  Alles antwoordt op een klik of een hover. Nagebouwd zonder React of bibliotheek. Niet gekozen: een
+  geleidelijke vervaging onder de menubalk (GradualBlur, vier lagen vervaging, zwaar bij scrollen op
+  een iPhone). Bij het doorlopen afgewezen omdat ze vanzelf bewegen of om aandacht vragen: de
+  achtergronden, cursoreffecten, SpotlightCard, Counter, StarBorder, BorderGlow, Magnet en de
+  3D-onderdelen.
 - **Tijdens het scrollen reageert de pagina niet op de muis** (dec 2026, Victors vraag "doe wat
   het beste is"): hij vond het scrollen soms plots sneller of stokkend. Gemeten in Chromium: geen
   verspringende inhoud, maar met de muis stil midden op de pagina zoomden de foto's die onder de
@@ -314,46 +316,47 @@ uitzonderingen staan daar met hun reden.
 
 - **Vier tekstmaten** (`--t-*` bovenaan `style.css`, de hub en de portfolio hebben dezelfde; 28 dec
   2026, Victors akkoord, eerst zeven): klein 13 px (labels, datums, bijschriften), ui 14,5 (knoppen,
-  menu, uitleg), basis 16 (lopende tekst) en kop 19 (titels van rijen, inleidingen), met daarboven de
-  ondertitel van een hoofdstuk (1,35 tot 1,75 rem). Ze staan in rem, zodat ze meegroeien met de
+  menu, uitleg), basis 16 (lopende tekst) en kop 19 (titels van rijen, inleidingen), met daarboven
+  de ondertitel van een hoofdstuk (1,35 tot 1,75 rem). Ze staan in rem, zodat ze meegroeien met de
   tekstgrootte. Op gsm een halve stap kleiner (Victors vraag, "maar niet zodat ze niet meer
   toegankelijk of mooi leesbaar zijn"): 12,5, 14, 15, 17 en 19 px. Daar is niets kleiner, behalve de
   woorden in de balk onderaan (11 px). De titelletter (Big Shoulders) heeft haar eigen maten. Het
   instellingenpaneel gebruikt dezelfde maten in px, want het zoomt niet mee. De PDF's houden hun
   eigen maten in punten, want die zijn op de millimeter gepast.
 - **Geen kort woord alleen op de laatste regel** (zelfde dag, Victors voorwaarde bij de vier maten):
-  lopende tekst krijgt `text-wrap: pretty`, korte teksten en titels `balance`. Nagemeten in twee talen
-  op dertien breedtes, van 320 tot 1920 px.
-- **Pijltjes en iconen: één lijndikte, 1,5 px** (28 dec 2026, Victors akkoord). Elk icoon vanaf 16 px
-  heeft op ware grootte een lijn van 1,5 px met ronde uiteinden: `stroke-width` is dus 1,5 × de
-  viewBox gedeeld door de maat (2 bij 18 px op een raster van 24). De pijltjes → ← ↗ ↑ ↓ ↔ staan niet
-  in Familjen Grotesk en kwamen op elk toestel uit een andere letter; `tools/pijlen.py` tekent ze en
-  zet ze in `fonts/fonts.css`. Je typt ze gewoon als teken. Enkel de Griekse letters (α, β, ρ) en ≥
-  op de pagina van de thesis komen nog uit de letter van het toestel.
+  lopende tekst krijgt `text-wrap: pretty`, korte teksten en titels `balance`. Nagemeten in twee
+  talen op dertien breedtes, van 320 tot 1920 px.
+- **Pijltjes en iconen: één lijndikte, 1,5 px** (28 dec 2026, Victors akkoord). Elk icoon vanaf 16
+  px heeft op ware grootte een lijn van 1,5 px met ronde uiteinden: `stroke-width` is dus 1,5 × de
+  viewBox gedeeld door de maat (2 bij 18 px op een raster van 24). De pijltjes → ← ↗ ↑ ↓ ↔ staan
+  niet in Familjen Grotesk en kwamen op elk toestel uit een andere letter; `tools/pijlen.py` tekent
+  ze en zet ze in `fonts/fonts.css`. Je typt ze gewoon als teken. Enkel de Griekse letters (α, β, ρ)
+  en ≥ op de pagina van de thesis komen nog uit de letter van het toestel.
 - **Labels in hoofdletters:** één stijl, `--t-klein`, gewicht 600, letterafstand .14em, in de zachte
   inkt, zonder punt op het einde.
 - **Regels hoogstens 70ch** (`--regel`, zo'n 85 tekens). Een kort inleidend zinnetje krijgt
   `text-wrap: balance`, zodat er geen woord alleen op de tweede regel staat.
 - **Woorden blijven heel, behalve als er een gat valt** (26 dec 2026, Victors vraag: te veel
   afbreken is "slordig, overbodig en lelijk", maar "eventcoördinator" mocht breken "om die rare
-  leegte te vullen"). Een woord breekt enkel op de naad van een samenstelling, vanaf twaalf
-  letters, als de regel anders voor een zesde of meer leeg blijft en de alinea er rustiger van wordt,
-  en nooit twee regels na elkaar. Is het gat een kwart van de regel of meer, dan breekt het woord
+  leegte te vullen"). Een woord breekt enkel op de naad van een samenstelling, vanaf twaalf letters,
+  als de regel anders voor een zesde of meer leeg blijft en de alinea er rustiger van wordt, en
+  nooit twee regels na elkaar. Is het gat een kwart van de regel of meer, dan breekt het woord
   altijd (28 dec 2026, Victors regel bij "vakantiekampen"), tenzij de alinea er slechter van wordt.
   In een titel nooit. Op een gsm zijn dat een handvol woorden op de hele pagina, op een brede pc
   meestal geen. In het Engels bijna nooit, want daar zijn samenstellingen losse woorden. Zie
   `afbreken.js`; `tools/ontwerp.js` meldt elk nieuw lang woord dat er nog niet in staat.
-- **Naam, functie en plaats op één regel: 8 px ertussen** (28 dec 2026, Victors vraag): bij stages en
-  studentenjobs even ver tussen de vette naam en de functie als tussen de functie en de plaats. Eerst
-  stond er na de naam enkel een spatie van 3 px. Een punt ( · ) staat enkel binnen één gegeven, zoals
-  "Leerkracht Engels (stage) · TEFL", want het verschil in dikte en tint scheidt de drie al.
-- **Een regel begint nooit met een los punt** (28 dec 2026, Victors opmerking: "· Counseling" vooraan
-  op een regel is raar). `afbreken.js` hangt elk scheidingspunt met een vaste spatie aan het woord
-  ervoor; op de pagina van de thesis staat die spatie in de html.
-- **Een lijst breekt overal op dezelfde manier** (zelfde dag, Victors regel): staat een plaats, datum of
-  ander klein deel in een van de rijen op een eigen regel, dan in alle rijen. Dit hangt af van de breedte
-  van de tekstkolom (een container query in rem), niet van wat er toevallig nog net past. Zo doen de
-  plaatsen bij Stages & studentenjobs het.
+- **Naam, functie en plaats op één regel: 8 px ertussen** (28 dec 2026, Victors vraag): bij stages
+  en studentenjobs even ver tussen de vette naam en de functie als tussen de functie en de plaats.
+  Eerst stond er na de naam enkel een spatie van 3 px. Een punt ( · ) staat enkel binnen één
+  gegeven, zoals "Leerkracht Engels (stage) · TEFL", want het verschil in dikte en tint scheidt de
+  drie al.
+- **Een regel begint nooit met een los punt** (28 dec 2026, Victors opmerking: "· Counseling"
+  vooraan op een regel is raar). `afbreken.js` hangt elk scheidingspunt met een vaste spatie aan het
+  woord ervoor; op de pagina van de thesis staat die spatie in de html.
+- **Een lijst breekt overal op dezelfde manier** (zelfde dag, Victors regel): staat een plaats,
+  datum of ander klein deel in een van de rijen op een eigen regel, dan in alle rijen. Dit hangt af
+  van de breedte van de tekstkolom (een container query in rem), niet van wat er toevallig nog net
+  past. Zo doen de plaatsen bij Stages & studentenjobs het.
 - **Eén raster:** 24 px tussen kolommen (`--kolom`). Op de pc begint de tekst van elke rij
   (Opleidingen, KSA, stages, certificaten) op dezelfde lijn, een derde van de breedte; ook Gekkoo
   en de drie troeven bij Portfolio volgen die derden.
@@ -362,7 +365,8 @@ uitzonderingen staan daar met hun reden.
 - **Icoonknoppen in de menubalk:** 40 × 36 px met een icoon van 18 px, op cv en hub.
 - **Vier curves:** `--ease` (gewoon), `--ease-hover`, `--ease-glij` (grote vlakken, open en
   dicht), `--ease-kleur` (een kleur die verschuift).
-- **Twee schaduwen:** `--sch-zweef` (menu's) en `--sch-groot` (kaart, venster, lichtbak). De menubalk en "Naar boven" hebben er geen.
+- **Twee schaduwen:** `--sch-zweef` (menu's) en `--sch-groot` (kaart, venster, lichtbak). De
+  menubalk en "Naar boven" hebben er geen.
 - **Eén glas** (`--glas`) voor alles wat over de site zweeft: 14 px vervaging, `saturate(2.4)`, en
   `contrast` en `brightness` die het beeld eerst naar de grond toe trekken, zodat de tekst
   leesbaar blijft. De tint van de menubalk is 40 %. Zie "Glas" hieronder. In licht is de menutekst
@@ -370,26 +374,26 @@ uitzonderingen staan daar met hun reden.
 - **Typografische apostrofs** (’) in elke zichtbare tekst, ook in het Engels.
 - **Het pilletje is het logo** (dec 2026, Victors vraag om het te herhalen "als echt logo van de
   site"): het verloop van karmijn naar goud, zoals in het favicon en op het lint. Het staat altijd
-  vlak **na** de naam, zo hoog als een hoofdletter (`.merk-pil`): in de menubalk en de voettekst
-  van cv en hub, en achter de naam op de 404. Het staat stil. Een pil die openschuift en de naam onthult, is
-  overwogen en niet gebouwd: er is al genoeg beweging, en een naam die je eerst moet onthullen,
-  werkt op een cv tegen je.
+  vlak **na** de naam, zo hoog als een hoofdletter (`.merk-pil`): in de menubalk en de voettekst van
+  cv en hub, en achter de naam op de 404. Het staat stil. Een pil die openschuift en de naam
+  onthult, is overwogen en niet gebouwd: er is al genoeg beweging, en een naam die je eerst moet
+  onthullen, werkt op een cv tegen je.
 - **De naam met het pilletje is één woordmerk, overal in dezelfde verhouding** (28 dec 2026, Victors
   regel): letterafstand .04em, het pilletje .24em erachter, .55 op .8em. Enkel de maat mag
-  verschillen, en dan krimpt alles samen. In de voettekst van de hub, de portfolio en de thesis stond
-  de naam gespatieerd (.12em), en op smalle gsm's net dichter (.02em). `tools/ontwerp.js` meldt het
-  als het nog eens afwijkt. Een naam midden in een zin (de voettekst van het cv) is gewone tekst.
+  verschillen, en dan krimpt alles samen. In de voettekst van de hub, de portfolio en de thesis
+  stond de naam gespatieerd (.12em), en op smalle gsm's net dichter (.02em). `tools/ontwerp.js`
+  meldt het als het nog eens afwijkt. Een naam midden in een zin (de voettekst van het cv) is gewone
+  tekst.
 - **Het pilletje als scheiding tussen twee feiten op één regel** (26 dec 2026, Victors vraag, eerst
   een punt): enkel op de strook van de masterproef, tussen het resultaat en de steekproef. Niet meer
   tussen de talen onder "In één oogopslag" (29 dec 2026, Victors vraag: het paste er niet zo goed;
-  daar staat weer een punt, zoals overal) en niet meer in de
-  voettekst (27 dec 2026, Victors vraag): daar staat het logo al achter zijn naam, dus tussen de datum
-  en de plaats is er enkel ruimte. Bewust
-  nergens anders (Victors akkoord): labels, bijschriften, stages, namen met een functie en de
-  kaarten van de hub en de portfolio houden hun punt, anders valt het logo niet meer op. Breekt de regel op een smal scherm, dan valt het pilletje weg en begint het
-  tweede feit op een eigen regel.
-- **Het pilletje heeft overal dezelfde vorm** (27 dec 2026, Victors regel): 11 op 16, hoeken 14 % van
-  de hoogte, ook op het lint. In lopende tekst ook dezelfde maat (`--pil-h`, zo hoog als een
+  daar staat weer een punt, zoals overal) en niet meer in de voettekst (27 dec 2026, Victors vraag):
+  daar staat het logo al achter zijn naam, dus tussen de datum en de plaats is er enkel ruimte.
+  Bewust nergens anders (Victors akkoord): labels, bijschriften, stages, namen met een functie en de
+  kaarten van de hub en de portfolio houden hun punt, anders valt het logo niet meer op. Breekt de
+  regel op een smal scherm, dan valt het pilletje weg en begint het tweede feit op een eigen regel.
+- **Het pilletje heeft overal dezelfde vorm** (27 dec 2026, Victors regel): 11 op 16, hoeken 14 %
+  van de hoogte, ook op het lint. In lopende tekst ook dezelfde maat (`--pil-h`, zo hoog als een
   hoofdletter). Ervoor stonden er bij de trefwoorden en tussen twee feiten smallere pilletjes, en in
   de voettekst twee breedtes onder elkaar. Tussen twee woorden staat het precies in het midden.
 - **Nooit het kernwoord schuin als accent** (21 dec 2026, Victors vraag: "een echte ai-tell. Zo
@@ -435,9 +439,10 @@ uitzonderingen staan daar met hun reden.
 - **Lijnen waar ze iets scheiden** (27 dec 2026, Victors vraag, een dag nadat er te veel weg waren):
   tussen de rijen van Ervaring, Opleidingen, KSA, stages en certificaten, de contactgegevens, de
   talen, de vaardigheden en tools, en boven elk vakje van "In één oogopslag". Zonder lijn las een
-  lijst van korte woorden als losse tekst en liep "In één oogopslag" op gsm in elkaar. Geen lijn waar
-  een opschrift, icoon of kaart het al opdeelt: het instellingenpaneel, de bevindingen, de troeven (samen op één vlak),
-  "Wat me drijft" (elk op een eigen vlak), de kaarten van de hub, de delen van de portfolio en de hoofdstukken van de thesispagina.
+  lijst van korte woorden als losse tekst en liep "In één oogopslag" op gsm in elkaar. Geen lijn
+  waar een opschrift, icoon of kaart het al opdeelt: het instellingenpaneel, de bevindingen, de
+  troeven (samen op één vlak), "Wat me drijft" (elk op een eigen vlak), de kaarten van de hub, de
+  delen van de portfolio en de hoofdstukken van de thesispagina.
 - **"In één oogopslag" op gsm** (27 dec 2026, Victor vond het rommelig): het nummer hangt links in
   een eigen kolom van 28 px, en label, feit, uitleg en citaat beginnen op dezelfde lijn. Eerst
   begon elk label elders, want "01" is smaller dan "02". Tussen de talen en het citaat staat geen
@@ -483,21 +488,22 @@ uitzonderingen staan daar met hun reden.
   label met een vlak of rand): gemeten van de bovenkant van de hoofdletters tot de onderlijn, met
   `text-box: trim-both cap alphabetic`. Een gewone regel houdt boven meer vrij dan onder, en dan
   zakte de tekst tot 1,3 px. Een nieuwe knop zet zijn tekst in een span en komt in die lijst
-  (`style.css`, "Knoppen", en `hub/style.css`); schuif nooit met `top` of `translate`. Van links naar
-  rechts geldt hetzelfde: op een grote knop is er voor de tekst evenveel ruimte als tot de pil (16 px),
-  ook als een rij op gsm de knoppen breder maakt.
+  (`style.css`, "Knoppen", en `hub/style.css`); schuif nooit met `top` of `translate`. Van links
+  naar rechts geldt hetzelfde: op een grote knop is er voor de tekst evenveel ruimte als tot de pil
+  (16 px), ook als een rij op gsm de knoppen breder maakt.
 - **Wanneer een knop anders mag zijn** (zelfde dag, Victors vraag: niet te streng, als het maar een
   vaste regel is): op een foto of zwevend over de pagina is hij glas ("Open het onderzoek", Naar
-  boven); in de menubalk en bij een keuze (de filters, de taal) heeft hij een dunne rand, en de gekozen
-  filter een rand van 2 px in het accent (de gekozen taal een zacht vlak, nooit een zwarte vulling); een kaart
-  die in haar geheel klikbaar is (de twee luiken), blijft een kaart en deelt enkel het verloop; een
-  kruisje is het toonvlak zonder pil. Iets anders komt er enkel bij met een regel die hier staat.
-- **Het verloop van een knop** loopt in één richting: in licht van diep naar het accent, in donker van
-  het accent naar licht, met grijze korrel erop. In het palet van de hero is een
-  knop volledig karmijn (28 dec 2026, Victors vraag): naar het goud toe werd het in licht bruin, en
-  met de korrel erop las dat als een groene hoek. Het staat stil. Geprobeerd en weg: een golf die door de knop schoof, drie zwervende
-  vlekken, een lichte vlek die de cursor volgde, en een effen vulling in de inktkleur (in licht bijna
-  zwart).
+  boven); in de menubalk en bij een keuze (de filters, de taal) heeft hij een dunne rand, en de
+  gekozen filter een rand van 2 px in het accent (de gekozen taal een zacht vlak, nooit een zwarte
+  vulling); een kaart die in haar geheel klikbaar is (de twee luiken), blijft een kaart en deelt
+  enkel het verloop; een kruisje is het toonvlak zonder pil. Iets anders komt er enkel bij met een
+  regel die hier staat.
+- **Het verloop van een knop** loopt in één richting: in licht van diep naar het accent, in donker
+  van het accent naar licht, met grijze korrel erop. In het palet van de hero is een knop volledig
+  karmijn (28 dec 2026, Victors vraag): naar het goud toe werd het in licht bruin, en met de korrel
+  erop las dat als een groene hoek. Het staat stil. Geprobeerd en weg: een golf die door de knop
+  schoof, drie zwervende vlekken, een lichte vlek die de cursor volgde, en een effen vulling in de
+  inktkleur (in licht bijna zwart).
 - **Twee knoppen naast elkaar, ook op gsm** (Victors vraag, nov 2026): onder elkaar oogde onaf.
   Onder 700 px delen ze de breedte naar hun tekst (opvulling 12 px); een te lang
   label loopt over twee regels en beide knoppen blijven even hoog. Kleinere letters worden te
@@ -537,48 +543,49 @@ uitzonderingen staan daar met hun reden.
 - **Paneel voor drukke blokken** (21 dec 2026, Victors keuze C uit drie, met de vraag om er een
   regel voor de hele site van te maken). Wordt een blok druk of onrustig (veel rijen met lijnen,
   trefwoorden en datums onder elkaar, of verschillende soorten inhoud naast elkaar), dan staat het
-  op een zacht paneel: een diepere tint van de grondkleur van het hoofdstuk (in licht een laagje
-  van 10 % van dezelfde toon, dieper en voller, in donker 18 % zwart, eerst 30: dat las bij
-  Ervaring als zwart). In licht was het eerst 5 % zwart, maar zwart op een bleke grond haalt er de
-  kleur uit: bij Ervaring las het als vies grijs in plaats van roze (Victor, 24 dec 2026). Nooit
-  een tint van het accent (Victors regel, dec 2026: bij Over mij gaf 6 % roze in het mintgroen een
-  grijsroze vlak dat er niet bij hoorde), hoeken `--r-l`, geen rand, en de bovenste en onderste
-  lijn vallen weg (css `.paneel`, onderaan `style.css`). Zo leest het blok als één geheel en
-  krijgt de rest lucht. Nu bij Ervaring (het blok van Gekkoo), Opleidingen (de drie diploma's, en
-  sinds 23 dec 2026 de zes kerncijfers van de masterproef: Victor vroeg waarom de masterproef
-  ontbrak. Eerst stond het hele opengeklapte deel op één paneel, maar dat ordende niets; hij koos
-  A uit drie, enkel de cijfers, het drukste deel. Niet gekozen: B, de hele rechterkolom (te hoog
-  en zwaar) en C, enkel de bevindingen (die hadden met hun lijnen al orde)) en Over mij (talen,
-  vaardigheden en tools). Sinds 27 dec 2026 ook de citaten onder "In één oogopslag". Sinds 28 dec 2026
-  ook de drie troeven bij Portfolio, samen op één vlak (Victors keuze uit drie). Drie losse blokken
-  zoals bij "Wat me drijft" gaven met de twee kaarten eronder vijf vakken, drie boven twee, zonder
-  gelijke randen. KSA Herentals blijft zonder, want dat is rustig genoeg. Niet
-  gekozen: "Adem" (enkel meer witruimte tussen de rijen; te weinig verschil) en "Tijdlijn" (een
-  verticale lijn met punten langs de rollen; voegde net meer lijnen toe).
+  op een zacht paneel: een diepere tint van de grondkleur van het hoofdstuk (in licht een laagje van
+  10 % van dezelfde toon, dieper en voller, in donker 18 % zwart, eerst 30: dat las bij Ervaring als
+  zwart). In licht was het eerst 5 % zwart, maar zwart op een bleke grond haalt er de kleur uit: bij
+  Ervaring las het als vies grijs in plaats van roze (Victor, 24 dec 2026). Nooit een tint van het
+  accent (Victors regel, dec 2026: bij Over mij gaf 6 % roze in het mintgroen een grijsroze vlak dat
+  er niet bij hoorde), hoeken `--r-l`, geen rand, en de bovenste en onderste lijn vallen weg (css
+  `.paneel`, onderaan `style.css`). Zo leest het blok als één geheel en krijgt de rest lucht. Nu bij
+  Ervaring (het blok van Gekkoo), Opleidingen (de drie diploma's, en sinds 23 dec 2026 de zes
+  kerncijfers van de masterproef: Victor vroeg waarom de masterproef ontbrak. Eerst stond het hele
+  opengeklapte deel op één paneel, maar dat ordende niets; hij koos A uit drie, enkel de cijfers,
+  het drukste deel. Niet gekozen: B, de hele rechterkolom (te hoog en zwaar) en C, enkel de
+  bevindingen (die hadden met hun lijnen al orde)) en Over mij (talen, vaardigheden en tools). Sinds
+  27 dec 2026 ook de citaten onder "In één oogopslag". Sinds 28 dec 2026 ook de drie troeven bij
+  Portfolio, samen op één vlak (Victors keuze uit drie). Drie losse blokken zoals bij "Wat me
+  drijft" gaven met de twee kaarten eronder vijf vakken, drie boven twee, zonder gelijke randen. KSA
+  Herentals blijft zonder, want dat is rustig genoeg. Niet gekozen: "Adem" (enkel meer witruimte
+  tussen de rijen; te weinig verschil) en "Tijdlijn" (een verticale lijn met punten langs de rollen;
+  voegde net meer lijnen toe).
 
 ## 6. Keuzes per onderdeel
 
 ### Hero
 
-- **De naam in glas, met de zon erdoor** (26 dec 2026, Victors keuze na een werkende demo): hij
-  vond dat de hero sterker kon en koos een heel grote naam, "op voorwaarde dat je mijn letters
-  het glass effect geeft, zodat de zon erdoor kan schijnen". "VICTOR VAN SANDE" vult nu de volle
-  breedte, met het portret ernaast; de zonsverduistering staat erachter en schijnt door halfmat
-  glas. Buiten de letters is de zon gedempt tot een warme gloed, anders vloeiden de sikkel en de
-  letters samen. Op een hoog scherm staat de tekst eronder in drie kolommen (inleiding, wat hij
-  zoekt, beschikbaarheid met regio en rol). Op een laag scherm (tot 779 px hoog, de meeste
-  laptops) past dat niet: daar staat de tekst rechts, even hoog als de naam, en staan de vier feiten
-  op één regel onder de naam (Victors keuze C; met de feiten in de rechterkolom stak de tekst zo'n
-  110 px boven "VICTOR" uit). Afgevallen: een kortere tekst (A, de persoonlijke zin viel weg) en de
-  drie kolommen van het hoge scherm (B, een kleine naam en een groot zwart vlak). Op gsm en tablet bleef de opbouw, met het glas en de zon erbij.
-  Niet gekozen: enkel de regel met de rol naar rechts (1), een naam zo hoog als de tekst in volle
-  letters (2), de naam op één regel met het portret ertussen (3), helder glas (A, "VAN" verdween
-  bijna in het zwart) en melkglas (C, lichter en beter leesbaar, mijn aanrader). Halfmat haalt in
-  het donkerste stuk zo'n 2,2 op 1; "Hoger contrast" in de instellingen geeft een volle naam.
-- **De zon in de hero heeft een eigen bestand** (27 dec 2026, Victor zag blokjes): de foto van 1600 px
-  en 77 KB volstond niet meer sinds de zon zo groot staat. `zon-hero` is 2576 px, uit zijn origineel,
-  met de vage lucht glad getrokken en een vleug korrel tegen strepen in het verloop; de sikkel zelf is
-  onaangeroerd.
+- **De naam in glas, met de zon erdoor** (26 dec 2026, Victors keuze na een werkende demo): hij vond
+  dat de hero sterker kon en koos een heel grote naam, "op voorwaarde dat je mijn letters het glass
+  effect geeft, zodat de zon erdoor kan schijnen". "VICTOR VAN SANDE" vult nu de volle breedte, met
+  het portret ernaast; de zonsverduistering staat erachter en schijnt door halfmat glas. Buiten de
+  letters is de zon gedempt tot een warme gloed, anders vloeiden de sikkel en de letters samen. Op
+  een hoog scherm staat de tekst eronder in drie kolommen (inleiding, wat hij zoekt, beschikbaarheid
+  met regio en rol). Op een laag scherm (tot 779 px hoog, de meeste laptops) past dat niet: daar
+  staat de tekst rechts, even hoog als de naam, en staan de vier feiten op één regel onder de naam
+  (Victors keuze C; met de feiten in de rechterkolom stak de tekst zo'n 110 px boven "VICTOR" uit).
+  Afgevallen: een kortere tekst (A, de persoonlijke zin viel weg) en de drie kolommen van het hoge
+  scherm (B, een kleine naam en een groot zwart vlak). Op gsm en tablet bleef de opbouw, met het
+  glas en de zon erbij. Niet gekozen: enkel de regel met de rol naar rechts (1), een naam zo hoog
+  als de tekst in volle letters (2), de naam op één regel met het portret ertussen (3), helder glas
+  (A, "VAN" verdween bijna in het zwart) en melkglas (C, lichter en beter leesbaar, mijn aanrader).
+  Halfmat haalt in het donkerste stuk zo'n 2,2 op 1; "Hoger contrast" in de instellingen geeft een
+  volle naam.
+- **De zon in de hero heeft een eigen bestand** (27 dec 2026, Victor zag blokjes): de foto van 1600
+  px en 77 KB volstond niet meer sinds de zon zo groot staat. `zon-hero` is 2576 px, uit zijn
+  origineel, met de vage lucht glad getrokken en een vleug korrel tegen strepen in het verloop; de
+  sikkel zelf is onaangeroerd.
 - **Elke kolom onder de naam opent in de titelletter** (26 dec 2026, Victors keuze C uit vier):
   "Ik schrijf, ontwerp en organiseer.", "Ik zoek een rol als" en "Voltijds beschikbaar"
   (`.hero-kop`), en op een hoog scherm staan de kolommen onder de V, de S en de D van de naam. Hij
@@ -587,20 +594,22 @@ uitzonderingen staan daar met hun reden.
   te bombastisch, dus staan ze in de gewone letter; de grote naam blijft.
 - **Op een lange gsm groeit de zon mee** (26 dec 2026): de hero vult er het scherm, en boven de zon
   bleef dan een zwart vlak (Victor zag het op zijn iPhone). Ze wordt nu tot een kwart groter en
-  schuift op naarmate er boven de naam meer plaats is (`--zh`, `--zt`), in het glas en erachter samen.
-  Dat opschuiven heeft een grens (28 dec 2026): op een smal en heel hoog venster stopte het beeld in
-  de letters voor de naam uit was, en was de onderste helft van "VAN SANDE" effen wit. De hero is
-  daar ook hoogstens 2,35 keer zo hoog als breed, anders bleef er enkel leeg zwart boven de zon.
-- **De letters hebben geen lichtrand** (28 dec 2026): Victor bleef er trapjes in zien. Een lijntje van
-  één pixel, hoe zwak ook, springt langs elke schuine kant tussen twee helderheden (gemeten: 26 %
-  uitschieter, zonder rand 1 %). Eerst lag de rand los achter de letter (dan leek de naam
-  "ongefocust"), daarna op het glas op 32 en op 11 %. Om toch niet vlak te ogen, krijgt elke regel een
-  zachte lichtval: 35 % melk bovenaan, 20 % onderaan (samen wat eerst effen 27 % was). Een
+  schuift op naarmate er boven de naam meer plaats is (`--zh`, `--zt`), in het glas en erachter
+  samen. Dat opschuiven heeft een grens (28 dec 2026): op een smal en heel hoog venster stopte het
+  beeld in de letters voor de naam uit was, en was de onderste helft van "VAN SANDE" effen wit. De
+  hero is daar ook hoogstens 2,35 keer zo hoog als breed, anders bleef er enkel leeg zwart boven de
+  zon.
+- **De letters hebben geen lichtrand** (28 dec 2026): Victor bleef er trapjes in zien. Een lijntje
+  van één pixel, hoe zwak ook, springt langs elke schuine kant tussen twee helderheden (gemeten: 26
+  % uitschieter, zonder rand 1 %). Eerst lag de rand los achter de letter (dan leek de naam
+  "ongefocust"), daarna op het glas op 32 en op 11 %. Om toch niet vlak te ogen, krijgt elke regel
+  een zachte lichtval: 35 % melk bovenaan, 20 % onderaan (samen wat eerst effen 27 % was). Een
   onscherpte van een halve pixel op de rand voegde niets toe.
 - **De zon schuift mee** (26 dec 2026, Victors keuze): terwijl je scrolt, zakt ze trager dan de
   pagina achter de letters. Ze beweegt enkel als de bezoeker scrolt, en niet bij minder beweging.
   Sinds 29 dec 2026 doet de browser dat zelf (`animation-timeline: scroll()`), want met een script
-  hakkelde het: dat liep altijd een beeld achter op het scrollen en liet telkens het hele blok hertekenen.
+  hakkelde het: dat liep altijd een beeld achter op het scrollen en liet telkens het hele blok
+  hertekenen.
 - **Bijna-wit onder en boven de hero** (26 dec 2026, Victors keuze): de grond van de hero in
   licht is `#fbf9f6` in plaats van beige `#fbebd8`. Door het glas werd de menubalk daarvan
   pastelgeel. Een bewuste uitzondering op "elke sectie haalt haar grond uit haar foto": zo is de
@@ -613,20 +622,20 @@ uitzonderingen staan daar met hun reden.
   tekst links ernaast op het zwart); Victor wou de tekst in de foto, niet ernaast. Ook niet
   gekozen: "Enkel de naam".
 - **Hero schermvullend** (23 dec 2026, Victors keuze B uit drie, na een vergelijking in 24
-  venstermaten; de opbouw binnen het kader is sinds 26 dec 2026 die van de naam in glas):
-  Victor wou dat het zwarte kader met de naam op elk scherm de volle ruimte
-  inneemt. Het loopt nu van rand tot rand, zonder hoeken, en is minstens zo hoog als het scherm
-  onder de menubalk min 56 px, zodat "In één oogopslag" nog net verschijnt en je ziet dat er meer
-  komt. Op gsm past alles tussen de twee balken (zie "Gsm"). Tussen 901 en 1180 px houdt een
-  staand venster variant D (de naam vult de breedte), en krijgt een liggend venster de opbouw van
-  de pc. Waar het niet past, loopt het kader door. Niet gekozen: A (schermhoog binnen de kolom, met rand en
-  hoeken) en C (de menubalk als donker glas over de foto: botst met de kleur achter het uur op de
-  iPhone). De staat ervoor is commit `51249e7`; terugzetten gaat sinds de opschoning van 25 dec
-  2026 met de hand, niet meer met een gewone `git revert`.
+  venstermaten; de opbouw binnen het kader is sinds 26 dec 2026 die van de naam in glas): Victor wou
+  dat het zwarte kader met de naam op elk scherm de volle ruimte inneemt. Het loopt nu van rand tot
+  rand, zonder hoeken, en is minstens zo hoog als het scherm onder de menubalk min 56 px, zodat "In
+  één oogopslag" nog net verschijnt en je ziet dat er meer komt. Op gsm past alles tussen de twee
+  balken (zie "Gsm"). Tussen 901 en 1180 px houdt een staand venster variant D (de naam vult de
+  breedte), en krijgt een liggend venster de opbouw van de pc. Waar het niet past, loopt het kader
+  door. Niet gekozen: A (schermhoog binnen de kolom, met rand en hoeken) en C (de menubalk als
+  donker glas over de foto: botst met de kleur achter het uur op de iPhone). De staat ervoor is
+  commit `51249e7`; terugzetten gaat sinds de opschoning van 25 dec 2026 met de hand, niet meer met
+  een gewone `git revert`.
 - **Gekkoo in een half venster over de hele breedte** (28 dec 2026, Victor vond het er "raar en
   crammed" uitzien): van 901 tot 1180 px stonden naam, knop, uitleg en foto in een kolom van 190 px.
-  Nu staat dat blok bovenaan het paneel, de foto links en de tekst rechts, met de rollen en de stages
-  eronder op de lijn van elke andere rij. Vanaf 1181 px blijft de kolom links.
+  Nu staat dat blok bovenaan het paneel, de foto links en de tekst rechts, met de rollen en de
+  stages eronder op de lijn van elke andere rij. Vanaf 1181 px blijft de kolom links.
 - **Hero in halve vensters: variant D** (nov 2026): grote naam die de breedte vult, tekst eronder
   in twee kolommen. Niet gekozen: A naast elkaar, B grote naam met tekst op 8 kolommen, C naam
   zoals voorheen met tekst in twee kolommen, E tekstblok rechts onder de naam, F naam op één regel
@@ -635,45 +644,47 @@ uitzonderingen staan daar met hun reden.
   al op de halve vensters (variant D): "VAN SANDE" is een kwart van de kolom breed, de portretpil
   groeit mee. Eerst stond de naam op 17vw met een maximum van 6rem en bleef rechts een lege
   strook.
-- **Opening "Het licht komt op"** (28 dec 2026, Victors keuzes in een proef; ervoor "Ontwikkelen" van
-  0,9 s, dat hij te gehaast vond: "een beetje tjak, tjak, tjak"). Een bewuste uitzondering op "niets
-  beweegt uit zichzelf". De pagina begint donker, de maan schuift voor de zon weg, en het licht valt
-  door de glazen letters. De nacht trekt overal tegelijk op. Daarna komen het portret, het menu en de
-  tekst op, de drie titels een kwart seconde voor wat eronder staat, en tekenen de icoontjes zich.
-  Klaar na 3 s; de naam is leesbaar na zo'n 1,2 s. De icoontjes
-  tekenen zich traag (1,5 s, bij Contact 2,1 s) en los van het opkomen van de tekst: Victor vindt dat een
-  mooie, rustige animatie die mag opvallen.
-  - Het logo wordt de naam (28 dec 2026, Victors idee): de V en het pilletje, met zijn portret erin en
-    zonder oranje gloed, komen samen met de eclips uit het donker. Het pilletje schuift uit tot de volle
-    portretpil en de letters komen tevoorschijn, gelijk met de maan: zelfde begin, duur en curve. Eerst
-    stond het logo een halve seconde alleen op zwart; dat vond Victor leeg en los van de eclips. Een
-    nieuwe eclips met het logo in de maan wees hij af: de eclips zelf blijft zoals ze is. Laden de
-    letters te traag om te meten, dan staat de naam er meteen.
+- **Opening "Het licht komt op"** (28 dec 2026, Victors keuzes in een proef; ervoor "Ontwikkelen"
+  van 0,9 s, dat hij te gehaast vond: "een beetje tjak, tjak, tjak"). Een bewuste uitzondering op
+  "niets beweegt uit zichzelf". De pagina begint donker, de maan schuift voor de zon weg, en het
+  licht valt door de glazen letters. De nacht trekt overal tegelijk op. Daarna komen het portret,
+  het menu en de tekst op, de drie titels een kwart seconde voor wat eronder staat, en tekenen de
+  icoontjes zich. Klaar na 3 s; de naam is leesbaar na zo'n 1,2 s. De icoontjes tekenen zich traag
+  (1,5 s, bij Contact 2,1 s) en los van het opkomen van de tekst: Victor vindt dat een mooie,
+  rustige animatie die mag opvallen.
+  - Het logo wordt de naam (28 dec 2026, Victors idee): de V en het pilletje, met zijn portret erin
+    en zonder oranje gloed, komen samen met de eclips uit het donker. Het pilletje schuift uit tot
+    de volle portretpil en de letters komen tevoorschijn, gelijk met de maan: zelfde begin, duur en
+    curve. Eerst stond het logo een halve seconde alleen op zwart; dat vond Victor leeg en los van
+    de eclips. Een nieuwe eclips met het logo in de maan wees hij af: de eclips zelf blijft zoals ze
+    is. Laden de letters te traag om te meten, dan staat de naam er meteen.
   - Afgewezen: een warme golf van licht die vanuit de zon over de pagina trok, een menubalk die via
     oranje naar wit ging, en elk onderdeel met een eigen beweging (een portret dat openschuift,
     tekst die omhoog komt). De balken worden gelijkmatig lichter, van begin tot einde.
-  - Ze houdt niemand tegen: de pagina scrolt meteen mee. Wie scrolt, tikt of een toets gebruikt, laat
-    het licht vier keer sneller opkomen vanaf waar het was, zonder sprong.
-  - Eén keer per bezoek (`cv-intro` in sessionStorage). Niet bij minder beweging of hoger contrast, bij
-    een link naar een sectie of een stuk, en voor wie van de hub of de portfolio komt.
-- **Ademen** (28 dec 2026, Victors keuzes in een proef met zeven effecten: "geen kermis"). Elk effect
-  antwoordt op het scrollen, kleurt niets anders en verschuift geen tekst:
+  - Ze houdt niemand tegen: de pagina scrolt meteen mee. Wie scrolt, tikt of een toets gebruikt,
+    laat het licht vier keer sneller opkomen vanaf waar het was, zonder sprong.
+  - Eén keer per bezoek (`cv-intro` in sessionStorage). Niet bij minder beweging of hoger contrast,
+    bij een link naar een sectie of een stuk, en voor wie van de hub of de portfolio komt.
+- **Ademen** (28 dec 2026, Victors keuzes in een proef met zeven effecten: "geen kermis"). Elk
+  effect antwoordt op het scrollen, kleurt niets anders en verschuift geen tekst:
   - **Diepte**: een grote foto schuift tot 7 % van haar hoogte trager dan de pagina, als achter een
     venster. Enkel boven 700 px, want op gsm is haar kader even hoog als de foto. De hero, de
     masterproef en Contact doen niet mee: daar staat tekst in de foto.
-  - **Pilletjes, iconen en talen**: de trefwoorden komen op zoals de naam in de opening
-    (29 dec 2026, Victors idee; eerst groeiden enkel de pilletjes): één pilletje loopt in 1,5 s over de
-    regel, in zijn spoor verschijnen de letters, en voor elk woord blijft er een staan. De regel onder
-    elk diploma ("Afgestudeerd met onderscheiding") doet hetzelfde, en de twee met onderscheiding glimmen
-    daarna één keer (`.glim`): een schuine lichtstreep loopt in 1,8 s over de letters,
-    met een heldere kern (wit in donker, helder blauwgroen in licht) en een voller accent eromheen. De
-    eerste versie was smaller en bleker, en mocht van Victor iets opvallender. Enkel daar, want anders valt het niet meer op. De vier
-    icoontjes bij Contact tekenen zich, en de taalbalkjes lopen in één stroom vol tot het behaalde
-    niveau. Eén keer per bezoek (`cv-opgekomen` in sessionStorage), als ze op driekwart van het scherm
-    staan of het scrollen stilvalt. Wat bij het laden al in beeld staat, blijft gewoon staan.
+  - **Pilletjes, iconen en talen**: de trefwoorden komen op zoals de naam in de opening (29 dec
+    2026, Victors idee; eerst groeiden enkel de pilletjes): één pilletje loopt in 1,5 s over de
+    regel, in zijn spoor verschijnen de letters, en voor elk woord blijft er een staan. De regel
+    onder elk diploma ("Afgestudeerd met onderscheiding") doet hetzelfde, en de twee met
+    onderscheiding glimmen daarna één keer (`.glim`): een schuine lichtstreep loopt in 1,8 s over de
+    letters, met een heldere kern (wit in donker, helder blauwgroen in licht) en een voller accent
+    eromheen. De eerste versie was smaller en bleker, en mocht van Victor iets opvallender. Enkel
+    daar, want anders valt het niet meer op. De vier icoontjes bij Contact tekenen zich, en de
+    taalbalkjes lopen in één stroom vol tot het behaalde niveau. Eén keer per bezoek (`cv-opgekomen`
+    in sessionStorage), als ze op driekwart van het scherm staan of het scrollen stilvalt. Wat bij
+    het laden al in beeld staat, blijft gewoon staan.
   - Niets hiervan bij minder beweging, op papier of in hoog contrast van Windows.
-  - Afgewezen in dezelfde proef: scheidingslijnen die zich trekken, een gloed die door de achtergrond
-    drijft, en licht dat over details of titels valt ("niet zo fan van licht op details").
+  - Afgewezen in dezelfde proef: scheidingslijnen die zich trekken, een gloed die door de
+    achtergrond drijft, en licht dat over details of titels valt ("niet zo fan van licht op
+    details").
 - **Geen knoppen in de hero** (24 dec 2026, Victors vraag): de naam, de regel eronder, de
   inleiding en wat hij zoekt, en verder niets. "Download/print CV" ging er op 22 dec 2026 al weg
   (met het briefje en het icoon in de menubalk was het te veel), "Bekijk mijn portfolio" en de
@@ -693,11 +704,11 @@ uitzonderingen staan daar met hun reden.
   (beide in goud).
 - **Huidige rol, beschikbaarheid en regio** staan op gsm en tablet onder de naam (Victors keuze C
   uit vier, nov 2026) en op de pc sinds 26 dec 2026 bij de andere tekst: Victor vroeg ze rechts,
-  zodat alles onderaan gelijk eindigt. Drie regels met een icoon, zonder data (zie hierboven). "Tot en
-  met 31 december" en "vanaf januari 2027" staan nog bij Ervaring, bij Contact en in de PDF's.
-  Op 25 dec niet gekozen voor de hero ("laat maar"):
-  een opgekuiste foto van de zon (dezelfde stand, als boog boven de naam, of met een warme gloed
-  in de grond) en de tekst uitgevuld of als blok even breed als de naam.
+  zodat alles onderaan gelijk eindigt. Drie regels met een icoon, zonder data (zie hierboven). "Tot
+  en met 31 december" en "vanaf januari 2027" staan nog bij Ervaring, bij Contact en in de PDF's. Op
+  25 dec niet gekozen voor de hero ("laat maar"): een opgekuiste foto van de zon (dezelfde stand,
+  als boog boven de naam, of met een warme gloed in de grond) en de tekst uitgevuld of als blok even
+  breed als de naam.
 - **Doelrollen, eerste versie** (B1, nov 2026): communicatiemedewerker, contentmarketeer of
   projectcoördinator, met als openingszin "Communicatie, content en projecten." (die verving
   "Communicatiewetenschapper.", een diploma en geen functie). Niet gekozen: communicatieadviseur,
@@ -744,13 +755,14 @@ uitzonderingen staan daar met hun reden.
   erboven, op de pc staan de streepjes rechts naast het citaat, want eronder bleef de helft van het
   vlak leeg. In licht krijgt dit vlak wat extra warmte: de grond is er bijna kleurloos, en met de
   gewone menging werd het grijs. Sinds 29 dec 2026 staat de naam onder het citaat in het huisrood
-  (`--g-acc2`) en is het gekozen streepje het verloop van het logo (Victors vraag: het blok oogde saai en
-  zwart-wit). Het verloop staat niet in de naam zelf: het goud haalt op het lichte vlak geen 3:1. Dit is een
-  bewuste uitzondering op de regel dat gewone tekst geen accent krijgt, enkel hier. Sinds dec 2026 zijn het er zes (Victors vraag), met een klikbaar streepje per citaat
-  (sinds 27 dec 2026 wisselen ze weer vanzelf, zie de tabel met bewegingen) en een heel subtiel pijltje aan weerszijden
-  (`.ess-pijl`, gedempt, zonder kader; Victors vraag). Streepjes en pijltjes halen wel 3:1 tegen
-  de grond, zoals elke knop (audit dec 2026: eerst 2,7 voor de pijltjes en 1,9 voor de streepjes
-  in licht).
+  (`--g-acc2`) en is het gekozen streepje het verloop van het logo (Victors vraag: het blok oogde
+  saai en zwart-wit). Het verloop staat niet in de naam zelf: het goud haalt op het lichte vlak geen
+  3:1. Dit is een bewuste uitzondering op de regel dat gewone tekst geen accent krijgt, enkel hier.
+  Sinds dec 2026 zijn het er zes (Victors vraag), met een klikbaar streepje per citaat (sinds 27 dec
+  2026 wisselen ze weer vanzelf, zie de tabel met bewegingen) en een heel subtiel pijltje aan
+  weerszijden (`.ess-pijl`, gedempt, zonder kader; Victors vraag). Streepjes en pijltjes halen wel
+  3:1 tegen de grond, zoals elke knop (audit dec 2026: eerst 2,7 voor de pijltjes en 1,9 voor de
+  streepjes in licht).
 - **De keuze van de citaten**: op wat een werkgever het meest zegt, afwisselend per persoon:
   Janssens (aanpakken, snel leren), De Vries (maturiteit en interpersoonlijke vaardigheden), De
   Bruijn (creatief en kritisch), De Vries (onderzoek, complexe informatie helder communiceren),
@@ -758,15 +770,16 @@ uitzonderingen staan daar met hun reden.
   hele zinnen. De zin over onderzoek liet Claude eerst weg (drie regels, dus meer lucht onder de
   kortere citaten); Victor wou hem er toch bij.
 - **De hoogte volgt het getoonde citaat** (24 dec 2026, Victors keuze A). De citaten liggen op
-  elkaar in één rastercel. Eerst lag de hoogte vast op die van het langste, zodat de knoppen
-  eronder niet versprongen; onder een kort citaat bleef op gsm zo'n 70 px leeg, wat Victor er
-  onafgewerkt vond. Nu staan de streepjes en pijltjes boven het citaat (op de pc ernaast) en volgt de hoogte zacht het citaat (`--ess-h`, main.js). De knoppen staan
-  zo altijd stil; enkel wat eronder staat schuift mee. Bij het vanzelf wisselen mag dat geen tekst zijn die iemand leest, dus dat gebeurt
-  enkel als de bovenkant en het midden van het vlak in beeld staan: eronder komt een foto. Het gekozen streepje staat in
-  de inktkleur en is dubbel zo dik (4 px tegen 2): in het accent verschilde het te weinig van de
-  andere (Victors opmerking, 1,5:1 in licht, nu 5:1; in donker 2,2:1, nu 3,8:1). Afgewezen: vaste
-  hoogte met het citaat verticaal in het midden (B), want de lege ruimte blijft dan, enkel
-  verdeeld.
+  elkaar in één rastercel. Eerst lag de hoogte vast op die van het langste, zodat de knoppen eronder
+  niet versprongen; onder een kort citaat bleef op gsm zo'n 70 px leeg, wat Victor er onafgewerkt
+  vond. Nu staan de streepjes en pijltjes boven het citaat (op de pc ernaast) en volgt de hoogte
+  zacht het citaat (`--ess-h`, main.js). De knoppen staan zo altijd stil; enkel wat eronder staat
+  schuift mee. Bij het vanzelf wisselen mag dat geen tekst zijn die iemand leest, dus dat gebeurt
+  enkel als de bovenkant en het midden van het vlak in beeld staan: eronder komt een foto. Het
+  gekozen streepje staat in de inktkleur en is dubbel zo dik (4 px tegen 2): in het accent
+  verschilde het te weinig van de andere (Victors opmerking, 1,5:1 in licht, nu 5:1; in donker
+  2,2:1, nu 3,8:1). Afgewezen: vaste hoogte met het citaat verticaal in het midden (B), want de lege
+  ruimte blijft dan, enkel verdeeld.
 
 ### Menubalk, instellingen en zwevende knoppen
 
@@ -808,9 +821,9 @@ uitzonderingen staan daar met hun reden.
   het hangt over de volle breedte vast aan de menubalk.
 - **Het instellingenpaneel zoomt niet mee** met de tekstgrootte (Victors vraag, nov 2026): zijn
   maten staan in px, zodat "-" en "+" bij snel klikken op hun plaats blijven. Eerst schoof het
-  plusje 8 à 9 px per stap op. Bij hover nemen "-", "+" en "CV als PDF" het accent van het hoofdstuk in
-  beeld, behalve in de hero: daar kleuren ze in het huisrood, zoals de schakelaars erboven (28 dec 2026,
-  Victors vraag; het goud van de hero werd er een mosterdbruin vlak).
+  plusje 8 à 9 px per stap op. Bij hover nemen "-", "+" en "CV als PDF" het accent van het hoofdstuk
+  in beeld, behalve in de hero: daar kleuren ze in het huisrood, zoals de schakelaars erboven (28
+  dec 2026, Victors vraag; het goud van de hero werd er een mosterdbruin vlak).
 - **Naar boven en terug naar het cv** (21 dec 2026, Victors vraag: "duidelijk maar stijlvol",
   "niet te hard storen"). Op het cv en de hub verschijnt rechtsonder een knop "Naar boven" zodra
   je anderhalve schermhoogte gescrold bent; op de hub staat links ook altijd "Terug naar mijn cv".
@@ -822,10 +835,11 @@ uitzonderingen staan daar met hun reden.
   vraag): het accent zelf haalde op de donkere knop nog geen 2 op 1, nu overal minstens 4,7. De toon
   volgt de achtergrond in beeld. Op de hub idem. Op gsm staan beide knoppen er sinds 24 dec 2026
   niet meer: daar is de balk onderaan (zie "Gsm").
-- **Zwevende knoppen tegen de rand van de inhoud** (Victors keuze 2, dec 2026, op cv en hub): op
-  een groot scherm stonden ze tegen de rand van het scherm, ver buiten het blikveld. Ze dragen ook
-  een tint dieper dan de achtergrond, in dezelfde kleur, zodat ze iets meer opvallen. Niet
-  gekozen: "Mijn cv" in de menubalk van de hub (1, later toch even gebouwd) en oplichten bij terug scrollen (3).
+- **Zwevende knoppen tegen de rand van de inhoud** (Victors keuze 2, dec 2026, op cv en hub): op een
+  groot scherm stonden ze tegen de rand van het scherm, ver buiten het blikveld. Ze dragen ook een
+  tint dieper dan de achtergrond, in dezelfde kleur, zodat ze iets meer opvallen. Niet gekozen:
+  "Mijn cv" in de menubalk van de hub (1, later toch even gebouwd) en oplichten bij terug scrollen
+  (3).
 - **Naar boven tijdens het uitglijden** (24 dec 2026, Victors vraag): op een iPhone stopt een tik
   tijdens het uitglijden van de pagina enkel het scrollen, zonder klik. De knop reageert daarom
   ook op het loslaten van de vinger (cv en hub).
@@ -888,11 +902,12 @@ uitzonderingen staan daar met hun reden.
   voorbeelden). Op een pc van 1440 × 900 ging de pagina van 6,6 naar 4,4 schermen. Eerst stonden
   dertien grote kaarten onder elkaar, per twee, met om de zoveel een brede. Toen openden vier
   projecten groot, en volgden de andere negen in een raster van drie, met een kleinere titel en
-  uitleg; sinds de stamboom erbij staat (28 dec 2026, 14 projecten) zijn er twee groot, de
-  stamboom (Victors vraag, in de plaats van Orbit) en Kwick Weather, en twaalf per drie. Geen enkele rij heeft een gat, ook niet na een filter of met een
-  project erbij: main.js kiest hoeveel kaarten groot staan. Het cv blijft de laatste kaart, nu
-  even groot als de rest. Tussen 761 en 900 px staat alles per twee, en sluit het cv over de volle
-  breedte af. Niet gekozen: B, één groot project en twaalf in een raster (4 schermen).
+  uitleg; sinds de stamboom erbij staat (28 dec 2026, 14 projecten) zijn er twee groot, de stamboom
+  (Victors vraag, in de plaats van Orbit) en Kwick Weather, en twaalf per drie. Geen enkele rij
+  heeft een gat, ook niet na een filter of met een project erbij: main.js kiest hoeveel kaarten
+  groot staan. Het cv blijft de laatste kaart, nu even groot als de rest. Tussen 761 en 900 px staat
+  alles per twee, en sluit het cv over de volle breedte af. Niet gekozen: B, één groot project en
+  twaalf in een raster (4 schermen).
 - **Het cv als laatste op de hub** (21 dec 2026, Victors vraag: "mega irrelevant om eerst te
   zetten"): wie op de hub komt, kent het cv al, dus de hub opent met andere projecten. De
   kaart van het cv sluit de lijst af als nummer 12, in de brede vorm (zo blijft het raster van
@@ -953,41 +968,42 @@ uitzonderingen staan daar met hun reden.
   (500) in het accent, dan de titel in de volle inkt, dan de school of de uitleg zacht, en als
   laatste het resultaat of de trefwoorden met een pilletje. "Afgestudeerd met onderscheiding"
   (`.honour`) kreeg daarom ook dat pilletje. De duur ("3 mnd", "7 jaar", `.row-dur`) staat onder of
-  naast de periode en blijft klein en zacht. Vergeleken op gsm en niet gekozen: de periode halfvet in
-  de inkt (vecht met de titel) en ook de duur in het accent (te veel gewicht voor bijzaak). De periode
-  zonder werk, de stages, de studentenjobs en de certificaten blijven zacht, want dat zijn bijzaken.
-  De PDF's volgen, behalve de ATS-versie, die geen kleur heeft.
+  naast de periode en blijft klein en zacht. Vergeleken op gsm en niet gekozen: de periode halfvet
+  in de inkt (vecht met de titel) en ook de duur in het accent (te veel gewicht voor bijzaak). De
+  periode zonder werk, de stages, de studentenjobs en de certificaten blijven zacht, want dat zijn
+  bijzaken. De PDF's volgen, behalve de ATS-versie, die geen kleur heeft.
 - **Logo's van organisaties** (27 dec 2026, Victors keuze B met het lichte van C): links onderaan
-  elke rij, op de lijn van "Bekijk diploma", het logo van de school in het accent van het hoofdstuk op
-  16 % (`.org-logo`, een masker met een svg uit `assets/logos/`). In hun eigen rood, zwart en oranje
-  botsten de drie. Enkel vanaf 901 px, want op gsm en tablet is er geen lege datumkolom. Niet gekozen:
-  A (vlak onder de duur, dan bleef eronder een gat) en C zelf (groot, trok meer aandacht dan de
-  tekst). Van KdG enkel de letters: de tekst ernaast was Engels. Een klik opent de exacte opleiding
-  van zijn diploma op de site van de school (Victors vraag, zelfde dag), en bij hover komt het logo
-  naar voren (80 %). Thomas More wijst naar Toegepaste Psychologie in het algemeen, niet naar de
-  afstudeerrichting (zijn vraag). Als hint staat het pijltje ↗ van elke link naar buiten ernaast, met dezelfde
-  hover (`.web-pijl`, ook zijn vraag). UAntwerpen heeft de pagina ook in het Engels (`data-href-en`), de andere twee niet.
-  Hernoemt een school haar pagina, dan breekt de link: kijk ze na bij een audit.
-  Sinds 28 dec 2026 staan ook de logo's van Gekkoo en KSA Herentals er (Victors vraag, "smaakvol en
-  subtiel"), volgens dezelfde regel: een logo sluit het blok van zijn organisatie af, links onderaan.
-  Bij Gekkoo is dat het vlak (onder de foto, in een half venster onder de tekst), bij KSA het
-  hoofdstuk, naast de zin over de lokalen. Beide zijn overgetekend uit Victors png's (één kleur, 3 en
-  4 KB) en linken naar hun site. Niet naast de naam: die staat er al groot, en dan las je ze twee keer.
-  Waar zo'n logo staat, is het de enige link naar die site (Victors vraag, zelfde dag): de tekstlinks
-  gekkoo.be, ksa.be en ksaherentals.be zijn daar weg, want dat stond dubbel. Op gsm en tablet staat er
-  geen logo, en blijven ze dus staan (`.zonder-logo`, `.met-logo`). Het pijltje heeft altijd dezelfde
-  kleur en dekking als het logo (`--ld`, Victors vraag): op 70 % viel het meer op dan het logo zelf.
+  elke rij, op de lijn van "Bekijk diploma", het logo van de school in het accent van het hoofdstuk
+  op 16 % (`.org-logo`, een masker met een svg uit `assets/logos/`). In hun eigen rood, zwart en
+  oranje botsten de drie. Enkel vanaf 901 px, want op gsm en tablet is er geen lege datumkolom. Niet
+  gekozen: A (vlak onder de duur, dan bleef eronder een gat) en C zelf (groot, trok meer aandacht
+  dan de tekst). Van KdG enkel de letters: de tekst ernaast was Engels. Een klik opent de exacte
+  opleiding van zijn diploma op de site van de school (Victors vraag, zelfde dag), en bij hover komt
+  het logo naar voren (80 %). Thomas More wijst naar Toegepaste Psychologie in het algemeen, niet
+  naar de afstudeerrichting (zijn vraag). Als hint staat het pijltje ↗ van elke link naar buiten
+  ernaast, met dezelfde hover (`.web-pijl`, ook zijn vraag). UAntwerpen heeft de pagina ook in het
+  Engels (`data-href-en`), de andere twee niet. Hernoemt een school haar pagina, dan breekt de link:
+  kijk ze na bij een audit. Sinds 28 dec 2026 staan ook de logo's van Gekkoo en KSA Herentals er
+  (Victors vraag, "smaakvol en subtiel"), volgens dezelfde regel: een logo sluit het blok van zijn
+  organisatie af, links onderaan. Bij Gekkoo is dat het vlak (onder de foto, in een half venster
+  onder de tekst), bij KSA het hoofdstuk, naast de zin over de lokalen. Beide zijn overgetekend uit
+  Victors png's (één kleur, 3 en 4 KB) en linken naar hun site. Niet naast de naam: die staat er al
+  groot, en dan las je ze twee keer. Waar zo'n logo staat, is het de enige link naar die site
+  (Victors vraag, zelfde dag): de tekstlinks gekkoo.be, ksa.be en ksaherentals.be zijn daar weg,
+  want dat stond dubbel. Op gsm en tablet staat er geen logo, en blijven ze dus staan
+  (`.zonder-logo`, `.met-logo`). Het pijltje heeft altijd dezelfde kleur en dekking als het logo
+  (`--ld`, Victors vraag): op 70 % viel het meer op dan het logo zelf.
 - **Het logo als glazen merkje op de grote foto's** (28 dec 2026, Victors vraag om een subtiel
-  watermerk): rechtsboven de V met het pilletje (`.frame::before` en `::after`), 26 px hoog, op gsm 19
-  en op de lijn van de tekst. Het vervaagt wat erachter zit, met één egale tint
-  van 26 % wit (29 dec 2026, Victors keuze; eerst een lichtval van 42 naar 16 %, maar die leek op een
-  donkere foto een vlekkerige gloed linksboven), zonder rand: eerst was er een van één pixel, en die gaf
-  trapjes in de V, net als bij de naam in de hero (Victor zag het). Een zachte gloed binnen de rand werd bij 26 px een dubbele
-  lijn. Hoe licht het glas is, staat in `--mk-l`: 1,1, en .78 op
-  de ramen van Antwerpen-Centraal, want in vol zonlicht tekent enkel donkerder glas zich af. Eerst
-  geprobeerd met helderheid 1,5 op 30 px: in de lichte luchten werd dat een vol wit logo. Niet in de
-  hero, waar naam en pil al groot staan, en niet op de kleine foto's, de galerij of de lichtbak. Het
-  Engelse label boven de masterproef is sindsdien "UAntwerp", anders raakte het op gsm het merkje.
+  watermerk): rechtsboven de V met het pilletje (`.frame::before` en `::after`), 26 px hoog, op gsm
+  19 en op de lijn van de tekst. Het vervaagt wat erachter zit, met één egale tint van 26 % wit (29
+  dec 2026, Victors keuze; eerst een lichtval van 42 naar 16 %, maar die leek op een donkere foto
+  een vlekkerige gloed linksboven), zonder rand: eerst was er een van één pixel, en die gaf trapjes
+  in de V, net als bij de naam in de hero (Victor zag het). Een zachte gloed binnen de rand werd bij
+  26 px een dubbele lijn. Hoe licht het glas is, staat in `--mk-l`: 1,1, en .78 op de ramen van
+  Antwerpen-Centraal, want in vol zonlicht tekent enkel donkerder glas zich af. Eerst geprobeerd met
+  helderheid 1,5 op 30 px: in de lichte luchten werd dat een vol wit logo. Niet in de hero, waar
+  naam en pil al groot staan, en niet op de kleine foto's, de galerij of de lichtbak. Het Engelse
+  label boven de masterproef is sindsdien "UAntwerp", anders raakte het op gsm het merkje.
 - **Referentieknop van Gekkoo naast de naam** (Victors vraag, nov 2026): op dezelfde lijn als
   "GEKKOO", rechts uitgelijnd op de rand van de foto eronder, zoals "Bekijk brevet". Zo hoort de
   referentie zichtbaar bij de werkgever, en valt er een rij weg.
@@ -1018,61 +1034,63 @@ uitzonderingen staan daar met hun reden.
 ### Masterproef
 
 - **Masterproef eerst ingeklapt, "Spiegeling"** (Victors keuze, nov 2026, uit drie voorstellen in
-  een proefpagina). Niet elke recruiter wil de masterproef lezen, en open nam ze 1100 px in op de
-  pc en 1370 op gsm; ingeklapt zo'n 400. Je ziet een strook van de foto met het MAS, met de titel
-  en zijn weerspiegeling in het water: een knipoog naar het gespiegelde MAS en naar misleiding. De
-  knop laat de foto groeien en de inhoud openvouwen. Niet gekozen: "Geredigeerd" (de kernbegrippen
-  weggelakt als in een vertrouwelijk dossier; sterk idee, maar het kan lezen alsof er iets
-  verborgen wordt) en "Fiche" (een catalogusfiche uit een kaartenbak in de typemachineletter;
-  ingeklapt het hoogst). **De weerspiegeling van de titel is weer weg** (Victor, nov 2026): een
-  gespiegelde, rimpelende titel is een modern effect dat niet past bij een site die verder strak,
-  gedempt en natuurlijk oogt. In de plaats staat onder de titel rustig het belangrijkste
-  resultaat in de broodletter (`.mp-onder`), met de steekproef erbij. Sinds 27 dec 2026 als zin in
-  gewone taal ("Wie media en overheid minder vertrouwt, gelooft vaak sterker in complotten"): de 33 %
-  verklaarde variantie zei een gewone lezer te weinig (Victors vraag), en staat nog bij de kerncijfers.
-  Het blijft een verband: schrijf er geen oorzaak van. De knipoog naar spiegeling zit nu enkel nog in de foto zelf.
-  Geen gespiegelde of rimpelende tekst meer voorstellen. Opengeklapt staat de titel van de
-  masterproef (`.thesis .sec-sub`) sinds 28 dec 2026 in de inktkleur, zoals elke ondertitel (eerst in het
-  accent), en de titel op de ingeklapte strook in het accent (Victors vraag, nov 2026; altijd de heldere tint #e8663c: de strook is in
-  beide versies donker). Die tint was tot 25 dec 2026 een lichter terracotta (#eb8762), dat Victor
-  "net niet mooi" vond: het las als zalmroze naast de diepe baksteen in de foto. Nu een dieper
-  steenrood (zijn keuze A uit drie; niet gekozen: het gele lamplicht uit de ramen, en een witte
-  titel met enkel het label in steenrood). Omdat het donkerder is, ligt er een tweede, zachte waas
-  over de strook, zodat het label leesbaar blijft. Het accent in de lichte versie en in de PDF's
-  bleef #a74221. In licht lag er eerst een verloop in de lichte grondkleur over de strook, wat een
-  melkwitte sluier gaf (Victor vond het te fel). Nu een donkere waas in beide versies, met lichte
-  titel (keuze A uit drie; niet gekozen: de grond die links overloopt in de foto, en donker glas
-  enkel achter de tekst). De knop op de foto is glas zoals de menubalk (Victors vraag): de
-  verloop verdrong er het glas, dus bij hover wordt het glas enkel iets helderder. Een bewuste
-  de regel voor een knop op een foto.
+  een proefpagina). Niet elke recruiter wil de masterproef lezen, en open nam ze 1100 px in op de pc
+  en 1370 op gsm; ingeklapt zo'n 400. Je ziet een strook van de foto met het MAS, met de titel en
+  zijn weerspiegeling in het water: een knipoog naar het gespiegelde MAS en naar misleiding. De knop
+  laat de foto groeien en de inhoud openvouwen. Niet gekozen: "Geredigeerd" (de kernbegrippen
+  weggelakt als in een vertrouwelijk dossier; sterk idee, maar het kan lezen alsof er iets verborgen
+  wordt) en "Fiche" (een catalogusfiche uit een kaartenbak in de typemachineletter; ingeklapt het
+  hoogst). **De weerspiegeling van de titel is weer weg** (Victor, nov 2026): een gespiegelde,
+  rimpelende titel is een modern effect dat niet past bij een site die verder strak, gedempt en
+  natuurlijk oogt. In de plaats staat onder de titel rustig het belangrijkste resultaat in de
+  broodletter (`.mp-onder`), met de steekproef erbij. Sinds 27 dec 2026 als zin in gewone taal ("Wie
+  media en overheid minder vertrouwt, gelooft vaak sterker in complotten"): de 33 % verklaarde
+  variantie zei een gewone lezer te weinig (Victors vraag), en staat nog bij de kerncijfers. Het
+  blijft een verband: schrijf er geen oorzaak van. De knipoog naar spiegeling zit nu enkel nog in de
+  foto zelf. Geen gespiegelde of rimpelende tekst meer voorstellen. Opengeklapt staat de titel van
+  de masterproef (`.thesis .sec-sub`) sinds 28 dec 2026 in de inktkleur, zoals elke ondertitel
+  (eerst in het accent), en de titel op de ingeklapte strook in het accent (Victors vraag, nov 2026;
+  altijd de heldere tint #e8663c: de strook is in beide versies donker). Die tint was tot 25 dec
+  2026 een lichter terracotta (#eb8762), dat Victor "net niet mooi" vond: het las als zalmroze naast
+  de diepe baksteen in de foto. Nu een dieper steenrood (zijn keuze A uit drie; niet gekozen: het
+  gele lamplicht uit de ramen, en een witte titel met enkel het label in steenrood). Omdat het
+  donkerder is, ligt er een tweede, zachte waas over de strook, zodat het label leesbaar blijft. Het
+  accent in de lichte versie en in de PDF's bleef #a74221. In licht lag er eerst een verloop in de
+  lichte grondkleur over de strook, wat een melkwitte sluier gaf (Victor vond het te fel). Nu een
+  donkere waas in beide versies, met lichte titel (keuze A uit drie; niet gekozen: de grond die
+  links overloopt in de foto, en donker glas enkel achter de tekst). De knop op de foto is glas
+  zoals de menubalk (Victors vraag): de verloop verdrong er het glas, dus bij hover wordt het glas
+  enkel iets helderder. Een bewuste de regel voor een knop op een foto.
 - **Pijltje van de masterproef onder de kaart** (dec 2026, Victors vraag): het pijltje dat naar
   beneden wijst, stond in de knop "Bekijk de masterproef" en las daar als deel van het label. Nu
   staat het los, in het midden net onder de kaart: zo wijst het aan dat de kaart openklapt, en een
   klik erop klapt ze ook open. De knop blijft. Geen beweging in rust (enkel het lint loopt
   vanzelf).
 - **Cijfers van de masterproef** (dec 2026, Victors vraag): "241 respondenten" en "18–65 jaar"
-  zeiden niets over de resultaten. Sinds 26 dec 2026 staat er 18–64 met "leeftijd van de
-  Vlaamse respondenten": met "jaar, Vlaanderen" was niet duidelijk over wie het ging (Victors vraag), en
-  18–65 was de grens om mee te doen, terwijl de oudste respondent 64 was (masterproef, bij figuur 13). Het label in
-  het opengeklapte deel is "Onderzoek · UAntwerpen" (zelfde dag, zijn vraag); op de dichte strook blijft het
-  "Masterproef", zodat duidelijk is wat er openklapt.
-  De knop op de foto volgt: "Bekijk het onderzoek" en "Sluit het onderzoek" (28 dec 2026; eerst "Klap het onderzoek dicht": beide
-  labels liggen op elkaar zodat de knop niet verspringt, en door het langere stond er rond het korte 32 px
-  lucht in plaats van 20. Houd ze dus even lang, ook in het Engels). In het opengeklapte deel staan nu eerst vier resultaten (33 %
-  verklaarde variantie, r = −.54, 4,5/5 en 4,2/5 uit de bijkomende stellingen) en daarna de
-  steekproef als context; wie openklapt, wil meer weten, dus zes cijfers mogen. De dichte strook
-  toont 33 % en 241. Op gsm staat elk cijfer op een eigen regel met het label ernaast.
+  zeiden niets over de resultaten. Sinds 26 dec 2026 staat er 18–64 met "leeftijd van de Vlaamse
+  respondenten": met "jaar, Vlaanderen" was niet duidelijk over wie het ging (Victors vraag), en
+  18–65 was de grens om mee te doen, terwijl de oudste respondent 64 was (masterproef, bij figuur
+  13). Het label in het opengeklapte deel is "Onderzoek · UAntwerpen" (zelfde dag, zijn vraag); op
+  de dichte strook blijft het "Masterproef", zodat duidelijk is wat er openklapt. De knop op de foto
+  volgt: "Bekijk het onderzoek" en "Sluit het onderzoek" (28 dec 2026; eerst "Klap het onderzoek
+  dicht": beide labels liggen op elkaar zodat de knop niet verspringt, en door het langere stond er
+  rond het korte 32 px lucht in plaats van 20. Houd ze dus even lang, ook in het Engels). In het
+  opengeklapte deel staan nu eerst vier resultaten (33 % verklaarde variantie, r = −.54, 4,5/5 en
+  4,2/5 uit de bijkomende stellingen) en daarna de steekproef als context; wie openklapt, wil meer
+  weten, dus zes cijfers mogen. De dichte strook toont 33 % en 241. Op gsm staat elk cijfer op een
+  eigen regel met het label ernaast.
 - **"Meer details" en de thesispagina** (26 dec 2026, Victors vraag): de knop heette "Lees de
   masterproef" en opende de PDF. Nu leidt ze naar de interactieve pagina (`hub/thesis/`), die mee in
   de stijl van het cv staat: dezelfde menubalk als de hub en de portfolio, het palet van dit
   hoofdstuk, de titel links en de tekst rechts. De PDF staat daar in de menubalk. Eigen aan die
-  pagina blijven de gelakte woorden die vrijkomen bij het lezen (de lak in de kleur van de letters, `currentColor`, anders schijnt het woord erdoor) en de markeerstift, die nu een
-  zachte tint is in plaats van een volle balk.
+  pagina blijven de gelakte woorden die vrijkomen bij het lezen (de lak in de kleur van de letters,
+  `currentColor`, anders schijnt het woord erdoor) en de markeerstift, die nu een zachte tint is in
+  plaats van een volle balk.
 - **Het vakje bij een begrip is helder glas** (27 dec 2026, Victor zag het glas niet): de grond dekt
   nog 46 % in licht en 58 % in donker (eerst 84), met een eigen filter (`--glas-vak`), want met die
-  van de menubalk bleef van tekst eronder niets over. Het steekt gerust buiten het uitklapdeel van de
-  masterproef uit, met zijn schaduw: dat deel knipte beide eerst af. Boven de foto dekt het in licht
-  84 %, anders staan er donkere letters op een donkere foto.
+  van de menubalk bleef van tekst eronder niets over. Het steekt gerust buiten het uitklapdeel van
+  de masterproef uit, met zijn schaduw: dat deel knipte beide eerst af. Boven de foto dekt het in
+  licht 84 %, anders staan er donkere letters op een donkere foto.
 - **Begrippen met uitleg** (26 dec 2026, Victors vraag): "post-truth samenleving" heeft een
   stippellijn in het accent en toont bij hover, een tik of Enter een vakje met de definitie. Het
   vakje volgt het briefje bij de downloadknop (zelfde glas, hoeken en openvouwen), zodat de site één
@@ -1093,12 +1111,13 @@ uitzonderingen staan daar met hun reden.
 
 ### Over mij
 
-- **Correcte informatie als drijfveer** (dec 2026, Victors vraag): de interesse achter het
-  onderwerp van de masterproef (correct geïnformeerd zijn, misinformatie herkennen en tegengaan)
-  staat als vierde kaart onder "Wat me drijft" en als slotzin bij de inleiding van de masterproef.
-  "Wat me drijft" heeft daardoor vier kaarten: op de pc naast elkaar, tot 1180 px twee keer twee,
-  op gsm een strook om te vegen. Elk staat op een eigen vlak, op elk scherm (28 dec 2026, Victor vond het
-  raar): op 26 dec ging de lijn erboven weg, en op de pc zweefde de tekst sindsdien los op de grond. In de PDF's staat ze als zin in het profiel.
+- **Correcte informatie als drijfveer** (dec 2026, Victors vraag): de interesse achter het onderwerp
+  van de masterproef (correct geïnformeerd zijn, misinformatie herkennen en tegengaan) staat als
+  vierde kaart onder "Wat me drijft" en als slotzin bij de inleiding van de masterproef. "Wat me
+  drijft" heeft daardoor vier kaarten: op de pc naast elkaar, tot 1180 px twee keer twee, op gsm een
+  strook om te vegen. Elk staat op een eigen vlak, op elk scherm (28 dec 2026, Victor vond het
+  raar): op 26 dec ging de lijn erboven weg, en op de pc zweefde de tekst sindsdien los op de grond.
+  In de PDF's staat ze als zin in het profiel.
 - **Taalniveaus: zes blokjes, variant B4** (nov 2026): de dunne lat met streepjes vond Victor
   saai. Uit zes voorstellen en vijf varianten op de zes blokjes koos hij B4: behaalde blokjes in
   een verloop van diep naar helder accent, de rest als omtrek. Niet gekozen: letterladder,
@@ -1107,10 +1126,10 @@ uitzonderingen staan daar met hun reden.
   kolommen op dezelfde lijn, de laatste tool op de hoogte van de blokjes van Frans. Is de linkse
   kolom de langste, dan zakken de tools; is het de rechtse, dan krijgen de drie talen elk evenveel
   extra lucht. Tussen vaardigheden en tools blijft minstens 32 px.
-- **Tools als lijst, ook op de pc** (24 dec 2026, Victors akkoord op een voorbeeld):
-  twee kolommen zoals de vaardigheden erboven, sinds 26 dec 2026 zonder lijnen. Eerst waren het vakjes van ongelijke breedte op
-  twee rafelige rijen, met een gat erboven. Op gsm stond ze al zo. In de PDF's blijven het vakjes
-  op drie volle rijen (zie hoofdstuk 8): voor een lijst is de zijkolom te vol.
+- **Tools als lijst, ook op de pc** (24 dec 2026, Victors akkoord op een voorbeeld): twee kolommen
+  zoals de vaardigheden erboven, sinds 26 dec 2026 zonder lijnen. Eerst waren het vakjes van
+  ongelijke breedte op twee rafelige rijen, met een gat erboven. Op gsm stond ze al zo. In de PDF's
+  blijven het vakjes op drie volle rijen (zie hoofdstuk 8): voor een lijst is de zijkolom te vol.
 - **Fotogalerij als contactblad** (23 dec 2026, Victors keuze A uit drie): de lenticulaire
   carrousel oogte als een glimmend speelkaartje naast de rustige rest, en sneed alle 37 foto's bij
   tot dezelfde staande kaart, terwijl 19 ervan liggend zijn. Nu rijen van gelijke hoogte, elke
@@ -1218,30 +1237,30 @@ uitzonderingen staan daar met hun reden.
   fotogalerij en de lichtbak blijft het bijschrift ook: daar gaat het net om de foto's. Niet
   opnieuw voorstellen.
 - **Een voorproef tijdens het laden** (28 dec 2026, Victors keuze C uit drie): waar een foto nog
-  laadt, staat een wazig beeldje van diezelfde foto, dat in 0,45 s scherp wordt. Zo is er nooit een leeg
-  vlak, en het past bij het scherpstellen uit zijn visitekaartje. Voor de grote foto's, Gekkoo en de
-  fotogalerij. Niet gekozen: A, een leeg vlak met het logo, en B, een vlak met een icoon.
+  laadt, staat een wazig beeldje van diezelfde foto, dat in 0,45 s scherp wordt. Zo is er nooit een
+  leeg vlak, en het past bij het scherpstellen uit zijn visitekaartje. Voor de grote foto's, Gekkoo
+  en de fotogalerij. Niet gekozen: A, een leeg vlak met het logo, en B, een vlak met een icoon.
 - **De galerij laadt in de rijen de webp van 1080 px**, ook op de pc (zelfde dag, Victors akkoord):
-  65 % lichter voor wat eerst in beeld komt. Een foto staat er hoogstens 373 px breed, dus ook op een
-  scherm met dubbele pixels gaat er niets verloren. De lichtbak toont het origineel.
+  65 % lichter voor wat eerst in beeld komt. Een foto staat er hoogstens 373 px breed, dus ook op
+  een scherm met dubbele pixels gaat er niets verloren. De lichtbak toont het origineel.
 - **Geen lichtere fotoformaten** (E4): AVIF zou de foto's voor de pc 41 % lichter maken, maar is
   verlieslatend, en Victor wil nooit kwaliteitsverlies. De pc krijgt de originele jpg's; de gsm
   houdt zijn webp van 1080 px.
 
 ### Icoon en 404
 
-- **Favicon: V met de pil** (nov 2026, Victors keuze F uit zes richtingen): de V in de inktkleur
-  met de pil uit de hero, gevuld met karmijn en goud. Niet gekozen: het oude "VVS" in de
-  zonsverduistering, V in verloop, de sikkel, "VVS" in inkt, een V in de typemachineletter.
-  Op het beginscherm van een gsm staat het logo groot, op de helft van de tegel (28 dec 2026, eerst 38 %);
+- **Favicon: V met de pil** (nov 2026, Victors keuze F uit zes richtingen): de V in de inktkleur met
+  de pil uit de hero, gevuld met karmijn en goud. Niet gekozen: het oude "VVS" in de
+  zonsverduistering, V in verloop, de sikkel, "VVS" in inkt, een V in de typemachineletter. Op het
+  beginscherm van een gsm staat het logo groot, op de helft van de tegel (28 dec 2026, eerst 38 %);
   op Android iets kleiner, want daar wordt het een cirkel.
-- **404 in de foto** (28 dec 2026, Victors keuze C uit drie): de dalmatiër als spook, voor een pagina
-  die niet bestaat, met "404" groot in de inktkleur ernaast. Op een breed scherm staat de foto rechts,
-  van boven tot onder; op een staand scherm bovenaan, met de tekst eronder. De grond is de kleur van
-  de rand van de foto (`#0c0a09`), zodat je niet ziet waar ze begint. Daarom is de pagina altijd
-  donker, ook in de lichte versie, zoals de hero. De naam met het logo staat links bovenaan, even
-  groot als in de menubalk (Victors vraag). Enkel "Terug naar home" als knop. Niet gekozen: de pil met
-  het spook naast het cijfer, en de pil als nul.
+- **404 in de foto** (28 dec 2026, Victors keuze C uit drie): de dalmatiër als spook, voor een
+  pagina die niet bestaat, met "404" groot in de inktkleur ernaast. Op een breed scherm staat de
+  foto rechts, van boven tot onder; op een staand scherm bovenaan, met de tekst eronder. De grond is
+  de kleur van de rand van de foto (`#0c0a09`), zodat je niet ziet waar ze begint. Daarom is de
+  pagina altijd donker, ook in de lichte versie, zoals de hero. De naam met het logo staat links
+  bovenaan, even groot als in de menubalk (Victors vraag). Enkel "Terug naar home" als knop. Niet
+  gekozen: de pil met het spook naast het cijfer, en de pil als nul.
 
 ## 7. Gsm: zo kort mogelijk
 
@@ -1264,11 +1283,11 @@ de pc veranderde niets (vergeleken op vijf breedtes).
 - **Talen, vaardigheden en tools achter drie tabjes**, in een vlak dat altijd even hoog blijft. Elk
   tabje is zo breed als zijn woord met overal evenveel lucht (27 dec 2026): in drie gelijke vakken
   raakte "Vaardigheden" bijna de rand, en dat voelde krap. Geen rand errond, want dat was het derde
-  kader in elkaar. Bij een tik is alles één beweging van 0,34 s (28 dec 2026, Victor vond het stroef):
-  het vlak glijdt, een woord kleurt net waar het vlak passeert, en de ene lijst vaagt uit net voor de
-  andere opkomt. Alle drie de woorden zijn even dik, want een sprong naar vet liep voor op het vlak.
-  Vaardigheden en tools zijn lijsten met lijnen, zoals op de pc. In de proef waren het losse
-  vakjes van ongelijke breedte: "Vaardigheden blokjes zien er ook wat onafgewerkt uit".
+  kader in elkaar. Bij een tik is alles één beweging van 0,34 s (28 dec 2026, Victor vond het
+  stroef): het vlak glijdt, een woord kleurt net waar het vlak passeert, en de ene lijst vaagt uit
+  net voor de andere opkomt. Alle drie de woorden zijn even dik, want een sprong naar vet liep voor
+  op het vlak. Vaardigheden en tools zijn lijsten met lijnen, zoals op de pc. In de proef waren het
+  losse vakjes van ongelijke breedte: "Vaardigheden blokjes zien er ook wat onafgewerkt uit".
 - **Vegen** door de drie troeven en Wat me drijft. De volgende kaart steekt altijd uit, en wat
   uitsteekt vervaagt naar de rand toe (26 dec 2026, Victors vraag: subtiel laten zien dat je kunt
   scrollen). De rand komt helder op als je het einde nadert, en links vervaagt enkel de marge: de
@@ -1438,10 +1457,10 @@ de pc veranderde niets (vergeleken op vijf breedtes).
 ### Een knop toevoegen
 
 - Kies groot of klein (zie "Twee soorten knoppen"). Groot: `<a class="btn"><span>tekst</span><svg
-  class="btn-ico">…</svg></a>`, met de vertaalsleutel op de span en een icoon op een raster van 24 met
-  een lijn van 2 (1,5 px op ware grootte); gaat hij terug, dan `btn-terug` en het icoon vooraan. Op de
-  hub, de portfolio en de thesis heten dezelfde klassen `knop`, `knop-ico` en `knop-terug`. Klein:
-  `.doc-btn`. Een nieuwe klasse voor een kleine knop komt in de lijsten onder "Knoppen" in
+  class="btn-ico">…</svg></a>`, met de vertaalsleutel op de span en een icoon op een raster van 24
+  met een lijn van 2 (1,5 px op ware grootte); gaat hij terug, dan `btn-terug` en het icoon vooraan.
+  Op de hub, de portfolio en de thesis heten dezelfde klassen `knop`, `knop-ico` en `knop-terug`.
+  Klein: `.doc-btn`. Een nieuwe klasse voor een kleine knop komt in de lijsten onder "Knoppen" in
   `style.css`.
 - Een knop met enkel een icoon krijgt een `aria-label` in beide talen (`I18N.enAria`).
 - Minstens 44 px raakvlak.
@@ -1487,8 +1506,8 @@ Kort bewaard, zodat het niet opnieuw voorgesteld wordt. De code staat in de gesc
   `portfolio/`.
 - **Glaslens over de foto's** (nov 2026): "te extra". Vervangen door de rustige gradering.
 - **Tech Text en de "aanslag van de typemachine" bij hover over de naam** (tot dec 2026).
-- **Vier openingen**, telkens te traag, te druk of te gehaast bevonden. Stel er geen nieuwe voor en maak
-  "Het licht komt op" (hoofdstuk 6) niet langer.
+- **Vier openingen**, telkens te traag, te druk of te gehaast bevonden. Stel er geen nieuwe voor en
+  maak "Het licht komt op" (hoofdstuk 6) niet langer.
   1. *Het vel papier* (nov 2026): de naam werd zo'n 3,8 s getypt op een vel, met "portfolio/cv"
      eronder en een keuze licht of donker, en je veegde, klikte of tikte het weg. Daarna volgde
      nog 1,45 s intro. Victor bevestigde het eerst (D6), maar veel bezoekers vonden het te traag.
@@ -1504,8 +1523,8 @@ Kort bewaard, zodat het niet opnieuw voorgesteld wordt. De code staat in de gesc
      ging met een eclips over in de site. Weg omdat een intro tussen een recruiter en het cv
      staat. Hij leeft verder als stuk in de portfolio. De typemachine en het vel niet opnieuw
      voorstellen, tenzij Victor erom vraagt.
-  4. *Ontwikkelen* (24 tot 28 dec 2026, 0,9 s): de foto kwam uit het donker, de naam stelde scherp en de
-     tekst kwam 6 px omhoog. Te kort op elkaar: "alsof er niet echt over is nagedacht".
+  4. *Ontwikkelen* (24 tot 28 dec 2026, 0,9 s): de foto kwam uit het donker, de naam stelde scherp
+     en de tekst kwam 6 px omhoog. Te kort op elkaar: "alsof er niet echt over is nagedacht".
 - **Geen compacte versie meer** (24 dec 2026, Victors vraag: "overbodig" en "bloat"). Van nov tot
   dec 2026 kon je de hele site ook lezen als een stapel van acht kaarten die je omdraaide, naar de
   Scroll Stack van React Bits Pro, via een link in de hero en een schakelaar in de instellingen.

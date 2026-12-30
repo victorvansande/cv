@@ -9,13 +9,13 @@
   /* zoals in style.css van het cv, voor het vakje bij een begrip */
   --sch-zweef: 0 24px 48px -16px rgb(0 0 0 / .6); --ease-glij: cubic-bezier(.32, .72, 0, 1); --ease-hover: cubic-bezier(.2, 0, 0, 1);
   --bg: #161923; --bg-2: #1e2331; --ink: #e8edf2; --soft: #bfc8d1; --dim: #8d98a4; --line: #2e3543;
-  --goud: #a7bccd; --karmijn: #7f9bb3; --acc: #a7bccd;
+  --goud: #a7bccd; --acc: #a7bccd;
   --verloop: linear-gradient(100deg, #7f9bb3, #c3d3df);
   --vlak: rgb(0 0 0 / .18);
 }
 :root[data-mode="light"] {
   --bg: #e0ebf8; --bg-2: #d3e0ef; --ink: #141a21; --soft: #46505b; --dim: #56616c; --line: #c3d2e1;
-  --goud: #3a546a; --karmijn: #3a546a; --acc: #3a546a;
+  --goud: #3a546a; --acc: #3a546a;
   --verloop: linear-gradient(100deg, #2f485d, #5d7f9b);
   --vlak: rgb(0 0 0 / .05);
 }

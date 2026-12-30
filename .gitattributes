@@ -1,0 +1,4 @@
+# In de repo en in elke werkmap staan regeleinden op LF, ook op Windows. Zo wisselt een
+# bestand nooit in zijn geheel van regeleinden.
+* text=auto eol=lf
+*.pdf binary

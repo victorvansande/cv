@@ -29,7 +29,7 @@ Live: <https://victorvansande.be/>, <https://victorvansande.be/portfolio/> en
 | `fonts/` | De lettertypes, zelf gehost en gedeeld door de drie pagina's |
 | `404.html` | De foutpagina in dezelfde stijl |
 | `over.html`, `opleiding.html`, `ervaring.html`, `contact.html` | Sturen oude adressen door naar de juiste sectie |
-| `manifest.webmanifest`, `robots.txt`, `CNAME`, `bijgewerkt.json` | Het app-icoon, de regels voor zoekmachines, het domein en de maand van de laatste aanpassing |
+| `manifest.webmanifest`, `favicon.ico`, `robots.txt`, `CNAME`, `bijgewerkt.json` | Het app-icoon, het icoon in het tabblad, de regels voor zoekmachines, het domein en de maand van de laatste aanpassing |
 
 ### Enkel in de repo
 
@@ -42,7 +42,7 @@ Live: <https://victorvansande.be/>, <https://victorvansande.be/portfolio/> en
 | `assets/originelen/` | De onbewerkte diplomascans; op de site staan afgeschermde versies |
 | `v1/` | De vorige versie van de site, ongewijzigd bewaard |
 | `CLAUDE.md`, `ONTWERP.md`, `SCHRIJFSTIJL.md` | De werkafspraken en technische valkuilen, het regelboek van het ontwerp en de schrijfstijl |
-| `.claude/` | Vaardigheden voor Claude: solliciteren, een audit en een controle van de interface |
+| `.claude/` | Vaardigheden voor Claude: solliciteren, een audit en een controle van de interface (die laatste is overgenomen; `skills-lock.json` onthoudt van waar), en `launch.json` voor de lokale server |
 
 ## Lokaal bekijken
 

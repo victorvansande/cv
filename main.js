@@ -5,12 +5,13 @@
    leesbaar. Wat hier staat, voegt enkel iets toe. In deze volgorde:
    - gedeelde hulpjes
    - menu, titels die hun kolom vullen, de hero (hoogte, portret in een pil)
+   - foto's: kleur in het midden, diepte; wat één keer opkomt als je erbij komt
    - referenties, mailkeuze, de achtergrond die verkleurt
    - taal, adressen, instellingen, het briefje bij de downloadknop
    - duur bij periodes, "Laatst bijgewerkt", licht en donker
    - naar boven, het hoofdstuk in beeld, foto's die nog laden of niet laden
    - lichtbak, fotogalerij, masterproef, citaten
-   - labels bij de icoonknoppen, links naar een app, de downloadknop
+   - labels bij de icoonknoppen, links naar een app, de downloadknop, de opening
    Wat enkel op gsm geldt, staat in gsm.js; wat het cv met de hub en de portfolio
    deelt, in overgang.js; het lint onder Contact in lint.js.
    ============================================================ */

@@ -122,9 +122,11 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 | `bronnen/`, `tools/` | wat enkel dient om iets te maken of na te kijken, niet op de site |
 | `v1/` | het archief, niet op de site |
 
-- **De scripts, in laadvolgorde.** `overgang.js` staat als gewoon script in de kop en is gedeeld
-  met de hub en de portfolio; daarna, met `defer`: `i18n.js` (Engelse teksten), `afbreken.js`
-  (lange woorden, ook op de hub en de portfolio), `gsm.js` (de korte versie), `main.js`, `lint.js` en `voorproef.js` (wazige beeldjes tijdens het laden). Elk begint met een inhoudstafel of een korte uitleg.
+- **De scripts, in laadvolgorde.** `overgang.js` staat als gewoon script in de kop en is gedeeld met
+  de hub en de portfolio; daarna, met `defer`: `i18n.js` (Engelse teksten), `afbreken.js` (lange
+  woorden, ook op de hub en de portfolio), `gsm.js` (de korte versie), `main.js`, `lint.js` en
+  `voorproef.js` (wazige beeldjes tijdens het laden). Elk begint met een inhoudstafel of een korte
+  uitleg.
 - **Wat meer dan één pagina nodig heeft, staat in `window.gedeeld`** (`overgang.js`, sinds 25 dec
   2026): `KORT` en `LIGGEND` (de voorwaarde voor gsm), `webkit`, `geenBeweging()`, `zetAdres()` en
   `tikMeteen()`. Eerst stonden die drie of vier keer uitgeschreven. Zet een nieuwe hulp die ook de
@@ -141,16 +143,15 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   lijst; wie een bestand toevoegt dat de site nodig heeft, kijkt na dat het er niet onder valt.
   Getest met Jekyll 3.10 (de versie van GitHub Pages): de site zelf komt er byte voor byte
   ongewijzigd uit.
-- **Lettertypes zelf gehost** (sinds nov 2026, review A3): `fonts/fonts.css` met woff2-bestanden
-  uit de npm-pakketten van Fontsource (latin en latin-ext), licentie SIL OFL 1.1 in de map.
-  Geladen door `index.html`, `hub/index.html` en `portfolio/index.html` (met een preload voor Big
-  Shoulders 800 en Familjen 400), `404.html` (pad vanaf de root) en alles in `bronnen/`. Enkel de
-  demo's van Slaap en de Fitness hub hebben eigen lettertypes. Geen verkeer meer naar Google Fonts. De
-  pijltjes (→ ← ↗ ↑ ↓ ↔) staan niet in het lettertype en zijn zelf getekend: `python3
-  tools/pijlen.py` zet ze als data in `fonts.css`, per dikte apart (28 dec 2026). Een nieuw
-  gewicht of lettertype: het bestand uit het Fontsource-pakket in `fonts/` zetten en een
-  `@font-face` in `fonts.css` toevoegen (de unicode-range staat in de css van het pakket per
-  gewicht).
+- **Lettertypes zelf gehost** (sinds nov 2026, review A3): `fonts/fonts.css` met woff2-bestanden uit
+  de npm-pakketten van Fontsource (latin en latin-ext), licentie SIL OFL 1.1 in de map. Geladen door
+  `index.html`, `hub/index.html` en `portfolio/index.html` (met een preload voor Big Shoulders 800
+  en Familjen 400), `404.html` (pad vanaf de root) en alles in `bronnen/`. Enkel de demo's van Slaap
+  en de Fitness hub hebben eigen lettertypes. Geen verkeer meer naar Google Fonts. De pijltjes (→ ←
+  ↗ ↑ ↓ ↔) staan niet in het lettertype en zijn zelf getekend: `python3 tools/pijlen.py` zet ze als
+  data in `fonts.css`, per dikte apart (28 dec 2026). Een nieuw gewicht of lettertype: het bestand
+  uit het Fontsource-pakket in `fonts/` zetten en een `@font-face` in `fonts.css` toevoegen (de
+  unicode-range staat in de css van het pakket per gewicht).
 - **Diplomascans** (sinds nov 2026, review A2): de site toont afgeschermde versies als PNG
   (`assets/diploma-*.png`): geboortedatum, geboorteplaats en handtekeningen zijn vervaagd, verder
   is geen pixel veranderd. PNG omdat Victor nooit kwaliteitsverlies wil (geen nieuwe
@@ -160,9 +161,9 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   `assets/`, en de Engelse beschrijving in `I18N.enAlt` op de naam van de PNG.
 - **Vorige versie**: `v1/` is de site van voor de herwerking, enkel nog in de repo (nov 2026,
   Victors vraag; uitgesloten in `_config.yml`). Niet meer aanpassen, enkel bewaren.
-- **Regeleinden**: in de repo staat alles op LF. Op Victors Windows-machine staat `main.js` in de
-  werkmap op CRLF, in de cloud is alles LF. Bij vervangingen met scripts rekening mee houden, en
-  nooit bestanden in hun geheel van regeleinden laten wisselen.
+- **Regeleinden**: overal LF, ook op Windows; `.gitattributes` dwingt dat af (30 dec 2026). In een
+  oudere werkmap op Victors Windows-machine kan `main.js` nog op CRLF staan, tot git het bestand
+  opnieuw uitcheckt. Laat een bestand nooit in zijn geheel van regeleinden wisselen.
 - **Codecommentaar** is in het Nederlands en legt vaak uit *waarom* iets zo gebouwd is. Lees het
   voor je iets "opruimt".
 
@@ -179,16 +180,17 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   instellingenpaneel (een `label` over de hele rij), licht/donker en week/maand in de
   slaapanalyse. Een keuze uit drie of meer (de filters van de hub, de tabjes bij Over mij) is geen
   schakelaar: daar kies je wat je aantikt.
-- **Welke taal een bezoeker krijgt** (dec 2026, Victors akkoord): eerst `?lang=en` of `?lang=nl`
-  in het adres (en dan onthouden), dan zijn eerdere keuze (`cv-lang`), dan de browser. Een browser
+- **Welke taal een bezoeker krijgt** (dec 2026, Victors akkoord): eerst `?lang=en` of `?lang=nl` in
+  het adres (en dan onthouden), dan zijn eerdere keuze (`cv-lang`), dan de browser. Een browser
   zonder Nederlands krijgt Engels, behalve een Engelse browser in de tijdzone van Brussel of
-  Amsterdam: veel Vlamingen hebben hun computer in het Engels. De functie staat vijf keer, inline
-  in de kop van `index.html`, `hub/index.html`, `portfolio/index.html`, `hub/thesis/index.html` en
-  `404.html`, want ze moet voor de eerste paint klaar zijn: samen aanpassen. `applyLang(lang, bewaar)` bewaart enkel een
-  eigen keuze (`bewaar`), nooit een taal die uit de browser volgt. In het Engels blijft de tekst
-  onzichtbaar (`.wacht-taal`, hoogstens 3 s) tot main.js ze vertaald heeft: op een trage gsm stond
-  er anders bijna een seconde Nederlands. Playwright start in het Engels en in UTC: geef een test
-  `locale: "nl-BE"` en `timezoneId: "Europe/Brussels"` mee, zoals `tools/shot.js`.
+  Amsterdam: veel Vlamingen hebben hun computer in het Engels. De functie staat vijf keer, inline in
+  de kop van `index.html`, `hub/index.html`, `portfolio/index.html`, `hub/thesis/index.html` en
+  `404.html`, want ze moet voor de eerste paint klaar zijn: samen aanpassen. `applyLang(lang,
+  bewaar)` bewaart enkel een eigen keuze (`bewaar`), nooit een taal die uit de browser volgt. In het
+  Engels blijft de tekst onzichtbaar (`.wacht-taal`, hoogstens 3 s) tot main.js ze vertaald heeft:
+  op een trage gsm stond er anders bijna een seconde Nederlands. Playwright start in het Engels en
+  in UTC: geef een test `locale: "nl-BE"` en `timezoneId: "Europe/Brussels"` mee, zoals
+  `tools/shot.js`.
 - **Deelbare adressen** (dec 2026, Victors akkoord): het adres volgt wat je bekijkt, met
   `zetAdres(naam, waarde)` uit `overgang.js`, via `replaceState`: op het cv `?lang=en`, op de
   portfoliopagina `?stuk=<naam>` (een stuk, open in zijn venster; de naam is `data-stuk` op de
@@ -212,11 +214,11 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   schrijft het bij een taalwissel in de juiste vorm (10.000 / 10,000, 4,5 / 4.5), met een
   achtervoegsel waar het Engels anders schrijft (`data-suffix`, `data-suffix-en`: "33 %" en
   "33%").
-- **Duur bij periodes**: elke periode staat in een `.row-when` met
-  `data-periode="2019-09/2026-09"` (of `/nu`, of enkel een jaartal). `zetDuur()` in `main.js`
-  rekent daaruit de duur ("7 jaar", "2 mnd") en zet die eronder, in de zachte inkt
-  (`.row-dur`); de periode zelf staat halfvet in het accent (28 dec 2026, zie ONTWERP.md). Een schooljaar (vanaf augustus of september tot juni, juli of
-  augustus) rondt af op hele jaren, met de grote vakantie erbij: "sep 2020 - jun 2023" is 3 jaar
+- **Duur bij periodes**: elke periode staat in een `.row-when` met `data-periode="2019-09/2026-09"`
+  (of `/nu`, of enkel een jaartal). `zetDuur()` in `main.js` rekent daaruit de duur ("7 jaar", "2
+  mnd") en zet die eronder, in de zachte inkt (`.row-dur`); de periode zelf staat halfvet in het
+  accent (28 dec 2026, zie ONTWERP.md). Een schooljaar (vanaf augustus of september tot juni, juli
+  of augustus) rondt af op hele jaren, met de grote vakantie erbij: "sep 2020 - jun 2023" is 3 jaar
   (Victors vraag, nov 2026). Wie een datum aanpast, past ook `data-periode` aan.
 - **Beschrijvingen voor schermlezers**: de Engelse alt-teksten staan per bestandsnaam in
   `I18N.enAlt`, de Engelse labels van knoppen zonder tekst in `I18N.enAria` (onderaan `i18n.js`);
@@ -225,12 +227,13 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 - **Lange woorden afbreken** (`afbreken.js`, 26 dec 2026, Victors vraag om een gouden middenweg):
   een samenstelling van minstens twaalf letters breekt op haar naad (event-coördinator), enkel als
   de regel erboven anders een gat van een zesde of meer laat en de alinea er rustiger van wordt, en
-  altijd bij een gat van een kwart (28 dec 2026, Victors regel).
-  Nooit `hyphens: auto`. `tools/ontwerp.js` meldt een lang woord dat nog nergens staat. Een nieuw lang woord in een tekst komt in de lijst `NADEN` (en `?v=` van
-  `afbreken.js` omhoog op drie pagina's); wat er niet in staat, blijft heel. Datzelfde script zet een
-  vaste spatie voor elk scheidingspunt ( · ), zodat er nooit een vooraan op een regel staat (28 dec 2026). Het zachte koppelteken
-  staat enkel in de pagina, nooit in de html of `i18n.js`. In de PDF's breekt niets af, want een
-  systeem voor sollicitaties leest een gebroken woord als twee.
+  altijd bij een gat van een kwart (28 dec 2026, Victors regel). Nooit `hyphens: auto`.
+  `tools/ontwerp.js` meldt een lang woord dat nog nergens staat. Een nieuw lang woord in een tekst
+  komt in de lijst `NADEN` (en `?v=` van `afbreken.js` omhoog op drie pagina's); wat er niet in
+  staat, blijft heel. Datzelfde script zet een vaste spatie voor elk scheidingspunt ( · ), zodat er
+  nooit een vooraan op een regel staat (28 dec 2026). Het zachte koppelteken staat enkel in de
+  pagina, nooit in de html of `i18n.js`. In de PDF's breekt niets af, want een systeem voor
+  sollicitaties leest een gebroken woord als twee.
 - **Links naar een andere website** in de tekst (gekkoo.be, ksaherentals.be en, sinds dec 2026,
   ksa.be bij de beschrijving van KSA; sinds nov 2026, Victors vraag) krijgen `class="web-link"` en
   het pijltje een eigen `<span class="web-pijl" aria-hidden="true">↗</span>`, in `index.html` én
@@ -278,16 +281,16 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   sectie, voor oudere iPhones en Chrome op Android. Zonder script houdt elke sectie haar vaste
   achtergrond. Wie een sectie toevoegt, geeft ze een `.grade` met palet op die plaats, dan doet ze
   vanzelf mee.
-- **Paneel** (dec 2026, Victors keuze C, als regel voor de hele site): een blok dat druk oogt,
-  staat op een zacht vlak (`.paneel`, nooit het accent: in donker 18 % zwart, in licht 10 % van
-  een diepere, vollere toon van de grond in beeld, `--vlak` uit `--vlak-grond`, die main.js zet; 5
-  % zwart werd daar vies grijs, 24 dec 2026; op de portfolio dezelfde `--vlak`; hoeken `--r-l`,
-  zonder bovenste en onderste lijn): nu Gekkoo (`.org.paneel`), de drie diploma's
-  (`.rows.paneel`), de zes kerncijfers van de masterproef (`.numbers.paneel`, sinds 23 dec 2026,
-  Victors keuze A) talen, vaardigheden en tools bij Over mij (`.cols-2.paneel`) en de citaten onder "In één
-  oogopslag" (`.ess-citaten.paneel`, sinds 27 dec 2026), en de drie troeven bij Portfolio
-  (`.cols-3.paneel`, sinds 28 dec 2026; op gsm elk een eigen kaartje). Wordt een
-  ander blok te druk, geef het dan ook die klasse (zie ONTWERP.md).
+- **Paneel** (dec 2026, Victors keuze C, als regel voor de hele site): een blok dat druk oogt, staat
+  op een zacht vlak (`.paneel`, nooit het accent: in donker 18 % zwart, in licht 10 % van een
+  diepere, vollere toon van de grond in beeld, `--vlak` uit `--vlak-grond`, die main.js zet; 5 %
+  zwart werd daar vies grijs, 24 dec 2026; op de portfolio dezelfde `--vlak`; hoeken `--r-l`, zonder
+  bovenste en onderste lijn): nu Gekkoo (`.org.paneel`), de drie diploma's (`.rows.paneel`), de zes
+  kerncijfers van de masterproef (`.numbers.paneel`, sinds 23 dec 2026, Victors keuze A) talen,
+  vaardigheden en tools bij Over mij (`.cols-2.paneel`) en de citaten onder "In één oogopslag"
+  (`.ess-citaten.paneel`, sinds 27 dec 2026), en de drie troeven bij Portfolio (`.cols-3.paneel`,
+  sinds 28 dec 2026; op gsm elk een eigen kaartje). Wordt een ander blok te druk, geef het dan ook
+  die klasse (zie ONTWERP.md).
 - **De sectietitels vullen de linkerkolom** (`.sec-head`, 4 van de 12 kolommen). main.js
   (`pasTitels`) kiest per titel de lettergrootte waarbij hij 36 px voor de tekst ernaast eindigt,
   zodat ze allemaal op dezelfde lijn stoppen (dec 2026, Victors keuze C); een titel van twee
@@ -315,42 +318,43 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   afdrukken staat in die blokken.
 - **Talen** (`.langs` bij Over mij): per taal een begroeting in die taal in de titelletter
   (`.taal-groet`, aria-hidden; Hallo, Hi there, Bonjour) met de taalnaam eronder, en zes blokjes
-  voor A1 tot C2 (`.taal-lat` met zes `<i>`, de behaalde met klasse `aan`): de behaalde vullen
-  zich van een diepe naar een heldere tint van het accent, de rest staat er enkel als omtrek
-  (variant B4, Victors keuze uit een reeks voorstellen; de dunne lat vond hij saai). De tools
-  ernaast zijn sinds 24 dec 2026 een lijst zoals de vaardigheden, zonder lijnen (`.list-2.tools`, geen
-  `.tags` meer). Vanaf 901 px eindigen beide kolommen op dezelfde lijn: de laatste rij van
-  `.langs` heeft onderaan even veel ruimte als een regel van de lijst, zie de css bij
-  `.over-rechts`.
-- **Koppen**: geen niveau overslaan, en geen kop voor de h1: de opschriften in het instellingenpaneel
-  zijn gewone regels (`.set-kop`, 26 dec 2026). Tekst enkel voor schermlezers krijgt de klasse `.vh`. Onder een sectietitel (h2) staan de rijen van Opleiding en
-  KSA als h3; enkel bij Gekkoo, waar de organisatie al een h3 is, zijn de rollen h4. De css (`.row
-  :is(h3, h4)`) geeft ze dezelfde opmaak.
-- **Strepen**: tussen de rijen van een lijst en boven de vakjes van "In één oogopslag", niet waar een
-  opschrift, icoon of kaart het al opdeelt (27 dec 2026, zie ONTWERP.md). Geen lijn onder het laatste item van een opsomming (css onderaan "Geen streep na
-  het laatste item"); wie een nieuwe lijst met lijnen toevoegt, volgt dat.
+  voor A1 tot C2 (`.taal-lat` met zes `<i>`, de behaalde met klasse `aan`): de behaalde vullen zich
+  van een diepe naar een heldere tint van het accent, de rest staat er enkel als omtrek (variant B4,
+  Victors keuze uit een reeks voorstellen; de dunne lat vond hij saai). De tools ernaast zijn sinds
+  24 dec 2026 een lijst zoals de vaardigheden, zonder lijnen (`.list-2.tools`, geen `.tags` meer).
+  Vanaf 901 px eindigen beide kolommen op dezelfde lijn: de laatste rij van `.langs` heeft onderaan
+  even veel ruimte als een regel van de lijst, zie de css bij `.over-rechts`.
+- **Koppen**: geen niveau overslaan, en geen kop voor de h1: de opschriften in het
+  instellingenpaneel zijn gewone regels (`.set-kop`, 26 dec 2026). Tekst enkel voor schermlezers
+  krijgt de klasse `.vh`. Onder een sectietitel (h2) staan de rijen van Opleiding en KSA als h3;
+  enkel bij Gekkoo, waar de organisatie al een h3 is, zijn de rollen h4. De css (`.row :is(h3, h4)`)
+  geeft ze dezelfde opmaak.
+- **Strepen**: tussen de rijen van een lijst en boven de vakjes van "In één oogopslag", niet waar
+  een opschrift, icoon of kaart het al opdeelt (27 dec 2026, zie ONTWERP.md). Geen lijn onder het
+  laatste item van een opsomming (css onderaan "Geen streep na het laatste item"); wie een nieuwe
+  lijst met lijnen toevoegt, volgt dat.
 
 ## Beweging en knoppen
 
-- **Niets beweegt uit zichzelf, behalve het lint, het briefje bij de downloadknop, de opening
-  en de citaten onder "In één oogopslag"** (dec 2026, Victors vraag: de site mag geen "animatie-ding" zijn): geen
-  tellers, geen golf in de knoppen. Zie ONTWERP.md, hoofdstuk 1
-  en 4.
-- **De opening: het licht komt op, en het logo wordt de naam** (28 dec 2026, zie ONTWERP.md): de kop van `index.html` zet
-  `.intro` (de pagina is donker, alle animaties staan stil op hun eerste beeld), en `window.licht()`
-  zet `.licht` zodra main.js de letters en de twee beelden van de zon heeft, of na 1,5 s. Alle namen
-  van die animaties beginnen met `op-`: daaraan herkent main.js ze om ze te versnellen bij het
-  scrollen en om te weten wanneer het klaar is. `--m` (de weg van de maan) en `--sy` (het scrollen)
-  gelden voor de foto, het glas en de maan samen. Komt er een onderdeel bij in de hero of een balk,
-  geef het daar dan ook een moment. Een test die de gewone pagina nodig heeft, zet `cv-intro` in
-  sessionStorage, zoals `tools/shot.js`. main.js (`metLogo`) meet waar het logo staat en zet `.logo`;
-  lukt dat niet op tijd, dan staat de naam er meteen. Logo en maan lopen gelijk (`op-uit` en `op-maan`:
-  zelfde begin, duur en curve, dus samen aanpassen); de tekst komt met `.logo` een tel later (`--wt`).
-- **Ademen** (28 dec 2026, Victors keuzes; redenen in ONTWERP.md): "Diepte" (`.frame.diep`, main.js zet
-  `--dr` en `translate`; de verhouding van het kader staat in `--ar`) en "Opkomen" (`.wacht` en `.gaat`
-  op `.tags`, `.contact-list` en `.langs`). In rust gelden enkel de gewone regels: wie zo'n onderdeel
-  wijzigt, hoeft niets aan de animatie te doen, behalve bij de kleur van de taalbalkjes (`--vol`). Een
-  test die alles meteen wil zien, zet `cv-opgekomen` op `alles` in sessionStorage.
+- **Niets beweegt uit zichzelf, behalve het lint, het briefje bij de downloadknop, de opening en de
+  citaten onder "In één oogopslag"** (dec 2026, Victors vraag: de site mag geen "animatie-ding"
+  zijn): geen tellers, geen golf in de knoppen. Zie ONTWERP.md, hoofdstuk 1 en 4.
+- **De opening: het licht komt op, en het logo wordt de naam** (28 dec 2026, zie ONTWERP.md): de kop
+  van `index.html` zet `.intro` (de pagina is donker, alle animaties staan stil op hun eerste
+  beeld), en `window.licht()` zet `.licht` zodra main.js de letters en de twee beelden van de zon
+  heeft, of na 1,5 s. Alle namen van die animaties beginnen met `op-`: daaraan herkent main.js ze om
+  ze te versnellen bij het scrollen en om te weten wanneer het klaar is. `--m` (de weg van de maan)
+  en `--sy` (het scrollen) gelden voor de foto, het glas en de maan samen. Komt er een onderdeel bij
+  in de hero of een balk, geef het daar dan ook een moment. Een test die de gewone pagina nodig
+  heeft, zet `cv-intro` in sessionStorage, zoals `tools/shot.js`. main.js (`metLogo`) meet waar het
+  logo staat en zet `.logo`; lukt dat niet op tijd, dan staat de naam er meteen. Logo en maan lopen
+  gelijk (`op-uit` en `op-maan`: zelfde begin, duur en curve, dus samen aanpassen); de tekst komt
+  met `.logo` een tel later (`--wt`).
+- **Ademen** (28 dec 2026, Victors keuzes; redenen in ONTWERP.md): "Diepte" (`.frame.diep`, main.js
+  zet `--dr` en `translate`; de verhouding van het kader staat in `--ar`) en "Opkomen" (`.wacht` en
+  `.gaat` op `.tags`, `.contact-list` en `.langs`). In rust gelden enkel de gewone regels: wie zo'n
+  onderdeel wijzigt, hoeft niets aan de animatie te doen, behalve bij de kleur van de taalbalkjes
+  (`--vol`). Een test die alles meteen wil zien, zet `cv-opgekomen` op `alles` in sessionStorage.
 - **Knoppen: twee soorten** (28 dec 2026, Victors keuze; css onder "Knoppen" in `style.css` en
   dezelfde regels in `hub/style.css`: samen aanpassen). Groot (`.btn`, `.knop`) is een toonvlak met
   rechts de pil uit het logo, die bij hover de knop vult; klein (`.doc-btn`, `.ref-citeer`,
@@ -360,28 +364,28 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   anders wist de taalwissel het icoon. Wanneer een knop anders mag zijn (glas, dunne rand, kaart),
   staat in ONTWERP.md, "Knoppen en links".
 - **Mega subtiele effecten** (sinds nov 2026, Victors keuze; css onder "Mega subtiel" onderaan
-  `style.css`): een lijntje onder het menu dat naar het actieve hoofdstuk glijdt (`.nav-lijn`,
-  gezet door main.js op de klasse `active`; enkel boven 900 px; een nieuw accent loopt er als inkt
-  over het oude, 0,9 s in oklab, in de richting waarin je scrolt, via `--nav-p` en `--nav-oud`;
-  KSA Herentals heeft geen eigen item en duidt met `data-nav="over-mij"` Over mij aan, in het
-  accent van KSA, dec 2026), knoppen die bij indrukken 3 % kleiner worden (de losse eigenschap
-  `scale`, zodat het niet botst met een bestaande `transform`; een nieuwe knop komt in die lijst),
-  een mini-eclips in het icoon licht/donker (sinds dec 2026 dezelfde als op de hub: een zon, in
-  donker schuift een maan ervoor; de zon kleurt mee met het accent van het hoofdstuk in beeld,
-  `--c-zon`, gezet door main.js waar ook `--nav-acc` verandert, in de hero goud; de maan is sinds
-  21 dec 2026 een echt schijfje in een donkere tint van de zon, Victors keuze A, op het cv, de hub
-  en de portfolio gelijk: `.mode-toggle` in `style.css` en `.modus` in `hub/style.css` samen
-  aanpassen; geen `overflow: hidden` op de knop, dat knipte het raakvlak af), een menuknop op gsm
-  als svg (`.burger`, vier paden met `pathLength="1"`: de lijnen trekken zich terug als een schaar
-  en het kruisje tekent zich via `stroke-dashoffset`), een tandwiel dat als palrad één tand (60°)
-  draait en een as die zich vult zolang het paneel open is (`.tandwiel`, `.tw-as`, op
-  `aria-expanded`; dec 2026, zie ONTWERP.md), een zachte taalwissel (`gedeeld.vloei()` in
-  overgang.js: enkel de tekst in beeld vaagt uit en in, klasse `.vloeit`; geen view transition, want
-  daarin verliest Safari het glas van alle balken en menu's, 27 dec 2026; wat een script zelf
-  vertaalt, komt in de lijst `VLOEIT`) en referentievensters die zacht sluiten (`sluitZacht` in main.js, klasse
-  `.sluit`, ook bij Escape via het cancel-event). Ook het instellingenpaneel, het uitklapmenu op
-  gsm en de lichtbak vagen open en dicht (0,2 s): ze staan altijd in de opmaak, verborgen met
-  `visibility` en `opacity`, niet met `display: none` (anders is het sluiten niet te zien).
+  `style.css`): een lijntje onder het menu dat naar het actieve hoofdstuk glijdt (`.nav-lijn`, gezet
+  door main.js op de klasse `active`; enkel boven 900 px; een nieuw accent loopt er als inkt over
+  het oude, 0,9 s in oklab, in de richting waarin je scrolt, via `--nav-p` en `--nav-oud`; KSA
+  Herentals heeft geen eigen item en duidt met `data-nav="over-mij"` Over mij aan, in het accent van
+  KSA, dec 2026), knoppen die bij indrukken 3 % kleiner worden (de losse eigenschap `scale`, zodat
+  het niet botst met een bestaande `transform`; een nieuwe knop komt in die lijst), een mini-eclips
+  in het icoon licht/donker (sinds dec 2026 dezelfde als op de hub: een zon, in donker schuift een
+  maan ervoor; de zon kleurt mee met het accent van het hoofdstuk in beeld, `--c-zon`, gezet door
+  main.js waar ook `--nav-acc` verandert, in de hero goud; de maan is sinds 21 dec 2026 een echt
+  schijfje in een donkere tint van de zon, Victors keuze A, op het cv, de hub en de portfolio
+  gelijk: `.mode-toggle` in `style.css` en `.modus` in `hub/style.css` samen aanpassen; geen
+  `overflow: hidden` op de knop, dat knipte het raakvlak af), een menuknop op gsm als svg
+  (`.burger`, vier paden met `pathLength="1"`: de lijnen trekken zich terug als een schaar en het
+  kruisje tekent zich via `stroke-dashoffset`), een tandwiel dat als palrad één tand (60°) draait en
+  een as die zich vult zolang het paneel open is (`.tandwiel`, `.tw-as`, op `aria-expanded`; dec
+  2026, zie ONTWERP.md), een zachte taalwissel (`gedeeld.vloei()` in overgang.js: enkel de tekst in
+  beeld vaagt uit en in, klasse `.vloeit`; geen view transition, want daarin verliest Safari het
+  glas van alle balken en menu's, 27 dec 2026; wat een script zelf vertaalt, komt in de lijst
+  `VLOEIT`) en referentievensters die zacht sluiten (`sluitZacht` in main.js, klasse `.sluit`, ook
+  bij Escape via het cancel-event). Ook het instellingenpaneel, het uitklapmenu op gsm en de
+  lichtbak vagen open en dicht (0,2 s): ze staan altijd in de opmaak, verborgen met `visibility` en
+  `opacity`, niet met `display: none` (anders is het sluiten niet te zien).
 - **De wissel tussen licht en donker is een view transition, "Eclips"** (Victors keuze, nov 2026):
   main.js (bij `modeBtn`) zet het middelpunt `--vx`/`--vy` op de knop en laat de geregistreerde
   `--vr` groeien tot de verste hoek (1,2 s). De css onder "Eclips" maskeert
@@ -425,13 +429,13 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   alles wat openklapt". De laag erachter dimt daarom minder (`::backdrop` .32). Ook het venster op
   `portfolio/` is glas. De lichtbak voor foto's blijft donker: dat is geen menu.
 - **CV (PDF) in de menubalk** (`.nav-cv`, dec 2026, Victors vraag): sinds zijn keuze B enkel het
-  downloadicoon in een knop zoals het zonnetje (de tekst voor schermlezers en als tooltip), sinds
-  22 dec 2026 ook op gsm en tablet (Victors akkoord). Met vier knoppen (nu nog van 701 tot 900 px)
-  is de balk daar vol: de naam krimpt mee met de breedte (`.brand`, een `min()` onder 560 en 380
-  px, gemeten van 320 tot 900 px en bij tekst van 80 tot 130 %). Het icoon wisselt mee met de taal
-  zoals elke link naar de PDF; main.js geeft het `--nav-acc` door (bij de MutationObserver van het
-  menu, `volgers`), en sinds 26 dec 2026 ook aan de naam en aan de knop
-  Naar boven, voor hun kleur bij hover. **Afdrukken**: `.print-noot` bovenaan (enkel op papier, sleutel `print_noot`, de link
+  downloadicoon in een knop zoals het zonnetje (de tekst voor schermlezers en als tooltip), sinds 22
+  dec 2026 ook op gsm en tablet (Victors akkoord). Met vier knoppen (nu nog van 701 tot 900 px) is
+  de balk daar vol: de naam krimpt mee met de breedte (`.brand`, een `min()` onder 560 en 380 px,
+  gemeten van 320 tot 900 px en bij tekst van 80 tot 130 %). Het icoon wisselt mee met de taal zoals
+  elke link naar de PDF; main.js geeft het `--nav-acc` door (bij de MutationObserver van het menu,
+  `volgers`), en sinds 26 dec 2026 ook aan de naam en aan de knop Naar boven, voor hun kleur bij
+  hover. **Afdrukken**: `.print-noot` bovenaan (enkel op papier, sleutel `print_noot`, de link
   wisselt mee met de taal) en een printblok onder "Afdrukken" in `style.css` dat knoppen, panelen,
   galerijen, het lint en de zwevende knoppen verbergt. Wie een nieuw interactief element toevoegt,
   zet het daar mee in de lijst.
@@ -465,17 +469,18 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 ## Hero
 
 - **De naam in glas** (26 dec 2026, Victors keuze "halfmat, bijna wit, zon schuift mee"; redenen en
-  wat afgewezen is in ONTWERP.md). Het kader (`.hb`, een raster met `figure.frame-hero` op
-  `display: contents` en `.hero` in dezelfde cel) loopt van rand tot rand en is minstens het
-  scherm onder de menubalk min 56 px (`--hb-min`). De echte tekst van `.hero-naam` is doorzichtig;
+  wat afgewezen is in ONTWERP.md). Het kader (`.hb`, een raster met `figure.frame-hero` op `display:
+  contents` en `.hero` in dezelfde cel) loopt van rand tot rand en is minstens het scherm onder de
+  menubalk min 56 px (`--hb-min`). De echte tekst van `.hero-naam` is doorzichtig;
   `.hero-name::after` toont in dezelfde letters `assets/photos/zon-glas.jpg` (een vervaagde versie
-  van de foto, gemaakt met `tools/zon-glas.sh`) met een zachte lichtval per regel en
-  zonder lichtrand (die gaf trapjes langs de schuine letters, 28 dec 2026). **De naam staat dus ook
-  in `content` in de css**: samen aanpassen. Geen `backdrop-filter`, want dat laat zich niet op
-  letters knippen. Alles rekent in `--nf`, de lettergrootte van de naam, op `.hb`: wijzig die daar
-  en nooit op `.hero-name`, anders lopen de zon in en achter de letters uiteen. De css schat elke
-  maat al, zodat er niets verspringt; `heroVul` in main.js rekent `--nf` (hoog scherm), `--hb-p`
-  (gsm, tablet), `--nt` (waar de naam begint) en `--zon-y` na. Hoe mat het glas is: de twee dekkingen bij `--melk`.
+  van de foto, gemaakt met `tools/zon-glas.sh`) met een zachte lichtval per regel en zonder
+  lichtrand (die gaf trapjes langs de schuine letters, 28 dec 2026). **De naam staat dus ook in
+  `content` in de css**: samen aanpassen. Geen `backdrop-filter`, want dat laat zich niet op letters
+  knippen. Alles rekent in `--nf`, de lettergrootte van de naam, op `.hb`: wijzig die daar en nooit
+  op `.hero-name`, anders lopen de zon in en achter de letters uiteen. De css schat elke maat al,
+  zodat er niets verspringt; `heroVul` in main.js rekent `--nf` (hoog scherm), `--hb-p` (gsm,
+  tablet), `--nt` (waar de naam begint) en `--zon-y` na. Hoe mat het glas is: de twee dekkingen bij
+  `--melk`.
 - **Titelwoorden in de hero** (`.hero-kop`, Victors keuze C): de tekst onder de naam opent in de
   titelletter, behalve op gsm. `heroLijn` meet erop. Op een lange gsm volgen `--zh` en `--zt` de
   ruimte boven de naam (maat en plaats van de zon, voor de foto en het glas samen).
@@ -484,15 +489,15 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   de tekst eronder. Die voorwaarden staan in style.css ("De naam in glas") en in `heroVul`: samen
   aanpassen. Een liggende gsm heeft een eigen blok.
 - **De zon schuift mee**: 22 % van het scrollen, niet bij minder beweging, voor de foto en het glas
-  samen. Sinds 29 dec 2026 zonder script (style.css, `@keyframes zon` en `zon-glas`: 880 px op 4000),
-  omdat het hakkelde; main.js zet `--sy` enkel nog tijdens de opening en in browsers zonder
+  samen. Sinds 29 dec 2026 zonder script (style.css, `@keyframes zon` en `zon-glas`: 880 px op
+  4000), omdat het hakkelde; main.js zet `--sy` enkel nog tijdens de opening en in browsers zonder
   `animation-timeline`. Wijzigt de plaats van de zon, pas dan ook `zon-glas` aan.
-- **Zonder glas** (volle letters): hoger contrast (de zon houdt daar boven de naam haar eigen
-  kleur en is gedempt vanaf de letters, 26 dec 2026), Windows met hoog contrast, afdrukken, en zolang
+- **Zonder glas** (volle letters): hoger contrast (de zon houdt daar boven de naam haar eigen kleur
+  en is gedempt vanaf de letters, 26 dec 2026), Windows met hoog contrast, afdrukken, en zolang
   zon-glas.jpg niet geladen is (de inktkleur is de onderste laag). In het beeld en de tekst gelden
   altijd de donkere `--g-*` van eclipse. **Geen bijschriften onder de grote foto's** (25 dec 2026,
-  Victors vraag), enkel in de fotogalerij en de lichtbak. Enkel de opening en het einde staan in
-  hun foto; elke sectie zo is geprobeerd en afgewezen (zie ONTWERP.md).
+  Victors vraag), enkel in de fotogalerij en de lichtbak. Enkel de opening en het einde staan in hun
+  foto; elke sectie zo is geprobeerd en afgewezen (zie ONTWERP.md).
 - **De portretpil** (`.hero-pil`, `assets/victor-profiel.jpg`) staat rechts van "Victor" in de h1
   zelf, even hoog als de hoofdletters, en eindigt waar "Sande" eindigt. main.js meet de letters,
   dus geen kerning (`font-kerning: none`). Laadt de foto niet (gezien op een iPhone in de browser
@@ -515,26 +520,27 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   goud: een gewone inline span met `background-clip: text`, geen inline-block letters (WebKit). In
   het palet van de hero (`.g-eclipse`) loopt ook het verloop van een knop zo, en staan de nummers
   van "In één oogopslag" in karmijn.
-- **Halve, staande vensters (901 tot 1180 px)**: de hero staat daar onder elkaar en volgt variant D (Victors keuze, nov 2026): de naam vult de breedte (met 16 px
-  speling voor een scrollbalk, anders loopt "VAN SANDE" eruit op 901 px; op een touchscherm zonder
-  die speling), en de tekst staat eronder in twee kolommen.
-  Contact heeft er sinds 26 dec 2026 de opbouw van de pc, met de tekst naast de titel.
+- **Halve, staande vensters (901 tot 1180 px)**: de hero staat daar onder elkaar en volgt variant D
+  (Victors keuze, nov 2026): de naam vult de breedte (met 16 px speling voor een scrollbalk, anders
+  loopt "VAN SANDE" eruit op 901 px; op een touchscherm zonder die speling), en de tekst staat
+  eronder in twee kolommen. Contact heeft er sinds 26 dec 2026 de opbouw van de pc, met de tekst
+  naast de titel.
 
 ## Foto's, fotogalerij en masterproef
 
 - **Nieuwe foto's** gaan op 1600 pixels en zonder metadata (geen GPS) in `assets/photos/`, met een
   webp-versie van 1080 px in `assets/photos/m/`. De grote foto's laden die enkel op gsm (`<picture>`
-  met `media="(max-width: 700px)"`; de pc krijgt het origineel), de rijen van de galerij overal. Draai
-  daarna `python3 tools/voorproef.py` en hoog `?v=` van `voorproef.js` op: dat script maakt het wazige
-  beeldje dat er staat tot de foto geladen is (28 dec 2026, zie ONTWERP.md). Uitzonderingen sinds het
-  snelheidsrapport van 26 dec 2026: de kleine foto bij Gekkoo (`.org-foto`, webp van 640 of 1080
-  px), Antwerpen-Centraal (`antwerpen-centraal-vensters.webp`, ook op de pc; de lichtbak toont het
-  origineel), de portretpil (zie "Hero") en de zon in de hero (`zon-hero.webp` van 2576 px, op gsm
-  1800, met een jpg als terugval; `zonsverduistering.jpg` blijft voor de galerij en de PDF's). Vergelijk een nieuwe webp altijd op 200 % met het
-  origineel: Victor wil geen zichtbaar verlies. `picture` staat op `display: contents`, de
-  `source` op `display: none`. Weigert een browser webp (Lockdown-modus, sommige ingebouwde browsers), dan zet
-  `overgang.js` de jpg in de plaats: elke webp staat dus in een `<picture>` met een jpg in de
-  `img`.
+  met `media="(max-width: 700px)"`; de pc krijgt het origineel), de rijen van de galerij overal.
+  Draai daarna `python3 tools/voorproef.py` en hoog `?v=` van `voorproef.js` op: dat script maakt
+  het wazige beeldje dat er staat tot de foto geladen is (28 dec 2026, zie ONTWERP.md).
+  Uitzonderingen sinds het snelheidsrapport van 26 dec 2026: de kleine foto bij Gekkoo (`.org-foto`,
+  webp van 640 of 1080 px), Antwerpen-Centraal (`antwerpen-centraal-vensters.webp`, ook op de pc; de
+  lichtbak toont het origineel), de portretpil (zie "Hero") en de zon in de hero (`zon-hero.webp`
+  van 2576 px, op gsm 1800, met een jpg als terugval; `zonsverduistering.jpg` blijft voor de galerij
+  en de PDF's). Vergelijk een nieuwe webp altijd op 200 % met het origineel: Victor wil geen
+  zichtbaar verlies. `picture` staat op `display: contents`, de `source` op `display: none`. Weigert
+  een browser webp (Lockdown-modus, sommige ingebouwde browsers), dan zet `overgang.js` de jpg in de
+  plaats: elke webp staat dus in een `<picture>` met een jpg in de `img`.
 - **Laadt een foto niet**, dan volgt één nieuwe poging en anders verdwijnt het kader (`.foto-weg`
   op de figure); bij de hero, de masterproef en Contact enkel de foto, want daar staat tekst in
   het kader (main.js, "Foto's die niet laden"). Wat nog laadt, krijgt `.laadt` en daarna
@@ -559,67 +565,66 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   geeft elke foto haar breedte (`--b`). Het bijschrift staat bij hover in de foto en in de
   lichtbak eronder (`.lb-cap`). Komt er een foto bij, pas dan ook het getal in `photos_alle` en
   in `.fold-n` aan. Zonder script staan alle foto's er.
-- **Open- en dichtklappen van de galerij** (`<details class="fold">`) glijdt (main.js, "Uitklappen van de fotogalerij"):
-  420 ms open, 560 ms dicht. Sluiten loopt enkel over het stuk dat in beeld staat: met "Galerij
-  sluiten" springt de pagina in hetzelfde beeld naar de kop en houdt een negatieve marge de foto's
-  op hun plaats, die dan verder loopt.
+- **Open- en dichtklappen van de galerij** (`<details class="fold">`) glijdt (main.js, "Uitklappen
+  van de fotogalerij"): 420 ms open, 560 ms dicht. Sluiten loopt enkel over het stuk dat in beeld
+  staat: met "Galerij sluiten" springt de pagina in hetzelfde beeld naar de kop en houdt een
+  negatieve marge de foto's op hun plaats, die dan verder loopt.
 - **"Eén dag"** (`.fold-beeld` in de `summary`, 25 dec 2026, Victors keuze 5 uit vijf; eerst een
   waaier van zes kaartjes): vijf foto's op één horizon, met de titel erin; het blijft staan als de
   galerij opengaat. `python3 tools/dag.py` maakt `assets/peek/dag.*` (pc) en `dag-gsm.*` (tot
   700 px), telkens webp en jpg. De horizon staat daar per beeld vast, zodat hij boven de titel
   blijft: wie de hoogte van het vak of de lettergrootte wijzigt, kijkt dat na. De donkere laag
   (`summary::before`) staat in rem en groeit mee met de tekstgrootte.
-- **De masterproef staat eerst ingeklapt** (nov 2026, Victors keuze "Spiegeling"): een strook van
-  de foto (`--mp-band`) met de titel, het resultaat in gewone taal en de steekproef (`.mp-onder`). De knop `.mp-knop` op de
-  foto laat ze groeien en vouwt `.mp-vouw` open (main.js, "Masterproef uitklappen"; klasse
-  `.mp-dicht` op `#masterproef`). Een link naar `#masterproef` opent ze; zonder script staat alles
-  open. De titel op de strook is een aria-hidden kopie met dezelfde sleutels. Hoogtes meten met
-  `offsetHeight`, nooit `getBoundingClientRect`: de foto staat bij hover 2 % ingezoomd, en dan
-  schokte ze na de animatie terug. Het verloop `.mp-kop` bedekt altijd de hele foto; de tekst
-  staat in `.mp-kop-in` (hoogte van de strook). Openen 700 ms, sluiten 500 ms, met `--ease-glij`
-  in de css en `GLIJ` in main.js: gelijk houden. Sluiten van onderaan: eerst terug naar de foto
-  scrollen (`scrollend`), dan pas dicht. De twee labels van de knop liggen op elkaar
+- **De masterproef staat eerst ingeklapt** (nov 2026, Victors keuze "Spiegeling"): een strook van de
+  foto (`--mp-band`) met de titel, het resultaat in gewone taal en de steekproef (`.mp-onder`). De
+  knop `.mp-knop` op de foto laat ze groeien en vouwt `.mp-vouw` open (main.js, "Masterproef
+  uitklappen"; klasse `.mp-dicht` op `#masterproef`). Een link naar `#masterproef` opent ze; zonder
+  script staat alles open. De titel op de strook is een aria-hidden kopie met dezelfde sleutels.
+  Hoogtes meten met `offsetHeight`, nooit `getBoundingClientRect`: de foto staat bij hover 2 %
+  ingezoomd, en dan schokte ze na de animatie terug. Het verloop `.mp-kop` bedekt altijd de hele
+  foto; de tekst staat in `.mp-kop-in` (hoogte van de strook). Openen 700 ms, sluiten 500 ms, met
+  `--ease-glij` in de css en `GLIJ` in main.js: gelijk houden. Sluiten van onderaan: eerst terug
+  naar de foto scrollen (`scrollend`), dan pas dicht. De twee labels van de knop liggen op elkaar
   (`.mp-k-tekst`), zodat hij niet van breedte verspringt. De knop is glas zoals de menubalk: geen
-  rand, geen pil, bij hover iets helderder (`.mp-frame .mp-beeld .mp-knop`, dat gewicht is
-  nodig tegen de algemene hoverregel). Het pijltje staat los onder de kaart (`.mp-pijl` in een
-  `.mp-pijl-plek` zonder hoogte) en doet hetzelfde als de knop; het is aria-hidden met tabindex
-  -1.
+  rand, geen pil, bij hover iets helderder (`.mp-frame .mp-beeld .mp-knop`, dat gewicht is nodig
+  tegen de algemene hoverregel). Het pijltje staat los onder de kaart (`.mp-pijl` in een
+  `.mp-pijl-plek` zonder hoogte) en doet hetzelfde als de knop; het is aria-hidden met tabindex -1.
 
 ## Referenties en citaten
 
-- **Referenties** (sinds nov 2026, op Victors vraag): geen eigen sectie, wel drie knoppen bij de
-  rol waar ze bij horen, die elk een `<dialog class="refbox">` openen (`data-ref`, script in
-  `main.js` onder "Referenties"): "Referentie" bij Gekkoo (Sara Janssens, naast de naam, rechts
-  uitgelijnd: `.org-titel`), "Referenties (5)" bij de master (de vijf professoren van UAntwerpen)
-  en "Citaat van mijn promotor" naast "Meer details" (sinds 26 dec 2026 onder de linkse kolom,
-  Victors vraag; onder elkaar, tot 900 px, helemaal onderaan). De vensters staan buiten `<main>` en
-  dragen zelf het palet van hun hoofdstuk. "Referentie" en "Toon citaat" zijn
-  kleine knoppen met het sterretje of het aanhalingsteken in het accent, "Citaat van mijn promotor"
-  is een grote (28 dec 2026). Het sterretje (`.ref-ster`, een lijnster) vult zich bij hover. Wie een citaat heeft, krijgt in het venster een knop "Toon citaat". Victor koos
-  uitdrukkelijk om de contactgegevens van alle referenties te tonen, en bevestigde dat na de
-  review van nov 2026 (die voorstelde de gsm-nummers weg te halen): alles blijft staan. Voeg geen
-  referentie toe en wijzig er geen zonder zijn vraag. Een citaat wordt nooit herschreven: inkorten
-  mag, enkel met hele zinnen. Het kruisje (`.refbox-sluit`) draagt `.doc-btn` voor zijn uiterlijk;
-  het blok "Knoppen" zet elke `.doc-btn` op `position: relative`, dus de absolute plaats van het kruisje
-  heeft `.refbox-in >` nodig voor het gewicht. Bij het openen krijgt de titel de focus
-  (`autofocus`), niet het kruisje. Onder "In één oogopslag" staan sinds dec 2026 zes citaten om
-  door te bladeren (`.ess-citaten`, main.js "Citaten om door te bladeren", Victors vraag; eerst
-  één, review B5), met streepjes en twee pijltjes (`.ess-pijl`) boven het citaat (op de pc rechts ernaast). Sinds 27 dec 2026
-  (Victors vraag) begint elk bezoek bij een willekeurig citaat (`cv-citaat` onthoudt het vorige) en
-  wisselen ze vanzelf na de leestijd, ook nadat iemand zelf bladerde; het gekozen streepje loopt intussen vol
-  (`--vul`, klasse `telt`, zelfde dag); een test die een bepaald citaat nodig
-  heeft, klikt eerst op een streepje. De hoogte volgt het getoonde citaat (`--ess-h`, 24 dec 2026, Victors keuze A;
-  eerst bleef onder een kort citaat een leeg vlak): zinnen van Janssens, De Vries en De Bruijn,
+- **Referenties** (sinds nov 2026, op Victors vraag): geen eigen sectie, wel drie knoppen bij de rol
+  waar ze bij horen, die elk een `<dialog class="refbox">` openen (`data-ref`, script in `main.js`
+  onder "Referenties"): "Referentie" bij Gekkoo (Sara Janssens, naast de naam, rechts uitgelijnd:
+  `.org-titel`), "Referenties (5)" bij de master (de vijf professoren van UAntwerpen) en "Citaat van
+  mijn promotor" naast "Meer details" (sinds 26 dec 2026 onder de linkse kolom, Victors vraag; onder
+  elkaar, tot 900 px, helemaal onderaan). De vensters staan buiten `<main>` en dragen zelf het palet
+  van hun hoofdstuk. "Referentie" en "Toon citaat" zijn kleine knoppen met het sterretje of het
+  aanhalingsteken in het accent, "Citaat van mijn promotor" is een grote (28 dec 2026). Het
+  sterretje (`.ref-ster`, een lijnster) vult zich bij hover. Wie een citaat heeft, krijgt in het
+  venster een knop "Toon citaat". Victor koos uitdrukkelijk om de contactgegevens van alle
+  referenties te tonen, en bevestigde dat na de review van nov 2026 (die voorstelde de gsm-nummers
+  weg te halen): alles blijft staan. Voeg geen referentie toe en wijzig er geen zonder zijn vraag.
+  Een citaat wordt nooit herschreven: inkorten mag, enkel met hele zinnen. Het kruisje
+  (`.refbox-sluit`) draagt `.doc-btn` voor zijn uiterlijk; het blok "Knoppen" zet elke `.doc-btn` op
+  `position: relative`, dus de absolute plaats van het kruisje heeft `.refbox-in >` nodig voor het
+  gewicht. Bij het openen krijgt de titel de focus (`autofocus`), niet het kruisje. Onder "In één
+  oogopslag" staan sinds dec 2026 zes citaten om door te bladeren (`.ess-citaten`, main.js "Citaten
+  om door te bladeren", Victors vraag; eerst één, review B5), met streepjes en twee pijltjes
+  (`.ess-pijl`) boven het citaat (op de pc rechts ernaast). Sinds 27 dec 2026 (Victors vraag) begint
+  elk bezoek bij een willekeurig citaat (`cv-citaat` onthoudt het vorige) en wisselen ze vanzelf na
+  de leestijd, ook nadat iemand zelf bladerde; het gekozen streepje loopt intussen vol (`--vul`,
+  klasse `telt`, zelfde dag); een test die een bepaald citaat nodig heeft, klikt eerst op een
+  streepje. De hoogte volgt het getoonde citaat (`--ess-h`, 24 dec 2026, Victors keuze A; eerst
+  bleef onder een kort citaat een leeg vlak): zinnen van Janssens, De Vries en De Bruijn,
   letterlijk, met eigen vertaalsleutels (`ess_citaat`, `ess_citaat2` tot `6`, `ess_citaat_wie`,
   `_vries`, `_bruijn`). Wie een citaat in een venster aanpast, past dit mee aan.
-
-
 - **Begrippen met uitleg** (26 dec 2026, Victors vraag; `.begrip` en `.begrip-vak`, script in
-  `overgang.js`, css in `style.css` en `portfolio/style.css`: samen aanpassen): een onderlijnde vakterm met een vakje dat opent bij hover, een tik of Enter. Het woord
-  is een span met `role="button"` in de vertaalde tekst (dus ook in `i18n.js`), het vakje staat in de
-  html vlak na de alinea, in een ouder met `.heeft-begrip`. Elke definitie heeft een bron in APA 7,
-  in de tekst en voluit eronder, en de bron moet na te kijken zijn: verzin of schat er nooit een. Een
-  nieuw begrip enkel na Victors akkoord.
+  `overgang.js`, css in `style.css` en `portfolio/style.css`: samen aanpassen): een onderlijnde
+  vakterm met een vakje dat opent bij hover, een tik of Enter. Het woord is een span met
+  `role="button"` in de vertaalde tekst (dus ook in `i18n.js`), het vakje staat in de html vlak na
+  de alinea, in een ouder met `.heeft-begrip`. Elke definitie heeft een bron in APA 7, in de tekst
+  en voluit eronder, en de bron moet na te kijken zijn: verzin of schat er nooit een. Een nieuw
+  begrip enkel na Victors akkoord.
 - **"Meer details"** bij de masterproef leidt naar `hub/thesis/` (zelfde dag); de PDF staat daar in
   de menubalk. Zie `hub/README.md`.
 
@@ -654,12 +659,13 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   bij minder beweging, en de lus loopt enkel in beeld. Geen pauzeknopje (Victors vraag). Onderaan
   padding in plaats van een marge: een marge liep door `#contact` heen en liet een strook in de
   kleur van de pagina staan. De enige beweging die blijft lopen zonder dat iemand iets doet.
-- **Mailkeuze** (main.js, "Mailkeuze", sinds nov 2026): elke `mailto:`-link op de site (het e-mailadres, het lint, de referentievensters) opent een klein menu `.mailkeuze` met
-  Gmail en Outlook (nieuw tabblad), het eigen mailprogramma en "Kopieer adres". Reden: op Victors
-  pc opende mailto gewoon Edge. Eén luisteraar voor de hele pagina, dus nieuwe mailto-links doen
-  vanzelf mee. Het menu neemt de `--g-*`-kleuren over van de plek waar je klikte en staat in een
-  geopend `<dialog>` in dat venster (anders valt het onder de bovenste laag). Toetsen: pijltjes,
-  Home/End, Escape (sluit enkel het menu, niet het venster). Zonder script een gewone mailto-link.
+- **Mailkeuze** (main.js, "Mailkeuze", sinds nov 2026): elke `mailto:`-link op de site (het
+  e-mailadres, het lint, de referentievensters) opent een klein menu `.mailkeuze` met Gmail en
+  Outlook (nieuw tabblad), het eigen mailprogramma en "Kopieer adres". Reden: op Victors pc opende
+  mailto gewoon Edge. Eén luisteraar voor de hele pagina, dus nieuwe mailto-links doen vanzelf mee.
+  Het menu neemt de `--g-*`-kleuren over van de plek waar je klikte en staat in een geopend
+  `<dialog>` in dat venster (anders valt het onder de bovenste laag). Toetsen: pijltjes, Home/End,
+  Escape (sluit enkel het menu, niet het venster). Zonder script een gewone mailto-link.
 
 ## Gsm
 
@@ -722,30 +728,29 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 
 ## De hub, de portfolio en de showreel
 
-- **De hub** (dec 2026, Victors vraag): de pagina met al zijn sites en apps staat sinds dec 2026
-  in deze repo, in de map `hub/`, live op `victorvansande.be/hub/` (Victors keuze: één site in
-  plaats van twee). De uitleg, de lijst van projecten en de stappen om er een toe te voegen staan
-  in `hub/README.md` (niet op de site). De hub heeft haar eigen `index.html`, `style.css` en
-  `main.js`, deelt de lettertypes, de iconen en `overgang.js` met het cv, en heeft haar eigen
-  manier van vertalen (`data-en`, niet `i18n.js`); de cache-versies staan in `hub/index.html`.
-  Taal, licht of donker, tekstgrootte, hoger contrast en minder beweging delen de keuze met het cv
-  (`cv-lang`, `cv-modus`, `cv-zoom`, `cv-contrast`, `cv-motion`), en zoals het cv start ze licht.
-  Paden zijn relatief (het cv is `../`). De oude repo `victorvansande/hub` stuurt
+- **De hub** (dec 2026, Victors vraag): de pagina met al zijn sites en apps staat sinds dec 2026 in
+  deze repo, in de map `hub/`, live op `victorvansande.be/hub/` (Victors keuze: één site in plaats
+  van twee). De uitleg, de lijst van projecten en de stappen om er een toe te voegen staan in
+  `hub/README.md` (niet op de site). De hub heeft haar eigen `index.html`, `style.css` en `main.js`,
+  deelt de lettertypes, de iconen en `overgang.js` met het cv, en heeft haar eigen manier van
+  vertalen (`data-en`, niet `i18n.js`); de cache-versies staan in `hub/index.html`. Taal, licht of
+  donker, tekstgrootte, hoger contrast en minder beweging delen de keuze met het cv (`cv-lang`,
+  `cv-modus`, `cv-zoom`, `cv-contrast`, `cv-motion`), en zoals het cv start ze licht. Paden zijn
+  relatief (het cv is `../`). De oude repo `victorvansande/hub` stuurt
   `victorvansande.github.io/hub/` (ook `sleeper/` en `thesis/`) enkel nog door. Niets hier hangt
   ervan af en haar geschiedenis zit sinds 30 dec 2026 ook in deze repo (`git log fa1926e`), dus
-  Victor mag ze verwijderen; dan werken enkel die oude adressen niet meer. Op het cv staat ze als rechtse kaart van de twee luiken onderaan Portfolio
-  (`.luiken`: links `a.luik.luik-werk` naar `portfolio/`, rechts `a.luik.luik-hub` naar `hub/`,
-  sinds 25 dec 2026 enkel tekst en een pijltje →, geen nieuw tabblad; sleutels
-  `designs_toggle_open`, `designs_toggle_sub`, `hub_titel` en `hub_sub`, zie ONTWERP.md). Ze
-  blijven laag: 114 tot 134 px naargelang de uitleg op één of twee regels staat, op gsm 64 per
-  kaart. Dat is een harde eis van Victor, dus meet de hoogte na bij elke wijziging, ook van 701 tot
-  1180 px. Het aantal staat in `.luik-n`
-  (15 stukken, 14 projecten): komt er een stuk of een project bij, dan dat getal mee aanpassen (ook
-  op de pagina zelf, zie `portfolio/README.md` en `hub/README.md`). Op de hub staan de eerste projecten groot en de rest
-  per drie; `verdeel()` in `hub/main.js` kiest hoeveel, zodat elke rij vol is, ook na een filter
-  (24 dec 2026, Victors keuze A). Het linkse vlak is
-  altijd donker en neutraal, het rechtse doorschijnend: ze staan nog in beeld als Ervaring al
-  begint, en mogen dan niet blauw blijven.
+  Victor mag ze verwijderen; dan werken enkel die oude adressen niet meer. Op het cv staat ze als
+  rechtse kaart van de twee luiken onderaan Portfolio (`.luiken`: links `a.luik.luik-werk` naar
+  `portfolio/`, rechts `a.luik.luik-hub` naar `hub/`, sinds 25 dec 2026 enkel tekst en een pijltje
+  →, geen nieuw tabblad; sleutels `designs_toggle_open`, `designs_toggle_sub`, `hub_titel` en
+  `hub_sub`, zie ONTWERP.md). Ze blijven laag: 114 tot 134 px naargelang de uitleg op één of twee
+  regels staat, op gsm 64 per kaart. Dat is een harde eis van Victor, dus meet de hoogte na bij elke
+  wijziging, ook van 701 tot 1180 px. Het aantal staat in `.luik-n` (15 stukken, 14 projecten): komt
+  er een stuk of een project bij, dan dat getal mee aanpassen (ook op de pagina zelf, zie
+  `portfolio/README.md` en `hub/README.md`). Op de hub staan de eerste projecten groot en de rest
+  per drie; `verdeel()` in `hub/main.js` kiest hoeveel, zodat elke rij vol is, ook na een filter (24
+  dec 2026, Victors keuze A). Het linkse vlak is altijd donker en neutraal, het rechtse
+  doorschijnend: ze staan nog in beeld als Ervaring al begint, en mogen dan niet blauw blijven.
 - **Portfoliopagina** (dec 2026, Victors akkoord op een voorbeeld): het ontwerp- en projectwerk
   staat op een eigen pagina, `portfolio/`, live op `victorvansande.be/portfolio/`. Bovenaan het
   ontwerpwerk, groot en nooit bijgesneden; daaronder de papers en presentaties als lijst, met één
@@ -857,19 +862,19 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
     (`#c23a50`): de huidige rol in de kop, zoals het karmijn naast het goud in de hero (dec 2026).
     Niet meer: naast het theaterrood van Gekkoo leest het als een vergissing. De contactgegevens
     staan rechts in de kop (`.hd-right`, zonder LinkedIn), even hoog als de naam: een script
-    onderaan kiest de lettergrootte (regelafstand 1,7, hoogstens 12 pt) zodat de eerste regel op
-    de bovenkant van de hoofdletters van "VICTOR" begint en de laatste op de onderlijn van "VAN
-    SANDE" staat (dec 2026; zie ONTWERP.md). De zijkolom van blad 1 is vol: sinds
-    copywriting en contentplanning elk een eigen regel hebben (28 dec 2026, Victors vraag) staan de
-    rijen er .98mm van elkaar (eerst 1.15) en blijft er 1,7 mm boven de ondermarge van 11 mm. Komt er nog
-    een regel bij, dan moet er een andere weg. De tools staan op
-    drie volle rijen dankzij hun volgorde en maat (7,2 pt, 1,5 mm opvulling, 1 mm tussenruimte):
-    een nieuwe tool of een andere naam vraagt een nieuwe puzzel. Links zijn klikbaar in alle drie
-    de PDF's (dec 2026, Victors vraag): naar een website met `class="web-link"` en het pijltje
-    `.web-pijl` (↗), onderlijnd in de kleur van de tekst; mail en telefoon als `mailto:`/`tel:`
-    zonder ander uitzicht; de QR-code in een link. In de ATS-versie enkel klikbaar, zonder
-    pijltjes. Let op: `.qr-end-txt > span` (met `>`), anders werd het pijltje een blok op een
-    eigen regel. Na het genereren nakijken met een grep op `/URI` in de PDF.
+    onderaan kiest de lettergrootte (regelafstand 1,7, hoogstens 12 pt) zodat de eerste regel op de
+    bovenkant van de hoofdletters van "VICTOR" begint en de laatste op de onderlijn van "VAN SANDE"
+    staat (dec 2026; zie ONTWERP.md). De zijkolom van blad 1 is vol: sinds copywriting en
+    contentplanning elk een eigen regel hebben (28 dec 2026, Victors vraag) staan de rijen er .98mm
+    van elkaar (eerst 1.15) en blijft er 1,7 mm boven de ondermarge van 11 mm. Komt er nog een regel
+    bij, dan moet er een andere weg. De tools staan op drie volle rijen dankzij hun volgorde en maat
+    (7,2 pt, 1,5 mm opvulling, 1 mm tussenruimte): een nieuwe tool of een andere naam vraagt een
+    nieuwe puzzel. Links zijn klikbaar in alle drie de PDF's (dec 2026, Victors vraag): naar een
+    website met `class="web-link"` en het pijltje `.web-pijl` (↗), onderlijnd in de kleur van de
+    tekst; mail en telefoon als `mailto:`/`tel:` zonder ander uitzicht; de QR-code in een link. In
+    de ATS-versie enkel klikbaar, zonder pijltjes. Let op: `.qr-end-txt > span` (met `>`), anders
+    werd het pijltje een blok op een eigen regel. Na het genereren nakijken met een grep op `/URI`
+    in de PDF.
   - **Leesbaar voor machines** (dec 2026): de letterafstand van de labels (`.lbl`) blijft
     hoogstens .6pt. Met 1.3pt lazen pypdf, pdfminer en mupdf "P R O F I E L" als losse letters, en
     systemen voor sollicitaties gebruiken zulke lezers. `tools/pdf.js` maakt getagde PDF's (koppen
@@ -882,25 +887,24 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
     dan staan en meld aan Victor dat hij ze lokaal opnieuw moet laten genereren.
 - **Linkafbeeldingen**: `NODE_PATH=$(npm root -g) node tools/og.js [cv|hub|portfolio|thesis]
   [uit.jpg]` maakt `og-image.jpg` in `assets/`, `hub/assets/` of `portfolio/assets/` (bij de thesis
-  `hub/assets/og-thesis.jpg`) uit `bronnen/og-<naam>.html`. Op Windows doet `tools/og-gen.ps1` dat voor het cv. Niet `chrome
-  --screenshot` gebruiken: dat snijdt onderaan een strook af.
+  `hub/assets/og-thesis.jpg`) uit `bronnen/og-<naam>.html`. Op Windows doet `tools/og-gen.ps1` dat
+  voor het cv. Niet `chrome --screenshot` gebruiken: dat snijdt onderaan een strook af.
 - **Favicon en app-icoon** (sinds nov 2026, vernieuwd op Victors keuze F): een V in Big Shoulders
   Display 800 in de inktkleur (#ece8e2), met ernaast de pil uit de hero (afgeronde rechthoek, even
   hoog als de V, hoeken 14 % van de hoogte), gevuld met het verloop van de openingszin in de hero
-  (karmijn naar goud), op bijna zwart (#0c0a0a). De V staat als pad in de svg (geen webfont
-  nodig). **Verandert het logo of het icoon ergens, dan gaan ze samen mee**: favicon, `favicon.ico`,
+  (karmijn naar goud), op bijna zwart (#0c0a0a). De V staat als pad in de svg (geen webfont nodig).
+  **Verandert het logo of het icoon ergens, dan gaan ze samen mee**: favicon, `favicon.ico`,
   app-icoon en de versies in de html en het manifest (28 dec 2026, Victors vraag: het app-icoon op
   het beginscherm bleef op de oude, kleine maat staan toen de favicon groter werd). De favicon
-  (`assets/icons/favicon.svg`, afgeronde tegel) toont het logo op 62,5 % van de hoogte, met de randen op
-  een raster van 6,25, zodat ze op 16 en 32 px op hele pixels vallen; `favicon-32.png` komt eruit. Het
-  app-icoon maakt `NODE_PATH=$(npm root -g) python3 tools/iconen.py` uit het echte logo: `icon-full.svg`
-  (logo 50 % hoog; iPhone, 192 en 512 px) en `icon-maskable.svg` (45,8 %; voor Android, dat er een
-  cirkel uit mag knippen). `tools/icon-gen.ps1` maakt de png's op Windows.
+  (`assets/icons/favicon.svg`, afgeronde tegel) toont het logo op 62,5 % van de hoogte, met de
+  randen op een raster van 6,25, zodat ze op 16 en 32 px op hele pixels vallen; `favicon-32.png`
+  komt eruit. Het app-icoon maakt `NODE_PATH=$(npm root -g) python3 tools/iconen.py` uit het echte
+  logo: `icon-full.svg` (logo 50 % hoog; iPhone, 192 en 512 px) en `icon-maskable.svg` (45,8 %; voor
+  Android, dat er een cirkel uit mag knippen). `tools/icon-gen.ps1` maakt de png's op Windows.
   `favicon.ico` in de root (16, 24, 32 en 48 px, uit dezelfde svg) dient voor wat geen `<link>` kan
-  lezen, zoals het tabblad van een PDF.
-  De links dragen `?v=N` (favicons blijven anders lang in de cache): mee ophogen bij een nieuw
-  icoon, ook in `404.html`, `manifest.webmanifest`, de hub, de portfolio en de drie demo's, die
-  dezelfde bestanden laden.
+  lezen, zoals het tabblad van een PDF. De links dragen `?v=N` (favicons blijven anders lang in de
+  cache): mee ophogen bij een nieuw icoon, ook in `404.html`, `manifest.webmanifest`, de hub, de
+  portfolio en de drie demo's, die dezelfde bestanden laden.
 
 ## Openstaande punten
 
@@ -908,16 +912,15 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 hieronder in één keer aan (eerst met `--proef`); daarna de PDF's en de linkafbeelding opnieuw maken,
 nakijken, en het script en dit stuk verwijderen. Heeft Victor intussen een nieuwe job, dan eerst de
 teksten in het script aanpassen. Wie voor die tijd een van die teksten wijzigt, past het script mee
-aan. Waarover het gaat: Victors rol bij Gekkoo loopt tot en
-met 31 december 2026 (zijn vraag van 21 dec 2026: dat vermelden). Samen aan te
-passen (Nederlands en Engels): de regel onder de naam (`tldr_role_val`, `hero_eyebrow`),
-"Huidige werkgever" (`job_eyebrow`), "mijn huidige werkgever" bij de citaten en in het venster met
-de referentie (`ess_citaat_wie`, `ref_janssens_role`), de tekst van de rol en de inleiding van Ervaring
-in de tegenwoordige tijd (`gekkoo_role1_p`, `exp_lead`), "Vanaf januari 2027" bij Contact
-(`contact_final_lead`), de kop van de drie PDF's en de linkafbeelding, en de regel op het
-slotbeeld van de showreel (`portfolio/index.html`, `.reel-sub`). In de kop van de twee gestileerde
-PDF's staat de einddatum niet: met de datum erbij brak die regel in twee en schoof de kop open. Ze
-staat er wel bij Ervaring.
+aan. Waarover het gaat: Victors rol bij Gekkoo loopt tot en met 31 december 2026 (zijn vraag van 21
+dec 2026: dat vermelden). Samen aan te passen (Nederlands en Engels): de regel onder de naam
+(`tldr_role_val`, `hero_eyebrow`), "Huidige werkgever" (`job_eyebrow`), "mijn huidige werkgever" bij
+de citaten en in het venster met de referentie (`ess_citaat_wie`, `ref_janssens_role`), de tekst van
+de rol en de inleiding van Ervaring in de tegenwoordige tijd (`gekkoo_role1_p`, `exp_lead`), "Vanaf
+januari 2027" bij Contact (`contact_final_lead`), de kop van de drie PDF's en de linkafbeelding, en
+de regel op het slotbeeld van de showreel (`portfolio/index.html`, `.reel-sub`). In de kop van de
+twee gestileerde PDF's staat de einddatum niet: met de datum erbij brak die regel in twee en schoof
+de kop open. Ze staat er wel bij Ervaring.
 
 Bekend bij Victor, nog niet beslist. Uit de review van nov 2026 vroeg Victor om hem hier later aan
 te herinneren (de nummers verwijzen naar die review). Op 21 dec 2026 zei hij dat B2, B3, C3 en C11

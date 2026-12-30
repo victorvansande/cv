@@ -13,7 +13,6 @@
   --dim: #9a9087;
   --line: #332b27;
   --goud: #d75363; /* het accent van de pagina: hier het huisrood, want ze heeft geen eigen foto (28 dec 2026, eerst goud) */
-  --karmijn: #d75363;
   --verloop: linear-gradient(100deg, #d75363, #e4865f 55%, #f0c27e);
 
   --r-xs: 4px; --r-s: 6px; --r-m: 10px; --r-l: 12px; --r-xl: 16px;
@@ -46,7 +45,6 @@
   --line: #ddd2c4;
   --goud: #c23a50;
   --verloop: linear-gradient(100deg, #c23a50, #d8734d 55%, #dfa050);
-  --karmijn: #c23a50;
   --glas: blur(14px) saturate(2.4) contrast(.55) brightness(1.38);
   color-scheme: light;
 }
