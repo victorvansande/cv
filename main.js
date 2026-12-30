@@ -253,7 +253,7 @@
     };
     // de kleur is wat er in het midden bij de grond komt (donker) of af gaat (licht)
     const hero = document.querySelector(".hb-wenk"), slot = document.querySelector(".slot-gloed");
-    const inHero = () => hero && teken(hero, ".op-donker", 0, [70, 32, 13]);
+    const inHero = () => hero && teken(hero, ".op-donker", 0, innerWidth > 700 ? [70, 32, 13] : [84, 44, 14]); // op gsm iets sterker, naast de lichte balk
     const inSlot = () => { if (slot) { teken(slot, ".op-donker", 0, [84, 44, 14]); teken(slot, ".op-licht", 255, [-33, -29, -35]); } };
     let klok = 0, dichtbij = false;
     (window.requestIdleCallback || setTimeout)(inHero); // pas als het laden klaar is
