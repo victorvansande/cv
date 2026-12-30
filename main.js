@@ -188,9 +188,17 @@
         zij.style.marginTop = ""; naam.style.alignSelf = "end";
       }
     } else {
+      // een half laptopscherm (style.css): past het niet met 72 px zon erboven, dan een kleinere naam
+      let rest = tekst;
+      if (innerWidth > 700 && getComputedStyle(zij).display === "grid" && innerWidth <= 900) {
+        const onder = tekst - naam.offsetHeight, past = (kader - onder - 72) / 1.72;
+        const nf = Math.floor(Math.max(96, Math.min((hero.clientWidth - (matchMedia("(pointer: coarse)").matches ? 0 : 16)) * .25, past)));
+        hb.style.setProperty("--nf", nf + "px");
+        rest = onder + naam.offsetHeight;
+      }
       // de ruimte boven de naam krijgt wat de tekst overlaat, ook als dat weinig is
       const r = innerWidth <= 700 ? .76 : innerWidth <= 900 ? .62 : .8;
-      hb.style.setProperty("--hb-p", (Math.max(72, kader - tekst) / r).toFixed(1) + "px");
+      hb.style.setProperty("--hb-p", (Math.max(72, kader - rest) / r).toFixed(1) + "px");
     }
     /* de zon hangt aan de naam: waar hij begint in het kader. Blijft er boven de naam weinig
        plaats, dan zakt ze wat dieper achter de letters, zodat haar boog onder de menubalk blijft */

@@ -628,7 +628,10 @@ uitzonderingen staan daar met hun reden.
   "In één oogopslag" nog net verscheen; dat witte balkje moest weg (30 dec 2026, Victors vraag:
   "volledig in beeld"). Past de tekst niet, dan krimpt eerst de ruimte boven de naam, ook op een
   staand venster. Op gsm past alles tussen de twee balken (zie "Gsm"). Tussen 901 en 1180 px houdt een staand venster variant D (de naam vult de
-  breedte), en krijgt een liggend venster de opbouw van de pc. Waar het niet past, loopt het kader
+  breedte), en krijgt een liggend venster de opbouw van de pc. Op een
+  half laptopscherm (701 tot 900 px breed en lager dan 900 px, vanaf 781 px breed lager dan 960)
+  staan de vier regels twee aan twee, met de tekst in twee kolommen op dezelfde lijnen, en pas als
+  dat niet volstaat krimpt de naam (30 dec 2026, Victors akkoord op een voorbeeld). Waar het niet past, loopt het kader
   door. Niet gekozen: A (schermhoog binnen de kolom, met rand en hoeken) en C (de menubalk als
   donker glas over de foto: botst met de kleur achter het uur op de iPhone). De staat ervoor is
   commit `51249e7`; terugzetten gaat sinds de opschoning van 25 dec 2026 met de hand, niet meer met

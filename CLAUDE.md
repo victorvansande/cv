@@ -486,7 +486,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   ruimte boven de naam (maat en plaats van de zon, voor de foto en het glas samen).
 - **De drie opbouwen van de hero**: vanaf 1181 px (of liggend vanaf 901 px) de tekst in drie
   kolommen onder de naam, en tot 779 px hoog rechts ernaast; daaronder de naam over de breedte met
-  de tekst eronder. Die voorwaarden staan in style.css ("De naam in glas") en in `heroVul`: samen
+  de tekst eronder, op een half laptopscherm (701 tot 900 px, laag) in twee kolommen en met een naam
+  die zo nodig krimpt (30 dec 2026). Die voorwaarden staan in style.css ("De naam in glas") en in `heroVul`: samen
   aanpassen. Een liggende gsm heeft een eigen blok.
 - **De zon schuift mee**: 22 % van het scrollen, niet bij minder beweging, voor de foto en het glas
   samen. Sinds 29 dec 2026 zonder script (style.css, `@keyframes zon` en `zon-glas`: 880 px op
