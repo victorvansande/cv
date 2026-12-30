@@ -136,15 +136,14 @@
   };
   /* ---- Hero schermvullend ----
      (23 dec 2026, Victors keuze B; de staat ervoor is commit 51249e7.) Het zwarte
-     kader is minstens zo hoog als het scherm onder de menubalk min een strook van
-     56 px, zodat "In één oogopslag" nog net verschijnt. Het scherm meet een vast
-     element van 100svh: op iOS springt innerHeight mee met de adresbalk.
+     kader is zo hoog als het scherm onder de menubalk, zonder strook van de volgende sectie
+     onderaan (30 dec 2026, Victors vraag; eerst bleef daar 56 px vrij). Het scherm meet een
+     vast element van 100svh: op iOS springt innerHeight mee met de adresbalk.
      Op de pc staat de naam over de volle breedte; --nf zorgt dat de tekst eronder nog in het
      kader past. Op een laag scherm (style.css) staat de tekst ernaast en rekent de css alles.
      Daaronder vult de naam de breedte en krijgt de ruimte erboven wat overblijft (--hb-p; de css
      rekent daarmee de opvulling, r keer). Op gsm (tot 700 px) past alles op één scherm, tussen de
-     menubalk en de balk onderaan (24 dec 2026, Victors vraag: "zoals de regel op pc"); die balk
-     is 56 px, evenveel als de strook op de pc.
+     menubalk en de balk onderaan (24 dec 2026, Victors vraag: "zoals de regel op pc").
      De zon rekent in de lettergrootte en moet enkel nog weten waar de naam begint (--nt). */
   const peil = (hoog) => {
     const el = document.createElement("div");
@@ -165,7 +164,7 @@
     if (Math.abs(hbNu.offsetHeight - hbPeil.offsetHeight) < 2 || innerWidth > innerHeight) streep = nu;
     else if (streepBreed !== innerWidth) streep = 0; // geladen met de adresbalk weg
     streepBreed = innerWidth;
-    return b && b.offsetHeight ? b.offsetHeight - nu + streep : 56;
+    return b && b.offsetHeight ? b.offsetHeight - nu + streep : -1; // 1 px te hoog: bij een schermschaling van 125 % bleef anders een licht randje
   };
   const heroVul = () => {
     const hb = document.querySelector(".hb"), beeld = hb && hb.querySelector(".hb-beeld");
@@ -173,7 +172,7 @@
     if (!beeld || !zij) return;
     const naam = hero.querySelector(".hero-name");
     // op een smal en heel hoog venster hoogstens 2,35 keer zo hoog als breed: daarboven is er enkel leeg zwart
-    const kader = Math.max(0, Math.min(hbPeil.offsetHeight - navHoogte() - meetBalk(), innerWidth <= 700 ? innerWidth * 2.35 : Infinity));
+    const kader = Math.max(0, Math.min(Math.ceil(hbPeil.getBoundingClientRect().height - navHoogte()) - meetBalk(), innerWidth <= 700 ? innerWidth * 2.35 : Infinity));
     hb.style.setProperty("--hb-min", kader + "px");
     ["--hb-p", "--nf", "--zon-y"].forEach((k) => hb.style.removeProperty(k));
     const tekst = hero.offsetHeight - parseFloat(getComputedStyle(hero).paddingTop);
@@ -189,16 +188,17 @@
         zij.style.marginTop = ""; naam.style.alignSelf = "end";
       }
     } else {
-      // de ruimte boven de naam krijgt wat de tekst overlaat, op gsm ook als dat weinig is
+      // de ruimte boven de naam krijgt wat de tekst overlaat, ook als dat weinig is
       const r = innerWidth <= 700 ? .76 : innerWidth <= 900 ? .62 : .8;
-      const P = Math.max(innerWidth <= 700 ? 72 : 0, kader - tekst) / r;
-      if (innerWidth <= 700 || P * r > parseFloat(getComputedStyle(hero).paddingTop) + 1) hb.style.setProperty("--hb-p", Math.round(P) + "px");
+      hb.style.setProperty("--hb-p", (Math.max(72, kader - tekst) / r).toFixed(1) + "px");
     }
     /* de zon hangt aan de naam: waar hij begint in het kader. Blijft er boven de naam weinig
        plaats, dan zakt ze wat dieper achter de letters, zodat haar boog onder de menubalk blijft */
     const nt = naam.getBoundingClientRect().top - beeld.getBoundingClientRect().top;
     hb.style.setProperty("--nt", nt.toFixed(1) + "px");
-    if (pc) hb.style.setProperty("--zon-y", Math.min(.85, Math.max(.63, 1.01 - (nt - 14) / parseFloat(getComputedStyle(naam).fontSize))).toFixed(3));
+    const nf = parseFloat(getComputedStyle(naam).fontSize);
+    if (!pc && innerWidth > 700 && nt < nf * .75) hb.style.setProperty("--zon-y", (.55 + (.75 - nt / nf) * .8).toFixed(3));
+    if (pc) hb.style.setProperty("--zon-y", Math.min(.85, Math.max(.63, 1.01 - (nt - 14) / nf)).toFixed(3));
   };
   /* De zon schuift mee (26 dec 2026, Victors keuze): terwijl je scrolt, zakt ze trager dan de
      pagina, zodat ze achter de glazen letters beweegt. Enkel zolang de hero in beeld is, en

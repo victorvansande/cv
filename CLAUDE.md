@@ -470,8 +470,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
 
 - **De naam in glas** (26 dec 2026, Victors keuze "halfmat, bijna wit, zon schuift mee"; redenen en
   wat afgewezen is in ONTWERP.md). Het kader (`.hb`, een raster met `figure.frame-hero` op `display:
-  contents` en `.hero` in dezelfde cel) loopt van rand tot rand en is minstens het scherm onder de
-  menubalk min 56 px (`--hb-min`). De echte tekst van `.hero-naam` is doorzichtig;
+  contents` en `.hero` in dezelfde cel) loopt van rand tot rand en vult het scherm onder de menubalk
+  (`--hb-min`; er piept niets van de volgende sectie, 30 dec 2026, Victors vraag). De echte tekst van `.hero-naam` is doorzichtig;
   `.hero-name::after` toont in dezelfde letters `assets/photos/zon-glas.jpg` (een vervaagde versie
   van de foto, gemaakt met `tools/zon-glas.sh`) met een zachte lichtval per regel en zonder
   lichtrand (die gaf trapjes langs de schuine letters, 28 dec 2026). **De naam staat dus ook in

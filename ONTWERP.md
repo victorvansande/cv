@@ -624,9 +624,10 @@ uitzonderingen staan daar met hun reden.
 - **Hero schermvullend** (23 dec 2026, Victors keuze B uit drie, na een vergelijking in 24
   venstermaten; de opbouw binnen het kader is sinds 26 dec 2026 die van de naam in glas): Victor wou
   dat het zwarte kader met de naam op elk scherm de volle ruimte inneemt. Het loopt nu van rand tot
-  rand, zonder hoeken, en is minstens zo hoog als het scherm onder de menubalk min 56 px, zodat "In
-  één oogopslag" nog net verschijnt en je ziet dat er meer komt. Op gsm past alles tussen de twee
-  balken (zie "Gsm"). Tussen 901 en 1180 px houdt een staand venster variant D (de naam vult de
+  rand, zonder hoeken, en eindigt op de onderrand van het scherm. Eerst bleef daar 56 px vrij, zodat
+  "In één oogopslag" nog net verscheen; dat witte balkje moest weg (30 dec 2026, Victors vraag:
+  "volledig in beeld"). Past de tekst niet, dan krimpt eerst de ruimte boven de naam, ook op een
+  staand venster. Op gsm past alles tussen de twee balken (zie "Gsm"). Tussen 901 en 1180 px houdt een staand venster variant D (de naam vult de
   breedte), en krijgt een liggend venster de opbouw van de pc. Waar het niet past, loopt het kader
   door. Niet gekozen: A (schermhoog binnen de kolom, met rand en hoeken) en C (de menubalk als
   donker glas over de foto: botst met de kleur achter het uur op de iPhone). De staat ervoor is

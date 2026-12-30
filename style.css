@@ -1954,8 +1954,8 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
 .hb > .frame-hero { display: contents; }
 /* Schermvullend (23 dec 2026, Victors keuze B uit drie; de staat ervoor is commit
    51249e7, zie ONTWERP.md): het kader loopt van rand tot rand, zonder hoeken, en is
-   minstens zo hoog als het scherm onder de menubalk min een strook van 56 px, zodat
-   "In één oogopslag" nog net verschijnt. --hb-min zet main.js ("Hero schermvullend");
+   minstens zo hoog als het scherm onder de menubalk, zonder strook van de volgende sectie
+   (30 dec 2026, Victors vraag). --hb-min zet main.js ("Hero schermvullend");
    de terugval rekent met een menubalk van 61 px. De naam en de tekst blijven in de
    kolom: enkel het beeld krijgt de negatieve marges. #home knipt wat onder de
    scrollbalk valt, anders kon je opzij scrollen. */
@@ -1987,7 +1987,7 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
      --sy     hoeveel de zon zakt terwijl je scrolt (main.js, "De zon schuift mee") */
 .hb {
   --nf: clamp(4.2rem, 10.4vw, 9.6rem); --zon: 4.05; --zon-y: .63; --zt: 0px; --sy: 0px;
-  --kader: var(--hb-min, calc(var(--scherm, 100vh) - 117px)); --onder: clamp(28px, 4.5svh, 48px);
+  --kader: var(--hb-min, calc(var(--scherm, 100vh) - 61px)); --onder: clamp(28px, 4.5svh, 48px);
   --nl: max(var(--gutter), 50vw - var(--wrap) / 2 + var(--gutter));
   --zh: calc(var(--nf) * var(--zon));
 }
@@ -2070,7 +2070,7 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
 /* De pc, en een liggend venster vanaf 901 px. Een hoog scherm: de naam over de volle breedte en
    de tekst eronder in drie kolommen. main.js rekent --nf na met de echte hoogte van de tekst. */
 @media (min-width: 1181px), (min-width: 901px) and (orientation: landscape) {
-  .hb { --nf: min((min(var(--wrap), 100vw) - 2 * var(--gutter)) * .2555, (var(--scherm, 100vh) - 24rem) / 1.72); --nt: calc(var(--kader) - var(--onder) - 6.4rem - 24px - var(--nf) * 1.72); }
+  .hb { --nf: min((min(var(--wrap), 100vw) - 2 * var(--gutter)) * .2555, (var(--scherm, 100vh) - 20.5rem) / 1.72); --nt: calc(var(--kader) - var(--onder) - 6.4rem - 24px - var(--nf) * 1.72); }
   .hb > .hero { row-gap: 24px; padding-top: 0; }
   .hb > .hero > .hero-name { grid-column: 1 / -1; }
   .hb > .hero > .hero-side { display: contents; }
@@ -2113,11 +2113,12 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
 }
 /* tot 1180 px: de naam vult de breedte, de tekst staat eronder */
 @media (max-width: 900px), (max-width: 1180px) and (orientation: portrait) {
-  /* de ruimte boven de naam groeit tot het kader vol is: --hb-p zet main.js */
+  /* de ruimte boven de naam vult het kader: --hb-p zet main.js, de css schat ze al (de tekst
+     onder de naam is zo'n 29rem hoog, en 20,4rem waar ze in twee kolommen staat) */
   /* "VAN SANDE" is 3,96 keer zo breed als de lettergrootte, dus een kwart van de kolom; 16 px
      speling voor een scrollbalk (op een touchscherm niet nodig, zie hieronder) */
-  .hb { --nf: calc((100vw - 2 * var(--gutter) - 16px) * .25); --zon: 4.9; --zon-y: .55; --nt: calc(var(--hb-p, clamp(320px, 44vw, 460px)) * .62); }
-  .hb > .hero { padding: calc(var(--hb-p, clamp(320px, 44vw, 460px)) * .62) 0 36px; }
+  .hb { --nf: calc((100vw - 2 * var(--gutter) - 16px) * .25); --zon: 4.9; --zon-y: .55; --hb-p: calc(max(72px, var(--kader) - var(--nf) * 1.72 - 29rem) / .62); --nt: calc(var(--hb-p) * .62); }
+  .hb > .hero { padding: calc(var(--hb-p) * .62) 0 36px; }
   .hb > .hero > .hero-name { grid-column: 1 / -1; }
   /* onder elkaar: naam, de regel eronder, dan de tekst (gewone volgorde) */
   .hb > .hero > :is(.hero-name, .hero-onder, .hero-side) { grid-row: auto; }
@@ -2126,8 +2127,8 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
 @media (min-width: 901px) and (max-width: 1180px) and (orientation: portrait) {
   .hb > .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .hb > .hero > .hero-side { grid-column: 1 / -1; }
-  .hb { --nt: calc(var(--hb-p, clamp(320px, 44vw, 460px)) * .8); }
-  .hb > .hero { padding-top: calc(var(--hb-p, clamp(320px, 44vw, 460px)) * .8); }
+  .hb { --hb-p: calc(max(72px, var(--kader) - var(--nf) * 1.72 - 20.4rem) / .8); --nt: calc(var(--hb-p) * .8); }
+  .hb > .hero { padding-top: calc(var(--hb-p) * .8); }
 }
 @media (max-width: 900px) and (pointer: coarse) { .hb { --nf: calc((100vw - 2 * var(--gutter)) * .248); } }
 @media (max-width: 700px) {
@@ -2140,7 +2141,7 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
     /* nooit zo hoog dat het beeld in de letters stopt voor de naam uit is: op een smal en heel hoog
        venster was de onderste helft van VAN SANDE effen wit (28 dec 2026, Victor zag het) */
     --zt: max(var(--nf) * 1.2 - var(--zh) * .425, min(0px, (var(--nf) * 2.4 - var(--nt)) * .4)); }
-  .hb > .hero { padding: calc(var(--hb-p, 330px) * .76) 0 32px; }
+  .hb > .hero { padding: calc(var(--hb-p) * .76) 0 32px; }
 }
 @media print {
   .hb-beeld { display: none; } .hb > .hero { width: auto; padding: 0; color: #000; --g-ink: #000; --g-soft: #222; --g-dim: #555; }
