@@ -518,8 +518,8 @@ mappen en bestanden staat in [README.md](README.md). In het kort:
   anders wist de taalwissel het icoon. De selector is `.hero > .hero-onder`: de algemene
   `.hero-meta` staat verderop en won anders. Zonder data (Victors vraag). In januari wisselt
   `tools/januari.py` ook het derde icoon.
-- **Het pijltje met de gloed** (`.hb-wenk`, 30 dec 2026, zie ONTWERP.md): enkel boven 700 px, geen
-  knop. main.js ("De gloed") tekent ze op een canvas met ruis, op de echte beeldpunten. Onderaan de
+- **Het pijltje met de gloed** (`.hb-wenk`, 30 dec 2026, zie ONTWERP.md): geen knop; op gsm enkel de
+  gloed, in de ruimte onder de tekst (`--lucht`; ook `--zh` en `--zt` rekenen ermee). main.js ("De gloed") tekent ze op een canvas met ruis, op de echte beeldpunten. Onderaan de
   pagina staat dezelfde (`.slot-gloed`), in donker oranje en in licht salie, elk op een eigen canvas.
 - **De openingszin van de hero** (`hero_role` in `.hero-lead`) loopt van karmijn (`--g-acc2`) naar
   goud: een gewone inline span met `background-clip: text`, geen inline-block letters (WebKit). In

@@ -260,7 +260,10 @@
     if (slot && window.IntersectionObserver) new IntersectionObserver((r, io) => {
       if (r.some((e) => e.isIntersecting)) { dichtbij = true; io.disconnect(); inSlot(); }
     }, { rootMargin: "1200px 0px" }).observe(slot);
-    addEventListener("resize", () => { clearTimeout(klok); klok = setTimeout(() => { inHero(); if (dichtbij) inSlot(); }, 200); });
+    const opnieuw = () => { clearTimeout(klok); klok = setTimeout(() => { inHero(); if (dichtbij) inSlot(); }, 200); };
+    addEventListener("resize", opnieuw);
+    // op gsm volgt haar hoogte de ruimte onder de tekst, en die staat soms pas na het laden vast
+    if (hero && window.ResizeObserver) new ResizeObserver(opnieuw).observe(hero);
   }
   // Meet nooit iets dat verborgen is: zo'n meting geeft 0, en de tekst komt dan te hoog.
   const koppen = () => { if (window.afbreken) window.afbreken(); pasTitels(); lijnKoppen(); heroLijn(); heroVul(); contactLijn(); };

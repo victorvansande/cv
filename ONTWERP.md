@@ -604,6 +604,11 @@ uitzonderingen staan daar met hun reden.
   beeld in de letters voor de naam uit was, en was de onderste helft van "VAN SANDE" effen wit. De
   hero is daar ook hoogstens 2,35 keer zo hoog als breed, anders bleef er enkel leeg zwart boven de
   zon.
+- **Op gsm staat de hero hoger, met een gloed eronder** (30 dec 2026, Victors vraag): boven de zon was
+  veel zwart, en de tekst plakte onderaan tegen de balk. Naam, tekst en zon schuiven samen op (tot 40
+  px, `--lucht`; met 72 stond het geheel hem te hoog); de zon houdt haar maat, want kromp ze mee, dan bleef het zwart even groot. In de
+  vrije ruimte staat de gloed, niet achter de tekst. Op een kleine gsm is er amper ruimte en blijft
+  alles zo goed als het was, zonder gloed.
 - **De letters hebben geen lichtrand** (28 dec 2026): Victor bleef er trapjes in zien. Een lijntje
   van één pixel, hoe zwak ook, springt langs elke schuine kant tussen twee helderheden (gemeten: 26
   % uitschieter, zonder rand 1 %). Eerst lag de rand los achter de letter (dan leek de naam
@@ -644,8 +649,8 @@ uitzonderingen staan daar met hun reden.
 - **Een pijltje met een gloed onderaan de hero** (30 dec 2026, Victors keuze uit drie voorstellen):
   sinds er onderaan niets van de volgende sectie meer piept, zegt dit dat er nog iets komt. Een dun,
   gedempt pijltje zonder knop, met een warme gloed die heel rustig ademt (6 s op, 6 s neer; stil bij
-  minder beweging) en weggaat zodra je scrolt. Niet op gsm: daar toont de balk onderaan al dat er
-  meer is. De gloed is een canvas met ruis per beeldpunt, want een verloop in css kan banen tonen, en
+  minder beweging) en weggaat zodra je scrolt. Op gsm enkel de gloed: daar toont de balk onderaan al
+  dat er meer is. De gloed is een canvas met ruis per beeldpunt, want een verloop in css kan banen tonen, en
   Victor wil die niet zien. Niet gekozen: het pilletje dat boven de rand piept.
 - **Een gloed onderaan de pagina** (30 dec 2026, Victors vraag, in licht en donker): de pagina eindigt
   zoals ze opent. In donker het oranje van de hero, in licht salie, een gedempt grijsgroen (Victors

@@ -2154,16 +2154,17 @@ h1, h2, h3, h4, .sec-title, .sec-sub, .contact-title, .contact-list dd { text-wr
   .hb { --kader: var(--hb-min, min(100vw * 2.35, var(--scherm, 100vh) - 117px)); --hb-p: max(95px, (var(--kader) - var(--nf) * 1.72 - 11.2rem) / .76); --nt: calc(var(--hb-p) * .76);
     /* op een lange gsm bleef boven de zon een zwart vlak: daar groeit ze mee met de ruimte
        boven de naam en schuift ze op (26 dec 2026, Victor zag het op zijn iPhone) */
-    --zh: clamp(var(--nf) * 4.9, var(--nt) * 2, var(--nf) * 6.3); 
+    --zh: clamp(var(--nf) * 4.9, (var(--nt) + var(--lucht)) * 2, var(--nf) * 6.3);
     /* nooit zo hoog dat het beeld in de letters stopt voor de naam uit is: op een smal en heel hoog
        venster was de onderste helft van VAN SANDE effen wit (28 dec 2026, Victor zag het) */
-    --zt: max(var(--nf) * 1.2 - var(--zh) * .425, min(0px, (var(--nf) * 2.4 - var(--nt)) * .4)); }
+    --zt: max(var(--nf) * 1.2 - var(--zh) * .425, min(0px, (var(--nf) * 2.4 - var(--nt) - var(--lucht)) * .4));
+    --lucht: 0px; }
   .hb > .hero { padding: calc(var(--hb-p) * .76) 0 32px; }
 }
 /* Er komt nog iets (30 dec 2026, Victors vraag): sinds er onderaan niets van de volgende sectie meer
    piept, staat er een dun pijltje met een warme gloed die heel rustig ademt. Geen knop. De gloed is
    een canvas dat main.js tekent, met ruis per beeldpunt: een css-verloop gaf hier zichtbare banen.
-   Niet op gsm, want daar toont de balk onderaan al dat er meer is. */
+   Op gsm enkel de gloed ("Gsm: zo kort mogelijk"), want daar toont de balk onderaan al dat er meer is. */
 .hb-wenk { grid-row: 2; grid-column: 1 / -1; align-self: end; position: relative; z-index: 0; height: 110px; pointer-events: none; mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
 .hb-wenk canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: adem 6s var(--ease-kleur) infinite alternate; }
 .hb-wenk svg { position: absolute; left: 50%; bottom: 9px; margin-left: -9px; fill: none; stroke: #e0a870; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .62; }
@@ -2791,8 +2792,15 @@ img.foto-weg { visibility: hidden; }
   /* de vier feiten twee aan twee, elk met een groter icoon en op twee regels (30 dec 2026, Victors
      vraag: onder elkaar voelde het niet afgewerkt). Een liggende gsm houdt één regel per feit */
   @media (max-width: 700px) and (min-height: 501px) {
-    .hb { --hb-p: max(95px, (var(--kader) - var(--nf) * 1.72 - 12.2rem) / .76); }
-    .hb > .hero { row-gap: 16px; }
+    /* --lucht: wat er onder de tekst vrij blijft (30 dec 2026, Victors vraag: boven de zon veel zwart,
+       onderaan plakte de tekst tegen de balk). Naam, tekst en zon schuiven samen zoveel op; de zon
+       houdt haar maat, want --zh en --zt tellen het mee. Met 72 px stond alles te hoog (Victor), op een
+       kleine gsm is het bijna 0 */
+    .hb { --rest: calc(var(--kader) - var(--nf) * 1.72 - 14.2rem); --lucht: clamp(0px, (var(--rest) - 130px) * .27, 40px); --hb-p: max(95px, (var(--rest) - var(--lucht)) / .76); }
+    .hb > .hero { row-gap: 16px; padding-bottom: calc(16px + var(--lucht)); }
+    /* in die ruimte de gloed van de pc, zonder pijltje: enkel haar uitloper raakt de laatste regel */
+    .hb-wenk { display: block; height: max(0px, (var(--lucht) - 8px) * 2.4); }
+    .hb-wenk svg { display: none; }
     .hb > .hero > .hero-onder { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 12px; font-size: min(var(--t-klein), 3.55vw); line-height: 1.35; white-space: nowrap; }
     .ho-regel { gap: .7em; }
     .ho-regel .cl-ico { width: 1.6em; height: 1.6em; }
