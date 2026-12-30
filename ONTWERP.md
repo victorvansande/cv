@@ -659,7 +659,9 @@ uitzonderingen staan daar met hun reden.
   zoals ze opent. In donker het oranje van de hero, in licht salie, een gedempt grijsgroen (Victors
   keuze uit vier). Niet: fel groen (neonachtig, clasht met de rust) of oranje op het lichte groen (een
   gele vlek). Ze staat stil, want het lint erboven beweegt al, en heeft geen pijltje, want er volgt
-  niets meer. Enkel hier en in de hero: tussen de hoofdstukken wordt het versiering.
+  niets meer. Op gsm heeft ze de vorm van die in de hero en vertrekt ze aan de bovenrand van de balk
+  (main.js zet haar hoogte), want vanaf de paginarand zat haar helderste helft achter de balk. Enkel
+  hier en in de hero: tussen de hoofdstukken wordt het versiering.
 - **Het instellingenpaneel is het glas van de menubalk** (30 dec 2026, Victors vraag): dezelfde tint,
   die meekleurt met het hoofdstuk in beeld, ook de knopjes en de schakelaars erin. Eerst was het altijd
   beige. Enkel dichter dan de balk, voor de leesbaarheid.
