@@ -577,7 +577,7 @@ ul { padding: 0; list-style: none; }
 #contact.sec > .wrap { padding-top: 17px; }
 
 /* ---------- Hero ---------- */
-#home > .wrap { padding-top: 0; padding-bottom: 56px; } /* eerst 72: 123 px zichtbaar tot de foto van Portfolio; dec 2026 van 48 naar 56: van de streepjes onder de citaten tot de foto 80 px, zoals tussen de hoofdstukken */
+#home > .wrap { padding-top: 0; padding-bottom: 32px; } /* zoals elk hoofdstuk: de citaten staan sinds 27 dec 2026 op een vlak, dus telt de rand ervan (30 dec 2026, Victors vraag; eerst 56, 86 px tot de foto) */
 .hero {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px;
   position: relative; align-items: end; padding-top: 24px;
@@ -1554,7 +1554,7 @@ body:has(.lightbox.open) .naar-boven { visibility: hidden; }
   .sec > .wrap, .sec > .grade > .wrap, section.grade > .wrap { padding-top: 20px; padding-bottom: 28px; }
   .sec > #masterproef > .wrap { padding-top: 12px; padding-bottom: 44px; }
   #contact.sec > .wrap { padding-top: 8px; }
-  #home > .wrap { padding-bottom: 52px; }
+  #home > .wrap { padding-bottom: 28px; }
   .frame { --ar: 16 / 9; }
 }
 @media (max-width: 560px) {

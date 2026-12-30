@@ -429,6 +429,10 @@ uitzonderingen staan daar met hun reden.
     oogopslag" tot de foto van Portfolio: op gsm bleef daar 74 px leeg, wat Victor veel te veel
     vond (25 dec 2026), nu 42. De masterproef is een blok binnen Opleiding en volgt het ritme
     hieronder (rond 65 px, eerst 102), ook al is ze in de opbouw een eigen `section.grade`;
+  - eindigt een hoofdstuk op iets met een zichtbare rand (een vlak, een kaart, de galerijstrook), dan
+    telt die rand: 62 px tot de foto op de pc, 48 op tablet en 40 op gsm, overal gelijk (30 dec 2026,
+    Victors vraag; onder de citaten stond 86). Dat is de gewone opvulling van een hoofdstuk, dus zo'n
+    blok krijgt onderaan niets extra;
   - tussen blokken binnen een hoofdstuk rond 60 à 70 px (eerst tot 80);
   - tussen de hero en "In één oogopslag" rond 85 px op de pc (eerst 123);
   - tussen een label of kop en zijn inhoud 12 tot 24 px; rijen in een lijst houden hun eigen
